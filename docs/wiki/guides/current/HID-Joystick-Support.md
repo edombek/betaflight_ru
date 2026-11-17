@@ -1,7 +1,7 @@
-# HID Joystick Support
+# Поддержка HID-джойстика {#hid-joystick-support}
 
-HID joystick support is currently only available on F4 / F7 boards.
+Поддержка HID-джойстика сейчас доступна только на платах F4 / F7.
 
-To enable it, set `usb_hid_cdc` to `on` in CLI, and reboot the flight controller. It will then be recognised as a HID joystick when plugged in via USB.
+Чтобы включить её, задайте в CLI `usb_hid_cdc` в значение `on` и перезагрузите полётный контроллер. После этого при подключении по USB он будет распознаваться как HID-джойстик.
 
-For Windows 7, a driver needs to be installed, it can be downloaded from [here](/resources/hid_driver_windows_7.zip).
+Для Windows 7 нужно установить драйвер, его можно скачать [здесь](/resources/hid_driver_windows_7.zip).

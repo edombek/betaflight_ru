@@ -1,9 +1,9 @@
-# Presets 4.3
+# Пресеты 4.3 {#presets-43}
 
-Welcome to Betaflight firmware-presets support!
+Добро пожаловать в поддержку пресетов прошивки Betaflight!
 
-Please find the full description here:
+Полное описание см. здесь:
 https://github.com/betaflight/firmware-presets#firmware-presets
 
-Quick start guide on how to add your presets to Betaflight:
+Краткое руководство о том, как добавить свои пресеты в Betaflight:
 [Quick-Start-for-Preset-Authors](Quick-Start-for-Preset-Authors)

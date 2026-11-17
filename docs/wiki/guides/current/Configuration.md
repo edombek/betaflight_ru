@@ -1,29 +1,29 @@
-# Configuration
+# Конфигурация {#configuration}
 
-Betaflight is configured primarily using the [Betaflight App](https://app.betaflight.com).
+Betaflight настраивается в первую очередь через [Betaflight App](https://app.betaflight.com).
 
-Both the command line interface and the Betaflight App are accessible by connecting to a serial port on the target, be it a USB virtual serial port, physical hardware UART port or a SoftSerial port.
+И командная строка (CLI), и Betaflight App доступны при подключении к последовательному порту устройства: это может быть виртуальный USB-порт, аппаратный UART или порт SoftSerial.
 
-See the Serial section for more information and see the Board specific sections for details of the serial ports available on the board you are using.
+Дополнительную информацию см. в разделе Serial; о последовательных портах, доступных на используемой плате, см. в разделах, посвящённых конкретным платам.
 
-The Betaflight App cannot currently configure all aspects of the system, the CLI must be used to enable or configure some features and settings.
+Betaflight App сейчас не умеет настраивать все аспекты системы: для включения или настройки некоторых функций и параметров нужно использовать CLI.
 
-**Due to ongoing development it is highly advisable to backup your settings (using the CLI) so that when a new version of the app or firmware is released you can re-apply your settings.**
+**Из-за постоянной разработки настоятельно рекомендуется делать резервную копию настроек (через CLI), чтобы при выходе новой версии приложения или прошивки можно было заново применить свои настройки.**
 
-## Betaflight App
+## Betaflight App {#betaflight-app}
 
 ![Betaflight App](/img/betaflight_configurator_welcome.png)
 
-The [Betaflight App](https://app.betaflight.com) is the preferred way of configuration. The app also includes a terminal which can be used to interact with the CLI.
+[Betaflight App](https://app.betaflight.com) — предпочтительный способ настройки. В приложении также есть терминал, через который можно работать с CLI.
 
-If you cannot use the latest version of the app to access the FC due to firmware compatibility issues you can still access the FC via the CLI to backup your settings, or you can install an old version of the app.
+Если последнюю версию приложения нельзя использовать для доступа к FC из-за несовместимости прошивки, вы всё равно можете подключиться к FC через CLI, чтобы сохранить резервную копию настроек, либо установить старую версию приложения.
 
-Old versions of the app (formerly the configurator) can be downloaded from the [releases page](https://github.com/betaflight/betaflight-configurator/releases).
+Старые версии приложения (раньше называвшегося configurator) можно скачать со [страницы релизов](https://github.com/betaflight/betaflight-configurator/releases).
 
-See the README file that comes with the release for installation instructions.
+Инструкции по установке см. в README-файле, который идёт с релизом.
 
-## CLI
+## CLI {#cli}
 
-Betaflight can also be configured by a command line interface.
+Betaflight также можно настраивать через командную строку.
 
-See the [CLI section](Cli) of the documentation for more details.
+Подробнее см. в [разделе CLI](Cli) документации.

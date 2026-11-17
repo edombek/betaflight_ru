@@ -1,31 +1,31 @@
-# Safety
+# Безопасность {#safety}
 
-As many can attest, multirotors and RC models in general can be very dangerous, particularly on the test bench. Here are some simple golden rules to save you a trip to the local ER:
+Как подтвердит любой опытный пилот, мультикоптеры и RC-модели в целом бывают очень опасны, особенно на стенде. Вот несколько простых золотых правил, которые сэкономят вам поездку в приёмное отделение:
 
-- **NEVER** arm your model with propellers fitted unless you intend to fly!
-- **Always** remove your propellers if you are setting up for the first time, flashing firmware, or if in any doubt.
+- **НИКОГДА** не армируйте модель с установленными пропеллерами, если не собираетесь лететь!
+- **Всегда** снимайте пропеллеры, если настраиваете аппарат впервые, прошиваете прошивку или если есть хоть какие-то сомнения.
 
-## Before Installing
+## Перед установкой {#before-installing}
 
-Please consult the [Cli](Cli), [Controls](Controls), [Failsafe](/docs/wiki/guides/current/Failsafe) and [Modes](Modes)
-pages for further important information.
+Пожалуйста, обратитесь к страницам [Cli](Cli), [Controls](Controls), [Failsafe](/docs/wiki/guides/current/Failsafe) и [Modes](Modes)
+за важной дополнительной информацией.
 
-You are highly advised to use the Receiver tab in the CleanFlight Configurator, making sure your Rx channel
-values are centered at 1500 (1520 for Futaba RC) with minimum & maximums of 1000 and 2000 (respectively)
-are reached when controls are operated. Failure to configure these ranges properly can create
-problems, such as inability to arm (because you can't reach the endpoints) or immediate activation of
+Настоятельно рекомендуется использовать вкладку Receiver в CleanFlight Configurator и убедиться, что значения каналов Rx
+находятся в центре на 1500 (1520 для аппаратуры Futaba), а при отклонении стиков достигаются
+минимум 1000 и максимум 2000. Неправильная настройка этих диапазонов может вызвать
+проблемы: невозможность армирования (потому что не удаётся достичь крайних значений) или немедленное срабатывание
 [failsafe](/docs/wiki/guides/current/Failsafe).
 
-You may have to adjust your channel endpoints and trims/sub-trims on your RC transmitter to achieve the
-expected range of 1000 to 2000.
+Возможно, придётся подстроить конечные точки каналов, а также триммеры и субтриммеры на аппаратуре, чтобы получить
+нужный диапазон от 1000 до 2000.
 
-The referenced values for each channel have marked impact on the operation of the flight controller and the
-different flight modes.
+Указанные для каждого канала значения существенно влияют на работу полётного контроллера и
+различных режимов полёта.
 
-## Props Spinning When Armed
+## Пропеллеры вращаются при армировании {#props-spinning-when-armed}
 
-With the default configuration, when the controller is armed, the propellers _WILL_ begin spinning at low speed.
-We recommend keeping this setting as it provides a good visual indication the craft is armed.
+При конфигурации по умолчанию, когда контроллер армирован, пропеллеры _БУДУТ_ вращаться на низких оборотах.
+Мы рекомендуем оставить эту настройку: она даёт хорошее визуальное подтверждение того, что аппарат армирован.
 
-If you wish to change this behavior, see the MOTOR_STOP feature in the Configurator and relevant documentation pages.
-Enabling this feature will stop the props from spinning when armed.
+Если вы хотите изменить такое поведение, см. функцию MOTOR_STOP в конфигураторе и соответствующие страницы документации.
+При включении этой функции пропеллеры при армировании вращаться не будут.

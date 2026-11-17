@@ -1,31 +1,31 @@
-# Flying Tips
+# Советы по полётам {#flying-tips}
 
-## Introduction
+## Введение {#introduction}
 
-Here is a central place for the sharing of Betaflight related flying tips or full tutorials, which could be invaluable for newcomers and advanced pilots alike.
+Здесь собраны советы по полётам на Betaflight и полные руководства, которые могут быть очень полезны и новичкам, и опытным пилотам.
 
-## Contents
+## Содержание {#contents}
 
-1. [How To Fly An FPV Multirotor In Acro Mode](#how-to-fly-an-fpv-multirotor-in-acro-mode)
-1. [Making coordinated turns in Acro mode](#making-coordinated-turns-in-acro-mode)
-1. [How to Fly FPV Quads](#how-to-fly-fpv-quads)
+1. [Как летать на FPV-мультикоптере в режиме Acro](#how-to-fly-an-fpv-multirotor-in-acro-mode)
+1. [Координированные развороты в режиме Acro](#making-coordinated-turns-in-acro-mode)
+1. [Как летать на FPV-квадах](#how-to-fly-fpv-quads)
 
 ---
 
-## How To Fly An FPV Multirotor In Acro Mode
+## Как летать на FPV-мультикоптере в режиме Acro {#how-to-fly-an-fpv-multirotor-in-acro-mode}
 
-Joshua Bardwell's excellent series of 27 lessons that use the free FPV Freerider simulator to teach a complete beginner how to fly an FPV multirotor in Acro mode (no autoleveling). A great resource for those wishing to transition from Level/Horizon modes to Acro mode.
+Отличная серия из 27 уроков Джошуа Бардвелла (Joshua Bardwell), в которой на бесплатном симуляторе FPV Freerider полный новичок учится летать на FPV-мультикоптере в режиме Acro (без самовыравнивания). Прекрасный материал для тех, кто хочет перейти с режимов Level/Horizon на Acro.
 
 http://www.youtube.com/playlist?list=PLwoDb7WF6c8kjYXam4m3msvRbkORU41GY
 
-## Making coordinated turns in Acro mode
+## Координированные развороты в режиме Acro {#making-coordinated-turns-in-acro-mode}
 
-In autolevel modes (Angle or Horizon), the flight controller attempts to maintain a fixed angle of pitch or roll which is proportional to the stick deflection. In Acro mode this assistance is not present and the pilot needs to compensate manually. This video explains how this is achieved in flight.
+В режимах самовыравнивания (Angle или Horizon) полётный контроллер старается удерживать заданный угол тангажа или крена пропорционально отклонению стика. В режиме Acro такой помощи нет, и пилоту нужно компенсировать всё вручную. В этом видео объясняется, как это делается в полёте.
 
 http://www.youtube.com/watch?v=-qYXVXiHGFA
 
-## How to Fly FPV Quads
+## Как летать на FPV-квадах {#how-to-fly-fpv-quads}
 
-Jack FPV is new to the hobby, but is learning fast. Follow his series of FPV videos as he teaches us how to fly in the Liftoff simulator and also in real life.
+Jack FPV недавно в хобби, но быстро учится. Смотрите его серию FPV-видео о том, как научиться летать в симуляторе Liftoff и в реальной жизни.
 
 http://www.youtube.com/playlist?list=PLXWuhwtHmw1w9G6j3P1Y2ZLRiiLqmFe2B

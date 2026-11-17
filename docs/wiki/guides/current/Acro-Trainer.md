@@ -1,31 +1,31 @@
-# Acro Trainer
+# Acro Trainer {#acro-trainer}
 
-Adds a new angle limiting mode for pilots who are learning to fly in acro mode. Primarily targeted at new LOS acro pilots, but can be used with FPV as well.
+Добавляет новый режим ограничения угла для пилотов, которые учатся летать в режиме acro. Он рассчитан в первую очередь на новых LOS-пилотов acro, но подходит и для FPV.
 
-The feature is activated with a new mode named "ACRO TRAINER". When the feature is active, the craft will fly in normal acro mode but will limit roll/pitch axes so that they don't exceed the configured angle limit. New pilots can start with a small angle limit and progressively increase as their skills improve.
+Функция включается новым режимом «ACRO TRAINER». Пока функция активна, аппарат летает в обычном режиме acro, но ограничивает оси крена и тангажа так, чтобы они не выходили за заданный предельный угол. Новички могут начать с небольшого ограничения и постепенно увеличивать его по мере роста мастерства.
 
-**The accelerometer must be enabled for the feature to be configured and function.**
+**Чтобы функцию можно было настроить и чтобы она работала, должен быть включён акселерометр.**
 
-Also the feature will only be active while in acro flight and will disable if ANGLE or HORIZON modes are selected.
+Кроме того, функция активна только при полёте в режиме acro и отключается, если выбраны режимы ANGLE или HORIZON.
 
-For most users all they need to do is simply configure the new mode to be active as desired on the "Modes" tab in the configurator and configure the desired angle limit in the cli.
+Большинству пользователей достаточно включить новый режим там, где нужно, на вкладке «Modes» конфигуратора и задать желаемый предельный угол в CLI.
 
-Configuration parameters:
+Параметры конфигурации:
 
-`acro_trainer_angle_limit`: (range 10-80) Angle limit in degrees.
+`acro_trainer_angle_limit`: (диапазон 10–80) Предельный угол в градусах.
 
-`acro_trainer_lookahead_ms`: (range 10-200) Time in milliseconds that the logic will "look ahead" to help minimize overshoot and bounce-back if the limit is approached at high gyro rates. The default value of 50 should be good for most users. For low powered or unresponsive craft (micros or brushed) it may be helpful to increase this setting if you're seeing substantial overshoot.
+`acro_trainer_lookahead_ms`: (диапазон 10–200) Время в миллисекундах, на которое логика «смотрит вперёд», чтобы уменьшить перерегулирование и отскок, если к пределу приближаются на высоких угловых скоростях гироскопа. Значение по умолчанию 50 подойдёт большинству пользователей. Для маломощных или вяло реагирующих аппаратов (микро- и щёточные) может помочь увеличить этот параметр, если заметно перерегулирование.
 
-`acro_trainer_debug_axis`: (ROLL, PITCH) The axis that will log information if debugging is active.
+`acro_trainer_debug_axis`: (ROLL, PITCH) Ось, данные по которой будут записываться в лог, если включена отладка.
 
-`acro_trainer_gain`: (range 25-255) The angle limiting strength. Higher numbers can reduce overshoot, but can also lead to oscillation around the angle limit. The default value of 75 seems to work well for most situations.
+`acro_trainer_gain`: (диапазон 25–255) Сила ограничения угла. Большие значения могут уменьшить перерегулирование, но также способны вызвать колебания вокруг предельного угла. Значение по умолчанию 75 хорошо работает в большинстве ситуаций.
 
-To enable debugging:
+Чтобы включить отладку:
 `set debug_mode = ACRO_TRAINER`
 
-- debug(0) - Current angle
-- debug(1) - The internal logic state
-- debug(2) - Modified setpoint
-- debug(3) - Projected angle based gyro rate and look-ahead period
+- debug(0) — текущий угол
+- debug(1) — внутреннее состояние логики
+- debug(2) — изменённая уставка
+- debug(3) — прогнозируемый угол по угловой скорости гироскопа и периоду упреждения
 
-Note that there are no changes to the functioning or calculations in the PID controller. This feature simply intercepts the pilot input on the roll and pitch axes and adjusts to prevent exceeding the configured angle limit.
+Учтите, что в работе и вычислениях ПИД-регулятора ничего не меняется. Эта функция просто перехватывает ввод пилота по осям крена и тангажа и корректирует его, чтобы не превысить заданный предельный угол.

@@ -1,11 +1,11 @@
-# Presets Quick Start for Authors
+# Быстрый старт по пресетам для авторов {#presets-quick-start-for-authors}
 
-This is a step-by-step guide on how to create your first preset, verify, and submit it for approval.
+Это пошаговое руководство о том, как создать первый пресет, проверить его и отправить на утверждение.
 
-You will need:
+Понадобится:
 
-1. Github Account and basic Github understanding
-2. Installed [Git](https://git-scm.com/downloads) and/or [GitHub Desktop](https://desktop.github.com/)
-3. Installed [node.js](https://nodejs.org/en/download/)
+1. Аккаунт Github и базовое понимание Github
+2. Установленный [Git](https://git-scm.com/downloads) и/или [GitHub Desktop](https://desktop.github.com/)
+3. Установленный [node.js](https://nodejs.org/en/download/)
 
 ....

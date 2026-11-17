@@ -1,10 +1,10 @@
-# Buzzer Mute Mode
+# Режим отключения зуммера {#buzzer-mute-mode}
 
-With Beeper Mute Mode you can silence the buzzer as long it's not needed.
+С режимом Beeper Mute можно заглушить зуммер, пока он не нужен.
 
-Setup a switch to activate beeper and deactivate beeper mute mode. We can do that in the "Modes" tab of the Configurator.
+Настройте тумблер так, чтобы он включал пищалку и выключал режим отключения зуммера. Это делается на вкладке «Modes» конфигуратора.
 
-Eg.:
+Например:
 
 ```
    AUX5 < 1500 -> 'Beeper mute' is active, 'Beeper' is inactive.

@@ -1,10 +1,10 @@
-# Running with Reversed Motors
+# Полёт с реверсивными моторами {#running-with-reversed-motors}
 
-### Spinning outwards at the front and back
+### Вращение наружу спереди и сзади {#spinning-outwards-at-the-front-and-back}
 
-This page is primarily for myself since I always forget which command it is.
+Эта страница в первую очередь для меня самого, потому что я постоянно забываю, какая это команда.
 
-Reversed motors would be spinning outwards (contrary to the standard inwards), that is the front left spins counterclockwise, front right clockwise:
+Реверсивные моторы вращаются наружу (в отличие от стандартного вращения внутрь), то есть передний левый крутится против часовой стрелки, передний правый — по часовой:
 
       ^    ^
      4|    |2
@@ -13,12 +13,12 @@ Reversed motors would be spinning outwards (contrary to the standard inwards), t
     ^  /   \ ^
     |3      1|
 
-To make betaflight understand this change, the command given is (as of betaflight 3.2):
+Чтобы Betaflight понял это изменение, используется команда (начиная с Betaflight 3.2):
 
     set YAW_MOTORS_REVERSED=ON
 
-For older betaflight:
+Для старых версий Betaflight:
 
     set YAW_MOTOR_DIRECTION=-1
 
-Note - setting these values _will not make the motors spin the other direction_. It simply tells betaflight that the motors are reversed so it can control the yaw accordingly. Motor direction has to either be changed in blheli or by swapping motor wires.
+Примечание: эти значения _не заставят моторы крутиться в другую сторону_. Они лишь сообщают Betaflight, что моторы реверсивные, чтобы он правильно управлял рысканием. Направление вращения моторов нужно менять в BLHeli или перепайкой проводов моторов.

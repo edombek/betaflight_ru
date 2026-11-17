@@ -15,7 +15,7 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | Фаза | Каталог                                                             |  Файлов |  Строк |                   Батчей (план) | Статус   |
 | ---- | ------------------------------------------------------------------- | ------: | -----: | ------------------------------: | -------- |
 | 2    | `docs/wiki/getting-started` + `docs/wiki/app`                       |      32 |  3 373 |                             3–4 | готово   |
-| 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | ожидает  |
+| 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | в работе |
 | 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | ожидает  |
 | 5    | `docs/wiki/boards`                                                  |     151 | 13 180 |                             ~12 | ожидает  |
 | 6    | `docs/development`                                                  |      56 | 12 733 |                             ~10 | ожидает  |

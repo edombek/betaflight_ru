@@ -1,23 +1,23 @@
-# Paralyze For Team Races
+# Paralyze для командных гонок {#paralyze-for-team-races}
 
-During team relay races it's unsafe to retrieve crashed quads because the course is continuously hot. In order to safely fly a backup quad with the primary quad crashed in the field (but powered up) it's necessary to:
+На командных эстафетных гонках забирать упавшие квады небезопасно, потому что трасса постоянно «горячая». Чтобы безопасно летать на запасном кваде, когда основной квад упал на поле (но остаётся включённым), нужно:
 
-- Disable arming, so that the crashed quad doesn't unintentionally arm when taking off with the backup. This is specifically a problem when a transmitter can send signals to all powered up receivers (like FrSky ACCST D8/D16 and others)
-- and change the VTX to an unused (graveyard) channel with low power output so it doesn't interfere with the backup quad.
+- запретить армирование, чтобы упавший квад случайно не взвёлся при взлёте запасного. Это особенно проблематично, когда аппаратура может передавать сигналы всем включённым приёмникам (например, FrSky ACCST D8/D16 и другие)
+- и перевести VTX на неиспользуемый («кладбищенский») канал с малой мощностью, чтобы он не мешал запасному кваду.
 
-Betaflight 3.5 introduced a new mode called paralyze which disables arming. It can only be invoked while the quad isn't armed. Paralyze is a sticky mode, so once it's active, the FC has to be power cycled.
+В Betaflight 3.5 появился новый режим paralyze, который запрещает армирование. Его можно включить, только пока квад не взведён. Paralyze — «липкий» режим: после активации FC нужно перезапустить питанием.
 
-In order to invoke it, the mode needs to be in a disengaged state at least once, so that forgetting to flip the switch back after crashing doesn't immediately invoke paralyze on the backup quad.
+Чтобы включить его, режим должен хотя бы один раз побывать в выключенном состоянии — тогда забытый тумблер после падения не включит paralyze сразу на запасном кваде.
 
-Paralyze itself only takes care of preventing arming. To also put the VTX into pit mode and keep it there, you can link it to Paralyze in the CLI:
+Сам Paralize только предотвращает армирование. Чтобы также перевести VTX в pit mode и оставить его там, можно связать его с Paralyze в CLI:
 
 ```
 aux 2 39 2 1700 2100 0 45
 ```
 
-The aux channel (2 in this case) and the range (1700-2100 here) doesn't matter as 45 at the end of the command means mode 39 (VTX Pit mode) is linked to 45 (Paralyze). Whenever 45 is active, 39 is activated as well and therefore sticky like Paralyze.
+AUX-канал (в данном случае 2) и диапазон (здесь 1700–2100) значения не имеют: 45 в конце команды означает, что режим 39 (VTX Pit mode) связан с 45 (Paralyze). Когда активен 45, активируется и 39, а значит, он тоже становится «липким», как Paralyze.
 
-Make sure that VTX Pit mode is set up correctly by specifying a pit mode frequency in CLI:
+Убедитесь, что VTX Pit mode настроен правильно, задав частоту pit mode в CLI:
 
 ```
 set vtx_pit_mode_freq = 5917

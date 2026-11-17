@@ -1,31 +1,31 @@
-# DFU Hijacking
+# Перехват DFU {#dfu-hijacking}
 
-## Introduction
+## Введение {#introduction}
 
-If your board is not going into DFU mode
+Если ваша плата не переходит в режим DFU,
 
-- even if you are 120% sure that you have a right set of drivers installed for flashing and a healthy set of computer hardwares including USB cable, or
-- even if you can flash other boards with the host computer environment, or
-- the board goes into DFU intermittently under some special conditions,
+- даже если вы на 120 % уверены, что для прошивки установлены правильные драйверы и всё в порядке с компьютером, включая USB-кабель, или
+- даже если с тем же компьютером другие платы прошиваются, или
+- плата переходит в DFU нестабильно при некоторых особых условиях,
 
-then this page may explain why and provide you with a work around.
+то эта страница может объяснить причину и предложить обходной путь.
 
-## What is DFU Hijacking?
+## Что такое перехват DFU? {#what-is-dfu-hijacking}
 
-STM32 family of MCUs, when in boot loader mode, look for input from several different peripherals, including USB VCP and UARTs. If there is a chatty device connected a UART and sends something looks valid, then the boot loader _**focus**_ es on the UART port and try to load a firmware from the UART port. In other words, the chatty device _**hijack**_ s the boot loader.
+Семейство MCU STM32 в режиме загрузчика слушает входные данные от нескольких разных периферийных устройств, включая USB VCP и UART. Если к UART подключено «болтливое» устройство и оно отправляет что-то похожее на корректные данные, загрузчик _**переключается**_ на UART-порт и пытается загрузить прошивку с него. Иными словами, болтливое устройство _**перехватывает**_ загрузчик.
 
-## Possible Workarounds
+## Возможные обходные пути {#possible-workarounds}
 
-Workarounds against DFU hijacking by chatty devices are as follow.
+Обходные пути против перехвата DFU болтливыми устройствами:
 
-1. Shut the chatty device up by powering them down or physically disconnecting while flashing. Using a power supply pad not powered when only USB is connected is an alternative way of doing this.
+1. Заставьте болтливое устройство замолчать: обесточьте его или физически отключите на время прошивки. Альтернатива — подать питание через контактную площадку, которая не питается при подключении только по USB.
 
-2. Many receivers does not send valid output until they are first bound (connected) to a transmitter after power cycle. Turning off your transmitter before powering up such receiver prevents the hijacking in this case.
+2. Многие приёмники не выдают корректных данных, пока их после включения питания впервые не привяжут (не соединят) с передатчиком. Если выключить передатчик перед подачей питания на такой приёмник, перехвата в этом случае удаётся избежать.
 
-3. Use half-duplex protocol and use TX pin to connect the chatty devices. Since the boot loader does not turn on half-duplex and only listens to RX pin, something received on TX pin does not induce the hijacking.
+3. Используйте полудуплексный протокол и подключайте болтливые устройства к пину TX. Загрузчик не включает полудуплекс и слушает только пин RX, поэтому данные, пришедшие на пин TX, перехвата не вызывают.
 
-4. Avoid connecting chatty devices to boot loader sensitive UART ports. The boot loader sensitive UART ports on F4 are PA10, PB11 and PC11. For CLRACINGF4 (and JBF4), UART1 (PA10) and UART3 (PB11) falls into this category. Well designed FCs avoids assigning default receiver port the boot loader sensitive pins.
+4. Не подключайте болтливые устройства к UART-портам, чувствительным для загрузчика. На F4 это порты PA10, PB11 и PC11. Для CLRACINGF4 (и JBF4) в эту категорию попадают UART1 (PA10) и UART3 (PB11). Хорошо спроектированные FC не назначают порт приёмника по умолчанию на чувствительные для загрузчика пины.
 
-### Note:
+### Примечание {#note}
 
-If none of the above solves the problem you need to look at your [udev](https://opensource.com/article/18/11/udev) rules.
+Если ничего из перечисленного не помогает, нужно проверить правила [udev](https://opensource.com/article/18/11/udev).

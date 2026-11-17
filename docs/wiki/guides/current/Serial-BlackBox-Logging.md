@@ -1,15 +1,15 @@
-# Serial Blackbox Logging
+# Последовательное логирование чёрного ящика {#serial-blackbox-logging}
 
-## OpenLog is not a suitable serial blackbox logging device for Betaflight 4.0 and beyond
+## OpenLog не подходит как устройство последовательного логирования чёрного ящика для Betaflight 4.0 и новее {#openlog-is-not-a-suitable-serial-blackbox-logging-device-for-betaflight-40-and-beyond}
 
-As a result of never ending demands for different log items for better and more diverse flight characteristics analysis, output bandwidth requirement for serial blackbox output finally exceeded 230.4Kbps which is the fastest supported by **_OpenLog_**.
+Из-за бесконечных запросов на новые элементы логов для более качественного и разнообразного анализа лётных характеристик требования к пропускной способности последовательного вывода чёрного ящика в итоге превысили 230,4 Кбит/с — максимум, который поддерживает **_OpenLog_**.
 
-For 4.0 and beyond, serial blackbox users must use logging devices with faster communication speed such as _**OpenLager**_ instead, and configure baudrate at 1.5Mbps at least for stable recording.
+Для 4.0 и новее пользователям последовательного чёрного ящика нужно использовать устройства логирования с более высокой скоростью связи, например _**OpenLager**_, и задавать скорость передачи не менее 1,5 Мбит/с для стабильной записи.
 
-See https://github.com/betaflight/betaflight/issues/9043#issuecomment-544333986 for bandwidth requirement for varying logging rates.
+Требования к пропускной способности при разных частотах логирования см. на https://github.com/betaflight/betaflight/issues/9043#issuecomment-544333986.
 
-### Additional info from the future (Betaflight 4.3):
+### Дополнительная информация из будущего (Betaflight 4.3): {#additional-info-from-the-future-betaflight-43}
 
-We can now [disable blackbox headers](https://github.com/betaflight/betaflight/pull/9726) to save logging overhead. This can make OpenLog work again because it doesn't need to handle as much data. We have presets to disable blackbox headers (see the [blackbox_disable](https://github.com/betaflight/firmware-presets/blob/master/presets/4.3/other/blackbox_disable.txt) preset).
+Теперь можно [отключить заголовки чёрного ящика](https://github.com/betaflight/betaflight/pull/9726), чтобы снизить накладные расходы на логирование. Это может снова заставить OpenLog работать, потому что ему не придётся обрабатывать столько данных. У нас есть пресеты для отключения заголовков чёрного ящика (см. пресет [blackbox_disable](https://github.com/betaflight/firmware-presets/blob/master/presets/4.3/other/blackbox_disable.txt)).
 
-Try it and see if slower loggers will work again with less data to log!
+Попробуйте и посмотрите, заработают ли снова медленные логгеры при меньшем объёме данных!
