@@ -1,56 +1,56 @@
-# Transponder
+# Транспондер {#transponder}
 
-Betaflight supports the generation of race transponder signals on compatible targets.
+Betaflight поддерживает генерацию сигналов гоночного транспондера на совместимых target.
 
-IR LED connections is target specific. Please consult the reference manual for your FC.
+Подключение ИК-светодиода зависит от конкретного target. Обратитесь к справочному руководству для своего FC.
 
-Betaflight supports multiple transponder protocol providers.
+Betaflight поддерживает несколько поставщиков протоколов транспондера.
 
-## iLap Provider
+## Провайдер iLap {#ilap-provider}
 
-### Links:
+### Ссылки: {#links}
 
-Website: http://www.rclapcounter.com/
-Contact: cs@rclapcounter.com
+Сайт: http://www.rclapcounter.com/
+Контакт: cs@rclapcounter.com
 
-### Description:
+### Описание: {#description}
 
-iLap is a commercial system that uses 6 byte transponder codes and a 460kHz carrier.
+iLap — коммерческая система, использующая 6-байтовые коды транспондера и несущую 460 кГц.
 
-Transponder codes are entered in the Betaflight App > Transponder tab as 12 hex digits.
+Коды транспондера вводятся в Betaflight App > вкладка Transponder как 12 шестнадцатеричных цифр.
 
-Codes are theoretically unique. Codes are obtained for iLap or come with some flight controllers.
+Коды теоретически уникальны. Коды получают для iLap или они поставляются с некоторыми полётными контроллерами.
 
-![Provider iLap](Screenshots/Provider%20iLap.png)
+![Провайдер iLap](Screenshots/Provider%20iLap.png)
 
-## ArcTimer Provider
+## Провайдер ArcTimer {#arctimer-provider}
 
-### Links:
+### Ссылки: {#links-1}
 
-[Web](http://www.arcitimer.com)
-contact: info@arcitimer.com
+[Сайт](http://www.arcitimer.com)
+контакт: info@arcitimer.com
 
-### Description:
+### Описание: {#description-1}
 
-Arctimer is a commercial system that uses 9 byte transponder codes and a 42kHz carrier.
+Arctimer — коммерческая система, использующая 9-байтовые коды транспондера и несущую 42 кГц.
 
-There are only 9 unique Arctimer codes. Codes are picked from a list on Betaflight App > Transponder tab.
+Всего существует 9 уникальных кодов Arctimer. Коды выбираются из списка в Betaflight App > вкладка Transponder.
 
-![Provider ArcTimer](Screenshots/Provider%20ArcTimer.png)
+![Провайдер ArcTimer](Screenshots/Provider%20ArcTimer.png)
 
-## EasyRaceLapTimer (ERLT) Provider
+## Провайдер EasyRaceLapTimer (ERLT) {#easyracelaptimer-erlt-provider}
 
-### Links:
+### Ссылки: {#links-2}
 
-[Web](http://www.easyracelaptimer.com/)
+[Сайт](http://www.easyracelaptimer.com/)
 [Facebook](https://www.facebook.com/groups/1015588161838713/)
 [RCGroups](https://www.rcgroups.com/forums/showthread.php?2538917-EasyRaceLapTimer-open-source-and-open-hardware-FPV-racing-lap-time-tracking-system)
 [GitHub](https://github.com/polyvision/EasyRaceLapTimer)
 
-### Description
+### Описание {#description-2}
 
-EasyRaceLapTimer is a open source system that uses 6bit transponder codes and a 38kHz carrier.
+EasyRaceLapTimer — система с открытым исходным кодом, использующая 6-битные коды транспондера и несущую 38 кГц.
 
-There are 64 unique ERLT codes. Codes are picked from a list on the Betaflight App > Transponder tab.
+Существует 64 уникальных кода ERLT. Коды выбираются из списка в Betaflight App > вкладка Transponder.
 
-![Provider ELRT](Screenshots/Provider%20ERLT.png)
+![Провайдер ELRT](Screenshots/Provider%20ERLT.png)

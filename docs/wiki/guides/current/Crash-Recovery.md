@@ -1,35 +1,35 @@
-# Crash Recovery
+# Восстановление после краша {#crash-recovery}
 
-When a crash is detected, the flight controller will attempt to recover the craft to a level attitude, then give the control back.
+При обнаружении краша полётный контроллер пытается выровнять аппарат, а затем возвращает управление.
 
 :::note
-This feature is disabled by default.
-It can only be enabled and configured via the CLI.
+Эта функция отключена по умолчанию.
+Включить и настроить её можно только через CLI.
 :::
 
-## Configuration
+## Конфигурация {#configuration}
 
-List of parameters for configuring the crash recovery feature:
+Список параметров для настройки функции восстановления после краша:
 
-| Parameter                  | Description                                                                                                                                          | Allowed Values                | Default |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------- |
-| `crash_recovery`           | Enable or disable the crash recovery feature.                                                                                                        | `OFF`, `ON`, `BEEP`, `DISARM` | `OFF`   |
-| `crash_dthreshold`         | Sensitivity threshold based on D-term values. Higher is less likely to activate crash recovery.                                                      | `10` to `2000`                | `50`    |
-| `crash_gthreshold`         | Sensitivity threshold based on gyro readings. Higher is less likely to activate crash recovery.                                                      | `100` to `2000`               | `400`   |
-| `crash_setpoint_threshold` | Activation threshold based on stick position. Setpoint must be under this value to trigger crash recovery (in deg/sec commanded).                    | `50` to `2000`                | `350`   |
-| `crash_recovery_angle `    | Defines the angle to which the craft will try to recover.                                                                                            | `5` to `30`                   | `10`    |
-| `crash_recovery_rate`      | How aggressively the craft attempts to recover. Higher values mean faster recovery but can lead to oscillations if set too high.                     | `50` to `255`                 | `100`   |
-| `crash_limit_yaw`          | Limits the yaw rate during recovery to prevent yaw spins. If during crash recovery the yaw rate exceeds this value, crash recovery will be cancelled | `0` to `1000`                 | `200`   |
-| `crash_time`               | Maximum duration in milliseconds for which recovery attempts will be made.                                                                           | `100` to `5000`               | `500`   |
-| `crash_delay`              | Time in milliseconds to wait before starting recovery.                                                                                               | `0` to `500`                  | `0`     |
+| Параметр                   | Описание                                                                                                                                                                           | Допустимые значения           | По умолчанию |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------ |
+| `crash_recovery`           | Включение и выключение функции восстановления после краша.                                                                                                                         | `OFF`, `ON`, `BEEP`, `DISARM` | `OFF`        |
+| `crash_dthreshold`         | Порог чувствительности по значениям D-составляющей. Чем выше, тем реже срабатывает восстановление после краша.                                                                     | `10`–`2000`                   | `50`         |
+| `crash_gthreshold`         | Порог чувствительности по показаниям гироскопа. Чем выше, тем реже срабатывает восстановление после краша.                                                                         | `100`–`2000`                  | `400`        |
+| `crash_setpoint_threshold` | Порог срабатывания по положению стиков. Уставка должна быть ниже этого значения, чтобы сработало восстановление после краша (в град/с).                                            | `50`–`2000`                   | `350`        |
+| `crash_recovery_angle `    | Задаёт угол, к которому аппарат будет пытаться вернуться.                                                                                                                          | `5`–`30`                      | `10`         |
+| `crash_recovery_rate`      | Насколько активно аппарат пытается выровняться. Большие значения дают более быстрое восстановление, но при слишком большом значении возможны колебания.                            | `50`–`255`                    | `100`        |
+| `crash_limit_yaw`          | Ограничивает скорость рыскания при восстановлении, чтобы не было вращения по рысканию. Если при восстановлении скорость рыскания превышает это значение, восстановление отменяется | `0`–`1000`                    | `200`        |
+| `crash_time`               | Максимальная длительность попыток восстановления в миллисекундах.                                                                                                                  | `100`–`5000`                  | `500`        |
+| `crash_delay`              | Время ожидания в миллисекундах перед началом восстановления.                                                                                                                       | `0`–`500`                     | `0`          |
 
-## Crash Recovery Modes
+## Режимы восстановления после краша {#crash-recovery-modes}
 
-- `OFF`: Do not use crash recovery
-- `ON`: Upon detecting a crash, level the craft and give back control
-- `BEEP`: Upon detecting a crash, beep the external beeper, do not affect the craft's flying. Useful for testing
-- `DISARM`: Upon detecting a crash, disarm the craft.
+- `OFF`: не использовать восстановление после краша
+- `ON`: при обнаружении краша выровнять аппарат и вернуть управление
+- `BEEP`: при обнаружении краша пищать внешним зуммером, не влияя на полёт аппарата. Полезно для тестирования
+- `DISARM`: при обнаружении краша дизармить аппарат.
 
 :::warning
-This feature is designed for whoops and smaller craft. Please test it carefully on big and open-propped quads.
+Эта функция рассчитана на whoop и небольшие аппараты. Тщательно проверяйте её на крупных квадах с открытыми пропеллерами.
 :::

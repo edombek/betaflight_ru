@@ -1,42 +1,42 @@
-# Gyro Offset Yaw
+# Смещение гироскопа по рысканию (Gyro Offset Yaw) {#gyro-offset-yaw}
 
-## Introduction
+## Введение {#introduction}
 
-This parameter allows to manually compensate YAW gyro drift over time.
+Этот параметр позволяет вручную компенсировать дрейф гироскопа по рысканию со временем.
 
-## Audience
+## Для кого {#audience}
 
-This parameter is intended for LOS flyers who use the HEADFREE feature of betaflight.  
- It reduces the usage of on sight realignment HEADADJ  
- from 3-6 times to 0-1 during a flight.
+Параметр предназначен для LOS-пилотов, которые используют в Betaflight функцию HEADFREE.
+Он сокращает использование HEADADJ для выравнивания «на глаз»
+с 3–6 раз до 0–1 за полёт.
 
-## Warnings
+## Предупреждения {#warnings}
 
-Users with exotic board alignment configurations !!! this feature may not work as intended for your purpose !!!  
-The gyro drift depends on many factors, so the results of manual calibration have a big variance
+Пользователям с экзотической ориентацией платы !!! эта функция может работать не так, как вам нужно !!!
+Дрейф гироскопа зависит от многих факторов, поэтому результаты ручной калибровки сильно различаются.
 
-Factors:
+Факторы:
 
-- gyro (mpu6000 ICM260X ...)
-- sampling rate
-- temperature
+- гироскоп (MPU6000, ICM260X ...)
+- частота дискретизации
+- температура
 - LiPo (3S ... 5S)
-- Flight style
-- Flight time
-- and many more ...
+- стиль полёта
+- время полёта
+- и многое другое ...
 
-## Setup
+## Настройка {#setup}
 
-The basic setup can be done on the bench without LiPo, USB powered  
-power on, do not move the quad for 10 minutes  
-on CW drift 70° --> gyro_offset_yaw = 70  
-on CCW drift 70° --> gyro_offset_yaw = -70  
-This is only a coarse adjustment.
+Базовую настройку можно сделать на стенде без LiPo, от питания по USB
+включите питание и не трогайте квад 10 минут
+при дрейфе по часовой стрелке на 70° — gyro_offset_yaw = 70
+при дрейфе против часовой стрелки на 70° — gyro_offset_yaw = -70
+Это только грубая подстройка.
 
-Fine tuning requires real flights and some fingertip.  
-Basically you have to measure the drift at the end of the flight,  
-and modify the parameter accordingly.
+Точная настройка требует реальных полётов и некоторого чутья.
+По сути нужно измерить дрейф в конце полёта
+и соответствующим образом изменить параметр.
 
-## Wishes
+## Пожелания {#wishes}
 
-Happy flight !
+Счастливого полёта!

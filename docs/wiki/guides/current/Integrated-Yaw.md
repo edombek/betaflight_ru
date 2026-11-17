@@ -1,20 +1,20 @@
-# Integrated Yaw
+# Integrated Yaw {#integrated-yaw}
 
-## Overview
+## Обзор {#overview}
 
-Integrated Yaw is a feature which corrects a fundamental issue with quad control: while the pitch and roll axis are controlled by the thrust differentials the props generate yaw is different. Yaw gyro changes happen primarily due to inertia when the RPM of the motors change. A constant acceleration of yaw requires a constant rate of increase/decrease in the RPM of the yaw motor pairs.
+Integrated Yaw — функция, исправляющая фундаментальную проблему управления квадом: крен и тангаж управляются разностью тяги пропеллеров, а рыскание работает иначе. Изменения гироскопа по рысканию происходят в основном за счёт инерции при изменении оборотов моторов. Постоянное ускорение по рысканию требует постоянной скорости роста или снижения оборотов пар моторов, отвечающих за рыскание.
 
-This means that on Yaw I has the effect of P and P the effect of D. FF is a control element that adds impetus based on the acceleration in setpoint rate.
+Это значит, что по рысканию I действует как P, а P — как D. FF — элемент управления, добавляющий импульс на основе ускорения уставки.
 
-This results in several issues on yaw. Typically yaw will react very fast initially, then fall back and catch up again over time.
+Из-за этого по рысканию возникает несколько проблем. Обычно рыскание сначала реагирует очень быстро, затем «проваливается» и со временем снова догоняет.
 
-Integrated Yaw fixes this by integrating the output of the yaw pid before applying them to the mixer. This normalizes the way the pids work. You can now tune as any other axis. It requires use of absolute control since no I is needed with Integrated Yaw.
+Integrated Yaw исправляет это, интегрируя выход ПИД по рысканию перед передачей в миксер. Так работа ПИД нормализуется, и рыскание можно настраивать как любую другую ось. Требуется использовать absolute control, поскольку при Integrated Yaw I не нужен.
 
-## Setup
+## Настройка {#setup}
 
-From Betaflight 4.1.0 / Betaflight App 10.6.0 onwards, Integrated Yaw can be enabled in the App, in the **PID Tuning** tab.
+Начиная с Betaflight 4.1.0 / Betaflight App 10.6.0 Integrated Yaw можно включить в приложении на вкладке **PID Tuning**.
 
-As a fallback, these are the CLI commands to enable it:
+Как запасной вариант, вот команды CLI для его включения:
 
 ```
 set use_integrated_yaw=on
@@ -26,9 +26,9 @@ set i_yaw=0
 set f_yaw=60
 ```
 
-The yaw pids serve as starting point and might need adjustment. Make sure I is low or zero since significant I leads to strong oscillations. Pitch and roll might require slight retuning - primarily reducing I a bit since absolute control acts similar to a second I term.
+Значения ПИД по рысканию — отправная точка, их может потребоваться подстроить. Убедитесь, что I мал или равен нулю, так как заметный I вызывает сильные колебания. Крен и тангаж, возможно, придётся немного перенастроить — в первую очередь чуть уменьшить I, поскольку absolute control действует похоже на второй член I.
 
-**Note:** If `i_yaw` is not set to `0`, then the following additional command is needed:
+**Примечание:** если `i_yaw` не задан равным `0`, нужна ещё одна команда:
 
 ```
 set iterm_relax=RPY

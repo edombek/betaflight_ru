@@ -1,60 +1,60 @@
-# Rate Calculator
+# Калькулятор рейтов {#rate-calculator}
 
-Betaflight supports different rates models. A rate model is the mathematics used to transform the stick position to a turn rate in deg/s. Three parameters, RCRate, Rate, and Expo, determine the curve of the rate model.
+Betaflight поддерживает разные модели рейтов. Модель рейтов — это математика, преобразующая положение стика в скорость вращения в град/с. Три параметра — RCRate, Rate и Expo — определяют кривую модели рейтов.
 
-Typically the maths makes the sticks less sensitive in the center and more sensitive further out.
+Обычно благодаря этой математике стики менее чувствительны в центре и более чувствительны к краям.
 
-The pilot can adjust their Rates to suit their flying style. Typically:
+Пилот может подстроить рейты под свой стиль полёта. Обычно:
 
-- racers prefer a more linear curve with a maximum turn rate of around 550-650 deg/s
-- freestyle typically uses a combination of a soft center region with high maximum turn rates (850-1200 deg/s)
-- cinematic flying will be smoother with a flatter center region.
+- гонщики предпочитают более линейную кривую с максимальной скоростью вращения около 550–650 град/с
+- фристайл обычно использует сочетание мягкой центральной зоны с высокой максимальной скоростью вращения (850–1200 град/с)
+- кинематографичный полёт будет плавнее при более плоской центральной зоне.
 
-It takes time to get accustomed to a change in rates. Don't rush.
+К изменению рейтов нужно привыкнуть. Не спешите.
 
-Betaflight supports Actual, Quick, Betaflight, Raceflight and Kiss models.
+Betaflight поддерживает модели Actual, Quick, Betaflight, Raceflight и Kiss.
 
-[Metamarc's rate converter](https://rates.metamarc.com) is probably the best converter and visualiser, supporting all the Rates models currently available in Betaflight.
+[Конвертер рейтов Metamarc](https://rates.metamarc.com), пожалуй, лучший конвертер и визуализатор, поддерживающий все модели рейтов, доступные сейчас в Betaflight.
 
-## Actual Rates
+## Actual Rates {#actual-rates}
 
-"Actual" rates, by @ctzsnooze, were introduced in 4.2 and became Betaflight's default in 4.3. The older "Betaflight" rates model is still supported, with . In Actual rates, the center sensitivity and maximum rate can be directly entered in deg/s. The expo setting shifts the kink point of the curve, without affecting center or max rates. Each parameter is completely independent of the other.
+Рейты «Actual» от @ctzsnooze появились в 4.2 и стали умолчанием Betaflight в 4.3. Старая модель «Betaflight» по-прежнему поддерживается. В Actual чувствительность в центре и максимальную скорость вращения можно задавать напрямую в град/с. Параметр expo сдвигает точку излома кривой, не влияя на чувствительность в центре и максимальную скорость. Каждый параметр полностью независим от других.
 
-To compare Actual with Betaflight rates, there are charting solutions by:
+Чтобы сравнить Actual с рейтами Betaflight, есть решения для построения графиков от:
 
-- [metamarc.com](https://rates.metamarc.com) - probably the best
-- [ctzsnooze on Desmos](https://www.desmos.com/calculator/r5pkxlxhtb) (has all the maths, difficult to use)
-- [fpvrates converter](https://fpvrates.com/en/guides/convert-betaflight-rates/#converter) (Betaflight to Actual, keeps center and max rate, shows the largest curve deviation)
-- [kmitchel ](https://kmitchel.github.io/) (seems to be broken).
+- [metamarc.com](https://rates.metamarc.com) — пожалуй, лучшее
+- [ctzsnooze на Desmos](https://www.desmos.com/calculator/r5pkxlxhtb) (вся математика, но пользоваться сложно)
+- [конвертер fpvrates](https://fpvrates.com/en/guides/convert-betaflight-rates/#converter) (Betaflight в Actual, сохраняет чувствительность в центре и максимальную скорость, показывает наибольшее отклонение кривой)
+- [kmitchel ](https://kmitchel.github.io/) (похоже, не работает).
 
-For more information about Actual rates, see:
+Подробнее о рейтах Actual см.:
 
-- [4.2 Tuning notes](/docs/wiki/tuning/4-2-Tuning-Notes#new-rates-modes)
+- [Заметки по настройке 4.2](/docs/wiki/tuning/4-2-Tuning-Notes#new-rates-modes)
 - [Github PR 9495](https://github.com/betaflight/betaflight/pull/9495)
 - [Github PR 9506](https://github.com/betaflight/betaflight/pull/9506)
 
-## Quick Rates
+## Quick Rates {#quick-rates}
 
-Quick rates, by @illusionfpv, allows the user to set center sensitivity as an independent value, and the Expo and Rate values interact with each other to determine the nature of the expo curve and the maximum turn rate.
+Quick rates от @illusionfpv позволяют задать чувствительность в центре как независимое значение, а значения Expo и Rate взаимодействуют друг с другом, определяя характер кривой экспоненты и максимальную скорость вращения.
 
-To convert between Betaflight and Quick Rates:
+Чтобы конвертировать между Betaflight и Quick Rates:
 
 - [illusionfpv.github.io](https://illusionfpv.github.io/)
 
-## Betaflight, Kiss and Raceflight
+## Betaflight, Kiss и Raceflight {#betaflight-kiss-and-raceflight}
 
-The maximum rate and center sensitivity of Betaflight, Kiss and Raceflight rates models are altered by changing any of the three values in the model.
+Максимальная скорость вращения и чувствительность в центре в моделях Betaflight, Kiss и Raceflight меняются при изменении любого из трёх значений модели.
 
-To view how these rates systems differ between each other, and to visualise the resulting center sensitivity and max rate, try one of these visualisers:
+Чтобы увидеть, чем эти системы рейтов отличаются друг от друга, и визуализировать получаемые чувствительность в центре и максимальную скорость, попробуйте один из этих визуализаторов:
 
-- [metamarc.com](https://rates.metamarc.com) (ok, mentioned again, but it is the best)
-- RotorPirates [RaceFlight/Betaflight/KISS rate viewer](https://apocolipse.github.io/RotorPirates/) (converter is not working)
-- [erikspen's betaflight curve and rate viewer](https://erikspen.github.io/betaflightratestuner)
+- [metamarc.com](https://rates.metamarc.com) (да, уже упоминал, но это лучшее)
+- [просмотр рейтов RaceFlight/Betaflight/KISS](https://apocolipse.github.io/RotorPirates/) от RotorPirates (конвертер не работает)
+- [просмотр кривой и рейтов Betaflight](https://erikspen.github.io/betaflightratestuner) от erikspen
 
-## FlightOne
+## FlightOne {#flightone}
 
-- [FlightOne to Betaflight, numerical rate converter](https://flightone.com/rates/)
+- [FlightOne в Betaflight, численный конвертер рейтов](https://flightone.com/rates/)
 
-## Rates listings
+## Списки рейтов {#rates-listings}
 
-- [microraptor's gist page](https://gist.github.com/microraptor/52f01490f1c7aa86d91e8710556f123b) lists the rates type and the values used by some pilots and for specific applications in summer 2021.
+- [gist microraptor](https://gist.github.com/microraptor/52f01490f1c7aa86d91e8710556f123b) — типы рейтов и значения, которые использовали некоторые пилоты и применяли для конкретных задач летом 2021 года.

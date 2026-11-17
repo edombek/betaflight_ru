@@ -1,32 +1,32 @@
-# Betaflight Flight Controller LED Usage
+# Использование светодиодов на полётном контроллере Betaflight {#betaflight-flight-controller-led-usage}
 
-Betaflight Flight Controllers typically have two LEDs, possibly three which indicate the conditions below.
+На полётных контроллерах Betaflight обычно есть два светодиода, иногда три — они обозначают состояния, описанные ниже.
 
-FCs implement at least one LED to indicate activity. The second is preferable, and the third optional.
+FC реализуют как минимум один светодиод для индикации активности. Второй — желателен, третий — опционален.
 
-| LED Number | Colour | Required   | Function                                                                                                                                                                                                                                                                                                                  |
-| :--------- | :----- | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0          | Blue   | Yes        | Flashes 5 times on startup<br/>On whilst armed<br/>Flashes to indicate warning<br/>Flashes during ESC passthough<br/>Flashes during USB MSC activity<br/>Indicates activity for serial passthrough<br/>Indicates Rx activity for serial 4way<br/>Flashes during Spektrum binding<br/>Flashes during Hard Fault conditions |
-| 1          | Green  | Preferably | Flashes 5 times on startup<br/>Indicates Tx activity for serial 4way<br/>Flashes during Hard Fault conditions                                                                                                                                                                                                             |
-| 2          | Amber  | No         | Normally on<br/>Flashes during Spektrum binding<br/>Flashes during Hard Fault conditions                                                                                                                                                                                                                                  |
+| Номер LED | Цвет     | Обязателен | Функция                                                                                                                                                                                                                                                                                                                        |
+| :-------- | :------- | :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0         | Синий    | Да         | Мигает 5 раз при запуске<br/>Горит при армировании<br/>Мигает при предупреждении<br/>Мигает во время passthrough ESC<br/>Мигает при активности USB MSC<br/>Показывает активность при последовательном passthrough<br/>Показывает активность Rx для serial 4way<br/>Мигает во время привязки Spektrum<br/>Мигает при Hard Fault |
+| 1         | Зелёный  | Желателен  | Мигает 5 раз при запуске<br/>Показывает активность Tx для serial 4way<br/>Мигает при Hard Fault                                                                                                                                                                                                                                |
+| 2         | Янтарный | Нет        | Обычно горит<br/>Мигает во время привязки Spektrum<br/>Мигает при Hard Fault                                                                                                                                                                                                                                                   |
 
-Error codes indicated by a brief 100 ms flash and then a count of 250 ms flashes as per the table below.
+Коды ошибок показываются короткой вспышкой на 100 мс, а затем серией вспышек по 250 мс согласно таблице ниже.
 
-| Error                                | Flash count |
-| :----------------------------------- | :---------- |
-| FAILURE_MISSING_ACC                  | 1           |
-| FAILURE_ACC_INIT                     | 2           |
-| FAILURE_ACC_INCOMPATIBLE             | 3           |
-| FAILURE_INVALID_EEPROM_CONTENTS      | 4           |
-| FAILURE_CONFIG_STORE_FAILURE         | 5           |
-| FAILURE_GYRO_INIT_FAILED             | 6           |
-| FAILURE_FLASH_READ_FAILED            | 7           |
-| FAILURE_FLASH_WRITE_FAILED           | 8           |
-| FAILURE_FLASH_INIT_FAILED            | 9           |
-| FAILURE_EXTERNAL_FLASH_READ_FAILED   | 10          |
-| FAILURE_EXTERNAL_FLASH_WRITE_FAILED  | 11          |
-| FAILURE_EXTERNAL_FLASH_INIT_FAILED   | 12          |
-| FAILURE_SDCARD_READ_FAILED           | 13          |
-| FAILURE_SDCARD_WRITE_FAILED          | 14          |
-| FAILURE_SDCARD_INITIALISATION_FAILED | 15          |
-| FAILURE_SDCARD_REQUIRED              | 16          |
+| Ошибка                               | Число вспышек |
+| :----------------------------------- | :------------ |
+| FAILURE_MISSING_ACC                  | 1             |
+| FAILURE_ACC_INIT                     | 2             |
+| FAILURE_ACC_INCOMPATIBLE             | 3             |
+| FAILURE_INVALID_EEPROM_CONTENTS      | 4             |
+| FAILURE_CONFIG_STORE_FAILURE         | 5             |
+| FAILURE_GYRO_INIT_FAILED             | 6             |
+| FAILURE_FLASH_READ_FAILED            | 7             |
+| FAILURE_FLASH_WRITE_FAILED           | 8             |
+| FAILURE_FLASH_INIT_FAILED            | 9             |
+| FAILURE_EXTERNAL_FLASH_READ_FAILED   | 10            |
+| FAILURE_EXTERNAL_FLASH_WRITE_FAILED  | 11            |
+| FAILURE_EXTERNAL_FLASH_INIT_FAILED   | 12            |
+| FAILURE_SDCARD_READ_FAILED           | 13            |
+| FAILURE_SDCARD_WRITE_FAILED          | 14            |
+| FAILURE_SDCARD_INITIALISATION_FAILED | 15            |
+| FAILURE_SDCARD_REQUIRED              | 16            |

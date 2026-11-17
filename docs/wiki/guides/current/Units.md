@@ -1,33 +1,33 @@
-# Units
+# Единицы измерения {#units}
 
-This document describes the current variables used to configure specific elements depending on the measurement unit applied.
+В этом документе описаны переменные, которые настраивают отдельные элементы в зависимости от используемой системы единиц.
 
-### Units
+### Единицы {#units-1}
 
-| Unit     | Speed | Distance | Temperature |
-| -------- | ----- | -------- | ----------- |
-| Imperial | MPH   | Miles    | Fahrenheit  |
-| Metric   | KPH   | KM       | Celcius     |
-| British  | MPH   | KM       | Celcius     |
+| Система  | Скорость | Расстояние | Температура |
+| -------- | -------- | ---------- | ----------- |
+| Imperial | MPH      | Мили       | Фаренгейт   |
+| Metric   | KPH      | КМ         | Цельсий     |
+| British  | MPH      | КМ         | Цельсий     |
 
-### Affected OSD Elements
+### Затронутые элементы OSD {#affected-osd-elements}
 
-| OSD Element     | Imperial | Metric | British |
-| --------------- | -------- | ------ | ------- |
-| Altitude        | Feet     | Metre  | Metre   |
-| GPS Speed       | MPH      | KPH    | MPH     |
-| Home Distance   | Feet     | Metre  | Metre   |
-| Numerical Vario | FTPS     | MPS    | MPS     |
-| Flight Distance | Feet     | Metre  | Metre   |
-| OSD Efficiency  | Miles    | KM     | KM      |
+| Элемент OSD        | Imperial | Metric | British |
+| ------------------ | -------- | ------ | ------- |
+| Высота             | Футы     | Метры  | Метры   |
+| Скорость GPS       | MPH      | KPH    | MPH     |
+| Расстояние до дома | Футы     | Метры  | Метры   |
+| Числовой вариометр | FTPS     | MPS    | MPS     |
+| Дистанция полёта   | Футы     | Метры  | Метры   |
+| Эффективность OSD  | Мили     | КМ     | КМ      |
 
-Note: Configuration is done in cli with `set osd_units = <UNIT>` or in the OSD tab in the Betaflight App. For example `set osd_units = BRITISH`
+Примечание: настройка выполняется в CLI командой `set osd_units = <UNIT>` или на вкладке OSD в Betaflight App. Например, `set osd_units = BRITISH`
 
-### Affected FrSky Hub Telemetry Elements
+### Затронутые элементы телеметрии FrSky Hub {#affected-frsky-hub-telemetry-elements}
 
-| Element | Imperial   | Metric  | British |
-| ------- | ---------- | ------- | ------- |
-| HDOP    | Fahrenheit | Celcius | Celcius |
+| Элемент | Imperial  | Metric  | British |
+| ------- | --------- | ------- | ------- |
+| HDOP    | Фаренгейт | Цельсий | Цельсий |
 
-The FrSky hub telemetry setting can be changed in cli by `set frsky_unit = <UNIT>`.
-For example `set frsky_unit = METRIC`
+Настройку телеметрии FrSky hub можно изменить в CLI командой `set frsky_unit = <UNIT>`.
+Например, `set frsky_unit = METRIC`

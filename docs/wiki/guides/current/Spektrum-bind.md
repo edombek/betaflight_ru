@@ -1,12 +1,12 @@
-# Spektrum Bind Support
+# Поддержка привязки Spektrum {#spektrum-bind-support}
 
-Spektrum bind with hardware bind plug support.
+Привязка Spektrum с поддержкой аппаратной заглушки для привязки.
 
-The Spektrum bind code is enabled for most targets, some boards may not work due to SBus inverters. If you need Spektrum bind code ensure the board you are using specifically provides bind support.
+Код привязки Spektrum включён для большинства target, но на некоторых платах он может не работать из-за инверторов SBus. Если вам нужен код привязки Spektrum, убедитесь, что используемая плата явно поддерживает привязку.
 
-## Configure the bind code
+## Настройка кода привязки {#configure-the-bind-code}
 
-The following parameters can be used to enable and configure this in the related target.h file:
+Следующие параметры можно использовать для включения и настройки в соответствующем файле target.h:
 
 ```text
 SPEKTRUM_BIND          Enables the Spektrum bind code
@@ -14,7 +14,7 @@ BIND_PORT  GPIOA       Defines the port for the bind pin
 BIND_PIN   Pin_3       Defines the bind pin (the satellite receiver is connected to)
 ```
 
-This is to activate the hardware bind plug feature
+Это нужно для включения функции аппаратной заглушки привязки
 
 ```text
 HARDWARE_BIND_PLUG     Enables the hardware bind plug feature
@@ -22,43 +22,43 @@ BINDPLUG_PORT  GPIOB   Defines the port for the hardware bind plug
 BINDPLUG_PIN   Pin_5   Defines the hardware bind plug pin
 ```
 
-## Hardware
+## Оборудование {#hardware}
 
-The hardware bind plug will be enabled via defining HARDWARE_BIND_PLUG during building of the firmware. BINDPLUG_PORT and BINDPLUG_PIN also need to be defined (please see above). This is done automatically if the AlienFlight firmware is built. The hardware bind plug is expected between the defined bind pin and ground.
+Аппаратная заглушка привязки включается определением HARDWARE_BIND_PLUG при сборке прошивки. Также нужно определить BINDPLUG_PORT и BINDPLUG_PIN (см. выше). Это делается автоматически при сборке прошивки AlienFlight. Аппаратная заглушка привязки ставится между определённым пином привязки и землёй.
 
-## Function
+## Как это работает {#function}
 
-The spektrum_sat_bind CLI parameter is defining the number of bind impulses (1-10) send to the satellite receiver. Setting spektrum_sat_bind to zero will disable the bind mode in any case. The bind mode will only be activated after an power on or hard reset. Please refer to the table below for the different possible values.
+Параметр CLI spektrum_sat_bind задаёт число импульсов привязки (1–10), отправляемых на спутниковый приёмник. Установка spektrum_sat_bind в ноль в любом случае отключает режим привязки. Режим привязки активируется только после включения питания или жёсткого сброса. Возможные значения см. в таблице ниже.
 
-If the hardware bind plug is configured the bind mode will only be activated if the plug is set during the firmware start-up. The value of the spektrum_sat_bind parameter will be permanently preserved. The bind plug should be always removed for normal flying.
+Если аппаратная заглушка привязки настроена, режим привязки активируется только при наличии заглушки во время запуска прошивки. Значение параметра spektrum_sat_bind при этом сохраняется постоянно. Для обычных полётов заглушку привязки следует всегда снимать.
 
-If no hardware bind plug is used the spektrum_sat_bind parameter will trigger the bind process during the next hardware reset and will be automatically reset to "0" after this.
+Если аппаратная заглушка не используется, параметр spektrum_sat_bind запускает процесс привязки при следующем аппаратном сбросе и после этого автоматически сбрасывается в «0».
 
-Please refer to the satellite receiver documentation for more details of the specific receiver in bind mode. Usually the bind mode will be indicated with some flashing LEDs.
+Подробности о конкретном приёмнике в режиме привязки см. в документации на спутниковый приёмник. Обычно режим привязки обозначается мигающими светодиодами.
 
-## Table with spektrum_sat_bind parameter value
+## Таблица значений параметра spektrum_sat_bind {#table-with-spektrum_sat_bind-parameter-value}
 
-| Value | Receiver mode     | Notes               |
-| ----- | ----------------- | ------------------- |
-| 3     | DSM2 1024bit/22ms |                     |
-| 5     | DSM2 2048bit/11ms | default AlienFlight |
-| 7     | DSMX 1024bit/22ms |                     |
-| 8     | DSMX 2048bit/22ms | Used by new DXe     |
-| 9     | DSMX 2048bit/11ms |                     |
+| Значение | Режим приёмника   | Примечания               |
+| -------- | ----------------- | ------------------------ |
+| 3        | DSM2 1024bit/22ms |                          |
+| 5        | DSM2 2048bit/11ms | по умолчанию AlienFlight |
+| 7        | DSMX 1024bit/22ms |                          |
+| 8        | DSMX 2048bit/22ms | используется новым DXe   |
+| 9        | DSMX 2048bit/11ms |                          |
 
-### Connecting a Spektrum-compatible satellite to a Flip32+ flight controller
+### Подключение спутника, совместимого со Spektrum, к полётному контроллеру Flip32+ {#connecting-a-spektrum-compatible-satellite-to-a-flip32-flight-controller}
 
-The Flip32/Flip32+ is wired in a rather strange way, i.e. the dedicated connector for the satellite module uses the same UART pins as the USB adapter. This means that you can't use that connector as it maps to UART1 which you really shouldn't assign to SERIAL_RX as that will break USB functionality. (Looks this problem is fixed in later versions of the Flip32/Flip32+)
+Flip32/Flip32+ разведён довольно странно: выделенный разъём для спутникового модуля использует те же пины UART, что и USB-адаптер. Это значит, что этим разъёмом пользоваться нельзя, так как он соответствует UART1, который вам действительно не стоит назначать на SERIAL_RX — это сломает работу USB. (Похоже, в более поздних версиях Flip32/Flip32+ эту проблему исправили.)
 
-In order to connect the satellite to a Flip32+, you have to wire the serial data pin to RC_CH4. This is the fourth pin from the top in the left column of the 3x6 header on the right side of the board. GND and +3.3V may either be obtained from the dedicated SAT connector or from any ground pin and pin 1 of the BOOT connector which also provides 3.3V.
+Чтобы подключить спутник к Flip32+, нужно подать последовательные данные на RC_CH4. Это четвёртый пин сверху в левом столбце разъёма 3x6 справа на плате. GND и +3,3 В можно взять либо с выделенного разъёма SAT, либо с любого пина земли и пина 1 разъёма BOOT, который тоже даёт 3,3 В.
 
-#### Tested satellite transmitter combinations
+#### Проверенные комбинации спутников и передатчиков {#tested-satellite-transmitter-combinations}
 
-| Satellite          | Remote         | Remark                                                  |
-| ------------------ | -------------- | ------------------------------------------------------- |
-| Orange R100        | Spektrum DX6i  | Bind value 3                                            |
-| Lemon RX DSMX      | Spektrum DX6i  | Bind value 9                                            |
-| Lemon RX DSM2/DSMX | Spektrum DX8   | Bind value 5                                            |
-| Lemon RX DSMX      | Walkera Devo10 | Bind value 9, Deviation firmware 4.01 up to 12 channels |
-| Lemon RX DSM2      | Walkera Devo7  | Bind value 9, Deviation firmware                        |
-| Lemon RX DSMX      | Spektrum DXe   | Bind value 8, Supports up to 9 channels                 |
+| Спутник            | Передатчик     | Примечание                                                 |
+| ------------------ | -------------- | ---------------------------------------------------------- |
+| Orange R100        | Spektrum DX6i  | Значение привязки 3                                        |
+| Lemon RX DSMX      | Spektrum DX6i  | Значение привязки 9                                        |
+| Lemon RX DSM2/DSMX | Spektrum DX8   | Значение привязки 5                                        |
+| Lemon RX DSMX      | Walkera Devo10 | Значение привязки 9, прошивка Deviation 4.01 до 12 каналов |
+| Lemon RX DSM2      | Walkera Devo7  | Значение привязки 9, прошивка Deviation                    |
+| Lemon RX DSMX      | Spektrum DXe   | Значение привязки 8, поддерживает до 9 каналов             |

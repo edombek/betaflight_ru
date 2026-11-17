@@ -1,26 +1,26 @@
-# Resource Remapping Command
+# Команда переназначения ресурсов {#resource-remapping-command}
 
-**NOTE: this command is only available in version 3.1 and newer of Betaflight.**
+**ПРИМЕЧАНИЕ: эта команда доступна только в Betaflight 3.1 и новее.**
 
-The IO remapping allows you to configure the pins on the MCU to be utilised for various functions. This is the starting framework - more work can be done.
+Переназначение IO позволяет настроить пины MCU для использования в различных функциях. Это только базовый каркас — можно сделать больше.
 
-Pins are remapped using the resources command line interface command.
+Пины переназначаются командой resource в командной строке.
 
-`resource [function name] [index] [pin]` (e.g. `resource MOTOR 1 A1`)
+`resource [function name] [index] [pin]` (например, `resource MOTOR 1 A1`)
 
-Where MOTOR is the function, 1 is the motor index (1 based e.g. 1-4 on a quad) and A1 is Port A pin 1 or more commonly referred to as PA1 in STM datasheet documentation.
+Здесь MOTOR — функция, 1 — индекс мотора (нумерация с 1, то есть 1–4 на кваде), а A1 — пин 1 порта A, чаще обозначаемый как PA1 в документации на STM.
 
-To remove a mapping, use `NONE` in place of PIN, e.g. `resource MOTOR 5 NONE`
+Чтобы удалить назначение, используйте `NONE` вместо PIN, например `resource MOTOR 5 NONE`.
 
-Where a function does not require an index (i.e. there is only 1 possible pin assignment), e.g. `BEEPER`, `SONAR_ECHO` or `SONAR_TRIGGER` then the index **must** be omitted (e.g. `resource BEEPER B6`)
+Если функции не нужен индекс (то есть возможен только один вариант назначения пина), например `BEEPER`, `SONAR_ECHO` или `SONAR_TRIGGER`, то индекс **нужно** опустить (например, `resource BEEPER B6`).
 
-`resource` on its own will list all the available configurable options, and their current setting. This is the output to be added to the `dump` for use in backing up and restoring configuration. Note that this command will list all configured that would be allocated if used.
+`resource` сам по себе выводит список всех доступных настраиваемых параметров и их текущих значений. Этот вывод стоит добавить в `dump` для резервного копирования и восстановления конфигурации. Учтите, что команда перечисляет всё, что было бы выделено при использовании.
 
-As an example `resource` will show motors 1-8, but if your mixer is set to QuadX then only motors 1-4 will actually be used, if you change to Oct as the mixer (and reboot) then all 8 motors will be configured.
+Например, `resource` покажет моторы 1–8, но если миксер задан как QuadX, реально будут использоваться только моторы 1–4; если сменить миксер на Oct (и перезагрузиться), будут настроены все 8 моторов.
 
-`resource list` (or `resource show` in more recent versions of Betaflight) will list all pins and their current assignments, including all those in use by system components and **not** configurable by the user. It will also list the currently active DMA utilisation. Note for any adjustments made a save and reboot is required in order for those changes to be visible here. Consider this command the output of the currently active state.
+`resource list` (или `resource show` в более новых версиях Betaflight) выводит все пины и их текущие назначения, включая все пины, занятые системными компонентами и **не** настраиваемые пользователем. Он также показывает текущее использование DMA. Учтите, что после любых изменений нужно сохранить настройки и перезагрузиться, чтобы они были видны здесь. Считайте эту команду выводом текущего активного состояния.
 
-Note that the `save` command must be used after changing pin mapping via the CLI.
+Учтите, что после изменения назначения пинов через CLI нужно выполнить команду `save`.
 
 ```jsx
 <center>
@@ -29,35 +29,35 @@ Figure: How different resource command variation works
 </center>
 ```
 
-## Available functions, values and constraints
+## Доступные функции, значения и ограничения {#available-functions-values-and-constraints}
 
-| Function         | Index | Description                     | Constraints                                                                                                                                                                                                                                                            |
-| ---------------- | :---: | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ADC_BATT`       |   -   | Battery voltage sensor          | Can only be mapped to other ADC pin                                                                                                                                                                                                                                    |
-| `ADC_CURR`       |   -   | Battery current sensor          | Can only be mapped to other ADC pin                                                                                                                                                                                                                                    |
-| `ADC_RSSI`       |   -   | Analog RSSI input from receiver | Can only be mapped to other ADC pin                                                                                                                                                                                                                                    |
-| `BEEPER`         |   -   | Signal buzzer                   | Usually hard-wired to the base of a transistor to switch the buzzer.                                                                                                                                                                                                   |
-| `CAMERA_CONTROL` |   -   | FPV camera OSD control          | [Emulates joystick key presses](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation). Needs hard-wired resistor and/or capacitor.<br/>Therefore existing CAMERA*CONTROL pin \_may* only be usable for certain low frequency applications, like SmartAudio. |
-| `ESCSERIAL`      |   ?   | ?                               | ?                                                                                                                                                                                                                                                                      |
-| `I2C_SCL`        | `1-n` |                                 |                                                                                                                                                                                                                                                                        |
-| `I2C_SDA`        | `1-n` |                                 |                                                                                                                                                                                                                                                                        |
-| `INVERTER`       |       |                                 |                                                                                                                                                                                                                                                                        |
-| `LED`            | `1-3` | Indicator LEDs                  | Don't confuse with LED_STRIP!                                                                                                                                                                                                                                          |
-| `LED_STRIP`      |   -   | WS2812 LED data                 | Usually very good choice for alternative usage, if no WS2812-LEDs are connected/used                                                                                                                                                                                   |
-| `MOTOR`          | `1-n` | Motor signal                    | Mapping between other [motor pins](Remapping-Motors-with-Resource-Command)) (swapping) should always work fine. Other pins may not work (DMA conflict with DShot).                                                                                                     |
-| `PPM`            |   -   | Receiver PPM input              | Usually good choice for alternative usage                                                                                                                                                                                                                              |
-| `PWM`            | `1-n` | Receiver PWM input              | ?                                                                                                                                                                                                                                                                      |
-| `SERIAL_RX`      | `1-n` | Serial receive pin              | Can not be remapped to any other pins, but can be used for different functions (including [software serial ports](/docs/wiki/guides/current/SoftSerial)).                                                                                                              |
-| `SERIAL_TX`      | `1-n` | Serial send pin                 | `SERIAL_RX`/`SERIAL_TX` `11-12` are software serial ports #1 and #2                                                                                                                                                                                                    |
-| `SERVO`          | `1-n` | Servo signal                    | ?                                                                                                                                                                                                                                                                      |
-| `SONAR_ECHO`     |   -   |                                 |                                                                                                                                                                                                                                                                        |
-| `SONAR_TRIGGER`  |   -   |                                 |                                                                                                                                                                                                                                                                        |
-| `SPI_SDI`        | `1-n` | Used to be called `SPI_MISO`    |                                                                                                                                                                                                                                                                        |
-| `SPI_SDO`        | `1-n` | Used to be called `SPI_MOSI`    |                                                                                                                                                                                                                                                                        |
-| `SPI_SCK`        | `1-n` |                                 |                                                                                                                                                                                                                                                                        |
+| Функция          | Индекс | Описание                             | Ограничения                                                                                                                                                                                                                                                                      |
+| ---------------- | :----: | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ADC_BATT`       |   -    | Датчик напряжения аккумулятора       | Можно назначить только на другой пин ADC                                                                                                                                                                                                                                         |
+| `ADC_CURR`       |   -    | Датчик тока аккумулятора             | Можно назначить только на другой пин ADC                                                                                                                                                                                                                                         |
+| `ADC_RSSI`       |   -    | Аналоговый вход RSSI от приёмника    | Можно назначить только на другой пин ADC                                                                                                                                                                                                                                         |
+| `BEEPER`         |   -    | Сигнал зуммера                       | Обычно подключён напрямую к базе транзистора, который коммутирует зуммер.                                                                                                                                                                                                        |
+| `CAMERA_CONTROL` |   -    | Управление OSD FPV-камеры            | [Эмулирует нажатия джойстика](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation). Требует аппаратного резистора и/или конденсатора.<br/>Поэтому существующий пин CAMERA*CONTROL \_может* подходить только для некоторых низкочастотных задач, например SmartAudio. |
+| `ESCSERIAL`      |   ?    | ?                                    | ?                                                                                                                                                                                                                                                                                |
+| `I2C_SCL`        | `1-n`  |                                      |                                                                                                                                                                                                                                                                                  |
+| `I2C_SDA`        | `1-n`  |                                      |                                                                                                                                                                                                                                                                                  |
+| `INVERTER`       |        |                                      |                                                                                                                                                                                                                                                                                  |
+| `LED`            | `1-3`  | Индикаторные светодиоды              | Не путайте с LED_STRIP!                                                                                                                                                                                                                                                          |
+| `LED_STRIP`      |   -    | Данные светодиодов WS2812            | Обычно очень хороший выбор для альтернативного использования, если WS2812-лента не подключена и не используется                                                                                                                                                                  |
+| `MOTOR`          | `1-n`  | Сигнал мотора                        | Назначение между другими [пинами моторов](Remapping-Motors-with-Resource-Command)) (перестановка) обычно работает нормально. Другие пины могут не работать (конфликт DMA с DShot).                                                                                               |
+| `PPM`            |   -    | Вход PPM приёмника                   | Обычно хороший выбор для альтернативного использования                                                                                                                                                                                                                           |
+| `PWM`            | `1-n`  | Вход PWM приёмника                   | ?                                                                                                                                                                                                                                                                                |
+| `SERIAL_RX`      | `1-n`  | Пин приёма последовательного порта   | Нельзя переназначить на другие пины, но можно использовать для разных функций (включая [программные последовательные порты](/docs/wiki/guides/current/SoftSerial)).                                                                                                              |
+| `SERIAL_TX`      | `1-n`  | Пин передачи последовательного порта | `SERIAL_RX`/`SERIAL_TX` `11-12` — это программные последовательные порты #1 и #2                                                                                                                                                                                                 |
+| `SERVO`          | `1-n`  | Сигнал сервопривода                  | ?                                                                                                                                                                                                                                                                                |
+| `SONAR_ECHO`     |   -    |                                      |                                                                                                                                                                                                                                                                                  |
+| `SONAR_TRIGGER`  |   -    |                                      |                                                                                                                                                                                                                                                                                  |
+| `SPI_SDI`        | `1-n`  | Раньше назывался `SPI_MISO`          |                                                                                                                                                                                                                                                                                  |
+| `SPI_SDO`        | `1-n`  | Раньше назывался `SPI_MOSI`          |                                                                                                                                                                                                                                                                                  |
+| `SPI_SCK`        | `1-n`  |                                      |                                                                                                                                                                                                                                                                                  |
 
-## Wiki pages with examples of using the Resource Commands:
+## Страницы вики с примерами использования команд resource: {#wiki-pages-with-examples-of-using-the-resource-commands}
 
-[Remapping Motor outputs](Remapping-Motors-with-Resource-Command)
-[Using Servos & SERVO_TILT](Servos-And-SERVO_TILT-for-3-1)
-[Setup on a Fixed Wing Aircraft](Setup-for-a-Fixed-Wing-Aircraft)
+[Переназначение выходов моторов](Remapping-Motors-with-Resource-Command)
+[Использование сервоприводов и SERVO_TILT](Servos-And-SERVO_TILT-for-3-1)
+[Настройка на самолёте с фиксированным крылом](Setup-for-a-Fixed-Wing-Aircraft)

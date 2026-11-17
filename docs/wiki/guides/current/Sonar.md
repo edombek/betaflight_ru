@@ -1,15 +1,14 @@
-# Sonar
+# Sonar {#sonar}
 
-A sonar sensor can be used to measure altitude for use with BARO and SONAR altitude
-hold modes.
+Датчик сонара можно использовать для измерения высоты в режимах удержания высоты по BARO и SONAR.
 
-The sonar sensor is used instead of the pressure sensor (barometer) at low altitudes (less than about 3.5 meters above the ground).
-The sonar sensor is only used when the aircraft inclination angle (attitude) is small (less than 22.5 degrees).
+На малых высотах (менее примерно 3,5 метра над землёй) вместо датчика давления (барометра) используется сонар.
+Сонар используется только тогда, когда угол наклона аппарата (attitude) мал (менее 22,5 градуса).
 
-## Hardware
+## Оборудование {#hardware}
 
-Currently the main supported sensor is the HCSR04 sensor.
-The Parallax 28015 single-wire sonar can also be used by connecting 1k resistors to the Trigger and Echo pins, and the other end of the resistors shorted together and to the Sonar module.
+Сейчас в основном поддерживается датчик HCSR04.
+Одноразрядный сонар Parallax 28015 тоже можно использовать, подключив резисторы 1k к пинам Trigger и Echo и соединив другие концы резисторов вместе и с модулем сонара.
 
 ```
           1k
@@ -19,35 +18,35 @@ TRIGGER--/\/\--\
 ECHO-----/\/\--/
 ```
 
-## Connections
+## Подключения {#connections}
 
-### Naze/Flip32+
+### Naze/Flip32+ {#nazeflip32}
 
-| Mode                            | Trigger       | Echo          | Inline 1k resistors |
-| ------------------------------- | ------------- | ------------- | ------------------- |
-| Parallel PWM/ADC current sensor | PB8 / Motor 5 | PB9 / Motor 6 | NO (5v tolerant)    |
-| PPM/Serial RX                   | PB0 / RC7     | PB1 / RC8     | YES (3.3v input)    |
+| Режим                          | Trigger       | Echo          | Последовательные резисторы 1k |
+| ------------------------------ | ------------- | ------------- | ----------------------------- |
+| Parallel PWM / датчик тока ADC | PB8 / Motor 5 | PB9 / Motor 6 | НЕТ (толерантность 5 В)       |
+| PPM / Serial RX                | PB0 / RC7     | PB1 / RC8     | ДА (вход 3,3 В)               |
 
-#### Constraints
+#### Ограничения {#constraints}
 
-Current meter cannot be used in conjunction with Parallel PWM and Sonar.
+Датчик тока нельзя использовать вместе с Parallel PWM и сонаром.
 
-### CC3D
+### CC3D {#cc3d}
 
-| Trigger   | Echo      | Inline 1k resistors |
-| --------- | --------- | ------------------- |
-| PB5 / RC4 | PB0 / RC5 | YES (3.3v input)    |
+| Trigger   | Echo      | Последовательные резисторы 1k |
+| --------- | --------- | ----------------------------- |
+| PB5 / RC4 | PB0 / RC5 | ДА (вход 3,3 В)               |
 
-#### Constraints
+#### Ограничения {#constraints-1}
 
-Sonar cannot be used in conjunction with SoftSerial or Parallel PWM.
+Сонар нельзя использовать вместе с SoftSerial или Parallel PWM.
 
-### SPRacingF3
+### SPRacingF3 {#spracingf3}
 
-| Trigger   | Echo      | Inline 1k resistors |
-| --------- | --------- | ------------------- |
-| PB0 / RC7 | PB1 / RC8 | YES (3.3v input)    |
+| Trigger   | Echo      | Последовательные резисторы 1k |
+| --------- | --------- | ----------------------------- |
+| PB0 / RC7 | PB1 / RC8 | ДА (вход 3,3 В)               |
 
-#### Constraints
+#### Ограничения {#constraints-2}
 
-Sonar cannot be used in conjunction with SoftSerial2 or Parallel PWM.
+Сонар нельзя использовать вместе с SoftSerial2 или Parallel PWM.

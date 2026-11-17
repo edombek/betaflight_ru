@@ -1,37 +1,37 @@
-# Broken USB Rescue
+# Спасение FC со сломанным USB {#broken-usb-rescue}
 
-It is possible to flash FCs via UART without further requirements, this can be useful to continue using FCs with a broken USB port.
+Прошивать FC через UART можно без каких-либо дополнительных требований — это полезно, чтобы продолжать пользоваться FC со сломанным USB-портом.
 
-> ## Important
+> ## Важно
 >
-> Only for STM32 processors! A similar procedure is also possible for AT32 (via IAP_Programmer for AT32), but not tested.
+> Только для процессоров STM32! Похожая процедура возможна и для AT32 (через IAP_Programmer for AT32), но не проверена.
 
-## Prerequisites
+## Что понадобится {#prerequisites}
 
-- USB/UART adapter (FT232, CP2102, etc.)
+- Адаптер USB/UART (FT232, CP2102 и т. п.)
 - STM32CubeProgrammer (https://www.st.com/en/development-tools/stm32cubeprog.html)
 
-To gain access to the FC via Configurator, MSP must be activated on a UART as standard.
+Чтобы получить доступ к FC через конфигуратор, MSP стандартной прошивки должен быть активирован на каком-либо UART.
 
-## Custom firmware
+## Пользовательская прошивка {#custom-firmware}
 
-A custom "rescue" firmware must be built on which MSP is activated on a UART. If MSP is already activated on a UART (not VCP) in the standard firmware, this step can be skipped.
+Нужно собрать пользовательскую «спасательную» прошивку, в которой MSP активирован на UART. Если в стандартной прошивке MSP уже активирован на UART (не VCP), этот шаг можно пропустить.
 
-### Manual build
+### Ручная сборка {#manual-build}
 
-Read [Building](/docs/category/building) and follow the instructions.
-As EXTRA_FLAG add `-DMSP_UART=[UART]`.
-Replace `[UART]` with a value from the table below.
+Прочитайте раздел [Сборка](/docs/category/building) и следуйте инструкциям.
+В качестве EXTRA_FLAG добавьте `-DMSP_UART=[UART]`.
+Вместо `[UART]` подставьте значение из таблицы ниже.
 
-### Cloud build
+### Облачная сборка {#cloud-build}
 
-In the Configurator go to the Firmware Flasher, enable Expert mode, select your Board and Version and add following Custom define: `MSP_UART=[UART]`
-Replace `[UART]` with a value from the table below.
+В конфигураторе перейдите в Firmware Flasher, включите Expert mode, выберите свою плату и версию и добавьте следующий Custom define: `MSP_UART=[UART]`
+Вместо `[UART]` подставьте значение из таблицы ниже.
 
-After the firmware is build, click on 'Loaded Online Firmware [filename]' to save the hex file on your computer.
+После сборки прошивки нажмите «Loaded Online Firmware [filename]», чтобы сохранить hex-файл на компьютер.
 
-Values for `[UART]`
-| UART | Value |
+Значения для `[UART]`
+| UART | Значение |
 |-----------| ----------- |
 | 1 | SERIAL_PORT_USART1 |
 | 2 | SERIAL_PORT_USART2 |
@@ -44,21 +44,21 @@ Values for `[UART]`
 | 9 | SERIAL_PORT_UART9 |
 | 10 | SERIAL_PORT_USART10 |
 
-Example for UART 3:
+Пример для UART 3:
 
-- Manual Build: `-DMSP_UART=SERIAL_PORT_USART3`
-- Cloud Build: `MSP_UART=SERIAL_PORT_USART3`
+- Ручная сборка: `-DMSP_UART=SERIAL_PORT_USART3`
+- Облачная сборка: `MSP_UART=SERIAL_PORT_USART3`
 
-## Flashing via Uart
+## Прошивка через UART {#flashing-via-uart}
 
-1. Disconnect ALL peripherals and the USB Cable from the FC. To power the FC use a battery or use the 5V provided from the USB/Serial Converter.
-2. Connect UART 1 or 3 (other UARTS will not work) and GND to the USB/Serial converter (RX -> TX, TX -> RX)
-3. Keep the boot/dfu button pressed
-4. Switch on the FC / supply with power
-5. Start STM32 CubeProgrammer and go to "Erasing & Programming", second option in the menu.
-6. Select UART (blue dropdown field) and select the COM port of the USB/Serial adapter and press "Connect". The corresponding processor should now be displayed below.
-7. Click on "Full flash erase". This is also necessary if you are flashing the same firmware version that was previously on the FC, otherwise MSP may not be activated on the UART.
-8. Under "Download" load the previously created firmware (`betaflight_X.X.X_[PROCESSOR]_[TARGET].hex`). The option "Verify programming" is optional but recommended. Make sure that "Skip flash erase while programming" is NOT activated.
-9. Click "Start Programming"
+1. Отключите от FC ВСЮ периферию и USB-кабель. Для питания FC используйте аккумулятор или питание 5 В от USB/Serial-адаптера.
+2. Подключите UART 1 или 3 (другие UART не подойдут) и GND к USB/Serial-адаптеру (RX -> TX, TX -> RX)
+3. Зажмите кнопку boot/dfu
+4. Включите FC / подайте питание
+5. Запустите STM32 CubeProgrammer и откройте «Erasing & Programming» — второй пункт меню.
+6. Выберите UART (синее выпадающее поле), укажите COM-порт USB/Serial-адаптера и нажмите «Connect». Ниже должен отобразиться соответствующий процессор.
+7. Нажмите «Full flash erase». Это необходимо и при прошивке той же версии, что была на FC раньше, иначе MSP может не активироваться на UART.
+8. В разделе «Download» загрузите ранее созданный файл прошивки (`betaflight_X.X.X_[PROCESSOR]_[TARGET].hex`). Опция «Verify programming» необязательна, но рекомендуется. Убедитесь, что «Skip flash erase while programming» НЕ включена.
+9. Нажмите «Start Programming»
 
-After the process is completed, switch the FC off and on again and then the Configurator can connect to the FC via USB/serial adapter and the previously configured UART.
+После завершения процесса выключите и снова включите FC, после чего конфигуратор сможет подключиться к FC через USB/serial-адаптер и ранее настроенный UART.

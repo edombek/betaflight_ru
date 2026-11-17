@@ -1,58 +1,58 @@
-# SBus FPort and Open Tx
+# SBus, FPort и OpenTX {#sbus-fport-and-open-tx}
 
-OpenTX has the problem that it fails to fully utilise the hardware that FrSky sells for SBus and FPort (called 'D16' in OpenTX terminology). As a consequence, on FrSky hardware that is perfectly capable of supporting 4 RC channels and up to 12 switch channels with an update rate of 9 ms, OpenTX (up to and including version 2.2.3 at least) only supports an update rate of 18 ms for the RC channels. To make matters worse, it does this by sending RC frames to the flight controller at intervals of 9 ms, but sends identical RC data for each pair of consecutive frames.
+У OpenTX есть проблема: он не использует полностью возможности оборудования, которое FrSky продаёт для SBus и FPort (в терминологии OpenTX это «D16»). В результате на оборудовании FrSky, которое прекрасно поддерживает 4 канала RC и до 12 каналов тумблеров с частотой обновления 9 мс, OpenTX (как минимум до версии 2.2.3 включительно) поддерживает частоту обновления каналов RC только 18 мс. Хуже того, делает он это так: отправляет кадры RC на полётный контроллер каждые 9 мс, но для каждой пары последовательных кадров передаёт одинаковые данные RC.
 
-For this reason, in order to get the performance that the FrSky hardware is capable of, it is highly recommended to use alternatives or derivatives of OpenTX that are not affected by the shortcomings of OpenTX:
+Поэтому, чтобы получить производительность, на которую способно оборудование FrSky, настоятельно рекомендуется использовать альтернативы или производные OpenTX, не затронутые его недостатками:
 
 - [Ersky9x](http://www.er9x.com/);
-- [Fork of OpenTX supporting 16 channels at 9 ms](https://github.com/mikeller/opentx/releases).
+- [форк OpenTX с поддержкой 16 каналов на 9 мс](https://github.com/mikeller/opentx/releases).
 
-## When using OpenTX despite its shortcomings: Set RF channels to 8 for 9ms
+## Если вы всё же используете OpenTX, несмотря на его недостатки: задайте 8 RF-каналов для 9 мс {#when-using-opentx-despite-its-shortcomings-set-rf-channels-to-8-for-9ms}
 
-SBus and FPort, in FrSky X mode (called 'D16 mode' by OpenTX), send data packets every 9ms, but the maximum number of channels per packet is 8.
+SBus и FPort в режиме FrSky X (OpenTX называет его «режим D16») отправляют пакеты данных каждые 9 мс, но максимальное число каналов в пакете — 8.
 
-If you only need 8 data channels - four control channels (roll, pitch, yaw and throttle) and four aux switches, **be sure to set the number of channels in the Model Setup page to 8** as per the image below:
+Если вам достаточно 8 каналов данных — четырёх каналов управления (крен, тангаж, рыскание и газ) и четырёх AUX-тумблеров — **обязательно задайте число каналов 8** на странице Model Setup, как на рисунке ниже:
 
-![How to set an SBus Rx link to 8 channels for 9ms latency](/img/D16_8_Channels.jpg)
+![Как настроить линк SBus Rx на 8 каналов для задержки 9 мс](/img/D16_8_Channels.jpg)
 
-This will ensure each channel of data is sent every 9ms and ensure proper RC smoothing performance.
+Так каждый канал данных будет отправляться каждые 9 мс, и сглаживание RC будет работать правильно.
 
-### Why is setting the number of channels important?
+### Почему важно задавать число каналов? {#why-is-setting-the-number-of-channels-important}
 
-If a FrSky X link is set to more than 8 channels, some channels will only get sent every second packet, i.e. will have a latency of 18ms. Other channels will be sent every 9ms. It's not clear which channels will be affected, and which won't. This delay is noticeable and has a negative impact on flight control. It will also cause unwanted ripples in the motor signals when sticks are moved.
+Если для линка FrSky X задано больше 8 каналов, некоторые каналы будут отправляться только в каждом втором пакете, то есть с задержкой 18 мс. Другие будут отправляться каждые 9 мс. Заранее неизвестно, какие каналы попадут в первую группу, а какие во вторую. Эта задержка заметна и плохо влияет на управление полётом. Кроме того, при движении стиков в сигналах моторов появляются нежелательные пульсации.
 
-### Why is this relevant to RC smoothing settings in Betaflight?
+### Почему это важно для настроек сглаживания RC в Betaflight? {#why-is-this-relevant-to-rc-smoothing-settings-in-betaflight}
 
-Derivative or feed-forward components in the PIDs, such as D setpoint weight or throttle boost, require smooth changes in the RC signal. Without any smoothing, the signal going to the motors will be sharp and spiky. Lots of stick movement will then then make motors unnecessarily hot and waste battery power, without achieving anything useful. By appropriately smoothing the RC setpoint changes, these spikes can be rounded off, so the motors sound smoother and don't get so hot.
+Производные и feed-forward компоненты ПИД, например D setpoint weight или throttle boost, требуют плавного изменения сигнала RC. Без сглаживания сигнал, идущий на моторы, будет резким и «зубчатым». Тогда активная работа стиками без всякой пользы перегреет моторы и потратит заряд аккумулятора. Если правильно сглаживать изменения уставки RC, эти всплески скругляются, моторы звучат ровнее и меньше греются.
 
-To provide optimal smoothing, the flight controller needs to know the time interval between new data elements.
+Чтобы обеспечить оптимальное сглаживание, полётному контроллеру нужно знать интервал времени между новыми элементами данных.
 
-When automatically determining the RC smoothing configuration, Betaflight measures the time between data packets, but does not know how the user has configured the radio link itself. So it currently assumes that SBus and FPort users will have set it to 9ms data intervals, as above, by limiting the number of channels in FrSky X mode to only 8.
+При автоматическом определении настроек сглаживания RC Betaflight измеряет время между пакетами данных, но не знает, как пользователь настроил сам радиолинк. Поэтому сейчас он предполагает, что пользователи SBus и FPort задали интервал данных 9 мс, как описано выше, ограничив число каналов в режиме FrSky X до 8.
 
-If users have configured more than 8 channels, they should manually configure the RC smoothing settings and not use the automatic values.
+Если у пользователя настроено больше 8 каналов, ему следует задать настройки сглаживания RC вручную и не использовать автоматические значения.
 
-### Can I just use the automatic / default settings if I limit the channel count to 8?
+### Можно ли просто использовать автоматические настройки по умолчанию, если я ограничу число каналов 8? {#can-i-just-use-the-automatic--default-settings-if-i-limit-the-channel-count-to-8}
 
-Yes. Everything will work fine like that.
+Да. Всё будет работать нормально.
 
-Betaflight 3.4 sets the optimal filter values automatically if interpolation is set to AUTO:
+Betaflight 3.4 автоматически задаёт оптимальные значения фильтров, если для интерполяции выбран режим AUTO:
 
 `set rc_interp = AUTO`
 
-### When should I override the default settings?
+### Когда стоит переопределять настройки по умолчанию? {#when-should-i-override-the-default-settings}
 
-In auto mode, Betaflight assumes the user has limited the FrSky X mode channel count to 8 or less, and that the incoming data interval is 9ms. On that basis it will typically set the filter frequency to 50Hz and the older interpolation window to 11ms.
+В автоматическом режиме Betaflight предполагает, что пользователь ограничил число каналов режима FrSky X до 8 или меньше и что интервал входящих данных равен 9 мс. Исходя из этого он обычно задаёт частоту фильтра 50 Гц, а для старого окна интерполяции — 11 мс.
 
-Manually setting a lower filter frequency will smooth out the RC input ripple that goes to the motor. Usually this is not necessary. If the user runs a lot of D weight or throttle boost, greater than normal smoothing can make the motor traces smoother. Unfortunately this smoothing will add latency, delay, and diminish the feed forward effect, which isn't a good thing. Usually it is better to accept some degree of noise in the motor signal and keep using the defaults. If SBus data is at 9ms intervals, the automatic settings are at 50Hz. The lowest I would recommend overriding to, when attempting to reduce RC ripple, would be 30Hz.
+Ручная установка более низкой частоты фильтра сглаживает пульсации RC на входе, которые попадают на моторы. Обычно это не требуется. Если пользователь использует большой D weight или throttle boost, более сильное, чем обычно, сглаживание может сделать графики моторов ровнее. К сожалению, такое сглаживание добавляет задержку и ослабляет эффект feed forward, а это нехорошо. Обычно лучше смириться с некоторым шумом в сигнале моторов и оставить значения по умолчанию. Если данные SBus идут с интервалом 9 мс, автоматические настройки соответствуют 50 Гц. Наименьшее значение, до которого я бы советовал опускаться при попытке уменьшить пульсации RC, — 30 Гц.
 
-### What if I need more than 8 channels of data?
+### А если мне нужно больше 8 каналов данных? {#what-if-i-need-more-than-8-channels-of-data}
 
-If more than 8 SBus or FPort channels are needed in FrSky X mode, it's best to set the number of channels to 16 so that all will have the same 18ms step interval, and manually configure both smoothing filters to 25Hz, and set the interpolation time to 19ms.
+Если в режиме FrSky X нужно больше 8 каналов SBus или FPort, лучше задать число каналов 16, чтобы у всех был одинаковый шаг 18 мс, и вручную настроить оба фильтра сглаживания на 25 Гц, а время интерполяции — на 19 мс.
 
-If the number of channels is set to a number between 8 and 16, for example, 11, data will be received at 9ms intervals on 13 channels, and 18ms intervals on 3. Logging is needed to identify which are fast and which are slow. If all dynamic control signals are put on the fast channels, and switches are only set on the slow channels, the default values for smoothing and interpolation are fine and will optimise performance.
+Если задать число каналов между 8 и 16, например 11, данные будут приходить с интервалом 9 мс по 13 каналам и с интервалом 18 мс по 3 каналам. Чтобы понять, какие каналы быстрые, а какие медленные, нужен лог. Если все динамические сигналы управления разместить на быстрых каналах, а тумблеры — только на медленных, значения по умолчанию для сглаживания и интерполяции подойдут и обеспечат оптимальную производительность.
 
-### Why use filter-based RC smoothing over the older interpolation method?
+### Почему сглаживание RC на основе фильтров лучше старого метода интерполяции? {#why-use-filter-based-rc-smoothing-over-the-older-interpolation-method}
 
-It's faster, has less delay, keeps motor traces smoother, is much less badly affected by looptime jitter, and handles packet loss in the Rx link better.
+Оно быстрее, даёт меньшую задержку, сохраняет графики моторов ровнее, гораздо меньше страдает от джиттера времени цикла и лучше справляется с потерей пакетов в линке Rx.
 
-that's it - enjoy!
+Вот и всё — приятных полётов!

@@ -1,63 +1,63 @@
-# External OSD - MWOSD - CMS
+# Внешний OSD — MWOSD — CMS {#external-osd---mwosd---cms}
 
-This guide is intended for users who do not have an embedded OSD and / or wish to use an external OSD
-
----
-
-## Typical MWOSD installation and configuration
-
-### About this mode:
-
-- MWOSD requests raw data from FC, manipulates into human readable format and display
-- Screen layouts and displayed items are determined by MWOSD GUI configurator
-
-### MWOSD configuration
-
-- MWOSD install guides etc. are available via [MWOSD wiki](https://github.com/ShikOfTheRa/scarab-osd/wiki).
-- Installing the latest firmware from MWOSD GUI configurator is recommended.
-- Versions 1.7 onward have CMS support enabled for Betaflight.
-- If you are building your own MWOSD firmware, ensure `CANVAS_SUPPORT` is enabled in config.
-
-### FC configuration
-
-- BetaFlight v3.1.0 onwards for most pre-built targets F3, F4 and F7 have CMS support enabled.
-- Use OSD should be disabled in the FC GUI configurator.
-- MSP must be enabled on the serial port the OSD is attached to.
-- Baud rate must match the OSD. Typically this is 115k
-
-If you are building your own Betaflight FC firmware:
-
-- It must be built with `CMS` and `USE_MSP_DISPLAYPORT` or equivalent options.
-- Corresponding features should be turned on in configuration if they are controlled via features.
-
-### Menu activation
-
-- BetaFlight CMS menu activation is `Thr MID + Yaw LEFT + Pitch UP`.
-- MWOSD menu activation is `Thr MID + Yaw RIGHT + Pitch UP`.
+Это руководство предназначено для пользователей, у которых нет встроенного OSD и/или которые хотят использовать внешний OSD
 
 ---
 
-## Non typical DISPLAYPORT installation and configuration.
+## Типичная установка и настройка MWOSD {#typical-mwosd-installation-and-configuration}
 
-### About this mode:
+### Об этом режиме: {#about-this-mode}
 
-- MWOSD acts dumb and displays screen sent from FC.
-- OSD layouts are configured in the Betaflight App OSD tab.
+- MWOSD запрашивает у FC сырые данные, преобразует их в понятный человеку формат и показывает
+- Раскладка экранов и отображаемые элементы определяются конфигуратором MWOSD GUI
 
-Limitations:
+### Настройка MWOSD {#mwosd-configuration}
 
-- Screen update speed is slower than a typical installation.
-- If this mode is required, raise a request with MWOSD team. A small amount of development is required to resolve issues with flickering display.
+- Руководства по установке MWOSD и другое есть в [вики MWOSD](https://github.com/ShikOfTheRa/scarab-osd/wiki).
+- Рекомендуется установить последнюю прошивку из конфигуратора MWOSD GUI.
+- Начиная с версии 1.7 в MWOSD включена поддержка CMS для Betaflight.
+- Если вы собираете собственную прошивку MWOSD, убедитесь, что в конфигурации включён `CANVAS_SUPPORT`.
 
-To use with DISPLAYPORT:
+### Настройка FC {#fc-configuration}
 
-- Install latest MWOSD firmware on the OSD.
-- READ CAREFULLY - Install the `FC fonts` onto the OSD using MWOSD gui configurator. Using MWOSD fonts may display strange characters.
-- Use OSD should be enabled in the FC GUI configurator.
+- Начиная с Betaflight v3.1.0 в большинстве готовых target для F3, F4 и F7 поддержка CMS включена.
+- В GUI-конфигураторе FC параметр Use OSD должен быть выключен.
+- MSP должен быть включён на последовательном порту, к которому подключён OSD.
+- Скорость передачи должна совпадать с OSD. Обычно это 115k.
 
-If you are building your own Betaflight FC firmware:
+Если вы собираете собственную прошивку Betaflight FC:
 
-- Build FC firmware with added options. E.g. make `OPTIONS=USE_OSD USE_OSD_OVER_MSP_DISPLAYPORT REVOLT`
-- This will enable the OSD tab and full DISPLAYPORT support from the FC.
+- Она должна быть собрана с опциями `CMS` и `USE_MSP_DISPLAYPORT` или эквивалентными.
+- Если соответствующие функции управляются через features, их нужно включить в конфигурации.
 
-See also: [CMS adjustment](OSD-Profiles#screen-and-display-adjustment)
+### Активация меню {#menu-activation}
+
+- Меню Betaflight CMS активируется комбинацией `Thr MID + Yaw LEFT + Pitch UP`.
+- Меню MWOSD активируется комбинацией `Thr MID + Yaw RIGHT + Pitch UP`.
+
+---
+
+## Нетипичная установка и настройка DISPLAYPORT {#non-typical-displayport-installation-and-configuration}
+
+### Об этом режиме: {#about-this-mode-1}
+
+- MWOSD работает как простой дисплей и показывает экран, отправленный с FC.
+- Раскладка OSD настраивается на вкладке OSD в Betaflight App.
+
+Ограничения:
+
+- Скорость обновления экрана ниже, чем при типичной установке.
+- Если этот режим нужен, отправьте запрос команде MWOSD. Чтобы решить проблемы с мерцанием изображения, требуется небольшая доработка.
+
+Чтобы использовать режим DISPLAYPORT:
+
+- Установите последнюю прошивку MWOSD на OSD.
+- ЧИТАЙТЕ ВНИМАТЕЛЬНО: установите `FC fonts` на OSD через конфигуратор MWOSD GUI. При использовании шрифтов MWOSD могут отображаться странные символы.
+- В GUI-конфигураторе FC параметр Use OSD должен быть включён.
+
+Если вы собираете собственную прошивку Betaflight FC:
+
+- Соберите прошивку FC с дополнительными опциями. Например: make `OPTIONS=USE_OSD USE_OSD_OVER_MSP_DISPLAYPORT REVOLT`
+- Так включатся вкладка OSD и полная поддержка DISPLAYPORT со стороны FC.
+
+См. также: [Настройка CMS](OSD-Profiles#screen-and-display-adjustment)

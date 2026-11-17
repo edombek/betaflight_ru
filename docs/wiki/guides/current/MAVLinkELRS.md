@@ -1,60 +1,60 @@
-# MAVLink Telemetry to Connect Betaflight to the Mission Planner Ground Control Station.
+# Телеметрия MAVLink для подключения Betaflight к наземной станции Mission Planner {#mavlink-telemetry-to-connect-betaflight-to-the-mission-planner-ground-control-station}
 
-The Betaflight can be connected to Ground Control Stations by using ExpressLRS-MAVLink mode:
+Betaflight можно подключить к наземным станциям управления в режиме ExpressLRS-MAVLink:
 https://www.expresslrs.org/software/mavlink/
 
-## Betaflight firmware flashing
+## Прошивка Betaflight {#betaflight-firmware-flashing}
 
-Set MAVLink as Serial RX and telemetry protocols and flash firmware.
+Задайте MAVLink как протокол Serial RX и протокол телеметрии и прошейте прошивку.
 ![image](/img/mavlink/mavlink_flash.jpg)
 
-If you want to use a CRSF protocol in the future too, then set SERIALRX_CRSF and TELEMETRY_CRSF option as Custom Defines.
+Если в будущем вы захотите использовать и протокол CRSF, задайте опции SERIALRX_CRSF и TELEMETRY_CRSF как Custom Defines.
 
-## Betaflight setup
+## Настройка Betaflight {#betaflight-setup}
 
-Use MAVLink as Serial receiver provider.
-Set Serial RX mode for ELRS receiver port and set MAVLink as telemetry output.
-Use default telemetry baud rate.
+Используйте MAVLink как провайдер последовательного приёмника.
+Задайте режим Serial RX для порта приёмника ELRS и MAVLink как вывод телеметрии.
+Используйте скорость передачи телеметрии по умолчанию.
 ![image](/img/mavlink/mavlink_receiver.jpg)
 ![image](/img/mavlink/mavlink_port.jpg)
 
-If you flashed MAVLink and CRSF protocol both, you can switch on CRSF serial RX and telemetry mode when it needs.
-Please pay attention!
-Do not save CRSF Serial RX and MAVLink telemetry output at the same time; these settings are incompatible and can reset port configuration.
+Если вы прошили и протокол MAVLink, и CRSF, можно при необходимости переключаться на режим последовательного RX и телеметрии CRSF.
+Обратите внимание!
+Не сохраняйте одновременно CRSF Serial RX и вывод телеметрии MAVLink: эти настройки несовместимы и могут сбросить конфигурацию порта.
 
-## ExpressLRS setup
+## Настройка ExpressLRS {#expresslrs-setup}
 
-Setup ExpressLRS and Ground control station follow ExpressLRS manual https://www.expresslrs.org/software/mavlink/#flashing-elrs-for-mavlink
+Настройте ExpressLRS и наземную станцию управления по инструкции ExpressLRS https://www.expresslrs.org/software/mavlink/#flashing-elrs-for-mavlink
 
-## Extended Betaflight settings
+## Дополнительные настройки Betaflight {#extended-betaflight-settings}
 
-### The Betaflight has CLI commands to tune MAVLink data packets rates:
+### В Betaflight есть команды CLI для настройки частот пакетов данных MAVLink: {#the-betaflight-has-cli-commands-to-tune-mavlink-data-packets-rates}
 
-mavlink_pos_rate - GPS data frame rate (default is 2Hz)
+mavlink_pos_rate — частота кадров данных GPS (по умолчанию 2 Гц)
 
-mavlink_rc_chan_rate - RC data frame rate (default is 1Hz)
+mavlink_rc_chan_rate — частота кадров данных RC (по умолчанию 1 Гц)
 
-mavlink_ext_status_rate - Status data frame rate (default is 2Hz)
+mavlink_ext_status_rate — частота кадров данных статуса (по умолчанию 2 Гц)
 
-mavlink_extra1_rate - Attitudes data frame rate (default is 2Hz)
+mavlink_extra1_rate — частота кадров данных об ориентации (по умолчанию 2 Гц)
 
-mavlink_extra2_rate - Heartbeat + VFR HUD data frame rate (default is 2Hz)
+mavlink_extra2_rate — частота кадров Heartbeat и VFR HUD (по умолчанию 2 Гц)
 
-mavlink_extra3_rate - Extended battery state data frame rate (default is 1Hz)
+mavlink_extra3_rate — частота кадров расширенного состояния аккумулятора (по умолчанию 1 Гц)
 
-## Verify MAVLink telemetry
+## Проверка телеметрии MAVLink {#verify-mavlink-telemetry}
 
-Set _MAVLINK_TELEMETRY_ blackbox debug mode in the firmware app and use Blackbox Explorer.
+Включите режим отладки чёрного ящика _MAVLINK_TELEMETRY_ в приложении прошивки и воспользуйтесь Blackbox Explorer.
 
 ![image](/img/mavlink/mavlink_bbe_debug.jpg)
 
-The Debug blackbox curves show MAVlink packets transmit counters to get real telemetry data rates.
+Кривые отладки чёрного ящика показывают счётчики передаваемых пакетов MAVLink, по которым можно получить реальные частоты телеметрии.
 ![image](/img/mavlink/mavlink_telem_rates.jpg)
 
-Check, that TX buffer has free space and it does not drop down to zero value.
-The Betaflight telemetry prevents TX buffer overflow by using mavlink_min_txbuff CLI parameters.
-The telemetries data are sent when free TX buffer space is more than mavlink_min_txbuff value.
-The default mavlink_min_txbuff value is 35%.
+Проверьте, что в буфере TX есть свободное место и он не падает до нуля.
+Телеметрия Betaflight предотвращает переполнение буфера TX с помощью параметров CLI mavlink_min_txbuff.
+Данные телеметрии отправляются, когда свободного места в буфере TX больше значения mavlink_min_txbuff.
+Значение mavlink_min_txbuff по умолчанию — 35 %.
 ![image](/img/mavlink/mavlink_telem_work.jpg)
-Also, check actual RC data rate. It is 100Hz in my case.
+Также проверьте фактическую частоту данных RC. В моём случае это 100 Гц.
 ![image](/img/mavlink/mavlink_rc_data.jpg)

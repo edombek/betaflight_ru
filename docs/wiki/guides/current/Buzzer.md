@@ -1,30 +1,30 @@
-# Buzzer
+# Зуммер {#buzzer}
 
-Betaflight supports a buzzer which is used for the following purposes:
+Betaflight поддерживает зуммер (пищалку), который используется для следующего:
 
-- Low and critical battery alarms (when battery monitoring enabled)
-- Arm/disarm tones (and warning beeps while armed)
-- Notification of calibration complete status
-- TX-AUX operated beeping - useful for locating your aircraft after a crash
-- Failsafe status
-- Flight mode change
-- Rate profile change (via TX-AUX switch)
+- Тревоги о низком и критическом заряде аккумулятора (если включён контроль аккумулятора)
+- Звуки армирования и дизарма (а также предупреждающие писки при армировании)
+- Уведомление о завершении калибровки
+- Писк по тумблеру TX-AUX — полезно, чтобы найти аппарат после падения
+- Статус failsafe
+- Смена режима полёта
+- Смена профиля рейтов (через тумблер TX-AUX)
 
-If the arm/disarm is via the control stick, holding the stick in the disarm position will sound a repeating tone. This can be used as a lost-model locator.
+Если армирование и дизарм выполняются стиком, удержание стика в положении дизарма включает повторяющийся звук. Это можно использовать для поиска потерянной модели.
 
-Three beeps immediately after powering the board means that the gyroscope calibration has completed successfully. Betaflight calibrates the gyro automatically upon every power-up. It is important that the copter stay still on the ground until the three beeps sound, so that gyro calibration isn't thrown off. If you move the copter significantly during calibration, Betaflight will detect this, and will automatically re-start the calibration once the copter is still again. This will delay the "three beeps" tone. If you move the copter just a little bit, the gyro calibration may be incorrect, and the copter may not fly correctly. In this case, the gyro calibration can be performed manually via [stick command](Controls), or you may simply power cycle the board.
+Три писка сразу после подачи питания на плату означают, что калибровка гироскопа успешно завершена. Betaflight калибрует гироскоп автоматически при каждом включении. Важно, чтобы коптер оставался неподвижным на земле, пока не прозвучат три писка, иначе калибровка гироскопа собьётся. Если заметно сдвинуть коптер во время калибровки, Betaflight это обнаружит и автоматически начнёт калибровку заново, когда коптер снова будет неподвижен. Из-за этого звук «трёх писков» задержится. Если сдвинуть коптер совсем чуть-чуть, калибровка гироскопа может оказаться неверной, и коптер может летать неправильно. В этом случае калибровку гироскопа можно выполнить вручную с помощью [стик-команды](Controls) или просто перезапустить питание платы.
 
-There is a special arming tone used if a GPS fix has been attained, and there's a "ready" tone sounded after a GPS fix has been attained (only happens once). The tone sounded via the TX-AUX-switch will count out the number of satellites (if GPS fix).
+Есть специальный звук армирования, если получен фикс GPS, и звук «ready», который звучит после получения фикса GPS (только один раз). Звук по тумблеру TX-AUX отсчитывает количество спутников (при наличии фикса GPS).
 
-The CLI command `play_sound` is useful for demonstrating the buzzer tones. Repeatedly entering the command will play the various tones in turn. Entering the command with a numeric-index parameter (see below) will play the associated tone.
+Команда CLI `play_sound` полезна для демонстрации звуков зуммера. Повторный ввод команды проигрывает разные звуки по очереди. Ввод команды с числовым параметром индекса (см. ниже) проигрывает соответствующий звук.
 
-Buzzer is enabled by default on platforms that have buzzer connections.
+На платформах, где есть подключение зуммера, зуммер включён по умолчанию.
 
-## Tone sequences
+## Последовательности звуков {#tone-sequences}
 
-Buzzer tone sequences (square wave generation) are made so that : 1st, 3rd, 5th, .. are the delays how long the beeper is on and 2nd, 4th, 6th, .. are the delays how long beeper is off. Delays are in milliseconds/10 (i.e., 5 => 50ms).
+Последовательности звуков зуммера (генерация прямоугольной волны) устроены так: 1-е, 3-е, 5-е и т. д. значения — задержки, сколько зуммер включён, а 2-е, 4-е, 6-е и т. д. — задержки, сколько он выключен. Задержки задаются в миллисекундах/10 (то есть 5 => 50 мс).
 
-Sequences available in Betaflight are :
+Доступные в Betaflight последовательности:
 
 ```
 0    GYRO_CALIBRATED       20, 10, 20, 10, 20, 10	Gyro is calibrated
@@ -45,14 +45,14 @@ Sequences available in Betaflight are :
 15   ARMED                 0, 245, 10, 5	Board is armed (after pause ; repeats until board is disarmed or throttle is increased)
 ```
 
-## Types of buzzer supported
+## Поддерживаемые типы зуммеров {#types-of-buzzer-supported}
 
-The buzzers are enabled/disabled by simply enabling or disabling a GPIO output pin on the board.
-This means the buzzer must be able to generate its own tone simply by having power applied to it.
+Зуммеры включаются и выключаются простым включением или выключением выходного пина GPIO на плате.
+Это значит, что зуммер должен уметь сам генерировать звук, как только на него подано питание.
 
-Buzzers that need an analog or PWM signal do not work and will make clicking noises or no sound at all.
+Зуммеры, которым нужен аналоговый сигнал или ШИМ, не работают: они будут щёлкать или вообще молчать.
 
-Examples of a known-working buzzers.
+Примеры заведомо рабочих зуммеров.
 
 - [Hcm1205x Miniature Buzzer 5v](http://www.rapidonline.com/Audio-Visual/Hcm1205x-Miniature-Buzzer-5v-35-0055)
 - [5V Electromagnetic Active Buzzer Continuous Beep](http://www.banggood.com/10Pcs-5V-Electromagnetic-Active-Buzzer-Continuous-Beep-Continuously-p-943524.html)

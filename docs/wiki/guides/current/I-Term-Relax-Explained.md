@@ -1,44 +1,44 @@
-# Iterm Relax Explained
+# Как работает Iterm Relax {#iterm-relax-explained}
 
-I term relax aims to inhibit **I** during fast manoeuvres by preventing it to further accumulate. Simply put I term relax will keep **I** constant during fast manoeuvres.
+I term relax стремится подавить **I** при быстрых манёврах, не давая ему накапливаться дальше. Проще говоря, I term relax удерживает **I** постоянным во время быстрых манёвров.
 
-I term is relax rely on setpoint or gyro (**iterm_relax_type**) to detect such manoeuvres and preventing I term to accumulate further.
-To tune when I term accumulation should be suppressed a cutoff value (**iterm_relax_cutoff**) can be set.
-The lower the cutoff value the earlier I term accumulation is suppressed.
+I term relax опирается на уставку или гироскоп (**iterm_relax_type**), чтобы распознавать такие манёвры и не давать I накапливаться дальше.
+Чтобы настроить, когда накопление I должно подавляться, можно задать пороговое значение (**iterm_relax_cutoff**).
+Чем ниже порог, тем раньше подавляется накопление I.
 
-- In setpoint mode this suppression is based on the speed of the change in setpoint.
-- In gyro mode this suppression is based on [TBD].
+- В режиме setpoint подавление основано на скорости изменения уставки.
+- В режиме gyro подавление основано на [TBD].
 
-The following log traces demonstrate how different cutoff value affect I term relax (I value in green and setpoint in red).
+Приведённые ниже графики логов показывают, как разные значения порога влияют на I term relax (значение I — зелёным, уставка — красным).
 ![](https://user-images.githubusercontent.com/2025999/75752099-4bcca800-5d28-11ea-9ef3-9e43ac5314f9.png)
 
-## Freestyle Tune
+## Настройка для фристайла {#freestyle-tune}
 
-For smooth flying such as freestyle when extremely fast and aggressive turns are rare I term can be relaxed as far as completely inhibit it during manoeuvres. Freestyle tuning might requires lower cutoff values, typically about 10-15.
+При плавном полёте, например во фристайле, когда очень быстрые и агрессивные развороты редки, I можно расслаблять вплоть до полного подавления во время манёвров. Для фристайла может понадобиться меньшее значение порога, обычно около 10–15.
 
-Ideally I term should be 'locked' as the moves starts and come back on shortly after the sticks stop moving as illustrated in the log trace below.
+В идеале I должен «блокироваться» в начале движения и возвращаться вскоре после того, как стики перестали двигаться, как показано на графике ниже.
 
 ![](https://user-images.githubusercontent.com/2025999/75110071-ae87ba80-5629-11ea-8644-58072c21fa2d.jpg)
 
-## Racing Tune
+## Настройка для гонок {#racing-tune}
 
-When racing shorter I term accumulation suppression allows the quad to better track aggressive turns and quick blips. Racing tuning might requires higher cutoff values, typically about 20-30.
-For example, in the above log trace a higher cutoff value allows for better setpoint tracking on quick twitch inputs.
+В гонках более короткое подавление накопления I позволяет кваду лучше отслеживать агрессивные развороты и быстрые «циркули». Для гоночной настройки может понадобиться большее значение порога, обычно около 20–30.
+Например, на графике выше большее значение порога даёт лучшее отслеживание уставки при быстрых резких вводах.
 
 ![](https://user-images.githubusercontent.com/2025999/75110143-98c6c500-562a-11ea-980f-2753421dd824.jpg)
 
-## Known Drawbacks
+## Известные недостатки {#known-drawbacks}
 
-Because I is 'locked' to the pre-existing value before entering a fast maneuver, when it comes back on the old I offset takes a little while to resolve.
+Поскольку I «блокируется» на значении, которое было до входа в быстрый манёвр, после его возврата старом смещению I нужно некоторое время, чтобы рассосаться.
 
 ![](https://user-images.githubusercontent.com/2025999/75109721-61eeb000-5626-11ea-81ef-75bee6628d59.jpg)
 
-Such effect is even more prominent with gyro mode, since the I term locking is slightly delayed compared to setpoint.
+В режиме gyro этот эффект ещё заметнее, так как блокировка I происходит с небольшой задержкой относительно setpoint.
 
 ![](https://user-images.githubusercontent.com/2025999/75109705-25bb4f80-5626-11ea-925f-ad0f5fd54eb8.jpg)
 
-### How to fix this? Increasing modes
+### Как это исправить? Режимы INCREASING {#how-to-fix-this-increasing-modes}
 
-This can be fixed using the **INCREASING** modes of the Iterm Relax. The Iterm Relax can be configured in _RP, RPY, RP_INC_ and _RPY_INC_ modes. The two modes that have the _\_INC_ in the name only lock the I accumulation from INCREASING, letting it to reduce if the I accumulation is not needed anymore.
+Это можно исправить с помощью режимов **INCREASING** в Iterm Relax. Iterm Relax настраивается в режимах _RP_, _RPY_, _RP_INC_ и _RPY_INC_. Два режима, в названии которых есть _\_INC_, блокируют только РОСТ накопления I, позволяя ему уменьшаться, когда накопление I больше не нужно.
 
-By default Betaflight uses the _RP_ mode, so if you want to remove this accumulation you can change it to _RP_INC_.
+По умолчанию Betaflight использует режим _RP_, поэтому чтобы убрать это накопление, можно переключить его на _RP_INC_.
