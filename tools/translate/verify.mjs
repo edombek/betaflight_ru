@@ -115,11 +115,24 @@ function stripFences(text) {
  * сырой '<' безопасен и не ломает MDX.
  */
 function stripCodeForMdx(text) {
-  const lines = stripFences(text).split('\n');
-  const out = [];
+  const lines = text.split('\n');
+  const out = lines.map(() => '');
+  let open = null;
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
+    const fence = line.match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (!open && fence) {
+      open = fence[1][0];
+      i++;
+      continue;
+    }
+    if (open) {
+      const close = line.match(/^\s*(`{3,}|~{3,})\s*$/);
+      if (close && close[1][0] === open) open = null;
+      i++;
+      continue;
+    }
     if (INDENTED.test(line) && line.trim() && canStartIndented(lines, i)) {
       while (i < lines.length) {
         const l = lines[i];
@@ -143,7 +156,7 @@ function stripCodeForMdx(text) {
       while (i < lines.length && lines[i].trim()) i++;
       continue;
     }
-    out.push(line);
+    out[i] = line;
     i++;
   }
   return out.join('\n');
@@ -347,7 +360,8 @@ for (const file of args) {
     .replace(/\$[^$\n]*\$/g, ' ')
     .split('\n');
   mdxSafe.forEach((line, i) => {
-    if (/<(?![A-Za-z/!?])/.test(line)) {
+    // '\<' — валидное экранирование в MDX, не считаем сырым символом
+    if (/<(?![A-Za-z/!?])/.test(line.replace(/\\</g, ' '))) {
       fileErrors.push(`MDX: сырой '<' в строке ${i + 1} — используйте &lt; или переформулируйте`);
     }
   });
@@ -360,7 +374,9 @@ for (const file of args) {
   } else {
     const slugger = new GithubSlugger();
     aH.forEach((h, i) => {
-      const expected = slugger.slug(plainHeading(h.text));
+      const slug = slugger.slug(plainHeading(h.text));
+      // в оригинале может быть явный якорь — он имеет приоритет
+      const expected = h.id || slug;
       if (bH[i].id !== expected) {
         fileErrors.push(
           `якорь заголовка #${i + 1} "${bH[i].text.slice(0, 60)}": ожидался "{#${expected}}", получен ${bH[i].id ? `"{#${bH[i].id}}"` : 'отсутствует'}`,

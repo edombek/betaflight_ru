@@ -1,16 +1,16 @@
 # Статус перевода
 
-Обновлено: 2026-11-17
+Обновлено: 2026-11-18
 
 ## Сейчас
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 126 / 383 md-файлов (33%), 14 750 / 62 936 строк (23%)
+- **Переведено:** 129 / 383 md-файлов (34%), 16 380 / 62 936 строк (26%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** батч 11 `docs/wiki/guides/current` (крупные: Serial 482, GPS-Rescue 531, Magnetometer 614)
+- **Следующий шаг:** батч 12 `docs/wiki/guides/current` (крупные: LED-Strip-Functionality 826, PID-Tuning-Guide 996, Cli 1204, FAQ 1729, Community-Presets 1731, Betaflight-2025.12-CLI-commands 2098)
 
 ## Прогресс по фазам
 
@@ -19,7 +19,7 @@
 | 0    | Импорт upstream, сборка, dev-сервер                      |     — |      — | готово   |
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
-| 3    | `wiki/guides/current`                                    |    94 |     85 | в работе |
+| 3    | `wiki/guides/current`                                    |    94 |     88 | в работе |
 | 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |      0 | ожидает  |
 | 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
@@ -48,3 +48,4 @@
 - 2026-11-17 — восьмой батч `docs/wiki/guides/current` (3 файла 329–379 строк: сервоприводы, Failsafe, фильтрация RPM DShot); verify и build OK.
 - 2026-11-17 — девятый батч `docs/wiki/guides/current` (4 файла 398–448 строк: приёмники, микшер, VTX, режимы отладки); verify и build OK.
 - 2026-11-17 — десятый батч `docs/wiki/guides/current` (12 файлов 67–91 строка: PSD-графики, дисплей, телеметрия ESC, Launch Control, IRC Tramp, serial passthrough, армирование, MSP-управление, SPI RX, Feed Forward 2.0, телеметрия, FPort); verify и build OK.
+- 2026-11-18 — одиннадцатый батч `docs/wiki/guides/current` (3 крупных файла: Serial 482, GPS-Rescue 531, Magnetometer 614); `anchors.mjs` учитывает явные якоря upstream, `verify.mjs` игнорирует экранированный `<` и сообщает реальные номера строк; verify (1 предупреждение — индентированный код) и build OK.

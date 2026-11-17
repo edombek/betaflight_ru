@@ -52,3 +52,6 @@ for (const f of execSync("git diff --name-only -- docs blog",{encoding:"utf8"}).
 | 2026-11-17 | `guides/current` (батч 6)      | OK     | OK    | 7 файлов: Barometer, Build Options, GPS Rescue, Soft Mounting, Blackbox, Battery, Profiles                                            |
 | 2026-11-17 | `guides/current` (батч 7)      | OK     | OK    | 7 файлов: GPS, FPV camera control, fixed wing, Pinio, SmartAudio, freestyle, in-flight adjustments; 3 предупреждения — идентификаторы |
 | 2026-11-17 | `guides/current` (батч 8)      | OK     | OK    | 3 файла: servos, Failsafe, DShot RPM filtering                                                                                        |
+| 2026-11-17 | `guides/current` (батч 9)      | OK     | OK    | 4 файла: приёмники, микшер, VTX, режимы отладки                                                                                       |
+| 2026-11-17 | `guides/current` (батч 10)     | OK     | OK    | 12 файлов 67–91 строка: PSD, дисплей, телеметрия ESC, Launch Control, IRC Tramp, serial passthrough, армирование, MSP, SPI RX, FF 2.0 |
+| 2026-11-18 | `guides/current` (батч 11)     | OK     | OK    | 3 крупных файла: Serial, GPS-Rescue, Magnetometer; 1 предупреждение — индентированный код `serialpassthrough`                         |

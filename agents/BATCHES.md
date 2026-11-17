@@ -52,4 +52,8 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | 7    | `guides/current`, батч 4 (6 файлов 119–133 строк)        | 8712c60 | OK     | OK    |
 | 8    | `guides/current`, батч 5 (6 файлов 140–160 строк)        | cbb4ea0 | OK     | OK    |
 | 9    | `guides/current`, батч 6 (7 файлов 170–254 строки)       | ced4aff | OK     | OK    |
-| 10   | `guides/current`, батч 7 (7 файлов 265–308 строк)        | —       | OK     | OK    |
+| 10   | `guides/current`, батч 7 (7 файлов 265–308 строк)        | fc1fdb8 | OK     | OK    |
+| 11   | `guides/current`, батч 8 (3 файла 329–379 строк)         | dcf6a8d | OK     | OK    |
+| 12   | `guides/current`, батч 9 (4 файла 398–448 строк)         | e3bd8d9 | OK     | OK    |
+| 13   | `guides/current`, батч 10 (12 файлов 67–91 строка)       | bb396a1 | OK     | OK    |
+| 14   | `guides/current`, батч 11 (3 крупных файла 482–614)      | —       | OK     | OK    |

@@ -1,614 +1,614 @@
 import MagOrientation from '/img/MagOrientationDiagram.png'
 
-# Magnetometer / Compass
+# Магнитометр / компас {#magnetometer--compass}
 
 :::warning
 
-These notes only apply to Magnetometers in Betaflight 4.5 or higher
+Эти заметки относятся только к магнитометрам в Betaflight 4.5 и новее.
 
-Do **NOT** use a magnetometer unless you have confirmed that:
+**НЕ** используйте магнитометр, если вы не убедились, что:
 
-- the magnetometer's axes are correctly oriented
-- the calibration is accurate
-- the returned values are clean and noise-free
-- the correct local declination angle is entered in the CLI
-- the heading returned by the mag is correct
-- Acc is enabled, correctly oriented, and calibrated
-- GPS is included in the firmware, and enabled, to see the heading data
+- оси магнитометра правильно ориентированы
+- калибровка точна
+- возвращаемые значения чистые и без шума
+- правильный угол местного склонения введён в CLI
+- курс, возвращаемый магнитометром, верен
+- акселерометр включён, правильно ориентирован и откалиброван
+- GPS включён в прошивку и активирован, чтобы видеть данные курса
 
 :::
 
-## Introduction
+## Введение {#introduction}
 
-A magnetometer is a 3D electronic compass, returning magnetic field strength in 3 orthogonal axes. Magnetometer data is used to estimate the 'heading' of the quad, meaning the angle in degrees between the nose of the quad and "true North". When set up correctly, the returned value should, for example, be 90° when the nose of the quad is pointing due East, 180° when pointing due South, etc.
+Магнитометр — это трёхмерный электронный компас, возвращающий напряжённость магнитного поля по трём ортогональным осям. Данные магнитометра используются для оценки «курса» квадрокоптера, то есть угла в градусах между носом квадрокоптера и «истинным севером». При правильной настройке возвращаемое значение должно, например, быть 90°, когда нос квадрокоптера направлен строго на восток, 180° при направлении строго на юг и т. д.
 
-Mag information improves behavior in GPS Rescue during the climb and descend phases, where wind and drift can confuse a GPS-only heading. It essential for accurate position hold, which we will support later.
+Информация магнитометра улучшает поведение GPS Rescue в фазах набора высоты и снижения, где ветер и дрейф могут запутать курс, определяемый только по GPS. Она необходима для точного удержания позиции, которое мы поддержим позже.
 
-The Mag heading is shown numerically in Configurator on the main Setup screen, in the GPS tab, and graphically over the Map in the GPS tab.
+Курс магнитометра показывается численно в конфигураторе на главном экране Setup, на вкладке GPS и графически поверх карты на вкладке GPS.
 
-## Summary
+## Краткое резюме {#summary}
 
-- please read _all_ of this document before using a magnetometer (3D compass)
-- the firmware must be custom built to include Mag support
-- the magnetometer must power up at the same time as the flight controller
-- the CLI `status` command must show the correct hardware as being connected
-- the magnetometer must be oriented correctly, and the orientation must be checked
-- the magnetometer must be calibrated accurately
-- the local declination angle must be set in the CLI
-- the mag heading must be checked in Configurator, and compared to values reported from the compass of a mobile phone.
-- the user must confirm that the reported heading is correct while in flight, from mag alone, during test flights (enable Mag, disable GPS and show heading in the OSD)
-- the user must get GPS Rescue working properly, without Mag, before enabling the Mag
-- the user must make careful tests of GPS Rescue after later adding Mag. With Mag, the initial rotation/climb phase, and the descent phase, should show more accurate heading control, especially in windy conditions. If it makes no difference to the rescue, or causes problems, don't use Mag.
+- пожалуйста, прочитайте _весь_ этот документ, прежде чем использовать магнитометр (3D-компас)
+- прошивка должна быть собрана специально с поддержкой магнитометра
+- магнитометр должен включаться одновременно с полётным контроллером
+- команда CLI `status` должна показывать правильную аппаратуру как подключённую
+- магнитометр должен быть правильно ориентирован, и ориентацию нужно проверить
+- магнитометр должен быть точно откалиброван
+- угол местного склонения должен быть задан в CLI
+- курс магнитометра нужно проверить в конфигураторе и сравнить со значениями, которые показывает компас мобильного телефона
+- пользователь должен подтвердить, что сообщаемый курс верен в полёте по одному магнитометру во время тестовых полётов (включите магнитометр, отключите GPS и показывайте курс в OSD)
+- пользователь должен добиться правильной работы GPS Rescue без магнитометра, прежде чем включать магнитометр
+- пользователь должен тщательно проверить GPS Rescue после последующего добавления магнитометра. С магнитометром начальная фаза вращения/набора высоты и фаза снижения должны показывать более точное управление курсом, особенно в ветреную погоду. Если это не меняет спасение или создаёт проблемы, не используйте магнитометр.
 
 :::danger
-DO NOT enable Mag if you rely on GPS rescue, until you are ABSOLUTELY CERTAIN that the Mag data is accurate and reliable!
+НЕ включайте магнитометр, если полагаетесь на GPS Rescue, пока не будете АБСОЛЮТНО УВЕРЕНЫ, что данные магнитометра точны и надёжны!
 :::
 
-## What is a Magnetometer? {#magnetometer-explanation}
+## Что такое магнитометр? {#magnetometer-explanation}
 
-A magnetometer is a three-axis device that detects the strength and direction of the local [magnetic field](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)[^1].
+Магнитометр — это трёхосевое устройство, которое определяет напряжённость и направление местного [магнитного поля](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)[^1].
 
-Magnetometer sensors output data on three mutually perpendicular axes: X, Y and Z. The axes are typically configured so that if Z is up, and X is forward, Y points left. This is true for the popular QMC5883L. However, some magnetometers orient the axes differently.
+Датчики магнитометра выдают данные по трём взаимно перпендикулярным осям: X, Y и Z. Оси обычно настраиваются так, что если Z направлена вверх, а X — вперёд, то Y указывает влево. Это верно для популярного QMC5883L. Однако некоторые магнитометры ориентируют оси иначе.
 
-When one of the Mag sensor's three axes points directly parallel and to the North of a magnetic field line, that axis returns its most positive value, and the other two axes return zero. Conversely, when pointing in the opposite direction, ie to the South end of the field, the same axis returns its most negative value, and the other two axes return zero. These raw values can be shown in the Sensors tab using the `MAG_CALIB` debug, and this is how the user can check the orientation of the axes of their module.
+Когда одна из трёх осей датчика магнитометра направлена прямо параллельно линии магнитного поля и на её северный конец, эта ось возвращает максимальное положительное значение, а две другие оси — ноль. Наоборот, при направлении в противоположную сторону, то есть на южный конец поля, та же ось возвращает максимальное отрицательное значение, а две другие — ноль. Эти сырые значения можно увидеть на вкладке Sensors с помощью отладки `MAG_CALIB`, и именно так пользователь может проверить ориентацию осей своего модуля.
 
 :::caution
 
-The orientation of the magnetometer on the quad is very important. In Betaflight, the data from the magnetometer must be returned as follows:
+Ориентация магнитометра на квадрокоптере очень важна. В Betaflight данные магнитометра должны возвращаться следующим образом:
 
-- X must point **forward**
-- Y must point **left**
-- Z must point **up**
+- X должна указывать **вперёд**
+- Y должна указывать **влево**
+- Z должна указывать **вверх**
 
-Always use the Sensors tab to confirm that the sensor orientation is correct. If the Mag is an IST8310, its non-compliant Y axis orientation must be corrected with a custom configuration that rotates the Y axis by 180°.
+Всегда используйте вкладку Sensors, чтобы подтвердить правильность ориентации датчика. Если магнитометр — IST8310, его несоответствующую ориентацию оси Y нужно исправить пользовательской конфигурацией, поворачивающей ось Y на 180°.
 
 :::
 
 <div align="center">
 ![Betaflight Configurator](/img/MagOrientationDiagram.png)
-**Fig. 1** - Magnetometer axes and orientation in relation to the drone as expected by Betaflight.
+**Рис. 1** — Оси и ориентация магнитометра относительно дрона, как их ожидает Betaflight.
 <br></br>
 </div>
 
-## About the Earth's Magnetic Field
+## О магнитном поле Земли {#about-the-earths-magnetic-field}
 
-[The earth's magnetic field](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)[^1] is not uniform. Its field lines usually point a few degrees away from geographic North and either down (in the Northern Hemisphere) or up (in the Southern Hemisphere). Both the field direction and strength vary from place to place.
+[Магнитное поле Земли](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)[^1] неоднородно. Его силовые линии обычно отклоняются на несколько градусов от географического севера и направлены либо вниз (в Северном полушарии), либо вверх (в Южном). И направление, и напряжённость поля различаются от места к месту.
 
-The earth's magnetic field is usually represented in a **NED** (north-east-down) frame of reference. This means that the X axis of the earth's field points North, the Y axis points East, and the Z axis points Down. This representation is not at all relevant for Betaflight's mag orientation, but may be useful when interpreting the magnetic field strength and direction values reported for your location.
+Магнитное поле Земли обычно представляется в **NED**-системе (север-восток-вниз). Это означает, что ось X магнитного поля Земли указывает на север, ось Y — на восток, а ось Z — вниз. Эта система не имеет отношения к ориентации магнитометра в Betaflight, но может быть полезна при интерпретации значений напряжённости и направления магнитного поля для вашей местности.
 
-The absolute strength of the field is measured in Gauss, or milliTeslas, where 1.0 Gauss = 0.1 milliTesla. In my location, the field strength is approximately 0.57 Gauss. Betaflight's sensors tab shows the values reported by the sensor, and these depend on the sensor gain, which can be found in the specification sheet. For example, the QMC5883L returns a value of 3000 for a field strength of 1 Gauss, so that in Sydney I would expect to get a value 1710 when that sensor, after calibration, was aligned directly into the field.
+Абсолютная напряжённость поля измеряется в гауссах или миллитеслах, где 1,0 гаусс = 0,1 миллитесла. В моей местности напряжённость поля примерно 0,57 гаусса. Вкладка sensors Betaflight показывает значения, сообщаемые датчиком, и они зависят от усиления датчика, которое можно найти в спецификации. Например, QMC5883L возвращает значение 3000 для напряжённости поля 1 гаусс, так что в Сиднее я ожидал бы значение 1710, когда этот датчик после калибровки был выровнен прямо по полю.
 
-When we measure the magnetic field at a particular point on earth, we are measuring a local field vector which usually points a few degrees away from geographic North, and either down into the ground in the Northern Hemisphere, or up out of the ground in the Southern Hemisphere. There are considerable angular deviations, especially in the up or down angle, depending upon where you are on the surface of the Earth.
+Когда мы измеряем магнитное поле в конкретной точке Земли, мы измеряем локальный вектор поля, который обычно отклоняется на несколько градусов от географического севера и направлен либо вниз, в землю, в Северном полушарии, либо вверх, из земли, в Южном. Существуют значительные угловые отклонения, особенно по углу вверх или вниз, в зависимости от того, где вы находитесь на поверхности Земли.
 
-The sideways deviation of the Earth's magnetic field from the geographic north is called the **magnetic declination**. It is measured in degrees, with positive values meaning that the magnetic North is to the East of the geographic North.
+Боковое отклонение магнитного поля Земли от географического севера называется **магнитным склонением**. Оно измеряется в градусах, причём положительные значения означают, что магнитный север находится к востоку от географического севера.
 
-The angle at which the field points into (or out of) the Earth's surface is called the **magnetic inclination**, or **magnetic dip**. See [physicsmax.com](https://physicsmax.com/inclination-dip-7371)[^2] for a nice explanation and graphic. Inclination is measured in degrees 'into' the ground. In the Northern Hemisphere the Earth's magnetic field points down into the ground (positive Inclination values), and in the Southern Hemisphere it points up into the sky (negative Inclination values).
+Угол, под которым поле входит в поверхность Земли (или выходит из неё), называется **магнитным наклоном**, или **магнитным погружением**. Хорошее объяснение и графику см. на [physicsmax.com](https://physicsmax.com/inclination-dip-7371)[^2]. Наклон измеряется в градусах «в» землю. В Северном полушарии магнитное поле Земли направлено вниз в землю (положительные значения наклона), а в Южном — вверх в небо (отрицательные значения наклона).
 
-Local Declination and Inclination values are available from online sources such as [NOAA](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml)[^3], or via clickable map at sites like [magnetic-declination.com](https://www.magnetic-declination.com)[^4].
+Значения местного склонения и наклона доступны из онлайн-источников, например [NOAA](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml)[^3], или через интерактивную карту на сайтах вроде [magnetic-declination.com](https://www.magnetic-declination.com)[^4].
 
-As an example, in Sydney, Australia, 151°E 34°S, the Earth's magnetic field is 13° east of geographic North, and steeply upwards out of the ground, at 65°. In other words, the Declination is 13° and the Inclination is -65°. If the Mag is oriented correctly, I should get a maximallly positive value on the Mag X axis, and close to zero on the Y and Z axes, when the nose of my quad is pointed 13° East of North, and 65°s up.
+Например, в Сиднее, Австралия, 151° в. д. 34° ю. ш., магнитное поле Земли отклонено на 13° к востоку от географического севера и круто направлено вверх из земли под углом 65°. Иными словами, склонение равно 13°, а наклон — -65°. Если магнитометр ориентирован правильно, я должен получить максимальное положительное значение по оси X магнитометра и близкие к нулю по осям Y и Z, когда нос моего квадрокоптера направлен на 13° к востоку от севера и на 65° вверх.
 
-## Setting local declination in the CLI
+## Задание местного склонения в CLI {#setting-local-declination-in-the-cli}
 
-In Betaflight 4.5, the CLI variable `mag_declination` was introduced, to correct for declination offsets. When correctly set, Betaflight will return "true North", not "magnetic North", like the GPS course over ground values, which also return true North.
+В Betaflight 4.5 введена переменная CLI `mag_declination` для коррекции смещений склонения. При правильной настройке Betaflight будет возвращать «истинный север», а не «магнитный север», как и значения путевой скорости GPS, которые также возвращают истинный север.
 
-Declination values should be entered in decidegrees; in the above example, `set mag_declination = 130` would correct for a 13° positive declination, and `set mag_declination = 34` for positive 3.4° of declination. A negative local declination, eg -3°, should be entered as `set mag_declination = 3570` (i.e. 3600 - 30).
+Значения склонения следует вводить в дециградусах; в примере выше `set mag_declination = 130` скорректировало бы положительное склонение 13°, а `set mag_declination = 34` — положительное склонение 3,4°. Отрицательное местное склонение, например -3°, следует вводить как `set mag_declination = 3570` (то есть 3600 - 30).
 
 :::note
-In firmware 2025.12 declination has been changed to use a range of 30 degrees.
-13° would still be `130` but -3° needs to be initialized as `-30`.
+В прошивке 2025.12 склонение было изменено на использование диапазона 30 градусов.
+13° по-прежнему будет `130`, но -3° нужно инициализировать как `-30`.
 
-`mag_declination` is the difference of angles (between true and magnetic north).
-Declination value in inhabited areas is within +- 30 degrees range.
-The limit should prevent misuse of declination for other purposes.
+`mag_declination` — это разность углов (между истинным и магнитным севером).
+Значение склонения в обитаемых районах находится в диапазоне ±30 градусов.
+Это ограничение должно предотвратить использование склонения в других целях.
 :::
 
-## Mounting a Magnetometer
+## Установка магнитометра {#mounting-a-magnetometer}
 
-It is a whole lot easier to fix orientation problems if the magnetometer is physically mounted in the same plane as the FC (e.g., flat to the frame).
+Гораздо проще исправлять проблемы ориентации, если магнитометр физически установлен в той же плоскости, что и полётный контроллер (например, плашмя на раме).
 
-The sensor in most standalone Mag modules, e.g. the GY-271 board, is soldered on the top of the board, usually with the Z axis pointing upwards and X forwards (in the direction of the arrow). These kinds of boards usually _do not_ require a 'flip' orientation. They are best mounted:
+Датчик в большинстве отдельных модулей магнитометра, например на плате GY-271, припаян на верхней стороне платы, обычно осью Z вверх и X вперёд (в направлении стрелки). Такие платы обычно _не_ требуют ориентации «flip». Их лучше всего устанавливать:
 
-- centrally
-- in the same plane of the FC, typically both devices 'flat to the frame'
-- as far as possible, away from motors, other metallic objects, and high-current wires
-- with the X axis pointing forward, directly to the nose of the quad, Y left and Z up
+- по центру
+- в той же плоскости, что и FC, обычно оба устройства «плашмя на раме»
+- как можно дальше от моторов, других металлических предметов и проводов с большим током
+- осью X вперёд, прямо к носу квадрокоптера, Y влево и Z вверх
 
-The sensor in most GPS modules is mounted _upside-down_. The Z axis points _downwards_. They require a _'flip'_ orientation.
+Датчик в большинстве GPS-модулей установлен _вверх дном_. Ось Z направлена _вниз_. Они требуют ориентации _«flip»_.
 
-Many GPS modules are mounted with some pitch forward angle. This will put a forward pitch on the Magnetometer, and that means our 'stock' orientation corrections will not work, and that you will need to set up custom Mag orientation in the CLI. It is a whole lot easier, if the Mag ins on the GPS, when the GPS is mounted flat to the FC.
+Многие GPS-модули устанавливаются с некоторым углом наклона вперёд. Это придаст магнитометру наклон вперёд, а значит, наши «штатные» коррекции ориентации не сработают, и вам потребуется настроить пользовательскую ориентацию магнитометра в CLI. Гораздо проще, если магнитометр находится в GPS, установить GPS плашмя на FC.
 
-Note that the sensor can be soldered to the board (GPS or Standalone) with it's X axis facing forward, or backwards, or left, or right, and you may have mounted the module facing forward, sideways or backwards on the quad. Hence the X axis can often point in the wrong direction with respect to the nose of the quad. This is why you should always check the X axis orientation before using the Mag.
+Учтите, что датчик может быть припаян к плате (GPS или отдельной) осью X вперёд, назад, влево или вправо, а модуль вы можете установить на квадрокоптере вперёд, боком или назад. Поэтому ось X часто может указывать не в ту сторону относительно носа квадрокоптера. Именно поэтому всегда следует проверять ориентацию оси X перед использованием магнитометра.
 
-The `Mag alignment` setting in Configurator (`align_mag` in the [CLI](/docs/wiki/app/cli-tab) should be used to correct the orientation. Standard corrections (e.g. `CW90` to rotate the axes 90° clockwise) are provided for common alignment problems. If the module is tilted backwards, or at an unusual angle, a `custom` orientation correction will be required. See the `Magnetometer Orientation` section, below, for more information.
+Настройка `Mag alignment` в конфигураторе (`align_mag` в [CLI](/docs/wiki/app/cli-tab)) должна использоваться для коррекции ориентации. Стандартные коррекции (например, `CW90` для поворота осей на 90° по часовой стрелке) предусмотрены для распространённых проблем выравнивания. Если модуль наклонён назад или под необычным углом, потребуется пользовательская (`custom`) коррекция ориентации. Дополнительную информацию см. в разделе `Magnetometer Orientation` ниже.
 
-## Hardware and Connection
+## Аппаратура и подключение {#hardware-and-connection}
 
-Betaflight's build system must include `Magnetometers`, from the dropdown in the cloud build, or `-DUSE_MAG` for local builds, otherwise there will be no Mag support in the firmware. The Mag build option includes drivers for all supported Magnetometers.
+Система сборки Betaflight должна включать `Magnetometers` из раскрывающегося списка в облачной сборке или `-DUSE_MAG` для локальных сборок, иначе в прошивке не будет поддержки магнитометра. Опция сборки Mag включает драйверы для всех поддерживаемых магнитометров.
 
-Additionally, GPS firmware support should be included in the build, whether or not you use a GPS.
+Кроме того, в сборку следует включить поддержку GPS в прошивке независимо от того, используете вы GPS или нет.
 
-Betaflight provides drivers for the following magnetometers, but not all have been validated to work with Betaflight 4.5 at the time of writing:
+Betaflight предоставляет драйверы для следующих магнитометров, но не все из них проверены на работу с Betaflight 4.5 на момент написания:
 
-- [QMC5883L](https://www.qstcorp.com/upload/pdf/202512/13-52-04%20QMC5883L%20Datasheet%20Rev.%20B.pdf)[^8]. The QMC5883L is provided on the common, and cheap, GY-271 module, and many GPS units. It provides a 200Hz data update rate, 8x sample averaging and 3000 LSB/Gauss sensitivity. Standard axis orientation. Default i2c address 13. We recommend using this mag if it is an option for your build, because its performance has been validated during testing - we know it works well. Discontinued in 2025 and replaced by the QMC5883P, see below.
-- [QMC5883P](https://www.qstcorp.com/upload/pdf/202512/2C939E5AA0704285BC3BE71132B8629B.pdf)[^13]. Successor of the QMC5883L above. It features some upgraded specifications, such as increased range (up to 30 gauss, not relevant for the Earth's magnetic field) and higher sensitivity. Just as the QMC5883L it has built-in temperature compensation, up to a 200 Hz data output rate and up to 8x oversampling. Compared to the QMC5883L, the QMC5883P adds a downsampling filter for better noise performance.
-- [IST8310](https://isentek.com/userfiles/files/IST8310Datasheet_3DMagneticSensors.pdf)[^9] Note that this Mag has a highly unusual axis orientation. Y is to the _right_ when X is forward and Z is up. This Mag will _always_ require a custom axis orientation in the CLI. Data update rate is 160Hz with 16x sample averaging and 330 LSB/Gauss sensitivity. Also note that the IST8310 can have any of four i2c addresses, depending on how the manufacturer of the FC wires it up. Betaflight's driver will connect automatically if the address is configured to be 14. If it does not connect automatically, try set `mag_i2c_address` to either 12, 13 or 15, one of those values should work.
-- [STM's LIS3MDL](https://www.st.com/resource/en/datasheet/lis3mdl.pdf)[^10] This mag is integral to a combined Gyro, Acc and Mag '9 axis' chip from STM. Standard axis orientation. Obsolete, its replacement part is the LIS2MDL below.
-- [LIS2MDL](https://www.st.com/resource/en/datasheet/lis2mdl.pdf)[^12], another magnetometer from STM. Note that the Betaflight driver reverses the X-axis to accommodate common sensor axis orientation and to match the LIS3MDL orientation from above. So if you would normally set the orientation to 180° clockwise based on the chip marker itself, you'd need to use 0° clockwise. Or vice versa. Same goes for the orthogonal orientation: 90° clockwise based on the chip marker would become 270° clockwise and vice versa.
-- [HMC5883L](https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf)[^7] ODR is 75Hz with 1090 LSB/Gauss sensitivity; discontinued and replaced by the QMC6883L. Standard axis orientation. Validated.
-- Deprecated: [AK8963](https://www.alldatasheet.com/datasheet-pdf/pdf/535561/AKM/AK8963.html)[^5] and [AK8975](https://www.alldatasheet.com/datasheet-pdf/pdf/535562/AKM/AK8975.html)[^6], (both discontinued; some versions have Z up, others down, all return standard axis orientation when mounted with X forward).
+- [QMC5883L](https://www.qstcorp.com/upload/pdf/202512/13-52-04%20QMC5883L%20Datasheet%20Rev.%20B.pdf)[^8]. QMC5883L устанавливается на распространённый и дешёвый модуль GY-271 и многие GPS-устройства. Он обеспечивает частоту обновления данных 200 Гц, усреднение по 8 выборкам и чувствительность 3000 LSB/гаусс. Стандартная ориентация осей. Адрес i2c по умолчанию 13. Мы рекомендуем использовать этот магнитометр, если он доступен для вашей сборки, потому что его производительность проверена в тестах — мы знаем, что он хорошо работает. Снят с производства в 2025 году и заменён на QMC5883P, см. ниже.
+- [QMC5883P](https://www.qstcorp.com/upload/pdf/202512/2C939E5AA0704285BC3BE71132B8629B.pdf)[^13]. Преемник QMC5883L выше. Обладает некоторыми улучшенными характеристиками, например увеличенным диапазоном (до 30 гаусс, что неактуально для магнитного поля Земли) и более высокой чувствительностью. Как и QMC5883L, имеет встроенную температурную компенсацию, частоту вывода данных до 200 Гц и передискретизацию до 8 раз. По сравнению с QMC5883L, QMC5883P добавляет фильтр понижающей дискретизации для лучшей работы по шуму.
+- [IST8310](https://isentek.com/userfiles/files/IST8310Datasheet_3DMagneticSensors.pdf)[^9] Учтите, что этот магнитометр имеет крайне необычную ориентацию осей. Y направлена _вправо_, когда X смотрит вперёд, а Z вверх. Этот магнитометр _всегда_ потребует пользовательской ориентации осей в CLI. Частота обновления данных 160 Гц с усреднением по 16 выборкам и чувствительностью 330 LSB/гаусс. Также учтите, что IST8310 может иметь любой из четырёх адресов i2c в зависимости от того, как производитель FC его подключил. Драйвер Betaflight подключится автоматически, если адрес настроен как 14. Если он не подключается автоматически, попробуйте установить `mag_i2c_address` в 12, 13 или 15 — одно из этих значений должно сработать.
+- [LIS3MDL от STM](https://www.st.com/resource/en/datasheet/lis3mdl.pdf)[^10] Этот магнитометр входит в комбинированную «9-осевую» микросхему STM с гироскопом, акселерометром и магнитометром. Стандартная ориентация осей. Устарел, его замена — LIS2MDL ниже.
+- [LIS2MDL](https://www.st.com/resource/en/datasheet/lis2mdl.pdf)[^12], ещё один магнитометр от STM. Учтите, что драйвер Betaflight инвертирует ось X, чтобы соответствовать распространённой ориентации осей датчика и ориентации LIS3MDL выше. Поэтому если вы обычно задали бы ориентацию 180° по часовой стрелке на основе маркировки на микросхеме, вам нужно использовать 0° по часовой стрелке. Или наоборот. То же касается ортогональной ориентации: 90° по часовой стрелке на основе маркировки микросхемы станут 270° по часовой стрелке, и наоборот.
+- [HMC5883L](https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf)[^7] Частота вывода данных 75 Гц с чувствительностью 1090 LSB/гаусс; снят с производства и заменён на QMC6883L. Стандартная ориентация осей. Проверен.
+- Устаревшие: [AK8963](https://www.alldatasheet.com/datasheet-pdf/pdf/535561/AKM/AK8963.html)[^5] и [AK8975](https://www.alldatasheet.com/datasheet-pdf/pdf/535562/AKM/AK8975.html)[^6] (оба сняты с производства; в некоторых версиях Z вверх, в других вниз, все возвращают стандартную ориентацию осей при установке X вперёд).
 
 :::caution
-The AK8963 and AK8975 driver code is deprecated in Betaflight 4.5, and will be removed at some point. These Mags may, or may not, work with Betaflight 4.5. No developers have these units, so we can't test them. Please take particular care when using 4.5 with these Mag units. Confirm that the Mag task does not cause issues with other i2c devices, and that the data from these units is usable. We strongly recommend using a current Mag like the QMC5883L.
+Код драйвера AK8963 и AK8975 устарел в Betaflight 4.5 и будет удалён в какой-то момент. Эти магнитометры могут работать или не работать с Betaflight 4.5. У разработчиков нет таких устройств, поэтому мы не можем их проверить. Пожалуйста, будьте особенно осторожны при использовании 4.5 с этими магнитометрами. Убедитесь, что задача магнитометра не создаёт проблем с другими устройствами i2c и что данные с этих устройств пригодны к использованию. Мы настоятельно рекомендуем использовать современный магнитометр, например QMC5883L.
 :::
 
-The user should use the default `set mag_hardware = AUTO` in CLI, so that Betaflight will automatically identify the Mag and choose the correct driver.
+Пользователю следует использовать значение по умолчанию `set mag_hardware = AUTO` в CLI, чтобы Betaflight автоматически определил магнитометр и выбрал правильный драйвер.
 
 :::warning
-Magnetometer detection takes place on power up. Make sure that the Mag powers up at the same time as the FC.
+Обнаружение магнитометра происходит при включении питания. Убедитесь, что магнитометр включается одновременно с FC.
 :::
 
-The magnetometer is usually connected via i2C. All supported magnetometers are specified only up to 400Hz 'fast' mode. Wire up the SCL and SDA pins on the module to the pins of the same name on the FC, and power the module with either 5V or 3.3V depending its requirements.
+Магнитометр обычно подключается через i2C. Все поддерживаемые магнитометры рассчитаны только до «быстрого» режима 400 Гц. Подключите пины SCL и SDA модуля к одноимённым пинам на FC и подайте на модуль питание 5 В или 3,3 В в зависимости от его требований.
 
-When connected by i2C, the following CLI settings usually work:
+При подключении через i2C обычно работают следующие настройки CLI:
 
 - `set mag_bustype = I2C`
-- `set mag_i2c_address = 0` (automatically determine from the connected Mag)
-- `set mag_i2c_device = 1` (depending on which i2c bus the FC has pinned out; this is usually set automatically for you if the board config is correct)
+- `set mag_i2c_address = 0` (автоматически определяется по подключённому магнитометру)
+- `set mag_i2c_device = 1` (зависит от того, какая шина i2c выведена на FC; обычно это настраивается автоматически, если конфигурация платы верна)
 
-If the mag is not detected:
+Если магнитометр не обнаружен:
 
-- it could be that the FC is using i2c device 2, not device 1, for external i2c mag or baro chips. Check the data sheet for the FC. You can try using `set mag_i2c_device = 2` to see if it will connect.
-- the IST8310 may not be connected on its default address 14. If it is not detected with `set mag_i2c_address = 0`, try `mag_i2c_address` values 12, 13 or 15.
+- возможно, FC использует устройство i2c 2, а не 1, для внешних микросхем магнитометра или барометра. Проверьте спецификацию FC. Можно попробовать `set mag_i2c_device = 2`, чтобы проверить, подключится ли он.
+- IST8310 может не подключаться на своём адресе по умолчанию 14. Если он не обнаруживается с `set mag_i2c_address = 0`, попробуйте значения `mag_i2c_address` 12, 13 или 15.
 
-When the firmware is built with Mag support, the Accelerometer enabled, and a supported Magnetometer is wired up properly, Mag can be enabled in the Configurator's System Configuration tab, and saved. From that point:
+Когда прошивка собрана с поддержкой магнитометра, акселерометр включён, а поддерживаемый магнитометр подключён правильно, магнитометр можно включить на вкладке System Configuration конфигуратора и сохранить. С этого момента:
 
-- the Mag hardware icon at the top (N with triangle above it) will illuminate
-- Mag Alignment settings are available in the top right of the Configuration tab in Configurator
-- in the Sensors tab, enabling Magnetometer at the top will display the current X, Y and Z magnetometer values
-- the `status` command in CLI will show the detected Mag hardware
-
-:::tip
-The Accelerometer must always be enabled when using a Mag, to correct the heading estimate for pitch or roll variations!
-:::
-
-## Magnetometer Orientation {#magnetometer-orientation}
-
-No matter how the magnetometer is mounted, is absolutely essential to confirm proper orientation of the Mag before using it!
+- значок аппаратуры магнитометра вверху (N с треугольником над ним) загорится
+- настройки выравнивания магнитометра доступны в правом верхнем углу вкладки Configuration в конфигураторе
+- на вкладке Sensors включение магнитометра вверху покажет текущие значения магнитометра по X, Y и Z
+- команда `status` в CLI покажет обнаруженную аппаратуру магнитометра
 
 :::tip
+Акселерометр должен быть всегда включён при использовании магнитометра, чтобы корректировать оценку курса при изменениях тангажа и крена!
+:::
 
-When the Mag orientation (alignment) is correct, the 'quad icon' in the Home screen of Configurator should move smoothly and appropriately as the quad is rotated, pitched and rolled. Note that when the quad's attitude is changed very quickly, the heading will initially react quickly, using Gyro and Acc data, and then over the next half second will be adjusted according to the Mag data. If the orientation of the Mag data axes is wrong, or the calibration is off, then the 'quad icon' will turn correctly at first, but then quickly shift to an incorrect heading. That's a red flag; you'll need to fix the orientation, and re-calibrate.
+## Ориентация магнитометра {#magnetometer-orientation}
+
+Независимо от того, как установлен магнитометр, абсолютно необходимо подтвердить правильную ориентацию магнитометра перед его использованием!
+
+:::tip
+
+Когда ориентация (выравнивание) магнитометра верна, «значок квадрокоптера» на главном экране конфигуратора должен плавно и правильно двигаться при поворотах, наклонах и кренах квадрокоптера. Учтите, что при очень быстром изменении ориентации квадрокоптера курс сначала быстро реагирует по данным гироскопа и акселерометра, а затем в течение следующих полсекунды корректируется по данным магнитометра. Если ориентация осей данных магнитометра неверна или калибровка сбита, «значок квадрокоптера» сначала повернётся правильно, но затем быстро сместится на неверный курс. Это тревожный сигнал; вам нужно исправить ориентацию и перекалибровать.
 
 :::
 
-If the orientation is known to be correct, ie Z up and X forward, because you can see the orientation markings on the board, and it's not upside-down, or have confirmed them by checking the little dot on the sensor against the specifications for the Mag, then the default or `CW0` alignment should be correct.
+Если ориентация заведомо верна, то есть Z вверх и X вперёд, потому что вы видите маркировку ориентации на плате и она не перевёрнута, или вы подтвердили её, сверив маленькую точку на датчике со спецификацией магнитометра, то выравнивание по умолчанию или `CW0` должно быть правильным.
 
-If the mag is upright, but X is rotated 90° right, choose `CW90`, etc
+Если магнитометр стоит вертикально, но X повёрнута на 90° вправо, выберите `CW90` и т. д.
 
-If the mag is inverted, choose one of the 'flip' options, until you find the right one.
+Если магнитометр перевёрнут, выберите один из вариантов «flip», пока не найдёте правильный.
 
-If the mag is at a custom angle, choose `CUSTOM` orientation, and enter adjustment values in decidegrees in the CLI (see below).
+Если магнитометр установлен под пользовательским углом, выберите ориентацию `CUSTOM` и введите значения коррекции в дециградусах в CLI (см. ниже).
 
-Note that 'flip' functionally rotates the Mag 180° around the Y axis. You have to experiment with each possible orientation and check each of them until you find one that works. For the HMC5883L/QMC5883L, [this post](https://intofpv.com/t-betaflight-internals-coordinate-system?pid=55575#pid55575)[^11] shows a 'cheat sheet' that may help, but only if the chip itself is visible.
+Учтите, что «flip» функционально поворачивает магнитометр на 180° вокруг оси Y. Вам придётся экспериментировать с каждой возможной ориентацией и проверять каждую, пока не найдёте работающую. Для HMC5883L/QMC5883L [этот пост](https://intofpv.com/t-betaflight-internals-coordinate-system?pid=55575#pid55575)[^11] показывает «шпаргалку», которая может помочь, но только если сама микросхема видна.
 
-### Checking Magnetometer Orientation using Configurator's Sensors Tab
+### Проверка ориентации магнитометра с помощью вкладки Sensors конфигуратора {#checking-magnetometer-orientation-using-configurators-sensors-tab}
 
 :::note
 
-Be sure to set the `Debug Mode` to `MAG_CALIB` in Configurator's Blackbox tab, before using the Sensors Tab to check Mag orientation.
+Обязательно установите `Debug Mode` в `MAG_CALIB` на вкладке Blackbox конфигуратора, прежде чем использовать вкладку Sensors для проверки ориентации магнитометра.
 
-You can enable this Debug Mode even if the quad does not have Blackbox Flash or SD memory. If it has no flash memory, temporarily set the `Blackbox Logging Device` to serial, and don't worry about setting a Port.
+Вы можете включить этот режим отладки, даже если у квадрокоптера нет флеш-памяти или SD-карты Blackbox. Если флеш-памяти нет, временно установите `Blackbox Logging Device` в serial и не беспокойтесь о настройке порта.
 
-Then in the Sensors tab, check the `Debug` option at the top of the screen. You'll then see live Magnetometer values, and calibration values, in real-time.
+Затем на вкладке Sensors отметьте опцию `Debug` в верхней части экрана. Вы увидите живые значения магнитометра и значения калибровки в реальном времени.
 
 :::
 
-The top three panels show the current raw X, Y and Z Mag field strength values, as detected by the sensor, assuming the current orientation and cal values. This information can be used to confirm the orientation, and to monitor the calibration process.
+Три верхние панели показывают текущие сырые значения напряжённости магнитного поля по X, Y и Z, обнаруженные датчиком с учётом текущей ориентации и значений калибровки. Эту информацию можно использовать для подтверждения ориентации и наблюдения за процессом калибровки.
 
-Additionally, during calibration, the lower panels show the Cal values as they are being recalculated. You'll see a spike in these values right at the start of the Cal process. At the bottom of the screen, the lambda value approaches 2000 as the calibration is complete, and on completion it drops to zero. The X Y and Z cal values can be seen there once the cal is complete.
+Кроме того, во время калибровки нижние панели показывают значения cal по мере их пересчёта. В самом начале процесса cal вы увидите всплеск этих значений. Внизу экрана значение lambda приближается к 2000 по мере завершения калибровки и по завершении падает до нуля. Там же после завершения калибровки можно увидеть значения cal по X, Y и Z.
 
 :::note
-Before checking orientation, the sensor must first be 'quick' calibrated!
-This initial calibration does not have to be perfect, but it must be done.
+Перед проверкой ориентации датчик должен быть сначала «быстро» откалиброван!
+Эта начальная калибровка не обязана быть идеальной, но её нужно выполнить.
 :::
 
-When a particular axis is perfectly aligned with the local magnetic field, the other two axes will show zero, or very close to zero. If the value shown is strongly positive, (eg typically a value of at least 1000-2000), that axis is pointing towards the North of the magnetic field. If strongly negative, the axis is pointing the opposite way, i.e., pointing South.
+Когда конкретная ось идеально выровнена с местным магнитным полем, две другие оси покажут ноль или очень близко к нулю. Если показанное значение сильно положительное (например, обычно не менее 1000–2000), эта ось указывает на север магнитного поля. Если сильно отрицательное, ось указывает в противоположную сторону, то есть на юг.
 
-We can use this fact to check the orientation of the Mag after it is attached to the quadcopter. It's best to do this well away from large ferrous metal objects, eg out in an open field or something like that.
+Мы можем использовать этот факт для проверки ориентации магнитометра после его установки на квадрокоптер. Лучше всего делать это подальше от крупных предметов из чёрных металлов, например в открытом поле или в подобном месте.
 
-Before doing the test, we need to know the 'north' direction of the Earth's magnetic field, approximately, at our location.
+Перед тестом нам нужно примерно знать «северное» направление магнитного поля Земли в нашей местности.
 
-First, get your phone out, open the Compass settings, and configure it to return `True North` (not "magnetic" North). Then open the Compass app, and mark a line on the bench, or on the ground, that points to True North/South. At this point, double-check your `Declination` value is set correctly (see above).
+Сначала достаньте телефон, откройте настройки компаса и установите его на показ `True North` (а не «магнитного» севера). Затем откройте приложение компаса и отметьте линию на столе или на земле, указывающую на истинный север/юг. На этом этапе ещё раз проверьте, что значение `Declination` задано правильно (см. выше).
 
-Then look up your local _Inclination_ value.
+Затем найдите значение местного _наклона_.
 
-If you're in the Northern Hemisphere, you'll be pointing the nose of the quad downwards at that angle into the ground, along the North/South magnetic line, when testing the X axis of your sensor.
+Если вы в Северном полушарии, при тестировании оси X датчика вы будете направлять нос квадрокоптера вниз под этим углом в землю вдоль магнитной линии север/юг.
 
-If you're in the Southern Hemisphere, you'll be pointing at that angle up into the sky.
+Если вы в Южном полушарии, вы будете направлять его под этим углом вверх в небо.
 
-Then hook the quad up to Configurator, set up the Debug as above, open the Sensors tab, point the nose of the quad as best possible into the magnetic field.
+Затем подключите квадрокоптер к конфигуратору, настройте отладку как выше, откройте вкладку Sensors и направьте нос квадрокоптера как можно точнее в магнитное поле.
 
-If everything is perfect, you should see a large, positive value in the X axis, and smaller, close to zero values in the Y and Z axes. With a bit of adjustment of the angle of the quad, you should be able to get the Y and Z axes really close to zero. If you figure that the nose of the quad looks like it's pointing North, and at the correct angle to the Horizon, and if X is by far the biggest number, then the X axis is aligned correctly!
+Если всё идеально, вы должны увидеть большое положительное значение по оси X и меньшие, близкие к нулю значения по осям Y и Z. Немного подстраивая угол квадрокоптера, вы сможете добиться значений Y и Z действительно близко к нулю. Если вы видите, что нос квадрокоптера вроде бы указывает на север и под правильным углом к горизонту, и если X — намного большее число, значит ось X выровнена правильно!
 
-If you yaw the quad 180°, pointing the tail of the quad North, you should see a strong negative number on the X axis, and low values on the others.
+Если повернуть квадрокоптер на 180° рысканием, направив хвост на север, вы должны увидеть сильное отрицательное число по оси X и низкие значения по остальным.
 
-You've now confirmed that the X axis is correctly oriented!
+Теперь вы подтвердили, что ось X ориентирована правильно!
 
-Then turn the quad 90° right, pointing the 'left side' of the quad (it's Y axis), directly to Magnetic North. If all is good, the Y axis data will be a big number and X and Z close to zero.
+Затем поверните квадрокоптер на 90° вправо, направив «левую сторону» квадрокоптера (его ось Y) прямо на магнитный север. Если всё хорошо, данные оси Y будут большим числом, а X и Z — близки к нулю.
 
-Finally, hold the quad so that the top of it is pointing directly into the magnetic field vector. By now you should have a good idea where that is. Z should then have a strongly positive value while X and Y should be close to zero.
+Наконец, держите квадрокоптер так, чтобы его верхушка указывала прямо в вектор магнитного поля. К этому моменту вы уже должны хорошо представлять, где он. Тогда Z должна иметь сильно положительное значение, а X и Y — быть близки к нулю.
 
-Complex as this process seems, it is the only way to be 100% sure that the Mag is oriented correctly.
+Как бы сложен ни казался этот процесс, это единственный способ быть на 100 % уверенным, что магнитометр ориентирован правильно.
 
-If you do not get the expected outcome, a software correction for the orientation of the Magnetometer will be required. Keep trying until it works properly.
+Если вы не получите ожидаемого результата, потребуется программная коррекция ориентации магнитометра. Продолжайте пробовать, пока он не заработает правильно.
 
-Remember that if the Mag chip is upside down, as is the case on most GPS modules, you will need a 'flip' orientation. Set that right at the start.
+Помните, что если микросхема магнитометра перевёрнута, как в большинстве GPS-модулей, вам потребуется ориентация «flip». Задайте её с самого начала.
 
-### Software Corrections for Unusual Magnetometer Orientations
+### Программные коррекции для необычных ориентаций магнитометра {#software-corrections-for-unusual-magnetometer-orientations}
 
-To get these corrections right, you must know the direction of the magnetic field lines in your test environment. The mag must have been calibrated at some point before fixing the orientation.
+Чтобы правильно выполнить эти коррекции, вы должны знать направление силовых линий магнитного поля в вашей тестовой среде. Магнитометр должен быть откалиброван в какой-то момент до исправления ориентации.
 
-The goal is to achieve the following result in the Sensors tab, when the specified part of the quad is pointed directly parallel to the field lines:
+Цель — получить следующий результат на вкладке Sensors, когда указанная часть квадрокоптера направлена прямо параллельно силовым линиям:
 
 ---
 
-| Frame part parallel to field lines | X axis  | Y axis  | Z axis  |
-| ---------------------------------- | ------- | ------- | ------- |
-| Nose                               | Maximum | 0       | 0       |
-| Left side                          | 0       | Maximum | 0       |
-| Top                                | 0       | 0       | Maximum |
+| Часть рамы параллельно силовым линиям | Ось X    | Ось Y    | Ось Z    |
+| ------------------------------------- | -------- | -------- | -------- |
+| Нос                                   | Максимум | 0        | 0        |
+| Левая сторона                         | 0        | Максимум | 0        |
+| Верх                                  | 0        | 0        | Максимум |
 
 ---
 
-Usually it's best to do initial tests with the mag mounted flat and square to the frame, in the position you'd like it to be. If the mag is in a GPS, and you plan to pitch the GPS back a bit, worry about the tilt later; keep it flat for now, just be sure to choose a `flip` orientation.
+Обычно лучше всего сначала проводить испытания с магнитометром, установленным плашмя и ровно относительно рамы, в желаемом положении. Если магнитометр находится в GPS и вы планируете немного наклонить GPS назад, не беспокойтесь о наклоне сейчас; пока держите его плашмя, только обязательно выберите ориентацию `flip`.
 
-A good plan is to first check the Z axis. Confirm that it returns a strongly positive number when the top of the quad points directly into to the 'North' of the local field lines. If you get a strongly negative value, the sensor is mounted upside down. You should apply the `CW0_DEG_FLIP` correction at this point, and then move on to check X and Y.
+Хороший план — сначала проверить ось Z. Убедитесь, что она возвращает сильно положительное число, когда верх квадрокоптера направлен прямо на «север» местных силовых линий поля. Если вы получаете сильно отрицательное значение, датчик установлен вверх дном. На этом этапе следует применить коррекцию `CW0_DEG_FLIP`, а затем перейти к проверке X и Y.
 
-To check X, move the quad around until you get a positive value on X, and then make smaller adjustments until you see a maximum on X and a zero on Y and Z. Let's say this happens when the right side of the quad is pointing directly parallel to the field lines. That means the X axis is pointing to the right of the quad, i.e. that the sensor is rotated 90° clockwise. The appropriate correction, assuming Z pointed UP, would be `CW90`. If the Z axis pointed down, you'd need `CW90_FLIP`.
+Чтобы проверить X, двигайте квадрокоптер, пока не получите положительное значение по X, а затем делайте меньшие подстройки, пока не увидите максимум по X и ноль по Y и Z. Допустим, это происходит, когда правая сторона квадрокоптера направлена прямо параллельно силовым линиям. Это означает, что ось X указывает вправо от квадрокоптера, то есть датчик повёрнут на 90° по часовой стрелке. Подходящая коррекция при условии, что Z смотрела ВВЕРХ, была бы `CW90`. Если ось Z смотрела вниз, вам понадобился бы `CW90_FLIP`.
 
-Each time you try a different software orientation, re-test by pointing the nose into to the field lines, looking for a max on X, then check that Y is max when the left side points parallel to the field lines, and finally check that Z is max when the top of the quad points parallel to the field lines. Once you get that, you're done. Unless you intend to tilt the Mag a bit, that is.
+Каждый раз, пробуя другую программную ориентацию, повторяйте тест, направляя нос в силовые линии и ища максимум по X, затем проверяйте, что Y максимальна, когда левая сторона параллельна силовым линиям, и наконец проверяйте, что Z максимальна, когда верх квадрокоптера параллелен силовым линиям. Как только вы этого добьётесь, всё готово. Если только вы не собираетесь немного наклонить магнитометр.
 
-If the Mag is a separate module, it is definitely easiest if it is mounted flat on the quad, with X forward and Z up, if at all possible.
+Если магнитометр — отдельный модуль, определённо проще всего, если его можно установить плашмя на квадрокоптере, с X вперёд и Z вверх.
 
-If the Mag is in a GPS, and you want to pitch the GPS backwards at say 30° an additional 30° correction will be required, that will also pitch the Mag backwards at 30°.
+Если магнитометр находится в GPS и вы хотите наклонить GPS назад, скажем, на 30°, потребуется дополнительная коррекция на 30°, которая также наклонит магнитометр назад на 30°.
 
-Unfortunately, this means that the simple, standard `CW0` type corrections cannot be used. You will need to enable custom mag alignment, with `set align_mag = custom` in CLI. Then a value must be entered for each axis that requires correction, using, for example, `set mag_align_pitch = 300`, which compensates for a 30° pitch alignment problem.
+К сожалению, это означает, что простые стандартные коррекции типа `CW0` использовать нельзя. Вам нужно включить пользовательское выравнивание магнитометра с помощью `set align_mag = custom` в CLI. Затем для каждой оси, требующей коррекции, нужно ввести значение, например `set mag_align_pitch = 300`, что компенсирует проблему выравнивания по тангажу на 30°.
 
-It's probably best to:
+Вероятно, лучше всего:
 
-- first determine the standard correction that works when the module is flat to the frame
-- convert that to a set of custom corrections, in degrees, for each axis
-- figure out what final change is required to correct for the pitch offset of the module.
+- сначала определить стандартную коррекцию, которая работает, когда модуль лежит плашмя на раме
+- преобразовать её в набор пользовательских коррекций в градусах для каждой оси
+- понять, какое итоговое изменение требуется для компенсации смещения тангажа модуля.
 
-Here are some examples:
+Вот несколько примеров:
 
-If the module requires no correction, i.e. it works perfectly, with X forward and Z up as expected in the CW0 or default orientation while flat, and then if it is pitched backwards 30°, `set align_mag = custom` and `set mag_align_pitch = 300` should fix it.
+Если модулю не требуется коррекция, то есть он работает идеально с X вперёд и Z вверх, как ожидается в ориентации CW0 или по умолчанию, когда лежит плашмя, и затем его наклоняют назад на 30°, `set align_mag = custom` и `set mag_align_pitch = 300` должны это исправить.
 
-If the module requires a `CW90` correction while flat, then the combination of `set align_mag = custom`, `set mag_align_yaw = 900` and `set mag_align_roll = -300` will fix the module being pitched backwards 90°. The correction is required on roll since the sensor is logically rotated 90°.
+Если модулю требуется коррекция `CW90`, когда он лежит плашмя, то комбинация `set align_mag = custom`, `set mag_align_yaw = 900` и `set mag_align_roll = -300` исправит наклон модуля назад на 90°. Коррекция по крену требуется, поскольку датчик логически повёрнут на 90°.
 
-A module which requires a `CW90FLIP` correction, and is then pitched back 30°, would require `set align_mag = custom`, `set mag_align_pitch = 1800`, `set mag_align_yaw = 900` and `set mag_align_roll = 300`.
+Модуль, которому требуется коррекция `CW90FLIP`, а затем наклонённый назад на 30°, потребует `set align_mag = custom`, `set mag_align_pitch = 1800`, `set mag_align_yaw = 900` и `set mag_align_roll = 300`.
 
-Note that if the board is rotated 90°, corrections for pitch must be done using roll.
+Учтите, что если плата повёрнута на 90°, коррекции по тангажу нужно выполнять через крен.
 
-## Magnetometer Calibration
+## Калибровка магнитометра {#magnetometer-calibration}
 
-For accurate heading readings, accurate calibration is essential. It can be done at the field or while connected to configurator. If both the Rx and the Mag are powered by USB, a portable USB power source can be used at the field, rather than a LiPo.
+Для точных показаний курса необходима точная калибровка. Её можно выполнить в поле или при подключении к конфигуратору. Если и Rx, и магнитометр питаются от USB, в поле можно использовать портативный источник питания USB вместо LiPo.
 
-Calibration 'zeroes out' local magnetic fields arising from nearby ferrous objects on the quad, such as nearby circuit board components, and any inherent offsets in the sensor.
+Калибровка «обнуляет» локальные магнитные поля от близлежащих ферромагнитных объектов на квадрокоптере, например близких компонентов печатной платы, и любые собственные смещения датчика.
 
-The calibration process can be initiated while connected to Configurator, by clicking the `Calibrate Magnetometer` button on Configurator's main Setup screen, or by using stick commands. The quad must be disarmed.
+Процесс калибровки можно запустить при подключении к конфигуратору, нажав кнопку `Calibrate Magnetometer` на главном экране Setup конфигуратора, или с помощью стиковых команд. Квадрокоптер должен быть в дизарме.
 
-The 'center' or 'cal' value for an axis is a value midway between the min and max values detected for that axis. That 'cal' value is then is subtracted from every reading on that axis, centering all readings around zero. Once the cal value is applied, the reported maximum (most positive) and minimum (most negative) values for each axis should be approximately equal in value, but opposite in sign.
+«Центральное» или «cal» значение для оси — это значение посередине между минимальным и максимальным обнаруженными значениями для этой оси. Затем это значение cal вычитается из каждого показания по этой оси, центрируя все показания вокруг нуля. После применения значения cal сообщаемые максимальное (наиболее положительное) и минимальное (наиболее отрицательное) значения для каждой оси должны быть примерно равны по величине, но противоположны по знаку.
 
-Cal values are saved, and may be edited, in the `mag_calibration` CLI parameter. For example, `set mag_calibration = 35,-130,-75` will cause the heading code to subtract 35 from every X reading, add 130 to every Y reading, and add 75 ro every Z reading.
+Значения cal сохраняются и могут редактироваться в параметре CLI `mag_calibration`. Например, `set mag_calibration = 35,-130,-75` заставит код курса вычитать 35 из каждого показания X, добавлять 130 к каждому показанию Y и добавлять 75 к каждому показанию Z.
 
-For the most accurate calibration results:
+Для наиболее точных результатов калибровки:
 
-- calibrate the quad at, or close to, the intended flight location
-- while calibrating, keep well away from external metallic or magnetic objects
-- do several runs, and confirm that the cal values are consistent each time
-- (expert only) validate that absolute min and max readings are equal on each axis
-- consider removing the motors
+- калибруйте квадрокоптер в предполагаемом месте полёта или рядом с ним
+- во время калибровки держитесь подальше от внешних металлических или магнитных объектов
+- выполните несколько прогонов и убедитесь, что значения cal каждый раз согласуются
+- (только для экспертов) проверьте, что абсолютные минимальные и максимальные показания равны по каждой оси
+- рассмотрите возможность снять моторы
 
 :::note
 
-Magnetic interference from nearby motors can affect calibration very badly.
+Магнитные помехи от близлежащих моторов могут очень сильно влиять на калибровку.
 
-If the motors are turned slowly, and you see twitching of the quad icon on the main Configurator page, significant changes in the Mag heading value, or twitches in the Mag data in the sensors tab, you may have a problem. In flight, these offsets should average out, but during calibration, they will not. This can lead to strangely different cal values on repeated testing, no matter how careful you are. An average of several cal runs may be most accurate. The further away the motors are, and the further above or below the plane of the motors, the less of a problem this is.
+Если медленно поворачивать моторы и вы видите дрожание значка квадрокоптера на главной странице конфигуратора, значительные изменения значения курса магнитометра или скачки данных магнитометра на вкладке sensors, у вас может быть проблема. В полёте эти смещения должны усредняться, но во время калибровки они не усреднятся. Это может привести к странно различающимся значениям cal при повторных тестах, как бы аккуратно вы ни старались. Наиболее точным может быть среднее нескольких прогонов калибровки. Чем дальше моторы и чем выше или ниже плоскости моторов, тем меньше эта проблема.
 
 :::
 
-Calibration values, once acquired, typically do not need to be changed much within your local area. They may require updating or checking if you travel a long way from home.
+Значения калибровки после получения обычно не требуют существенного изменения в пределах вашей местности. Их может потребоваться обновить или проверить, если вы уезжаете далеко от дома.
 
-### Calibration Initiation
+### Запуск калибровки {#calibration-initiation}
 
-It's best to record your previous calibration values before re-calibrating, especially if they were OK before. This can be done with a Preset>Save command, or with `get mag_calibration` in CLI. If the quad has never been calibrated, the values will be `0,0,0`.
+Лучше всего записать предыдущие значения калибровки перед перекалибровкой, особенно если они были нормальными. Это можно сделать командой Preset>Save или `get mag_calibration` в CLI. Если квадрокоптер никогда не калибровался, значения будут `0,0,0`.
 
-The quad must be disarmed to calibrate.
+Для калибровки квадрокоптер должен быть в дизарме.
 
-The 15s delay gives you time to use sticks to initiate the cal process, put the radio down, pick the quad up, and then, once you are ready, you give it a shake, and it starts collecting data.
+15-секундная задержка даёт вам время запустить процесс cal стиками, положить аппаратуру, поднять квадрокоптер и затем, когда будете готовы, встряхнуть его, чтобы начался сбор данных.
 
-There are two ways to initiate the calibration process:
+Есть два способа запустить процесс калибровки:
 
-- clicking the `Calibrate Magnetometer` button in Configurator, keeping connected with a long USB cable; or
-- using _stick commands_ on a mode 2 radio (be absolutely sure that the quad is disarmed!):
-  - right stick straight down (pitch low with roll centered)
-  - left stick in the top right corner (throttle high and yaw fully right)
+- нажать кнопку `Calibrate Magnetometer` в конфигураторе, оставаясь подключённым длинным USB-кабелем; или
+- использовать _стиковые команды_ на аппаратуре mode 2 (обязательно убедитесь, что квадрокоптер в дизарме!):
+  - правый стик прямо вниз (тангаж вниз при центрированном крене)
+  - левый стик в верхний правый угол (газ вверх и рыскание до упора вправо)
 
-If you have a beeper, there will be two short beeps confirming that you initiated the calibration process.
+Если у вас есть бипер, прозвучат два коротких сигнала, подтверждающих запуск процесса калибровки.
 
-You then have 15s in which to get ready. When ready, shake the frame at a rate exceeding 350 deg/s to start recording data for the calibration process itself.
+Затем у вас есть 15 с, чтобы подготовиться. Когда будете готовы, встряхните раму с частотой выше 350 град/с, чтобы начать запись данных для самой калибровки.
 
-When the movement threshold is reached, the LED on the FC goes solid, and the beeper plays a fast 7-beep pattern. You then move the quad around in 3D space to collect a spherical data spread over the next 30s.
+Когда порог движения достигнут, светодиод на FC горит постоянно, а бипер играет быстрый паттерн из 7 сигналов. Затем вы двигаете квадрокоптер в 3D-пространстве, чтобы собрать сферическое распределение данных в течение следующих 30 с.
 
-If you don't achieve the movement threshold, the LED on the FC just keeps blinking regularly, and after 15s you'll get a 'failure' beep of two long beeps.
+Если вы не достигнете порога движения, светодиод на FC просто продолжит регулярно мигать, а через 15 с вы услышите «сигнал сбоя» из двух длинных сигналов.
 
-When the cal process is complete, ie 30s after reaching the movement threshold, the LED on the FC will return to normal blinking, a 3 medium beeps will be played, and the previous cal values will be replaced with new values.
+Когда процесс cal завершён, то есть через 30 с после достижения порога движения, светодиод на FC вернётся к обычному миганию, прозвучат 3 средних сигнала, а предыдущие значения cal будут заменены новыми.
 
-This table summarises the beeper behavior:
+Эта таблица обобщает поведение бипера:
 
-| State             | Beeper              | Tone used            | Notes                                            |
-| ----------------- | ------------------- | -------------------- | ------------------------------------------------ |
-| Initiation        | 2 short beeps       | ACC_CALIBRATION      | Must move within 15s                             |
-| Failure           | 2 long beeps        | ACC_CALIBRATION_FAIL | No movement in 15s                               |
-| Movement detected | fast 7 beep pattern | READY                | Time to start moving all axes; LED goes solid    |
-| Cal completed     | 3 medium beeps      | GYRO CALIBRATED      | 30s is up, LED blinks normally, check the result |
+| Состояние            | Бипер                         | Используемый тон     | Примечания                                                    |
+| -------------------- | ----------------------------- | -------------------- | ------------------------------------------------------------- |
+| Запуск               | 2 коротких сигнала            | ACC_CALIBRATION      | Нужно двигаться в течение 15 с                                |
+| Сбой                 | 2 длинных сигнала             | ACC_CALIBRATION_FAIL | Нет движения за 15 с                                          |
+| Движение обнаружено  | быстрый паттерн из 7 сигналов | READY                | Время начать двигать все оси; светодиод горит постоянно       |
+| Калибровка завершена | 3 средних сигнала             | GYRO CALIBRATED      | 30 с истекли, светодиод мигает нормально, проверьте результат |
 
 :::warning
 
-Take great care not to initiate a Mag Cal accidentally!
+Будьте очень осторожны, чтобы случайно не запустить калибровку магнитометра!
 
-If you do, don't touch the frame, and wait for the 15s timeout. Your old cal values will be retained.
+Если вы это сделали, не трогайте раму и дождитесь таймаута 15 с. Ваши старые значения cal сохранятся.
 
-If you initiate a Mag Cal, and move the frame more than 350 deg/s, but fail to rotate the quad properly over the next 30s, your old cal values will be replaced by 'junk' Cal values, and your Mag data will be useless!
+Если вы запустили калибровку магнитометра и двигаете раму быстрее 350 град/с, но не сможете правильно вращать квадрокоптер в течение следующих 30 с, ваши старые значения cal будут заменены «мусорными» значениями cal, и данные магнитометра станут бесполезными!
 
 :::
 
-### Calibration Technique
+### Техника калибровки {#calibration-technique}
 
-Any series of movements inside the 30s window, in which one axis maps out a sphere in 3D space, will result in all three axes mapping a sphere, and should give a good result.
+Любая серия движений в 30-секундном окне, при которой одна ось описывает сферу в 3D-пространстве, приведёт к тому, что все три оси опишут сферу, и должна дать хороший результат.
 
-One way to cover every possible angle is to:
+Один из способов охватить каждый возможный угол:
 
-- hold the quad by the battery
-- swing your arm around in a big circle, eg forwards -> up -> over -> backwards -> downwards, or in a figure-8 pattern, and keep swinging it around like this
-- yaw the quad, randomly, left and right, at the same time
-- while doing the above, slowly rotate your whole body about its vertical axis by taking small steps, so that in 30s you have completed a full 360 degree rotation.
+- держите квадрокоптер за батарею
+- описывайте рукой большой круг, например вперёд -> вверх -> через верх -> назад -> вниз, или в виде восьмёрки, и продолжайте так размахивать
+- одновременно случайно поворачивайте квадрокоптер рысканием влево и вправо
+- при этом медленно поворачивайте всё тело вокруг вертикальной оси небольшими шагами, чтобы за 30 с совершить полный оборот на 360 градусов.
 
-Completing each full arm rotation every 1.5-2 seconds works well, but keep in mind that you only have 30s to fully turn your body around.
+Полный оборот руки каждые 1,5–2 секунды работает хорошо, но помните, что у вас есть только 30 с, чтобы полностью повернуть тело.
 
-Another alternative method:
+Другой альтернативный метод:
 
-- hold the quad top down, nose back, with your arm by your side, and swing the arm 180° upwards so that the top of the quad points straight up into the sky
-- Yaw the quad 90°, and bring the arm back down all the way.
-- turn your whole body about 30°, and repeat the up, yaw, and drop movement.
-- Keep going until you've done this a whole bunch of times, and you've your whole body completely around, in the 30s period.
+- держите квадрокоптер верхом вниз, носом назад, рука опущена вдоль тела, и поднимите руку на 180° вверх, чтобы верх квадрокоптера указывал прямо в небо
+- поверните квадрокоптер рысканием на 90° и полностью опустите руку.
+- поверните всё тело примерно на 30° и повторите движение вверх, рыскание и опускание.
+- Продолжайте, пока не выполните это много раз и полностью не обернётесь телом за 30-секундный период.
 
-Check the `mag_calibration` CLI numbers after each run to confirm that you are getting consistent values.
+Проверяйте числа `mag_calibration` в CLI после каждого прогона, чтобы убедиться, что значения согласуются.
 
-You can be happy that things are pretty good if the values are within 20-30 field strength units from run to run.
+Можно быть довольным, что всё довольно хорошо, если значения отличаются на 20–30 единиц напряжённости поля от прогона к прогону.
 
-The calibration can be confirmed by:
+Калибровку можно подтвердить:
 
-- checking in the Sensors Tab, with the `Mag_Calib` debug, that the Min and Max for each axis are approximately the same number
-- checking in the Sensors Tab, with `Mag_Calib` debug, that the Normalised 'length of MagADC' value is reasonably constant at all angles.
-- comparing the reported Heading of the quad (GPS tab or Setup page of Configurator) to the compass reading on your phone
-- pointing the Quad to True North (based on the phone) and checking that the arrow icon in the Map in the GPS Tab points straight upwards (the Map is always North at the top).
+- проверив на вкладке Sensors с отладкой `Mag_Calib`, что Min и Max для каждой оси — примерно одно и то же число
+- проверив на вкладке Sensors с отладкой `Mag_Calib`, что нормализованное значение «длины MagADC» достаточно постоянно при всех углах.
+- сравнив сообщаемый курс квадрокоптера (вкладка GPS или страница Setup конфигуратора) с показанием компаса на телефоне
+- направив квадрокоптер на истинный север (по телефону) и проверив, что значок стрелки на карте на вкладке GPS указывает строго вверх (карта всегда ориентирована севером вверх).
 
-### Single-axis calibration
+### Калибровка по одной оси {#single-axis-calibration}
 
-It's possible to do a 'manual' calibration 'one axis at a time'. This is not the normal or recommended method, but can be used to check the cal value for a particular axis.
+Можно выполнить «ручную» калибровку «по одной оси за раз». Это не обычный и не рекомендуемый метод, но его можно использовать для проверки значения cal конкретной оси.
 
-First set up the `Mag_Calib` debug so you can see raw sensor data.
+Сначала настройте отладку `Mag_Calib`, чтобы видеть сырые данные датчика.
 
-Before calibrating, point the nose towards the Magnetic North field vector, and 'wiggle' it randomly around, quite quickly, in that general direction. Watch the X axis values very carefully in Configurator's Sensor tab; you'll soon see where X is biggest. The idea is to get a 'muscle memory' and 'visual feel' for where North is.
+Перед калибровкой направьте нос на вектор магнитного севера и случайно «покачайте» его в этом общем направлении довольно быстро. Внимательно следите за значениями оси X на вкладке Sensor конфигуратора; вы скоро увидите, где X максимальна. Идея — получить «мышечную память» и «визуальное ощущение» того, где север.
 
-Then start the calibration, and move the quad quickly to initiate data collection. Closely watch the raw Mag values for X, and once you are comfortable that you've got a good peak, rotate the quad 180°, pointing the tail of the quad directly into the field, and moving it around until 30s are up.
+Затем запустите калибровку и быстро переместите квадрокоптер, чтобы начать сбор данных. Внимательно следите за сырыми значениями магнитометра по X и, когда почувствуете, что получили хороший пик, поверните квадрокоптер на 180°, направив хвост прямо в поле, и двигайте его, пока не истекут 30 с.
 
-The cal value for X will now be reported in the fifth debug trace, and if you go `get mag_calibration` in the CLI, you should see the same value as the first of `X,Y,Z`. Write that number down. At this point, Y and Z cal values will not be correct.
+Значение cal для X теперь будет показано в пятой трассе отладки, и если выполнить `get mag_calibration` в CLI, вы должны увидеть то же значение как первое из `X,Y,Z`. Запишите это число. На этом этапе значения cal для Y и Z будут неверными.
 
-You can repeat this a few times to confirm consistent cal values for X, and choose the most consistent value to use.
+Вы можете повторить это несколько раз, чтобы подтвердить согласованные значения cal для X, и выбрать наиболее согласованное значение.
 
-Then repeat for the Y axis. Again try to get the largest maximum and minimum values, and repeat a few times. The cal value for Y will be in the 7th debug trace and the Y value in the CLI.
+Затем повторите для оси Y. Снова постарайтесь получить наибольшие максимальные и минимальные значения и повторите несколько раз. Значение cal для Y будет в 7-й трассе отладки и значение Y в CLI.
 
-Finally repeat for Z.
+Наконец повторите для Z.
 
-The resulting three cal values can be entered manually in the CLI using `set mag_calibration X,Y,Z`.
+Полученные три значения cal можно ввести вручную в CLI с помощью `set mag_calibration X,Y,Z`.
 
-Normally the method of swinging the arm and rotating the whole body works very well, returning a calibration value for all three axes in one calibration run. The manual method can also be very effective.
+Обычно метод с размахиванием рукой и поворотом всего тела работает очень хорошо, возвращая значение калибровки для всех трёх осей за один прогон. Ручной метод также может быть очень эффективным.
 
-### Validating the Heading using a mobile phone.
+### Проверка курса с помощью мобильного телефона. {#validating-the-heading-using-a-mobile-phone}
 
-The heading value can be checked against a mobile phone. Ensure that the mobile phone is set to display true North, not magnetic north, and be sure that your local declination value has been entered into the CLI. Point the quad due North, using your phone to determine North. The heading value on the front page of Configurator, or in the goggles, should read close to 0 / 360 when pointing due North.
+Значение курса можно проверить по мобильному телефону. Убедитесь, что телефон настроен на отображение истинного севера, а не магнитного, и что значение местного склонения введено в CLI. Направьте квадрокоптер строго на север, определяя север по телефону. Значение курса на главной странице конфигуратора или в очках должно быть близко к 0 / 360 при направлении строго на север.
 
-### Fine-tuning Calibration in Sensors Tab.
+### Точная настройка калибровки на вкладке Sensors. {#fine-tuning-calibration-in-sensors-tab}
 
-For a well-calibrated Mag, the highest and lowest values, for any individual axis, when the values on the other two axes are close to zero, should be numerically equal.
+Для хорошо откалиброванного магнитометра наибольшее и наименьшее значения для любой отдельной оси, когда значения на двух других осях близки к нулю, должны быть численно равны.
 
-Using the sensors tab to check max and min values for each axis can also validate the accuracy of the existing calibration when flying in a new location. If max and min are very similar, when the other two axes are zero, you don't need to recalibrate.
+Использование вкладки sensors для проверки максимальных и минимальных значений по каждой оси также может проверить точность существующей калибровки при полёте в новом месте. Если максимум и минимум очень похожи, когда две другие оси равны нулю, перекалибровка не нужна.
 
-## Client-side Calibration (Firmware 2025.12+) {#client-calibration}
+## Клиентская калибровка (прошивка 2025.12+) {#client-calibration}
 
 :::note
-The client-side calibration methods described in this section require Betaflight firmware 2025.12 or later (MSP API >= 1.47). The firmware provides CLI-over-MSP support, which the configurator uses to read and write `mag_calibration` offsets. On older firmware, only the firmware-based calibration method (described above) is available.
+Описанные в этом разделе методы клиентской калибровки требуют прошивки Betaflight 2025.12 или новее (MSP API >= 1.47). Прошивка обеспечивает поддержку CLI через MSP, которую конфигуратор использует для чтения и записи смещений `mag_calibration`. На более старой прошивке доступен только метод калибровки средствами прошивки (описанный выше).
 :::
 
-Starting with Configurator 2026.6, magnetometer calibration can be performed _client-side_ — meaning the configurator itself collects raw magnetometer samples, computes calibration offsets using a least-squares sphere fit algorithm, and writes the result to the flight controller via the CLI `set mag_calibration` command. This is fundamentally different from the firmware-based calibration (described above), where the flight controller's firmware collects samples and computes offsets internally. Client-side calibration provides real-time 3D sphere visualization, quality assessment, and full control over when to accept or discard the result.
+Начиная с конфигуратора 2026.6 калибровку магнитометра можно выполнять _на стороне клиента_ — то есть конфигуратор сам собирает сырые выборки магнитометра, вычисляет смещения калибровки с помощью алгоритма сферической аппроксимации методом наименьших квадратов и записывает результат в полётный контроллер командой CLI `set mag_calibration`. Это принципиально отличается от калибровки средствами прошивки (описанной выше), где прошивка полётного контроллера собирает выборки и вычисляет смещения внутри себя. Клиентская калибровка обеспечивает 3D-визуализацию сферы в реальном времени, оценку качества и полный контроль над тем, когда принять или отклонить результат.
 
-All client-side calibration features are accessed from the **Magnetometer** section of the [Sensors Tab](/docs/wiki/app/sensors-tab).
+Доступ ко всем функциям клиентской калибровки осуществляется из раздела **Magnetometer** [вкладки Sensors](/docs/wiki/app/sensors-tab).
 
-### Magnetic Declination Auto-detection
+### Автоопределение магнитного склонения {#magnetic-declination-auto-detection}
 
-Before calibrating, you can auto-detect the local magnetic declination, inclination, and field strength by clicking the **Detect** button next to the Magnetic Declination field. This fetches values from online geomagnetic models based on your GPS or browser location. The declination is written to the `mag_declination` CLI parameter. Inclination and field strength are displayed for reference and used by the 3D visualization to show the local magnetic field direction.
+Перед калибровкой можно автоматически определить местное магнитное склонение, наклон и напряжённость поля, нажав кнопку **Detect** рядом с полем Magnetic Declination. Она получает значения из онлайн-геомагнитных моделей на основе GPS или местоположения браузера. Склонение записывается в параметр CLI `mag_declination`. Наклон и напряжённость поля отображаются для справки и используются 3D-визуализацией для показа направления местного магнитного поля.
 
-### Alignment Auto-detection
+### Автоопределение выравнивания {#alignment-auto-detection}
 
-The **Detect** button next to the Magnetometer Alignment dropdown automatically determines the mounting orientation of the magnetometer. It collects samples while you slowly rotate the quad, analyzes the sensor data, and proposes the most likely alignment (e.g. CW90, CW180FLIP). A confidence level is shown. You can apply or discard the result.
+Кнопка **Detect** рядом с раскрывающимся списком Magnetometer Alignment автоматически определяет ориентацию установки магнитометра. Она собирает выборки, пока вы медленно вращаете квадрокоптер, анализирует данные датчика и предлагает наиболее вероятное выравнивание (например, CW90, CW180FLIP). Показывается уровень уверенности. Вы можете применить или отклонить результат.
 
-This replaces the manual process of testing each axis individually against the magnetic field direction.
+Это заменяет ручной процесс проверки каждой оси отдельно относительно направления магнитного поля.
 
-### Cal Values Editor
+### Редактор значений Cal {#cal-values-editor}
 
-Three editable number fields show the current `mag_calibration` offsets (X, Y, Z). You can manually enter values and click **Save Values** to write them to the flight controller. These values are stored via the CLI `set mag_calibration` command, which is separate from the global "Save and Reboot" action.
+Три редактируемых числовых поля показывают текущие смещения `mag_calibration` (X, Y, Z). Вы можете ввести значения вручную и нажать **Save Values**, чтобы записать их в полётный контроллер. Эти значения сохраняются командой CLI `set mag_calibration`, которая отделена от глобального действия «Save and Reboot».
 
-### Check Mode {#check-mode}
+### Режим Check {#check-mode}
 
-Click the **Check** button (eye icon) to enter Check mode. This opens the 3D sphere visualization and begins plotting live magnetometer readings as dots, using the current calibration values. Check mode does not trigger calibration and does not modify any values.
+Нажмите кнопку **Check** (значок глаза), чтобы войти в режим Check. Он открывает 3D-визуализацию сферы и начинает строить живые показания магнитометра точками с использованием текущих значений калибровки. Режим Check не запускает калибровку и не изменяет никаких значений.
 
-**What the 3D visualization shows:**
+**Что показывает 3D-визуализация:**
 
-- **Compass ring** with cardinal labels (N, S, E, W) on the horizontal plane
-- **Axis lines**: red (N-S), green (E-W), and blue (up-down), drawn through the origin to the edges of the celestial sphere
-- **Orange field reference arrow** showing the direction and inclination of the local magnetic field, with small "N" and "S" labels at the tips and the inclination angle displayed
-- **Quad icon** showing the current attitude of the craft, with green front props and red rear props
-- **Body-frame axis vectors** (red X, green Y, blue Z) attached to the quad icon, showing the live field strength measured on each axis. The vector exiting the positive direction of each axis is bold; the negative direction is thin
-- **White nose-direction line** extending from the quad's nose to the white live-sample dot
-- **White dot** at the end of the quad's X axis at a distance equal to the total field strength, scaled to fit within the celestial sphere
-- **Accumulated sample dots** forming a sphere as you rotate the quad, color-graded from blue (oldest) to red (newest)
-- **Green dot** showing the current firmware calibration offset position
-- **Grey dot** showing the computed sphere center (when enough samples exist for a sphere fit)
+- **Кольцо компаса** с метками сторон света (N, S, E, W) на горизонтальной плоскости
+- **Осевые линии**: красная (N-S), зелёная (E-W) и синяя (вверх-вниз), проведённые через начало координат к краям небесной сферы
+- **Оранжевая стрелка — ориентир поля**, показывающая направление и наклон местного магнитного поля, с небольшими метками «N» и «S» на концах и отображением угла наклона
+- **Значок квадрокоптера**, показывающий текущую ориентацию аппарата, с зелёными передними и красными задними пропеллерами
+- **Векторы осей в системе координат аппарата** (красная X, зелёная Y, синяя Z), прикреплённые к значку квадрокоптера и показывающие живую напряжённость поля, измеренную по каждой оси. Вектор, выходящий из положительного направления каждой оси, жирный; отрицательное направление тонкое
+- **Белая линия направления носа**, идущая от носа квадрокоптера к белой точке живого образца
+- **Белая точка** на конце оси X квадрокоптера на расстоянии, равном общей напряжённости поля, масштабированном так, чтобы поместиться внутри небесной сферы
+- **Накопленные точки выборок**, образующие сферу по мере вращения квадрокоптера, с цветовой градацией от синего (старые) к красному (новые)
+- **Зелёная точка**, показывающая текущее положение смещения калибровки прошивки
+- **Серая точка**, показывающая вычисленный центр сферы (когда выборок достаточно для сферической аппроксимации)
 
-**How to use Check mode:**
+**Как использовать режим Check:**
 
-1. Open Check mode and place the quad flat on the bench
-2. Point the nose towards a known compass direction (use a phone compass set to True North)
-3. Confirm that dots appear at the expected location in the 3D display -- if the nose points North, dots should appear near the "N" label
-4. Slowly rotate the quad in all orientations to build up a sphere of dots
-5. A well-calibrated magnetometer produces dots that form a sphere centered on the origin (0,0,0)
-6. If the sphere is visibly offset from center, recalibration is needed
-7. If dots appear at completely wrong locations, the magnetometer orientation is likely incorrect
+1. Откройте режим Check и положите квадрокоптер плашмя на стол
+2. Направьте нос в известном направлении компаса (используйте компас телефона, настроенный на истинный север)
+3. Убедитесь, что точки появляются в ожидаемом месте 3D-дисплея — если нос указывает на север, точки должны появиться рядом с меткой «N»
+4. Медленно вращайте квадрокоптер во всех ориентациях, чтобы построить сферу из точек
+5. Хорошо откалиброванный магнитометр даёт точки, образующие сферу с центром в начале координат (0,0,0)
+6. Если сфера заметно смещена от центра, нужна перекалибровка
+7. Если точки появляются в совершенно неправильных местах, вероятно, ориентация магнитометра неверна
 
-Check mode is also useful for detecting magnetic interference -- if dots jump or scatter when motors are turned slowly, the magnetometer is too close to motor magnetic fields.
+Режим Check также полезен для обнаружения магнитных помех — если точки прыгают или разбрасываются при медленном вращении моторов, магнитометр расположен слишком близко к магнитным полям моторов.
 
-### Client Cal (Guided) {#guided-calibration}
+### Клиентская калибровка (пошаговая) {#guided-calibration}
 
-The guided calibration mode walks you through 6 orientations with auto-advancing prompts every 10 seconds over a 60-second window. This is the recommended calibration method for most users.
+Режим пошаговой калибровки проводит вас через 6 ориентаций с автоматически сменяющимися подсказками каждые 10 секунд в течение 60-секундного окна. Это рекомендуемый метод калибровки для большинства пользователей.
 
-**To start:** Click **Calibrate**, or select **Client Cal (Guided)** from the dropdown.
+**Чтобы начать:** нажмите **Calibrate** или выберите **Client Cal (Guided)** в раскрывающемся списке.
 
-**The 6 orientation steps:**
+**6 шагов ориентации:**
 
-| Step | Prompt                       | Purpose                   |
-| ---- | ---------------------------- | ------------------------- |
-| 1/6  | Hold flat, yaw 360°          | Equatorial ring           |
-| 2/6  | Flip inverted, yaw 360°      | Opposite equatorial ring  |
-| 3/6  | Nose straight up, yaw 360°   | North polar region        |
-| 4/6  | Nose straight down, yaw 360° | South polar region        |
-| 5/6  | Left side up, yaw 360°       | Mid-latitude fill (left)  |
-| 6/6  | Right side up, yaw 360°      | Mid-latitude fill (right) |
+| Шаг | Подсказка                       | Назначение                            |
+| --- | ------------------------------- | ------------------------------------- |
+| 1/6 | Держать плашмя, рыскание 360°   | Экваториальное кольцо                 |
+| 2/6 | Перевернуть, рыскание 360°      | Противоположное экваториальное кольцо |
+| 3/6 | Нос строго вверх, рыскание 360° | Северная полярная область             |
+| 4/6 | Нос строго вниз, рыскание 360°  | Южная полярная область                |
+| 5/6 | Левый бок вверх, рыскание 360°  | Заполнение средних широт (слева)      |
+| 6/6 | Правый бок вверх, рыскание 360° | Заполнение средних широт (справа)     |
 
-**During calibration:**
+**Во время калибровки:**
 
-- A countdown timer shows the remaining time
-- Prompts auto-advance every 10 seconds -- do not pause between steps, keep the quad moving continuously
-- The 3D visualization shows accumulated dots forming a sphere
-- The sphere fit runs every 10 samples, updating the computed offsets and quality score
-- Quality is displayed as Good, Fair, or Poor with a percentage score combining fit accuracy (60%) and angular coverage uniformity (40%)
+- Таймер обратного отсчёта показывает оставшееся время
+- Подсказки автоматически сменяются каждые 10 секунд — не останавливайтесь между шагами, продолжайте непрерывно двигать квадрокоптер
+- 3D-визуализация показывает накопленные точки, образующие сферу
+- Сферическая аппроксимация запускается каждые 10 выборок, обновляя вычисленные смещения и оценку качества
+- Качество отображается как Good, Fair или Poor с процентной оценкой, объединяющей точность аппроксимации (60 %) и равномерность углового покрытия (40 %)
 
-**After 60 seconds:**
+**Через 60 секунд:**
 
-- Data collection stops and "Data collection complete -- review and save" is shown
-- Review the sphere visualization -- look for good coverage with no large gaps
-- Review the computed offsets and quality score
-- Click **Save Calibration** to write the offsets to the flight controller
-- Click **Cancel** to discard the result
+- Сбор данных останавливается, и показывается «Data collection complete -- review and save»
+- Просмотрите визуализацию сферы — ищите хорошее покрытие без больших пробелов
+- Просмотрите вычисленные смещения и оценку качества
+- Нажмите **Save Calibration**, чтобы записать смещения в полётный контроллер
+- Нажмите **Cancel**, чтобы отклонить результат
 
-**Tips for good guided calibration:**
+**Советы для хорошей пошаговой калибровки:**
 
-- Rotate smoothly and continuously -- do not stop between orientations
-- During each "yaw 360°" step, complete at least one full rotation
-- Keep well away from metallic objects and motor magnets
-- If using USB power, use a long cable or a portable USB battery
+- Вращайте плавно и непрерывно — не останавливайтесь между ориентациями
+- Во время каждого шага «рыскание 360°» выполняйте как минимум полный оборот
+- Держитесь подальше от металлических предметов и магнитов моторов
+- При питании от USB используйте длинный кабель или портативную USB-батарею
 
-### Client Cal (Free) {#free-calibration}
+### Клиентская калибровка (свободная) {#free-calibration}
 
-Free calibration is similar to guided calibration but without timed prompts. You rotate the quad freely in all directions at your own pace until coverage is sufficient.
+Свободная калибровка похожа на пошаговую, но без временных подсказок. Вы свободно вращаете квадрокоптер во всех направлениях в своём темпе, пока покрытие не станет достаточным.
 
-**To start:** Select **Client Cal (Free)** from the Calibrate dropdown.
+**Чтобы начать:** выберите **Client Cal (Free)** в раскрывающемся списке Calibrate.
 
-**How to use:**
+**Как использовать:**
 
-1. Pick up the quad and begin rotating it in all directions
-2. Watch the 3D visualization -- aim to fill the sphere uniformly with dots
-3. The quality indicator updates in real time as coverage improves
-4. Continue until the quality reaches "Good" and there are no visible gaps in the sphere
-5. Click **Save Calibration** to accept, or **Cancel** to discard
+1. Поднимите квадрокоптер и начните вращать его во всех направлениях
+2. Следите за 3D-визуализацией — стремитесь равномерно заполнить сферу точками
+3. Индикатор качества обновляется в реальном времени по мере улучшения покрытия
+4. Продолжайте, пока качество не достигнет «Good» и в сфере не останется видимых пробелов
+5. Нажмите **Save Calibration**, чтобы принять, или **Cancel**, чтобы отклонить
 
-Free mode has no time limit. You can take as long as needed to achieve good coverage. The **Clear** button resets collected samples if you want to start over without leaving calibration mode.
+У свободного режима нет ограничения по времени. Вы можете тратить столько времени, сколько нужно для хорошего покрытия. Кнопка **Clear** сбрасывает собранные выборки, если вы хотите начать заново, не выходя из режима калибровки.
 
-**When to use Free mode instead of Guided:**
+**Когда использовать свободный режим вместо пошагового:**
 
-- When you are experienced and can judge coverage visually
-- When you want to spend extra time filling in specific gaps
-- When the quad's mounting makes certain guided orientations difficult
+- Когда вы опытны и можете оценить покрытие визуально
+- Когда вы хотите потратить дополнительное время на заполнение конкретных пробелов
+- Когда установка квадрокоптера затрудняет некоторые пошаговые ориентации
 
-### Firmware Cal (Legacy) {#firmware-calibration-legacy}
+### Калибровка прошивкой (устаревшая) {#firmware-calibration-legacy}
 
-The legacy firmware calibration mode is the same as the firmware-based calibration described in the [Calibration Initiation](#calibration-initiation) section above. It triggers the firmware's built-in 30-second calibration via `MSP_MAG_CALIBRATION`. The firmware computes and auto-saves the offsets.
+Устаревший режим калибровки прошивкой совпадает с калибровкой средствами прошивки, описанной в разделе [Запуск калибровки](#calibration-initiation) выше. Он запускает встроенную 30-секундную калибровку прошивки через `MSP_MAG_CALIBRATION`. Прошивка вычисляет и автоматически сохраняет смещения.
 
-When initiated from the Sensors tab, the 3D visualization is shown alongside the firmware's 30-second countdown, so you can see the sphere of dots forming in real time. However, the offsets are computed and saved by the firmware, not the configurator.
+При запуске с вкладки Sensors 3D-визуализация показывается вместе с 30-секундным обратным отсчётом прошивки, так что вы можете видеть, как в реальном времени формируется сфера из точек. Однако смещения вычисляются и сохраняются прошивкой, а не конфигуратором.
 
-This mode is provided for backwards compatibility. The client-side methods (Guided or Free) are recommended because they give you visual feedback, quality assessment, and the ability to review before saving.
+Этот режим предоставлен для обратной совместимости. Клиентские методы (пошаговый или свободный) рекомендуются, потому что они дают визуальную обратную связь, оценку качества и возможность проверить перед сохранением.
 
-### Verifying Calibration with Check Mode
+### Проверка калибровки с помощью режима Check {#verifying-calibration-with-check-mode}
 
-After calibrating with any method, use [Check mode](#check-mode) to verify the result:
+После калибровки любым методом используйте [режим Check](#check-mode), чтобы проверить результат:
 
-1. Click **Check** to enter Check mode with the new calibration values active
-2. Slowly rotate the quad in all directions
-3. The dots should form a sphere centered on the origin
-4. The green dot (firmware offset) should be close to the origin
-5. If the sphere is noticeably off-center, the calibration may need to be repeated with better angular coverage
+1. Нажмите **Check**, чтобы войти в режим Check с активными новыми значениями калибровки
+2. Медленно вращайте квадрокоптер во всех направлениях
+3. Точки должны образовывать сферу с центром в начале координат
+4. Зелёная точка (смещение прошивки) должна быть близка к началу координат
+5. Если сфера заметно смещена от центра, калибровку, возможно, нужно повторить с лучшим угловым покрытием
 
-You can also manually adjust the Cal Values fields and click **Save Values**, then re-enter Check mode to see the effect of the change.
+Вы также можете вручную настроить поля Cal Values, нажать **Save Values** и снова войти в режим Check, чтобы увидеть эффект изменения.
 
-### Comparison of Calibration Methods
+### Сравнение методов калибровки {#comparison-of-calibration-methods}
 
-| Feature                     | Firmware Cal (Legacy) | Client Cal (Guided)         | Client Cal (Free)           |
-| --------------------------- | --------------------- | --------------------------- | --------------------------- |
-| Firmware version            | All                   | 2025.12+                    | 2025.12+                    |
-| Duration                    | 30s (fixed)           | 60s (countdown)             | Unlimited                   |
-| Orientation guidance        | None                  | 6 auto-advancing prompts    | None                        |
-| 3D visualization            | Yes (view only)       | Yes                         | Yes                         |
-| Who computes offsets        | Firmware              | Configurator (sphere fit)   | Configurator (sphere fit)   |
-| Auto-saves                  | Yes                   | No (manual Save)            | No (manual Save)            |
-| Quality feedback            | None                  | Good/Fair/Poor + percentage | Good/Fair/Poor + percentage |
-| Can review before saving    | No                    | Yes                         | Yes                         |
-| Requires physical tap/shake | Yes (15s window)      | No                          | No                          |
+| Функция                           | Калибровка прошивкой (устаревшая) | Клиентская калибровка (пошаговая)        | Клиентская калибровка (свободная)        |
+| --------------------------------- | --------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| Версия прошивки                   | Все                               | 2025.12+                                 | 2025.12+                                 |
+| Длительность                      | 30 с (фиксированная)              | 60 с (обратный отсчёт)                   | Без ограничений                          |
+| Подсказки по ориентации           | Нет                               | 6 автоматически сменяемых подсказок      | Нет                                      |
+| 3D-визуализация                   | Да (только просмотр)              | Да                                       | Да                                       |
+| Кто вычисляет смещения            | Прошивка                          | Конфигуратор (сферическая аппроксимация) | Конфигуратор (сферическая аппроксимация) |
+| Автосохранение                    | Да                                | Нет (ручное Save)                        | Нет (ручное Save)                        |
+| Обратная связь о качестве         | Нет                               | Good/Fair/Poor + процент                 | Good/Fair/Poor + процент                 |
+| Можно проверить перед сохранением | Нет                               | Да                                       | Да                                       |
+| Требуется физическое встряхивание | Да (окно 15 с)                    | Нет                                      | Нет                                      |
 
-## Where is heading information displayed?
+## Где отображается информация о курсе? {#where-is-heading-information-displayed}
 
-Heading information is provided to the quad by the GPS unit (course over ground), the IMU (gyro information while turning quickly), and the Mag unit. The IMU code uses 'sensor fusion' methods to integrate the available data to a final 'attitude' or 'heading' value for the quad.
+Информацию о курсе квадрокоптеру предоставляют GPS-устройство (путевая скорость относительно земли), IMU (данные гироскопа при быстром повороте) и магнитометр. Код IMU использует методы «объединения датчиков» для интеграции доступных данных в итоговое значение «ориентации» или «курса» квадрокоптера.
 
-The current Heading is shown on the main front screen of Configurator, at the top left of the quad icon area. If Mag is enabled, the heading shown reflects Mag data, and will return a value indicating the angle of the nose of the quad relative to North. Without a mag, the heading value always starts at 0° or 359°, and only changes because integral of the gyro data can be used to indicate a relative change in yaw since arming.
+Текущий курс показывается на главном экране конфигуратора в левом верхнем углу области значка квадрокоптера. Если магнитометр включён, отображаемый курс отражает данные магнитометра и будет показывать угол носа квадрокоптера относительно севера. Без магнитометра значение курса всегда начинается с 0° или 359° и меняется только потому, что интеграл данных гироскопа можно использовать для указания относительного изменения рыскания с момента армирования.
 
-If the code is built with GPS support, both the current Mag heading and the GPS course over ground heading are shown in Configurator's GPS tab.
+Если код собран с поддержкой GPS, и текущий курс магнитометра, и курс GPS по путевой скорости показываются на вкладке GPS конфигуратора.
 
-In the OSD, heading can be shown as numerical values in degrees, or indicated graphically.
+В OSD курс можно показывать числовыми значениями в градусах или графически.
 
 :::tip
-If everything is working properly, the quad's icon, as shown in the main page of Configurator, should move without sudden jumps, once Mag is enabled. Sudden jumps after quick movements usually mean that the orientation is not correct.
+Если всё работает правильно, значок квадрокоптера на главной странице конфигуратора должен двигаться без внезапных скачков после включения магнитометра. Внезапные скачки после быстрых движений обычно означают, что ориентация неверна.
 :::
 
-If GPS working properly, and GPS Rescue enabled in the Failsafe tab, heading information from Mag can be logged in Debug 4 of the `GPS_RESCUE_HEADING` debug.
+Если GPS работает правильно и GPS Rescue включён на вкладке Failsafe, информацию о курсе от магнитометра можно логировать в Debug 4 отладки `GPS_RESCUE_HEADING`.
 
-MagADC X, Y and Z values are always logged to Blackbox, and should be examined after an initial flight to ensure they are not really noisy. The noise should be much less than the signal. If noise is obviously an issue, mount the mag further away from the motors, and away from high-current wires, ensuring that the sensor is equidistant from pairs of motors, and check that there is adequate filtering on the power supply to the Mag module.
+Значения MagADC X, Y и Z всегда логируются в Blackbox, и их следует проверить после первого полёта, чтобы убедиться, что они не слишком шумные. Шум должен быть намного меньше сигнала. Если шум явно проблема, установите магнитометр дальше от моторов и от проводов с большим током, убедившись, что датчик равноудалён от пар моторов, и проверьте, что на питании модуля магнитометра есть достаточная фильтрация.
 
-_Drafted by **ctzsnooze** in 2023-09 for Betaflight 4.5. Huge shout out to **ledvinap** and **pichim** for their help and guidance._
+_Составлено **ctzsnooze** в 2023-09 для Betaflight 4.5. Огромная благодарность **ledvinap** и **pichim** за помощь и наставничество._
 
-## External Links
+## Внешние ссылки {#external-links}
 
-[^1]: [Earth's Magnetic Field - Wikipedia](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)
-[^2]: [Inclination or Dip - PhysicsMax](https://physicsmax.com/inclination-dip-7371)
-[^3]: [Magnetic Field Calculators - NOAA](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml)
-[^4]: [Inclination and Declination map](https://www.magnetic-declination.com)
-[^5]: [AK8963 datasheet (discontinued)](https://www.alldatasheet.com/datasheet-pdf/pdf/535561/AKM/AK8963.html)
-[^6]: [AK8975 datasheet (discontinued)](https://www.alldatasheet.com/datasheet-pdf/pdf/535562/AKM/AK8975.html)
-[^7]: [HMC5883L datasheet](https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf)
-[^8]: [QMC5883L datasheet](https://www.qstcorp.com/upload/pdf/202512/13-52-04%20QMC5883L%20Datasheet%20Rev.%20B.pdf)
-[^9]: [IST8310 datasheet](https://www.isentek.com/api/download?url=https%3A%2F%2Fassets.isentek.com%2Fpublic%2Fdocuments%2Fdatasheet%2FHFH0n8I7hQ-IST8310_Datasheet_V1.8_Web.pdf&filename=IST8310_Datasheet_V1.8_Web.pdf&action=view)
-[^10]: [LIS3MDL datasheet](https://www.st.com/resource/en/datasheet/lis3mdl.pdf)
-[^11]: [HMC5883L/QMC5883L cheat sheet](https://intofpv.com/t-betaflight-internals-coordinate-system?pid=55575#pid55575)
-[^12]: [LIS2MDL datasheet](https://www.st.com/resource/en/datasheet/lis2mdl.pdf)
-[^13]: [QMC5883P datasheet](https://www.qstcorp.com/upload/pdf/202512/2C939E5AA0704285BC3BE71132B8629B.pdf)
+[^1]: [Магнитное поле Земли — Wikipedia](https://en.wikipedia.org/wiki/Earth%27s_magnetic_field)
+[^2]: [Наклон или погружение — PhysicsMax](https://physicsmax.com/inclination-dip-7371)
+[^3]: [Калькуляторы магнитного поля — NOAA](https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml)
+[^4]: [Карта наклона и склонения](https://www.magnetic-declination.com)
+[^5]: [Даташит AK8963 (снят с производства)](https://www.alldatasheet.com/datasheet-pdf/pdf/535561/AKM/AK8963.html)
+[^6]: [Даташит AK8975 (снят с производства)](https://www.alldatasheet.com/datasheet-pdf/pdf/535562/AKM/AK8975.html)
+[^7]: [Даташит HMC5883L](https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf)
+[^8]: [Даташит QMC5883L](https://www.qstcorp.com/upload/pdf/202512/13-52-04%20QMC5883L%20Datasheet%20Rev.%20B.pdf)
+[^9]: [Даташит IST8310](https://www.isentek.com/api/download?url=https%3A%2F%2Fassets.isentek.com%2Fpublic%2Fdocuments%2Fdatasheet%2FHFH0n8I7hQ-IST8310_Datasheet_V1.8_Web.pdf&filename=IST8310_Datasheet_V1.8_Web.pdf&action=view)
+[^10]: [Даташит LIS3MDL](https://www.st.com/resource/en/datasheet/lis3mdl.pdf)
+[^11]: [Шпаргалка HMC5883L/QMC5883L](https://intofpv.com/t-betaflight-internals-coordinate-system?pid=55575#pid55575)
+[^12]: [Даташит LIS2MDL](https://www.st.com/resource/en/datasheet/lis2mdl.pdf)
+[^13]: [Даташит QMC5883P](https://www.qstcorp.com/upload/pdf/202512/2C939E5AA0704285BC3BE71132B8629B.pdf)

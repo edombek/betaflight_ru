@@ -88,7 +88,11 @@ for (const file of args) {
   const slugger = new GithubSlugger();
   const expected = originalHeadingIdx.map((i) => {
     const m = originalLines[i].match(/^#{1,6}\s+(.*)$/);
-    return slugger.slug(plainHeading(m[1]));
+    const raw = m[1];
+    // явный якорь в оригинале имеет приоритет над вычисленным слагом
+    const explicit = raw.match(/\s*\{#([^}]+)\}\s*$/);
+    const slug = slugger.slug(plainHeading(raw));
+    return explicit ? explicit[1] : slug;
   });
 
   const text = fs.readFileSync(file, 'utf8');

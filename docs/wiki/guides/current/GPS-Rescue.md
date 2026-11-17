@@ -1,469 +1,469 @@
-# GPS Rescue
+# GPS Rescue {#gps-rescue}
 
-GPS Rescue is an advanced safety feature that can autonomously fly the craft home after loss of the RC or video link, until it is close enough to re-gain control. It can also land and disarm with reasonable precision.
+GPS Rescue — это продвинутая функция безопасности, которая может автономно привести аппарат домой после потери связи RC или видеосигнала, пока он не окажется достаточно близко для восстановления управления. Она также может приземлиться и дизармиться с разумной точностью.
 
 :::note
-This guide covers GPS Rescue in Betaflight 4.4 and later. For Betaflight 4.1–4.3, see the [GPS Rescue Mode v4-1 to v4-3](GPS-Rescue-Mode-v4-1-to-v4-3) guide.
+Это руководство описывает GPS Rescue в Betaflight 4.4 и новее. Для Betaflight 4.1–4.3 см. руководство [GPS Rescue Mode v4-1 to v4-3](GPS-Rescue-Mode-v4-1-to-v4-3).
 :::
 
-## About GPS Rescue
+## О GPS Rescue {#about-gps-rescue}
 
-When activated, the craft should, sequentially:
+При активации аппарат должен последовательно:
 
-- Enable level mode and climb to a user-configured altitude, at the configured ascend rate
-- Rotate at 180 deg/s until pointing towards home
-- Pitch forward and fly towards home at a user-configurable speed (note: the nose of the quad will move up and down in pitch during the rescue in order to keep the forward speed accurately controlled)
-- Correct the attitude of the quad to keep it pointing to home if it drifts off-course due to wind, and will mix in some roll to minimise sideways drift
-- When at a user-defined distance from home, start to descend at a configurable rate
-- Reduce forward velocity as it approaches home, and reduce descent rate as it approaches ground
-- Enable impact detection when below the set landing altitude
-- Automatically disarm on touching down
+- включить режим level и набрать высоту, заданную пользователем, с настроенной скоростью подъёма
+- вращаться со скоростью 180 град/с, пока не будет направлен в сторону дома
+- наклониться вперёд и лететь домой с задаваемой пользователем скоростью (учтите: нос квадрокоптера будет двигаться вверх и вниз по тангажу во время спасения, чтобы точно контролировать скорость движения вперёд)
+- корректировать ориентацию квадрокоптера, чтобы он оставался направленным домой, если его сносит из-за ветра, и подмешивать немного крена, чтобы минимизировать боковой снос
+- на заданном пользователем расстоянии от дома начать снижение с настраиваемой скоростью
+- уменьшать скорость движения вперёд по мере приближения к дому и уменьшать скорость снижения по мере приближения к земле
+- включить обнаружение удара ниже заданной высоты приземления
+- автоматически дизармиться при касании земли
 
-Typical applications include:
+Типичные применения:
 
-- Automatically and autonomously flying home, landing, and disarming when the radio link is lost (requires failsafe stage 2 to be set to GPS Rescue, and appropriate Stage 1 settings)
-- Climbing and flying back when the FPV video link is lost; the pilot must activate a mode switch that either triggers failsafe (and set failsafe mode to GPS Rescue) or directly enables GPS Rescue
-- A 'panic' switch for LOS pilots who lose orientation (requires mode switch activation by the pilot, set up as above)
+- автоматический и автономный полёт домой, приземление и дизарм при потере радиосвязи (требуется, чтобы Stage 2 failsafe был установлен в GPS Rescue, а также соответствующие настройки Stage 1)
+- набор высоты и возврат при потере видеосвязи FPV; пилот должен активировать тумблер режима, который либо запускает failsafe (и устанавливает режим failsafe в GPS Rescue), либо напрямую включает GPS Rescue
+- «панический» тумблер для пилотов LOS, потерявших ориентацию (требуется активация тумблера режима пилотом, настроенная как выше)
 
-## Important
+## Важно {#important}
 
 :::caution
 
-- Always use the latest Configurator version.
+- Всегда используйте последнюю версию конфигуратора.
 
-- Test GPS Rescue **very carefully** before relying on it. Initial testing should be done at close range, with defaults, over soft grass.
+- Тщательно **проверяйте GPS Rescue**, прежде чем полагаться на него. Первые испытания следует проводить на близком расстоянии, с настройками по умолчанию, над мягкой травой.
 
-- **Remember: During a real failsafe, after the link is restored, either the roll or pitch stick MUST be moved beyond the configured failsafe stick threshold (30% by default) before you can regain control over the quad.** Control does not return to the pilot automatically! If you touch the sticks before video is returned, you may terminate the rescue. Hence, **during a real failsafe, DO NOT TOUCH THE STICKS**, at least not until:
+- **Помните: во время настоящего failsafe после восстановления связи стик крена или тангажа ОБЯЗАТЕЛЬНО должен быть отклонён дальше настроенного порога стиков failsafe (по умолчанию 30 %), прежде чем вы сможете вернуть управление квадрокоптером.** Управление не возвращается пилоту автоматически! Если вы тронете стики до возврата видео, вы можете прервать спасение. Поэтому **во время настоящего failsafe НЕ ТРОГАЙТЕ СТИКИ**, по крайней мере пока:
 
-  - your video has returned and is solid,
-  - the `RXLOSS` indicator has gone,
-  - the signal strength indicator is OK.
+  - ваше видео не вернётся и не станет устойчивым,
+  - индикатор `RXLOSS` не исчезнет,
+  - индикатор уровня сигнала не станет нормальным.
 
-- If a switch-induced Rescue test has a problem, or seems to float around, DO NOT DISARM IN PANIC! Undo the Rescue switch _promptly_ and you'll get full control back immediately. Do not wait more than 15s or it may disarm and crash.
+- Если тест Rescue, запущенный тумблером, имеет проблему или, кажется, «плавает», НЕ ДИЗАРМИТЕСЬ В ПАНИКЕ! _Своевременно_ отмените тумблер Rescue, и вы немедленно получите полное управление обратно. Не ждите больше 15 с, иначе аппарат может дизармиться и разбиться.
 
-- Stick wobbling is _not_ required during a switch-induced rescue; control is immediately returned once the switch is reset.
+- Раскачивание стиков _не_ требуется при спасении, запущенном тумблером; управление возвращается сразу после возврата тумблера.
 
-- **Be 100% sure you have a valid Home Point before arming** or the quad will disarm and crash when a true failsafe occurs.
+- **Будьте на 100 % уверены, что у вас есть действующая Home Point, прежде чем армироваться**, иначе квадрокоптер дизармится и разобьётся при настоящем failsafe.
 
-- Do _NOT_ enable a Magnetometer unless you have absolutely confirmed that the heading of the quad is correct. Compare the compass value in your phone (set to show True North, not Magnetic North), with the heading on Configurator's main opening screen, the GPS tab in Configurator, or the Sensors tab debug line 5 in debug mode `GPS_RESCUE_HEADING`, and check that both are within 10 degrees of each other. If the heading always starts at North and follows fast movements quickly but then jumps to some other value, the Mag is not right.
+- НЕ включайте магнитометр, если вы абсолютно не убедились, что курс квадрокоптера верен. Сравните значение компаса в телефоне (установленный на показ True North, а не Magnetic North) с курсом на главном экране конфигуратора, на вкладке GPS в конфигураторе или на вкладке Sensors, строка отладки 5 в режиме отладки `GPS_RESCUE_HEADING`, и проверьте, что оба значения отличаются не более чем на 10 градусов. Если курс всегда начинается с севера и быстро следует за быстрыми движениями, но затем перескакивает на другое значение, магнитометр работает неправильно.
 
-- Level mode MUST be trimmed to provide a stable, level hover for a rescue to work properly. Check, using a level mode switch, before flying out. Sticks can be used to calibrate the Acc at the field.
+- Режим level ОБЯЗАТЕЛЬНО должен быть оттриммирован для стабильного горизонтального висения, чтобы спасение работало правильно. Проверьте это с помощью тумблера режима level перед вылетом. Стики можно использовать для калибровки акселерометра в поле.
 
-- The GPS Rescue **Hover Throttle** value and the **Stage 1 Failsafe Throttle** channel value should both be set to return a stable hover. A reliable method to determine this value:
+- Значение **Hover Throttle** GPS Rescue и значение канала **Stage 1 Failsafe Throttle** должны быть установлены так, чтобы обеспечивать стабильное висение. Надёжный способ определить это значение:
 
-  - Set the Failsafe switch action to `Stage 2`, and the `Stage 2 Failsafe Procedure` to `Land`.
-  - Adjust the `Throttle value used while landing` until the quad descends gently.
-  - Set the `GPS Rescue Throttle Hover`, and the `Stage 1 Channel Fallback value` for throttle, to this value.
-  - Return the `Stage 2 Failsafe Procedure` to `GPS Rescue`.
+  - Установите действие тумблера failsafe в `Stage 2`, а `Stage 2 Failsafe Procedure` — в `Land`.
+  - Настраивайте `Throttle value used while landing`, пока квадрокоптер не начнёт мягко снижаться.
+  - Установите `GPS Rescue Throttle Hover` и `Stage 1 Channel Fallback value` для газа в это значение.
+  - Верните `Stage 2 Failsafe Procedure` в `GPS Rescue`.
 
-- Even if you do everything right, GPS Rescue may not bring the craft home!
+- Даже если вы всё сделаете правильно, GPS Rescue может не привести аппарат домой!
 
-- 3D mode is not supported! There will be no rescue if the quad is in 3D mode at the time of the failsafe.
-
-:::
-
-## Known Issues
-
-- **8k8k is not recommended — use 8k4k.** The GPS task is CPU-intensive when configured at 10Hz with GPS Rescue enabled, combined with Angle mode, attitude estimation, and OSD display updates. To avoid transient processor overload during a rescue, use 8k4k. If GPS data is not used for a rescue, 1Hz/9600 baud or 2Hz/19200 baud will reduce CPU load and may permit 8k8k on faster boards.
-- **Heading** will be wrong right at the start if there is no Mag. After takeoff, the GPS requires at least several seconds of clean straight forward flight in order to determine the heading of the quad from the course over ground. Check the arrow in the OSD! It must point correctly to home within 5–10s (50–80m) of take-off. If you are going to rely on the rescue and the arrow isn't right after 10s, return to home, land, power cycle, and try again.
-- **High headwinds in the return leg may cause rescue failure.** High winds can cause sideways drift during the rescue, IMU disorientation if the course over ground does not match the direction of the nose of the quad, and may simply blow the quad backwards. The quad must be configured with sufficient max pitch angle and max throttle to defeat a headwind. Before taking on high winds, do a test rescue and check that the quad can overcome the wind.
-- **Do not enable the Compass _unless_ it has been properly calibrated and the data confirmed, by logging, to be useful and accurate.**
-- **Use UBlox; avoid NMEA.** GPS units configured to use NMEA often update only once per second or slower. This makes GPS Rescue very jerky and almost unusable. UBlox is strongly preferred — see the NMEA note below.
-- **SBAS** mode may cause problems getting reliable GPS data and may not function in some regions; if so, try setting SBAS mode off.
-- **Unreliable GPS Modules.** GPS modules vary greatly in performance and reliability. Don't use unreliable modules — meaning those where you do not quickly get at least 10 solid sats, or modules that lose sats readily when the quad is put at an angle.
-- **Steps in flight** (sudden position jumps) are expected behavior due to the time intervals between GPS data updates.
-- **Using `GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX` is NOT recommended!** While you can take off without waiting for a GPS fix, if you need a rescue due to Rx loss, the quad will immediately disarm and crash. This option should only be used when the pilot only needs to record basic GPS info to the log or radio to help locate a crashed quad.
-- **Do not use GPS Rescue with a 1Hz data update rate.** The minimum for smooth operation is 5Hz, although 2Hz can be used and should be successful despite a jerky return. 1Hz and 2Hz are only suitable for showing latitude and longitude in the log or OSD.
-- **DO NOT share the Failsafe switch aux channel activation range with any other flight mode!**
-
-:::note NMEA Support
-
-NMEA support is limited. Do not use NMEA if the module supports UBlox protocols. Some limitations:
-
-- 4800 baud is not supported.
-- An NMEA GPS will only connect if the GPS Ports tab is set to a matching baud rate.
-- Excessive data from some NMEA modules may choke the serial buffer.
-- Do not use an NMEA module for GPS Rescue unless it sends data at 5Hz or more.
-
-If you must use an NMEA module, ensure it is configured to power up with appropriate settings, and verify its output rate before relying on it for rescue purposes.
+- Режим 3D не поддерживается! Спасения не будет, если в момент failsafe квадрокоптер находится в режиме 3D.
 
 :::
 
-## Hardware Requirements
+## Известные проблемы {#known-issues}
 
-- A properly trimmed accelerometer and a solid, stable level hover. At the field, fine tuning can be done by hovering in Angle mode, then using sticks to trim any drift:
+- **8k8k не рекомендуется — используйте 8k4k.** Задача GPS сильно нагружает CPU при настройке 10 Гц с включённым GPS Rescue в сочетании с режимом Angle, оценкой ориентации и обновлением OSD. Чтобы избежать кратковременной перегрузки процессора во время спасения, используйте 8k4k. Если данные GPS не используются для спасения, 1 Гц/9600 бод или 2 Гц/19200 бод снизят нагрузку на CPU и могут позволить 8k8k на более быстрых платах.
+- **Курс** будет неверным в самом начале, если нет магнитометра. После взлёта GPS требуется как минимум несколько секунд чистого прямого полёта, чтобы определить курс квадрокоптера по путевой скорости относительно земли. Следите за стрелкой в OSD! Она должна правильно указывать на дом в течение 5–10 с (50–80 м) после взлёта. Если вы собираетесь полагаться на спасение, а стрелка неверна через 10 с, вернитесь домой, приземлитесь, перезапустите питание и попробуйте снова.
+- **Сильный встречный ветер на обратном пути может привести к сбою спасения.** Сильный ветер может вызвать боковой снос во время спасения, дезориентацию IMU, если путевая скорость относительно земли не совпадает с направлением носа квадрокоптера, и может просто сдуть квадрокоптер назад. Квадрокоптер должен быть настроен с достаточным максимальным углом тангажа и максимальным газом, чтобы преодолеть встречный ветер. Прежде чем лететь в сильный ветер, выполните тестовое спасение и проверьте, что квадрокоптер может преодолеть ветер.
+- **Не включайте компас, _если_ он не был правильно откалиброван и данные не подтверждены логированием как полезные и точные.**
+- **Используйте UBlox; избегайте NMEA.** GPS-устройства, настроенные на NMEA, часто обновляются только раз в секунду или медленнее. Из-за этого GPS Rescue работает очень рывками и почти непригоден. UBlox настоятельно предпочтителен — см. примечание о NMEA ниже.
+- Режим **SBAS** может создавать проблемы с получением надёжных данных GPS и может не работать в некоторых регионах; в этом случае попробуйте отключить режим SBAS.
+- **Ненадёжные GPS-модули.** GPS-модули сильно различаются по производительности и надёжности. Не используйте ненадёжные модули, то есть те, с которыми вы не получаете быстро как минимум 10 устойчивых спутников, или модули, которые легко теряют спутники, когда квадрокоптер наклонён.
+- **Скачки в полёте** (внезапные прыжки позиции) — ожидаемое поведение из-за интервалов времени между обновлениями данных GPS.
+- **Использовать `GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX` НЕ рекомендуется!** Хотя вы можете взлететь, не дожидаясь фикса GPS, если вам понадобится спасение из-за потери Rx, квадрокоптер немедленно дизармится и разобьётся. Этот параметр следует использовать только тогда, когда пилоту нужно лишь записать базовую информацию GPS в лог или на аппаратуру, чтобы помочь найти разбившийся квадрокоптер.
+- **Не используйте GPS Rescue с частотой обновления данных 1 Гц.** Минимум для плавной работы — 5 Гц, хотя можно использовать 2 Гц, и это должно сработать, несмотря на рывки при возврате. 1 Гц и 2 Гц подходят только для отображения широты и долготы в логе или OSD.
+- **НЕ делите диапазон активации AUX-канала тумблера failsafe с каким-либо другим режимом полёта!**
 
-  - Disarm
-  - Staying disarmed, set the mode switch to level mode
-  - Set throttle full up
-  - Use taps of the pitch/roll stick to trim the acc (e.g. tap left 5–10 times to fix a tendency to drift right)
+:::note Поддержка NMEA
 
-- A working GPS module that supports UBlox commands. UBlox is recommended and is the default. UBlox M6 through M10 modules are supported. If the GPS module doesn't support UBlox, NMEA can be used but is not recommended — see the NMEA note above.
+Поддержка NMEA ограничена. Не используйте NMEA, если модуль поддерживает протоколы UBlox. Некоторые ограничения:
+
+- 4800 бод не поддерживается.
+- GPS NMEA подключится, только если на вкладке GPS Ports задана соответствующая скорость.
+- Чрезмерный объём данных от некоторых модулей NMEA может переполнить последовательный буфер.
+- Не используйте модуль NMEA для GPS Rescue, если он не передаёт данные с частотой 5 Гц или выше.
+
+Если вам всё же нужно использовать модуль NMEA, убедитесь, что он настроен на включение с подходящими параметрами, и проверьте его частоту вывода, прежде чем полагаться на него для спасения.
+
+:::
+
+## Требования к аппаратуре {#hardware-requirements}
+
+- Правильно оттриммированный акселерометр и устойчивое, стабильное горизонтальное висение. В поле точную настройку можно выполнить, вися в режиме Angle, а затем триммируя любой дрейф стиками:
+
+  - Дизарм
+  - Оставаясь в дизарме, установите тумблер режима в режим level
+  - Установите газ на максимум
+  - Короткими нажатиями стика тангажа/крена триммируйте акселерометр (например, нажмите влево 5–10 раз, чтобы исправить тенденцию к дрейфу вправо)
+
+- Работающий GPS-модуль, поддерживающий команды UBlox. UBlox рекомендуется и используется по умолчанию. Поддерживаются модули UBlox от M6 до M10. Если GPS-модуль не поддерживает UBlox, можно использовать NMEA, но это не рекомендуется — см. примечание о NMEA выше.
 
 :::tip
-Modules with a backup battery will regain satellites more quickly during subsequent power cycles.
+Модули с резервной батареей быстрее восстанавливают спутники при последующих перезапусках питания.
 :::
 
-- The GPS module must be powered up at the same time as the flight controller to be detected properly.
+- GPS-модуль должен быть включён одновременно с полётным контроллером, чтобы правильно определяться.
 
-- When checking a new GPS unit, connect it in Configurator and check how quickly satellites are gained while stable on a desk outdoors. The `status` CLI command reports the baud rate set and returned, and (for UBlox) the module type.
+- При проверке нового GPS-устройства подключите его в конфигураторе и проверьте, как быстро набираются спутники, пока оно неподвижно лежит на столе на улице. Команда CLI `status` сообщает заданную и фактическую скорость, а (для UBlox) — тип модуля.
 
 :::tip
-A good GPS will, from a cold start, get around 20 sats within a couple of minutes, and have 10–12 involved in the 3D 'fix', each showing a good signal level. The module should acquire each satellite progressively and not chop and change between them. Angling the quad should not cause loss of satellites involved in the fix. Zoom in on the map and see how the position moves around — the position on the map should be stable. If it wanders around by many meters, that's not good. Since the module is 'still' on the table, the 'speed' should be zero; with a solid fix, speed should not exceed 10–20 cm/s. Do not use a module that shows speeds > 25 cm/s persistently while still, takes a long time to acquire satellites, moves around on the map, or loses position information when angled 45 degrees. Generally, physically larger GPS modules work better than smaller units.
+Хороший GPS при холодном старте наберёт около 20 спутников в течение пары минут, и 10–12 из них будут участвовать в 3D-фиксе, каждый с хорошим уровнем сигнала. Модуль должен захватывать каждый спутник постепенно и не перескакивать между ними. Наклон квадрокоптера не должен приводить к потере спутников, участвующих в фиксе. Увеличьте карту и посмотрите, как двигается позиция — позиция на карте должна быть стабильной. Если она блуждает на многие метры, это плохо. Поскольку модуль «неподвижен» на столе, «скорость» должна быть нулевой; при устойчивом фиксе скорость не должна превышать 10–20 см/с. Не используйте модуль, который показывает скорость > 25 см/с постоянно в неподвижном состоянии, долго захватывает спутники, двигается по карте или теряет информацию о позиции при наклоне на 45 градусов. Как правило, физически более крупные GPS-модули работают лучше маленьких.
 :::
 
-### Known-Working GPS Hardware
+### Проверенная GPS-аппаратура {#known-working-gps-hardware}
 
-The table below lists modules with confirmed first-hand experience. A module that works with UBlox at 10Hz and has hot-start capability is recommended. A magnetometer is useful only if the GPS unit can be mounted well away from any other electronics and wiring.
+В таблице ниже перечислены модули с подтверждённым личным опытом. Рекомендуется модуль, работающий с UBlox на 10 Гц и имеющий возможность горячего старта. Магнитометр полезен, только если GPS-устройство можно установить достаточно далеко от любой другой электроники и проводки.
 
-| Module              | UBlox | 10Hz | Hot Start | Mag      | Notes                                                                       |
-| ------------------- | ----- | ---- | --------- | -------- | --------------------------------------------------------------------------- |
-| Matek SAM-M8Q       | Yes   | Yes  | Yes       | No       | Works well                                                                  |
-| Matek M8Q-5883      | Yes   | Yes  | Yes       | QMC5883L | Works well; mag noisy unless placed carefully                               |
-| iFlight M8Q-5883 V2 | Yes   | Yes  | Yes       | QMC5883L | Works well; minor spikes in GPS position; mag noisy unless placed carefully |
+| Модуль              | UBlox | 10 Гц | Горячий старт | Маг      | Примечания                                                                                  |
+| ------------------- | ----- | ----- | ------------- | -------- | ------------------------------------------------------------------------------------------- |
+| Matek SAM-M8Q       | Да    | Да    | Да            | Нет      | Работает хорошо                                                                             |
+| Matek M8Q-5883      | Да    | Да    | Да            | QMC5883L | Работает хорошо; магнитометр шумит, если установлен неаккуратно                             |
+| iFlight M8Q-5883 V2 | Да    | Да    | Да            | QMC5883L | Работает хорошо; небольшие всплески позиции GPS; магнитометр шумит без аккуратной установки |
 
-### Barometer
+### Барометр {#barometer}
 
-If a Baro is present, enabling it will improve altitude estimations significantly, especially for short flights (5–10 minutes). Usually this results in better altitude control and more reliable landings. Check the Baro data in the sensors tab after enabling the `ALTITUDE` debug — it should be reasonably smooth after arming. For longer flights, and with some Baro hardware, Baro drift can be more of a problem than GPS drift. Test with Baro on and off and set the Baro trust value appropriately for your intended use.
+Если барометр присутствует, его включение значительно улучшит оценку высоты, особенно для коротких полётов (5–10 минут). Обычно это даёт лучший контроль высоты и более надёжные приземления. Проверьте данные барометра на вкладке sensors после включения отладки `ALTITUDE` — они должны быть достаточно плавными после армирования. Для более длительных полётов и с некоторой аппаратурой барометра дрейф барометра может быть большей проблемой, чем дрейф GPS. Проверьте с включённым и выключенным барометром и задайте степень доверия к барометру в соответствии с предполагаемым использованием.
 
-### Compass (Magnetometer)
+### Компас (магнитометр) {#compass-magnetometer}
 
-If a Compass (mag) is available and has been properly calibrated with clean, noise-free data, it may improve heading estimation. Compasses must be positioned well away from magnetic fields, including those from current flowing through wires — which is very difficult even on a 7" setup. Using an incorrectly calibrated or noisy compass will adversely affect the rescue. In most 5" or smaller drones, Mag is too noisy to be useful.
+Если компас (магнитометр) доступен и правильно откалиброван с чистыми данными без шума, он может улучшить оценку курса. Компасы должны быть размещены далеко от магнитных полей, включая поля от тока, текущего по проводам, — что очень трудно даже на раме 7". Использование неправильно откалиброванного или шумного компаса отрицательно повлияет на спасение. На большинстве дронов 5" или меньше магнитометр слишком шумный, чтобы быть полезным.
 
-Do not use the Mag unless you log its information after flying a known 'square' course very accurately. The log should show clean 90-degree heading changes in the Mag data. If not, don't use it. If in doubt, don't use it.
+Не используйте магнитометр, если вы не залогировали его информацию после очень точного пролёта известного «квадратного» маршрута. Лог должен показывать чистые изменения курса на 90 градусов в данных магнитометра. Если это не так, не используйте его. Если сомневаетесь — не используйте.
 
-## Software Settings
+## Настройки ПО {#software-settings}
 
-The defaults should be good for initial tests, but these must be configured for each quad:
+Значения по умолчанию должны подойти для первых испытаний, но их необходимо настроить для каждого квадрокоптера:
 
-- Calibrate your accelerometer so the quad hovers level.
-- Set the **Stage 1 Failsafe fallback throttle value** to a value that will make the quad climb steadily. This is the value applied when the quad initially loses signal. If set too low over water, the quad may descend enough to end up in the water in the one second before GPS Rescue kicks in.
-- Set the **GPS Rescue Hover Throttle** to a value close to hover. This is the initial value applied once the rescue kicks in; the PIDs adjust throttle from this starting point.
+- Откалибруйте акселерометр так, чтобы квадрокоптер висел ровно.
+- Установите **значение газа Stage 1 Failsafe fallback** так, чтобы квадрокоптер стабильно набирал высоту. Это значение применяется, когда квадрокоптер впервые теряет сигнал. Если задать слишком низкое значение над водой, квадрокоптер может снизиться настолько, что окажется в воде за ту секунду, прежде чем включится GPS Rescue.
+- Установите **GPS Rescue Hover Throttle** близко к значению висения. Это начальное значение, применяемое после включения спасения; ПИД регулируют газ от этой начальной точки.
 
-**Recommended baud rate: 57600.** There is little to be gained by using 115200 with the recommended 10Hz data rate. Lower baud rates reduce CPU time for parsing and are more resistant to electrical noise.
+**Рекомендуемая скорость: 57600.** Использование 115200 с рекомендуемой частотой данных 10 Гц даёт мало преимуществ. Более низкие скорости уменьшают время CPU на разбор и более устойчивы к электрическим помехам.
 
-**Recommended GPS data rate: 10Hz for GPS Rescue.** 5Hz or less is recommended if the GPS is only used for position logging or radio telemetry. Note: M8 modules set to 20Hz will revert to their internal default rate. 20Hz requires 115200 baud and an M9 or higher module, and is not recommended due to susceptibility to electrical interference.
+**Рекомендуемая частота данных GPS: 10 Гц для GPS Rescue.** 5 Гц или меньше рекомендуется, если GPS используется только для логирования позиции или радиотелеметрии. Примечание: модули M8, установленные на 20 Гц, вернутся к своей внутренней частоте по умолчанию. 20 Гц требуют 115200 бод и модуля M9 или выше и не рекомендуются из-за чувствительности к электрическим помехам.
 
-| Data Rate | Baud Rate       | CPU Cost | Comments                                                          |
-| --------- | --------------- | -------- | ----------------------------------------------------------------- |
-| 20Hz      | 115200          | Highest  | M10 only; test carefully!                                         |
-| 10Hz      | 38400 or higher | Medium   | 57600 + 10Hz is recommended for GPS Rescue                        |
-| 5Hz       | 19200 or higher | Medium   | For GPS Rescue or general use                                     |
-| 1–2Hz     | 9600 or higher  | Least    | Too slow for smooth GPS Rescue; OK for simple position/speed info |
+| Частота данных | Скорость       | Нагрузка CPU | Комментарии                                                                                  |
+| -------------- | -------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| 20 Гц          | 115200         | Наибольшая   | Только M10; проверяйте осторожно!                                                            |
+| 10 Гц          | 38400 или выше | Средняя      | 57600 + 10 Гц рекомендуется для GPS Rescue                                                   |
+| 5 Гц           | 19200 или выше | Средняя      | Для GPS Rescue или общего использования                                                      |
+| 1–2 Гц         | 9600 или выше  | Наименьшая   | Слишком медленно для плавного GPS Rescue; подходит для простой информации о позиции/скорости |
 
-Otherwise, read all the software settings below and make sure they are suitable for your quad. Do not change anything far from defaults quickly; take your time.
+В остальном прочитайте все настройки ПО ниже и убедитесь, что они подходят для вашего квадрокоптера. Не меняйте ничего далеко от значений по умолчанию быстро; не торопитесь.
 
-## Ways to Initiate a GPS Rescue
+## Способы запуска GPS Rescue {#ways-to-initiate-a-gps-rescue}
 
-### 1. RC Link Loss
+### 1. Потеря связи RC {#1-rc-link-loss}
 
-Here we want the quad to enter Stage 1 Failsafe for the Stage 1 duration — long enough to confirm the link really is lost — then enter Stage 2 failsafe, which should be set to GPS Rescue and fly home. Once the link is restored, control can be regained by moving either the roll or pitch stick beyond the configured failsafe stick threshold, which is 30% by default.
+Здесь мы хотим, чтобы квадрокоптер вошёл в Stage 1 Failsafe на длительность Stage 1 — достаточно долгую, чтобы подтвердить реальную потерю связи, — затем вошёл в Stage 2 failsafe, который должен быть установлен в GPS Rescue, и полетел домой. После восстановления связи управление можно вернуть, отклонив стик крена или тангажа дальше настроенного порога стиков failsafe, который по умолчанию равен 30 %.
 
 :::danger
-Do NOT wiggle the sticks until you've got an FPV video signal back, otherwise you may regain control but not know where you're going! Wait until your signal strength indicator is good and you have a decent FPV feed, **then** move either the roll or pitch stick beyond the failsafe stick threshold.
+НЕ раскачивайте стики, пока не вернётся видеосигнал FPV, иначе вы можете вернуть управление, но не знать, куда летите! Дождитесь, пока индикатор уровня сигнала станет хорошим и появится нормальный FPV-поток, **затем** отклоните стик крена или тангажа дальше порога стиков failsafe.
 :::
 
-If the radio or FPV link never recover, let it fly home and it will land itself.
+Если радиосвязь или FPV-связь так и не восстановятся, дайте аппарату лететь домой, и он приземлится сам.
 
-**Setup**
+**Настройка**
 
-- Ensure the firmware is cloud built with GPS support
-- Enable GPS and GPS Rescue
-- Check in Configurator that the module gains satellites and position reliably
-- Enable a Mode switch that will activate level mode
-- In the Failsafe tab, set your Level Mode channel to activate Level 1 when in Stage 1. This will slow the quad down and level it out in preparation for the rescue.
-- Set the Stage 1 Throttle value so that the quad will hover during Stage 1
-- Set the GPS Rescue Hover Throttle value to the same hover value
-- Enable a Mode switch to activate failsafe, for testing purposes
+- Убедитесь, что прошивка собрана в облаке с поддержкой GPS
+- Включите GPS и GPS Rescue
+- Проверьте в конфигураторе, что модуль надёжно набирает спутники и позицию
+- Настройте тумблер режима, который будет включать режим level
+- На вкладке Failsafe установите канал Level Mode так, чтобы он активировал Level 1 в Stage 1. Это замедлит квадрокоптер и выровняет его в подготовке к спасению.
+- Установите значение газа Stage 1 так, чтобы квадрокоптер висел во время Stage 1
+- Установите значение GPS Rescue Hover Throttle равным тому же значению висения
+- Настройте тумблер режима для активации failsafe в целях тестирования
 
 :::caution
-DO NOT use or share the Failsafe Mode switch with any other mode!
+НЕ используйте и не делите тумблер Failsafe Mode с каким-либо другим режимом!
 :::
 
-- Test your failsafe switch by setting Failsafe Mode to `Land` mode and the failsafe mode to enter Stage 2 directly. The `Throttle value used while landing` should be set to lose altitude slowly. There is no auto-disarm on landing; we just check that the failsafe switch initiates landing mode. Then set Failsafe to go through Stage 1 first, after configuring Stage 1 settings as above. Now when you hit the switch, you'll get 1.5s (by default) of Stage 1, which should put the quad into level mode and hover for that time, then go to Stage 2.
-- Finally, in the Failsafe tab, set failsafe mode to `GPS Rescue`
-- If you have a Baro, check it using the `ALTITUDE` debug and enable it only if it works well and improves altitude control
-- Do initial tests using switch-induced failsafe (below), confirming that it reliably flies home and lands. Cancel the test any time you think the rescue is failing.
-- Only when you are 100% sure it will fly home reliably, test with a hard radio link loss. **Don't power down the radio to test this!** Most radios require all switches to be 'off' before they power up, which would lead to a disarm on re-connection. Instead, disable the Tx module in the radio's setup menu. **Remember to move either the roll or pitch stick beyond the failsafe stick threshold to regain control after the link is restored.**
+- Проверьте тумблер failsafe, установив Failsafe Mode в режим `Land` и настроив failsafe так, чтобы он сразу входил в Stage 2. `Throttle value used while landing` должно быть установлено так, чтобы медленно терять высоту. Автоматического дизарма при приземлении нет; мы просто проверяем, что тумблер failsafe запускает режим приземления. Затем настройте Failsafe так, чтобы он сначала проходил Stage 1, после настройки параметров Stage 1 как выше. Теперь при переключении тумблера вы получите 1,5 с (по умолчанию) Stage 1, который должен перевести квадрокоптер в режим level и удерживать висение в течение этого времени, а затем перейти в Stage 2.
+- Наконец, на вкладке Failsafe установите режим failsafe в `GPS Rescue`
+- Если у вас есть барометр, проверьте его с помощью отладки `ALTITUDE` и включайте, только если он работает хорошо и улучшает контроль высоты
+- Выполните первые испытания с использованием failsafe, запущенного тумблером (ниже), убедившись, что аппарат надёжно летит домой и приземляется. Прерывайте тест в любой момент, когда считаете, что спасение сбоит.
+- Только когда вы на 100 % уверены, что он надёжно полетит домой, проверьте с реальной потерей радиосвязи. **Не выключайте аппаратуру для этого теста!** Большинство аппаратур требуют, чтобы все тумблеры были в положении «выкл.» перед включением, что привело бы к дизарму при повторном подключении. Вместо этого отключите модуль Tx в меню настройки аппаратуры. **Не забудьте отклонить стик крена или тангажа дальше порога стиков failsafe, чтобы вернуть управление после восстановления связи.**
 
-### 2. Switch-Initiated Failsafe Emulation
+### 2. Эмуляция failsafe, запускаемая тумблером {#2-switch-initiated-failsafe-emulation}
 
-When testing the Rescue configuration, we want the quad to emulate a real link loss. Set Failsafe mode so that when the switch is hit, the quad enters Stage 1 until it times out, then enters Stage 2 and starts the rescue, climbing and heading home. This is a direct emulation of exactly what will happen in a real rescue, but you can exit anytime.
+При тестировании конфигурации Rescue мы хотим, чтобы квадрокоптер имитировал реальную потерю связи. Настройте режим Failsafe так, чтобы при переключении тумблера квадрокоптер входил в Stage 1 до истечения таймаута, затем в Stage 2 и начинал спасение — набирал высоту и летел домой. Это прямая эмуляция того, что произойдёт при настоящем спасении, но вы можете выйти в любой момент.
 
-Stage 1 can be bypassed to go directly to Stage 2. This allows the failsafe switch to start the Rescue without the Stage 1 delay — useful for dealing with FPV video loss or returning home when disoriented while flying LOS.
+Stage 1 можно обойти, чтобы сразу перейти в Stage 2. Это позволяет тумблеру failsafe запускать Rescue без задержки Stage 1 — полезно при потере видео FPV или для возврата домой при потере ориентации в полёте LOS.
 
-To regain control after a switch-initiated failsafe, just undo the Failsafe switch.
+Чтобы вернуть управление после failsafe, запущенного тумблером, просто верните тумблер Failsafe.
 
 :::tip
-DO NOT PANIC AND DISARM BY MISTAKE — just revert the failsafe switch!
+НЕ ПАНИКУЙТЕ И НЕ ДИЗАРМИТЕСЬ ПО ОШИБКЕ — просто верните тумблер failsafe!
 :::
 
-**Setup**
+**Настройка**
 
-- Basic config as above, including setting Mode switches for level mode and to enable failsafe
-- Test carefully using the failsafe switch
+- Базовая конфигурация как выше, включая настройку тумблеров режима для режима level и включения failsafe
+- Тщательно проверьте с помощью тумблера failsafe
 
-### 3. Directly Enter GPS Rescue with the GPS Rescue Mode Switch
+### 3. Прямой вход в GPS Rescue тумблером режима GPS Rescue {#3-directly-enter-gps-rescue-with-the-gps-rescue-mode-switch}
 
-This makes sense when you need an emergency 'safety return' function — for example, when you're long-ranging and lose FPV signal, or in Acro and lose control in the distance. Hit the switch and the quad immediately levels out, climbs, and starts to fly home; undo the switch, and you immediately get back in control.
+Это имеет смысл, когда вам нужна аварийная функция «безопасного возврата» — например, при дальних полётах с потерей сигнала FPV или в Acro при потере управления на расстоянии. Переключите тумблер, и квадрокоптер немедленно выровняется, наберёт высоту и начнёт лететь домой; верните тумблер, и вы сразу вернёте управление.
 
-There is a specific 'GPS Rescue Mode' option in the Modes tab to provide this functionality on a given Mode channel.
+На вкладке Modes есть специальная опция «GPS Rescue Mode», чтобы обеспечить эту функциональность на заданном канале режима.
 
-The main benefit over the failsafe switch approach is that Failsafe itself can be configured to include the Stage 1 delay before initiating a rescue, allowing short dropouts to show `RXLOSS` in the OSD without immediately initiating a rescue, while the GPS Rescue Mode switch provides immediate rescue initiation without any Stage 1 delay.
+Основное преимущество перед подходом с тумблером failsafe в том, что сам Failsafe можно настроить с задержкой Stage 1 перед запуском спасения, позволяя коротким пропаданиям показывать `RXLOSS` в OSD без немедленного запуска спасения, тогда как тумблер GPS Rescue Mode обеспечивает немедленный запуск спасения без какой-либо задержки Stage 1.
 
-**Setup**
+**Настройка**
 
-- If you do not need GPS Rescue for signal loss, you can set the quad to drop on failsafe and leave the Stage 1 settings at default.
-- Otherwise, configure and test GPS Rescue failsafe including Stage 1 as described above.
-- Configure the GPS settings on the right side of the Failsafe panel, including the hover throttle value.
-- Configure the Mode switch to activate `GPS Rescue` (not failsafe).
-- Test to confirm immediate climb on activating the GPS Rescue switch, and immediate return of control when the switch is reversed.
+- Если GPS Rescue не нужен для потери сигнала, можно настроить квадрокоптер на падение при failsafe и оставить настройки Stage 1 по умолчанию.
+- Иначе настройте и проверьте failsafe GPS Rescue, включая Stage 1, как описано выше.
+- Настройте параметры GPS в правой части панели Failsafe, включая значение газа висения.
+- Настройте тумблер режима для активации `GPS Rescue` (не failsafe).
+- Проверьте, что при активации тумблера GPS Rescue происходит немедленный набор высоты, а при возврате тумблера — немедленный возврат управления.
 
-## Tips
+## Советы {#tips}
 
-- **Do a LOT of GPS Rescue tests with switch initiation at close range over soft grass!** You need to be 100% confident that every rescue works properly before relying on it.
+- **Выполните МНОГО тестов GPS Rescue с запуском тумблером на близком расстоянии над мягкой травой!** Нужно быть на 100 % уверенным, что каждое спасение работает правильно, прежде чем полагаться на него.
 
-- **Test for loss and restoration of signal by disabling the Rx module, not by powering the radio off!** Most radios require all switches to be 'off' before they power up — if you power the radio off and back on during a test, the arming switch position would trigger an immediate disarm and crash. Use the radio's internal Tx module enable/disable. You should see `RXLOSS` in the OSD when the signal is lost. **Remember to move either the roll or pitch stick beyond the failsafe stick threshold to regain control after a signal loss episode!**
+- **Проверяйте потерю и восстановление сигнала, отключая модуль Rx, а не выключая аппаратуру!** Большинство аппаратур требуют, чтобы все тумблеры были в положении «выкл.» перед включением, — если выключить и снова включить аппаратуру во время теста, положение тумблера армирования вызовет немедленный дизарм и краш. Используйте включение/отключение внутреннего модуля Tx аппаратуры. При потере сигнала вы должны увидеть `RXLOSS` в OSD. **Не забудьте отклонить стик крена или тангажа дальше порога стиков failsafe, чтобы вернуть управление после эпизода потери сигнала!**
 
-- **Remember to set the GPS Rescue Hover throttle value accurately!** The GPS Rescue Hover value is the starting point for throttle once the rescue starts. The GPS Rescue PIDs adjust throttle either side of the Hover value within the min and max limits. If set too low, the quad may lose altitude right at the start while the PIDs 'catch up'. It is better to err slightly on the high side — climbing too fast is usually less of a problem than dropping like a stone.
+- **Не забудьте точно установить значение газа висения GPS Rescue!** Значение GPS Rescue Hover — это начальная точка для газа после начала спасения. ПИД GPS Rescue регулируют газ в обе стороны от значения Hover в пределах минимума и максимума. Если задать слишком низкое значение, квадрокоптер может потерять высоту в самом начале, пока ПИД «догоняют». Лучше ошибиться немного в сторону большего значения — слишком быстрый набор высоты обычно менее проблематичен, чем падение камнем.
 
-- **Remember to set the Stage 1 throttle value manually to a hover value!** If the Stage 1 throttle channel value is set to `Auto`, the quad will immediately fall (`Auto` means 'throttle off'). Set it to a hover value.
+- **Не забудьте вручную установить значение газа Stage 1 равным значению висения!** Если значение канала газа Stage 1 установлено в `Auto`, квадрокоптер немедленно упадёт (`Auto` означает «газ выключен»). Установите значение висения.
 
-- **Always ensure that level mode hovers flat and true before taking off.** If the quad drifts sideways during return, it's usually because the accelerometer has a roll offset. Trimming can and should be done with sticks at the field.
+- **Всегда убеждайтесь, что режим level висит ровно и правильно перед взлётом.** Если квадрокоптер сносит вбок при возврате, обычно это из-за смещения крена в акселерометре. Триммирование можно и нужно выполнять стиками в поле.
 
-- **When setting up a new GPS module, check it functionally, outdoors, with a laptop and internet connection.** Visualise X-Y drift on the map in Configurator (zoom in) and altitude drift numerically. Find out how long it takes to acquire satellites, how many are found at your location, and whether enabling Galileo with `set GPS_UBLOX_USE_GALILEO = ON` improves satellite count or position lock quality.
+- **При настройке нового GPS-модуля проверьте его функционально на улице с ноутбуком и интернетом.** Визуализируйте дрейф X-Y на карте в конфигураторе (увеличьте масштаб) и дрейф высоты численно. Выясните, сколько времени занимает захват спутников, сколько находится в вашей местности и улучшает ли включение Galileo командой `set GPS_UBLOX_USE_GALILEO = ON` число спутников или качество фикса позиции.
 
-- **Before takeoff, always check in the OSD that the GPS unit returns solid position readings.** At least 8 satellites are needed to arm (10 is preferable). After getting the sats, observe the speed and altitude values in the OSD — they should not be jumping around. Sometimes you need to wait another 30–60s before they stabilize. Do not rely on the blue light on the OSD; it will flash on a position lock, but that is not the same as having a home lock.
+- **Перед взлётом всегда проверяйте в OSD, что GPS-устройство выдаёт устойчивые показания позиции.** Для армирования нужно не менее 8 спутников (лучше 10). После получения спутников наблюдайте за значениями скорости и высоты в OSD — они не должны прыгать. Иногда нужно подождать ещё 30–60 с, пока они стабилизируются. Не полагайтесь на синий светодиод в OSD; он мигает при фиксе позиции, но это не то же самое, что фикс дома.
 
-- **Ensure you have a Home Lock before takeoff, and that the Home Arrow points to Home when flying away!** After arming, make sure the OSD shows the home icon and distance to home; after takeoff, confirm the home arrow points correctly to home.
+- **Убедитесь, что у вас есть Home Lock перед взлётом, и что стрелка Home указывает на дом при удалении!** После армирования убедитесь, что OSD показывает значок дома и расстояние до дома; после взлёта подтвердите, что стрелка дома правильно указывает на дом.
 
-- Display the `osd_gps_sats_show_pdop` value in the OSD; if this gets close to or below 1.0, it's a good indicator of a solid, accurate fix.
+- Отображайте значение `osd_gps_sats_show_pdop` в OSD; если оно приближается к 1,0 или опускается ниже, это хороший признак устойчивого, точного фикса.
 
-- Once you have a decent set of sats, and before arming, **tilt the quad to 45 degrees in all directions and confirm that you don't lose a lot of sats.** With marginal GPS modules, the quad may lose satellites when it pitches forward to fly home, leading to a very erratic or failed rescue.
+- Когда у вас есть достаточный набор спутников и перед армированием **наклоняйте квадрокоптер на 45 градусов во всех направлениях и убедитесь, что не теряете много спутников.** С посредственными GPS-модулями квадрокоптер может терять спутники, когда наклоняется вперёд для полёта домой, что приводит к очень нестабильному или неудачному спасению.
 
-- **At the start of a mission-critical flight, confirm normal GPS Rescue behavior by doing a close-range test rescue with a switch, before heading out into the distance.** Once you know that it turns and points to home, revert the test switch. You can enter and leave GPS Rescue with a switch with immediate effect anytime.
+- **В начале критически важного полёта подтвердите нормальное поведение GPS Rescue, выполнив тестовое спасение тумблером на близком расстоянии, прежде чем улетать далеко.** Как только вы узнаете, что аппарат поворачивает и указывает на дом, верните тестовый тумблер. Вы можете входить в GPS Rescue и выходить из него тумблером с немедленным эффектом в любой момент.
 
-- **Think carefully about the `GPS_SET_HOME_POINT_ONCE` option.** Resetting the home point on every new arm is OK for testing and normal use — each time you arm, your home position is updated. The downside is that if you disarm during the flight, GPS Rescue will take you back to that new arm point, not your original home. If the craft accidentally disarms in a bad spot, it will never fly home. If you choose to only set the home position once, do not arm until you are sure you have a solid home position estimate, and arm for the first time when the quad is at the physical location you want it to return to.
+- **Тщательно подумайте об опции `GPS_SET_HOME_POINT_ONCE`.** Сброс домашней точки при каждом новом армировании нормален для тестирования и обычного использования — каждый раз при армировании ваша домашняя позиция обновляется. Недостаток в том, что если вы дизармитесь во время полёта, GPS Rescue вернёт вас к этой новой точке армирования, а не к исходному дому. Если аппарат случайно дизармится в плохом месте, он никогда не полетит домой. Если вы решите устанавливать домашнюю позицию только один раз, не армируйтесь, пока не убедитесь, что у вас есть надёжная оценка домашней позиции, и армируйтесь в первый раз, когда квадрокоптер находится в физическом месте, куда вы хотите, чтобы он возвращался.
 
-- **The Stage 1 Failsafe configuration is very important.** The defaults are not suitable. Choose either:
+- **Конфигурация Stage 1 Failsafe очень важна.** Значения по умолчанию не подходят. Выберите одно из:
 
-  - **Hold last values**: Configure Stage 1 to hold all current channel values on signal loss. A transient dropout of less than Stage 1 duration will let the craft keep flying straight. Long-range pilots sometimes prefer this, but the pilot must monitor Rx link in the OSD.
-  - **Manually enable Level (Angle) mode, set throttle to climb a bit, and center the sticks**: Probably the safer option. This will provide the cleanest initiation of the Rescue process.
+  - **Удерживать последние значения**: настройте Stage 1 на удержание всех текущих значений каналов при потере сигнала. Кратковременное пропадание меньше длительности Stage 1 позволит аппарату продолжать лететь прямо. Пилоты дальних полётов иногда предпочитают это, но пилот должен следить за связью Rx в OSD.
+  - **Вручную включить режим Level (Angle), установить газ на небольшой набор высоты и центрировать стики**: вероятно, более безопасный вариант. Это обеспечит наиболее чистое начало процесса спасения.
 
-- **NOTE: Without a compass, the quad 'learns' its heading from the direction of travel over ground from GPS data.** The craft must be traveling at least 1–2m/s, in clean nose-forward flight, for at least several seconds before its attitude can be correctly determined from GPS data alone. Always fly dead-straight after take-off. If it is windy, fly directly into or directly with the wind, so that the flight path over ground matches the orientation of the quad. Check that the arrow rotates and points to home after a short period of straight flying. Typically 30–50m of distance is required. If not, return, power cycle, and try again.
+- **ПРИМЕЧАНИЕ: без компаса квадрокоптер «изучает» свой курс по направлению движения относительно земли из данных GPS.** Аппарат должен двигаться со скоростью не менее 1–2 м/с в чистом полёте носом вперёд в течение как минимум нескольких секунд, прежде чем его ориентацию можно будет правильно определить только по данным GPS. Всегда летите строго прямо после взлёта. Если ветрено, летите прямо против ветра или строго по ветру, чтобы путевая траектория относительно земли совпадала с ориентацией квадрокоптера. Проверьте, что стрелка поворачивается и указывает на дом после короткого периода прямого полёта. Обычно требуется 30–50 м расстояния. Если нет, вернитесь, перезапустите питание и попробуйте снова.
 
-- **A rescue can be initiated at very close range, even without proper heading information, shortly after takeoff.** In these cases, the quad will fly in whatever heading it was at until the IMU figures out the direction the nose is pointing — this can take some time and the quad may fly 50 or even 80m away before looping back towards home. That's why it's important to check the home arrow before takeoff.
+- **Спасение можно запустить на очень близком расстоянии, даже без правильной информации о курсе, вскоре после взлёта.** В этих случаях квадрокоптер будет лететь в том направлении, в котором находился, пока IMU не определит направление носа — это может занять некоторое время, и квадрокоптер может улететь на 50 или даже 80 м, прежде чем развернуться обратно к дому. Поэтому важно проверить стрелку дома перед взлётом.
 
-- **The GPS Rescue 'mode' switch will immediately initiate GPS Rescue when activated.** It doesn't use the failsafe system and can be used as an 'emergency' rescue for loss of FPV signal or for disorientation when flying LOS. Note that the quad's momentum will keep it moving for at least a few seconds, so don't expect miracles.
+- **Тумблер «режима» GPS Rescue немедленно запускает GPS Rescue при активации.** Он не использует систему failsafe и может использоваться как «аварийное» спасение при потере сигнала FPV или при потере ориентации в полёте LOS. Учтите, что импульс квадрокоптера будет двигать его вперёд ещё как минимум несколько секунд, так что не ждите чудес.
 
-- In strong winds, the maximum allowed angle of the craft during a rescue (`GPS_RESCUE_MAX_RESCUE_ANGLE`) may need to be increased enough that the quad can make forward speed into a headwind. The max throttle value should be sufficient to overcome a strong headwind. The craft may overshoot or land roughly if the wind is very strong, especially a strong tailwind.
+- В сильный ветер максимально допустимый угол аппарата во время спасения (`GPS_RESCUE_MAX_RESCUE_ANGLE`) может потребоваться увеличить настолько, чтобы квадрокоптер мог развивать скорость вперёд против встречного ветра. Максимальное значение газа должно быть достаточным для преодоления сильного встречного ветра. Аппарат может проскочить цель или грубо приземлиться при очень сильном ветре, особенно сильном попутном.
 
-- During a rescue, the built-in Betaflight Crash Detection code is automatically activated (even if you disabled it in your settings). If the quad has a hard crash or impact at any time on the way home, it may disarm immediately. This mechanism is quite different from the much more sensitive landing impact detection, which is only activated late in the Rescue once the altitude falls below the `GPS_RESCUE_LANDING_ALT` height.
+- Во время спасения встроенный код Betaflight Crash Detection активируется автоматически (даже если вы отключили его в настройках). Если квадрокоптер жёстко разобьётся или ударится в любой момент на пути домой, он может немедленно дизармиться. Этот механизм сильно отличается от гораздо более чувствительного обнаружения удара при приземлении, которое активируется только на поздней стадии Rescue, когда высота падает ниже значения `GPS_RESCUE_LANDING_ALT`.
 
-## Phases of the Rescue
+## Фазы спасения {#phases-of-the-rescue}
 
-There are five "normal" phases in a Rescue: `ASCEND`, `ROTATE`, `FLY HOME`, `DESCEND`, `LAND`. They follow sequentially. Normally the phase is `IDLE`.
+В Rescue есть пять «нормальных» фаз: `ASCEND`, `ROTATE`, `FLY HOME`, `DESCEND`, `LAND`. Они следуют последовательно. Обычно фаза — `IDLE`.
 
-Each phase has different targets. Specific exit criteria must be met to enter the next phase.
+У каждой фазы разные цели. Для перехода в следующую фазу должны быть выполнены особые критерии выхода.
 
-`Sanity checks` monitor performance during each phase, and will disarm after prolonged failure.
+`Sanity checks` контролируют работу в каждой фазе и дизармят после продолжительного сбоя.
 
-| Phase      | Controlled Axes      | Functionality                                                                | Termination                                |
-| ---------- | -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------ |
-| `ASCEND`   | Yaw and pitch        | Ascend or descend at set rate, yaw quickly to reduce heading error           | Fly-home altitude attained                 |
-| `ROTATE`   | All axes except roll | Continue to yaw to reduce heading error                                      | Heading-to-home error less than 15 degrees |
-| `FLY HOME` | All axes             | Fly home at set altitude and velocity, keep adjusting yaw                    | Within `GPS_RESCUE_DESCENT_DIST` of home   |
-| `DESCEND`  | All axes             | Altitude and velocity reduced steadily, keep adjusting yaw                   | Altitude below `GPS_RESCUE_LANDING_ALT`    |
-| `LAND`     | All axes except roll | Descend at set rate, with a zero forward velocity target, keep adjusting yaw | Impact with ground                         |
+| Фаза       | Управляемые оси      | Функциональность                                                                                     | Завершение                                   |
+| ---------- | -------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `ASCEND`   | Рыскание и тангаж    | Набор или снижение с заданной скоростью, быстрое рыскание для уменьшения ошибки курса                | Достигнута высота полёта домой               |
+| `ROTATE`   | Все оси, кроме крена | Продолжать рыскание для уменьшения ошибки курса                                                      | Ошибка курса на дом меньше 15 градусов       |
+| `FLY HOME` | Все оси              | Полёт домой с заданными высотой и скоростью, продолжать корректировать рыскание                      | В пределах `GPS_RESCUE_DESCENT_DIST` от дома |
+| `DESCEND`  | Все оси              | Высота и скорость плавно снижаются, продолжать корректировать рыскание                               | Высота ниже `GPS_RESCUE_LANDING_ALT`         |
+| `LAND`     | Все оси, кроме крена | Снижение с заданной скоростью с нулевой целевой скоростью вперёд, продолжать корректировать рыскание | Удар о землю                                 |
 
-Notes:
+Примечания:
 
-- Sanity check failure or a bad crash during the rescue can also terminate a rescue.
-- Yaw control is active in all phases, starting during the `ASCEND` phase. Yaw tries to keep the nose pointing towards the home point relative to the current estimated position of the craft, using a simple P controller. The maximum rotation rate to control yaw/heading error is 90 deg/s.
-- Throttle is adjusted either side of the set `GPS_RESCUE_THROTTLE_HOVER` value, within limits set by `GPS_RESCUE_THROTTLE_MIN` and `GPS_RESCUE_THROTTLE_MAX`, at all phases of the rescue, to control altitude using a PID controller that includes an acceleration element. Throttle is dynamically adjusted according to the angle of the craft (the angle away from horizontal).
-- Pitch angle controls forward velocity, and becomes active at half max rate during the `ASCEND` phase, is fully active once the error angle to home is less than 45 degrees in `ROTATE` phase, and stays fully active until `LAND` phase, when it is again reduced to half rate.
-- Roll is added to yaw only at lower yaw rates, and is essential to deal with heading drift due to wind. It is active only during `FLY HOME` and `DESCEND` phases.
-- During `DESCEND` phase, the craft tries to stay on the edge of a cylinder that is 2m away from the estimated landing point. It will point towards home while attempting to stay 2m out. The 2m distance is intended to minimise the risk of overshooting home. In windy situations the craft will typically descend on the down-wind side of the 2m cylinder.
-- During landing mode, the quad can rotate, and will pitch forward and backward to try to land 2m out from the home point. If the GPS has drifted, the final distance to home and direction to home indicate where the GPS thinks 'home' is at the time of landing.
-- Auto-Disarm is triggered by the accelerometer spike associated with touch-down with the ground. It is only active after the altitude falls below the `GPS_RESCUE_LANDING_ALT` value in `DESCEND` mode. If the altitude has drifted high so that the craft hits the ground but the GPS thinks it is still high in the sky, it will not disarm on impact. If that happens, the landing sanity check should disarm the craft after about 10s.
-- A `DO_NOTHING` phase, which is flat Level Mode with throttle 100 steps below the GPS Rescue hover throttle value, with a 20s limit, is applied in switch-induced rescues that experience a fatal sanity check error. This gives time for the pilot to reverse the switch rather than immediately disarming. Should a pilot notice a failure to follow the above sequence during a switch-induced Rescue, they should immediately recover control by reversing the switch.
-
-## Altitude Control Options
-
-The `GPS_RESCUE_ALT_MODE` setting, in association with the `GPS_RESCUE_RETURN_ALT` and `GPS_RESCUE_INITIAL_CLIMB` values, determines the target altitude for the flight home:
-
-| `GPS_RESCUE_ALT_MODE` | Notes                                                                                                                                                                                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MAX_ALT`             | The default. Craft will climb to the highest altitude previously attained since arming, plus the `GPS_RESCUE_INITIAL_CLIMB` height, in metres. Useful when the pilot climbs over the highest objects in the flight path before risking the failsafe. |
-| `FIXED_ALT`           | Craft will return at the exact height above the Home Point as configured by the `GPS_RESCUE_RETURN_ALT` value in metres. If flying low, around trees or buildings, `FIXED_ALT` can be set to a known height that will clear them.                    |
-| `CURRENT_ALT`         | Craft will climb `GPS_RESCUE_INITIAL_CLIMB` higher than the current altitude at the time the rescue starts. Useful for testing or for emergency 'panic' switch applications.                                                                         |
-
-## Settings
-
-| Item                                                | Notes                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GPS_RESCUE_MIN_START_DIST`                         | The minimum distance from home required before a "normal" GPS Rescue can be initiated, in metres. Inside this distance, the rescue may not be as well-controlled as usual.                                                                                                                                                                                                                                                   |
-| `GPS_RESCUE_ALT_MODE`                               | The return altitude mode. `FIXED_ALT` returns at the set `RETURN_ALT` value, `MAX_ALT` returns just above the maximum height attained during the flight, and `CURRENT_ALT` returns at the height the rescue started plus the initial climb amount.                                                                                                                                                                           |
-| `GPS_RESCUE_INITIAL_CLIMB`                          | The amount of height to climb, above either current or max altitude (as set by `GPS_RESCUE_ALT_MODE`), in metres.                                                                                                                                                                                                                                                                                                            |
-| `GPS_RESCUE_ASCEND_RATE`                            | Target climb rate in cm/s during the `ASCEND` phase. Can be increased to speed up the climb if desired.                                                                                                                                                                                                                                                                                                                      |
-| `GPS_RESCUE_RETURN_ALT`                             | When in `FIXED_ALT` mode, the altitude to return at, in metres above take-off altitude.                                                                                                                                                                                                                                                                                                                                      |
-| `GPS_RESCUE_GROUND_SPEED`                           | The target velocity (in the direction of home) for the return flight, in cm/s.                                                                                                                                                                                                                                                                                                                                               |
-| `GPS_RESCUE_MAX_RESCUE_ANGLE`                       | Maximum allowed pitch (and roll) angle, in degrees, during a rescue. May need to be increased above the default value if the craft has difficulty maintaining forward velocity against strong winds.                                                                                                                                                                                                                         |
-| `GPS_RESCUE_ROLL_MIX`                               | The relative amount of roll included when the quad yaws during the return flight. 100 means the normal amount, zero means none. Don't turn it off, or the quad will slide sideways when there is wind drift.                                                                                                                                                                                                                 |
-| `GPS_RESCUE_PITCH_CUTOFF`                           | First-order lowpass filter cutoff applied to the velocity D factor, to smooth out pitch jitters. Default of 75 means 0.75Hz. Slower is smoother but can result in slow wobble and poor control.                                                                                                                                                                                                                              |
-| `GPS_RESCUE_IMU_YAW_GAIN`                           | Sets the aggressiveness of the IMU adaptation to heading error in high-wind situations. Default is 10 (range: 5–20). Larger numbers result in a wider, slower correction for IMU heading errors. Too high may lead to endless circling.                                                                                                                                                                                      |
-| `GPS_RESCUE_DESCENT_DIST`                           | The distance from home at which the craft starts to descend, in metres. Shorter distances make for a more vertical descent, which can lead to an overshoot when returning quickly.                                                                                                                                                                                                                                           |
-| `GPS_RESCUE_DESCEND_RATE`                           | Target descend rate in cm/s during the `DESCEND` and `LANDING` phases. The descent rate at the start of the `DESCEND` phase can be up to twice this value, reducing to equal the set value by the time the craft is landing.                                                                                                                                                                                                 |
-| `GPS_RESCUE_LANDING_ALT`                            | The altitude above take-off point when auto-disarming is activated during descent, in metres. Also, will disarm if initiated below this altitude and within 5m of home.                                                                                                                                                                                                                                                      |
-| `GPS_RESCUE_DISARM_THRESHOLD`                       | Sensitivity of the auto-disarm on impact feature. If the quad is noisy and disarming early, try increasing the threshold. If too high, the quad may bounce around and fail to disarm on landing.                                                                                                                                                                                                                             |
-| `GPS_RESCUE_THROTTLE_MIN`                           | The lowest throttle value that can be applied by the GPS Rescue code. Heavy quads with a high throttle requirement to hover should increase this slightly.                                                                                                                                                                                                                                                                   |
-| `GPS_RESCUE_THROTTLE_MAX`                           | The highest throttle value that can be applied by the GPS Rescue code. Unlikely to need increasing unless the quad is very heavy or has high drag in strong wind.                                                                                                                                                                                                                                                            |
-| `GPS_RESCUE_THROTTLE_HOVER`                         | **Important.** The hover throttle value that approximates the value required during the fly-home phase, or will result in a steady slow climb in level mode. This is the basic throttle value about which the throttle PIDs vary throttle (within limits). It is important to set this value correctly, to ensure that the craft climbs rather than drops right at the start of a rescue, and descends in 'DO NOTHING' mode. |
-| `GPS_RESCUE_SANITY_CHECKS`                          | Sets what happens if the Rescue fails. See the Sanity Checks section.                                                                                                                                                                                                                                                                                                                                                        |
-| `GPS_RESCUE_MIN_SATS`                               | Value 5–50. The number of satellites required, as well as a 3D fix, for the Home point to be set and to permit arming when GPS Rescue is configured. Setting this to lower values risks poor GPS control and mid-air disarms. Default is 8. With fewer than 5 satellites there is no 3D fix and altitude cannot be controlled from GPS alone.                                                                                |
-| `GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX`               | Option that permits arming without a home fix. See warning above — do not use for actual flights.                                                                                                                                                                                                                                                                                                                            |
-| `AP_ALTITUDE_P` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_P`) | P gain value that increases throttle when the altitude is less than it should be, and vice versa. Too high will cause oscillation; too low leaves more work for I, causing slow oscillations / poor control.                                                                                                                                                                                                                 |
-| `AP_ALTITUDE_I` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_I`) | I gain that increases throttle when altitude is persistently less than it should be. Too high will cause slow oscillation; too low will lead to persisting altitude error.                                                                                                                                                                                                                                                   |
-| `AP_ALTITUDE_D` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_D`) | D gain that increases throttle when the quad is descending rapidly, and vice versa. Too high will cause oscillation and/or jittery altitude control, most noticeable early in the descent phase.                                                                                                                                                                                                                             |
-| `GPS_RESCUE_VELOCITY_P`                             | P gain that increases pitch angle when forward velocity is too low.                                                                                                                                                                                                                                                                                                                                                          |
-| `GPS_RESCUE_VELOCITY_I`                             | I gain that increases pitch angle when forward velocity is too low over a sustained period of time.                                                                                                                                                                                                                                                                                                                          |
-| `GPS_RESCUE_VELOCITY_D`                             | D gain that increases pitch angle when the quad decelerates (loses velocity to home).                                                                                                                                                                                                                                                                                                                                        |
-| `GPS_RESCUE_USE_MAG`                                | Use magnetometer (compass) data to improve heading accuracy. Do not enable this unless the mag is calibrated and a log shows high-quality noise-free compass data.                                                                                                                                                                                                                                                           |
-| `ALTITUDE_LPF`                                      | The cutoff value in Hz × 100 used to smooth the altitude value. Too much smoothing leads to wobble.                                                                                                                                                                                                                                                                                                                          |
-| `ALTITUDE_D_LPF`                                    | The cutoff value in Hz × 100 used to smooth the altitude derivative (vertical velocity) value. This also smooths the Vario signal.                                                                                                                                                                                                                                                                                           |
-
-## PID Tuning Suggestions
-
-- `GPS_RESCUE_YAW_P` should be high enough that the quad rotates well enough at the chosen speed to track to home properly. If too high, the nose of the quad will wander left to right as you return. Default is pretty good.
-- `GPS_RESCUE_ROLL_MIX` at 100 gives approximately the correct amount of roll to make 'co-ordinated' turns in level mode. A higher value increases the relative amount of roll:yaw and may be needed for higher speed returns. Zero means no roll at all. Use the debug `GPS_RESCUE_HEADING` to see the amount of yaw and roll applied, while comparing the attitude of the quad to the angle to home.
-- **Altitude PIDs** (`AP_ALTITUDE_P`, `AP_ALTITUDE_I`, and `AP_ALTITUDE_D`) (≤ v4.5.3: `GPS_RESCUE_THROTTLE_P`, `GPS_RESCUE_THROTTLE_I`, and `GPS_RESCUE_THROTTLE_D`) are best adjusted with a very low set groundspeed (e.g. 50 cm/s), the quad pointing to home when initiating GPS Return, and a relatively steep climb rate at the start. PIDs too high lead to vertical oscillations after the initial climb. D gives faster oscillations than P. There is a very big delay from pushing the motors to gaining altitude. The `GPS_RESCUE_THROTTLE` debug will be most useful — it shows throttle P and D, with the measured altitude vs. the altitude target.
-- **Velocity PIDs** (`GPS_RESCUE_VELOCITY_P`, `GPS_RESCUE_VELOCITY_I`, and `GPS_RESCUE_VELOCITY_D`) are best adjusted after setting the altitude PIDs. They directly control the pitch angle of the quad. Too much P and/or D may cause slow oscillations on pitch. Too much I may cause overshoot. `GPS_RESCUE_VELOCITY` debug shows P and D with the speed to home and velocity targets. Tune these with zero I, then add I until any residual over- or under-shoot is eliminated. Too much I will cause slow ongoing wobble.
-- The defaults should be 'about right' for a typical 5" freestyle quad.
-- The quad targets velocity in the direction of home. If it must fly into wind, the maximum angle (set by `GPS_RESCUE_MAX_RESCUE_ANGLE`) must be sufficient for the quad to overcome the wind. `GPS_RESCUE_VELOCITY_I` is important when flying into the wind. On windy days, always confirm that the quad can overcome the wind. A lot of battery power can be consumed flying into the wind — always consider this when thinking about how far you fly out with the wind behind you.
-
-## Expected Behaviors
-
-- The disarm switch remains active during switch-induced failsafe, including GPS Rescue. Take care with disarm if the craft is configured to reset the home point after a disarm.
-- To prevent flyaways, the low satellite sanity check will abort the rescue if the satellite count falls below half the set GPS Rescue minimum sats for a cumulative increment/decrement period exceeding 10s.
-- At the point of initiation of a rescue, if basic initial sanity checks fail (e.g. not enough satellites), there is a 20s 'do nothing but hover' period before the craft disarms. This applies, for example, in video loss scenarios where the pilot hits the switch and perhaps there were not enough satellites at the time.
-- Even if all sanity checks are disabled, there is an incremental up/down limit of 20s of sanity failure before the quad will be disarmed. This is a safety feature to prevent indefinite flyaways. The 'all sanity checks off' option is intended only for testing.
-- The minimum velocity required for IMU orientation from a GPS over-ground path is 2m/s.
-- When GPS Rescue is switch-initiated via a failsafe switch, there is no need to move the sticks more than 30% to regain control. Control is regained immediately the switch is reversed.
-- GPS distance from home is measured and logged in cm (not metres) and angle in tenths of a degree (not degrees) to improve accuracy and smoothness.
-- If the user initiates GPS Rescue on a switch, the Aux channels are still "live". This allows disarming, starting or stopping logging, etc., during a switch-induced failsafe. Flight channels (RPTY) will be set or held according to failsafe settings; live stick values are never passed during a failsafe, though the stick position is monitored since 30% stick wiggling is needed to exit GPS Rescue by stick movement.
-- For all switch-initiated rescues, if the pilot realises the rescue is failing, the switch should be reverted and the pilot should regain control before the situation becomes irrecoverable.
-- Pitch angle change is limited to 25 deg/s.
-- Ascent and descent rates are user-configurable.
-- Max descent rate, when dropping from considerable height, is 2× the configured descent rate, reducing proportionally to the set descent rate as the craft gets closer to ground level.
-- Roll is mixed with the yaw correction to better maintain the intended path to home, especially in wind.
-- The default amount of roll is set as a percentage of the yaw value, with the default at 100 resulting in equal roll and yaw for small yaw rates, linearly reducing to no roll component at high yaw values.
-- GPS Rescue settings are included in the Blackbox log header fields.
-
-## Problems and Solutions
-
-| Problem                                     | Solution                                                                                                                   |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Can't arm                                   | GPS hasn't enough satellites. 10 is best. Be patient.                                                                      |
-| Floats around on switch initiation          | In "Do nothing" mode due to failure to initialise; reverse the switch                                                      |
-| Doesn't level out for 1 second              | Wasn't set to enter level mode in Stage 1 failsafe                                                                         |
-| Suddenly drops on initiation, but recovers  | Stage 1 throttle value set too low, or not set                                                                             |
-| Drops 1s after initiation, stays low        | GPS Rescue hover throttle value set too low                                                                                |
-| Tracks to one side during return            | Level mode not calibrated properly, or calibration lost during flight                                                      |
-| Drifts in final landing phase               | Level mode not calibrated properly, or lost calibration during flight                                                      |
-| Disarms while flying home                   | Not within 50% of target velocity or altitude for 20s or more in fly-home phase                                            |
-| Altitude on return consistently low or high | Hover value not set correctly, not enough throttle I                                                                       |
-| Altitude on return randomly low or high     | GPS altitude drift — check its stability before takeoff                                                                    |
-| Altitude overshoots at start                | Normal behavior                                                                                                            |
-| Altitude droops below target at start       | Set a higher altitude buffer if using current altitude (`gps_rescue_alt_buffer`); or throttle P and D too low              |
-| Altitude wobbles quickly during return      | Throttle P and D too high                                                                                                  |
-| Altitude wobbles slowly during return       | Throttle I too high                                                                                                        |
-| Long delay before turning                   | Delay reaching target altitude — large climb distance with ascent rate too slow, or hover value too low                    |
-| Goes in wrong direction on initiation       | Didn't fly forward at > 2m/s long enough for IMU to calibrate to GPS; or Mag is reporting bad information                  |
-| Pitch wobbles up/down quickly during return | Normally present; Pitch P and D may be too high                                                                            |
-| Pitch wobbles up/down slowly during return  | Pitch P and D are too low, or pitch I is too high                                                                          |
-| Overshoots target on landing                | Pitch I is too high; descent too fast or short                                                                             |
-| Yaw wobbles left/right all the time         | Yaw P too high (unusual)                                                                                                   |
-| Yaw control is loose                        | Yaw P too low (likely only on large machines)                                                                              |
-| Landing is hard and doesn't disarm          | GPS altitude drift downwards; hits ground before landing altitude is reached — check GPS altitude stability before takeoff |
-| Large control jumps every second            | GPS unit is reporting values only once a second; if NMEA, switch to UBlox mode                                             |
-
-## Sanity Check Options
-
-Sanity checks monitor the rescue for both switch-induced and real loss GPS Rescues. They are last-ditch responses to a failure of the rescue process, validating that:
-
-- The Rescue system has a Home Point to aim at
-- The craft is outside the minimum distance at the start of the rescue
-- Satellite count is OK at the start of the rescue
-- The satellite count stays OK during the rescue
-- During the `ASCEND` phase, the quad is not stuck in a tree or otherwise can't climb
-- During the `FLY_HOME` phase, that velocity to home is at least half the set velocity
-- During the `LANDING` and `DESCEND` phases, that the descent rate is at least half the set descent rate (not stuck in a tree)
-
-When a sanity check fails, it means that the craft cannot complete the rescue successfully. After some reasonable time, the craft will be disarmed so that it will fall without travelling much further, climbing too high, flattening the battery, or burning the motors. Each possible failure has a 'grace period' before the quad will disarm.
-
-Sanity checks do not cover every failure possibility — there is no check on absolute altitude during the fly-home phase, for example. False or erratic GPS data may send the craft the wrong way without any way of knowing, and may also falsely trigger a sanity check or prevent it from identifying a true failure.
-
-There are three sanity check modes:
-
-- `RESCUE_SANITY_ON` — Strongest sanity check behavior, with immediate disarm for hard errors like loss of GPS communication, flyaway, low sat count, and no home point on initiating the rescue. Same behavior whether the rescue is 'real' or switch-initiated.
-- `RESCUE_SANITY_FS_ONLY` — **Default mode.** Strong sanity check behavior for true RC link loss, but additional time to reverse the switch for switch-initiated failsafe. For example, the quad will enter "Do Nothing" mode for 20s if a rescue is initiated by switch and there is no Home Point.
-- `RESCUE_SANITY_OFF` — Intended for testing only. The quad will immediately disarm only if arming without a Home Fix was permitted, there is no Home Fix, and there is a hard (Rx Link Lost) failsafe. In all other cases a failed sanity check results in "Do Nothing" mode for 20s and then a disarm. Does not turn all sanity checks completely off — this is a safety feature to prevent indefinite flyaways.
-
-For sanity checks with a time element, a cumulative up/down counter is used: the counter increases by 1 every second the value is 'bad', and decreases by 1 every second it is 'good'. Once the accumulator reaches the timeout, the sanity check fails.
-
-| Mode                                | `SANITY_ON`, or true failsafe in `SANITY_FS_ONLY` | Stick-induced `SANITY_FS_ONLY`, or `SANITY_OFF` | Notes                                                                                     |
-| ----------------------------------- | ------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| No Home Fix on initiation           | Immediate disarm                                  | `Do_Nothing` for 20s then disarm                | Usually it is impossible to arm with no home fix.                                         |
-| Initiate inside min DTH             | Immediately enters landing mode                   | Immediately enters landing mode                 | Craft should slowly land itself and disarm on touch-down                                  |
-| GPS hardware failure                | Immediate disarm                                  | Disarm after 10s                                | Should never occur mid-flight                                                             |
-| Initiate but in crash recovery mode | Immediate disarm                                  | Disarm after 10s                                | GPS Rescue cannot function while in crash recovery mode                                   |
-| Climb Phase failure                 | Disarm after 10s                                  | Disarm after 10s                                | Climb rate less than half the set rate for cumulative 10s                                 |
-| Low Sats                            | Disarm after 10s                                  | 10s, `Do Nothing` for 20s, then disarm          | Sat count less than half the GPS Rescue minimum number for cumulative 10s                 |
-| FlyHome failure                     | 15s then disarm                                   | 15s, `Do Nothing` for 20s, then disarm          | Can't maintain at least half the set velocity in the direction of home for cumulative 15s |
-| Landing Phase failure               | 10s then disarm                                   | 10s then disarm                                 | Descend rate less than half the set rate for cumulative 10s                               |
-
-- 'Do Nothing' centers sticks and hovers to give the user time to reverse the failsafe switch, or in case you get lucky and signal comes back.
-
-Switch-initiated GPS Rescue may be helpful when FPV video is lost — the quad should quickly climb high enough to get video back. If the video has not come back within 20–30s, it's best to undo the failsafe switch, disarm, and start searching. This will keep the quad relatively close to the point of video loss, and retain battery capacity.
-
-## GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX
-
-When GPS Rescue is enabled, arming is not permitted unless there is a GPS position fix and at least the required minimum number of satellites (set by `gps_rescue_min_sats`). This check can be bypassed by enabling `allow_arming_without_fix`.
-
-When arming is permitted without a fix, and the machine is armed without a Home Point being set, and a GPS Rescue is initiated, the craft will go into 'do nothing' mode (slow descent with landing detection enabled) for 20s then disarm. This will happen both for true RC Link loss failsafe and for switch-initiated failsafe tests. It will not fly home under any circumstances, because it has no clue where home is.
-
-**Never allow arming without a home point fix if you want GPS Rescue to get you home!**
-
-This option exists only for testing purposes.
-
-## Debugs
-
-There are several debugs for GPS Rescue. The `GPS_RESCUE_TRACKING` debug gives a good overview of set vs. achieved altitude and velocity. For altitude PID tuning, use `GPS_RESCUE_THROTTLE`; for velocity PID tuning, use `GPS_RESCUE_VELOCITY`. The `GPS_RESCUE_HEADING` debug is useful for checking heading-related information and comparing GPS headings to magnetometer headings.
-
-All GPS configuration settings are included in the Blackbox log header.
-
-| Name                  | Debug0                     | Debug1                    | Debug2                                   | Debug3                                           | Debug4         | Debug5          | Debug6               | Debug7               |
-| --------------------- | -------------------------- | ------------------------- | ---------------------------------------- | ------------------------------------------------ | -------------- | --------------- | -------------------- | -------------------- |
-| GPS_RESCUE_THROTTLE   | Throttle P                 | Throttle D                | Current craft altitude, cm               | Target altitude cm                               | Throttle I     | Tilt adjustment | Un-smoothed D        | Throttle adjustment  |
-| GPS_RESCUE_VELOCITY   | Velocity P                 | Velocity D                | Current craft velocity cm/s              | Target velocity cm/s                             | Velocity I     | Un-smoothed D   | iTerm Relax          | Pitch Angle cmd      |
-| GPS_RESCUE_TRACKING   | Velocity to home cm/s      | Target velocity cm/s      | Current craft altitude cm                | Target altitude cm                               | Attitude (deg) | Angle to Home   | Throttle value       | Roll added (deg×100) |
-| GPS_RESCUE_HEADING    | Yaw rescue rate deg/s × 10 | Roll angle degrees × 1000 | Estimated craft heading deg × 10         | Estimated angle to home                          | (not used)     | Roll attenuator | Roll added (deg×100) | Yaw rate (deg/s)     |
-| GPS_RESCUE_CONNECTION | GPS dyn model requested    | GPS Nav Data interval ms  | Time since last Nav data ms              | Baud rate requested                              | Conn. State    | Execute time us | Ack state            | Rx buffer size       |
-| RTH                   | Max Altitude               | Current Altitude          | Rescue failure code (×10) + Rescue Phase | Seconds failing sanity (×100) + Seconds low sats | (not used)     | (not used)      | (not used)           | (not used)           |
-| ALTITUDE              | GPS Trust × 100            | Baro Altitude cm          | GPS Altitude cm (zeroed on arming)       | Vario                                            | (not used)     | (not used)      | (not used)           | (not used)           |
-| ATTITUDE              | AccADC Roll                | AccADC Pitch              | cogYawGain × 100                         | ez_ef × 100                                      | Craft velocity | Groundspeed err | pitch angle × 100    | dcmKpGain × 100      |
-
-Notes:
-
-- Baro Altitude is zeroed and smoothed on arming
-- Vario is smoothed only while armed, and is only present if Vario is enabled in the firmware build
-- GPS connection Nav Data interval is the time between GPS packets by comparing their timestamps
-- GPS connection time since last Nav data is a stepped ramp, stepping up each time the GPS code runs, and resetting when new Nav data arrives
-- GPS connection dynamic model requested is normally 1 (default acquire model) at the start and 7 (default flight model) when we gain a 3D fix
-- GPS connection state is calculated as main State × 100 + step, e.g. 413 is in the `CONFIGURE` main state, at step 13
-- GPS connection Ack state is calculated as 0 = `IDLE`, 1 = `WAITING`, 2 = `ACK`, 3 = `NACK`
-
-**Rescue Phase Codes**
+- Сбой проверки sanity или серьёзный краш во время спасения также могут прервать спасение.
+- Управление рысканием активно во всех фазах, начиная с фазы `ASCEND`. Рыскание пытается удерживать нос направленным на домашнюю точку относительно текущей расчётной позиции аппарата с помощью простого P-регулятора. Максимальная скорость вращения для управления ошибкой рыскания/курса — 90 град/с.
+- Газ регулируется в обе стороны от заданного значения `GPS_RESCUE_THROTTLE_HOVER` в пределах, заданных `GPS_RESCUE_THROTTLE_MIN` и `GPS_RESCUE_THROTTLE_MAX`, на всех фазах спасения, чтобы управлять высотой с помощью ПИД-регулятора, включающего элемент ускорения. Газ динамически корректируется в соответствии с углом аппарата (углом отклонения от горизонтали).
+- Угол тангажа управляет скоростью движения вперёд и становится активным на половине максимального значения во время фазы `ASCEND`, полностью активен, когда ошибка угла на дом меньше 45 градусов в фазе `ROTATE`, и остаётся полностью активным до фазы `LAND`, где снова снижается до половины.
+- Крен добавляется к рысканию только при низких скоростях рыскания и необходим для борьбы с дрейфом курса из-за ветра. Он активен только в фазах `FLY HOME` и `DESCEND`.
+- В фазе `DESCEND` аппарат пытается оставаться на краю цилиндра радиусом 2 м от расчётной точки приземления. Он будет направлен к дому, пытаясь оставаться на расстоянии 2 м. Расстояние 2 м предназначено для минимизации риска проскочить дом. В ветреную погоду аппарат обычно снижается с подветренной стороны цилиндра радиусом 2 м.
+- В режиме приземления квадрокоптер может вращаться и наклоняться вперёд и назад, стараясь приземлиться в 2 м от домашней точки. Если GPS дрейфовал, итоговое расстояние до дома и направление на дом показывают, где GPS считает «дом» в момент приземления.
+- Автоматический дизарм вызывается всплеском акселерометра, связанным с касанием земли. Он активен только после того, как высота падает ниже значения `GPS_RESCUE_LANDING_ALT` в режиме `DESCEND`. Если высота дрейфовала вверх так, что аппарат ударяется о землю, но GPS считает, что он всё ещё высоко в небе, он не дизармится при ударе. В этом случае проверка sanity при приземлении должна дизармить аппарат примерно через 10 с.
+- Фаза `DO_NOTHING` — плоский режим Level с газом на 100 шагов ниже значения газа висения GPS Rescue и лимитом 20 с — применяется при запущенных тумблером спасениях, в которых произошла фатальная ошибка проверки sanity. Это даёт пилоту время вернуть тумблер, а не дизармиться немедленно. Если пилот замечает, что последовательность выше не соблюдается при запущенном тумблером Rescue, он должен немедленно вернуть управление, вернув тумблер.
+
+## Варианты управления высотой {#altitude-control-options}
+
+Настройка `GPS_RESCUE_ALT_MODE` вместе со значениями `GPS_RESCUE_RETURN_ALT` и `GPS_RESCUE_INITIAL_CLIMB` определяет целевую высоту для полёта домой:
+
+| `GPS_RESCUE_ALT_MODE` | Примечания                                                                                                                                                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MAX_ALT`             | По умолчанию. Аппарат наберёт наибольшую высоту, достигнутую после армирования, плюс высоту `GPS_RESCUE_INITIAL_CLIMB` в метрах. Полезно, когда пилот набирает высоту над самыми высокими объектами на пути полёта, прежде чем рискнуть failsafe. |
+| `FIXED_ALT`           | Аппарат вернётся на точной высоте над домашней точкой, заданной значением `GPS_RESCUE_RETURN_ALT` в метрах. При полёте низко, вокруг деревьев или зданий, `FIXED_ALT` можно установить на известную высоту, которая их обойдёт.                   |
+| `CURRENT_ALT`         | Аппарат наберёт `GPS_RESCUE_INITIAL_CLIMB` выше текущей высоты на момент запуска спасения. Полезно для тестирования или аварийного «панического» тумблера.                                                                                        |
+
+## Настройки {#settings}
+
+| Параметр                                            | Примечания                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GPS_RESCUE_MIN_START_DIST`                         | Минимальное расстояние от дома, необходимое для запуска «нормального» GPS Rescue, в метрах. Внутри этого расстояния спасение может быть не таким хорошо управляемым, как обычно.                                                                                                                                                                                                                    |
+| `GPS_RESCUE_ALT_MODE`                               | Режим высоты возврата. `FIXED_ALT` возвращает на заданном значении `RETURN_ALT`, `MAX_ALT` возвращает чуть выше максимальной высоты, достигнутой за полёт, а `CURRENT_ALT` возвращает на высоте запуска спасения плюс величина начального набора.                                                                                                                                                   |
+| `GPS_RESCUE_INITIAL_CLIMB`                          | Величина набора высоты над текущей или максимальной высотой (в зависимости от `GPS_RESCUE_ALT_MODE`), в метрах.                                                                                                                                                                                                                                                                                     |
+| `GPS_RESCUE_ASCEND_RATE`                            | Целевая скорость набора высоты в см/с в фазе `ASCEND`. При желании можно увеличить, чтобы ускорить набор.                                                                                                                                                                                                                                                                                           |
+| `GPS_RESCUE_RETURN_ALT`                             | В режиме `FIXED_ALT` — высота возврата в метрах над высотой взлёта.                                                                                                                                                                                                                                                                                                                                 |
+| `GPS_RESCUE_GROUND_SPEED`                           | Целевая скорость (в направлении дома) для обратного полёта, в см/с.                                                                                                                                                                                                                                                                                                                                 |
+| `GPS_RESCUE_MAX_RESCUE_ANGLE`                       | Максимально допустимый угол тангажа (и крена) в градусах во время спасения. Может потребоваться увеличить выше значения по умолчанию, если аппарату трудно поддерживать скорость вперёд против сильного ветра.                                                                                                                                                                                      |
+| `GPS_RESCUE_ROLL_MIX`                               | Относительная величина крена, добавляемого при рыскании квадрокоптера во время обратного полёта. 100 означает нормальную величину, ноль — отсутствие. Не отключайте это, иначе квадрокоптер будет скользить вбок при дрейфе из-за ветра.                                                                                                                                                            |
+| `GPS_RESCUE_PITCH_CUTOFF`                           | Частота среза фильтра нижних частот первого порядка, применяемого к D-фактору скорости для сглаживания дрожания тангажа. Значение по умолчанию 75 означает 0,75 Гц. Меньшие значения дают более плавно, но могут вызывать медленное качание и плохое управление.                                                                                                                                    |
+| `GPS_RESCUE_IMU_YAW_GAIN`                           | Задаёт агрессивность адаптации IMU к ошибке курса в условиях сильного ветра. По умолчанию 10 (диапазон 5–20). Большие числа дают более широкую, медленную коррекцию ошибок курса IMU. Слишком высокое значение может привести к бесконечному кружению.                                                                                                                                              |
+| `GPS_RESCUE_DESCENT_DIST`                           | Расстояние от дома, на котором аппарат начинает снижаться, в метрах. Меньшие расстояния дают более вертикальное снижение, что может привести к проскакиванию при быстром возврате.                                                                                                                                                                                                                  |
+| `GPS_RESCUE_DESCEND_RATE`                           | Целевая скорость снижения в см/с в фазах `DESCEND` и `LANDING`. Скорость снижения в начале фазы `DESCEND` может быть до двух раз выше этого значения, уменьшаясь до заданного значения к моменту приземления аппарата.                                                                                                                                                                              |
+| `GPS_RESCUE_LANDING_ALT`                            | Высота над точкой взлёта, на которой активируется автоматический дизарм во время снижения, в метрах. Также дизарм произойдёт, если спасение запущено ниже этой высоты и в пределах 5 м от дома.                                                                                                                                                                                                     |
+| `GPS_RESCUE_DISARM_THRESHOLD`                       | Чувствительность функции автоматического дизарма при ударе. Если квадрокоптер шумный и дизармится рано, попробуйте увеличить порог. Если слишком высокий, квадрокоптер может отскакивать и не дизармиться при приземлении.                                                                                                                                                                          |
+| `GPS_RESCUE_THROTTLE_MIN`                           | Наименьшее значение газа, которое может применить код GPS Rescue. Тяжёлым квадрокоптерам с высоким требованием газа для висения следует немного увеличить это значение.                                                                                                                                                                                                                             |
+| `GPS_RESCUE_THROTTLE_MAX`                           | Наибольшее значение газа, которое может применить код GPS Rescue. Вряд ли потребуется увеличивать, если квадрокоптер не очень тяжёлый или не имеет высокого сопротивления на сильном ветре.                                                                                                                                                                                                         |
+| `GPS_RESCUE_THROTTLE_HOVER`                         | **Важно.** Значение газа висения, приблизительно соответствующее значению, необходимому в фазе полёта домой, или дающее стабильный медленный набор в режиме level. Это базовое значение газа, вокруг которого ПИД газа варьируют газ (в пределах лимитов). Важно правильно задать это значение, чтобы аппарат набирал высоту, а не падал в самом начале спасения, и снижался в режиме «DO NOTHING». |
+| `GPS_RESCUE_SANITY_CHECKS`                          | Определяет, что происходит при сбое Rescue. См. раздел о проверках sanity.                                                                                                                                                                                                                                                                                                                          |
+| `GPS_RESCUE_MIN_SATS`                               | Значение 5–50. Число спутников, требуемое вместе с 3D-фиксом для установки домашней точки и разрешения армирования при настроенном GPS Rescue. Установка меньших значений рискованна плохим управлением GPS и дизармами в воздухе. По умолчанию 8. При менее чем 5 спутниках нет 3D-фикса, и высоту нельзя контролировать только по GPS.                                                            |
+| `GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX`               | Опция, разрешающая армирование без фикса дома. См. предупреждение выше — не используйте для реальных полётов.                                                                                                                                                                                                                                                                                       |
+| `AP_ALTITUDE_P` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_P`) | Значение P-усиления, которое увеличивает газ, когда высота меньше нужной, и наоборот. Слишком высокое вызывает колебания; слишком низкое оставляет больше работы I, вызывая медленные колебания / плохое управление.                                                                                                                                                                                |
+| `AP_ALTITUDE_I` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_I`) | I-усиление, которое увеличивает газ, когда высота стабильно меньше нужной. Слишком высокое вызывает медленные колебания; слишком низкое приводит к постоянной ошибке высоты.                                                                                                                                                                                                                        |
+| `AP_ALTITUDE_D` (≤ v4.5.3: `GPS_RESCUE_THROTTLE_D`) | D-усиление, которое увеличивает газ, когда квадрокоптер быстро снижается, и наоборот. Слишком высокое вызывает колебания и/или дрожащее управление высотой, наиболее заметное в начале фазы снижения.                                                                                                                                                                                               |
+| `GPS_RESCUE_VELOCITY_P`                             | P-усиление, которое увеличивает угол тангажа, когда скорость вперёд слишком низкая.                                                                                                                                                                                                                                                                                                                 |
+| `GPS_RESCUE_VELOCITY_I`                             | I-усиление, которое увеличивает угол тангажа, когда скорость вперёд слишком низкая в течение длительного периода.                                                                                                                                                                                                                                                                                   |
+| `GPS_RESCUE_VELOCITY_D`                             | D-усиление, которое увеличивает угол тангажа, когда квадрокоптер замедляется (теряет скорость к дому).                                                                                                                                                                                                                                                                                              |
+| `GPS_RESCUE_USE_MAG`                                | Использовать данные магнитометра (компаса) для повышения точности курса. Не включайте, если магнитометр не откалиброван и лог не показывает высококачественные данные компаса без шума.                                                                                                                                                                                                             |
+| `ALTITUDE_LPF`                                      | Частота среза в Гц × 100, используемая для сглаживания значения высоты. Слишком сильное сглаживание приводит к качанию.                                                                                                                                                                                                                                                                             |
+| `ALTITUDE_D_LPF`                                    | Частота среза в Гц × 100, используемая для сглаживания значения производной высоты (вертикальной скорости). Это также сглаживает сигнал вариометра.                                                                                                                                                                                                                                                 |
+
+## Рекомендации по настройке ПИД {#pid-tuning-suggestions}
+
+- `GPS_RESCUE_YAW_P` должно быть достаточно высоким, чтобы квадрокоптер хорошо поворачивался с выбранной скоростью и правильно отслеживал курс на дом. Если слишком высокое, нос квадрокоптера будет блуждать влево-вправо при возврате. Значение по умолчанию довольно хорошее.
+- `GPS_RESCUE_ROLL_MIX` при значении 100 даёт примерно правильную величину крена для «координированных» поворотов в режиме level. Более высокое значение увеличивает относительную величину крена к рысканию и может потребоваться для более быстрых возвратов. Ноль означает отсутствие крена. Используйте отладку `GPS_RESCUE_HEADING`, чтобы видеть величину применяемого рыскания и крена, сравнивая ориентацию квадрокоптера с углом на дом.
+- **ПИД высоты** (`AP_ALTITUDE_P`, `AP_ALTITUDE_I` и `AP_ALTITUDE_D`) (≤ v4.5.3: `GPS_RESCUE_THROTTLE_P`, `GPS_RESCUE_THROTTLE_I` и `GPS_RESCUE_THROTTLE_D`) лучше всего настраивать при очень низкой заданной путевой скорости (например, 50 см/с), с квадрокоптером, направленным домой при запуске GPS Return, и относительно крутой скоростью набора в начале. Слишком высокие ПИД приводят к вертикальным колебаниям после начального набора. D даёт более быстрые колебания, чем P. Очень велика задержка между подачей мощности на моторы и набором высоты. Наиболее полезна отладка `GPS_RESCUE_THROTTLE` — она показывает P и D газа вместе с измеренной высотой и целевой высотой.
+- **ПИД скорости** (`GPS_RESCUE_VELOCITY_P`, `GPS_RESCUE_VELOCITY_I` и `GPS_RESCUE_VELOCITY_D`) лучше всего настраивать после настройки ПИД высоты. Они напрямую управляют углом тангажа квадрокоптера. Слишком большой P и/или D может вызвать медленные колебания по тангажу. Слишком большой I может вызвать перерегулирование. Отладка `GPS_RESCUE_VELOCITY` показывает P и D вместе со скоростью к дому и целевыми скоростями. Настраивайте их с нулевым I, затем добавляйте I, пока не устраните остаточное пере- или недорегулирование. Слишком большой I вызовет медленное постоянное качание.
+- Значения по умолчанию должны быть «примерно правильными» для типичного фристайл-квадрокоптера 5".
+- Квадрокоптер целится по скорости в направлении дома. Если ему нужно лететь против ветра, максимальный угол (заданный `GPS_RESCUE_MAX_RESCUE_ANGLE`) должен быть достаточным, чтобы преодолеть ветер. `GPS_RESCUE_VELOCITY_I` важен при полёте против ветра. В ветреные дни всегда проверяйте, что квадрокоптер может преодолеть ветер. При полёте против ветра может расходоваться много энергии батареи — всегда учитывайте это, думая о том, как далеко вы улетаете с попутным ветром.
+
+## Ожидаемое поведение {#expected-behaviors}
+
+- Тумблер дизарма остаётся активным во время failsafe, запущенного тумблером, включая GPS Rescue. Будьте осторожны с дизармом, если аппарат настроен сбрасывать домашнюю точку после дизарма.
+- Чтобы предотвратить улёты, проверка sanity по низкому числу спутников прервёт спасение, если количество спутников упадёт ниже половины заданного минимума GPS Rescue на суммарный период увеличения/уменьшения более 10 с.
+- В момент запуска спасения, если базовые начальные проверки sanity не проходят (например, недостаточно спутников), наступает 20-секундный период «ничего не делать, только висеть», прежде чем аппарат дизармится. Это применимо, например, в сценариях потери видео, когда пилот переключает тумблер, а спутников в тот момент, возможно, было недостаточно.
+- Даже если все проверки sanity отключены, существует суммарный лимит 20 с сбоя sanity вверх/вниз, прежде чем квадрокоптер дизармится. Это функция безопасности для предотвращения бесконечных улётов. Опция «все проверки sanity выключены» предназначена только для тестирования.
+- Минимальная скорость, необходимая для ориентации IMU по путевой траектории GPS относительно земли, — 2 м/с.
+- Когда GPS Rescue запускается тумблером через тумблер failsafe, нет необходимости отклонять стики больше чем на 30 %, чтобы вернуть управление. Управление возвращается сразу после возврата тумблера.
+- Расстояние GPS до дома измеряется и логируется в см (не в метрах), а угол — в десятых долях градуса (не в градусах) для повышения точности и плавности.
+- Если пользователь запускает GPS Rescue тумблером, AUX-каналы остаются «живыми». Это позволяет дизармиться, запускать или останавливать логирование и т. д. во время failsafe, запущенного тумблером. Каналы управления (RPTY) будут установлены или удерживаться согласно настройкам failsafe; живые значения стиков никогда не передаются во время failsafe, хотя положение стиков отслеживается, поскольку для выхода из GPS Rescue движением стиков требуется раскачивание на 30 %.
+- Для всех спасений, запущенных тумблером, если пилот понимает, что спасение сбоит, тумблер следует вернуть, и пилот должен вернуть управление, прежде чем ситуация станет неисправимой.
+- Изменение угла тангажа ограничено 25 град/с.
+- Скорости набора и снижения задаются пользователем.
+- Максимальная скорость снижения при падении с значительной высоты — 2× заданной скорости снижения, пропорционально уменьшаясь до заданной скорости по мере приближения аппарата к уровню земли.
+- Крен подмешивается к коррекции рыскания для лучшего сохранения намеченного пути к дому, особенно на ветру.
+- Величина крена по умолчанию задаётся как процент от значения рыскания; значение по умолчанию 100 даёт равные крен и рыскание при малых скоростях рыскания, линейно уменьшаясь до отсутствия крена при высоких значениях рыскания.
+- Настройки GPS Rescue включаются в заголовочные поля лога Blackbox.
+
+## Проблемы и решения {#problems-and-solutions}
+
+| Проблема                                           | Решение                                                                                                                                  |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Не армируется                                      | GPS не имеет достаточно спутников. Лучше 10. Наберитесь терпения.                                                                        |
+| «Плавает» при запуске тумблером                    | Находится в режиме «Do nothing» из-за неудачной инициализации; верните тумблер                                                           |
+| Не выравнивается в течение 1 секунды               | Не был настроен вход в режим level в Stage 1 failsafe                                                                                    |
+| Внезапно падает при запуске, но восстанавливается  | Слишком низкое или не заданное значение газа Stage 1                                                                                     |
+| Падает через 1 с после запуска и остаётся низко    | Слишком низкое значение газа висения GPS Rescue                                                                                          |
+| Уходит в сторону при возврате                      | Режим level настроен неправильно или калибровка потеряна в полёте                                                                        |
+| Дрейфует в финальной фазе приземления              | Режим level настроен неправильно или калибровка потеряна в полёте                                                                        |
+| Дизармится на пути домой                           | Не в пределах 50 % целевой скорости или высоты в течение 20 с и более в фазе полёта домой                                                |
+| Высота при возврате постоянно низкая или высокая   | Значение висения задано неверно, недостаточно I газа                                                                                     |
+| Высота при возврате случайно низкая или высокая    | Дрейф высоты GPS — проверьте её стабильность перед взлётом                                                                               |
+| Высота проскакивает в начале                       | Нормальное поведение                                                                                                                     |
+| Высота в начале опускается ниже цели               | Задайте больший запас высоты при использовании текущей высоты (`gps_rescue_alt_buffer`); или слишком низкие P и D газа                   |
+| Высота быстро колеблется при возврате              | Слишком высокие P и D газа                                                                                                               |
+| Высота медленно колеблется при возврате            | Слишком высокое I газа                                                                                                                   |
+| Долгая задержка перед поворотом                    | Задержка достижения целевой высоты — большое расстояние набора при слишком медленной скорости набора или слишком низком значении висения |
+| Летит не в том направлении при запуске             | Не летел вперёд со скоростью > 2 м/с достаточно долго, чтобы IMU откалибровался по GPS; или магнитометр выдаёт неверную информацию       |
+| Тангаж быстро колеблется вверх/вниз при возврате   | Обычно присутствует; P и D тангажа могут быть слишком высокими                                                                           |
+| Тангаж медленно колеблется вверх/вниз при возврате | Слишком низкие P и D тангажа или слишком высокое I тангажа                                                                               |
+| Проскакивает цель при приземлении                  | Слишком высокое I тангажа; снижение слишком быстрое или короткое                                                                         |
+| Рыскание всё время колеблется влево/вправо         | Слишком высокое P рыскания (необычно)                                                                                                    |
+| Управление рысканием «слабое»                      | Слишком низкое P рыскания (вероятно, только на крупных аппаратах)                                                                        |
+| Приземление жёсткое и без дизарма                  | Дрейф высоты GPS вниз; удар о землю до достижения высоты приземления — проверьте стабильность высоты GPS перед взлётом                   |
+| Большие скачки управления каждую секунду           | GPS-устройство выдаёт значения только раз в секунду; если NMEA, переключитесь в режим UBlox                                              |
+
+## Параметры проверок sanity {#sanity-check-options}
+
+Проверки sanity контролируют спасение как при запуске тумблером, так и при реальной потере связи. Это крайние меры реагирования на сбой процесса спасения, проверяющие, что:
+
+- у системы Rescue есть домашняя точка, на которую можно целиться
+- аппарат находится за пределами минимального расстояния в начале спасения
+- количество спутников в норме в начале спасения
+- количество спутников остаётся в норме во время спасения
+- в фазе `ASCEND` квадрокоптер не застрял в дереве и не может набирать высоту
+- в фазе `FLY_HOME` скорость к дому составляет не менее половины заданной скорости
+- в фазах `LANDING` и `DESCEND` скорость снижения составляет не менее половины заданной скорости снижения (не застрял в дереве)
+
+Когда проверка sanity сбоит, это означает, что аппарат не может успешно завершить спасение. Через некоторое разумное время аппарат дизармится, чтобы упасть, не пролетев намного дальше, не набрав слишком большую высоту, не разрядив батарею и не сжигая моторы. У каждого возможного сбоя есть «льготный период» перед дизармом квадрокоптера.
+
+Проверки sanity не охватывают все возможности сбоя — например, нет проверки абсолютной высоты в фазе полёта домой. Ложные или нестабильные данные GPS могут отправить аппарат не в ту сторону без возможности это понять, а также могут ложно вызвать проверку sanity или помешать ей выявить настоящий сбой.
+
+Есть три режима проверок sanity:
+
+- `RESCUE_SANITY_ON` — самый строгий режим проверок с немедленным дизармом при грубых ошибках, таких как потеря связи с GPS, улёт, низкое число спутников и отсутствие домашней точки при запуске спасения. Поведение одинаково для «настоящего» спасения и запущенного тумблером.
+- `RESCUE_SANITY_FS_ONLY` — **режим по умолчанию.** Строгие проверки sanity для настоящей потери связи RC, но с дополнительным временем на возврат тумблера для failsafe, запущенного тумблером. Например, квадрокоптер войдёт в режим «Do Nothing» на 20 с, если спасение запущено тумблером и нет домашней точки.
+- `RESCUE_SANITY_OFF` — только для тестирования. Квадрокоптер немедленно дизармится, только если было разрешено армирование без фикса дома, фикса дома нет и произошёл жёсткий failsafe (потеря связи Rx). Во всех остальных случаях сбой проверки sanity приводит к режиму «Do Nothing» на 20 с, а затем к дизарму. Не отключает все проверки полностью — это функция безопасности для предотвращения бесконечных улётов.
+
+Для проверок с временным элементом используется суммарный счётчик вверх/вниз: счётчик увеличивается на 1 каждую секунду, когда значение «плохое», и уменьшается на 1 каждую секунду, когда оно «хорошее». Когда накопитель достигает таймаута, проверка sanity сбоит.
+
+| Режим                                      | `SANITY_ON` или настоящий failsafe в `SANITY_FS_ONLY` | Запуск стиком `SANITY_FS_ONLY` или `SANITY_OFF` | Примечания                                                                                 |
+| ------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Нет фикса дома при запуске                 | Немедленный дизарм                                    | `Do_Nothing` на 20 с, затем дизарм              | Обычно армироваться без фикса дома невозможно.                                             |
+| Запуск внутри минимального DTH             | Немедленно входит в режим приземления                 | Немедленно входит в режим приземления           | Аппарат должен медленно приземлиться сам и дизармиться при касании                         |
+| Отказ аппаратуры GPS                       | Немедленный дизарм                                    | Дизарм через 10 с                               | Не должен происходить в полёте                                                             |
+| Запуск в режиме восстановления после краша | Немедленный дизарм                                    | Дизарм через 10 с                               | GPS Rescue не может работать в режиме восстановления после краша                           |
+| Сбой фазы набора высоты                    | Дизарм через 10 с                                     | Дизарм через 10 с                               | Скорость набора менее половины заданной суммарно 10 с                                      |
+| Низкое число спутников                     | Дизарм через 10 с                                     | 10 с, `Do Nothing` 20 с, затем дизарм           | Число спутников менее половины минимума GPS Rescue суммарно 10 с                           |
+| Сбой FlyHome                               | 15 с, затем дизарм                                    | 15 с, `Do Nothing` 20 с, затем дизарм           | Не может поддерживать не менее половины заданной скорости в направлении дома суммарно 15 с |
+| Сбой фазы приземления                      | 10 с, затем дизарм                                    | 10 с, затем дизарм                              | Скорость снижения менее половины заданной суммарно 10 с                                    |
+
+- «Do Nothing» центрирует стики и зависает, давая пользователю время вернуть тумблер failsafe или, если повезёт, восстановить сигнал.
+
+GPS Rescue, запущенный тумблером, может быть полезен при потере видео FPV — квадрокоптер должен быстро набрать высоту, достаточную для восстановления видео. Если видео не вернулось в течение 20–30 с, лучше вернуть тумблер failsafe, дизармиться и начать поиски. Это сохранит квадрокоптер относительно близко к точке потери видео и сбережёт ёмкость батареи.
+
+## GPS_RESCUE_ALLOW_ARMING_WITHOUT_FIX {#gps_rescue_allow_arming_without_fix}
+
+Когда GPS Rescue включён, армирование не разрешается, если нет фикса позиции GPS и хотя бы требуемого минимального числа спутников (задаётся `gps_rescue_min_sats`). Эту проверку можно обойти, включив `allow_arming_without_fix`.
+
+Когда армирование разрешено без фикса, аппарат армирован без установленной домашней точки и запускается GPS Rescue, квадрокоптер переходит в режим «do nothing» (медленное снижение с включённым обнаружением приземления) на 20 с, а затем дизармится. Это произойдёт как при настоящем failsafe из-за потери связи RC, так и при тестах failsafe, запущенных тумблером. Он ни при каких обстоятельствах не полетит домой, потому что не имеет представления, где дом.
+
+**Никогда не разрешайте армирование без фикса домашней точки, если хотите, чтобы GPS Rescue вернул вас домой!**
+
+Эта опция существует только для тестирования.
+
+## Отладки {#debugs}
+
+Для GPS Rescue есть несколько отладок. Отладка `GPS_RESCUE_TRACKING` даёт хороший обзор заданной и достигнутой высоты и скорости. Для настройки ПИД высоты используйте `GPS_RESCUE_THROTTLE`; для настройки ПИД скорости — `GPS_RESCUE_VELOCITY`. Отладка `GPS_RESCUE_HEADING` полезна для проверки информации о курсе и сравнения курсов GPS с курсами магнитометра.
+
+Все настройки GPS включаются в заголовок лога Blackbox.
+
+| Имя                   | Debug0                                      | Debug1                                | Debug2                                      | Debug3                                                       | Debug4               | Debug5                  | Debug6                      | Debug7                      |
+| --------------------- | ------------------------------------------- | ------------------------------------- | ------------------------------------------- | ------------------------------------------------------------ | -------------------- | ----------------------- | --------------------------- | --------------------------- |
+| GPS_RESCUE_THROTTLE   | P газа                                      | D газа                                | Текущая высота аппарата, см                 | Целевая высота, см                                           | I газа               | Коррекция наклона       | Несглаженный D              | Коррекция газа              |
+| GPS_RESCUE_VELOCITY   | P скорости                                  | D скорости                            | Текущая скорость аппарата, см/с             | Целевая скорость, см/с                                       | I скорости           | Несглаженный D          | iTerm Relax                 | Команда угла тангажа        |
+| GPS_RESCUE_TRACKING   | Скорость к дому, см/с                       | Целевая скорость, см/с                | Текущая высота аппарата, см                 | Целевая высота, см                                           | Ориентация (град)    | Угол на дом             | Значение газа               | Добавленный крен (град×100) |
+| GPS_RESCUE_HEADING    | Скорость рыскания при спасении, град/с × 10 | Угол крена, градусы × 1000            | Расчётный курс аппарата, град × 10          | Расчётный угол на дом                                        | (не используется)    | Аттенюатор крена        | Добавленный крен (град×100) | Скорость рыскания (град/с)  |
+| GPS_RESCUE_CONNECTION | Запрошенная динамическая модель GPS         | Интервал навигационных данных GPS, мс | Время с последних навигационных данных, мс  | Запрошенная скорость                                         | Состояние соединения | Время выполнения, мкс   | Состояние подтверждения     | Размер буфера Rx            |
+| RTH                   | Максимальная высота                         | Текущая высота                        | Код сбоя спасения (×10) + фаза спасения     | Секунды сбоя sanity (×100) + секунды низкого числа спутников | (не используется)    | (не используется)       | (не используется)           | (не используется)           |
+| ALTITUDE              | Доверие к GPS × 100                         | Высота барометра, см                  | Высота GPS, см (обнуляется при армировании) | Вариометр                                                    | (не используется)    | (не используется)       | (не используется)           | (не используется)           |
+| ATTITUDE              | AccADC Roll                                 | AccADC Pitch                          | cogYawGain × 100                            | ez_ef × 100                                                  | Скорость аппарата    | Ошибка путевой скорости | Угол тангажа × 100          | dcmKpGain × 100             |
+
+Примечания:
+
+- Высота барометра обнуляется и сглаживается при армировании
+- Вариометр сглаживается только в армированном состоянии и присутствует, только если вариометр включён в сборке прошивки
+- Интервал навигационных данных GPS-соединения — это время между пакетами GPS по сравнению их временных меток
+- Время с последних навигационных данных GPS-соединения — ступенчатая рампа, увеличивающаяся каждый раз при выполнении кода GPS и сбрасывающаяся при поступлении новых навигационных данных
+- Запрошенная динамическая модель GPS-соединения обычно равна 1 (модель захвата по умолчанию) в начале и 7 (модель полёта по умолчанию), когда получен 3D-фикс
+- Состояние GPS-соединения вычисляется как основной State × 100 + шаг, например 413 означает основной State `CONFIGURE` на шаге 13
+- Состояние подтверждения GPS-соединения вычисляется как 0 = `IDLE`, 1 = `WAITING`, 2 = `ACK`, 3 = `NACK`
+
+**Коды фаз спасения**
 
 ```text
 0    RESCUE_IDLE
@@ -478,7 +478,7 @@ Notes:
 9    RESCUE_DO_NOTHING
 ```
 
-**Rescue Failure Codes**
+**Коды сбоев спасения**
 
 ```text
 0    RESCUE_HEALTHY
@@ -491,41 +491,41 @@ Notes:
 7    RESCUE_NO_HOME_POINT
 ```
 
-**Normal RTH Debug 2 Progression**
+**Нормальная прогрессия Debug 2 RTH**
 
-| Code | Phase               | Notes                                          |
-| ---- | ------------------- | ---------------------------------------------- |
-| 0    | `RESCUE_IDLE`       | Normal phase when no rescue is active          |
-| 1    | `RESCUE_INITIALIZE` | Usually too brief to be seen in OSD or log     |
-| 2    | `RESCUE_ATTAIN_ALT` | Climbing phase, no yaw                         |
-| 3    | `RESCUE_ROTATE`     | Rotating (yawing)                              |
-| 4    | `RESCUE_FLY_HOME`   | Pitches forward and flies home at set altitude |
-| 5    | `RESCUE_DESCENT`    | Slows down and descends                        |
-| 6    | `RESCUE_LANDING`    | Below landing altitude, waiting to hit ground  |
-| 8    | `RESCUE_COMPLETE`   | Too brief to be seen in OSD                    |
-| 0    | `RESCUE_IDLE`       | Returns to idle                                |
+| Код | Фаза                | Примечания                                            |
+| --- | ------------------- | ----------------------------------------------------- |
+| 0   | `RESCUE_IDLE`       | Нормальная фаза, когда спасение не активно            |
+| 1   | `RESCUE_INITIALIZE` | Обычно слишком короткая, чтобы увидеть в OSD или логе |
+| 2   | `RESCUE_ATTAIN_ALT` | Фаза набора высоты, без рыскания                      |
+| 3   | `RESCUE_ROTATE`     | Вращение (рыскание)                                   |
+| 4   | `RESCUE_FLY_HOME`   | Наклоняется вперёд и летит домой на заданной высоте   |
+| 5   | `RESCUE_DESCENT`    | Замедляется и снижается                               |
+| 6   | `RESCUE_LANDING`    | Ниже высоты приземления, ожидает удара о землю        |
+| 8   | `RESCUE_COMPLETE`   | Слишком короткая, чтобы увидеть в OSD                 |
+| 0   | `RESCUE_IDLE`       | Возвращается в idle                                   |
 
-There should never be a failure code in the 'tens' column of Debug 2; the failure code should always be zero, meaning `RESCUE_HEALTHY`. An active failure code will trigger either `RESCUE_DO_NOTHING` (9), `RESCUE_LANDING` (6), or `RESCUE_ABORT` (7), depending on the settings.
+В столбце «десятки» Debug 2 никогда не должно быть кода сбоя; код сбоя всегда должен быть нулевым, что означает `RESCUE_HEALTHY`. Активный код сбоя вызовет `RESCUE_DO_NOTHING` (9), `RESCUE_LANDING` (6) или `RESCUE_ABORT` (7) в зависимости от настроек.
 
-**Some RTH Debug 2 Error Examples**
+**Некоторые примеры ошибок Debug 2 RTH**
 
-| Code | Failure            | Phase               | Notes                                                  |
-| ---- | ------------------ | ------------------- | ------------------------------------------------------ |
-| 17   | `RESCUE_FLYAWAY`   | `RESCUE_ABORT`      | Aborted the rescue due to a fly-home failure           |
-| 19   | `RESCUE_FLYAWAY`   | `RESCUE_DO_NOTHING` | Entered a `DO_NOTHING` state due to fly-home failure   |
-| 39   | `RESCUE_LOWSATS`   | `RESCUE_DO_NOTHING` | Entered a `DO_NOTHING` state due to low sat count      |
-| 69   | `RESCUE_TOO_CLOSE` | `RESCUE_DO_NOTHING` | Entered `DO_NOTHING` phase due to initiation too close |
+| Код | Сбой               | Фаза                | Примечания                                                   |
+| --- | ------------------ | ------------------- | ------------------------------------------------------------ |
+| 17  | `RESCUE_FLYAWAY`   | `RESCUE_ABORT`      | Прервано спасение из-за сбоя полёта домой                    |
+| 19  | `RESCUE_FLYAWAY`   | `RESCUE_DO_NOTHING` | Вошло в состояние `DO_NOTHING` из-за сбоя полёта домой       |
+| 39  | `RESCUE_LOWSATS`   | `RESCUE_DO_NOTHING` | Вошло в состояние `DO_NOTHING` из-за низкого числа спутников |
+| 69  | `RESCUE_TOO_CLOSE` | `RESCUE_DO_NOTHING` | Вошло в фазу `DO_NOTHING` из-за слишком близкого запуска     |
 
-**RTH Debug 3 (Sanity Check Counter)**
+**RTH Debug 3 (счётчик проверок sanity)**
 
-Debug 3 should normally be zero. If the sanity check timeout counter is non-zero, the value will be shown in the hundreds column:
+Debug 3 в норме должен быть нулевым. Если счётчик таймаута проверок sanity не равен нулю, значение будет показано в разряде сотен:
 
-- Values in the hundreds indicate the time in seconds that the sanity timer has accumulated
-- Values in the units digits indicate the accumulated low-sat time
+- Значения в сотнях указывают время в секундах, накопленное таймером sanity
+- Значения в разряде единиц указывают накопленное время низкого числа спутников
 
-| Code | Notes                                                                        |
-| ---- | ---------------------------------------------------------------------------- |
-| 0    | Normal state — sanity check timers are zero, sats are more than half minimum |
-| 100  | A sanity check has failed for 1s; satellite count is good                    |
-| 200  | A sanity check has failed for 2s; satellite count is good                    |
-| 1203 | A sanity check has failed for 12s; satellite count has been low for 3s       |
+| Код  | Примечания                                                                                    |
+| ---- | --------------------------------------------------------------------------------------------- |
+| 0    | Нормальное состояние — таймеры проверок sanity равны нулю, спутников больше половины минимума |
+| 100  | Проверка sanity сбоит 1 с; число спутников в норме                                            |
+| 200  | Проверка sanity сбоит 2 с; число спутников в норме                                            |
+| 1203 | Проверка sanity сбоит 12 с; число спутников низкое 3 с                                        |

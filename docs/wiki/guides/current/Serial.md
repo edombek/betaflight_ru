@@ -1,137 +1,137 @@
-# Serial
+# Последовательные порты {#serial}
 
-Betaflight has enhanced serial port flexibility but configuration is slightly more complex as a result.
+Betaflight имеет расширенную гибкость последовательных портов, но из-за этого конфигурация немного сложнее.
 
-Betaflight has the concept of a function (MSP, GPS, Serial RX, etc) and a port (VCP, UARTx, SoftSerial x, LPUART1).
-Not all functions can be used on all ports due to hardware pin mapping, conflicting features, hardware, and software constraints.
+В Betaflight есть понятие функции (MSP, GPS, Serial RX и т. д.) и порта (VCP, UARTx, SoftSerial x, LPUART1).
+Не все функции можно использовать на всех портах из-за разводки пинов, конфликтующих функций, ограничений аппаратуры и программного обеспечения.
 
-## Serial Port Types
+## Типы последовательных портов {#serial-port-types}
 
-- USB Virtual Com Port (VCP) - USB pins on a USB port connected directly to the processor without requiring
-  a dedicated USB to UART adapter. VCP does not 'use' a physical UART port.
-- UART - A pair of dedicated hardware transmit and receive pins with signal detection and generation done in hardware.
-- SoftSerial - A pair of hardware transmit and receive pins with signal detection and generation done in software.
-- PIOUART - A UART implemented on the RP2350's programmable IO (PIO) blocks. Like a hardware UART from the configuration point of view, but it consumes PIO state machines rather than a dedicated UART peripheral.
-- LPUART - A "Low Power" UART format available on G4 and other MCU's is supported by Betaflight 4.5 and higher. By default, LPUARTs are limited to 9600 Baud, but Betaflight reconfigures them to work just like a normal UART. Typically there is only one LPUART, LPUART1. It's pin assignment can be configured using `RESOURCE SERIAL_TX 11 <pin>` and `RESOURCE SERIAL_TX 11 <pin>` in the CLI.
+- USB Virtual Com Port (VCP) — пины USB на порту USB, подключённые напрямую к процессору без необходимости
+  в отдельном адаптере USB–UART. VCP не «использует» физический порт UART.
+- UART — пара выделенных аппаратных пинов передачи и приёма, обнаружение и формирование сигнала выполняются аппаратно.
+- SoftSerial — пара аппаратных пинов передачи и приёма, обнаружение и формирование сигнала выполняются программно.
+- PIOUART — UART, реализованный на блоках программируемого ввода-вывода (PIO) RP2350. С точки зрения конфигурации как аппаратный UART, но он занимает автоматы состояний PIO, а не выделенный периферийный блок UART.
+- LPUART — формат UART «Low Power», доступный на G4 и других MCU, поддерживается Betaflight 4.5 и новее. По умолчанию LPUART ограничены 9600 бод, но Betaflight переконфигурирует их для работы как обычный UART. Обычно есть только один LPUART, LPUART1. Его назначение пинов можно настроить в CLI командами `RESOURCE SERIAL_TX 11 <pin>` и `RESOURCE SERIAL_TX 11 <pin>`.
 
-A "real" UART is the most efficient in terms of CPU usage.
-SoftSerial is the least efficient and slowest. SoftSerial should only be used for low-bandwidth, low-priority applications, such as sending or receiving telemetry data.
+«Настоящий» UART наиболее эффективен с точки зрения использования CPU.
+SoftSerial наименее эффективен и самый медленный. SoftSerial следует использовать только для малопропускных приложений с низким приоритетом, например для отправки или приёма данных телеметрии.
 
-If the flight controller does not have an on-board USB to UART converter and doesn't support VCP, connecting a computer to the board will not be possible unless a UART is set to MSP. A USB to UART adapter may then be used with that UART to connect to Configurator.
+Если на полётном контроллере нет встроенного преобразователя USB–UART и он не поддерживает VCP, подключить компьютер к плате будет невозможно, если только какой-либо UART не настроен на MSP. Тогда с этим UART можно использовать адаптер USB–UART для подключения к конфигуратору.
 
-USB to serial adapter boards are sometimes referred to as FTDI boards. FTDI is just a common manufacturer of a chip (the FT232RL) used on many USB to UART boards.
+Платы адаптеров USB–последовательный порт иногда называют платами FTDI. FTDI — это просто распространённый производитель микросхемы (FT232RL), используемой на многих платах USB–UART.
 
-When selecting a USB to UART adapter, choose one that has DTR exposed as well as a selector for 3.3v and 5v since they are more useful.
+При выборе адаптера USB–UART выбирайте тот, у которого выведен DTR, а также есть переключатель 3,3 В и 5 В, так как они полезнее.
 
-Drivers will usually need to be installed to suit the adapter's chipset.
+Обычно для микросхемы адаптера нужно установить драйверы.
 
-Examples:
+Примеры:
 
 - [FT232RL FTDI USB To TTL Serial Converter Adapter](https://www.google.com/search?q=FT232RL+FTDI+USB+To+TTL+Serial+Converter+Adapter)
 - [USB To TTL / COM Converter Module CP2102](https://www.google.com/search?q=USB+To+TTL+%2F+COM+Converter+Module++CP2102)
 
-Both SoftSerial and UART ports can be connected to your computer via USB to UART converter boards. In general, SoftSerial ports should not be used for this purpose, and Betaflight 4.5 and higher will not allow SoftSerial ports to be used for MSP connections.
+И порты SoftSerial, и порты UART можно подключить к компьютеру через платы преобразователей USB–UART. В целом порты SoftSerial не следует использовать для этой цели, и Betaflight 4.5 и новее не позволяет использовать порты SoftSerial для подключений MSP.
 
-## Serial Configuration
+## Настройка последовательных портов {#serial-configuration}
 
-Serial port configuration is best done via the configurator.
+Настройку последовательных портов лучше всего выполнять через конфигуратор.
 
-Configure serial ports first, then enable/disable features that use the ports. To configure SoftSerial ports the SOFTSERIAL feature must be enabled.
+Сначала настройте последовательные порты, затем включайте/отключайте функции, которые используют эти порты. Чтобы настроить порты SoftSerial, нужно включить функцию SOFTSERIAL.
 
-### Per-Feature Port Assignment (Firmware 2026.12 / MSP API 1.49) {#per-feature-port-assignment}
+### Назначение портов по функциям (прошивка 2026.12 / MSP API 1.49) {#per-feature-port-assignment}
 
-Up to and including firmware 2025.12, serial configuration was stored **per port**: every port carried a function bitmask plus four baud rates, and the `serial` CLI command wrote it.
+Вплоть до прошивки 2025.12 включительно последовательная конфигурация хранилась **для каждого порта**: каждый порт нёс битовую маску функций плюс четыре скорости, и её записывала команда CLI `serial`.
 
-From firmware 2026.12 (MSP API 1.49) that relationship is inverted. Every **feature** stores the port it uses in its own setting, together with its own baud rate where the protocol does not fix one. Ports themselves no longer store anything.
+Начиная с прошивки 2026.12 (MSP API 1.49) это отношение инвертировано. Каждая **функция** хранит используемый порт в своей собственной настройке вместе со своей собственной скоростью там, где протокол её не фиксирует. Сами порты больше ничего не хранят.
 
-What this changes in practice:
+Что это меняет на практике:
 
-- `serial` is now a **read-only** command. It still prints the familiar six-column view, but that view is synthesised on the fly from the per-feature settings.
-- `diff` and `dump` no longer emit `serial` lines. Port assignments appear as ordinary `set` lines instead.
-- Pasting a `serial` line from an older diff is rejected with `###ERROR IN serial: READ ONLY, ASSIGN PORTS WITH THE <FEATURE>_UART SETTINGS###`. Port assignments from an older configuration have to be re-created with the settings below.
-- The MSP write commands `MSP_SET_CF_SERIAL_CONFIG` (55) and `MSP2_COMMON_SET_SERIAL_CONFIG` (0x100A) have been **removed**, as has the `MSP_PASSTHROUGH_SERIAL_FUNCTION_ID` (`0xFE`) mode of `MSP_SET_PASSTHROUGH` (245), which selected a passthrough port by function rather than by identifier. The read commands `MSP_CF_SERIAL_CONFIG` (54) and `MSP2_COMMON_SERIAL_CONFIG` (0x1009) remain and synthesise their reply from the feature settings, so existing tools can still read the port layout. Writing is done through the CLI over MSP.
+- `serial` теперь **команда только для чтения**. Она по-прежнему печатает привычный вид из шести колонок, но этот вид синтезируется на лету из настроек отдельных функций.
+- `diff` и `dump` больше не выводят строки `serial`. Назначения портов появляются как обычные строки `set`.
+- Вставка строки `serial` из старого diff отклоняется с `###ERROR IN serial: READ ONLY, ASSIGN PORTS WITH THE <FEATURE>_UART SETTINGS###`. Назначения портов из старой конфигурации приходится воссоздавать настройками ниже.
+- Команды записи MSP `MSP_SET_CF_SERIAL_CONFIG` (55) и `MSP2_COMMON_SET_SERIAL_CONFIG` (0x100A) **удалены**, как и режим `MSP_PASSTHROUGH_SERIAL_FUNCTION_ID` (`0xFE`) команды `MSP_SET_PASSTHROUGH` (245), который выбирал порт проброса по функции, а не по идентификатору. Команды чтения `MSP_CF_SERIAL_CONFIG` (54) и `MSP2_COMMON_SERIAL_CONFIG` (0x1009) остались и синтезируют ответ из настроек функций, так что существующие инструменты по-прежнему могут читать раскладку портов. Запись выполняется через CLI по MSP.
 
-#### Port Names
+#### Имена портов {#port-names}
 
-Every `*_uart` setting takes a port **name**, not a number:
+Каждая настройка `*_uart` принимает **имя** порта, а не число:
 
 `NONE`, `VCP`, `UART0` … `UART15`, `LPUART1`, `SOFT1`, `SOFT2`, `PIOUART0` … `PIOUART9`
 
-Note the SoftSerial ports are named `SOFT1` and `SOFT2` — `SOFTSERIAL1` is not accepted.
+Учтите, что порты SoftSerial называются `SOFT1` и `SOFT2` — `SOFTSERIAL1` не принимается.
 
-Only ports the target actually has are accepted — `get <setting>` lists the valid names for the board in front of you. `NONE` leaves the feature unassigned.
+Принимаются только те порты, которые действительно есть у target — `get <setting>` перечисляет допустимые имена для платы, которая перед вами. `NONE` оставляет функцию неназначенной.
 
-#### Feature Settings
+#### Настройки функций {#feature-settings}
 
-| Setting                                  | Assigns                                                     | Baud rate setting                                     |
-| ---------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
-| `msp_uart_1`, `msp_uart_2`, `msp_uart_3` | MSP / CLI ports                                             | `msp_baud_1` … `msp_baud_3` (default `115200`)        |
-| `rx_uart`                                | Serial RX                                                   | fixed by `serialrx_provider`                          |
-| `gps_uart`                               | GPS                                                         | `gps_baud` (default `57600`), or `gps_auto_baud = ON` |
-| `blackbox_uart`                          | Blackbox serial logging                                     | `blackbox_baud` (default `115200`)                    |
-| `telemetry_1_uart` … `telemetry_3_uart`  | Telemetry slot, protocol chosen by `telemetry_<n>_protocol` | `telemetry_1_baud` … `telemetry_3_baud`               |
-| `esc_sensor_uart`                        | ESC telemetry                                               | fixed at `115200`                                     |
-| `vtx_uart`                               | VTX control (SmartAudio / Tramp / MSP VTX)                  | fixed by the VTX protocol                             |
-| `osd_uart`                               | FrSky OSD, when `osd_displayport_device = FRSKYOSD`         | fixed by the protocol                                 |
-| `osd_custom_text_uart`                   | OSD custom serial text                                      | `osd_custom_text_baud` (default `115200`)             |
-| `rangefinder_uart`                       | Serial rangefinder, driver chosen by `rangefinder_hardware` | fixed by the driver                                   |
-| `opticalflow_uart`                       | Optical flow, driver chosen by `opticalflow_hardware`       | fixed by the driver                                   |
-| `rcdevice_uart`                          | RCDevice / FPV camera control                               | fixed by the protocol                                 |
-| `gimbal_uart`                            | Gimbal control                                              | fixed by the protocol                                 |
+| Настройка                                | Назначает                                                             | Настройка скорости                                         |
+| ---------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `msp_uart_1`, `msp_uart_2`, `msp_uart_3` | Порты MSP / CLI                                                       | `msp_baud_1` … `msp_baud_3` (по умолчанию `115200`)        |
+| `rx_uart`                                | Serial RX                                                             | фиксируется `serialrx_provider`                            |
+| `gps_uart`                               | GPS                                                                   | `gps_baud` (по умолчанию `57600`) или `gps_auto_baud = ON` |
+| `blackbox_uart`                          | Последовательная запись Blackbox                                      | `blackbox_baud` (по умолчанию `115200`)                    |
+| `telemetry_1_uart` … `telemetry_3_uart`  | Слот телеметрии, протокол выбирается `telemetry_<n>_protocol`         | `telemetry_1_baud` … `telemetry_3_baud`                    |
+| `esc_sensor_uart`                        | Телеметрия ESC                                                        | фиксирована на `115200`                                    |
+| `vtx_uart`                               | Управление VTX (SmartAudio / Tramp / MSP VTX)                         | фиксируется протоколом VTX                                 |
+| `osd_uart`                               | FrSky OSD, когда `osd_displayport_device = FRSKYOSD`                  | фиксируется протоколом                                     |
+| `osd_custom_text_uart`                   | Пользовательский последовательный текст OSD                           | `osd_custom_text_baud` (по умолчанию `115200`)             |
+| `rangefinder_uart`                       | Последовательный дальномер, драйвер выбирается `rangefinder_hardware` | фиксируется драйвером                                      |
+| `opticalflow_uart`                       | Оптический поток, драйвер выбирается `opticalflow_hardware`           | фиксируется драйвером                                      |
+| `rcdevice_uart`                          | RCDevice / управление FPV-камерой                                     | фиксируется протоколом                                     |
+| `gimbal_uart`                            | Управление подвесом                                                   | фиксируется протоколом                                     |
 
 :::note
 
-Assigning the port and selecting the device are two separate settings. `rangefinder_uart` only says _where_ the rangefinder is; `rangefinder_hardware` says _what_ it is. The same applies to `opticalflow_uart` / `opticalflow_hardware`, and to `osd_uart` / `osd_displayport_device`. Clearing a port does not change the hardware selection.
+Назначение порта и выбор устройства — две отдельные настройки. `rangefinder_uart` говорит только _где_ находится дальномер; `rangefinder_hardware` говорит, _что_ это. То же относится к `opticalflow_uart` / `opticalflow_hardware` и к `osd_uart` / `osd_displayport_device`. Очистка порта не меняет выбор аппаратуры.
 
 :::
 
-#### Telemetry Slots
+#### Слоты телеметрии {#telemetry-slots}
 
-Telemetry is configured as a set of slots, three by default. Each slot is a protocol, a port and a baud rate:
+Телеметрия настраивается как набор слотов, по умолчанию три. Каждый слот — это протокол, порт и скорость:
 
 ```text
 set telemetry_1_protocol = SMARTPORT
 set telemetry_1_uart = UART6
 ```
 
-- `telemetry_<n>_protocol` accepts `NONE`, `FRSKY_HUB`, `HOTT`, `LTM`, `SMARTPORT`, `MAVLINK` and `IBUS`. The list is not filtered per build: selecting a protocol the firmware was not built with is accepted, but nothing claims the port and the slot silently does nothing.
-- The number of slots is capped at the number of telemetry protocols the build actually contains, so a cut-down build may expose fewer than three.
-- CRSF and GHST telemetry ride the receiver's own port and never occupy a slot.
-- A protocol may only be used once. If two slots name the same protocol and the earlier one has a port assigned, the later one is cleared on boot. Two slots naming the same protocol with the earlier one left at `NONE` both survive.
-- Only LTM and MAVLink honour `telemetry_<n>_baud`. FrSky Hub, HoTT, SmartPort and iBus run at rates fixed by the protocol. `AUTO` means "let the protocol pick", which is `19200` for LTM and `57600` for MAVLink.
+- `telemetry_<n>_protocol` принимает `NONE`, `FRSKY_HUB`, `HOTT`, `LTM`, `SMARTPORT`, `MAVLINK` и `IBUS`. Список не фильтруется по сборке: выбор протокола, с которым прошивка не собрана, принимается, но порт никто не занимает, и слот молча ничего не делает.
+- Число слотов ограничено числом протоколов телеметрии, которые действительно содержит сборка, поэтому урезанная сборка может предоставить меньше трёх.
+- Телеметрия CRSF и GHST идёт по собственному порту приёмника и никогда не занимает слот.
+- Протокол можно использовать только один раз. Если два слота называют один и тот же протокол и у более раннего назначен порт, более поздний очищается при загрузке. Два слота с одним протоколом, где более ранний оставлен в `NONE`, оба сохраняются.
+- Только LTM и MAVLink учитывают `telemetry_<n>_baud`. FrSky Hub, HoTT, SmartPort и iBus работают на скоростях, фиксированных протоколом. `AUTO` означает «пусть протокол выберет» — `19200` для LTM и `57600` для MAVLink.
 
-#### MSP Slots
+#### Слоты MSP {#msp-slots}
 
-MSP works the same way, with `msp_uart_1` … `msp_uart_3` and matching `msp_baud_<n>`. On a freshly flashed board the first available port — VCP where the board has one — always claims slot 1, so the flight controller stays reachable.
+MSP работает так же, с `msp_uart_1` … `msp_uart_3` и соответствующими `msp_baud_<n>`. На только что прошитой плате первый доступный порт — VCP, где он есть, — всегда занимает слот 1, поэтому полётный контроллер остаётся доступным.
 
-There are exactly **three** slots. The `MAX_MSP_PORT_COUNT` custom define still sizes the internal array, but the CLI only defines settings for slots 1 to 3, so raising it above 3 no longer gives you extra assignable MSP ports the way it did before 2026.12.
+Слотов ровно **три**. Пользовательский define `MAX_MSP_PORT_COUNT` по-прежнему задаёт размер внутреннего массива, но CLI определяет настройки только для слотов с 1 по 3, поэтому увеличение его выше 3 больше не даёт дополнительных назначаемых портов MSP, как это было до 2026.12.
 
-`AUTO` is not a valid MSP baud rate; a slot left at `AUTO` opens at `115200`.
+`AUTO` не является допустимой скоростью MSP; слот, оставленный на `AUTO`, открывается на `115200`.
 
-A rangefinder or optical flow module that reports over MSP (the MTF01/MTF02 family) needs an MSP port on the UART it is assigned to, even though no MSP slot names that port. The firmware opens one automatically, outside the `msp_uart_<n>` budget, so declaring such a sensor can never cost you a Configurator link.
+Модулю дальномера или оптического потока, который передаёт данные по MSP (семейство MTF01/MTF02), нужен порт MSP на UART, к которому он назначен, даже если ни один слот MSP не называет этот порт. Прошивка открывает его автоматически, вне бюджета `msp_uart_<n>`, поэтому объявление такого датчика никогда не может лишить вас связи с конфигуратором.
 
-#### Validation and Recovery
+#### Проверка и восстановление {#validation-and-recovery}
 
-On boot the stored assignment is checked:
+При загрузке сохранённое назначение проверяется:
 
-- The VCP port, where the board has one, must carry MSP.
-- There must be at least one, and at most `MAX_MSP_PORT_COUNT`, MSP ports.
-- The functions landing on any one port must be able to coexist.
+- Порт VCP, где он есть на плате, должен нести MSP.
+- Должен быть хотя бы один и не более `MAX_MSP_PORT_COUNT` портов MSP.
+- Функции, попадающие на один порт, должны уметь сосуществовать.
 
-If that check fails, the firmware first clears only the claims on the ports that actually conflict, sparing MSP so the board stays reachable, and re-checks. Only if the configuration is still invalid does it clear every feature's port assignment and put MSP back on the first port. One bad assignment therefore costs you that port rather than every port on the board.
+Если проверка не проходит, прошивка сначала очищает только заявки на портах, которые действительно конфликтуют, щадя MSP, чтобы плата оставалась доступной, и проверяет снова. Только если конфигурация всё ещё недопустима, она очищает назначения портов всех функций и возвращает MSP на первый порт. Поэтому одно плохое назначение стоит вам этого порта, а не всех портов на плате.
 
-Functions on one port are rejected as conflicting when:
+Функции на одном порту отклоняются как конфликтующие, когда:
 
-- MSP or serial RX is placed on a SoftSerial port.
-- MSP VTX is alone on a port — it has to share with MSP or with serial RX.
-- Two or more functions share a port in any combination other than the two permitted ones below.
+- MSP или serial RX размещены на порту SoftSerial.
+- MSP VTX единственный на порту — он должен делиться с MSP или с serial RX.
+- Две или более функций делят порт в любой комбинации, кроме двух разрешённых ниже.
 
-The permitted combinations are:
+Разрешённые комбинации:
 
-- **MSP** together with any of blackbox, telemetry, MSP VTX or a serial rangefinder.
-- **Serial RX** together with FrSky Hub, LTM or MAVLink telemetry, and only when `serialrx_provider` is one of `SPEKTRUM1024`, `SPEKTRUM2048`, `SBUS`, `SUMD`, `SUMH`, `XBUS_MODE_B`, `XBUS_MODE_B_RJ01`, `IBUS` or `MAVLINK`. iBus telemetry may also share with an iBus receiver, and MSP VTX with any serial RX. CRSF, GHST and F.Port receivers cannot share their port with a telemetry slot — they carry telemetry over the receiver protocol itself.
+- **MSP** вместе с любым из blackbox, телеметрией, MSP VTX или последовательным дальномером.
+- **Serial RX** вместе с телеметрией FrSky Hub, LTM или MAVLink, и только когда `serialrx_provider` — один из `SPEKTRUM1024`, `SPEKTRUM2048`, `SBUS`, `SUMD`, `SUMH`, `XBUS_MODE_B`, `XBUS_MODE_B_RJ01`, `IBUS` или `MAVLINK`. Телеметрия iBus также может делить порт с приёмником iBus, а MSP VTX — с любым serial RX. Приёмники CRSF, GHST и F.Port не могут делить свой порт со слотом телеметрии — они передают телеметрию в самом протоколе приёмника.
 
-#### Examples
+#### Примеры {#examples}
 
 ```text
 # receiver on UART2
@@ -155,98 +155,98 @@ set gps_uart = NONE
 save
 ```
 
-### Constraints
+### Ограничения {#constraints}
 
-If the configuration is invalid the serial port configuration will reset to its defaults and features may be disabled. From firmware 2026.12 only the conflicting ports are cleared first — see [Validation and Recovery](#validation-and-recovery) above.
+Если конфигурация недопустима, конфигурация последовательных портов сбросится к значениям по умолчанию, а функции могут быть отключены. Начиная с прошивки 2026.12 сначала очищаются только конфликтующие порты — см. [Проверка и восстановление](#validation-and-recovery) выше.
 
-- There must always be a port available to use for MSP/CLI.
-- The default number of MSP ports is 3. Starting with firmware 2025.12, you can use a custom define to add additional msp ports.
-  e.g. When flashing, in the Build Configuration section, add a custom define of "MAX_MSP_PORT_COUNT=n" where n equals the number of ports, not to exceed 6.
-- To use a port for a function, the function's corresponding feature must be also be enabled.
-  e.g. after configuring a port for GPS enable the GPS feature.
-- If SoftSerial is used, then all SoftSerial ports must use the same baudrate.
-- Softserial is limited to 19200 baud.
-- Most telemetry protocols run at a rate fixed by the protocol and ignore the configured baud rate. Only LTM and MAVLink honour it — `telemetry_<n>_baud` from firmware 2026.12, the telemetry baud column before that.
-- MSP/CLI can be shared with blackbox, telemetry, MSP VTX or a serial rangefinder. In shared mode blackbox or telemetry will be output only when armed.
-- Serial RX can be shared with telemetry, subject to the receiver protocol restrictions listed under [Validation and Recovery](#validation-and-recovery).
-- No other serial port sharing combinations are valid.
-- You can use as many different telemetry systems as you like at the same time.
-- You can only use each telemetry system once. e.g. FrSky telemetry cannot be used on two port, but MSP Telemetry + FrSky on different ports is fine.
+- Всегда должен быть доступен порт для MSP/CLI.
+- Число портов MSP по умолчанию — 3. Начиная с прошивки 2025.12 можно использовать пользовательский define, чтобы добавить дополнительные порты MSP.
+  Например, при прошивке в разделе Build Configuration добавьте пользовательский define "MAX_MSP_PORT_COUNT=n", где n равно числу портов, но не более 6.
+- Чтобы использовать порт для функции, должна быть также включена соответствующая функция.
+  Например, после настройки порта для GPS включите функцию GPS.
+- Если используется SoftSerial, все порты SoftSerial должны использовать одинаковую скорость.
+- Softserial ограничен 19200 бод.
+- Большинство протоколов телеметрии работают на скорости, фиксированной протоколом, и игнорируют заданную скорость. Учитывают её только LTM и MAVLink — `telemetry_<n>_baud` начиная с прошивки 2026.12, столбец скорости телеметрии до этого.
+- MSP/CLI можно делить с blackbox, телеметрией, MSP VTX или последовательным дальномером. В режиме совместного использования blackbox или телеметрия будут выводиться только при армировании.
+- Serial RX можно делить с телеметрией с учётом ограничений протокола приёмника, перечисленных в разделе [Проверка и восстановление](#validation-and-recovery).
+- Никакие другие комбинации совместного использования последовательных портов недопустимы.
+- Можно одновременно использовать сколько угодно разных систем телеметрии.
+- Каждую систему телеметрии можно использовать только один раз. Например, телеметрию FrSky нельзя использовать на двух портах, но MSP Telemetry + FrSky на разных портах допустимо.
 
-### The Legacy `serial` View
+### Устаревшее представление `serial` {#the-legacy-serial-view}
 
 :::warning
 
-From firmware 2026.12 (MSP API 1.49) `serial` is read-only and takes no arguments. The layout below describes what it prints, and what MSP API 1.48 and earlier accepted as input. To change port assignments, use the [per-feature settings](#per-feature-port-assignment) above.
+Начиная с прошивки 2026.12 (MSP API 1.49) `serial` доступна только для чтения и не принимает аргументов. Раскладка ниже описывает, что она печатает и что MSP API 1.48 и более ранние принимали на вход. Чтобы изменить назначения портов, используйте [настройки по функциям](#per-feature-port-assignment) выше.
 
 :::
 
-On firmware 2025.12 and earlier (MSP API 1.48 and earlier) the `serial` command wrote the configuration and took 6 arguments. The syntax and the examples in this section describe that historical behaviour — on 2026.12 and later they are rejected. They are documented here because `serial` still **prints** in this format, and because older diffs and guides use it.
+На прошивке 2025.12 и более ранних (MSP API 1.48 и более ранние) команда `serial` записывала конфигурацию и принимала 6 аргументов. Синтаксис и примеры в этом разделе описывают то историческое поведение — на 2026.12 и новее они отклоняются. Они задокументированы здесь, потому что `serial` по-прежнему **печатает** в этом формате, и потому что старые diff и руководства его используют.
 
-The `serial` CLI command takes 6 arguments (write support: firmware 2025.12 and earlier only):
+Команда CLI `serial` принимает 6 аргументов (поддержка записи: только прошивка 2025.12 и более ранние):
 
 ```text
 serial <port identifier> <port function> <msp baudrate> <gps baudrate> <telemetry baudrate> <blackbox baudrate>
 ```
 
-| Serial cli command arguments |
-| ---------------------------- |
-| 1. Serial Port Identifier    |
-| 2. Serial Port Function      |
-| 3. MSP baud rate             |
-| 4. GPS baud rate             |
-| 5. Telemetry baud rate       |
-| 6. Blackbox baudrate         |
+| Аргументы команды serial cli             |
+| ---------------------------------------- |
+| 1. Идентификатор последовательного порта |
+| 2. Функция последовательного порта       |
+| 3. Скорость MSP                          |
+| 4. Скорость GPS                          |
+| 5. Скорость телеметрии                   |
+| 6. Скорость Blackbox                     |
 
-Note: for Identifier see serialPortIdentifier_e in the source; for Function bitmask see serialPortFunction_e in the source code.
+Примечание: идентификатор см. в serialPortIdentifier_e в исходном коде; битовую маску функции см. в serialPortFunction_e в исходном коде.
 
-### 1. Serial Port Identifier
+### 1. Идентификатор последовательного порта {#1-serial-port-identifier}
 
-| Identifier              | Value |
-| ----------------------- | ----: |
-| SERIAL_PORT_NONE        |    -1 |
-| SERIAL_PORT_USART1      |     0 |
-| SERIAL_PORT_USART2      |     1 |
-| SERIAL_PORT_USART3      |     2 |
-| SERIAL_PORT_UART4       |     3 |
-| SERIAL_PORT_UART5       |     4 |
-| SERIAL_PORT_USART6      |     5 |
-| SERIAL_PORT_USART7      |     6 |
-| SERIAL_PORT_USART8      |     7 |
-| SERIAL_PORT_UART9       |     8 |
-| SERIAL_PORT_USART10     |     9 |
-| SERIAL_PORT_USB_VCP     |    20 |
-| SERIAL_PORT_SOFTSERIAL1 |    30 |
-| SERIAL_PORT_SOFTSERIAL2 |    31 |
-| SERIAL_PORT_LPUART1     |    40 |
-| SERIAL_PORT_UART0       |    50 |
-| SERIAL_PORT_USART1      |    51 |
-| SERIAL_PORT_USART2      |    52 |
-| SERIAL_PORT_USART3      |    53 |
-| SERIAL_PORT_UART4       |    54 |
-| SERIAL_PORT_UART5       |    55 |
-| SERIAL_PORT_USART6      |    56 |
-| SERIAL_PORT_USART7      |    57 |
-| SERIAL_PORT_USART8      |    58 |
-| SERIAL_PORT_UART9       |    59 |
-| SERIAL_PORT_USART10     |    60 |
-| SERIAL_PORT_UART11      |    61 |
-| SERIAL_PORT_UART12      |    62 |
-| SERIAL_PORT_UART13      |    63 |
-| SERIAL_PORT_UART14      |    64 |
-| SERIAL_PORT_UART15      |    65 |
-| SERIAL_PORT_PIOUART0    |    70 |
-| SERIAL_PORT_PIOUART1    |    71 |
-| SERIAL_PORT_PIOUART2    |    72 |
-| SERIAL_PORT_PIOUART3    |    73 |
-| SERIAL_PORT_PIOUART4    |    74 |
-| SERIAL_PORT_PIOUART5    |    75 |
-| SERIAL_PORT_PIOUART6    |    76 |
-| SERIAL_PORT_PIOUART7    |    77 |
-| SERIAL_PORT_PIOUART8    |    78 |
-| SERIAL_PORT_PIOUART9    |    79 |
+| Идентификатор           | Значение |
+| ----------------------- | -------: |
+| SERIAL_PORT_NONE        |       -1 |
+| SERIAL_PORT_USART1      |        0 |
+| SERIAL_PORT_USART2      |        1 |
+| SERIAL_PORT_USART3      |        2 |
+| SERIAL_PORT_UART4       |        3 |
+| SERIAL_PORT_UART5       |        4 |
+| SERIAL_PORT_USART6      |        5 |
+| SERIAL_PORT_USART7      |        6 |
+| SERIAL_PORT_USART8      |        7 |
+| SERIAL_PORT_UART9       |        8 |
+| SERIAL_PORT_USART10     |        9 |
+| SERIAL_PORT_USB_VCP     |       20 |
+| SERIAL_PORT_SOFTSERIAL1 |       30 |
+| SERIAL_PORT_SOFTSERIAL2 |       31 |
+| SERIAL_PORT_LPUART1     |       40 |
+| SERIAL_PORT_UART0       |       50 |
+| SERIAL_PORT_USART1      |       51 |
+| SERIAL_PORT_USART2      |       52 |
+| SERIAL_PORT_USART3      |       53 |
+| SERIAL_PORT_UART4       |       54 |
+| SERIAL_PORT_UART5       |       55 |
+| SERIAL_PORT_USART6      |       56 |
+| SERIAL_PORT_USART7      |       57 |
+| SERIAL_PORT_USART8      |       58 |
+| SERIAL_PORT_UART9       |       59 |
+| SERIAL_PORT_USART10     |       60 |
+| SERIAL_PORT_UART11      |       61 |
+| SERIAL_PORT_UART12      |       62 |
+| SERIAL_PORT_UART13      |       63 |
+| SERIAL_PORT_UART14      |       64 |
+| SERIAL_PORT_UART15      |       65 |
+| SERIAL_PORT_PIOUART0    |       70 |
+| SERIAL_PORT_PIOUART1    |       71 |
+| SERIAL_PORT_PIOUART2    |       72 |
+| SERIAL_PORT_PIOUART3    |       73 |
+| SERIAL_PORT_PIOUART4    |       74 |
+| SERIAL_PORT_PIOUART5    |       75 |
+| SERIAL_PORT_PIOUART6    |       76 |
+| SERIAL_PORT_PIOUART7    |       77 |
+| SERIAL_PORT_PIOUART8    |       78 |
+| SERIAL_PORT_PIOUART9    |       79 |
 
-Firmware 2025.12 changes the way CLI handles serial configuration as it uses serial port name instead of identifier.
+Прошивка 2025.12 меняет способ, которым CLI обрабатывает последовательную конфигурацию: используется имя последовательного порта вместо идентификатора.
 
 ```text
 serial VCP 1 115200 57600 0 115200
@@ -259,18 +259,18 @@ serial UART6 2 115200 57600 0 115200
 
 :::note
 
-- ID's 0-19 reserved for UART 1-20 (legacy in firmware 2025.12)
-- ID's 20-29 reserved for USB VCP
-- ID's 30-39 reserved for SoftSerial 1 and 2
-- ID's 40-49 reserved for LPUART 1
-- ID's 50-65 reserved for UART 0-15 (added in firmware 2025.12, extended to UART15 in 2026.12)
-- ID's 70-79 reserved for PIOUART 0-9 (RP2350 PIO UARTs)
-- Port 0, 4, 5, 9 use `UART` designator
-- Port 1, 2, 3, 6, 7, 8, 10 use `USART` designator
+- ID 0–19 зарезервированы для UART 1–20 (устарело в прошивке 2025.12)
+- ID 20–29 зарезервированы для USB VCP
+- ID 30–39 зарезервированы для SoftSerial 1 и 2
+- ID 40–49 зарезервированы для LPUART 1
+- ID 50–65 зарезервированы для UART 0–15 (добавлены в прошивке 2025.12, расширены до UART15 в 2026.12)
+- ID 70–79 зарезервированы для PIOUART 0–9 (PIO UART RP2350)
+- Порты 0, 4, 5, 9 используют обозначение `UART`
+- Порты 1, 2, 3, 6, 7, 8, 10 используют обозначение `USART`
 
 :::
 
-In firmware 4.5 for SOFTSERIAL or LPUART we use the following resources:
+В прошивке 4.5 для SOFTSERIAL или LPUART используются следующие ресурсы:
 
 ```text
 resource SOFTSERIAL_TX 1 <PIN>
@@ -281,50 +281,50 @@ resource LPUART_TX 1 <PIN>
 resource LPUART_RX 1 <PIN>
 ```
 
-### 2. Serial Port Function
+### 2. Функция последовательного порта {#2-serial-port-function}
 
-| Function                     |  Value |       Bit |
-| ---------------------------- | -----: | --------: |
-| FUNCTION_NONE                |      0 |         0 |
-| FUNCTION_MSP                 |      1 |  1 \<\< 0 |
-| FUNCTION_GPS                 |      2 |  1 \<\< 1 |
-| FUNCTION_TELEMETRY_FRSKY_HUB |      4 |  1 \<\< 2 |
-| FUNCTION_TELEMETRY_HOTT      |      8 |  1 \<\< 3 |
-| FUNCTION_TELEMETRY_LTM       |     16 |  1 \<\< 4 |
-| FUNCTION_TELEMETRY_SMARTPORT |     32 |  1 \<\< 5 |
-| FUNCTION_RX_SERIAL           |     64 |  1 \<\< 6 |
-| FUNCTION_BLACKBOX            |    128 |  1 \<\< 7 |
-| NOT USED                     |    256 |  1 \<\< 8 |
-| FUNCTION_TELEMETRY_MAVLINK   |    512 |  1 \<\< 9 |
-| FUNCTION_ESC_SENSOR          |   1024 | 1 \<\< 10 |
-| FUNCTION_VTX_SMARTAUDIO      |   2048 | 1 \<\< 11 |
-| FUNCTION_TELEMETRY_IBUS      |   4096 | 1 \<\< 12 |
-| FUNCTION_VTX_TRAMP           |   8192 | 1 \<\< 13 |
-| FUNCTION_RCDEVICE            |  16384 | 1 \<\< 14 |
-| FUNCTION_LIDAR               |  32768 | 1 \<\< 15 |
-| FUNCTION_FRSKY_OSD           |  65536 | 1 \<\< 16 |
-| FUNCTION_VTX_MSP             | 131072 | 1 \<\< 17 |
-| FUNCTION_GIMBAL              | 262144 | 1 \<\< 18 |
-| FUNCTION_OSD_CUSTOM_TEXT     | 524288 | 1 \<\< 19 |
+| Функция                      | Значение |       Бит |
+| ---------------------------- | -------: | --------: |
+| FUNCTION_NONE                |        0 |         0 |
+| FUNCTION_MSP                 |        1 |  1 \<\< 0 |
+| FUNCTION_GPS                 |        2 |  1 \<\< 1 |
+| FUNCTION_TELEMETRY_FRSKY_HUB |        4 |  1 \<\< 2 |
+| FUNCTION_TELEMETRY_HOTT      |        8 |  1 \<\< 3 |
+| FUNCTION_TELEMETRY_LTM       |       16 |  1 \<\< 4 |
+| FUNCTION_TELEMETRY_SMARTPORT |       32 |  1 \<\< 5 |
+| FUNCTION_RX_SERIAL           |       64 |  1 \<\< 6 |
+| FUNCTION_BLACKBOX            |      128 |  1 \<\< 7 |
+| NOT USED                     |      256 |  1 \<\< 8 |
+| FUNCTION_TELEMETRY_MAVLINK   |      512 |  1 \<\< 9 |
+| FUNCTION_ESC_SENSOR          |     1024 | 1 \<\< 10 |
+| FUNCTION_VTX_SMARTAUDIO      |     2048 | 1 \<\< 11 |
+| FUNCTION_TELEMETRY_IBUS      |     4096 | 1 \<\< 12 |
+| FUNCTION_VTX_TRAMP           |     8192 | 1 \<\< 13 |
+| FUNCTION_RCDEVICE            |    16384 | 1 \<\< 14 |
+| FUNCTION_LIDAR               |    32768 | 1 \<\< 15 |
+| FUNCTION_FRSKY_OSD           |    65536 | 1 \<\< 16 |
+| FUNCTION_VTX_MSP             |   131072 | 1 \<\< 17 |
+| FUNCTION_GIMBAL              |   262144 | 1 \<\< 18 |
+| FUNCTION_OSD_CUSTOM_TEXT     |   524288 | 1 \<\< 19 |
 
-Notes:
+Примечания:
 
-`FUNCTION_FRSKY_OSD` = `(1\<\<16)` requires 17 bits. The mask is a 32-bit value, so the highest usable bit is `1 \<\< 31`.
+`FUNCTION_FRSKY_OSD` = `(1\<\<16)` требует 17 бит. Маска — 32-битное значение, поэтому старший используемый бит — `1 \<\< 31`.
 
-Only `MSP2_COMMON_SERIAL_CONFIG` (0x1009) carries the full 32 bits. The legacy `MSP_CF_SERIAL_CONFIG` (54) sends the mask as a 16-bit value, so `FUNCTION_FRSKY_OSD` and everything above it is truncated on that command — tools that need those bits must use the MSP2 variant.
+Только `MSP2_COMMON_SERIAL_CONFIG` (0x1009) несёт полные 32 бита. Устаревшая `MSP_CF_SERIAL_CONFIG` (54) отправляет маску как 16-битное значение, поэтому `FUNCTION_FRSKY_OSD` и всё выше него усекается в этой команде — инструменты, которым нужны эти биты, должны использовать вариант MSP2.
 
-To configure `MSP_DISPLAYPORT` use the combination `FUNCTION_VTX_MSP | FUNCTION_MSP`.
+Чтобы настроить `MSP_DISPLAYPORT`, используйте комбинацию `FUNCTION_VTX_MSP | FUNCTION_MSP`.
 
-`FUNCTION_GIMBAL` has existed since firmware 2025.12 and `FUNCTION_OSD_CUSTOM_TEXT` since 2026.6; neither was listed here before.
+`FUNCTION_GIMBAL` существует с прошивки 2025.12, а `FUNCTION_OSD_CUSTOM_TEXT` — с 2026.6; ни один из них раньше здесь не был указан.
 
-Changes in firmware 2026.12 (MSP API 1.49):
+Изменения в прошивке 2026.12 (MSP API 1.49):
 
-- `FUNCTION_LIDAR_TF` was renamed to `FUNCTION_LIDAR` and now covers every serial rangefinder; the driver is selected with `rangefinder_hardware` rather than by the bit.
-- `FUNCTION_OSD_CUSTOM_TEXT` moved from `1 \<\< 20` down to `1 \<\< 19`, the bit freed when `FUNCTION_LIDAR_NL` was folded into `FUNCTION_LIDAR`.
+- `FUNCTION_LIDAR_TF` переименована в `FUNCTION_LIDAR` и теперь охватывает все последовательные дальномеры; драйвер выбирается `rangefinder_hardware`, а не битом.
+- `FUNCTION_OSD_CUSTOM_TEXT` перемещена с `1 \<\< 20` вниз на `1 \<\< 19`, бит, освободившийся при сворачивании `FUNCTION_LIDAR_NL` в `FUNCTION_LIDAR`.
 
-### 3. MSP Baudrates
+### 3. Скорости MSP {#3-msp-baudrates}
 
-| Baudrate |
+| Скорость |
 | -------: |
 |     9600 |
 |    19200 |
@@ -336,9 +336,9 @@ Changes in firmware 2026.12 (MSP API 1.49):
 |   500000 |
 |  1000000 |
 
-### 4 GPS Baudrates
+### 4 Скорости GPS {#4-gps-baudrates}
 
-| Baudrate |
+| Скорость |
 | -------: |
 |     9600 |
 |    19200 |
@@ -346,11 +346,11 @@ Changes in firmware 2026.12 (MSP API 1.49):
 |    57600 |
 |   115200 |
 
-Note: Also has a boolean AUTOBAUD. It is recommended to use a fixed baudrate. Configure GPS baudrate according to device documentation.
+Примечание: есть также логический AUTOBAUD. Рекомендуется использовать фиксированную скорость. Настройте скорость GPS согласно документации устройства.
 
-### 5. Telemetry Baudrates
+### 5. Скорости телеметрии {#5-telemetry-baudrates}
 
-| Baudrate |
+| Скорость |
 | -------: |
 |     AUTO |
 |     9600 |
@@ -359,9 +359,9 @@ Note: Also has a boolean AUTOBAUD. It is recommended to use a fixed baudrate. Co
 |    57600 |
 |   115200 |
 
-### 6. Blackbox Baudrates
+### 6. Скорости Blackbox {#6-blackbox-baudrates}
 
-| Baudrate |
+| Скорость |
 | -------: |
 |    19200 |
 |    38400 |
@@ -378,11 +378,11 @@ Note: Also has a boolean AUTOBAUD. It is recommended to use a fixed baudrate. Co
 |  2000000 |
 |  2470000 |
 
-### Serial Port Baud Rates
+### Скорости последовательных портов {#serial-port-baud-rates}
 
-The Serial Port baudrates are defined as follows:
+Скорости последовательных портов определены следующим образом:
 
-| ID  | Baudrate |
+| ID  | Скорость |
 | --- | -------: |
 | 0   |     Auto |
 | 1   |     9600 |
@@ -401,33 +401,33 @@ The Serial Port baudrates are defined as follows:
 | 14  |  2000000 |
 | 15  |  2470000 |
 
-### Passthrough
+### Проброс {#passthrough}
 
-Betaflight can enter a special passthrough mode whereby it passes serial data through to a device connected to a UART/SoftSerial port. This is useful to change the configuration of a Betaflight peripheral such as an OSD, bluetooth dongle, serial RX etc.
+Betaflight может войти в специальный режим проброса, при котором он передаёт последовательные данные через себя устройству, подключённому к порту UART/SoftSerial. Это полезно, чтобы изменить конфигурацию периферии Betaflight, например OSD, bluetooth-донгла, serial RX и т. п.
 
-To initiate passthrough mode, use the CLI command `serialpassthrough` This command takes four arguments.
+Чтобы войти в режим проброса, используйте команду CLI `serialpassthrough`. Эта команда принимает четыре аргумента.
 
     serialpassthrough \<port1 id> [port1 baud] [port1 mode] [port1 DTR PINIO] [port2 id] [port2 baud] [port2 mode]
 
-`PortX ID` is the internal identifier of the serial port from Betaflight source code (see serialPortIdentifier_e in the source). For instance UART1-UART4 are 0-3 and SoftSerial1/SoftSerial2 are 30/31 respectively. Since firmware 2025.12 the port name may be given instead of the number, e.g. `serialpassthrough UART2`. PortX Baud is the desired baud rate, and portX mode is a combination of the keywords rx and tx (rxtx is full duplex). The baud and mode parameters can be used to override the configured values for the specified port. `port1 DTR PINIO` identifies the PINIO resource which is optionally connected to a DTR line of the attached device.
+`PortX ID` — внутренний идентификатор последовательного порта из исходного кода Betaflight (см. serialPortIdentifier_e в исходном коде). Например, UART1–UART4 — это 0–3, а SoftSerial1/SoftSerial2 — 30/31 соответственно. Начиная с прошивки 2025.12 вместо числа можно указать имя порта, например `serialpassthrough UART2`. PortX Baud — нужная скорость, а portX mode — комбинация ключевых слов rx и tx (rxtx — полный дуплекс). Параметры baud и mode можно использовать, чтобы переопределить настроенные значения для указанного порта. `port1 DTR PINIO` определяет ресурс PINIO, который опционально подключён к линии DTR присоединённого устройства.
 
-If port2 config(the last three arguments) is not specified, the passthrough will run between port1 and VCP. The last three arguments are used for `Passthrough between UARTs`, see that section to get detail.
+Если конфигурация port2 (последние три аргумента) не указана, проброс будет работать между port1 и VCP. Последние три аргумента используются для `Passthrough between UARTs`, см. этот раздел для подробностей.
 
-For example. If you have your MWOSD connected to UART 2, you could enable communicaton to this device using the following command. This command does not specify the baud rate or mode, using the one configured for the port (see above).
+Например. Если ваш MWOSD подключён к UART 2, вы можете включить связь с этим устройством следующей командой. Эта команда не указывает скорость или режим, используя настроенные для порта (см. выше).
 
 ```text
 serialpassthrough 1
 ```
 
-If a baud rate is not specified, or is set to 0, then `serialpassthrough` supports changing of the baud rate over USB. This allows tools such as the MWOSD GUI to dynamically set the baud rate to, for example 57600 for reflashing the MWOSD firmware and then 115200 for adjusting settings without having to powercycle your flight control board between the two.
+Если скорость не указана или установлена в 0, то `serialpassthrough` поддерживает изменение скорости по USB. Это позволяет таким инструментам, как MWOSD GUI, динамически задавать скорость, например 57600 для перепрошивки прошивки MWOSD и затем 115200 для настройки параметров, без необходимости перезапускать питание платы полётного контроллера между этими действиями.
 
-_To use a tool such as the MWOSD GUI, it is necessary to disconnect or exit Betaflight App._
+_Чтобы использовать такой инструмент, как MWOSD GUI, необходимо отключить или выйти из Betaflight App._
 
-**To exit serial passthrough mode, power cycle your flight control board.**
+**Чтобы выйти из режима последовательного проброса, перезапустите питание платы полётного контроллера.**
 
-In order to reflash an Arduino based device such as a MWOSD via `serialpassthrough` if is necessary to connect the DTR line in addition to the RX and TX serial lines. The DTR is used as a reset line to invoke the bootloader. The DTR line may be connected to any GPIO pin on the flight control board. This pin must then be associated with a PINIO resource, the instance of which is then passed to the serialpassthrough command. If you don't need it, you can ignore it or set it to `none`. The DTR line associated with any given UART may be set using the CLI command `resource` specifying it as a PINIO resource.
+Чтобы перепрошить устройство на базе Arduino, например MWOSD, через `serialpassthrough`, необходимо подключить линию DTR в дополнение к последовательным линиям RX и TX. DTR используется как линия сброса для вызова загрузчика. Линию DTR можно подключить к любому пину GPIO на плате полётного контроллера. Затем этот пин должен быть связан с ресурсом PINIO, экземпляр которого передаётся команде serialpassthrough. Если он вам не нужен, можете его проигнорировать или задать `none`. Линию DTR, связанную с любым заданным UART, можно задать командой CLI `resource`, указав её как ресурс PINIO.
 
-For example, the following configuration for an OpenPilot Revolution shows the UART6 serial port to be configured with TX on pin C06, RX on pin C07 and a DTR connection using PINIO on pin C08.
+Например, следующая конфигурация для OpenPilot Revolution показывает, что последовательный порт UART6 настроен с TX на пине C06, RX на пине C07 и подключением DTR через PINIO на пине C08.
 
 ```text
 resource SERIAL_TX 1 A09
@@ -441,42 +441,42 @@ resource SERIAL_RX 6 C07
 resource PINIO 1 C08
 ```
 
-To assign the DTR line to another pin use the following command.
+Чтобы назначить линию DTR на другой пин, используйте следующую команду.
 
 ```text
 resource PINIO 1 c05
 ```
 
-To disassociate DTR from a pin use the following command.
+Чтобы отвязать DTR от пина, используйте следующую команду.
 
 ```text
 resource PINIO 1 none
 ```
 
-Having configured a PINIO resource assocaited with a DTR line as per the above example, connection to an MWOSD attached to an Openpilot Revolution could be achieved using the following command.
+Настроив ресурс PINIO, связанный с линией DTR, как в примере выше, можно было бы подключиться к MWOSD, присоединённому к Openpilot Revolution, следующей командой.
 
 `serialpassthrough 5 0 rxtx 1`
 
-This will connect using UART 6, with the baud rate set over USB, full duplex, and with DTR driven on PINIO resource 1.
+Это подключится через UART 6 со скоростью, заданной по USB, в полном дуплексе и с DTR, управляемым ресурсом PINIO 1.
 
-A (desirable) side effect of configuring the DTR line to be associated with a PINIO resource, is that when the FC is reset, the attached Arduino device will also be reset.
+(Желательный) побочный эффект настройки линии DTR, связанной с ресурсом PINIO, состоит в том, что при сбросе FC присоединённое устройство Arduino также сбрасывается.
 
-Note that if DTR is left configured on a port being used with a standard build of MWOSD firmware, the display will break-up when the flight controller is reset. This is because, by default, the MWOSD does not correctly handle resets from DTR. There are two solutions to this:
+Учтите, что если DTR оставлен настроенным на порту, используемом со стандартной сборкой прошивки MWOSD, дисплей будет рассыпаться при сбросе полётного контроллера. Это потому, что по умолчанию MWOSD неправильно обрабатывает сбросы от DTR. Есть два решения:
 
-1. Assign the DTR pin using the resource command above prior to reflashing MWOSD, and then disassociate DTR from the pin.
-2. Rebuild MWOSD with MAX_SOFTRESET defined. The MWOSD will then be reset correctly every time the flight controller is reset.
+1. Назначьте пин DTR с помощью команды resource выше перед перепрошивкой MWOSD, а затем отвяжите DTR от пина.
+2. Пересоберите MWOSD с определённым MAX_SOFTRESET. Тогда MWOSD будет корректно сбрасываться каждый раз при сбросе полётного контроллера.
 
-### Passthrough between UARTs
+### Проброс между UART {#passthrough-between-uarts}
 
-in BetaFlight 4.1 or later, you can make a serial passthrough between UARTs.
+в BetaFlight 4.1 или новее можно сделать последовательный проброс между UART.
 
-the last three arguments of `serialpassthrough` are used to the passthrough between UARTs: `[port2 id]` `[port2 baud]` `[port2 mode]`, if you don't need passthrough between UARTs, just ignore them, and use `serialpassthrough` according to above description.
-if you want passthrough between UARTs, `[port2 id]` is a required argument, the value range is same with `port1 ID` argument, it is the internal identifier of the serial port. `[port2 baud]`and`[port2 mode]` is optional argument, the default of them are `57600` and `MODE_RXTX`.
+последние три аргумента `serialpassthrough` используются для проброса между UART: `[port2 id]` `[port2 baud]` `[port2 mode]`; если проброс между UART вам не нужен, просто проигнорируйте их и используйте `serialpassthrough` согласно описанию выше.
+если вы хотите проброс между UART, `[port2 id]` — обязательный аргумент, диапазон значений тот же, что у аргумента `port1 ID`, это внутренний идентификатор последовательного порта. `[port2 baud]` и `[port2 mode]` — необязательные аргументы, их значения по умолчанию — `57600` и `MODE_RXTX`.
 
-For example. If you using a filght controller built-in BLE chip, and the BLE chip was inner connected to a UART, you can use the following command to let the UART to talk with other UART:
+Например. Если вы используете встроенную микросхему BLE полётного контроллера, и микросхема BLE подключена внутри к UART, вы можете использовать следующую команду, чтобы этот UART общался с другим UART:
 
 ```text
 serialpassthrough 0 115200 rxtx none 4 19200
 ```
 
-the command will run a serial passthrough between UART1 and UART5, UART1 baud is 115200, mode is MODE_RXTX, DTR is none, UART5 baud is 19200, mode is not specific, it will take default value MODE_RXTX.
+команда запустит последовательный проброс между UART1 и UART5, скорость UART1 — 115200, режим — MODE_RXTX, DTR — none, скорость UART5 — 19200, режим не указан, будет использовано значение по умолчанию MODE_RXTX.
