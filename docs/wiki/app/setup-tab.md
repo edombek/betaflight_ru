@@ -2,108 +2,108 @@
 sidebar_position: 1
 ---
 
-# Setup Tab
+# Вкладка Setup {#setup-tab}
 
-The Setup tab is the first tab you see when you connect to your flight controller. It shows a live
-orientation preview, arming prevention flags and other flight controller information.
+Вкладка Setup открывается первой при подключении к полётному контроллеру. На ней показаны живой
+предпросмотр ориентации, флаги, блокирующие армирование, и другая информация о полётном контроллере.
 
-:::info App Versions
+:::info Версии приложения
 
-In Betaflight App 2026.6.1 and later, sensor calibration and alignment controls are in the
-[Sensors tab](/docs/wiki/app/sensors-tab). In App 2025.12.1 and Configurator 10.10.0, calibration
-controls were on Setup, while board and sensor alignment controls were on Configuration.
+В Betaflight App 2026.6.1 и новее калибровка датчиков и настройки ориентации находятся во
+[вкладке Sensors](/docs/wiki/app/sensors-tab). В App 2025.12.1 и Configurator 10.10.0 калибровка
+была на вкладке Setup, а ориентация платы и датчиков — на вкладке Configuration.
 
 :::
 
-![Setup tab in Betaflight App 2026.6.1 with Expert Mode enabled](/img/betaflight_configurator_setup_tab.png)
+![Вкладка Setup в Betaflight App 2026.6.1 с включённым Expert Mode](/img/betaflight_configurator_setup_tab.png)
 
-_Screenshot from App 2026.6.1 using a virtual flight controller._
+_Скриншот из App 2026.6.1 с виртуальным полётным контроллером._
 
-## Basic Setup
+## Базовая настройка {#basic-setup}
 
-### Calibrate Accelerometer
+### Калибровка акселерометра {#calibrate-accelerometer}
 
-In App 2026.6.1 and later, open the
-[Sensors tab's Accelerometer section](/docs/wiki/app/sensors-tab#accelerometer) and use **Calibrate**.
-In App 2025.12.1 and Configurator 10.10.0, use the accelerometer calibration control on the Setup tab.
-Place the flight controller on a flat, level surface and keep it still during calibration.
+В App 2026.6.1 и новее откройте
+[раздел акселерометра на вкладке Sensors](/docs/wiki/app/sensors-tab#accelerometer) и нажмите **Calibrate**.
+В App 2025.12.1 и Configurator 10.10.0 используйте управление калибровкой акселерометра на вкладке Setup.
+Положите полётный контроллер на ровную горизонтальную поверхность и не двигайте его во время калибровки.
 
 :::info
 
-The accelerometer is used for self stabilization features, like angle, horizon, acro trainer, and even GPS rescue. If you do
-not intend to use these features, you can skip this step, or even disable the accelerometer entirely
+Акселерометр используется для функций самовыравнивания: Angle, Horizon, Acro Trainer и даже GPS Rescue. Если вы не собираетесь
+использовать эти функции, шаг можно пропустить или вообще отключить акселерометр
 
 :::
 
-### Calibrate Magnetometer
+### Калибровка магнитометра {#calibrate-magnetometer}
 
-In App 2026.6.1 and later, open the
-[Sensors tab's Magnetometer section](/docs/wiki/app/sensors-tab#magnetometer) for compass alignment
-and calibration. The available calibration modes depend on your firmware; follow the
-[calibration instructions](/docs/wiki/app/sensors-tab#calibration) for the selected mode.
+В App 2026.6.1 и новее откройте
+[раздел магнитометра на вкладке Sensors](/docs/wiki/app/sensors-tab#magnetometer), чтобы настроить ориентацию компаса
+и выполнить калибровку. Доступные режимы калибровки зависят от прошивки; следуйте
+[инструкциям по калибровке](/docs/wiki/app/sensors-tab#calibration) для выбранного режима.
 
-In App 2025.12.1 and Configurator 10.10.0, use the magnetometer calibration control on the Setup tab
-and configure compass alignment on the Configuration tab.
+В App 2025.12.1 и Configurator 10.10.0 используйте управление калибровкой магнитометра на вкладке Setup,
+а ориентацию компаса настраивайте на вкладке Configuration.
 
-### Reset Settings
+### Сброс настроек {#reset-settings}
 
 :::danger
 
-This will reset **ALL** settings to default, leading to an empty config. This is not a "Factory Reset" for your drone or flight
-controller, nor will it reset your just-changed settings. It's to be used as a hard reset, and can lead to
-unpredictable results, or you may even need to re-flash in order to even be able to connect again
+Это сбросит **ВСЕ** настройки к значениям по умолчанию, и конфигурация станет пустой. Это не «сброс к заводским настройкам» дрона или полётного
+контроллера и не откат только что изменённых параметров. Это жёсткий сброс, который может привести к
+непредсказуемым последствиям; возможно, для повторного подключения даже понадобится заново прошить контроллер
 
 :::
 
-Enable **Expert Mode** to show the **Erase Settings** control in the firmware information panel.
+Включите **Expert Mode**, чтобы появилось управление **Erase Settings** на панели информации о прошивке.
 
-### Activate Bootloader/DFU
+### Перевод в загрузчик/DFU {#activate-bootloaderdfu}
 
-A manual way to put the flight controller into DFU (Device Firmware Update) mode without having to hold
-down the physical boot button. This is useful if you're having issues when flashing. Board will remain in DFU mode until cycled
-or a flash is completed
+Ручной способ перевести полётный контроллер в режим DFU (Device Firmware Update), не зажимая
+физическую кнопку загрузки. Полезно, если возникают проблемы при прошивке. Плата останется в режиме DFU, пока не перезапустить питание
+или не завершить прошивку
 
-This control is also shown in the firmware information panel when **Expert Mode** is enabled.
+Это управление также показывается на панели информации о прошивке при включённом **Expert Mode**.
 
-## FC Information
+## Информация о FC {#fc-information}
 
-### Live Gyro Preview
+### Живой предпросмотр гироскопа {#live-gyro-preview}
 
-A live preview of the gyroscope data. This is useful to check if the gyroscope is aligned correctly, and if
-it isn't getting/giving noisy data
+Живой предпросмотр данных гироскопа. Помогает проверить, правильно ли ориентирован гироскоп и
+не приходят ли зашумлённые данные
 
 :::info
 
-Set [board alignment](/docs/wiki/app/sensors-tab#board-alignment) in the Sensors tab. For older firmware
-with separate sensor alignment controls, see [Sensor Alignment (Legacy)](/docs/wiki/app/sensors-tab#sensor-alignment-legacy).
+Ориентация платы задаётся на [вкладке Sensors](/docs/wiki/app/sensors-tab#board-alignment). В старых прошивках
+с отдельным управлением ориентацией датчиков см. [Ориентация датчиков (устаревшее)](/docs/wiki/app/sensors-tab#sensor-alignment-legacy).
 
 :::
 
-### Info
+### Информация {#info}
 
-Shows some basic data from the flight controller. This includes:
+Показывает базовые данные полётного контроллера, в том числе:
 
-- **Arming Disable Flags** - Shows all of the "errors" that prevent the flight controller from arming.
-  This is useful to check if you're having issues arming
-- **Battery Voltage** - Shows the current battery voltage if the settings for it are set correctly
-- **Current Draw** - Shows the current draw from the battery if the settings for it are set correctly
-- **mAh Used** - Shows the mAh consumed from the battery if the settings for it are set correctly
-- **RSSI** - Shows the current RSSI value (used as a rough estimate of the signal strength) if the settings for it are set correctly
+- **Arming Disable Flags** — все «ошибки», которые не дают полётному контроллеру армиться.
+  Полезно, если возникают проблемы с армированием
+- **Battery Voltage** — текущее напряжение аккумулятора, если соответствующие настройки заданы правильно
+- **Current Draw** — текущий потребляемый от аккумулятора ток, если соответствующие настройки заданы правильно
+- **mAh Used** — израсходованная ёмкость аккумулятора в мА·ч, если соответствующие настройки заданы правильно
+- **RSSI** — текущее значение RSSI (грубая оценка уровня сигнала), если соответствующие настройки заданы правильно
 
-### GPS
+### GPS {#gps}
 
-Shows the GPS data if the flight controller has a GPS module connected and set up. This includes:
+Показывает данные GPS, если к полётному контроллеру подключён и настроен модуль GPS. В том числе:
 
-- **3D Fix** - Shows if the GPS has a 3D fix or not, a fix is needed for proper GPS functionality
-- **Sats** - Shows the current amount of satellites the GPS has a lock on. The more the better, usually 6 or more is needed for a good fix
-- **Latitude/Longitude** - Shows the current lat/long coordinates of the drone
+- **3D Fix** — есть ли у GPS трёхмерный фикс; для нормальной работы GPS он необходим
+- **Sats** — текущее количество спутников, которые захватил GPS. Чем больше, тем лучше; обычно для хорошего фикса нужно 6 и больше
+- **Latitude/Longitude** — текущие координаты дрона
 
-### Instruments
+### Приборы {#instruments}
 
-A graphic replica of real aircraft instruments
+Графическая копия приборов настоящего самолёта
 
-### Experimental Backup and Restore
+### Экспериментальное резервное копирование и восстановление {#experimental-backup-and-restore}
 
-The experimental backup and restore controls from older Configurator versions are not present on the
-Setup tab in App 2026.6.1 and later. Follow the [configuration backup instructions](/docs/wiki/getting-started/setup-guide#backup-your-configuration)
-before changing your settings or upgrading firmware.
+Экспериментальное управление резервным копированием и восстановлением из старых версий Configurator отсутствует на
+вкладке Setup в App 2026.6.1 и новее. Перед изменением настроек или обновлением прошивки следуйте
+[инструкциям по резервному копированию конфигурации](/docs/wiki/getting-started/setup-guide#backup-your-configuration).

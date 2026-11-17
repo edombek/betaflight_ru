@@ -2,125 +2,125 @@
 sidebar_position: 1.5
 ---
 
-# Sensors Tab
+# Вкладка Sensors {#sensors-tab}
 
-The Sensors tab configures sensor hardware, accelerometer and magnetometer calibration, and provides live sensor data graphs. It consolidates sensor setup that was previously split across the Configuration and Setup tabs.
+Вкладка Sensors настраивает аппаратную часть датчиков, калибровку акселерометра и магнитометра, а также показывает живые графики данных датчиков. Она объединяет настройку датчиков, которая раньше была разделена между вкладками Configuration и Setup.
 
-![Sensors tab](/img/betaflight_configurator_sensors_tab.png)
+![Вкладка Sensors](/img/betaflight_configurator_sensors_tab.png)
 
-## Sensor Hardware
+## Аппаратная часть датчиков {#sensor-hardware}
 
-The Sensor Hardware section shows detected sensors and lets you enable or disable them. When a sensor is detected, its hardware name is shown next to the toggle (e.g. "Gyro 1 -- BMI270", "Accelerometer -- BMI270", "Magnetometer -- QMC5883").
+Раздел Sensor Hardware показывает обнаруженные датчики и позволяет включать и выключать их. Для обнаруженного датчика рядом с переключателем выводится название микросхемы (например, «Gyro 1 -- BMI270», «Accelerometer -- BMI270», «Magnetometer -- QMC5883»).
 
-| Setting           | Description                                                                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Gyro**          | Always enabled. Shows the detected gyro hardware. On boards with dual gyros, a "Gyro to use" selector lets you choose Gyro 1, Gyro 2, or Both. |
-| **Accelerometer** | Enable or disable the accelerometer. Required for angle/horizon modes, GPS Rescue, and magnetometer heading correction.                        |
-| **Magnetometer**  | Enable or disable the magnetometer. When enabled, additional alignment and calibration options appear below.                                   |
-| **Barometer**     | Enable or disable the barometer. Used for altitude estimation.                                                                                 |
-| **Rangefinder**   | Enable or disable a rangefinder sensor (e.g. MTF02P). Only visible when the firmware includes rangefinder support.                             |
-| **Optical Flow**  | Enable or disable an optical flow sensor. Only visible when the firmware includes optical flow support.                                        |
+| Настройка         | Описание                                                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Gyro**          | Всегда включён. Показывает обнаруженный гироскоп. На платах с двумя гироскопами появляется выбор «Gyro to use»: Gyro 1, Gyro 2 или оба. |
+| **Accelerometer** | Включение и выключение акселерометра. Нужен для режимов Angle/Horizon, GPS Rescue и коррекции курса по магнитометру.                    |
+| **Magnetometer**  | Включение и выключение магнитометра. Если включён, ниже появляются дополнительные параметры ориентации и калибровки.                    |
+| **Barometer**     | Включение и выключение барометра. Используется для оценки высоты.                                                                       |
+| **Rangefinder**   | Включение и выключение дальномера (например, MTF02P). Показывается только если прошивка собрана с поддержкой дальномера.                |
+| **Optical Flow**  | Включение и выключение датчика оптического потока. Показывается только если прошивка собрана с поддержкой оптического потока.           |
 
-### Board Alignment
+### Ориентация платы {#board-alignment}
 
-Compensates for a flight controller that is not mounted flat or square to the frame. Enter roll, pitch, and yaw correction angles in degrees (decidegrees in CLI). These corrections apply to the gyro, accelerometer, and any sensors that share the FC's coordinate frame.
+Компенсирует установку полётного контроллера не горизонтально или не параллельно раме. Углы коррекции крена, тангажа и рыскания задаются в градусах (в CLI — в дециградусах). Эти коррекции применяются к гироскопу, акселерометру и любым датчикам, использующим систему координат FC.
 
-#### Board Alignment Wizard
+#### Мастер ориентации платы {#board-alignment-wizard}
 
-On firmware with API >= 1.48, a new **Board Alignment Wizard** is available to assist with setting the correct board orientation.
-It provides step-by-step guidance for interactively determining the correct roll, pitch, and yaw angles by analyzing accelerometer and gyroscope readings while the flight controller is tilted as instructed.
+В прошивках с API >= 1.48 доступен новый **Board Alignment Wizard**, который помогает правильно задать ориентацию платы.
+Он пошагово подсказывает, как интерактивно определить правильные углы крена, тангажа и рыскания, анализируя показания акселерометра и гироскопа при наклонах полётного контроллера по инструкции.
 
-### Sensor Alignment (Legacy)
+### Ориентация датчиков (устаревшее) {#sensor-alignment-legacy}
 
-On firmware with API < 1.47, separate alignment dropdowns for Gyro 1, Gyro 2, and Accelerometer appear here. On newer firmware, sensor alignment is handled automatically or via the Board Alignment fields.
+В прошивках с API ниже 1.47 здесь появляются отдельные списки ориентации для Gyro 1, Gyro 2 и акселерометра. В более новых прошивках ориентация датчиков задаётся автоматически или через поля Board Alignment.
 
-## Accelerometer
+## Акселерометр {#accelerometer}
 
-### Calibrate
+### Калибровка {#calibrate}
 
-Click **Calibrate** to start accelerometer calibration. Place the quad on a flat, level surface and do not move it during calibration. The button shows "Calibrating..." while in progress. A warning banner appears if the accelerometer has not been calibrated yet.
+Нажмите **Calibrate**, чтобы начать калибровку акселерометра. Поставьте квад на ровную горизонтальную поверхность и не двигайте его во время калибровки. Пока идёт калибровка, на кнопке отображается «Calibrating...». Если акселерометр ещё не откалиброван, появляется предупреждающий баннер.
 
-### Accelerometer Trim
+### Триммирование акселерометра {#accelerometer-trim}
 
-Fine-tune the accelerometer reading with Roll and Pitch trim values. These small corrections compensate for minor mounting imperfections that remain after calibration.
+Точная подстройка показаний акселерометра значениями триммера крена и тангажа. Эти небольшие коррекции компенсируют мелкие погрешности установки, оставшиеся после калибровки.
 
-## Magnetometer
+## Магнитометр {#magnetometer}
 
-The Magnetometer section appears when a magnetometer is detected and enabled. It provides alignment configuration, magnetic reference detection, calibration offset editing, and calibration tools.
+Раздел Magnetometer появляется, когда магнитометр обнаружен и включён. В нём задаётся ориентация, определяются магнитные опорные значения, редактируются смещения калибровки и доступны инструменты калибровки.
 
-For comprehensive magnetometer setup instructions, see the [Magnetometer guide](/docs/wiki/guides/current/Magnetometer).
+Подробные инструкции по настройке магнитометра см. в [руководстве по магнитометру](/docs/wiki/guides/current/Magnetometer).
 
-### Magnetometer Alignment
+### Ориентация магнитометра {#magnetometer-alignment}
 
-A dropdown to select the mounting orientation of the magnetometer relative to the frame. Options include Default, CW90, CW180, CW270, and their flipped variants for inverted mounting (common with GPS-integrated magnetometers). Selecting "Custom" reveals Roll, Pitch, and Yaw angle inputs for arbitrary orientation corrections.
+Список для выбора ориентации магнитометра относительно рамы. Варианты: Default, CW90, CW180, CW270 и их перевёрнутые версии для установки вверх ногами (обычно у магнитометров, встроенных в GPS). При выборе «Custom» появляются поля углов крена, тангажа и рыскания для произвольной коррекции ориентации.
 
-The **Detect** button (API >= 1.47) automatically determines magnetometer alignment by analyzing sensor data while you slowly rotate the quad. It collects samples, detects the most likely orientation, and shows a confidence level. You can then apply or discard the result.
+Кнопка **Detect** (API >= 1.47) автоматически определяет ориентацию магнитометра, анализируя данные датчика, пока вы медленно вращаете квад. Она собирает выборки, определяет наиболее вероятную ориентацию и показывает уровень уверенности. Затем результат можно применить или отклонить.
 
-### Magnetic Declination, Inclination, and Field Strength
+### Магнитное склонение, наклонение и напряжённость поля {#magnetic-declination-inclination-and-field-strength}
 
-These fields show the local magnetic reference values used for heading correction.
+Эти поля показывают локальные магнитные опорные значения, используемые для коррекции курса.
 
-| Field                    | Description                                                                                                                                                                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Magnetic Declination** | The angular difference between magnetic north and true north at your location. Editable -- enter your local value, or click **Detect** to auto-fetch it from online geomagnetic models based on your GPS or browser location. |
-| **Inclination**          | The angle at which the Earth's magnetic field dips into (or out of) the ground. Read-only, populated by the Detect function.                                                                                                  |
-| **Field Strength**       | The total intensity of the local magnetic field in nanoteslas (nT). Read-only, populated by the Detect function.                                                                                                              |
+| Поле                     | Описание                                                                                                                                                                                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Magnetic Declination** | Угловое различие между магнитным и истинным севером в вашем местоположении. Редактируется: введите локальное значение или нажмите **Detect**, чтобы получить его из онлайн-моделей геомагнитного поля по GPS или местоположению браузера. |
+| **Inclination**          | Угол, под которым магнитное поле Земли входит в грунт (или выходит из него). Только чтение, заполняется функцией Detect.                                                                                                                  |
+| **Field Strength**       | Общая напряжённость локального магнитного поля в нанотеслах (нТл). Только чтение, заполняется функцией Detect.                                                                                                                            |
 
-An informational banner shows when declination has been auto-detected. A warning banner appears if the declination value differs significantly from the detected value.
+Информационный баннер показывается, когда склонение определено автоматически. Предупреждающий баннер появляется, если заданное значение склонения существенно отличается от определённого.
 
-### Cal Values
+### Значения калибровки {#cal-values}
 
-Three editable fields showing the current magnetometer calibration offsets (X, Y, Z). These values are subtracted from raw sensor readings to center the data around zero.
+Три редактируемых поля с текущими смещениями калибровки магнитометра (X, Y, Z). Эти значения вычитаются из сырых показаний датчика, чтобы центрировать данные вокруг нуля.
 
-You can edit these values manually and click **Save Values** to write them to the flight controller via CLI. This is separate from the global "Save and Reboot" button because mag calibration values are stored via CLI commands, not the normal MSP parameter path.
+Значения можно изменить вручную и нажать **Save Values**, чтобы записать их в полётный контроллер через CLI. Это отдельная операция от общей кнопки «Save and Reboot», потому что значения калибровки магнитометра сохраняются командами CLI, а не обычным путём параметров MSP.
 
-### Check Mode
+### Режим проверки {#check-mode}
 
-Click the **Check** button (eye icon) to enter Check mode. This opens a 3D sphere visualization showing live magnetometer readings plotted as dots. Check mode uses the current calibration values and does not modify them. Use it to:
+Нажмите кнопку **Check** (значок глаза), чтобы войти в режим проверки. Откроется трёхмерная визуализация сферы с живыми показаниями магнитометра в виде точек. Режим проверки использует текущие значения калибровки и не меняет их. Он позволяет:
 
-- Verify that the current calibration is accurate (dots should form a sphere centered on the origin)
-- Confirm that the magnetometer orientation is correct
-- Observe the effect of nearby magnetic interference
+- убедиться, что текущая калибровка точна (точки должны образовывать сферу с центром в начале координат)
+- проверить, что ориентация магнитометра правильна
+- увидеть влияние магнитных помех поблизости
 
-### Calibration
+### Калибровка {#calibration}
 
-Click **Calibrate** to start magnetometer calibration. A dropdown arrow next to the button offers different calibration modes:
+Нажмите **Calibrate**, чтобы начать калибровку магнитометра. Стрелка рядом с кнопкой открывает разные режимы калибровки:
 
-| Mode                      | Description                                                                                                                                                                                                                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Client Cal (Guided)**   | Recommended. The configurator guides you through 6 orientations (flat, inverted, nose up, nose down, left side up, right side up) with auto-advancing prompts every 10 seconds. A 60-second countdown timer is shown. The configurator computes calibration offsets using sphere fitting. Click **Save Calibration** to accept the result. |
-| **Client Cal (Free)**     | Rotate the quad freely in all directions. The configurator collects samples and computes offsets. No orientation prompts -- you decide when coverage is sufficient.                                                                                                                                                                        |
-| **Firmware Cal (Legacy)** | Triggers the firmware's built-in 30-second calibration. The firmware computes and auto-saves the offsets. Requires a physical tap/shake to initiate data collection within a 15-second window.                                                                                                                                             |
+| Режим                     | Описание                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Client Cal (Guided)**   | Рекомендуется. Конфигуратор проводит вас через 6 ориентаций (горизонтально, вверх ногами, носом вверх, носом вниз, левым бортом вверх, правым бортом вверх) с автоматической сменой подсказок каждые 10 секунд. Показывается 60-секундный таймер. Смещения калибровки вычисляются подгонкой сферы. Нажмите **Save Calibration**, чтобы принять результат. |
+| **Client Cal (Free)**     | Вращайте квад свободно во всех направлениях. Конфигуратор собирает выборки и вычисляет смещения. Подсказок по ориентациям нет — вы сами решаете, когда покрытие достаточно.                                                                                                                                                                               |
+| **Firmware Cal (Legacy)** | Запускает встроенную в прошивку 30-секундную калибровку. Прошивка вычисляет и автоматически сохраняет смещения. Чтобы начать сбор данных, в течение 15 секунд нужно постучать по аппарату или встряхнуть его.                                                                                                                                             |
 
-During calibration, the 3D sphere view shows:
+Во время калибровки трёхмерный вид сферы показывает:
 
-- **White dots** accumulating as you rotate the quad, forming a sphere
-- **Axis lines** (red X, green Y, blue Z) in the quad's frame of reference, showing live field strength per axis
-- **A white nose-direction line** from the quad to the current sample position
-- **An orange field reference arrow** showing the local magnetic field inclination angle
-- **Compass labels** (N, S, E, W) on the celestial sphere
-- **A green dot** showing the current firmware calibration offset position
-- **A grey dot** showing the computed sphere center (the new calibration offset)
-- **Quality score** and coverage assessment
+- **Белые точки**, накапливающиеся при вращении квада и образующие сферу
+- **Осевые линии** (красная X, зелёная Y, синяя Z) в системе координат квада, показывающие текущую напряжённость поля по каждой оси
+- **Белую линию направления носа** от квада к текущей позиции выборки
+- **Оранжевую стрелку опорного поля**, показывающую угол наклонения локального магнитного поля
+- **Метки компаса** (N, S, E, W) на небесной сфере
+- **Зелёную точку** с текущим положением смещения калибровки прошивки
+- **Серую точку** с вычисленным центром сферы (новым смещением калибровки)
+- **Оценку качества** и оценку покрытия
 
-The quality indicator shows Good, Fair, or Poor based on the sphere fit residual and angular coverage uniformity. Aim for complete angular coverage with no visible gaps in the dot sphere.
+Индикатор качества показывает Good, Fair или Poor в зависимости от остатка подгонки сферы и равномерности углового покрытия. Стремитесь к полному угловому покрытию без заметных пробелов в сфере из точек.
 
-During calibration you can:
+Во время калибровки можно:
 
-- **Cancel** to discard all data and return to idle
-- **Clear** to reset collected samples and start over without leaving calibration mode
-- **Save Calibration** (Guided/Free modes) to write the computed offsets to the flight controller
+- нажать **Cancel**, чтобы отбросить все данные и вернуться в ожидание
+- нажать **Clear**, чтобы сбросить собранные выборки и начать заново, не выходя из режима калибровки
+- нажать **Save Calibration** (режимы Guided/Free), чтобы записать вычисленные смещения в полётный контроллер
 
-### Legacy Firmware (API < 1.47)
+### Старая прошивка (API &lt; 1.47) {#legacy-firmware-api--147}
 
-On older firmware without CLI-over-MSP support, only a single **Calibrate** button is shown. This triggers the firmware's built-in magnetometer calibration (equivalent to Firmware Cal Legacy mode).
+В старых прошивках без поддержки CLI-over-MSP показывается только одна кнопка **Calibrate**. Она запускает встроенную в прошивку калибровку магнитометра (эквивалент режима Firmware Cal Legacy).
 
-## Live Sensor Data
+## Живые данные датчиков {#live-sensor-data}
 
-Click **Show Live Sensor Data** to display real-time graphs of sensor readings. The graphs auto-scale and show data from all enabled sensors. The available data channels depend on which sensors are active and the selected debug mode.
+Нажмите **Show Live Sensor Data**, чтобы увидеть графики показаний датчиков в реальном времени. Графики автоматически масштабируются и показывают данные всех включённых датчиков. Доступные каналы данных зависят от активных датчиков и выбранного режима отладки.
 
-Debug values from the firmware are also shown here. Set the Debug Mode in the Blackbox/Logging tab to choose which internal values are exposed. For a reference of available debug modes, see the [Debug Modes guide](/docs/wiki/guides/current/Debug-Modes).
+Здесь же показываются отладочные значения из прошивки. Режим отладки выбирается на вкладке Blackbox/Logging и определяет, какие внутренние значения выводятся. Справочник доступных режимов отладки см. в [руководстве по режимам отладки](/docs/wiki/guides/current/Debug-Modes).
 
-## Save and Reboot
+## Сохранение и перезагрузка {#save-and-reboot}
 
-Click **Save and Reboot** at the bottom of the page to persist all sensor configuration changes (hardware enables, alignments, board alignment, accelerometer trim). Note that magnetometer calibration offsets are saved separately via the **Save Values** button in the Cal Values section.
+Нажмите **Save and Reboot** внизу страницы, чтобы сохранить все изменения конфигурации датчиков (включение оборудования, ориентации, ориентацию платы, триммирование акселерометра). Обратите внимание: смещения калибровки магнитометра сохраняются отдельно кнопкой **Save Values** в разделе Cal Values.

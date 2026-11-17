@@ -2,234 +2,234 @@
 sidebar_position: 0
 ---
 
-# Firmware Flasher Tab
+# Вкладка Firmware Flasher {#firmware-flasher-tab}
 
-This tab is used to update the flight controller's Firmware.
+Эта вкладка используется для обновления прошивки полётного контроллера.
 
-For Betaflight 4.4 and above, firmware updating uses an online build process. The user selects their flight controller, the code version to flash, and enables the features they want. A custom firmware 'hex' file is then built online, downloaded, and installed onto the flight controller.
+Начиная с Betaflight 4.4 обновление прошивки идёт через онлайн-сборку. Пользователь выбирает полётный контроллер, версию кода для прошивки и включает нужные функции. Затем «hex»-файл пользовательской прошивки собирается онлайн, скачивается и устанавливается на полётный контроллер.
 
-![Firmware Flasher tab](/img/betaflight_configurator_firmware_flasher_tab.png)
+![Вкладка Firmware Flasher](/img/betaflight_configurator_firmware_flasher_tab.png)
 
-## Preparation
+## Подготовка {#preparation}
 
-- Upgrade to the latest Betaflight App.
-- Before upgrading a flight controller, choose either `save backup` from the Presets Tab, or save a <b>diff</b> file via the CLI. This will store the configuration as used by your old firmware, in case you have to revert back to the old firmware. The CLI <b>status</b> command provides info about the hardware currently being used.
+- Обновитесь до последней версии Betaflight App.
+- Перед обновлением полётного контроллера выберите `save backup` на вкладке Presets или сохраните файл <b>diff</b> через CLI. Так вы сохраните конфигурацию, использовавшуюся старой прошивкой, на случай возврата к ней. Команда CLI <b>status</b> даёт информацию об используемом оборудовании.
 
 :::note
 
-To revert to previous firmware, the same online process would apply, but you would choose the original firmware version, and then restore your saved `diff` file. <br/><br/>
+Чтобы вернуться к прежней прошивке, используется тот же онлайн-процесс, но выбирается исходная версия прошивки, а затем восстанавливается сохранённый файл `diff`. <br/><br/>
 
-The Betaflight App connects to Betaflight 4.3 and newer (MSP API 1.44); with older firmware it only opens the CLI. Older firmware can still be flashed and configured through the CLI; the other configuration tabs require an older version of the app.
+Betaflight App подключается к Betaflight 4.3 и новее (MSP API 1.44); со старой прошивкой он открывает только CLI. Старую прошивку по-прежнему можно прошить и настроить через CLI; для остальных вкладок настройки нужна более старая версия приложения.
 
 :::
 
-## Board Status
+## Статус платы {#board-status}
 
-Every board in the list carries one of three statuses:
+Каждая плата в списке имеет один из трёх статусов:
 
-| Status                    | Meaning                                                                                                                                                                                                                                                             |
-| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ✅ Betaflight Supported   | The Betaflight team has reviewed the design, and the manufacturer has committed to support it. Firmware regressions on these boards are fixed before release.                                                                                                       |
-| ⚠️ Manufacturer supported | The Betaflight team has reviewed and accepted the board's config, but not its design in depth. The manufacturer, or the board's named maintainer, supports it. If a release is reported not to work on the board, the board is withdrawn from that release onwards. |
-| Legacy                    | Accepted in the past and can still be flashed, but nobody maintains it. Use at your own discretion.                                                                                                                                                                 |
+| Статус                    | Значение                                                                                                                                                                                                                                                                  |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ✅ Betaflight Supported   | Команда Betaflight проверила дизайн, и производитель обязался поддерживать плату. Регрессии прошивки на таких платах исправляются до релиза.                                                                                                                              |
+| ⚠️ Manufacturer supported | Команда Betaflight проверила и приняла конфигурацию платы, но не изучала дизайн глубоко. Поддержку обеспечивает производитель или назначенный мейнтейнер платы. Если появится сообщение, что релиз не работает на плате, плата исключается из этого релиза и последующих. |
+| Legacy                    | Когда-то была принята и всё ещё может быть прошита, но никто её не поддерживает. Используйте на своё усмотрение.                                                                                                                                                          |
 
-Firmware loaded with `Load Firmware [Local]`, such as a build from a manufacturer's website, is outside the cloud build: its manufacturer built it and supports it. Whatever the status, hardware faults and warranty go to the manufacturer. The board's config is maintained by its manufacturer, or by the named maintainer for community and homebrew boards. Legacy boards have no active maintainer, although the community may help. See [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support).
+Прошивка, загруженная через `Load Firmware [Local]`, например сборка с сайта производителя, находится вне облачной сборки: её собрал и поддерживает производитель. Независимо от статуса, аппаратные неисправности и гарантия — это к производителю. Конфигурацию платы поддерживает её производитель или назначенный мейнтейнер для community- и самодельных плат. У устаревших плат нет активного мейнтейнера, хотя сообщество может помочь. См. [Поддержка оборудования и получение помощи](/docs/wiki/getting-started/hardware-support).
 
-## Basic Flashing Procedure
+## Базовая процедура прошивки {#basic-flashing-procedure}
 
 :::caution
 
-This will _ALWAYS_ erase all previous configuration data from the flight controller!
+Это _ВСЕГДА_ стирает все прежние данные конфигурации с полётного контроллера!
 
 :::
 
-To flash a final release version of the firmware:
+Чтобы прошить финальную версию прошивки:
 
-- leave `Enable Expert Mode` OFF
-- leave `Show Release candidates` OFF
-- Click 'auto-detect' and ensure the correct board name appears in the list
-- Choose the firmware version to flash
+- оставьте `Enable Expert Mode` выключенным
+- оставьте `Show Release candidates` выключенным
+- нажмите «auto-detect» и убедитесь, что в списке появилось правильное имя платы
+- выберите версию прошивки для прошивки
 
-The Build Configuration area then appears:
+После этого появится область Build Configuration:
 
-- Choose the Radio Protocol... include telemetry if not automatically included
-- Enable other hardware options, eg OSD, VTX, GPS, LEDStrip etc
+- выберите протокол аппаратуры… добавьте телеметрию, если она не добавлена автоматически
+- включите другие аппаратные параметры, например OSD, VTX, GPS, LEDStrip и т. д.
 
-The screen should look something like this, for a JHEF411 with ELRS, GPS, LEDstrip, Mag, OSD (SD) and VTx included:
+Экран должен выглядеть примерно так для JHEF411 с ELRS, GPS, LEDstrip, Mag, OSD (SD) и VTx:
 
-![Firmware Flasher basic](/img/betaflight_configurator_firmware_flasher_basic.png)
+![Базовая прошивка](/img/betaflight_configurator_firmware_flasher_basic.png)
 
-If you're happy that everything is OK, click `Load Firmware [Online]`, and wait for the firmware to build and download.
+Если всё в порядке, нажмите `Load Firmware [Online]` и дождитесь сборки и загрузки прошивки.
 
-Then click `Flash Firmware`.
+Затем нажмите `Flash Firmware`.
 
-A dialog to save the current configuration as a `diff` file is provided in case you didn't do this already.
+Появится диалог сохранения текущей конфигурации в файл `diff`, если вы ещё этого не сделали.
 
-Once the firmware is flashed, re-connect, calibrate your accelerometer, and re-configure your settings.
+После прошивки подключитесь заново, откалибруйте акселерометр и заново настройте параметры.
 
-Generally, we recommend full manual re-configuration. When the flash is from the same point version, usually it's OK to import a saved Preset, or paste a Diff. Parts of a diff can also be selectively pasted into the CLI, eg the VTX Table, or the modes and aux settings. Do not copy and paste data from the `profiles` or `master` sections of a dump unless you know what you are doing.
+Обычно мы рекомендуем полностью настраивать вручную. Если прошивка с той же точечной версии, обычно можно импортировать сохранённый пресет или вставить diff. Части diff также можно выборочно вставлять в CLI, например таблицу VTX или настройки режимов и AUX. Не копируйте данные из разделов `profiles` или `master` дампа, если не понимаете, что делаете.
 
 :::caution
 
-After flashing, always check that every setting is 'as it should be', before test flying. Your first test flights should be cautious and in a safe environment.
+После прошивки всегда проверяйте, что каждая настройка «как надо», прежде чем лететь на тест. Первые тестовые полёты должны быть осторожными и в безопасном месте.
 
 :::
 
-## Flashing Release Candidate firmware builds
+## Прошивка сборок Release Candidate {#flashing-release-candidate-firmware-builds}
 
-Release Candidates are special firmware builds that are provided to test 'nearly completed' firmware. They are only available late in the development of a new firmware version, when we think it is almost ready. For example, `4.5.0-RC2` is the second RC version of Betaflight 4.5; it was released for testing on 08-Jan-2024. Usually these builds are stable. Developers really appreciate public testing of PR builds.
+Release Candidate — специальные сборки прошивки для тестирования «почти готовой» прошивки. Они появляются только на поздней стадии разработки новой версии, когда мы считаем, что она почти готова. Например, `4.5.0-RC2` — вторая RC-версия Betaflight 4.5; она была выпущена для тестирования 08-Jan-2024. Обычно такие сборки стабильны. Разработчики очень ценят публичное тестирование сборок PR.
 
-To see Release Candidates:
+Чтобы увидеть Release Candidate:
 
-- Enable Expert Mode
-- Enable 'Show release candidates'
-- Choose `Release and Release Candidate` from the new dropdown
-- Auto-detect to select the correct flight controller
-- Choose the Release Candidate version that you'd like to flash
-- Proceed as for basic flashing, above.
+- включите Expert Mode
+- включите «Show release candidates»
+- выберите `Release and Release Candidate` в новом списке
+- нажмите auto-detect, чтобы выбрать правильный полётный контроллер
+- выберите версию Release Candidate, которую хотите прошить
+- действуйте как при базовой прошивке, описанной выше.
 
-## Flashing Development builds
+## Прошивка Development-сборок {#flashing-development-builds}
 
-Development builds contain the most recent changes made to the firmware.
+Development-сборки содержат самые последние изменения прошивки.
 
-This option lets you test out a new feature, or try out a significant change to the code, as soon as it is added to the `master` branch. If, for example, Betaflight 4.5 is the current release version, the development versions available in the list will be 2025.12.0, and the latest code for the most recent update branch for 4.5, e.g. 4.5.3.
+Этот вариант позволяет проверить новую функцию или значительное изменение кода сразу после добавления в ветку `master`. Например, если текущая релизная версия Betaflight — 4.5, в списке будут доступны development-версии 2025.12.0 и последний код самой свежей ветки обновлений для 4.5, например 4.5.3.
 
-To see Development versions:
+Чтобы увидеть Development-версии:
 
-- Enable Expert Mode
-- Enable 'Show release candidates'
-- Choose `Development` from the new dropdown
-- Auto-detect to select the correct flight controller
-- Choose the Development version that you'd like to flash (RC's are there too)
-- Proceed as for basic flashing, above.
+- включите Expert Mode
+- включите «Show release candidates»
+- выберите `Development` в новом списке
+- нажмите auto-detect, чтобы выбрать правильный полётный контроллер
+- выберите Development-версию, которую хотите прошить (RC там тоже есть)
+- действуйте как при базовой прошивке, описанной выше.
 
-## Other 'Expert Mode' options
+## Другие параметры «Expert Mode» {#other-expert-mode-options}
 
-| Setting            | Meaning                                                                                                             |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------ |
-| No Reboot sequence | Use this if your board is already in DFU mode                                                                       |
-| Flash on connect   | (Hazardous) Immediately flashes the next board you plug in, without checking it's type or offering to make a backup |
-| Full chip erase    | Default is ON, and for good reason. See notes below                                                                 |
-| Manual Baud Rate   | Default is good, but sometimes slower is more reliable                                                              |
+| Настройка          | Значение                                                                                                         |
+| :----------------- | :--------------------------------------------------------------------------------------------------------------- |
+| No Reboot sequence | Используйте, если плата уже находится в режиме DFU                                                               |
+| Flash on connect   | (Опасно) Сразу прошивает следующую подключённую плату, не проверяя её тип и не предлагая сделать резервную копию |
+| Full chip erase    | По умолчанию включено, и не зря. См. примечания ниже                                                             |
+| Manual Baud Rate   | Значение по умолчанию подходит, но иногда меньшая скорость надёжнее                                              |
 
 :::note
 
-`Full chip erase` completely wipes the NVRAM, deleting all your saved configuration data, and replaces it with new default values and the new data structure for the new firmware.<br/><br/>
+`Full chip erase` полностью стирает NVRAM, удаляя все сохранённые данные конфигурации, и заменяет их новыми значениями по умолчанию и новой структурой данных для новой прошивки.<br/><br/>
 
-`Full chip erase` should only be disabled when you are 100% certain that the configuration data structure has not changed since the last flash, otherwise incorrect configuration values may be retrieved by the new firmware, with potentially disastrous results.
+Отключать `Full chip erase` стоит только если вы на 100 % уверены, что структура данных конфигурации не изменилась с момента последней прошивки. Иначе новая прошивка может прочитать неверные значения конфигурации, что может привести к катастрофическим последствиям.
 
 :::
 
-## Build Configuration
+## Конфигурация сборки {#build-configuration}
 
-In the Build Configuration section, the user selects the hardware support code that will be included in their firmware build.
+В разделе Build Configuration пользователь выбирает код поддержки оборудования, который будет включён в сборку прошивки.
 
-There are four basic configuration groupings:
+Есть четыре основные группы настроек:
 
-### Radio Protocol
+### Протокол аппаратуры {#radio-protocol}
 
-Select the receiver protocol used. The most common are:
+Выберите используемый протокол приёмника. Самые распространённые:
 
-| Protocol | Receiver                    |
-| :------- | :-------------------------- |
-| CRSF     | TBS Crossfire or ExpressLRS |
-| GHST     | Immersion RC Ghost          |
-| SBUS     | FrSky or Futaba             |
+| Протокол | Приёмник                     |
+| :------- | :--------------------------- |
+| CRSF     | TBS Crossfire или ExpressLRS |
+| GHST     | Immersion RC Ghost           |
+| SBUS     | FrSky или Futaba             |
 
 :::note
 
-EXPRESSLRS SPI receivers use the CRSF protocol and the main version number must match (eg an ELRS SPI receiver in Betaflight 4.4 and 4.5 will only work with ELRS 3.x in the Transmitter).<br/><br/>
+SPI-приёмники EXPRESSLRS используют протокол CRSF, и основной номер версии должен совпадать (например, SPI-приёмник ELRS в Betaflight 4.4 и 4.5 будет работать только с ELRS 3.x на аппаратуре).<br/><br/>
 
-FrSky SPI receivers use SBUS or FPORT protocol depending on the receiver firmware used.<br/><br/>
+SPI-приёмники FrSky используют протокол SBUS или FPORT в зависимости от прошивки приёмника.<br/><br/>
 
-SPI configuration details are resolved via software (part of the configuration data). Some of the required information may be included in the flash via the board definition file.
+Детали конфигурации SPI задаются программно (часть данных конфигурации). Некоторая нужная информация может попадать в прошивку через файл описания платы.
 
 :::
 
-### Telemetry Protocol
+### Протокол телеметрии {#telemetry-protocol}
 
-Select the telemetry protocol you need.
-For CRSF, ELRS, FPORT or GHST protocols, this is included by default to simplify configuration.
+Выберите нужный протокол телеметрии.
+Для протоколов CRSF, ELRS, FPORT и GHST он включается по умолчанию, чтобы упростить настройку.
 
-### Other Options
+### Другие параметры {#other-options}
 
-These are custom functions or features that you can add to the firmware. The [Build Options](/docs/wiki/guides/current/Build-Options#other-options) page gives a description of each option.
+Это пользовательские функции или возможности, которые можно добавить в прошивку. Описание каждого параметра есть на странице [Build Options](/docs/wiki/guides/current/Build-Options#other-options).
 
-### Motor Protocol
+### Протокол моторов {#motor-protocol}
 
-Select the Motor control (ESC) protocol to use. DShot is default.
+Выберите протокол управления моторами (ESC). По умолчанию используется DShot.
 
-### Custom Defines
+### Пользовательские define-определения {#custom-defines}
 
-This field is only available in expert mode, and is intended for development and testing.
+Это поле доступно только в экспертном режиме и предназначено для разработки и тестирования.
 
-It allows the user to enter the coded 'name' for a 'hardware define', forcing that code to be included in the build. More than one define can be included, separated by spaces.
+Оно позволяет ввести кодовое «имя» аппаратного define, заставляя включить этот код в сборку. Можно указать несколько определений, разделяя их пробелами.
 
-For example, the local build options `-DUSE_RANGEFINDER -DUSE_ACCGYRO_LSM6DSO` can be included as Custom Defines when making a cloud build with `RANGEFINDER ACCGYRO_LSM6DSO`.
+Например, локальные параметры сборки `-DUSE_RANGEFINDER -DUSE_ACCGYRO_LSM6DSO` можно включить как Custom Defines при облачной сборке с `RANGEFINDER ACCGYRO_LSM6DSO`.
 
-The [Build Options](/docs/wiki/guides/current/Build-Options#manual-build-options) page gives the manual build options that you can type in this field.
+На странице [Build Options](/docs/wiki/guides/current/Build-Options#manual-build-options) перечислены параметры ручной сборки, которые можно ввести в это поле.
 
-### Select Pull Request or Commit
+### Выбор пул-реквеста или коммита {#select-pull-request-or-commit}
 
-This field is only available in expert mode, and is intended for development and testing of yet to be merged code that is in 'Pull Request' status. This happens when a developer has proposed a change to the code base, and has put it up for testing.
+Это поле доступно только в экспертном режиме и предназначено для разработки и тестирования ещё не слитого кода в статусе «Pull Request». Так бывает, когда разработчик предложил изменение кодовой базы и выставил его на тестирование.
 
-It defaults to the latest commit (master), meaning the most recent commit of the selected firmware branch. The dropdown includes some recent commits if you want to go back a bit.
+По умолчанию выбирается последний коммит (master), то есть самый свежий коммит выбранной ветки прошивки. В списке есть несколько недавних коммитов, если нужно откатиться немного назад.
 
-Each GitHub pull request has a unique ID. The user can include a specific, yet to be merged, `Pull Request`, over the top of master, by typing the number of the pull request, preceded by the `#` character. For example, to include Pull Request #13605, just enter `#13605` in the Custom Defines field.
+У каждого пул-реквеста на GitHub есть уникальный ID. Пользователь может включить конкретный ещё не слитый `Pull Request` поверх master, введя номер пул-реквеста после символа `#`. Например, чтобы включить пул-реквест #13605, введите `#13605` в поле Custom Defines.
 
-It is also possible to make a build from any previous point in time by entering the sha of the commit.
+Также можно собрать прошивку из любой прошлой точки во времени, введя sha коммита.
 
-## Troubleshooting
+## Устранение неполадок {#troubleshooting}
 
 :::tip
 
-- Use a good quality data cable, not a power cable.
-- USB hubs or OTG cables are sometimes needed with recent computers and in other cases they can cause issues.
-- Try disconnecting all cables from your PC first, try rebooting, other ports, upgrade system drivers. Remove other USB connections.
-- Try DFU mode (use boot button on FC while plugging in, use <b>Activate Boot Loader / DFU</b> button in setup tab or use <b>bl</b> command in CLI.)
-- Sometimes peripherals on the flight controller such as receivers or GPS devices can hijack port communication, preventing entering DFU mode. These may require de-soldering.
-- Linux needs configuration to allow flashing.
-- MacOS or Windows do not need any drivers.
-- If it still doesn't work try IRC Driver Fix or Zadig on Windows platform.
+- Используйте качественный кабель для передачи данных, а не кабель только для питания.
+- С новыми компьютерами иногда нужны USB-хабы или OTG-кабели, а в других случаях они, наоборот, создают проблемы.
+- Попробуйте сначала отключить все кабели от ПК, перезагрузиться, использовать другие порты, обновить системные драйверы. Уберите другие USB-подключения.
+- Попробуйте режим DFU (зажмите кнопку загрузки на FC при подключении, используйте кнопку <b>Activate Boot Loader / DFU</b> на вкладке setup или команду <b>bl</b> в CLI.)
+- Иногда периферия на полётном контроллере, например приёмники или устройства GPS, перехватывает связь с портом и не даёт войти в режим DFU. Возможно, их придётся отпаять.
+- В Linux нужна настройка, разрешающая прошивку.
+- В MacOS или Windows драйверы не нужны.
+- Если ничего не помогло, попробуйте IRC Driver Fix или Zadig на Windows.
 
 :::
 
 :::info
 
-If your board, or a pad or peripheral on it, does not work as advertised after flashing, contact the board's manufacturer. They support their hardware whatever its status, and maintain its config and documentation unless the board is Legacy. [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support) explains where to go with other problems.
+Если после прошивки ваша плата либо её пад или периферия не работают как заявлено, обратитесь к производителю платы. Он поддерживает своё оборудование независимо от статуса, а также ведёт её конфигурацию и документацию, если плата не относится к Legacy. [Поддержка оборудования и получение помощи](/docs/wiki/getting-started/hardware-support) объясняет, куда обращаться с другими проблемами.
 
-If you have found an error in a board's config, such as a wrong pin or a missing sensor, you can also create an issue in the [Betaflight config repo](https://github.com/betaflight/config/issues). Issues there are for config errors, not for help with a board or a build.
+Если вы нашли ошибку в конфигурации платы, например неверный пин или отсутствующий датчик, можно создать issue в [репозитории конфигураций Betaflight](https://github.com/betaflight/config/issues). Issues там предназначены для ошибок конфигурации, а не для помощи с платой или сборкой.
 
-To collect the information the manufacturer or config maintainer needs:
+Чтобы собрать информацию, нужную производителю или мейнтейнеру конфигурации:
 
-1. Flash your board with the <b>Core Only</b> switch enabled.
-2. Go to the CLI tab and click the <b>Submit Support Data</b> button.
-3. Include the generated support <b>ID</b> in your issue or your message to the manufacturer.
+1. Прошейте плату с включённым переключателем <b>Core Only</b>.
+2. Перейдите на вкладку CLI и нажмите кнопку <b>Submit Support Data</b>.
+3. Укажите сгенерированный <b>ID</b> поддержки в issue или в сообщении производителю.
 
 :::
 
-## Checking the Build
+## Проверка сборки {#checking-the-build}
 
-The `Show Log` link will open the build log and show the defines being applied to the build, the code build outcome, and the file size details.
+Ссылка `Show Log` открывает лог сборки: в нём видны применяемые определения, результат сборки кода и сведения о размере файла.
 
-The log file includes a full string for use when flashing the same build locally is provided, both for Docker and Make.
+В лог-файл включается полная строка для локальной прошивки той же сборки — как для Docker, так и для Make.
 
-At any time after flashing, the log can be re-loaded using the `log` button at the lower right side of the app's `Setup` page. A summary of the included build options can be displayed using the nearby `Options` button.
+В любой момент после прошивки лог можно загрузить снова кнопкой `log` в правом нижнем углу страницы `Setup` приложения. Краткую сводку включённых параметров сборки показывает расположенная рядом кнопка `Options`.
 
-### Local Flashing
+### Локальная прошивка {#local-flashing}
 
-If you have a local build environment and can make hex files, or you just have a hex file to flash, it can be flashed directly.
+Если у вас есть локальное окружение сборки и вы умеете собирать hex-файлы либо у вас просто есть hex-файл для прошивки, его можно прошить напрямую.
 
-For 4.4 and 4.5, the hex file must be custom-built or pre-built with all the hardware options already included. There is no need to choose a board in the drop-down, or set any options, because all the required defaults and options exists in the custom hex file. Note that the configuration file only contains the default configuration values; the user will have to check and update the settings before flying.
+Для 4.4 и 4.5 hex-файл должен быть собран пользовательски или заранее — со всеми уже включёнными аппаратными параметрами. Выбирать плату в списке и задавать параметры не нужно: все необходимые значения по умолчанию и параметры уже есть в пользовательском hex-файле. Обратите внимание, что файл конфигурации содержит только значения по умолчанию; пользователю придётся проверить и обновить настройки перед полётом.
 
-Hovering your mouse over 'Loaded Online Firmware' in the Flashing Tab, before actually flashing the code, allows downloading the firmware hex file to your computer for local flashing later on, if needed.
+Если навести мышь на «Loaded Online Firmware» на вкладке Flashing до фактической прошивки, можно скачать hex-файл прошивки на компьютер для локальной прошивки позже, если понадобится.
 
-Previously an MPU-specific hex file was used, and the user had to ensure that the board was selected, so that the board-specific hardware details would be flashed after the hex.
+Раньше использовался hex-файл для конкретного MPU, и пользователь должен был убедиться, что выбрана плата, чтобы после hex прошились аппаратные детали конкретной платы.
 
-To flash local development firmware with optional custom configuration use the <b>Load Firmware local</b> button to load board configuration or click `Auto-detect` or when in `DFU` mode select a board manually.
+Чтобы прошить локальную development-прошивку с дополнительной пользовательской конфигурацией, используйте кнопку <b>Load Firmware local</b>, чтобы загрузить конфигурацию платы, либо нажмите `Auto-detect`, либо в режиме `DFU` выберите плату вручную.
 
 :::note
 
-If, when flashing older MCU-generic firmware, and if you have a local configuration file, load it first, then use the same button again to load the local hex file.
+При прошивке старой универсальной прошивки для MCU, если у вас есть локальный файл конфигурации, сначала загрузите его, а затем той же кнопкой загрузите локальный hex-файл.
 
 :::

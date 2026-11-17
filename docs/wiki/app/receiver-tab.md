@@ -5,93 +5,93 @@ sidebar_position: 8
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Receiver Tab
+# Вкладка Receiver {#receiver-tab}
 
-A receiver is a device that (as its name suggests) receives data from a transmitter, usually your
-radio controller. The receiver tab is used to configure the FC such that it can read the receiver data.
-The receiver tab is divided into two sections: the receiver output preview and the receiver configuration.
+Приёмник — устройство, которое (как следует из названия) принимает данные от передатчика, обычно от
+аппаратуры управления. Вкладка Receiver используется, чтобы настроить FC на чтение данных приёмника.
+Она состоит из двух разделов: предпросмотр выходов приёмника и настройка приёмника.
 
-![Receiver Tab](/img/betaflight_configurator_receiver_tab.png)
+![Вкладка Receiver](/img/betaflight_configurator_receiver_tab.png)
 
-## Output Preview
+## Предпросмотр выходов {#output-preview}
 
-The receiver output preview shows the current state of the receiver channels, both in channel value and graph forms, and how those affect the drone movement.
+Предпросмотр выходов приёмника показывает текущее состояние каналов — в виде значений и графиков — и то, как они влияют на движение дрона.
 
-## Receiver Configuration
+## Настройка приёмника {#receiver-configuration}
 
-Used to configure all of the settings that are specific to your receiver
+Здесь настраиваются все параметры, относящиеся к вашему приёмнику
 
-### Receiver
+### Приёмник {#receiver}
 
-Select the communication protocol used by your receiver. The options are:
+Выберите протокол связи, который использует приёмник. Варианты:
 
-- **PPM/CPPM** - Legacy protocol, unlikely to be used in modern setups
-- **Serial-based** - Most modern receivers communicate over serial, using different protocols like CRSF or SBUS
-- **PWM** - Legacy protocol, unlikely to be used in modern setups
-- **MSP** - An advanced option, using the MSP protocol to communicate with the receiver
-- **SPI** - Used for most integrated receivers, like ExpressLRS on tinywhoop AIO boards
+- **PPM/CPPM** — устаревший протокол, в современных сборках почти не используется
+- **Serial-based** — большинство современных приёмников общаются по последовательному интерфейсу, используя разные протоколы, например CRSF или SBUS
+- **PWM** — устаревший протокол, в современных сборках почти не используется
+- **MSP** — продвинутый вариант: связь с приёмником по протоколу MSP
+- **SPI** — используется для большинства встроенных приёмников, например ExpressLRS на платах AIO для tinywhoop
 
 :::caution
 
-Selecting the incorrect protocol will lead to no signal being detected, or the signal being interpreted incorrectly. You have to pick the correct one for your receiver
+При выборе неверного протокола сигнал не будет обнаружен или будет истолкован неправильно. Для своего приёмника нужно выбирать правильный вариант
 
 :::
 
-### Telemetry
+### Телеметрия {#telemetry}
 
-Toggle the telemetry output on or off. Also required for VTX control from ELRS receivers
+Включение и выключение вывода телеметрии. Также требуется для управления VTX с приёмников ELRS
 
-### RSSI
+### RSSI {#rssi}
 
-Mostly a legacy option, used to configure a separate analogue 0-3.3V RSSI input. Most modern receivers communicate
-RSSI (along with other telemetry data) over the same serial connection as the control data.
+В основном устаревший параметр: настраивает отдельный аналоговый вход RSSI 0–3,3 В. Большинство современных приёмников передают
+RSSI (вместе с другими данными телеметрии) по тому же последовательному соединению, что и данные управления.
 
-Do not enable this option with a modern receiver
+Не включайте этот параметр с современным приёмником
 
-### Channel Map
+### Карта каналов {#channel-map}
 
-Different receivers output the four main control channels:
+Разные приёмники выдают четыре основных канала управления:
 
-- **Aileron** - Roll (left/right)
-- **Elevator** - Pitch (forward/backward)
-- **Throttle** - Throttle (up/down)
-- **Rudder** - Yaw (left/right)
+- **Aileron** — крен (влево/вправо)
+- **Elevator** — тангаж (вперёд/назад)
+- **Throttle** — газ (вверх/вниз)
+- **Rudder** — рыскание (влево/вправо)
 
 :::caution
 
-If your radio input does not match up to what you see in the preview, you need to change the channel map.
-There are also preset options for some of the more common systems:
+Если реакция на стики не совпадает с тем, что видно в предпросмотре, нужно изменить карту каналов.
+Для некоторых распространённых систем есть готовые варианты:
 
-- **FrSky/Futaba/Hitec** - FrSky, Futaba, and Hitec receivers output the channels in the same order as the
-  Betaflight default (AETR1234)
-- **Spektrum/Graupned/JR** - Spektrum receivers output the channels in a different order than the Betaflight default
+- **FrSky/Futaba/Hitec** — приёмники FrSky, Futaba и Hitec выдают каналы в том же порядке, что и
+  Betaflight по умолчанию (AETR1234)
+- **Spektrum/Graupned/JR** — приёмники Spektrum выдают каналы в другом порядке, чем Betaflight по умолчанию
   (TAER1234)
 
 :::
 
-### RSSI Channel
+### Канал RSSI {#rssi-channel}
 
-Some older receivers only had RSSI output on a single channel. If you have an older receiver, you can set
-which channel is used to read the RSSI value. This is usually AUX 4 or 12.
-Leave this setting disabled if you have a modern receiver such one using the CRSF or GHST protocols
+Некоторые старые приёмники передавали RSSI только по одному каналу. Если у вас старый приёмник, можно указать,
+по какому каналу читать значение RSSI. Обычно это AUX 4 или 12.
+Оставьте этот параметр отключённым, если у вас современный приёмник, например работающий по протоколам CRSF или GHST
 
-One use case for this setting on modern equipment is to view LQ on DJI FPV goggles, which do not include a native LQ
-field. In this case you can set this channel to the channel used for LQ - AUX11 on ELRS. A better solution is to
-enable the `osd_craftname_msgs` CLI option or install WTFOS on your DJI FPV system for a full customisable OSD
+Один из случаев использования этого параметра на современном оборудовании — просмотр LQ в очках DJI FPV, где нет собственного поля
+LQ. В этом случае канал можно указать тем же, что используется для LQ, — AUX11 на ELRS. Лучшее решение —
+включить параметр CLI `osd_craftname_msgs` или установить WTFOS на систему DJI FPV для полностью настраиваемого OSD
 
-### "Stick" Settings
+### Настройки «стиков» {#stick-settings}
 
-Minimum/Center/Maximum values for the four main control channels. These are used to set the range of the
-stick values, usually for safety and calibration purposes
+Минимальные, центральные и максимальные значения для четырёх основных каналов управления. Они задают диапазон
+значений стиков, обычно в целях безопасности и калибровки
 
-### Deadband Settings
+### Настройки мёртвой зоны {#deadband-settings}
 
-Deadband is the range of stick movement that is ignored. Some radios/receivers may have a small amount of
-jitter, and this setting can be used to ignore that. You also have options to set it specifically for Yaw
-and 3d mode throttle
+Мёртвая зона — это диапазон движений стика, которые игнорируются. У некоторых аппаратур и приёмников бывает небольшая
+дрожь, и этот параметр позволяет её игнорировать. Также можно задать мёртвую зону отдельно для рыскания
+и газа в режиме 3D
 
-### RC Smoothing
+### Сглаживание RC {#rc-smoothing}
 
-Toggle the RC smoothing filter on or off
+Включение и выключение фильтра сглаживания RC
 
-For more information about RSSI and receiver configuration, see the [RSSI guide](/docs/wiki/guides/current/Rssi) and the [Rx guide](/docs/wiki/guides/current/Rx).
+Подробнее о RSSI и настройке приёмника см. в [руководстве по RSSI](/docs/wiki/guides/current/Rssi) и [руководстве по Rx](/docs/wiki/guides/current/Rx).

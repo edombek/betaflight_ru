@@ -2,18 +2,18 @@
 sidebar_position: 6
 ---
 
-# Presets Tab
+# Вкладка Presets {#presets-tab}
 
-Presets offer an easy way to configure your settings. They are short snippets of CLI commands that can be
-applied to your configuration. Everything from tune presets to product-specific settings. You can also create your own presets and share them with the community.
+Пресеты — простой способ настройки: это короткие фрагменты команд CLI, которые можно
+применить к своей конфигурации. Среди них есть пресеты настройки и параметры для конкретных продуктов. Можно также создавать собственные пресеты и делиться ими с сообществом.
 
-![Presets tab](/img/betaflight_configurator_presets_tab.png)
+![Вкладка Presets](/img/betaflight_configurator_presets_tab.png)
 
-## Search Filters
+## Фильтры поиска {#search-filters}
 
-Narrow down your search by using the search filters. You can filter by:
+Сузьте поиск с помощью фильтров. Фильтровать можно по:
 
-- **Category** - Select from multiple common categories for a wide range of presets. Categories include:
+- **Category** — выбор из нескольких распространённых категорий для широкого набора пресетов. Категории:
   - **FILTERS**
   - **LEDS**
   - **MODES**
@@ -23,42 +23,41 @@ Narrow down your search by using the search filters. You can filter by:
   - **RC_LINK**
   - **TUNE**
   - **VTX**
-- **Keywords** - Enter keywords to search for in the preset name and description, allows for a more specific search
-- **Author** - Select from a list of authors to filter presets by
-- **Firmware** - Select from a list of firmware versions to filter presets by
-- **Status** - Select from various statuses to filter presets by
-  - **OFFICIAL** - Presets that are made and/or officially supported by the Betaflight team. Usually more
-    advanced and/or specific to a particular setting
-  - **COMMUNITY** - Presets that are made by other users in the community. Often for specific products
-    (like VTX tables) and pilot rates
-  - **EXPERIMENTAL** - Presets that are in development and in the process of being tested
+- **Keywords** — ключевые слова для поиска по названию и описанию пресета; позволяет искать точнее
+- **Author** — фильтр по списку авторов
+- **Firmware** — фильтр по списку версий прошивки
+- **Status** — фильтр по статусам
+  - **OFFICIAL** — пресеты, созданные и/или официально поддерживаемые командой Betaflight. Обычно более
+    продвинутые и/или относящиеся к конкретной настройке
+  - **COMMUNITY** — пресеты, созданные другими участниками сообщества. Часто для конкретных продуктов
+    (например, таблиц VTX) и рейтов пилотов
+  - **EXPERIMENTAL** — пресеты в разработке, которые проходят тестирование
 
-## Preset Preview
+## Предпросмотр пресета {#preset-preview}
 
-View the basic info for a preset in the results, and a detailed description of the preset along with its
-options when opened
+В результатах показывается основная информация о пресете, а при открытии — подробное описание пресета и его
+параметры
 
-### Result Preview
+### Предпросмотр результата {#result-preview}
 
-Shows basic information about the preset, including the name, description, author, firmware version, and status.
+Показывает основную информацию о пресете: название, описание, автора, версию прошивки и статус.
 
-![Preset preview](/img/betaflight_configurator_preset_1.png)
+![Предпросмотр пресета](/img/betaflight_configurator_preset_1.png)
 
-### Preset Details
+### Сведения о пресете {#preset-details}
 
-Shows the same info as the result preview, along with detailed information about the preset:
+Показывает ту же информацию, что и предпросмотр результата, а также подробности о пресете:
 
-- **Options** - A list of options that can be configured for the preset to change its behavior (for example
-  to pick motor KV for a tune preset, or link options for receiver presets)
-- **Description** - A detailed description of the preset and its options, including any warnings or
-  recommendations
-- **Discussion** - A link to the Pull Request for the preset, where you can see and contribute to the
-  discussion about the preset
-- **View online** - A link to the preset file, where you can view the preset's code
-- **View CLI** - View the CLI commands that will be applied when the preset is selected
-- **Close** - Close the preset details
-- **Apply** - Apply the preset to your configuration
+- **Options** — список параметров, которые можно настроить, чтобы изменить поведение пресета (например,
+  выбрать KV моторов для пресета настройки или параметры привязки для пресетов приёмника)
+- **Description** — подробное описание пресета и его параметров, включая предупреждения и
+  рекомендации
+- **Discussion** — ссылка на пул-реквест пресета, где можно посмотреть обсуждение и поучаствовать в нём
+- **View online** — ссылка на файл пресета, где можно посмотреть его код
+- **View CLI** — команды CLI, которые будут применены при выборе пресета
+- **Close** — закрыть сведения о пресете
+- **Apply** — применить пресет к конфигурации
 
-![Preset preview](/img/betaflight_configurator_preset_2.png)
+![Предпросмотр пресета](/img/betaflight_configurator_preset_2.png)
 
-For more information about community presets and how to create your own, see the [Community Presets guide](/docs/wiki/guides/current/Community-Presets).
+Подробнее о пресетах сообщества и о том, как создать собственный, см. в [руководстве по пресетам сообщества](/docs/wiki/guides/current/Community-Presets).

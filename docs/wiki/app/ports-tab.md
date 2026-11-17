@@ -2,58 +2,59 @@
 sidebar_position: 2
 ---
 
-# Ports Tab
+# Вкладка Ports {#ports-tab}
 
-You will have multiple different devices and peripherals connected to your flight controller UART ports,
-like a GPS, VTX control, or even a wireless adapter. This is where you tell the flight controller how to
-read, and what to do with the data it receives from these ports
+К UART-портам полётного контроллера подключено множество разных устройств и периферии:
+GPS, управление VTX и даже беспроводной адаптер. Здесь указывается, как полётный контроллер должен
+читать данные с этих портов и что с ними делать
 
-![Ports tab](/img/betaflight_configurator_ports_tab.png)
+![Вкладка Ports](/img/betaflight_configurator_ports_tab.png)
 
-## Identifier
+## Идентификатор {#identifier}
 
-The label of the port. Usually `UART[x]`, `SOFTSERIAL`, or `USB`. The UART number responds to the RX-TX
-pairs on the FC
+Метка порта. Обычно `UART[x]`, `SOFTSERIAL` или `USB`. Номер UART соответствует парам RX-TX
+на FC
 
-## Configuration/MSP
+## Configuration/MSP {#configurationmsp}
 
-As the name suggests, usually only used for lower-level communication using the MSP (MultiWii Serial Protocol)
-for configuration done by external devices, or to allow a more direct way of control. You can also set a specific
-baud rate
+Как следует из названия, обычно используется только для низкоуровневой связи по MSP (MultiWii Serial Protocol)
+при настройке внешними устройствами или для более прямого способа управления. Здесь же можно задать
+конкретную скорость передачи (baud rate)
 
 :::caution
 
-This is not to be used as a "toggle" for the current UART when setting it (for example) for Serial RX. It's
-a relatively common mistake to make, and then cause your config to not save to prevent unwanted behavior
-when conflicting options are set
+Не стоит использовать этот параметр как «переключатель» текущего UART, когда он настраивается, например, под Serial RX.
+Это довольно распространённая ошибка, из-за которой конфигурация не сохраняется: так прошивка предотвращает нежелательное
+поведение при конфликтующих параметрах
 
 :::
 
-## Serial RX
+## Serial RX {#serial-rx}
 
-Used to set the UART to receive serial data from a receiver. This is the most common use of a UART port.
-If you toggle this on, you likely do not need to touch any other options for this port
+Используется, чтобы UART принимал последовательные данные от приёмника. Это самое частое применение UART-порта.
+Если включить этот параметр, скорее всего, другие настройки порта трогать не придётся
 
-## Telemetry Output
+## Telemetry Output {#telemetry-output}
 
-Used for older radio systems that would require telemetry data to be sent back to the receiver over a UART
-separate from the one used for control. You may also need to set the baud rate for your device. This is
-not used for most modern radio systems like ELRS. Modern receivers use 2-way communication with the FC by
-default which allows for telemetry to be sent over the same port used for Serial Rx link.
+Используется для старых систем аппаратуры, которым требовалась передача телеметрии обратно в приёмник по UART,
+отдельному от того, что используется для управления. Также может потребоваться задать скорость передачи для устройства. Для большинства
+современных систем, например ELRS, это не нужно. Современные приёмники по умолчанию используют двустороннюю связь с FC,
+поэтому телеметрия передаётся по тому же порту, что и канал Serial Rx.
 
-Ensure that you have toggled Telemetry output to On in the Receiver tab to make the FC send telemetry to the
-Receiver
+Убедитесь, что во вкладке Receiver параметр Telemetry output включён, иначе FC не будет отправлять телеметрию
+в приёмник
 
-## Sensor Input
+## Sensor Input {#sensor-input}
 
-When you want the port to receive data from a sensor. This is used for things like BLHeli_32 ESC telemetry,
-or GPS. To get GPS working, you may need to manually assign a baud rate as well
+Используется, когда порт должен принимать данные от датчика. Применяется, например, для телеметрии ESC BLHeli_32
+или GPS. Чтобы GPS заработал, может потребоваться вручную задать скорость передачи
 
-## Peripherals
+## Периферия {#peripherals}
 
-Multiple options to allow the FC to control peripherals like VTXs, cameras, external OSDs, or even digital VTXs
-along with MSP. Similar to `Telemetry Output` and `Sensor Input`, you may need to set a baud rate for your
-device although common devices like SmartAudio, Tramp and MSP VTXs should work well with the default baud rates
+Несколько вариантов, позволяющих FC управлять периферией: VTX, камерами, внешними OSD и даже цифровыми VTX
+вместе с MSP. Как и в случае с `Telemetry Output` и `Sensor Input`, может потребоваться задать скорость передачи для
+устройства, хотя распространённые устройства вроде SmartAudio, Tramp и MSP VTX должны нормально работать с
+настройками по умолчанию
 
-For more information about serial port configuration, see the [Serial guide](/docs/wiki/guides/current/Serial).
-For using software-emulated serial ports, see the [SoftSerial guide](/docs/wiki/guides/current/SoftSerial).
+Подробнее о настройке последовательных портов см. в [руководстве по Serial](/docs/wiki/guides/current/Serial).
+Об использовании программно эмулируемых последовательных портов см. в [руководстве по SoftSerial](/docs/wiki/guides/current/SoftSerial).

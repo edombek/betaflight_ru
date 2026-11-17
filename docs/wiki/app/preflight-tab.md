@@ -1,254 +1,254 @@
-# Pre-Flight Environment Tab
+# Вкладка Pre-Flight Environment {#pre-flight-environment-tab}
 
-The Pre-Flight Environment tab provides real-time environmental data to help you make informed go/no-go decisions before flying your drone. It is available **without connecting a flight controller** — just open the Betaflight Configurator and click "Pre-Flight" in the sidebar.
+Вкладка Pre-Flight Environment показывает данные об окружающей среде в реальном времени и помогает принять взвешенное решение, лететь или нет. Она доступна **без подключения полётного контроллера** — просто откройте Betaflight Configurator и нажмите «Pre-Flight» на боковой панели.
 
-All data is sourced from free, open-source APIs. No API keys or accounts are required.
-
----
-
-## Setting Your Location
-
-Before any data can load, you need to set your flight location using one of two methods:
-
-**Browser Geolocation** — Click **"Use My Location"** and allow the browser to access your position. This uses your device's GPS or network location.
-
-**Manual Entry** — Type latitude and longitude values into the input fields and click **Apply**. Coordinates must be in decimal degrees (e.g. `51.9225` and `4.4792` for Rotterdam, Netherlands).
-
-Once a location is set, all environmental data loads automatically.
-
-### Saved Locations
-
-You can save up to **5 flight locations** for quick access:
-
-1. Set a location (via geolocation or manual entry) and wait for data to load
-2. Click the **Save** button (bookmark icon, or **+** if you already have saved locations)
-3. Enter a name for the location (max 20 characters) and confirm
-
-Your saved locations appear in a dropdown. **Selecting a saved location automatically loads it** — coordinates are applied and all data is fetched immediately. Use the trash icon to delete a saved location.
-
-Saved locations are stored in your browser's local storage and persist across sessions.
+Все данные берутся из бесплатных API с открытым исходным кодом. Ключи API и аккаунты не нужны.
 
 ---
 
-## Launch Status
+## Указание местоположения {#setting-your-location}
 
-A prominent banner at the top shows an overall flight recommendation:
+Прежде чем загрузятся данные, нужно задать место полёта одним из двух способов:
 
-| Status               | Meaning                                                     |
-| -------------------- | ----------------------------------------------------------- |
-| **GO** (green)       | All conditions are favorable for flight                     |
-| **CAUTION** (yellow) | Some conditions are marginal — review details before flying |
-| **WARNING** (orange) | Significant concerns — fly with extra caution or postpone   |
-| **NO-GO** (red)      | Conditions are unsafe for flight                            |
+**Геолокация браузера** — нажмите **«Use My Location»** и разрешите браузеру доступ к вашему положению. Используется GPS устройства или сетевое местоположение.
 
-The status is computed from wind speed, visibility, precipitation, and solar activity. It updates when you click **Refresh**.
+**Ручной ввод** — введите значения широты и долготы в поля и нажмите **Apply**. Координаты должны быть в десятичных градусах (например, `51.9225` и `4.4792` для Роттердама, Нидерланды).
 
-### Individual Checks
+После указания местоположения все данные об окружающей среде загружаются автоматически.
 
-Below the banner, a breakdown shows each check with its own status icon:
+### Сохранённые места {#saved-locations}
 
-| Check             | Source     | What It Evaluates                    |
-| ----------------- | ---------- | ------------------------------------ |
-| **Wind**          | Open-Meteo | Wind speed and gusts at ground level |
-| **Visibility**    | Open-Meteo | Horizontal visibility distance       |
-| **Precipitation** | Open-Meteo | Current rain, snow, or drizzle       |
-| **Solar**         | NOAA SWPC  | Kp index / geomagnetic disturbance   |
+Можно сохранить до **5 мест полёта** для быстрого доступа:
 
-Each check displays a colored icon — green check (good), yellow/orange exclamation (caution/warning), or red cross (danger) — so you can quickly see which specific condition is driving the overall status.
+1. Задайте местоположение (геолокацией или вручную) и дождитесь загрузки данных
+2. Нажмите кнопку **Save** (значок закладки или **+**, если сохранённые места уже есть)
+3. Введите название места (не более 20 символов) и подтвердите
+
+Сохранённые места появляются в выпадающем списке. **При выборе сохранённого места оно загружается автоматически** — координаты применяются, и все данные сразу запрашиваются. Чтобы удалить сохранённое место, используйте значок корзины.
+
+Сохранённые места хранятся в локальном хранилище браузера и сохраняются между сеансами.
 
 ---
 
-## Current Weather
+## Статус для полёта {#launch-status}
 
-Displays real-time weather conditions at your location:
+Крупный баннер вверху показывает общую рекомендацию:
 
-| Field             | What It Means for Flying                                                                                                                |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **Wind Speed**    | Ground-level wind. Values above 11 m/s are strong; above 14 m/s is dangerous for most drones                                            |
-| **Wind Gusts**    | Peak wind speeds — sudden gusts can cause loss of control                                                                               |
-| **Visibility**    | How far you can see. Below 1 km is poor; VLOS (Visual Line of Sight) rules typically require clear visibility                           |
-| **Precipitation** | Rain, snow, or drizzle. Any precipitation increases risk to electronics and optics                                                      |
-| **Dew Point**     | Temperature at which condensation forms. When the air temperature is close to the dew point (within 2-4°C), expect fog and lens fogging |
-| **Cloud Cover**   | Percentage of sky covered by clouds                                                                                                     |
-| **Feels Like**    | Apparent temperature accounting for wind chill and humidity — relevant for pilot comfort and equipment handling                         |
-| **Humidity**      | Relative humidity — high values combined with temperature drops can cause condensation                                                  |
-| **Pressure**      | Atmospheric pressure in hPa — rapid changes may indicate incoming weather fronts                                                        |
-| **Battery Risk**  | LiPo temperature assessment. Below 10°C: reduced capacity; below 0°C: risk of damage. Above 40°C: risk of swelling                      |
-| **Fog Risk**      | Fog probability based on dew point spread, humidity, and wind speed. Calm, humid conditions near the dew point indicate high fog risk   |
+| Статус                  | Значение                                                                  |
+| ----------------------- | ------------------------------------------------------------------------- |
+| **GO** (зелёный)        | Все условия благоприятны для полёта                                       |
+| **CAUTION** (жёлтый)    | Некоторые условия на грани — изучите подробности перед полётом            |
+| **WARNING** (оранжевый) | Серьёзные опасения — летите с повышенной осторожностью или отложите полёт |
+| **NO-GO** (красный)     | Условия небезопасны для полёта                                            |
 
-Color-coded values: **green** = good, **yellow** = moderate, **orange** = warning, **red** = dangerous.
+Статус вычисляется по скорости ветра, видимости, осадкам и солнечной активности. Он обновляется при нажатии **Refresh**.
 
-Data source: [Open-Meteo](https://open-meteo.com/) (free, open-source, no API key required).
+### Отдельные проверки {#individual-checks}
+
+Под баннером показана расшифровка каждой проверки со своим значком статуса:
+
+| Проверка          | Источник   | Что оценивает                       |
+| ----------------- | ---------- | ----------------------------------- |
+| **Wind**          | Open-Meteo | Скорость ветра и порывы у земли     |
+| **Visibility**    | Open-Meteo | Горизонтальная дальность видимости  |
+| **Precipitation** | Open-Meteo | Текущий дождь, снег или морось      |
+| **Solar**         | NOAA SWPC  | Kp-индекс / геомагнитное возмущение |
+
+Каждая проверка показывает цветной значок — зелёная галочка (хорошо), жёлтый или оранжевый восклицательный знак (внимание или предупреждение) либо красный крест (опасно), — чтобы сразу было видно, какое условие определяет общий статус.
 
 ---
 
-## Flight Window
+## Текущая погода {#current-weather}
 
-Shows time-based conditions for planning your session:
+Показывает погодные условия в вашем местоположении в реальном времени:
 
-| Field                   | Description                                                                                                                                                                       |
+| Поле              | Что это значит для полёта                                                                                                                                |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wind Speed**    | Ветер у земли. Значения выше 11 м/с — сильный; выше 14 м/с опасен для большинства дронов                                                                 |
+| **Wind Gusts**    | Пиковые скорости ветра — внезапные порывы могут привести к потере управления                                                                             |
+| **Visibility**    | Насколько далеко видно. Меньше 1 км — плохо; правила VLOS (полёта в пределах видимости) обычно требуют хорошей видимости                                 |
+| **Precipitation** | Дождь, снег или морось. Любые осадки повышают риск для электроники и оптики                                                                              |
+| **Dew Point**     | Температура, при которой образуется конденсат. Когда температура воздуха близка к точке росы (в пределах 2–4 °C), ждите тумана и запотевания объектива   |
+| **Cloud Cover**   | Процент неба, закрытого облаками                                                                                                                         |
+| **Feels Like**    | Ощущаемая температура с учётом ветра и влажности — важна для комфорта пилота и работы с оборудованием                                                    |
+| **Humidity**      | Относительная влажность — высокие значения вместе с падением температуры могут вызвать конденсат                                                         |
+| **Pressure**      | Атмосферное давление в гПа — резкие изменения могут указывать на приближение фронтов                                                                     |
+| **Battery Risk**  | Оценка температуры LiPo. Ниже 10 °C — снижение ёмкости; ниже 0 °C — риск повреждения. Выше 40 °C — риск вспухания                                        |
+| **Fog Risk**      | Вероятность тумана по разнице точки росы и температуры, влажности и скорости ветра. Тихие влажные условия вблизи точки росы означают высокий риск тумана |
+
+Цветовые обозначения: **зелёный** — хорошо, **жёлтый** — умеренно, **оранжевый** — предупреждение, **красный** — опасно.
+
+Источник данных: [Open-Meteo](https://open-meteo.com/) (бесплатно, открытый исходный код, ключ API не нужен).
+
+---
+
+## Окно для полёта {#flight-window}
+
+Показывает условия, зависящие от времени, для планирования сессии:
+
+| Поле                    | Описание                                                                                                                                                                          |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sunrise / Sunset**    | Legal flight in most countries is restricted to daylight hours. These times help you plan                                                                                         |
-| **Legal Flight Window** | Civil twilight window (30 minutes before sunrise to 30 minutes after sunset). Green when you are currently within the window, red when outside. Note: regulations vary by country |
-| **Daylight Duration**   | Total hours and minutes of daylight available                                                                                                                                     |
-| **UV Index**            | Solar UV intensity. High UV (6+) can make screens hard to read outdoors                                                                                                           |
-| **Temperature Range**   | Daily minimum and maximum temperature — extreme cold affects LiPo battery performance                                                                                             |
-| **Currently**           | Whether it is currently daytime or nighttime at the location                                                                                                                      |
+| **Sunrise / Sunset**    | В большинстве стран законный полёт разрешён только в светлое время суток. Эти значения помогают планировать                                                                       |
+| **Legal Flight Window** | Окно гражданских сумерек (30 минут до восхода и 30 минут после заката). Зелёное, когда вы сейчас внутри окна, красное — когда снаружи. Примечание: правила различаются по странам |
+| **Daylight Duration**   | Общая продолжительность светового дня в часах и минутах                                                                                                                           |
+| **UV Index**            | Интенсивность солнечного УФ-излучения. Высокий УФ-индекс (6+) затрудняет чтение экранов на улице                                                                                  |
+| **Temperature Range**   | Дневной минимум и максимум температуры — сильный холод влияет на работу LiPo                                                                                                      |
+| **Currently**           | Сейчас в этом месте день или ночь                                                                                                                                                 |
 
-Data source: [Open-Meteo](https://open-meteo.com/) daily forecast parameters.
-
----
-
-## Wind at Altitude Forecast
-
-A 12-hour hourly table showing wind conditions at three altitudes above ground level (AGL):
-
-| Column     | Description                                                                                         |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| **10m**    | Ground-level wind (what you feel on the ground)                                                     |
-| **80m**    | Mid-altitude wind — relevant for most FPV and commercial flights                                    |
-| **120m**   | High-altitude wind — important for long-range flights (120m is the legal ceiling in many countries) |
-| **Gusts**  | Peak gust speed at ground level                                                                     |
-| **Rain %** | Probability of precipitation for that hour                                                          |
-
-Wind speeds are in **meters per second (m/s)**. As a rule of thumb:
-
-- Below 5 m/s: Calm conditions, ideal for flying
-- 5-8 m/s: Light wind, suitable for most drones
-- 8-11 m/s: Moderate — smaller drones may struggle
-- 11-14 m/s: Strong — only fly heavy/powerful aircraft
-- Above 14 m/s: Dangerous for most UAVs
-
-A 2-day forecast window is fetched to guarantee at least 12 hours of future data regardless of the time of day.
-
-Data source: [Open-Meteo](https://open-meteo.com/) hourly forecast at multiple pressure levels.
+Источник данных: параметры дневного прогноза [Open-Meteo](https://open-meteo.com/).
 
 ---
 
-## 5-Day Forecast
+## Прогноз ветра на высоте {#wind-at-altitude-forecast}
 
-A compact daily overview to help plan flight sessions ahead. Shows weather conditions, temperature range, wind, gusts, and precipitation probability for the next 5 days.
+Почасовой прогноз на 12 часов по ветру на трёх высотах над уровнем земли (AGL):
 
-| Column      | Description                                                  |
-| ----------- | ------------------------------------------------------------ |
-| **Day**     | Weekday and date                                             |
-| **Weather** | Weather condition with icon (clear, cloudy, rain, snow, etc) |
-| **Temp**    | Daily temperature range (min / max °C)                       |
-| **Wind**    | Maximum wind speed for the day (m/s)                         |
-| **Gusts**   | Maximum gust speed for the day (m/s)                         |
-| **Rain %**  | Maximum precipitation probability for the day                |
+| Столбец    | Описание                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| **10m**    | Ветер у земли (то, что вы чувствуете на земле)                                                   |
+| **80m**    | Ветер на средней высоте — важен для большинства FPV- и коммерческих полётов                      |
+| **120m**   | Ветер на большой высоте — важен для дальних полётов (120 м — законный потолок во многих странах) |
+| **Gusts**  | Пиковая скорость порывов у земли                                                                 |
+| **Rain %** | Вероятность осадков в этот час                                                                   |
 
-Rows are color-coded by overall flyability:
+Скорость ветра указана в **метрах в секунду (м/с)**. Примерные ориентиры:
 
-- **No highlight**: Good conditions for flying
-- **Light yellow**: Moderate — wind 8-11 m/s or rain chance above 30%
-- **Light orange**: Warning — wind 11-14 m/s or rain chance above 50%
-- **Light red**: Dangerous — wind above 14 m/s or rain chance above 80%
+- До 5 м/с: тихо, идеально для полёта
+- 5–8 м/с: лёгкий ветер, подходит для большинства дронов
+- 8–11 м/с: умеренный — маленьким дронам может быть тяжело
+- 11–14 м/с: сильный — летать только тяжёлым или мощным аппаратам
+- Выше 14 м/с: опасно для большинства БПЛА
 
-Data source: [Open-Meteo](https://open-meteo.com/) daily forecast parameters.
+Запрашивается двухдневное окно прогноза, чтобы гарантировать хотя бы 12 часов будущих данных независимо от времени суток.
 
----
-
-## Solar Activity
-
-Solar and geomagnetic activity directly affects GPS accuracy. The sun's activity disturbs Earth's ionosphere, which GPS signals pass through.
-
-### Kp Index
-
-The **Planetary K-index (Kp)** measures geomagnetic disturbance on a 0-9 scale:
-
-| Kp Value | Level             | Effect on GPS                                             |
-| -------- | ----------------- | --------------------------------------------------------- |
-| 0-2      | Low (green)       | Minimal impact — GPS Rescue reliable                      |
-| 3-4      | Moderate (yellow) | Slight degradation possible                               |
-| 5        | Elevated (orange) | GPS accuracy may be noticeably reduced                    |
-| 6-9      | Storm (red)       | Significant GPS interference — GPS Rescue NOT recommended |
-
-### NOAA Storm Scales
-
-Three scales from 0 (none) to 5 (extreme):
-
-- **G (Geomagnetic Storm)** — affects GPS accuracy and compass reliability
-- **S (Solar Radiation)** — affects satellite electronics
-- **R (Radio Blackout)** — affects HF radio propagation
-
-Data source: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/) (free, public JSON feeds).
+Источник данных: почасовой прогноз [Open-Meteo](https://open-meteo.com/) на нескольких уровнях давления.
 
 ---
 
-## GNSS / GPS Status
+## Прогноз на 5 дней {#5-day-forecast}
 
-### Elevation
+Компактный дневной обзор для планирования будущих полётов. Показывает погодные условия, диапазон температур, ветер, порывы и вероятность осадков на следующие 5 дней.
 
-Ground elevation at your location in meters above mean sea level (AMSL), fetched from the Open-Meteo Elevation API. Useful for calculating your absolute altitude ceiling (e.g., 120m AGL from 450m AMSL = 570m AMSL).
+| Столбец     | Описание                                                         |
+| ----------- | ---------------------------------------------------------------- |
+| **Day**     | День недели и дата                                               |
+| **Weather** | Погодные условия со значком (ясно, облачно, дождь, снег и т. д.) |
+| **Temp**    | Дневной диапазон температур (мин. / макс. °C)                    |
+| **Wind**    | Максимальная скорость ветра за день (м/с)                        |
+| **Gusts**   | Максимальная скорость порывов за день (м/с)                      |
+| **Rain %**  | Максимальная вероятность осадков за день                         |
 
-### Density Altitude
+Строки раскрашены по общей пригодности для полёта:
 
-Density altitude indicates how "thin" the air feels to propellers, calculated from elevation, pressure, and temperature. Higher density altitude means less lift and higher power consumption. Included in the launch status checks.
+- **Без подсветки**: хорошие условия для полёта
+- **Светло-жёлтый**: умеренно — ветер 8–11 м/с или вероятность дождя выше 30 %
+- **Светло-оранжевый**: предупреждение — ветер 11–14 м/с или вероятность дождя выше 50 %
+- **Светло-красный**: опасно — ветер выше 14 м/с или вероятность дождя выше 80 %
 
-| Density Altitude | Status   | Impact                         |
-| ---------------- | -------- | ------------------------------ |
-| < 1000m          | Good     | Normal performance             |
-| 1000–2000m       | Moderate | Slightly reduced lift          |
-| 2000–3000m       | Warning  | Noticeably reduced performance |
-| > 3000m          | Danger   | Significant lift reduction     |
-
-### Ionospheric Impact
-
-Shows a plain-language assessment of how current solar conditions affect GPS performance.
-
-### GPS Rescue Reliability
-
-Indicates whether Betaflight's GPS Rescue feature can be relied upon given current geomagnetic conditions. At Kp > 5, GPS Rescue may experience degraded position accuracy, leading to unreliable return-to-home behavior.
-
-### Magnetic Declination
-
-The angle between true north and magnetic north at your location, calculated using the **World Magnetic Model (WMM)**. This is the value you should set in Betaflight's compass configuration if using a magnetometer.
-
-### Magnetic Inclination
-
-The dip angle of Earth's magnetic field. Near the magnetic poles, high inclination angles can cause compass issues.
-
-### GNSS Planning Tool
-
-Link to [gnssplanning.com](https://www.gnssplanning.com/) for detailed satellite visibility predictions at your location and time.
-
-Magnetic data: Calculated client-side using the [geomagnetism](https://github.com/naturalatlas/geomagnetism) library (NOAA WMM model, no API call needed).
+Источник данных: параметры дневного прогноза [Open-Meteo](https://open-meteo.com/).
 
 ---
 
-## Airspace & No-Fly Zones
+## Солнечная активность {#solar-activity}
 
-Direct links to external airspace information services, pre-filled with your location where supported:
+Солнечная и геомагнитная активность напрямую влияет на точность GPS. Активность Солнца возмущает ионосферу Земли, через которую проходят сигналы GPS.
 
-| Link                         | Coverage                | Description                                                                                       |
-| ---------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
-| **Drone Safety Map**         | Global (155+ countries) | Free map by Altitude Angel showing airspace restrictions, ground hazards, and controlled zones    |
-| **SkyVector Airspace Chart** | Global                  | Aeronautical VFR/IFR sectional charts showing controlled airspace, airports, and restricted areas |
-| **FAA NOTAMs (US)**          | United States           | Official FAA Notice to Airmen search — check for temporary flight restrictions (TFRs)             |
-| **EUROCONTROL NOTAMs (EU)**  | Europe                  | Official European NOTAM database for temporary airspace restrictions                              |
+### Kp-индекс {#kp-index}
 
-**Important:** Always check your local aviation authority's rules before flying. Drone regulations vary significantly by country and region.
+**Планетарный K-индекс (Kp)** измеряет геомагнитное возмущение по шкале от 0 до 9:
 
----
+| Значение Kp | Уровень                | Влияние на GPS                                        |
+| ----------- | ---------------------- | ----------------------------------------------------- |
+| 0–2         | Низкий (зелёный)       | Минимальное — GPS Rescue надёжен                      |
+| 3–4         | Умеренный (жёлтый)     | Возможно небольшое ухудшение                          |
+| 5           | Повышенный (оранжевый) | Точность GPS может заметно снизиться                  |
+| 6–9         | Буря (красный)         | Значительные помехи GPS — GPS Rescue НЕ рекомендуется |
 
-## Location Map
+### Шкалы бурь NOAA {#noaa-storm-scales}
 
-An interactive map showing your selected flight location with a position marker. Controls:
+Три шкалы от 0 (нет) до 5 (экстремально):
 
-| Button        | Action                                 |
-| ------------- | -------------------------------------- |
-| **S**         | Satellite imagery layer                |
-| **H**         | Hybrid (satellite + road labels) layer |
-| **R**         | Road/street map layer                  |
-| **+** / **−** | Zoom in / zoom out                     |
-| **⛶**         | Toggle fullscreen map view             |
+- **G (геомагнитная буря)** — влияет на точность GPS и надёжность компаса
+- **S (солнечная радиация)** — влияет на электронику спутников
+- **R (радиозатемнение)** — влияет на распространение КВ-радиоволн
+
+Источник данных: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/) (бесплатные публичные JSON-ленты).
 
 ---
 
-## Data Attribution
+## Состояние GNSS / GPS {#gnss--gps-status}
 
-- Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
-- Elevation data: [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api)
-- Solar data: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/)
-- Magnetic model: World Magnetic Model (WMM) via [geomagnetism](https://github.com/naturalatlas/geomagnetism)
+### Высота над уровнем моря {#elevation}
+
+Высота земли в вашем местоположении в метрах над средним уровнем моря (AMSL), полученная через Open-Meteo Elevation API. Полезна для расчёта абсолютного потолка высоты (например, 120 м AGL от 450 м AMSL = 570 м AMSL).
+
+### Плотностная высота {#density-altitude}
+
+Плотностная высота показывает, насколько «разреженным» воздух кажется пропеллерам; рассчитывается по высоте, давлению и температуре. Чем выше плотностная высота, тем меньше подъёмная сила и выше энергопотребление. Учитывается в проверках статуса для полёта.
+
+| Плотностная высота | Статус         | Влияние                              |
+| ------------------ | -------------- | ------------------------------------ |
+| &lt; 1000 м        | Хорошо         | Обычная производительность           |
+| 1000–2000 м        | Умеренно       | Немного сниженная подъёмная сила     |
+| 2000–3000 м        | Предупреждение | Заметно сниженная производительность |
+| > 3000 м           | Опасно         | Значительное снижение подъёмной силы |
+
+### Влияние ионосферы {#ionospheric-impact}
+
+Показывает простым языком, как текущие солнечные условия влияют на работу GPS.
+
+### Надёжность GPS Rescue {#gps-rescue-reliability}
+
+Показывает, можно ли полагаться на функцию GPS Rescue в Betaflight при текущих геомагнитных условиях. При Kp > 5 точность определения позиции GPS Rescue может ухудшиться, и возврат домой станет ненадёжным.
+
+### Магнитное склонение {#magnetic-declination}
+
+Угол между истинным и магнитным севером в вашем местоположении, рассчитанный по **World Magnetic Model (WMM)**. Это значение стоит задать в настройках компаса Betaflight при использовании магнитометра.
+
+### Магнитное наклонение {#magnetic-inclination}
+
+Угол наклонения магнитного поля Земли. Вблизи магнитных полюсов большие углы наклонения могут вызывать проблемы с компасом.
+
+### Инструмент планирования GNSS {#gnss-planning-tool}
+
+Ссылка на [gnssplanning.com](https://www.gnssplanning.com/) для подробных прогнозов видимости спутников в вашем месте и в заданное время.
+
+Магнитные данные рассчитываются на стороне клиента библиотекой [geomagnetism](https://github.com/naturalatlas/geomagnetism) (модель NOAA WMM, вызов API не нужен).
+
+---
+
+## Воздушное пространство и запретные зоны {#airspace--no-fly-zones}
+
+Прямые ссылки на внешние сервисы информации о воздушном пространстве, заранее заполненные вашим местоположением, где это поддерживается:
+
+| Ссылка                       | Покрытие              | Описание                                                                                                                |
+| ---------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Drone Safety Map**         | Весь мир (155+ стран) | Бесплатная карта Altitude Angel с ограничениями воздушного пространства, наземными опасностями и контролируемыми зонами |
+| **SkyVector Airspace Chart** | Весь мир              | Аэронавигационные карты VFR/IFR с контролируемым воздушным пространством, аэропортами и запретными зонами               |
+| **FAA NOTAMs (US)**          | США                   | Официальный поиск Notice to Airmen от FAA — проверка временных ограничений полётов (TFR)                                |
+| **EUROCONTROL NOTAMs (EU)**  | Европа                | Официальная европейская база NOTAM о временных ограничениях воздушного пространства                                     |
+
+**Важно:** всегда проверяйте правила местного авиационного ведомства перед полётом. Правила для дронов сильно различаются по странам и регионам.
+
+---
+
+## Карта местоположения {#location-map}
+
+Интерактивная карта с выбранным местом полёта и маркером позиции. Управление:
+
+| Кнопка        | Действие                                 |
+| ------------- | ---------------------------------------- |
+| **S**         | Слой спутниковых снимков                 |
+| **H**         | Гибридный слой (спутник + подписи дорог) |
+| **R**         | Слой дорожной карты                      |
+| **+** / **−** | Приблизить / отдалить                    |
+| **⛶**         | Полноэкранный режим карты                |
+
+---
+
+## Атрибуция данных {#data-attribution}
+
+- Погодные данные: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
+- Данные о высоте: [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api)
+- Данные о солнечной активности: [NOAA Space Weather Prediction Center](https://www.swpc.noaa.gov/)
+- Магнитная модель: World Magnetic Model (WMM) через [geomagnetism](https://github.com/naturalatlas/geomagnetism)

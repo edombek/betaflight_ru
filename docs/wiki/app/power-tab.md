@@ -2,21 +2,21 @@
 sidebar_position: 4
 ---
 
-# Power & Battery Tab
+# Вкладка Power & Battery {#power--battery-tab}
 
-Set up all your power and battery related settings. Set the voltage and current sensor sources and
-calibration so that the FC can read the values and warn you accordingly. You can also check the current
-power measurements
+Здесь настраиваются все параметры питания и аккумулятора. Укажите источники измерения напряжения и тока и
+откалибруйте их, чтобы FC правильно считывал значения и предупреждал вас. Здесь же можно посмотреть текущие
+измерения питания
 
-![Power & Battery tab](/img/betaflight_configurator_power_battery_tab.png)
+![Вкладка Power & Battery](/img/betaflight_configurator_power_battery_tab.png)
 
-## Battery
+## Аккумулятор {#battery}
 
-### Battery Profile
+### Профиль аккумулятора {#battery-profile}
 
-Starting from Betaflight 2026.6, multiple battery profiles are supported (up to 3).
+Начиная с Betaflight 2026.6 поддерживается несколько профилей аккумулятора (до 3).
 
-They store the following settings:
+В них хранятся следующие настройки:
 
 - Battery Profile Name
 - Minimum Cell Voltage
@@ -27,81 +27,81 @@ They store the following settings:
 - Force Battery Cell Count
 - Current Battery Alert Percent
 
-### Voltage Meter Source
+### Источник измерения напряжения {#voltage-meter-source}
 
-Select the source for the voltage measurements
+Выбор источника измерения напряжения
 
-- **None** - No voltage measurements will be available
-- **ESC Sensor** - Use the ESC telemetry to get the voltage measurements
-- **Onboard ADC** - Use the ADC on the flight controller to get the voltage measurements
+- **None** — измерения напряжения недоступны
+- **ESC Sensor** — использовать телеметрию ESC для измерения напряжения
+- **Onboard ADC** — использовать АЦП полётного контроллера для измерения напряжения
 
-### Current Meter Source
+### Источник измерения тока {#current-meter-source}
 
-Select the source for the current measurements
+Выбор источника измерения тока
 
-- **None** - No current measurements will be available
-- **ESC Sensor** - Use the ESC telemetry to get the current measurements
-- **MSP Sensor/OSD Slave** - Use an external device connected via MSP (such as an OSD module or ESC telemetry aggregator) to provide current measurements
-- **Onboard ADC** - Use the ADC on the flight controller to get the current measurements
+- **None** — измерения тока недоступны
+- **ESC Sensor** — использовать телеметрию ESC для измерения тока
+- **MSP Sensor/OSD Slave** — использовать внешнее устройство, подключённое по MSP (например, модуль OSD или агрегатор телеметрии ESC), для измерения тока
+- **Onboard ADC** — использовать АЦП полётного контроллера для измерения тока
 
-### Min/Max/Warning Cell Voltage
+### Мин./макс./предупреждающее напряжение банки {#minmaxwarning-cell-voltage}
 
-- **Minimum Cell Voltage** - The voltage that is considered critically low, and will trigger the corresponding warnings
-- **Maximum Cell Voltage** - The voltage of a fully charged Cell
-- **Warning Cell Voltage** - The voltage that is considered low, and will trigger the corresponding warnings
+- **Minimum Cell Voltage** — напряжение, которое считается критически низким и вызывает соответствующие предупреждения
+- **Maximum Cell Voltage** — напряжение полностью заряженной банки
+- **Warning Cell Voltage** — напряжение, которое считается низким и вызывает соответствующие предупреждения
 
 :::danger
 
-The warning voltage should be set to a value where you can still land safely, usually 3.6-3.5V.
+Предупреждающее напряжение стоит выбирать таким, при котором ещё можно безопасно сесть, обычно 3,6–3,5 В.
 
-The minimum voltage should be set to a value where damage is imminent, usually 3.3V.
+Минимальное напряжение стоит выбирать на уровне, когда повреждение уже близко, обычно 3,3 В.
 <br></br>
-If you fly a battery to less than 3.3V, it will start to be damaged and will not be able to hold a charge anymore, and can even be dangerous
+Если разрядить аккумулятор ниже 3,3 В, он начнёт повреждаться, перестанет держать заряд, а это может быть даже опасно
 
 :::
 
-### Capacity
+### Ёмкость {#capacity}
 
-The capacity of the battery in mAh. This is used to calculate the remaining battery capacity in percent.
+Ёмкость аккумулятора в мА·ч. Используется для расчёта оставшейся ёмкости в процентах.
 
-## Voltage Meter
+## Измеритель напряжения {#voltage-meter}
 
-Settings for the voltage meter to measure the battery voltage correctly
+Настройки измерителя напряжения для правильного измерения напряжения аккумулятора
 
-### Scale
+### Масштаб {#scale}
 
-The scale of the voltage meter. This is used to calculate the correct voltage from the ADC value. If the battery
-voltage is not displayed correctly, you can adjust this value up/down to fix it
+Масштаб измерителя напряжения. Используется для расчёта правильного напряжения по значению АЦП. Если напряжение
+аккумулятора отображается неверно, значение можно увеличить или уменьшить, чтобы это исправить
 
-### Divider / Multiplier Value
+### Делитель / множитель {#divider--multiplier-value}
 
-This defines how the value read by the ICs ADC converts into a voltage value that makes sense to the pilot.
-In easy terms this sets how the ratio difference between the two voltage divider resistors are used in the voltage calculation formula.
+Определяет, как значение, считанное АЦП микросхемы, преобразуется в понятное пилоту значение напряжения.
+Проще говоря, задаёт, как соотношение двух резисторов делителя напряжения используется в формуле расчёта напряжения.
 
-Example:  
-Scale: 110 = 10:1 voltage divider (10k:1k ohm resistors)  
-Divider: 10 = sets the direct resistor to resistor ratio  
-Multiplier: 1 = this is to fine-tune the outcome of the calculation, a value of 1 is "no correction"
+Пример:
+Scale: 110 = делитель напряжения 10:1 (резисторы 10k:1k)  
+Divider: 10 = задаёт прямое соотношение резисторов  
+Multiplier: 1 = точная подстройка результата расчёта; значение 1 означает «без коррекции»
 
-## Amperage Meter
+## Измеритель тока {#amperage-meter}
 
-Settings for the amperage meter to measure the current draw correctly, using this formula:
+Настройки измерителя тока для правильного измерения потребляемого тока по формуле:
 
 $$
 \text{Current[A] = } \frac{\text{ADC[mV]} \cdot 10}{\text{amperage\_meter\_scale}} + \frac{\text{amperage\_meter\_offset}}{1000}
 $$
 
-### Scale
+### Масштаб {#scale-1}
 
-The scale of the amperage meter. Used in the calculation to get the correct current draw from the ADC value
+Масштаб измерителя тока. Используется при расчёте правильного потребляемого тока по значению АЦП
 
-### Offset
+### Смещение {#offset}
 
-The offset of the amperage meter, rarely needed
+Смещение измерителя тока, нужно редко
 
-## Power State
+## Состояние питания {#power-state}
 
-- **Connected** - Yes/No, if Yes, also shows cell count
-- **Voltage** - Voltage of the battery
-- **mAh Used** - Capacity used in mAh
-- **Amperage** - Current draw
+- **Connected** — да/нет; если да, также показывается количество банок
+- **Voltage** — напряжение аккумулятора
+- **mAh Used** — израсходованная ёмкость в мА·ч
+- **Amperage** — потребляемый ток

@@ -2,201 +2,194 @@
 sidebar_position: 7
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import Admonition from '@theme/Admonition'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Admonition from '@theme/Admonition';
 
-# PID Tuning Tab
+# Вкладка PID Tuning {#pid-tuning-tab}
 
-Configure the PID controller settings, Filter settings, as well as the rates.
+Настройка параметров ПИД-регулятора, фильтров и рейтов.
 
-Betaflight has a profiles system that allows you to save multiple configurations for different scenarios.
-On the top left of the PID Tuning tab, it is possible to select the profile to be edited.
+В Betaflight есть система профилей, позволяющая сохранять несколько конфигураций для разных задач.
+В левом верхнем углу вкладки PID Tuning можно выбрать профиль для редактирования.
 
-- **Profile:** 4 profiles that can be configured for PID & Filter settings.
-- **Rate Profile:** 4 profiles that can be configured for Rate settings.
+- **Profile:** 4 профиля для настроек ПИД и фильтров.
+- **Rate Profile:** 4 профиля для настроек рейтов.
 
-On the top right of the configurator, the following options are available:
+В правом верхнем углу конфигуратора доступны следующие действия:
 
-- **Copy profile**: Make a duplicate of the current profile to another profile.
-- **Copy rateprofile**: Make a duplicate of the current rate profile to another rate profile.
-- **Reset this Profile**: Reset the current profile to default values.
-- **Show all PIDs**: Show PID values for the Magnetometer.
+- **Copy profile**: скопировать текущий профиль в другой профиль.
+- **Copy rateprofile**: скопировать текущий профиль рейтов в другой профиль рейтов.
+- **Reset this Profile**: сбросить текущий профиль к значениям по умолчанию.
+- **Show all PIDs**: показать значения ПИД для магнитометра.
 
 <Tabs>
-  <TabItem value="pids" label="PID Profile Settings" default>
-    ## PID Profile Settings
+  <TabItem value="pids" label="Настройки профиля ПИД" default>
+    ## Настройки профиля ПИД
+    Настройка параметров ПИД-регулятора для аппарата. Подробное объяснение есть [здесь](/docs/wiki/guides/current/PID-Tuning-Guide).
 
-    Tune the PID controller settings for the craft. Detailed explanation can be found [here](/docs/wiki/guides/current/PID-Tuning-Guide).
+    ![Настройки профиля ПИД](/img/betaflight_configurator_pid_profile_settings.png)
 
-    ![PID Profile Settings](/img/betaflight_configurator_pid_profile_settings.png)
+    - **PID profile name:** имя профиля ПИД, по которому можно понять, для каких условий он настроен.
 
-    - **PID profile name:** PID profile name which can describe what conditions this profile was tuned to.
-
-    Betaflight allows to tune PIDs using simplified tuning. The sliders can be used to adjust the PID value indirectly.
-    When the `Mode` is set to `OFF`, the sliders are disabled, and the user can input the PID values directly.
+    Betaflight позволяет настраивать ПИД упрощённо. Слайдеры косвенно меняют значения ПИД.
+    Когда `Mode` установлен в `OFF`, слайдеры отключены, и пользователь может вводить значения ПИД напрямую.
 
     ### Mode
-    - **OFF:** no sliders, enter values manually
-    - **RP:** sliders control Roll and Pitch only, enter Yaw values manually
-    - **RPY:** sliders control all PID values
+    - **OFF:** слайдеров нет, значения вводятся вручную
+    - **RP:** слайдеры управляют только креном и тангажом, значения рыскания вводятся вручную
+    - **RPY:** слайдеры управляют всеми значениями ПИД
 
     <Admonition type="warning">
-    Going from RP to RPY mode will overwrite Yaw settings with firmware settings.
+    Переход из режима RP в RPY перезапишет настройки рыскания настройками прошивки.
     </Admonition>
 
-    ### Sliders
-    Sliders to adjust the aircraft flight characteristics (PID gains).
-    | Name | Description |
+    ### Слайдеры
+    Слайдеры настройки лётных характеристик аппарата (усилений ПИД).
+    | Название | Описание |
     | ---- | ----------- |
-    | **Damping** *(D Gains)* |Damping (D gain): **Resists fast movement, minimises P oscillation.** Relatively high D-gain will dampen stick responsiveness and may make motors hot, but should help control fast oscillations and will improve prop-wash. Relatively low D-term gives quicker stick responsiveness, but will weaken prop-wash performance and reacting to external forces (wind). |
-    | **Tracking** *(P & I Gains)* | **Enhances the responsiveness of the aircraft, if too high may cause trilling or oscillation.** Increase the Tracking slider to sharpen the aircraft's response to your commands and also outside influences; avoiding the nose of the aircraft going off course in any condition. Lower 'Tracking' values will have lots of bobbles and will go off course on stick moves and in prop wash. High 'Tracking' may result in oscillation and fast bounceback (hard to see, but you canhear). Excessive Tracking may result in oscillations and hot motors. |
-    | **Stick Response** *(FF Gains)* | **Increases the responsiveness of the aircraft to faster stick movements.** Lower Stick Response will increase the latency of the aircraft movements to commands and may result in slow bounceback at the end of a flip or roll. Higher Stick Response will give snappier aircraft response to sharp stick moves. Too much Stick Response can cause overshoots at the end of a flip or roll. ***Note**: "I-term Relax" can reduce bounceback for low authority aircraft or if low Stick Response Gains are used.* |
-    | **Dynamic Damping** *(D Max)* | **Sets the maximum amount that D can be boosted to during fast movements.** Increases D max, the maximum amount that D can increase to during faster movements. For race aircraft, where the main Damping slider has been set low to minimize motor heat, moving this slider to the right will improve overshoot control for quick direction changes. For HD or cinematic aircraft, instability in forward flight is best addressed by moving the Damping slider (not the Dynamic Damping slider) to the right. Check for motor heat and listen for weird noises during quick inputs when moving this slider to the right. For freestyle aircraft, especially heavier builds, moving this slider to the right may help control overshoot in flips and rolls. ***Note**: Generally overshoot in flips and rolls is due to not enough 'i-Term Relax', or motor desyncs, or inadequate authority (a.k.a. Motor Saturation). If you find that moving the Damping Boost slider to the right doesn't improve flip or roll overshoot, put it back to the normal position, and seek out the reason for the overshoot or wobble.* |
-    | **Drift - Wobble** *(I Gains)* | **Fine adjustment of I.** Increases or decreases I. Higher I may improve tracking in spiral turns, orbits, or 0% throttle commands. Too much I, particularly with not enough P, may cause wobbles or bounceback after flips/rolls or on chopping the throttle to 0%. Generally you want the 'Drift – Wobble' slider to be as high as it can be to keep the aircraft tracking in spiral turns, orbits, ect... but not so high that you start to see wobbles on chopping the throttle to 0%. ***Note:** If you experience bounceback at any time that is easy to see, make sure that "I-term Relax" is enabled, and try lowering the iterm_relax_cutoff value.* |
-    | **Pitch Damping** *(Pitch:Roll D)* | **Increases the amount of damping on pitch relative to roll.** Increases Damping (D) on the Pitch axis ONLY, i.e, for Pitch relative to Roll. Helps control Pitch specific overshooting or bounce-back. Aircraft with 'heavier' moment of inertia on the Pitch axis generally need more Damping authority (since Pitch has more inertia and accumulates more momentum). Tune the master 'Damping' and/or 'Tracking' sliders first, until you get good Roll axis behavior. Then use the Pitch sliders (increase or decrease) to fine tune the Pitch axis without affecting Roll. |
-    | **Pitch Tracking** *(Pitch:Roll P, I & FF)* | **Increases stabilising strength on pitch relative to roll.** Increases the Tracking strength on the Pitch axis ONLY, by changing Pitch P and I values relative to Roll. Allows stronger tracking authority on the Pitch axis relative to Roll. Increase to stabilise pitch (nose) bobble with sharp pitch inputs or throttle chops. Also consider raising Anti-Gravity gains. Tune the master 'Damping' and/or 'Tracking' sliders first, until you get good Roll axis behaviour. Then use the Pitch sliders (increase or decrease) to fine tune the Pitch axis without affecting Roll. |
-    | **Master Multiplier** | **Increases all PID parameters equally.** Don't change this slider unless you run out of adjustment on the other sliders. Typically this is only needed for low authority or high moment of inertia (MoI) aircraft like X-Class or cinelifter builds. Too much master gain may cause trilling oscillations or hot motors. |
+    | **Damping** *(D Gains)* | Демпфирование (усиление D): **сопротивляется быстрым движениям, минимизирует колебания P.** Относительно высокое усиление D уменьшит отзывчивость на стики и может нагреть моторы, но должно помочь контролировать быстрые колебания и улучшить поведение в propwash. Относительно низкая D-составляющая даёт более быструю реакцию на стики, но ухудшает поведение в propwash и реакцию на внешние силы (ветер). |
+    | **Tracking** *(P & I Gains)* | **Повышает отзывчивость аппарата; при слишком высоком значении возможен дребезг или колебания.** Увеличение слайдера Tracking обостряет реакцию аппарата на команды и внешние воздействия и не даёт носу уходить с курса в любых условиях. Низкие значения Tracking дают много болтанки и уход с курса при движениях стиков и в propwash. Высокий Tracking может вызвать колебания и быстрый отскок (его трудно увидеть, но можно услышать). Чрезмерный Tracking может привести к колебаниям и перегреву моторов. |
+    | **Stick Response** *(FF Gains)* | **Повышает отзывчивость аппарата на быстрые движения стиков.** Низкий Stick Response увеличивает задержку реакции аппарата на команды и может дать медленный отскок в конце переворота или бочки. Высокий Stick Response делает реакцию на резкие движения стиков более резкой. Слишком высокий Stick Response может вызвать перерегулирование в конце переворота или бочки. ***Примечание**: «I-term Relax» может уменьшить отскок у аппаратов с малой управляемостью или при низких усилениях Stick Response.* |
+    | **Dynamic Damping** *(D Max)* | **Задаёт максимальное значение, до которого D может повышаться при быстрых движениях.** При увеличении D max растёт максимум, до которого D может вырасти при быстрых движениях. Для гоночных аппаратов, где основной слайдер Damping выставлен низко ради снижения нагрева моторов, сдвиг этого слайдера вправо улучшит контроль перерегулирования при быстрой смене направления. Для HD- и киносъёмочных аппаратов нестабильность в прямом полёте лучше устранять слайдером Damping (а не Dynamic Damping). При сдвиге этого слайдера вправо проверяйте нагрев моторов и слушайте посторонние звуки при резких вводах. Для фристайл-аппаратов, особенно тяжёлых сборок, сдвиг вправо может помочь контролировать перерегулирование в переворотах и бочках. ***Примечание**: обычно перерегулирование в переворотах и бочках связано с недостатком «i-Term Relax», рассинхронизацией моторов или недостаточной управляемостью (так называемым насыщением моторов). Если сдвиг слайдера Damping Boost вправо не улучшает перерегулирование в перевороте или бочке, верните его в обычное положение и ищите причину перерегулирования или болтанки.* |
+    | **Drift - Wobble** *(I Gains)* | **Точная настройка I.** Увеличивает или уменьшает I. Больший I может улучшить отслеживание в спиральных виражах, орбитах или при командах с нулевым газом. Слишком большой I, особенно при недостаточном P, может вызвать болтанку или отскок после переворотов и бочек либо при резком сбросе газа до 0 %. Обычно слайдер «Drift – Wobble» стоит держать как можно выше, чтобы аппарат отслеживал спиральные виражи, орбиты и т. п., но не настолько высоко, чтобы появлялась болтанка при сбросе газа до 0 %. ***Примечание:** если в какой-то момент появляется хорошо заметный отскок, убедитесь, что включён «I-term Relax», и попробуйте уменьшить значение iterm_relax_cutoff.* |
+    | **Pitch Damping** *(Pitch:Roll D)* | **Увеличивает демпфирование по тангажу относительно крена.** Увеличивает Damping (D) ТОЛЬКО по оси тангажа, то есть для тангажа относительно крена. Помогает контролировать перерегулирование или отскок именно по тангажу. Аппаратам с «более тяжёлым» моментом инерции по тангажу обычно нужно больше демпфирования (у тангажа больше инерции и накопленного импульса). Сначала настройте основные слайдеры «Damping» и/или «Tracking», пока поведение по крену не станет хорошим. Затем слайдерами Pitch (увеличение или уменьшение) точно подстройте тангаж, не влияя на крен. |
+    | **Pitch Tracking** *(Pitch:Roll P, I & FF)* | **Увеличивает стабилизирующую силу по тангажу относительно крена.** Увеличивает силу Tracking ТОЛЬКО по оси тангажа, меняя значения Pitch P и I относительно крена. Позволяет усилить отслеживание по тангажу относительно крена. Увеличивайте, чтобы убрать болтанку по тангажу (носу) при резких вводах тангажа или сбросе газа. Также стоит подумать о повышении усилений Anti-Gravity. Сначала настройте основные слайдеры «Damping» и/или «Tracking», пока поведение по крену не станет хорошим. Затем слайдерами Pitch (увеличение или уменьшение) точно подстройте тангаж, не влияя на крен. |
+    | **Master Multiplier** | **Равномерно увеличивает все параметры ПИД.** Не трогайте этот слайдер, если не исчерпали диапазон остальных слайдеров. Обычно он нужен только аппаратам с малой управляемостью или большим моментом инерции (MoI), например X-Class или cinelifter. Слишком большое общее усиление может вызвать дребезжащие колебания или перегрев моторов. |
 
-    ### PID Controller Settings
-
+    ### Настройки ПИД-регулятора
     #### Feed-Forward
-    | Name | Description |
+    | Название | Описание |
     | ---- | ----------- |
-    | **Jitter Reduction** | Reduces Feedforward when the sticks move slowly, regardless of their position. This allows smooth, jitter-free flight when making smooth slow arcs, yet provides full feedforward without any delay when the sticks are moved quickly. Transition is not required, and should be set to zero, when jitter reduction is active. |
-    | **Smoothness** | Feedforward smoothing is essential to attenuate noise in the feedforward trace. The smallest value that gives a smooth trace is best. |
-    | **Averaging** | Feedforward Averaging takes the average of the last 2 or 3 feedforward steps. This smooths the feedforward trace, but adds some delay. It is most effective when there is sequential up/down jitter in the signal, which is common with faster RC links. |
-    | **Boost** | Feedforward boost adds extra push in response to stick acceleration or deceleration. This minimises the gyro lag that is caused by motor acceleration delay, and reduces overshoot when the sticks decelerate by pulling back hard on the motors. |
-    | **Max Rate Limit** | Cuts feedforward as the sticks move towards maximum deflection, to minimise overshoot at the start of a flip or roll. Does nothing at the end of a flip or roll. Lower values make the attenuation start earlier. |
-    | **Transition** | Linearly reduces Feedforward when sticks are close to the centre. In 4.2 and earlier, transition can be used to provide smoother stick responses around centre stick position. In 4.3, transition is not recommended, as it has been 'replaced' by the jitter reduction function. A value of 0 disables transition. A value of 0.3 cuts feedforward to zero when sticks are at dead centre, but it increases to full normal when sticks are >30% out from centre. |
+    | **Jitter Reduction** | Уменьшает feedforward при медленном движении стиков независимо от их положения. Это позволяет летать плавно и без дрожи при плавных медленных дугах, но даёт полный feedforward без задержки при быстрых движениях стиков. Если включено уменьшение дрожи, переход (Transition) не нужен и должен быть равен нулю. |
+    | **Smoothness** | Сглаживание feedforward необходимо, чтобы ослабить шум в его трассе. Лучше всего подходит наименьшее значение, дающее плавную трассу. |
+    | **Averaging** | Усреднение feedforward берёт среднее двух-трёх последних шагов. Это сглаживает трассу feedforward, но добавляет задержку. Наиболее эффективно при последовательной дрожи вверх-вниз в сигнале, что часто бывает в быстрых радиолинках. |
+    | **Boost** | Boost feedforward добавляет дополнительный толчок в ответ на ускорение или замедление стиков. Это минимизирует запаздывание гироскопа из-за задержки раскрутки моторов и уменьшает перерегулирование, когда стики замедляются резким сбросом моторов. |
+    | **Max Rate Limit** | Срезает feedforward при приближении стиков к максимальному отклонению, чтобы уменьшить перерегулирование в начале переворота или бочки. В конце переворота или бочки не действует. Меньшие значения включают ослабление раньше. |
+    | **Transition** | Линейно уменьшает feedforward при стиках, близких к центру. В 4.2 и более ранних версиях переход использовался для более плавной реакции вокруг центрального положения стиков. В 4.3 переход не рекомендуется, так как его «заменило» уменьшение дрожи. Значение 0 отключает переход. Значение 0.3 уменьшает feedforward до нуля при стиках ровно в центре, но возвращает его к полному, когда стики отклонены от центра более чем на 30 %. |
 
-    #### Others
-    | Name | Description |
+    #### Прочее
+    | Название | Описание |
     | ---- | ----------- |
-    | **I Term Relax** | Suppresses I Term accumulation when fast movements occur, reducing bounce-back at the end of rolls, flips and other quick inputs. Setpoint mode responds to smoothed stick inputs and works best for responsive aircraft. Gyro mode can be useful for extremely laggy aircraft. Usually iTerm Relax should not be applied to yaw. |
-    | **Anti Gravity** | Boosts I (and, in 4.3, P) during and shortly after fast throttle changes, increasing attitude stability during throttle pumps. Higher gain values may improve stability on low authority machines or those with an offset centre of gravity. |
-    | **I Term Rotation** | Rotates the current I Term vector properly to other axes as the aircraft rotates when yawing continuously during rolls and when performing funnels and other tricks. Very appreciated by LOS acro pilots. |
-    | **Dynamic Damping - Gain** | Increases the sensitivity of the system that increases D when the aircraft turns quickly or is shaking in propwash. Higher Gain values bring D up more readily than lower values, lifting D towards D Max more quickly. Values of 40 or even 50 may work well for clean Freestyle builds. Lower values will not raise D towards DMax except in really fast moves, and may suit race setups better by minimising D lag. *WARNING: Either Gain, or Advance, must be set above about 20, or D will not increase as it should. Setting both to zero will lock D at the base value.* |
-    | **Dynamic Damping - Advance** | Adds sensitivity to the Gain factor when the sticks are moved quickly. Advance does not respond to gyro or propwash. It acts earlier than the Gain factor and is occasionally useful for low authority aircraft that tend to lag badly at the start of a move. Generally it is best left at zero. *WARNING: Either Advance, or Gain, must be set above about 20, or D will not increase as it should. Setting both to zero will lock D at the base value.* |
+    | **I Term Relax** | Подавляет накопление I-составляющей при быстрых движениях, уменьшая отскок в конце бочек, переворотов и других быстрых вводов. Режим Setpoint реагирует на сглаженные движения стиков и лучше всего подходит отзывчивым аппаратам. Режим Gyro может быть полезен крайне запаздывающим аппаратам. Обычно iTerm Relax не стоит применять к рысканию. |
+    | **Anti Gravity** | Повышает I (а в 4.3 — и P) во время и сразу после быстрых изменений газа, увеличивая стабильность ориентации при работе газом. Более высокие усиления могут улучшить стабильность аппаратов с малой управляемостью или смещённым центром тяжести. |
+    | **I Term Rotation** | Правильно поворачивает текущий вектор I-составляющей на другие оси при вращении аппарата во время непрерывного рыскания в бочках, при выполнении воронок и других фигур. Очень ценится пилотами LOS acro. |
+    | **Dynamic Damping - Gain** | Повышает чувствительность системы, которая увеличивает D при быстром развороте аппарата или тряске в propwash. Более высокий Gain поднимает D охотнее, чем низкий, быстрее приближая его к D Max. Для чистых фристайл-сборок хорошо могут подойти значения 40 и даже 50. Низкие значения не поднимают D к DMax, кроме совсем быстрых движений, и могут лучше подойти гоночным настройкам за счёт минимизации запаздывания D. *ВНИМАНИЕ: хотя бы Gain или Advance должен быть выше примерно 20, иначе D не будет расти как нужно. Если оба равны нулю, D останется на базовом значении.* |
+    | **Dynamic Damping - Advance** | Добавляет чувствительность к коэффициенту Gain при быстрых движениях стиков. Advance не реагирует на гироскоп или propwash. Он срабатывает раньше Gain и иногда полезен аппаратам с малой управляемостью, которые сильно запаздывают в начале движения. Обычно его лучше оставлять равным нулю. *ВНИМАНИЕ: хотя бы Advance или Gain должен быть выше примерно 20, иначе D не будет расти как нужно. Если оба равны нулю, D останется на базовом значении.* |
 
-    ### Throttle and Motor Settings
-    | Name | Description |
+    ### Настройки газа и моторов
+    | Название | Описание |
     | ---- | ----------- |
-    | **Throttle Boost** | Transiently boosts throttle with faster throttle inputs, providing a more immediate throttle response. |
-    | **Motor Output Limit** | Percentage reduction in per-motor drive signal. Reduces ESC current and motor heat when using higher cell count batteries on high KV motors. When using a 6S battery on a aircraft that with 4S motors, props and tuning, try 66%; when using a 4S battery on a aircraft intended for 3S, try 75%. Be sure that all of your components can support the voltage of the battery you are using. |
-    | **Dynamic Idle Value** [* 100 RPM] | Improves control at low rpm and reduces risk of motor desyncs. It improves PID authority, zero throttle stability, inverted hang time, and motor braking. The Dynamic Idle min rpm should be set to around 3000 - 3500 rpm. Visit [this wiki entry](/docs/wiki/guides/current/Dynamic-Idle) for more info. |
-    | **Vbat Sag Compensation** | Gives consistent throttle and PID performance over the usable battery voltage range by increasing motor output as battery voltage falls. The amount of compensation can be varied between 0 and 100%. Full compensation (100%) is recommended. Visit [this wiki entry](/docs/wiki/tuning/4-2-Tuning-Notes#dynamic-battery-sag-compensation) for more info. |
-    | **Thrust Linearization** | Improves low throttle authority and responsiveness. Especially useful for whoops and 48k ESCs. Has no effect at higher throttle. The amount of compensation can be varied between 0 and 150%. Usually 30-40% is enough. |
+    | **Throttle Boost** | Кратковременно повышает газ при быстрых движениях стика газа, делая реакцию на газ более мгновенной. |
+    | **Motor Output Limit** | Процентное уменьшение сигнала на каждый мотор. Снижает ток ESC и нагрев моторов при использовании аккумуляторов с большим числом банок на моторах с высоким KV. При использовании аккумулятора 6S на аппарате с моторами, пропеллерами и настройкой под 4S попробуйте 66 %; при использовании 4S на аппарате, рассчитанном на 3S, — 75 %. Убедитесь, что все компоненты выдерживают напряжение используемого аккумулятора. |
+    | **Dynamic Idle Value** [* 100 RPM] | Улучшает управление на низких оборотах и снижает риск рассинхронизации моторов. Повышает эффективность ПИД, стабильность при нулевом газе, время висения вверх ногами и торможение моторами. Минимальные обороты Dynamic Idle стоит задавать около 3000–3500 об/мин. Подробнее см. [эту статью в вики](/docs/wiki/guides/current/Dynamic-Idle). |
+    | **Vbat Sag Compensation** | Обеспечивает стабильный газ и работу ПИД во всём рабочем диапазоне напряжения аккумулятора, увеличивая выход моторов при просадке напряжения. Степень компенсации задаётся от 0 до 100 %. Рекомендуется полная компенсация (100 %). Подробнее см. [эту статью в вики](/docs/wiki/tuning/4-2-Tuning-Notes#dynamic-battery-sag-compensation). |
+    | **Thrust Linearization** | Улучшает управляемость и отзывчивость на малом газе. Особенно полезно для whoop и ESC с частотой 48k. На большом газе не действует. Степень компенсации задаётся от 0 до 150 %. Обычно достаточно 30–40 %. |
 
-    ### Miscellaneous Settings
-    | Name | Description |
+    ### Прочие настройки
+    | Название | Описание |
     | ---- | ----------- |
-    | **Cell Count - for auto profile switching** | Set the number of cells in the battery to automatically switch profiles. |
-    | **Acro Trainer Angle Limit** | Helps pilots learn to fly in acro mode by limiting the angle that the aircraft can attain. Valid limits are 10-80 degrees. The mode must be activated with a switch in the Modes tab. |
-    | **Integrated Yaw** | Integrated Yaw integrates yaw P, I and D values, allowing yaw P, I and D to be tuned a bit like you'd tune pitch and roll. Very little I is required, because the integrated P acts like I, and integrated D acts like P. ***NOTE**: Integrated Yaw requires use of Absolute Control, since no I is needed with Integrated Yaw.* |
-    | **Absolute Control** | This feature solves some underlying problems of I Term Rotation and may replace it at some point. It accumulates the absolute gyro error in aircraft coordinates and mixes a proportional correction into setpoint. AirMode must be enabled and I Term Relax (for RP). When combined with Integrated Yaw, you can set I Term Relax enabled for RPY. |
+    | **Cell Count - for auto profile switching** | Задаёт количество банок аккумулятора для автоматического переключения профилей. |
+    | **Acro Trainer Angle Limit** | Помогает пилотам учиться летать в режиме acro, ограничивая угол, который может набрать аппарат. Допустимые пределы — 10–80 градусов. Режим нужно включить тумблером на вкладке Modes. |
+    | **Integrated Yaw** | Integrated Yaw объединяет значения P, I и D рыскания, позволяя настраивать рыскание примерно так же, как крен и тангаж. I требуется очень мало, потому что объединённый P действует как I, а объединённый D — как P. ***ПРИМЕЧАНИЕ**: Integrated Yaw требует использования Absolute Control, так как при Integrated Yaw I не нужен.* |
+    | **Absolute Control** | Эта функция решает некоторые глубинные проблемы I Term Rotation и в будущем может её заменить. Она накапливает абсолютную ошибку гироскопа в координатах аппарата и подмешивает пропорциональную коррекцию в уставку. Должны быть включены AirMode и I Term Relax (для RP). В сочетании с Integrated Yaw можно включить I Term Relax для RPY. |
 
   </TabItem>
-  <TabItem value="rates" label="Rateprofile Settings">
-    ## Rateprofile Settings
+  <TabItem value="rates" label="Настройки профиля рейтов">
+    ## Настройки профиля рейтов
+    Настройка рейтов аппарата.
 
-    Adjust the rates for the aircraft.
+    ![Настройки профиля рейтов](/img/betaflight_configurator_rateprofile_settings.png)
 
-    ![Rateprofile Settings](/img/betaflight_configurator_rateprofile_settings.png)
-
-    - **Rate profile name:** Rate profile name which can describe what type of flying this profile is for.
-    - **Rates Type:** Changing rates type will change the rates curve and the way you can set it. Choose between:
-      - Actual (default)
-      - Betaflight (older betaflight rates)
+    - **Rate profile name:** имя профиля рейтов, по которому можно понять, для какого типа полёта он предназначен.
+    - **Rates Type:** смена типа рейтов меняет кривую рейтов и способ их настройки. Варианты:
+      - Actual (по умолчанию)
+      - Betaflight (старые рейты Betaflight)
       - KISS
       - QuickRates
       - Raceflight
 
-    - **Rates and Expo:** Determine your stick feel based on these parameters. Use the graph and live 3D model to find your favourite rate setting.
-    - **Rates Preview:** Preview the rate curve in the graph. Play with the rates and see how those affect the stick curve.
+    - **Rates and Expo:** определяют ощущение стиков по этим параметрам. Используйте график и живую 3D-модель, чтобы найти любимую настройку рейтов.
+    - **Rates Preview:** предпросмотр кривой рейтов на графике. Меняйте рейты и смотрите, как это влияет на кривую стиков.
 
-    | Name | Description |
+    | Название | Описание |
     | ---- | ----------- |
-    | **Throttle Limit** | Select the type of throttle limiting. **OFF** disables the feature. **SCALE** will transform the throttle range from 0 to the selected percentage using the full stick travel. **CLIP** will set a max throttle percentage and stick travel above that will have no additional effect |
-    | **Throttle Limit %** | Set the percentage of throttle limit. |
-    | **Throttle MID** | Adjust the center of the expo curve. If Throttle Expo is 0, Throttle MID doesn't affect anything. |
-    | **Throttle Expo** | Add expo to the throttle curve |
+    | **Throttle Limit** | Тип ограничения газа. **OFF** отключает функцию. **SCALE** преобразует диапазон газа от 0 до выбранного процента на всём ходе стика. **CLIP** задаёт максимальный процент газа, и ход стика выше него не даёт дополнительного эффекта |
+    | **Throttle Limit %** | Процент ограничения газа. |
+    | **Throttle MID** | Смещает центр кривой экспоненты. Если Throttle Expo равен 0, Throttle MID ни на что не влияет. |
+    | **Throttle Expo** | Добавляет экспоненту в кривую газа |
 
-    - **Rates Preview:** 3D preview of the rates on the craft. Move the sticks to see how the rates affect the movement in real-time.
+    - **Rates Preview:** 3D-предпросмотр рейтов на аппарате. Двигайте стики, чтобы в реальном времени увидеть, как рейты влияют на движение.
 
   </TabItem>
-  <TabItem value="filters" label="Filter Settings">
-    ## Filter Settings
+  <TabItem value="filters" label="Настройки фильтров">
+    ## Настройки фильтров
+    Настройка фильтров аппарата.
 
-    Adjust the filter settings for the aircraft.
+    ![Настройки фильтров](/img/betaflight_configurator_filter_settings.png)
 
-    ![Filters Settings](/img/betaflight_configurator_filter_settings.png)
+    ### Слайдеры
+    Эти слайдеры настраивают фильтры гироскопа и D-составляющей.
 
-    ### Sliders
-    These sliders adjust the Gyro and D-term filters.
-
-    | Name | Description |
+    | Название | Описание |
     | ---- | ----------- |
-    | **Gyro Filter Multiplier** | **Changes the Gyro Lowpass filter cutoffs.** Moving the slider to the left gives stronger Gyro filtering (lower cutoff frequency). Moving the slider to the right gives less Gyro filtering (higher cutoff frequency). When moving the slider to the right to improve propwash handling, BE CAREFUL to not get too radical. You will allow more noise into both P and D and may get flyaways or burnt out motors. You may need to move the slider to left if you have frame resonance issues, bad bearings, beat up props, hot motors, etc. Gyro filtering is applied before, and in addition to, D filtering. |
-    | **D Term Filter Multiplier** | **Changes the D-term Lowpass Filter cutoffs.** Moving the slider to the left gives stronger D filtering (lower cutoff frequency). Moving the slider to the right gives less filtering (higher cutoff frequency). D-term is the most sensitive PID element to noise and resonance. It can amplify high frequency noise by 10x to 100x. That's why D filter cutoffs are much lower than the gyro filters. D-term filtering is applied after, and in addition to, the gyro filtering. The default D filtering is optimal for most aircraft and rarely needs changing. Moving this slider to the left reduces motor heat in noisy aircraft and with high PID 'D' tunes, but we may see more propwash and lower frequency D resonances. Moving the slider to the right is not recommended, but may improve propwash on clean builds. It may cause motor grinding on arming, sudden resonances in-flight, and serious motor overheating. |
+    | **Gyro Filter Multiplier** | **Меняет частоты среза фильтра низких частот гироскопа.** Сдвиг слайдера влево усиливает фильтрацию гироскопа (ниже частота среза). Сдвиг вправо ослабляет фильтрацию (выше частота среза). Сдвигая слайдер вправо ради лучшей обработки propwash, БУДЬТЕ ОСТОРОЖНЫ и не переусердствуйте: в P и D попадёт больше шума, возможны улёты или сгоревшие моторы. Сдвинуть слайдер влево может понадобиться при резонансе рамы, плохих подшипниках, побитых пропеллерах, горячих моторах и т. п. Фильтрация гироскопа применяется до фильтрации D и дополнительно к ней. |
+    | **D Term Filter Multiplier** | **Меняет частоты среза фильтра низких частот D-составляющей.** Сдвиг слайдера влево усиливает фильтрацию D (ниже частота среза). Сдвиг вправо ослабляет фильтрацию (выше частота среза). D-составляющая — самый чувствительный к шуму и резонансу элемент ПИД. Она может усиливать высокочастотный шум в 10–100 раз. Поэтому частоты среза фильтра D намного ниже, чем у фильтров гироскопа. Фильтрация D применяется после фильтрации гироскопа и дополнительно к ней. Фильтрация D по умолчанию оптимальна для большинства аппаратов и редко требует изменений. Сдвиг влево снижает нагрев моторов на шумных аппаратах и при высоких настройках D, но может усилить propwash и низкочастотные резонансы D. Сдвиг вправо не рекомендуется, хотя может улучшить propwash на чистых сборках. Он может вызвать скрежет моторов при армировании, внезапные резонансы в полёте и серьёзный перегрев моторов. |
 
-    ### Profile Independent Filter Settings
-    These settings are independent of the profile and are applied to all profiles.
+    ### Настройки фильтров, не зависящие от профиля
+    Эти настройки не зависят от профиля и применяются ко всем профилям.
 
-    **Use Gyro Slider:** Whether to use the Gyro Filter Multiplier. If disabled, the values have to set manually.
+    **Use Gyro Slider:** использовать ли Gyro Filter Multiplier. Если выключено, значения нужно задавать вручную.
 
-    #### Gyro Lowpass Filters
-
-    | Name | Description |
+    #### Фильтры низких частот гироскопа
+    | Название | Описание |
     | ---- | ----------- |
-    | **Gyro Lowpass 1** | The use of gyro lowpass 1 in dynamic mode was important with the earlier dynamic notch code. Gyro lowpass 1 can usually be disabled completely in firmware 4.3 when RPM filtering is used, unless the gyro has no internal hardware filtering. In dynamic mode, filtering will be stronger at low throttle, with less filtering and less delay as throttle increases. The transition from low to high cutoff will happen earlier, as throttle increases, with higher Gyro lowpass expo values. In static mode, the cutoff frequency is fixed. Filter type defaults to PT1. Higher order filtering is rarely required. |
-    | **Gyro Lowpass 2** | This filter runs in the gyro loop, filtering the signal before it enters the PID loop. It is always in static (fixed cutoff) mode. If the PID loop frequency is less than the gyro loop frequency, eg a 4k PID loop with an 8k gyro loop, this filter should be retained to prevent aliasing issues due to 8k->4k downsampling. A single gyro lowpass 2 configuration, set to somewhere 500 and 1000Hz, works well for Betaflight 4.3 or higher, for clean builds with RPM filtering active and at least default D filtering. |
+    | **Gyro Lowpass 1** | Использование первого ФНЧ гироскопа в динамическом режиме было важно в старом коде динамического notch. В прошивке 4.3 Gyro Lowpass 1 обычно можно полностью отключить при использовании RPM-фильтрации, если только у гироскопа нет внутренней аппаратной фильтрации. В динамическом режиме на малом газе фильтрация сильнее, а с ростом газа фильтрация и задержка уменьшаются. Переход от низкой частоты среза к высокой происходит раньше с ростом газа при больших значениях экспоненты Gyro lowpass. В статическом режиме частота среза фиксирована. Тип фильтра по умолчанию — PT1. Фильтры более высокого порядка требуются редко. |
+    | **Gyro Lowpass 2** | Этот фильтр работает в цикле гироскопа и фильтрует сигнал до попадания в контур ПИД. Он всегда в статическом режиме (фиксированная частота среза). Если частота контура ПИД ниже частоты цикла гироскопа (например, контур ПИД 4k при цикле гироскопа 8k), этот фильтр стоит сохранить, чтобы избежать проблем с наложением спектров при понижении частоты с 8k до 4k. Одна настройка Gyro Lowpass 2 где-то в диапазоне 500–1000 Гц хорошо работает в Betaflight 4.3 и новее для чистых сборок с активной RPM-фильтрацией и как минимум стандартной фильтрацией D. |
 
-    #### Gyro Notch Filters
-
-    | Name | Description |
+    #### Режекторные фильтры гироскопа
+    | Название | Описание |
     | ---- | ----------- |
-    | **Gyro Notch Filter 1** | Applies a static (constant frequency) notch filter to Gyro, at the specified Center frequency. May be useful for isolated, constant frequency resonances that affect both P and D. To be useful, the resonant frequency must be constant across the throttle range. Notch width is set by the cutoff frequency. Cutoff should typically be set between 10% and 40% below centre frequency. Use the tightest filter range that controls the resonance. Avoid setting notch filters below 100hz except in special circumstances. |
-    | **Gyro Notch Filter 2** | Applies a second static (constant frequency) notch filter to Gyro. This is rarely required, and should only be used as a last resort to combat a second fixed frequency resonance line that can't be controlled by other means. |
+    | **Gyro Notch Filter 1** | Применяет к гироскопу статический (с постоянной частотой) режекторный фильтр на указанной центральной частоте. Может быть полезен для изолированных резонансов с постоянной частотой, влияющих и на P, и на D. Чтобы фильтр был полезен, резонансная частота должна быть постоянной во всём диапазоне газа. Ширина режекции задаётся частотой среза. Обычно частоту среза стоит задавать на 10–40 % ниже центральной. Используйте самый узкий диапазон, который подавляет резонанс. Избегайте режекторных фильтров ниже 100 Гц, кроме особых случаев. |
+    | **Gyro Notch Filter 2** | Применяет к гироскопу второй статический (с постоянной частотой) режекторный фильтр. Требуется редко и должен использоваться только в крайнем случае для борьбы со второй линией резонанса на фиксированной частоте, которую нельзя подавить другими способами. |
 
-    #### Gyro RPM Filter
-    RPM filtering is a bank of notch filters on gyro which use the RPM telemetry data to remove motor noise with surgical precision.
+    #### RPM-фильтр гироскопа
+    RPM-фильтрация — это набор режекторных фильтров на гироскопе, которые используют данные телеметрии RPM, чтобы убирать шум моторов с хирургической точностью.
     <Admonition type="warning">
-      The ESC must support the Bidirectional DShot protocol and the value of the Motor poles in the Motors tab must be correct for this filter to work.
+      Чтобы этот фильтр работал, ESC должен поддерживать протокол Bidirectional DShot, а значение количества полюсов моторов на вкладке Motors должно быть правильным.
     </Admonition>
 
-    | Name | Description |
+    | Название | Описание |
     | ---- | ----------- |
-    | **Gyro RPM Filter Harmonics Number** | Number of harmonics per motor. A value of 3 (recommended for most aircraft) will generate 3 notch filters, per motor for each axis, totaling 36 notches. One at the base motor frequency and two harmonics at multiples of that base frequency. |
-    | **Gyro RPM Filter Min Frequency [Hz]** | Minimum frequency that will be used by the RPM Filter. |
+    | **Gyro RPM Filter Harmonics Number** | Количество гармоник на мотор. Значение 3 (рекомендуется для большинства аппаратов) создаёт 3 режекторных фильтра на каждый мотор и каждую ось — всего 36 режекций. Одна на базовой частоте моторов и две гармоники на кратных ей частотах. |
+    | **Gyro RPM Filter Min Frequency [Hz]** | Минимальная частота, используемая RPM-фильтром. |
 
-    #### Dynamic Notch Filter
-    The Dynamic Notch Filter tracks peak motors noise frequency peaks and places notch filters at those frequencies, independently for each axis.
-    | Name | Description |
+    #### Динамический режекторный фильтр
+    Динамический режекторный фильтр отслеживает пики шума моторов и ставит режекторные фильтры на этих частотах отдельно для каждой оси.
+    | Название | Описание |
     | ---- | ----------- |
-    | **Notch Count** | Sets the number of dynamic notches per axis. With RPM filter enabled a value of 1 or 2 is recommended. Without RPM filter a value of 4 or 5 is recommended. Lower numbers will reduce filter delay, however it may increase motor temperature. |
-    | **Q Factor** | Adjust how narrow or wide the dynamic notch filters are. Higher value makes it narrower and more precise and lower value makes it wider and broader. Having a really low value will greatly increase filter delay. |
-    | **Min Frequency [Hz]** | Set this to the lowest incoming noise frequency that is needed to be controlled by the dynamic notch. |
-    | **Max Frequency [Hz]** | Set this to the highest incoming noise frequency that is needed to be controlled by the dynamic notch. |
+    | **Notch Count** | Задаёт количество динамических режекций на ось. При включённом RPM-фильтре рекомендуется 1 или 2. Без RPM-фильтра рекомендуется 4 или 5. Меньшие значения уменьшают задержку фильтрации, но могут повысить температуру моторов. |
+    | **Q Factor** | Определяет, насколько узкими или широкими будут динамические режекторные фильтры. Большее значение делает их уже и точнее, меньшее — шире. Очень низкое значение сильно увеличивает задержку фильтрации. |
+    | **Min Frequency [Hz]** | Минимальная частота входящего шума, которую должен подавлять динамический режектор. |
+    | **Max Frequency [Hz]** | Максимальная частота входящего шума, которую должен подавлять динамический режектор. |
 
-    ### Profile Dependent Filter Settings
-    These settings are dependent on the profile and are applied to the selected profile.
+    ### Настройки фильтров, зависящие от профиля
+    Эти настройки зависят от профиля и применяются к выбранному профилю.
 
-    **Use D Term Slider:** Whether to use the D Term Filter Multiplier. If disabled, the values have to set manually.
+    **Use D Term Slider:** использовать ли D Term Filter Multiplier. Если выключено, значения нужно задавать вручную.
 
-    #### D Term Lowpass Filters
-
-    | Name | Description |
+    #### Фильтры низких частот D-составляющей
+    | Название | Описание |
     | ---- | ----------- |
-    | **D Term Lowpass 1** | In dynamic mode, filtering will be stronger at low throttle, with less filtering and less delay as throttle increases. This helps control motor grinding or unexpected flyaways on arming, while reducing delay and propwash after takeoff. The transition from low to high cutoff will happen earlier, as throttle is increased, with higher D-term lowpass expo values. In static mode, the cutoff frequency is fixed. This is not recommended for D filtering. Filter type defaults to PT1, though some users have used only a single dynamic Biquad filter here, with no second PT1. Changes that result in less D filtering may cause serious motor overheating or flyaways on arming. |
-    | **D Term Lowpass 2** | This filter is always in static (fixed cutoff) mode. At least two PT1 lowpass filters, or a single second order filter, are required for D filtering. Usually this cutoff is set to the higher value of the dynamic lowpass 1 range. This provides second order noise control above that frequency. Changes that result in less D filtering may cause serious motor overheating or flyaways on arming. |
+    | **D Term Lowpass 1** | В динамическом режиме на малом газе фильтрация сильнее, а с ростом газа фильтрация и задержка уменьшаются. Это помогает контролировать скрежет моторов и внезапные улёты при армировании, снижая задержку и propwash после взлёта. Переход от низкой частоты среза к высокой происходит раньше с ростом газа при больших значениях экспоненты D-term lowpass. В статическом режиме частота среза фиксирована. Для фильтрации D это не рекомендуется. Тип фильтра по умолчанию — PT1, хотя некоторые пользователи использовали здесь только один динамический фильтр Biquad без второго PT1. Изменения, ослабляющие фильтрацию D, могут вызвать серьёзный перегрев моторов или улёты при армировании. |
+    | **D Term Lowpass 2** | Этот фильтр всегда в статическом режиме (фиксированная частота среза). Для фильтрации D нужны как минимум два ФНЧ PT1 или один фильтр второго порядка. Обычно эта частота среза задаётся равной верхнему значению диапазона динамического Lowpass 1. Это обеспечивает подавление шума второго порядка выше этой частоты. Изменения, ослабляющие фильтрацию D, могут вызвать серьёзный перегрев моторов или улёты при армировании. |
 
-    #### D Term Notch Filter
-    Applies a static (constant frequency) notch filter to D-Term data, at the specified Center frequency.
-    Notch width is set by the cutoff frequency. May be useful for isolated, constant frequency resonances that are amplified by D. Keep the cutoff as close to centre as possible. Avoid setting notch filters below 100hz except on low RPM builds.
+    #### Режекторный фильтр D-составляющей
+    Применяет к данным D-составляющей статический (с постоянной частотой) режекторный фильтр на указанной центральной частоте.
+    Ширина режекции задаётся частотой среза. Может быть полезен для изолированных резонансов с постоянной частотой, которые усиливаются D. Держите частоту среза как можно ближе к центральной. Избегайте режекторных фильтров ниже 100 Гц, кроме сборок с низкими оборотами.
 
-    #### Yaw Lowpass Filter
-    Applies a PT1 filter at the specified cutoff frequency to Gyro data on the yaw axis.
+    #### Фильтр низких частот рыскания
+    Применяет фильтр PT1 с указанной частотой среза к данным гироскопа по оси рыскания.
 
   </TabItem>
 </Tabs>

@@ -2,92 +2,92 @@
 sidebar_position: 14
 ---
 
-# OSD Tab
+# Вкладка OSD {#osd-tab}
 
-Betaflight OSD allows the pilot to view in-flight information and telemetry data overlaid onto their FPV camera feed.
-This is where you can configure the OSD elements and their layout, as well as the alarms and warnings which will be
-displayed.
+OSD Betaflight позволяет пилоту видеть полётную информацию и телеметрию поверх изображения с FPV-камеры.
+Здесь настраиваются элементы OSD и их расположение, а также тревоги и предупреждения, которые будут
+отображаться.
 
-![OSD Tab](/img/betaflight_configurator_osd_tab.png)
+![Вкладка OSD](/img/betaflight_configurator_osd_tab.png)
 
-OSD requires a supported device. Supported devices include the onboard MAX7456 featured in many flight controllers, the
-FrSky OSD board and digital VTXs which support the MSP Displayport protocol.
+Для OSD нужно поддерживаемое устройство: встроенная микросхема MAX7456, которая есть на многих полётных контроллерах,
+плата OSD от FrSky или цифровые VTX с поддержкой протокола MSP Displayport.
 
-OSD elements enabled by toggling the checkbox next to the element. Elements can then be moved by dragging them around
-the Preview pane, changes are reflected in real-time and viewable via the VTX and goggles. Three profiles are available
-and can be swapped to provide different elements and layouts.
+Элементы OSD включаются флажком рядом с элементом. Затем их можно перемещать, перетаскивая по области
+предпросмотра; изменения отображаются сразу и видны через VTX и в очках. Доступны три профиля,
+которые можно переключать, чтобы получить разные наборы элементов и их расположение.
 
-## Active OSD profiles
+## Активные профили OSD {#active-osd-profiles}
 
-Selects the OSD profile which will be overlaid on the camera data.
+Выбор профиля OSD, который будет наложен на изображение с камеры.
 
-## Video Format
+## Формат видео {#video-format}
 
-- **Auto** - attempts to guess the appropriate output type
+- **Auto** — пытается определить подходящий тип вывода
 
-- **PAL** - Uses a 30 columns x 16 row grid of OSD elements. If the MAX7456 chip is used then this must match the
-  camera signal
+- **PAL** — сетка элементов OSD 30 столбцов × 16 строк. При использовании микросхемы MAX7456 формат должен
+  совпадать с сигналом камеры
 
-- **NTSC** - Uses a 30 columns x 13 row grid of OSD elements. If the MAX7456 chip is used then this must match the
-  camera signal
+- **NTSC** — сетка элементов OSD 30 столбцов × 13 строк. При использовании микросхемы MAX7456 формат должен
+  совпадать с сигналом камеры
 
-- **HD** - Used by Digital VTXs which accept OSD commands via MSP Displayport
+- **HD** — используется цифровыми VTX, которые принимают команды OSD по MSP Displayport
 
 :::info
 
-HD OSD defaults to a 53 column x 20 row grid of
-OSD elements. When the VTX is online BetaFlight will query via MSP Displayport to determine the optimum grid size and
-may update the grid to match what is supported by the digital VTX system
+По умолчанию HD-OSD использует сетку элементов 53 столбца × 20 строк.
+Когда VTX на связи, Betaflight запрашивает оптимальный размер сетки по MSP Displayport и
+может обновить её в соответствии с тем, что поддерживает цифровая система VTX
 
 :::
 
-## Units
+## Единицы измерения {#units}
 
-Set the system of Units to use when rendering OSD data.
+Система единиц, используемая при отображении данных OSD.
 
-| System   | Speed               | Distance   | Temperature |
-| -------- | ------------------- | ---------- | ----------- |
-| Metric   | Kilometers per hour | Kilometers | Celsius     |
-| Imperial | Miles per hour      | Miles      | Fahrenheit  |
-| British  | Miles per hour      | Kilometers | Celsius     |
+| Система  | Скорость        | Расстояние | Температура |
+| -------- | --------------- | ---------- | ----------- |
+| Metric   | Километры в час | Километры  | Цельсий     |
+| Imperial | Мили в час      | Мили       | Фаренгейт   |
+| British  | Мили в час      | Километры  | Цельсий     |
 
-## Timers
+## Таймеры {#timers}
 
-Three timer alarms are available to show and OSD alarm when one of the selected timer Sources reaches the Alarm value.
+Доступны три сигнала таймера: OSD показывает тревогу, когда один из выбранных источников таймера достигает значения тревоги.
 
-## Alarms
+## Тревоги {#alarms}
 
-Show an OSD alarm when one of the values reaches the number input here.
+Показывать тревогу OSD, когда одно из значений достигает введённого здесь числа.
 
-## Warnings
+## Предупреждения {#warnings}
 
-The OSD Warnings element can show error conditions from a number of different sources. If the pilot wishes they can
-disable some of these warnings.
+Элемент OSD Warnings может показывать ошибки из нескольких разных источников. При желании пилот может
+отключить некоторые из этих предупреждений.
 
-## Post Flight Statistics
+## Статистика после полёта {#post-flight-statistics}
 
-When the craft disarms the OSD will show a post-flight screen including the statistics selected here
+Когда аппарат дизармится, OSD показывает экран после полёта со статистикой, выбранной здесь
 
-## Font Manager
+## Менеджер шрифтов {#font-manager}
 
-When using a MAX7456 chip the font glyphs are uploaded from the Font Manager
+При использовании микросхемы MAX7456 символы шрифта загружаются через менеджер шрифтов
 
-![OSD Font Manager](/img/betaflight_configurator_font_manager.png)
+![Менеджер шрифтов OSD](/img/betaflight_configurator_font_manager.png)
 
-### Font Presets
+### Пресеты шрифтов {#font-presets}
 
-This can be used to select different font styles with heavier or lighter lettering and different styles. Use Upload
-Font to save changes
+Здесь можно выбрать разные стили шрифта — с более жирными или тонкими буквами и разным оформлением. Чтобы сохранить изменения, используйте
+Upload Font
 
-### Boot Logo
+### Заставка при загрузке {#boot-logo}
 
-A custom boot logo can be uploaded. The image must be 288x72 pixels, and green/white/black. Green areas are rendered as
-transparent. Use Upload Font to save changes
+Можно загрузить собственную заставку при загрузке. Изображение должно быть 288×72 пикселя и использовать зелёный, белый и чёрный цвета. Зелёные области отображаются как
+прозрачные. Чтобы сохранить изменения, используйте Upload Font
 
-### Upload Font
+### Загрузка шрифта {#upload-font}
 
-Font upload may be required when upgrading from older versions of Betaflight as font symbols have been added and
-changed over time. In particular if your crosshair looks wrong or if your display appears garbled or using incorrect
-characters you should try uploading the font again.
+Загрузка шрифта может понадобиться при обновлении со старых версий Betaflight: со временем символы шрифта добавлялись и
+менялись. В частности, если прицел выглядит неправильно, а изображение искажено или использует неверные
+символы, попробуйте загрузить шрифт заново.
 
-For more information about OSD profiles and switching between them, see the [OSD Profiles guide](/docs/wiki/guides/current/OSD-Profiles).
+Подробнее о профилях OSD и переключении между ними см. в [руководстве по профилям OSD](/docs/wiki/guides/current/OSD-Profiles).
