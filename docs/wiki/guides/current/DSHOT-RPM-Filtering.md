@@ -1,108 +1,108 @@
-# DShot RPM Filtering
+# Фильтрация по оборотам DShot {#dshot-rpm-filtering}
 
-### Recent Announcements
+### Свежие новости {#recent-announcements}
 
-- [Bluejay](https://github.com/mathiasvr/bluejay) is a new, free, well-supported BlHeli-S firmware that supports DShot telemetry, with a range of options. It is most easily flashed using the [https://esc-configurator.com](https://esc-configurator.com) online ESC configurator, which can flash both BlHeli-S and Bluejay to BLHeli-S ESCs, and AM32 to BlHeli-32 ESCs.
-- [JESC](https://jflight.net) was the first ESC firmware to support RPM filtering on BLHeli_S escs. It was written by the JoeLucid, who wrote the DShot telemetry code that underpins all bidirectional DShot functionality, such as Dynamic Idle and RPM Filtering. JESC is free on L ESCs, but payment is required for H ESCs. 48khz and 96khz PWM versions are available.
-- [BlHeli-32](https://github.com/bitdump/BLHeli/tree/master/BLHeli_32%20ARM) fully supports Bidirectional DShot in versions 32.7.0 and higher
-- [AM32](https://github.com/AlkaMotors/AM32-MultiRotor-ESC-firmware) can also be flashed (but not readily un-flashed) to BlHeli-32 type ESCs, and also fully supports Bidirectional DShot.
+- [Bluejay](https://github.com/mathiasvr/bluejay) — новая бесплатная прошивка BlHeli-S с хорошей поддержкой, которая поддерживает телеметрию DShot и набор опций. Проще всего прошивать её онлайн-конфигуратором ESC [https://esc-configurator.com](https://esc-configurator.com), который умеет прошивать и BlHeli-S, и Bluejay в ESC BLHeli-S, а AM32 — в ESC BlHeli-32.
+- [JESC](https://jflight.net) была первой прошивкой ESC с поддержкой фильтрации по оборотам на ESC BLHeli_S. Её написал JoeLucid, автор кода телеметрии DShot, на котором держится вся функциональность двунаправленного DShot, такая как Dynamic Idle и фильтрация по оборотам. JESC бесплатна для ESC L, но для ESC H требуется оплата. Доступны версии с ШИМ 48 кГц и 96 кГц.
+- [BlHeli-32](https://github.com/bitdump/BLHeli/tree/master/BLHeli_32%20ARM) полностью поддерживает двунаправленный DShot в версиях 32.7.0 и выше
+- [AM32](https://github.com/AlkaMotors/AM32-MultiRotor-ESC-firmware) тоже можно прошивать (но не так просто откатывать) в ESC типа BlHeli-32, и она также полностью поддерживает двунаправленный DShot.
 
-## Introduction
+## Введение {#introduction}
 
-Bidirectional DShot Telemetry allows the ESC to report RPM data back to the flight controller over the same single wire that we use to control the ESC.
+Двунаправленная телеметрия DShot позволяет ESC передавать данные об оборотах обратно на полётный контроллер по тому же одному проводу, которым мы управляем ESC.
 
-When the Flight Controller knows the RPM of each motor, it can set notch filters at exactly the right frequency to remove that noise. We can also use that RPM information to dynamically control idle RPM, and prevent it dropping too low. This is the Dynamic Idle feature, which gives better protection against ESC desync than conventional idle.
+Когда полётный контроллер знает обороты каждого мотора, он может ставить режекторные фильтры точно на нужную частоту, чтобы убрать этот шум. Эти данные об оборотах можно также использовать для динамического управления оборотами холостого хода и предотвращения их чрезмерного снижения. Это функция Dynamic Idle, которая даёт лучшую защиту от десинка ESC, чем обычный холостой ход.
 
-RPM based filtering gives better control over motor RPM related noise than was possible previously. Motors are cooler, bent prop tolerance is better, and full throttle sounds cleaner and often is faster.
+Фильтрация по оборотам даёт лучший контроль над шумом, связанным с оборотами моторов, чем это было возможно раньше. Моторы холоднее, допуск к погнутым пропеллерам лучше, а на полном газу звук чище, и часто это быстрее.
 
-With RPM filtering, the dynamic notch filter can be narrower, reducing delay, and since it doesn't need to track motor rpm related noise, is now better at eliminating frame resonances. Configurator automatically makes these adjustments when RPM filtering is enabled or disabled.
+С фильтрацией по оборотам динамический режекторный фильтр может быть уже, что уменьшает задержку, и, поскольку ему больше не нужно отслеживать шум, связанный с оборотами моторов, он теперь лучше устраняет резонансы рамы. Конфигуратор автоматически вносит эти изменения при включении или отключении фильтрации по оборотам.
 
-On clean quads, lowpass filter delay can usually be improved by moving cutoff frequencies higher or disabling some gyro filtering once RPM filtering is enabled. This should be done carefully, after reading the [tuning guide](#tuning).
+На чистых квадрокоптерах задержку фильтра нижних частот обычно можно улучшить, сдвинув частоты среза выше или отключив часть фильтрации гироскопа после включения фильтрации по оборотам. Делать это следует осторожно, прочитав [руководство по настройке](#tuning).
 
-## Underlying technology:
+## Лежащая в основе технология: {#underlying-technology}
 
-[**Bidirectional DShot**](https://github.com/betaflight/betaflight/pull/7264), a new feature in Betaflight 4.x which lets the flight controller receive accurate RPM telemetry over each motor's ESC signal line. No additional wiring or additional telemetry back-channel is needed. Each DShot frame from the FC gets acknowledged by a frame from the ESC containing the current eRPM. The FC uses the motor pole count to convert ERPM to RPM.
+[**Двунаправленный DShot**](https://github.com/betaflight/betaflight/pull/7264) — новая функция в Betaflight 4.x, позволяющая полётному контроллеру получать точную телеметрию оборотов по сигнальной линии ESC каждого мотора. Дополнительная проводка или дополнительный канал телеметрии не нужны. Каждый кадр DShot от FC подтверждается кадром от ESC с текущим eRPM. FC использует число полюсов мотора, чтобы преобразовать ERPM в RPM.
 
-[**RPM filtering**](https://github.com/betaflight/betaflight/pull/7271) is a bank of 36 notch filters on gyro and (optionally) on Dterm which use the RPM telemetry data to remove motor noise with surgical precision. By default it runs 12 notch filters each on pitch, roll, and yaw, covering the first 3 harmonics of each motor's noise signature.
+[**Фильтрация RPM**](https://github.com/betaflight/betaflight/pull/7271) — это набор из 36 режекторных фильтров на гироскопе и (опционально) на Dterm, которые используют данные телеметрии оборотов, чтобы убирать шум моторов с хирургической точностью. По умолчанию она запускает по 12 режекторных фильтров на тангаж, крен и рыскание, покрывая первые 3 гармоники шумовой сигнатуры каждого мотора.
 
-[**Extended DShot telemetry**](https://github.com/bird-sanctuary/extended-DShot-telemetry) standardises the format used for RPM telemetry into an extensible telemetry protocol which can be used for ESC voltage, temperature and other sensors where a dedicated ESC UART connection is not available. The RPM telemetry is typically sent most frequently, with other fields sent at less frequent intervals. EDT v1.0 adds voltage, current and temperature telemetry to the basic RPM data. EDT v2.0 adds status data to signal demag, desync and stall events as well as a max demag metric.
+[**Расширенная телеметрия DShot**](https://github.com/bird-sanctuary/extended-DShot-telemetry) стандартизирует формат телеметрии оборотов в расширяемый протокол телеметрии, который можно использовать для напряжения ESC, температуры и других датчиков, когда нет выделенного UART-подключения к ESC. Телеметрия оборотов обычно отправляется чаще всего, остальные поля — реже. EDT v1.0 добавляет к базовым данным оборотов телеметрию напряжения, тока и температуры. EDT v2.0 добавляет данные статуса, сигнализирующие о событиях демагнитизации, десинка и срыва, а также метрику максимальной демагнитизации.
 
-For RPM Filtering to work, the ESC must support the Bidirectional DShot protocol and Bidirectional DShot must be enabled in the CLI.
+Чтобы фильтрация RPM работала, ESC должен поддерживать протокол двунаправленного DShot, а двунаправленный DShot должен быть включён в CLI.
 
-These two features are supported by BetaFlight 4.1 and higher on all flight controllers, and most modern BLHeli_32 and BLHeli-S ESCs. Betaflight 4.0 is no longer supported.
+Эти две функции поддерживаются BetaFlight 4.1 и новее на всех полётных контроллерах и на большинстве современных ESC BLHeli_32 и BLHeli-S. Betaflight 4.0 больше не поддерживается.
 
-Here's a demo in flight. Quad has minimal filtering other than the rpm filter, handles very well and shows close to no prop wash:
+Вот демонстрация в полёте. У квадрокоптера минимальная фильтрация, кроме фильтра RPM, он очень хорошо управляется и почти не показывает prop wash:
 https://youtu.be/jwFYaGHp91c, https://youtu.be/SoG245vmaLo
 
-### Arming Prevention Check
+### Проверка перед армированием {#arming-prevention-check}
 
-If the RPM Filter is enabled but one or more of the ESC's are not supplying valid telemetry data, arming will be prevented, and the `RPMFILTER` message will be shown on the OSD (see [Arming Sequence & Safety](Arming-Sequence-And-Safety)). This prevents arming with incomplete or non-working configurations that may result in flyaways or hot motors. See below to ensure the ESC's are properly configured to support this feature.
+Если фильтр RPM включён, но один или несколько ESC не передают достоверные данные телеметрии, армирование будет заблокировано, а в OSD появится сообщение `RPMFILTER` (см. [последовательность армирования и безопасность](Arming-Sequence-And-Safety)). Это предотвращает армирование с неполными или неработающими конфигурациями, которые могут привести к улёту или горячим моторам. См. ниже, как убедиться, что ESC правильно настроены для поддержки этой функции.
 
-## ESC Configuration
+## Настройка ESC {#esc-configuration}
 
-Your ESC must support DShot, and be running [a suitable firmware](/docs/wiki/getting-started/hardware/esc-firmware) to support RPM filtering. At the minimum RPM telemetry is required, so the ESC must support bidirectional DShot. As EDT extends bidirectional DShot any ESC supporting EDT also support RPM telemetry.
+Ваш ESC должен поддерживать DShot и работать на [подходящей прошивке](/docs/wiki/getting-started/hardware/esc-firmware), чтобы поддерживать фильтрацию RPM. Как минимум нужна телеметрия оборотов, поэтому ESC должен поддерживать двунаправленный DShot. Поскольку EDT расширяет двунаправленный DShot, любой ESC с поддержкой EDT также поддерживает телеметрию оборотов.
 
-## Betaflight Configuration
+## Настройка Betaflight {#betaflight-configuration}
 
-### Motor Poles
+### Полюса моторов {#motor-poles}
 
-When running 8k8k, choose DShot600. The ESCs report eRPM. This must be converted to RPM using the number of magnets of the motors. The magnets to count are those on the bell of the motor. Do not count the stators where the windings are located. Typical 5" motors have 14 magnets, so that is the default setting. Smaller motors have fewer magnets, often 12. Count them or look up the motor specs. If you don't have 14 magnets, change the number of magnets using the Betaflight App on the Configuration tab.
+При работе на 8k8k выбирайте DShot600. ESC передают eRPM. Его нужно преобразовать в RPM по числу магнитов моторов. Считать нужно магниты на колоколе мотора. Не считайте статоры, где находятся обмотки. У типичных моторов 5" 14 магнитов, поэтому это значение по умолчанию. У меньших моторов магнитов меньше, часто 12. Посчитайте их или посмотрите характеристики мотора. Если у вас не 14 магнитов, измените число магнитов в приложении Betaflight на вкладке Configuration.
 
-### DShot150, DShot300 or DShot600?
+### DShot150, DShot300 или DShot600? {#dshot150-dshot300-or-dshot600}
 
-For 4k PID loops, eg 8k4k or 4k4k, or 3.2k PID loops, use DShot 300 for greatest reliability; DShot 600 may be used but provides no advantage and is more susceptible to external noise.
+Для контуров ПИД 4k, например 8k4k или 4k4k, или контуров ПИД 3,2k используйте DShot 300 для максимальной надёжности; DShot 600 можно использовать, но он не даёт преимуществ и более подвержен внешнему шуму.
 
-For 8k8k setups, you should use DShot600. With 8k PID loops, DShot300 will only update the motors every second PID loop.
+Для конфигураций 8k8k следует использовать DShot600. При контурах ПИД 8k DShot300 будет обновлять моторы только каждый второй цикл ПИД.
 
-With the older L ESCs (efm8bb1), DShot150 and a 2k PID loop time (8k2k) are strongly recommended as the MCU speed is too slow to reliably accept data at faster rates.
+Со старыми ESC L (efm8bb1) настоятельно рекомендуются DShot150 и время контура ПИД 2k (8k2k), так как MCU слишком медленный, чтобы надёжно принимать данные на более высоких скоростях.
 
-### Config Snippet
+### Фрагмент конфигурации {#config-snippet}
 
-With 4.1 and above it's no longer necessary to install a snippet. Instead just use the Betaflight App and enable bidirectional DShot on the Configuration tab.
+С 4.1 и выше устанавливать сниппет больше не нужно. Просто используйте приложение Betaflight и включите двунаправленный DShot на вкладке Configuration.
 
-### Config Verification
+### Проверка конфигурации {#config-verification}
 
-Your FC is now set up for bidirectional DShot - let's verify that it works. To do so power cycle FC and ESC. Connect the LIPO first to the ESC, then the USB cable. Now open the Motors tab in the Betaflight App. There should be no red line indicating significant errors on any motor. When you spin the motors you should see the reported rpm. The reported error percentage should not exceed 1%. All motors should report an RPM of 0 unless spun.
+Ваш FC теперь настроен на двунаправленный DShot — давайте проверим, что это работает. Для этого перезапустите питание FC и ESC. Сначала подключите LIPO к ESC, затем кабель USB. Теперь откройте вкладку Motors в приложении Betaflight. Не должно быть красной линии, указывающей на значительные ошибки на каком-либо моторе. При раскрутке моторов вы должны видеть передаваемые обороты. Передаваемый процент ошибок не должен превышать 1 %. Все моторы должны показывать обороты 0, если они не раскручены.
 
-**Important:**
-If you connect your FC via USB cable without connecting your LIPO battery, then at the Motors tab in the Betaflight App you will notice an invalid indication "Error 100%" (E: 100%). Connect the LIPO and wait ESC to initialize, the indication will drop down to 0% (E: 0%). Disconnecting the battery will keep showing 0% errors afterwards.
+**Важно:**
+Если подключить FC по кабелю USB, не подключая LIPO-батарею, то на вкладке Motors в приложении Betaflight вы увидите неверное показание «Error 100%» (E: 100%). Подключите LIPO и дождитесь инициализации ESC — показание упадёт до 0 % (E: 0 %). После отключения батареи ошибки будут по-прежнему показываться как 0 %.
 
-## Tuning
+## Настройка {#tuning}
 
-The RPM filter will do the heavy lifting of removing nearly all motor noise without adding much latency.
+Фильтр RPM возьмёт на себя основную работу по удалению почти всего шума моторов, не добавляя много задержки.
 
-Typically no 'tuning' is required.
+Обычно никакой «настройки» не требуется.
 
-Although RPM filtering will remove nearly all motor noise, general 'junk' noise from bearings, wind and turbulence will not be removed by the RPM filters. Lowpass filtering will still be required to control those noise elements.
+Хотя фильтрация по оборотам удалит почти весь шум моторов, общий «мусорный» шум от подшипников, ветра и турбулентности фильтры RPM не уберут. Для контроля этих шумовых составляющих всё ещё понадобится фильтрация нижних частот.
 
-Frame or prop resonances, which manifest as large fixed frequency noise lines, won't be removed by the RPM filters either; they are best managed by keeping the Dynamic Notch active.
+Резонансы рамы или пропеллеров, проявляющиеся как крупные линии шума на фиксированной частоте, фильтры RPM тоже не уберут; лучше всего с ними справляется работающий Dynamic Notch.
 
-The Dynamic Notch needs to be reconfigured when RPM filtering is active, since it now no longer needs to eliminate motor noise. In 4.1, set the Dynamic Notch Filter Range to Medium, the Dynamic Notch Width Percent to 0 and the Dynamic Notch Q to 250. In 4.2 and higher, set the Dynamic Notch Count to 1 and Q to 500. In 4.3 Configurator will make these changes automatically.
+Dynamic Notch нужно перенастроить, когда фильтрация по оборотам активна, поскольку теперь ему больше не нужно устранять шум моторов. В 4.1 задайте диапазон Dynamic Notch Filter Medium, процент ширины Dynamic Notch Width Percent 0 и Q Dynamic Notch 250. В 4.2 и новее задайте количество Dynamic Notch Count 1 и Q 500. В 4.3 конфигуратор внесёт эти изменения автоматически.
 
-For existing builds that already fly well, don't change any filter settings for your first flights after enabling RPM filtering.
+Для существующих сборок, которые уже хорошо летают, не меняйте никаких настроек фильтров в первых полётах после включения фильтрации по оборотам.
 
-If your motors are running cool and sounding good, you may well be able to reduce filter delay by reducing or removing some of the other filters. You may be able to:
+Если моторы работают холодными и звучат хорошо, вполне возможно уменьшить задержку фильтра, уменьшив или убрав некоторые другие фильтры. Можно попробовать:
 
-- move gyro lowpass filtering to higher values.
-- disable gyro lowpass 1 entirely (by setting its cutoff value to zero, or switching it off).
-- increasing the Q factor on the RPM filter, making the RPM notches narrower and reducing delay. Above 750 is not recommended.
-- reduce the number of Dynamic Notch filters (width = 0 for 4.1, count = 1 for 4.2 and higher).
-- increase the Q factor of the Dynamic Notch filter (avoid going about 750).
-- convert existing biquad filters, if any, to PT1s,
+- сдвинуть фильтрацию нижних частот гироскопа на более высокие значения.
+- полностью отключить первый фильтр нижних частот гироскопа (задав его частоту среза равной нулю или выключив его).
+- увеличить добротность Q фильтра RPM, сделав режекторные фильтры уже и уменьшив задержку. Выше 750 не рекомендуется.
+- уменьшить число фильтров Dynamic Notch (ширина = 0 для 4.1, количество = 1 для 4.2 и новее).
+- увеличить добротность Q фильтра Dynamic Notch (старайтесь не выходить за 750).
+- преобразовать существующие фильтры biquad, если они есть, в PT1,
 
-Each of these actions lets more noise through the filter bank to the PIDs and then to the motors.
+Каждое из этих действий пропускает больше шума через набор фильтров в ПИД, а затем в моторы.
 
-Filters should only be changed one at a time. After each change, always do a test hover and and a short test flight. Listen to the motors carefully, and land quickly to confirm that your motors aren't getting too hot. Then repeat with a more solid flight, and again check motor temps on landing.
+Фильтры следует менять только по одному. После каждого изменения всегда делайте тестовое зависание и короткий тестовый полёт. Внимательно слушайте моторы и быстро садитесь, чтобы убедиться, что моторы не перегреваются. Затем повторите с более уверенным полётом и снова проверьте температуру моторов при посадке.
 
-Black box logging, before and after, and using PID Toolbox to look at the spectral graphs is very useful. Logging can help you decide which filters can be lifted, or aren't needed, and to check that you haven't suddenly gained too much extra noise after making a change.
+Запись Blackbox до и после и просмотр спектральных графиков в PID Toolbox очень полезны. Логи помогают решить, какие фильтры можно поднять или они не нужны, а также проверить, что вы не получили внезапно слишком много лишнего шума после изменения.
 
-It's best to save a `diff all` listing of your starting filter settings before changing anything, so you can go back.
+Лучше всего сохранить список `diff all` ваших исходных настроек фильтров перед любыми изменениями, чтобы можно было вернуться.
 
-## Changing filtering in 4.1 after adding RPM filtering (not relevant to 4.2 or 4.3)
+## Изменение фильтрации в 4.1 после добавления фильтрации RPM (не относится к 4.2 и 4.3) {#changing-filtering-in-41-after-adding-rpm-filtering-not-relevant-to-42-or-43}
 
-Lifting all filter values by an equal amount is probably the safest and most reliable way of reducing filter delay.
+Подъём всех значений фильтров на одинаковую величину — вероятно, самый безопасный и надёжный способ уменьшить задержку фильтра.
 
-The following snippet shifts all 4.1 lowpass filters up by about 50%, reducing total delays to 2.3ms at idle and 0.9ms on full throttle:
+Следующий сниппет сдвигает все фильтры нижних частот 4.1 примерно на 50 %, уменьшая общие задержки до 2,3 мс на холостом ходу и 0,9 мс на полном газу:
 
 ```
 # 4.1 lowpass filter set shifted up 1.5x
@@ -122,9 +122,9 @@ set dterm_lowpass2_type = PT1
 set dterm_lowpass2_hz = 200
 ```
 
-If you started with 4.1 default filters, this is modest but significant change. You should notice improved propwash handling. If, on first arming, the quad makes a grinding noise or makes strange noises and jumps up on arming or during hover, typically you've gone up to high on the filters, or you have too much D. Don't fly it like that.
+Если вы начинали с фильтров по умолчанию 4.1, это скромное, но значимое изменение. Вы должны заметить улучшение обработки propwash. Если при первом армировании квадрокоптер издаёт скрежет или странные звуки и подскакивает при армировании или в зависании, обычно это значит, что вы слишком высоко подняли фильтры или у вас слишком много D. Не летайте так.
 
-The next step would be 2x defaults. Only the very cleanest quads will be ok when filters are twice as high as normal. However filter delay is now half normal, and that may help propwash significantly. Here are 2x 4.1 filter settings; their total latency is 1.7ms at idle and 0.65ms on full throttle:
+Следующий шаг — удвоенные значения по умолчанию. Только самые чистые квадрокоптеры будут в порядке, когда фильтры вдвое выше нормы. Однако задержка фильтра теперь вдвое меньше нормы, и это может заметно помочь с propwash. Вот настройки фильтров 4.1 с удвоением; их общая задержка 1,7 мс на холостом ходу и 0,65 мс на полном газу:
 
 ```
 # 4.1 lowpass filter set shifted up 2x
@@ -143,42 +143,42 @@ set dterm_lowpass2_type = PT1
 set dterm_lowpass2_hz = 300
 ```
 
-## Disabling low-pass filters completely
+## Полное отключение фильтров нижних частот {#disabling-low-pass-filters-completely}
 
-To disable lowpass filters completely, without cooking your motors, you are going to need a mechanically sound build that doesn't have de-laminated arms, loose bolts, a bad gyro chip or noisy motor bearings.
+Чтобы полностью отключить фильтры нижних частот и не сжечь моторы, понадобится механически здоровая сборка без расслоившихся лучей, ослабших болтов, плохого чипа гироскопа или шумных подшипников моторов.
 
-Disabling filters have fairly substantial effects and should only be done by people familiar with filtering. Generally it is safer to move filters up or down as a group, as described above.
+Отключение фильтров даёт довольно существенный эффект, и делать это следует только людям, знакомым с фильтрацией. Обычно безопаснее двигать фильтры вверх или вниз группой, как описано выше.
 
-The following will disable the first gyro lowpass completely:
+Следующее полностью отключит первый фильтр нижних частот гироскопа:
 
 ```
 set gyro_lowpass_hz = 0
 set dyn_lpf_gyro_max_hz = 0
 ```
 
-We do not recommend disabling both gyro lowpass 1 and gyro lowpass 2 unless you are certain that the build is really clean.
+Мы не рекомендуем отключать и первый, и второй фильтры нижних частот гироскопа, если только вы не уверены, что сборка действительно чистая.
 
-This will disable the second gyro lowpass completely:
+Следующее полностью отключит второй фильтр нижних частот гироскопа:
 
 ```
 set gyro_lowpass2_hz = 0
 ```
 
-Disabling D filters completely is not recommended. A minimum of two PT1 filters (as per the defaults) or one second order lowpass (biquad or PT2) are required by all quads. Reducing D filtering is very hazardous. It can be very easy to smoke your motors. If you do want to experiment with reduced D filtering, do so very cautiously.
+Полное отключение D-фильтров не рекомендуется. Всем квадрокоптерам нужны минимум два фильтра PT1 (как в настройках по умолчанию) или один фильтр нижних частот второго порядка (biquad или PT2). Уменьшение фильтрации D очень опасно. Очень легко сжечь моторы. Если всё же хотите поэкспериментировать с уменьшенной фильтрацией D, делайте это очень осторожно.
 
-## Configuring the Dynamic Notch with RPM filtering
+## Настройка Dynamic Notch с фильтрацией RPM {#configuring-the-dynamic-notch-with-rpm-filtering}
 
-In 4.1 and 4.2 there is a need to manually re-configure the Dynamic Notch to the narrower single notch configuration, saving filter delay time. In 4.3 the appropriate changes are actioned automatically when you enable or disable RPM filtering, greatly simplifying RPM filter setup.
+В 4.1 и 4.2 есть необходимость вручную перенастроить Dynamic Notch на более узкую конфигурацию с одним режектором, экономя время задержки фильтра. В 4.3 соответствующие изменения выполняются автоматически при включении или отключении фильтрации RPM, что сильно упрощает настройку фильтра RPM.
 
-The following notes apply to 4.1 only:
+Следующие заметки относятся только к 4.1:
 
-In 4.1, the Dynamic Notch range is, by default, set to AUTO mode, and uses the value of dyn_lpf_gyro_max_hz to select the frequency range over which the dynamic notch will operate.
+В 4.1 диапазон Dynamic Notch по умолчанию задан в режиме AUTO и использует значение dyn_lpf_gyro_max_hz, чтобы выбрать частотный диапазон, в котором будет работать динамический режектор.
 
-Because frame resonances usually happen in the LOW or MEDIUM dynamic notch range, it is best, when rpm filtering is used, to manually configure the Dynamic Notch on one of those ranges. If you know you have no frame resonances below 150hz, choosing MEDIUM will reduce delay and keep the dynamic notch higher.
+Поскольку резонансы рамы обычно случаются в диапазоне LOW или MEDIUM динамического режектора, при использовании фильтрации по оборотам лучше всего вручную настроить Dynamic Notch на одном из этих диапазонов. Если вы знаете, что у вас нет резонансов рамы ниже 150 Гц, выбор MEDIUM уменьшит задержку и оставит динамический режектор выше.
 
-If you want the dynamic notch to stay above a certain minimum value, because you know you have no resonances below that value, set the dynamic notch minimum frequency accordingly (just below the resonance that you are targeting).
+Если хотите, чтобы динамический режектор оставался выше определённого минимума, потому что знаете, что ниже этого значения резонансов нет, задайте минимальную частоту динамического режектора соответственно (чуть ниже целевого резонанса).
 
-For example, this snippet would let the dynamic notch run between 90 to about 330hz with a narrow single notch:
+Например, этот сниппет позволит динамическому режектору работать от 90 до примерно 330 Гц с узким одиночным режектором:
 
 ```
 set dyn_notch_range = LOW
@@ -187,7 +187,7 @@ set dyn_notch_q = 200
 set dyn_notch_min_hz = 90
 ```
 
-This snippet would let the dynamic notch range from 180 to about 550hz with a narrow single notch:
+Этот сниппет позволит динамическому режектору работать от 180 до примерно 550 Гц с узким одиночным режектором:
 
 ```
 set dyn_notch_range = MEDIUM
@@ -196,133 +196,133 @@ set dyn_notch_q = 200
 set dyn_notch_min_hz = 180
 ```
 
-If the resonance line is very narrow, you can likely get away with the dynamic notch Q of 250. Wider or more diffuse resonance bands may need a Q of 120-150.
+Если линия резонанса очень узкая, вероятно, можно обойтись добротностью Q динамического режектора 250. Более широкие или более размытые полосы резонанса могут потребовать Q 120–150.
 
-It is always best to compare spectrums with dynamic filter on or off to check exactly what it is doing.
+Всегда лучше сравнивать спектры с включённым и выключенным динамическим фильтром, чтобы точно понять, что он делает.
 
-It is possible to turn the dynamic notch filter off altogether on stiff resonance-free builds, but this should be done with caution, and is best tested by before and after logging confirms that it is not contributing meaningfully to the end result.
+На жёстких сборках без резонансов динамический режекторный фильтр можно вообще отключить, но делать это следует с осторожностью, и лучше проверять это записями логов до и после, подтверждающими, что он не даёт значимого вклада в конечный результат.
 
-## Advanced Topics
+## Продвинутые темы {#advanced-topics}
 
-### Timer Based Bidirectional DShot
+### Двунаправленный DShot на таймерах {#timer-based-bidirectional-dshot}
 
-If your FC supports it you can use our timer based bidirectional DShot implementation to lower the cpu load of bidirectional DShot a bit. Prior to 4.1 RC1 this was the only available implementation. Its downside is that it requires remapping of timers and DMA channels on some boards and does not work everywhere.
+Если ваш FC это поддерживает, можно использовать нашу реализацию двунаправленного DShot на таймерах, чтобы немного снизить нагрузку на CPU от двунаправленного DShot. До 4.1 RC1 это была единственная доступная реализация. Её минус в том, что на некоторых платах требуется переназначение таймеров и каналов DMA, и она работает не везде.
 
-Don't be discouraged if your target isn't listed. Many targets will work. Use this [Default Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT.cf), try it out and report back.
+Не расстраивайтесь, если вашего target нет в списке. Многие target будут работать. Используйте этот [сниппет по умолчанию](https://github.com/betaflight/bidircfg/blob/master/DEFAULT.cf), попробуйте и сообщите о результате.
 
-Starting from 4.1 RC1 you need to disable the default DShot bitbang implementation using the command `set dshot_bitbang=off`. Don't forget to set this back to `auto` if you want to switch back to DShot bitbang.
+Начиная с 4.1 RC1 нужно отключить реализацию DShot bitbang по умолчанию командой `set dshot_bitbang=off`. Не забудьте вернуть её в `auto`, если хотите снова переключиться на DShot bitbang.
 
-### Snippets for supported targets
+### Сниппеты для поддерживаемых target {#snippets-for-supported-targets}
 
-| Target          | Install Snippet                                                                          | Notes                                                              | Supported Motors                     |
-| --------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------ |
-| AG3XF4          | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1 - M4 (tested Mister_M)            |
-| AIKONF4         | [Snippet](https://github.com/betaflight/bidircfg/blob/master/AIKONF4-upgrade.cf)         |                                                                    | M1 - M4 (tested fujin)               |
-| AIRBOTF7        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested by Asizon)             |
-| ALIENFLIGHTNGF7 | [Snippet](https://github.com/betaflight/bidircfg/blob/master/ALIENFLIGHTNGF7-upgrade.cf) | M3 doesn't work, use one of M5-9 instead. LED doesn't work with M1 | M1-M2, M4-M9                         |
-| ALIENWHOOP      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4                                |
-| ANYFCF7         | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1 M2 M3 M4 M5 M6 M9                 |
-| ANYFCM7         | [Snippet](https://github.com/betaflight/bidircfg/blob/master/ANYFCM7-upgrade.cf)         |                                                                    | M1 M2 M3 M4 M5 M7 M9 M10             |
-| BETAFLIGHTF4    | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1 - M4 ok (tested Balint)           |
-| CLRACINGF4      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/CLRACINGF4-upgrade.cf)      |                                                                    | M1-M4 ok                             |
-| CLRACINGF7      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/CLRACINGF7-upgrade.cf)      | Motor 4 doesn't work. Use the LED pad instead                      | M1 M2 M3 M5                          |
-| CRAZYBEEF4DX    | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 ok (tested Noctaro)            |
-| CRAZYBEEF4FR    | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 ok (tested joelucid)           |
-| DALRCF4         | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DALRCF4-upgrade.cf)         |                                                                    | M1-M6 (tested QuadMcFly)             |
-| DALRCF722DUAL   | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DALRCF722DUAL-upgrade.cf)   |                                                                    | M1-M6. But either M5 or M6           |
-| DYSF4PRO        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested BRadFPV)               |
-| ELINF405        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested elin-neo)              |
-| ELINF722        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested elin-neo)              |
-| EXF722DUAL      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/EXF722DUAL-upgrade.cf)      |                                                                    | M1-M8                                |
-| FLYWOOF7DUAL    | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M6                                |
-| FORTINIF4       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4(tested QuadMcFly)              |
-| FOXEERF722DUAL  | [Snippet](https://github.com/betaflight/bidircfg/blob/master/FOXEERF722DUAL-upgrade.cf)  |                                                                    | M1-M6                                |
-| FURYF4          | [Snippet](https://github.com/betaflight/bidircfg/blob/master/FURYF4SD-upgrade.cf)        |                                                                    | M1-M4, No LED support, Tested RawFPV |
-| FURYF7          | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4                                |
-| HAKRCF722       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/HAKRCF722-upgrade.cf)       |                                                                    | M1-M6                                |
-| KAKUTEF4V2      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 tested                         |
-| KISSFCV2F7      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/KISSFCV2F7-upgrade.cf)      |                                                                    | M1-M6                                |
-| LUXF4OSD        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 tested (Mister_M)              |
-| MAMBAF411       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | DMA & timer reviewed by joelucid     |
-| MAMBAF722       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/MAMBAF722-upgrade.cf)       |                                                                    | M1-M4 tested (kc10kevin)             |
-| MATEKF405       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 tested (Wudz_17)               |
-| MATEKF411       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | DMA & timer reviewed by joelucid     |
-| MATEKF411RX     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | DMA & timer reviewed by joelucid     |
-| MATEKF722       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M8                                |
-| MATEKF722SE     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/MATEKF722SE-upgrade.cf)     | M5 does not work                                                   | M1-M4, M6-M8                         |
-| MLTEMPF4        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested RC2 monko760)          |
-| NERO            | [Snippet](https://github.com/betaflight/bidircfg/blob/master/NERO-upgrade.cf)            |                                                                    | M1-M8                                |
-| NOX             | [Snippet](https://github.com/betaflight/bidircfg/blob/master/NOX-upgrade.cf)             |                                                                    | M1-M4                                |
-| NUCLEOF7        | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         | M4 does not work but can be replaced with M6                       | M1-M3,M6                             |
-| NUCLEOF722      | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         | M4 does not work but can be replaced with M6                       | M1-M3,M6                             |
-| OMNIBUSF4       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested omerco)                |
-| OMNIBUSF4SD     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 (tested joe lucid)             |
-| OMNIBUSF4FW     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4 tested (skonk)                 |
-| OMNIBUSF7       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/OMNIBUSF7-upgrade.cf)       |                                                                    | M1-M4 (tested in RC2 IgguT)          |
-| OMNINXTF7       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M4                                |
-| PYRODRONEF4     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/PYRODRONEF4-upgrade.cf)     |                                                                    | M1-M4 (tested fujin)                 |
-| REVOLTOSD       | [Snippet](https://github.com/betaflight/bidircfg/blob/master/REVOLT-upgrade.cf)          |                                                                    | M1-M4 (tested JayBird)               |
-| SPEEDYBEEF4     | [Snippet](https://github.com/betaflight/bidircfg/blob/master/SPEEDYBEEF4-upgrade.cf)     |                                                                    | Flavoredcrayon                       |
-| SPRACINGF7DUAL  | [Snippet](https://github.com/betaflight/bidircfg/blob/master/SPRACINGF7DUAL-upgrade.cf)  |                                                                    | M1-M10                               |
-| TMOTORF4        |                                                                                          | M4-M5 does not work but can be replaced with M6                    | M1-M3, M6                            |
-| YUPIF7          | [Snippet](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                    | M1-M6                                |
+| Target          | Установить сниппет                                                                       | Примечания                                                     | Поддерживаемые моторы                       |
+| --------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------- |
+| AG3XF4          | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1 - M4 (тестировал Mister_M)               |
+| AIKONF4         | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/AIKONF4-upgrade.cf)         |                                                                | M1 - M4 (тестировал fujin)                  |
+| AIRBOTF7        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал Asizon)                   |
+| ALIENFLIGHTNGF7 | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/ALIENFLIGHTNGF7-upgrade.cf) | M3 не работает, используйте один из M5-9. LED не работает с M1 | M1-M2, M4-M9                                |
+| ALIENWHOOP      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4                                       |
+| ANYFCF7         | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1 M2 M3 M4 M5 M6 M9                        |
+| ANYFCM7         | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/ANYFCM7-upgrade.cf)         |                                                                | M1 M2 M3 M4 M5 M7 M9 M10                    |
+| BETAFLIGHTF4    | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1 - M4 ок (тестировал Balint)              |
+| CLRACINGF4      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/CLRACINGF4-upgrade.cf)      |                                                                | M1-M4 ок                                    |
+| CLRACINGF7      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/CLRACINGF7-upgrade.cf)      | Мотор 4 не работает. Используйте вместо него площадку LED      | M1 M2 M3 M5                                 |
+| CRAZYBEEF4DX    | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 ок (тестировал Noctaro)               |
+| CRAZYBEEF4FR    | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 ок (тестировал joelucid)              |
+| DALRCF4         | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DALRCF4-upgrade.cf)         |                                                                | M1-M6 (тестировал QuadMcFly)                |
+| DALRCF722DUAL   | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DALRCF722DUAL-upgrade.cf)   |                                                                | M1-M6. Но либо M5, либо M6                  |
+| DYSF4PRO        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал BRadFPV)                  |
+| ELINF405        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал elin-neo)                 |
+| ELINF722        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал elin-neo)                 |
+| EXF722DUAL      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/EXF722DUAL-upgrade.cf)      |                                                                | M1-M8                                       |
+| FLYWOOF7DUAL    | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M6                                       |
+| FORTINIF4       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал QuadMcFly)                |
+| FOXEERF722DUAL  | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/FOXEERF722DUAL-upgrade.cf)  |                                                                | M1-M6                                       |
+| FURYF4          | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/FURYF4SD-upgrade.cf)        |                                                                | M1-M4, без поддержки LED, тестировал RawFPV |
+| FURYF7          | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4                                       |
+| HAKRCF722       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/HAKRCF722-upgrade.cf)       |                                                                | M1-M6                                       |
+| KAKUTEF4V2      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 проверено                             |
+| KISSFCV2F7      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/KISSFCV2F7-upgrade.cf)      |                                                                | M1-M6                                       |
+| LUXF4OSD        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 проверено (Mister_M)                  |
+| MAMBAF411       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | DMA и таймеры проверил joelucid             |
+| MAMBAF722       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/MAMBAF722-upgrade.cf)       |                                                                | M1-M4 проверено (kc10kevin)                 |
+| MATEKF405       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 проверено (Wudz_17)                   |
+| MATEKF411       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | DMA и таймеры проверил joelucid             |
+| MATEKF411RX     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | DMA и таймеры проверил joelucid             |
+| MATEKF722       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M8                                       |
+| MATEKF722SE     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/MATEKF722SE-upgrade.cf)     | M5 не работает                                                 | M1-M4, M6-M8                                |
+| MLTEMPF4        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал RC2 monko760)             |
+| NERO            | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/NERO-upgrade.cf)            |                                                                | M1-M8                                       |
+| NOX             | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/NOX-upgrade.cf)             |                                                                | M1-M4                                       |
+| NUCLEOF7        | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         | M4 не работает, но его можно заменить на M6                    | M1-M3,M6                                    |
+| NUCLEOF722      | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         | M4 не работает, но его можно заменить на M6                    | M1-M3,M6                                    |
+| OMNIBUSF4       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал omerco)                   |
+| OMNIBUSF4SD     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 (тестировал joe lucid)                |
+| OMNIBUSF4FW     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4 проверено (skonk)                     |
+| OMNIBUSF7       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/OMNIBUSF7-upgrade.cf)       |                                                                | M1-M4 (тестировал в RC2 IgguT)              |
+| OMNINXTF7       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M4                                       |
+| PYRODRONEF4     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/PYRODRONEF4-upgrade.cf)     |                                                                | M1-M4 (тестировал fujin)                    |
+| REVOLTOSD       | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/REVOLT-upgrade.cf)          |                                                                | M1-M4 (тестировал JayBird)                  |
+| SPEEDYBEEF4     | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/SPEEDYBEEF4-upgrade.cf)     |                                                                | Flavoredcrayon                              |
+| SPRACINGF7DUAL  | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/SPRACINGF7DUAL-upgrade.cf)  |                                                                | M1-M10                                      |
+| TMOTORF4        |                                                                                          | M4-M5 не работает, но их можно заменить на M6                  | M1-M3, M6                                   |
+| YUPIF7          | [Сниппет](https://github.com/betaflight/bidircfg/blob/master/DEFAULT-upgrade.cf)         |                                                                | M1-M6                                       |
 
-Please add additional verified configurations here.
+Пожалуйста, добавляйте сюда другие проверенные конфигурации.
 
-### Unsupported targets
+### Неподдерживаемые target {#unsupported-targets}
 
-| Target | Notes |
-| ------ | ----- |
+| Target | Примечания |
+| ------ | ---------- |
 
-Below is a description of the settings in the config snippets.
+Ниже описаны настройки из сниппетов конфигурации.
 
-### Loop times and DShot protocol
+### Время контура и протокол DShot {#loop-times-and-dshot-protocol}
 
-Bidirectional DShot works with DShot 300, 600 and 1200, and also with Proshot 1000. For practical purposes, DShot 600 works well at all PID loop rates.
+Двунаправленный DShot работает с DShot 300, 600 и 1200, а также с Proshot 1000. Для практических целей DShot 600 хорошо работает при любых частотах контура ПИД.
 
-Remember that for each frame sent there will now be a frame coming back, and between input and output frames there is a period of 30us to switch the line, DMA, and timers. The loop time selection needs to be low enough that given the DShot protocol rate both frames + 50 us fit into one gyro loop iteration.
+Помните, что на каждый отправленный кадр теперь будет приходить ответный кадр, а между входными и выходными кадрами есть период 30 мкс на переключение линии, DMA и таймеров. Время контура должно быть достаточно малым, чтобы при данной скорости протокола DShot оба кадра + 50 мкс укладывались в одну итерацию контура гироскопа.
 
-Both bidirectional DShot and the RPM filter are fairly CPU intensive and it is very important for the loop rates to be exactly on spot so that the filters get tuned to the right frequencies. It is recommended to run at 4k/4k with DShot 600 for your initial test flight. All DShot speeds should work at that loop rate.
+И двунаправленный DShot, и фильтр RPM довольно ресурсоёмки для CPU, и очень важно, чтобы частоты контура были точно выдержаны, чтобы фильтры настраивались на правильные частоты. Для первого тестового полёта рекомендуется работать на 4k/4k с DShot 600. Все скорости DShot должны работать при такой частоте контура.
 
-On F4, RPM telemetry costs about 3-4uS per motor per line direction change. Something around 24-32uS is required for the line direction switching both directions together. The RPM filter has 36 notch filters that get dynamically tuned at 1000Hz update frequency.
+На F4 телеметрия оборотов стоит примерно 3–4 мкс на мотор на каждое изменение направления линии. Около 24–32 мкс требуется на переключение направления линии в обе стороны вместе. В фильтре RPM 36 режекторных фильтров, которые динамически настраиваются с частотой обновления 1000 Гц.
 
-8k4k is good on most F405's; 8k8k is possible, but often needs overclocking. F411's will require over-clocking to run at 8k4k. F7's run 8k8k without problems.
+8k4k хорошо работает на большинстве F405; 8k8k возможно, но часто требует разгона. F411 потребуют разгона для работы на 8k4k. F7 работают на 8k8k без проблем.
 
-You may need to switch off any extended startup melody, since that may interfere with bidirectional DShot. The standard startup tones are fine.
+Возможно, придётся отключить любую расширенную мелодию запуска, так как она может мешать двунаправленному DShot. Стандартные звуки запуска подходят.
 
-### DMA
+### DMA {#dma}
 
-The current implementation requires normal DMA to be used, not burst DMA. Turning burst DMA off may, of itself, not work with a given FC. You can try it out in advance:
+Текущая реализация требует использования обычного DMA, а не burst DMA. Отключение burst DMA само по себе может не работать с данным FC. Можно попробовать заранее:
 
 `set dshot_burst = OFF`
 
-And test whether your quad still flies. If so proceed to the next step:
+И проверить, летает ли ещё квадрокоптер. Если да, переходите к следующему шагу:
 
-### Enabling new scheduler policy
+### Включение новой политики планировщика {#enabling-new-scheduler-policy}
 
-Since the RPM filter works with very narrow notch filters, it's imperative that the gyro loop time does not vary and is exactly as specified. This used to require low loop rates and overclocking. A scheduler change has now been added, which allows consistent gyro rates even at higher loop rates. Bidirectional DShot requires enabling this feature:
+Поскольку фильтр RPM работает с очень узкими режекторными фильтрами, критично, чтобы время контура гироскопа не менялось и точно соответствовало заданному. Раньше это требовало низких частот контура и разгона. Теперь добавлено изменение планировщика, которое позволяет стабильные частоты гироскопа даже на более высоких частотах контура. Двунаправленный DShot требует включения этой функции:
 
 `set scheduler_optimize_rate = ON`
 
-### Enabling Bidirectional DShot
+### Включение двунаправленного DShot {#enabling-bidirectional-dshot}
 
 `set dshot_bidir = ON`
 
-See if your motors still spin up. If so try detach the USB cable, connect a battery and reconnect USB. Now go to the CLI and type `status`. You should see DShot telemetry being reported. The reported RPM should be zero for each motor and there should be few errors.
+Проверьте, раскручиваются ли ещё моторы. Если да, попробуйте отсоединить кабель USB, подключить батарею и снова подключить USB. Теперь перейдите в CLI и введите `status`. Вы должны увидеть передаваемую телеметрию DShot. Передаваемые обороты должны быть нулевыми для каждого мотора, а ошибок должно быть мало.
 
-### Motor Poles
+### Полюса моторов {#motor-poles-1}
 
-The ESCs report eRPM, which needs to be converted to RPM using the number of poles (magnets) of the motors. These are found on the bell of the motor, not the stator magnets where the windings are located. Typical 5" motors have 14 poles, so that is the default setting. Smaller motors have fewer poles, often 12. Count them or look up the motor specs and configure using:
+ESC передают eRPM, который нужно преобразовать в RPM по числу полюсов (магнитов) моторов. Они находятся на колоколе мотора, а не на магнитах статора, где расположены обмотки. У типичных моторов 5" 14 полюсов, поэтому это значение по умолчанию. У меньших моторов полюсов меньше, часто 12. Посчитайте их или посмотрите характеристики мотора и настройте так:
 
 `set motor_poles = 14`
 
-### Verifying consistent loop time
+### Проверка стабильного времени контура {#verifying-consistent-loop-time}
 
-**Important:**
+**Важно:**
 
-After enabling all of the above features double check that your loop rate is consistent. If not select a lower loop rate. Remember that unlike effective filtering, loop time has very minimal effect on [flight performance](https://github.com/betaflight/betaflight/issues/7327).
+После включения всех перечисленных функций ещё раз проверьте, что частота контура стабильна. Если нет — выберите более низкую частоту. Помните, что в отличие от эффективной фильтрации время контура очень слабо влияет на [лётные характеристики](https://github.com/betaflight/betaflight/issues/7327).
 
-To do so enter `tasks` in the CLI and check that the gyro rate matches what you have specified (Note: Battery should be connected to FC to get accurate loop rate results). For example:
+Для этого введите в CLI `tasks` и проверьте, что частота гироскопа совпадает с заданной (примечание: для точных результатов частоты контура батарея должна быть подключена к FC). Например:
 
 ```
 # tasks
@@ -351,29 +351,29 @@ RX Check Function                   2       1                         0
 Total (excluding SERIAL)                        46.0%   37.1%
 ```
 
-You need to check the _GYRO/PID_ line:
+Нужно проверить строку _GYRO/PID_:
 
 ```
 02 - (       GYRO/PID)   7999      43      34   34.8%   27.6%      2845
 ```
 
-In this case we have the Gyro/PID configured in 8k/8k and this line show us that it is executing at a rate of 7999Hz. This must be very, very close to the 8k value (8000Hz). A recommendation will be maintain the error under the 1%.
+В этом случае Gyro/PID настроен на 8k/8k, и эта строка показывает, что он выполняется с частотой 7999 Гц. Это должно быть очень-очень близко к значению 8k (8000 Гц). Рекомендуется держать ошибку в пределах 1 %.
 
-### Debug modes
+### Режимы отладки {#debug-modes}
 
-There are two blackbox debug modes to verify the RPM filter: RPM_FILTER logs the frequency of each motor as reported by the ESC. DSHOT_RPM_TELEMETRY logs the unconverted eRPM.
+Есть два режима отладки Blackbox для проверки фильтра RPM: RPM_FILTER записывает частоту каждого мотора, как её сообщает ESC. DSHOT_RPM_TELEMETRY записывает непреобразованный eRPM.
 
-## TPA
+## TPA {#tpa}
 
-This snippet will set a 4.0x build to the 4.1 default of 65% D only TPA starting at 1250
+Этот сниппет переведёт сборку 4.0x на значение TPA по умолчанию из 4.1 — 65 % только для D, начиная с 1250
 
 ```
 set tpa_rate = 65
 set tpa_breakpoint = 1250
 ```
 
-### References
+### Ссылки {#references}
 
-[Bidirectional DShot PR](https://github.com/betaflight/betaflight/pull/7264)
+[PR двунаправленного DShot](https://github.com/betaflight/betaflight/pull/7264)
 
-[Rpm Filter PR](https://github.com/betaflight/betaflight/pull/7271)
+[PR фильтра RPM](https://github.com/betaflight/betaflight/pull/7271)

@@ -1,374 +1,374 @@
-# Failsafe
+# Failsafe {#failsafe}
 
-If the radio link is lost, or the receiver fails or becomes disconnected, the pilot will have no control over their aircraft.
+Если радиосвязь потеряна, или приёмник отказал или отключился, пилот теряет управление аппаратом.
 
-Betaflight provides a Failsafe system to safely manage this potential hazard. The flight controller can be programmed to either
+Betaflight предоставляет систему Failsafe, чтобы безопасно справляться с этой потенциальной опасностью. Полётный контроллер можно запрограммировать так, чтобы он либо
 
-- disarm and drop
-- to apply a fixed throttle value, and other specific values, with the intent of descending in a controlled manner
-- to activate GPS Rescue and autonomously fly home (requires a working GPS module)
-
-:::danger
-Always confirm that your failsafe system is working properly before flying!
-:::
-
-## Introduction
-
-There are two types of failsafe:
-
-**Receiver based failsafe** is where the receiver is configured to send specific values on specific channels to the flight controller when the radio link is lost. Normally the values are configured so that the aircraft either cuts motors and falls, or descends in a controlled manner. See your receiver's documentation for this method. Since the data received appears 'normal', the flight controller will be unaware that the link is down. The failsafe settings in the firmware will not be triggered, and you will not see anything in the OSD.
-
-**Flight Controller based failsafe** is where the receiver is configured to send 'no data', or for a PPM Rx to send invalid values (ie a value below `rx_min_usec`), when the link is lost. Some receivers may send a 'link lost' packet in the data stream to the FC at the same time. The flight controller always monitors for the absence of incoming data, 'link lost' packets or bad PPM values. When the flight controller determines that the link is lost, it will respond according to the failsafe settings as set in Configurator. If warnings in the OSD are enabled, a link loss warning will appear.
+- дизармился и падал
+- применял фиксированное значение газа и другие заданные значения с намерением снижаться контролируемым образом
+- активировал GPS Rescue и автономно летел домой (нужен работающий GPS-модуль)
 
 :::danger
-**We do NOT recommend using receiver based failsafe!**
-
-Always ensure that the receiver is configured to 'send no data' on signal loss!
+Всегда убеждайтесь, что ваша система failsafe работает правильно, прежде чем летать!
 :::
 
-## Flight Controller based failsafe overview
+## Введение {#introduction}
 
-Flight Controller failsafe continuously monitors the integrity of the radio link.
+Есть два типа failsafe:
 
-It is essential that the Receiver is configured to send **no data** (no packets at all) on signal loss, otherwise Flight Controller based failsafe will never realize that anything is wrong.
+**Failsafe на стороне приёмника** — это когда приёмник настроен отправлять определённые значения на определённых каналах полётному контроллеру при потере радиосвязи. Обычно значения настраивают так, чтобы аппарат либо выключал моторы и падал, либо снижался контролируемым образом. О этом методе см. документацию вашего приёмника. Поскольку полученные данные выглядят «нормально», полётный контроллер не узнает, что связь потеряна. Настройки failsafe в прошивке не сработают, и вы ничего не увидите в OSD.
 
-Flight Controller failsafe will work if the wires connecting the FC to the Receiver come loose, or break, or your receiver locks up.
+**Failsafe на стороне полётного контроллера** — это когда приёмник настроен отправлять «нет данных», а для PPM-приёмника — неверные значения (то есть значение ниже `rx_min_usec`), при потере связи. Некоторые приёмники могут одновременно отправлять в потоке данных на FC пакет «связь потеряна». Полётный контроллер всегда следит за отсутствием входящих данных, пакетами «связь потеряна» или неверными значениями PPM. Когда полётный контроллер определяет, что связь потеряна, он реагирует согласно настройкам failsafe, заданным в конфигураторе. Если предупреждения в OSD включены, появится предупреждение о потере связи.
 
-### Flight Controller failsafe has three stages:
+:::danger
+**Мы НЕ рекомендуем использовать failsafe на стороне приёмника!**
 
-**Signal Validation** is a short (100ms) period in which the absence of incoming data is noted, the last received values are 'held'.
+Всегда убеждайтесь, что приёмник настроен на «send no data» при потере сигнала!
+:::
 
-If signal validation fails, i.e. no signal for more than 100ms:
+## Обзор failsafe на стороне полётного контроллера {#flight-controller-based-failsafe-overview}
 
-- the flight controller holds the last known good values for a further 300ms, and then activates failsafe stage 1 values, and
-- an arming block will be initiated, and `RXLOSS` will shown in the OSD while that block is active; these will persist for at least the `failsafe_recovery_delay` period.
+Failsafe полётного контроллера непрерывно следит за целостностью радиосвязи.
 
-**Failsafe Stage 1**, or the 'Guard' period, applies the Stage 1 **Channel Fallback Settings** for up to the `failsafe_delay` period (1.5s by default in 4.5, 1.0s in 4.4), counted from the time of the last valid packet. If any valid data arrives while in Stage 1, the flight controller will respond to it immediately, and the failsafe process stops. During stage 1, he pilot may notice jerky or intermittent stick responsiveness if the signal comes and goes.
+Крайне важно, чтобы приёмник был настроен отправлять **no data** (вообще никаких пакетов) при потере сигнала, иначе failsafe полётного контроллера никогда не поймёт, что что-то не так.
 
-**Failsafe Stage 2** is entered if the **Failsafe Stage 1** or "Guard" period is exceeded. The user decides what will happen in Stage 2. By default, the craft immediately disarms and drops. Alternatively, it can enter `Landing Mode` or `GPS Rescue`.
+Failsafe полётного контроллера сработает, если провода, соединяющие FC с приёмником, ослабнут или порвутся, или если приёмник зависнет.
 
-When signal returns, after Stage 2 has started, it must be continuously good for at least the `failsafe_recovery_delay` period before the signal can be considered 'fully recovered'. Only then will the `RXLOSS` message be cleared, and control inputs considered 'real'. In Betaflight 4.5 the `failsafe_recovery_delay` period is 500ms, but if built with the `RACE_PRO` option, it is only 100ms; in 4.4 it was 1.0s.
+### У failsafe полётного контроллера три этапа: {#flight-controller-failsafe-has-three-stages}
+
+**Проверка сигнала** — короткий (100 мс) период, в течение которого отмечается отсутствие входящих данных, а последние полученные значения «удерживаются».
+
+Если проверка сигнала не проходит, то есть сигнала нет больше 100 мс:
+
+- полётный контроллер удерживает последние достоверные значения ещё 300 мс, а затем активирует значения этапа 1 failsafe, и
+- запускается блокировка армирования, и пока она активна, в OSD показывается `RXLOSS`; всё это сохраняется как минимум на период `failsafe_recovery_delay`.
+
+**Этап 1 failsafe**, или период «защиты», применяет **настройки резервных значений каналов** этапа 1 на время до периода `failsafe_delay` (по умолчанию 1,5 с в 4.5, 1,0 с в 4.4), считая от момента последнего достоверного пакета. Если в течение этапа 1 приходит любой достоверный пакет, полётный контроллер немедленно на него реагирует, и процесс failsafe прекращается. На этапе 1 пилот может заметить рывки или перебои в отклике на стики, если сигнал то появляется, то пропадает.
+
+**Этап 2 failsafe** начинается, если **этап 1 failsafe**, или период «защиты», превышен. Что произойдёт на этапе 2, решает пользователь. По умолчанию аппарат немедленно дизармится и падает. В качестве альтернативы можно включить `Landing Mode` или `GPS Rescue`.
+
+Когда сигнал возвращается после начала этапа 2, он должен быть непрерывно хорошим как минимум в течение периода `failsafe_recovery_delay`, прежде чем его можно считать «полностью восстановленным». Только после этого сообщение `RXLOSS` снимается, а вводы управления считаются «настоящими». В Betaflight 4.5 период `failsafe_recovery_delay` равен 500 мс, но если прошивка собрана с опцией `RACE_PRO`, он равен всего 100 мс; в 4.4 он был 1,0 с.
 
 :::note
 
-When signal fully recovers after a Stage 2 Failsafe:
+Когда сигнал полностью восстанавливается после этапа 2 failsafe:
 
-- `RXLOSS` will go away,
-- if Stage 2 was a GPS Rescue, the quad will start checking the inputs for stick movements that are needed to return control to the pilot; when they are detected, and only then, will full control will be returned to the pilot, as if nothing had happened.
-- in other Stage 2 modes, if the quad has disarmed, the pilot **must disarm before they can re-arm**, and the`NOT_DISARMED` warning will be shown in the OSD until the arm switch is put in the disarmed position.
+- `RXLOSS` исчезнет,
+- если на этапе 2 был GPS Rescue, квадрокоптер начнёт проверять вводы на движения стиков, нужные для возврата управления пилоту; когда они обнаружены, и только тогда, полное управление вернётся пилоту, как будто ничего не случилось.
+- в других режимах этапа 2, если квадрокоптер дизармился, пилот **должен дизармиться, прежде чем снова армироваться**, и предупреждение `NOT_DISARMED` будет показываться в OSD, пока тумблер армирования не переведён в положение дизарма.
 
 :::
 
-A transmitter switch may be configured to immediately activate Flight Controller failsafe. This is useful for field testing the failsafe system and as a **_`PANIC`_** switch when you lose orientation. Reversing that switch immediately returns full control to the pilot.
+Тумблер аппаратуры можно настроить так, чтобы он немедленно активировал failsafe полётного контроллера. Это удобно для полевых испытаний системы failsafe и как переключатель **_`PANIC`_**, когда вы потеряли ориентацию. Возврат этого тумблера немедленно возвращает полное управление пилоту.
 
-### Signal Validation
+### Проверка сигнала {#signal-validation}
 
-**Signal loss** means:
+**Потеря сигнала** означает:
 
-- **no incoming data packets**, or that the receiver is sending **failsafe mode** or **frame dropped** packets, for more than 100ms, or
-- **_invalid pulse length_** data on any flight channel for more than 300ms (PPM receivers only)
+- **нет входящих пакетов данных**, или приёмник отправляет пакеты **режима failsafe** или **сброшенных кадров**, дольше 100 мс, или
+- данные **_неверной длины импульса_** на любом полётном канале дольше 300 мс (только для PPM-приёмников)
 
-`RXLOSS` should be displayed in the warnings field of the OSD when signal loss is detected. This is an 'early warning' of significant packet loss - an indicator that the link is in a bad way. The `RXLOSS` message will be held for half a second (100ms in `RACE_PRO` builds, one second in 4.4), even if the signal loss is brief. During this time, the quad will not respond to arming commands, for safety reasons.
+`RXLOSS` должен отображаться в поле предупреждений OSD при обнаружении потери сигнала. Это «раннее предупреждение» о значительной потере пакетов — индикатор того, что связь в плохом состоянии. Сообщение `RXLOSS` удерживается полсекунды (100 мс в сборках `RACE_PRO`, одна секунда в 4.4), даже если потеря сигнала была краткой. В это время квадрокоптер из соображений безопасности не реагирует на команды армирования.
 
-When the FC decides that signal loss has occurred, the values on the bad channels, or on all channels for total packet loss, will be held at their last received value for 300ms from the last known good data.
+Когда FC решает, что потеря сигнала произошла, значения на плохих каналах или на всех каналах при полной потере пакетов удерживаются на последнем полученном значении в течение 300 мс с момента последних достоверных данных.
 
-If valid incoming data is detected during the signal validation period, the signal is considered 'normal' again, the signal loss detection timers are reset.
+Если в течение периода проверки сигнала обнаруживаются достоверные входящие данные, сигнал снова считается «нормальным», а таймеры обнаружения потери сигнала сбрасываются.
 
-After 300ms with no valid data, the previously held values are replaced with Stage 1 Failsafe values, and we enter Stage 1 Failsafe.
+Через 300 мс без достоверных данных ранее удерживаемые значения заменяются значениями этапа 1 failsafe, и мы входим в этап 1 failsafe.
 
-When a failsafe switch is enabled, and Failsafe is set to use Stage 1, the flight channels (Roll, Pitch, Yaw and Throttle), but not the auxiliary channels, are immediately set to Stage 1 values, without any delay.
+Когда включён тумблер failsafe и Failsafe настроен на использование этапа 1, полётные каналы (крен, тангаж, рыскание и газ), но не вспомогательные каналы, немедленно переводятся в значения этапа 1 без задержки.
 
-### Stage 1 Failsafe
+### Этап 1 failsafe {#stage-1-failsafe}
 
-**Stage 1** applies fixed values after confirmed signal loss.
+**Этап 1** применяет фиксированные значения после подтверждённой потери сигнала.
 
-**The default Stage 1 duration**, or 'guard time' is 1.5 seconds in 4.5 (1.0s in 4.4), with a minimum of 200ms. The countdown to Stage 2 starts from the time of the last good packet. The Stage 1 duration may be customised via the "Guard time for stage 2 activation" parameter in Configurator (`failsafe_delay` in the CLI).
+**Длительность этапа 1 по умолчанию**, или «время защиты», — 1,5 секунды в 4.5 (1,0 с в 4.4), минимум 200 мс. Отсчёт до этапа 2 начинается с момента последнего хорошего пакета. Длительность этапа 1 можно изменить параметром «Guard time for stage 2 activation» в конфигураторе (`failsafe_delay` в CLI).
 
-**During Stage 1 Failsafe from signal loss**, by default, all stick positions are set to the 'fallback' values (centered, throttle zero), and the current switch positions are held. These settings can be customised in Configurator's 'Channel fallback settings' panel in the failsafe tab, or with the CLI command `rxfail` (see the [rxfail](/docs/wiki/guides/current/Rx#rx-loss-configuration) section in the Rx documentation). For example, the pilot may choose a hover throttle value, or to activate Level mode, in Stage 1, by configuring the relevant fallback switch or aux channel values.
+**Во время этапа 1 failsafe из-за потери сигнала** по умолчанию все положения стиков переводятся в «резервные» значения (в центр, газ в ноль), а текущие положения тумблеров удерживаются. Эти настройки можно изменить в панели «Channel fallback settings» на вкладке failsafe конфигуратора или командой CLI `rxfail` (см. раздел [rxfail](/docs/wiki/guides/current/Rx#rx-loss-configuration) в документации по Rx). Например, пилот может выбрать значение газа для зависания или включить режим Level на этапе 1, настроив соответствующее резервное значение тумблера или AUX-канала.
 
-The PID system remains active in Stage 1.
+На этапе 1 система ПИД остаётся активной.
 
-If signal returns during the Signal Validation or Stage 1 periods, control is immediately returned to the pilot, and the failsafe timers are reset.
+Если сигнал возвращается во время проверки сигнала или этапа 1, управление немедленно возвращается пилоту, а таймеры failsafe сбрасываются.
 
 :::danger
-Because Stage 1 cuts throttle to zero by default, the craft may immediately start to fall from the sky. It may be better to set this to a throttle value where the quad descends slowly, or just hovers. It is essential to do this when GPS Rescue is enabled for Stage 2 Failsafe, or the quad may crash in Stage 1 before the Rescue has time to start.
+Поскольку этап 1 по умолчанию сбрасывает газ в ноль, аппарат может сразу начать падать с неба. Возможно, лучше задать такое значение газа, при котором квадрокоптер медленно снижается или просто висит. Это обязательно нужно сделать, когда для этапа 2 failsafe включён GPS Rescue, иначе квадрокоптер может разбиться на этапе 1, прежде чем Rescue успеет начать.
 :::
 
-**Stage 1 may be activated by a transmitter switch**. The switch should be configured in Configurator's Modes Tab to enable failsafe, and the `failsafe_switch_mode` should be set to `STAGE1`. Note that:
+**Этап 1 может активироваться тумблером аппаратуры**. Тумблер нужно назначить на вкладке Modes конфигуратора для включения failsafe, а `failsafe_switch_mode` следует задать как `STAGE1`. Учтите, что:
 
-- the effect is immediate,
-- the aux channels remain active, and
-- returning the switch to normal terminates the failsafe behavior immediately.
+- эффект наступает немедленно,
+- AUX-каналы остаются активными, и
+- возврат тумблера в нормальное положение немедленно прекращает поведение failsafe.
 
 :::caution
-If the switch is held ON for longer than the `failsafe_delay` period, the flight controller will enter Stage 2 (see below), and, depending on how Stage 2 is configured, may immediately drop, or disarm.
+Если держать тумблер включённым дольше периода `failsafe_delay`, полётный контроллер войдёт в этап 2 (см. ниже) и, в зависимости от настройки этапа 2, может сразу упасть или дизармиться.
 :::
 
-There is no dedicated 'Stage 1' indicator in the OSD. The flight mode field in the OSD does _not_ show `!FS!` during stage 1.
+Отдельного индикатора «этап 1» в OSD нет. Поле режима полёта в OSD _не_ показывает `!FS!` на этапе 1.
 
-### Stage 2 Failsafe
+### Этап 2 failsafe {#stage-2-failsafe}
 
-Stage 2 Failsafe is entered when signal loss persists longer then the configured Stage 1 period. Stage 2 may also be entered with a failsafe switch. Once active:
+Этап 2 failsafe начинается, когда потеря сигнала длится дольше заданного периода этапа 1. В этап 2 можно также войти тумблером failsafe. После активации:
 
-- the selected `Stage 2 Failsafe_procedure` applies.
-- `!FS!` will be shown in the Flight Mode field of the OSD.
-- `RUNAWAY_TAKEOFF` protection is enabled in failsafe before 4.3, but later versions disable it, to avoid unwanted mid-air disarms that could occur in GPS Rescue.
+- применяется выбранная `Stage 2 Failsafe_procedure`.
+- в поле Flight Mode в OSD будет показано `!FS!`.
+- защита `RUNAWAY_TAKEOFF` включена в failsafe до 4.3, но в более поздних версиях она отключается, чтобы избежать нежелательных дизармов в воздухе, которые могут случиться при GPS Rescue.
 
-Entering Stage 2 is not possible until 5 seconds after the flight controller boots up. This is to prevent unwanted activation, as in the case of TX/RX gear with long bind procedures, before the Rx sends out valid data.
+Войти в этап 2 нельзя в первые 5 секунд после загрузки полётного контроллера. Это предотвращает нежелательную активацию, например в случае аппаратуры TX/RX с долгой процедурой биндинга, до того как Rx начнёт отправлять достоверные данные.
 
-Stage 2 Failsafe can be activated by an aux channel switch. If the switch behavior is set to `STAGE2` (`failsafe_switch_mode` in the CLI), Stage 2 activates immediately. Otherwise it waits until Stage 1 is complete.
+Этап 2 failsafe можно активировать тумблером на AUX-канале. Если поведение тумблера задано как `STAGE2` (`failsafe_switch_mode` в CLI), этап 2 активируется немедленно. Иначе он ждёт завершения этапа 1.
 
-When the flight controller enters Stage 2, it implements one of three (actually, four) possible Stage 2 Failsafe procedures::
+Когда полётный контроллер входит в этап 2, он выполняет одну из трёх (на самом деле четырёх) возможных процедур этапа 2 failsafe::
 
-- **Drop**, the default, causing immediate disarm and motor stop. There is a time delay before re-arming is possible
-- **Landing Mode**, where the sticks are centered, throttle is held at a defined value, and the aux channels are set as configured for Stage 1 (which could include configuring an aux channel to enable Level mode). These settings will apply for the Landing Time (`failsafe_off_delay` period), which defaults to 1 second, but can be longer. At the end of this period, the quad will disarm (and crash). Landing Mode can be hazardous, since the motors and PIDs are active, and you cannot control where the quad goes. If the machine crashes and the props get stuck, they can burn out, though if the PID errors are bad enough, the runaway takeoff system may disarm the quad.
-- **GPS Rescue**, where, with a GPS module, the quad will transfer stick and throttle control to the GPS controller, and it will fly home and land.
-- **Just Disarm**, a 'fourth' internal mode, which applies if the throttle has been held low for at least 10 seconds before entering Stage 2 (unless the mode is set to GPS Return). This can sometimes cause confusion when testing failsafe. Always test with throttle up at some point before the test. Its primary purpose is to force a disarm if the user powers down their radio after landing, but has forgotten to remove the lipo. This prevents the quad entering Landing Mode, for example, spinning the props up unintentionally.
+- **Drop**, по умолчанию, вызывает немедленный дизарм и остановку моторов. Перед возможностью повторного армирования есть задержка
+- **Landing Mode**, где стики центрируются, газ удерживается на заданном значении, а AUX-каналы задаются так, как настроено для этапа 1 (что может включать настройку AUX-канала для включения режима Level). Эти настройки действуют в течение времени посадки (периода `failsafe_off_delay`), который по умолчанию равен 1 секунде, но может быть больше. В конце этого периода квадрокоптер дизармится (и падает). Landing Mode может быть опасен, так как моторы и ПИД активны, и вы не можете управлять тем, куда летит квадрокоптер. Если аппарат упадёт и пропеллеры застрянут, они могут сгореть, хотя при достаточно больших ошибках ПИД система защиты от улёта может дизармить квадрокоптер.
+- **GPS Rescue**, где при наличии GPS-модуля квадрокоптер передаёт управление стиками и газом GPS-контроллеру, и тот летит домой и садится.
+- **Just Disarm**, «четвёртый» внутренний режим, который применяется, если газ удерживался низким как минимум 10 секунд до входа в этап 2 (если режим не задан как GPS Return). Это иногда вызывает путаницу при тестировании failsafe. Всегда перед тестом хотя бы раз поднимите газ. Его главная цель — принудительно дизармить, если пользователь после посадки выключил аппаратуру, но забыл отсоединить липо. Это предотвращает вход квадрокоптера в Landing Mode, например непреднамеренную раскрутку пропеллеров.
 
-If the link is restored, control will be returned to the pilot:
+Если связь восстанавливается, управление вернётся пилоту:
 
-- in Landing Mode, when the RC signal has recovered for longer than the `failsafe_recovery_delay` period, or
-- in GPS Rescue Mode, when the link has returned for `failsafe_recovery_delay` and the pilot has moved the sticks more than 30 degrees out from center.
+- в Landing Mode, когда сигнал RC восстанавливался дольше периода `failsafe_recovery_delay`, или
+- в режиме GPS Rescue, когда связь вернулась на `failsafe_recovery_delay` и пилот отклонил стики больше чем на 30 градусов от центра.
 
 :::warning
-**There is no way to instantly recover from Stage 2 Failsafe caused by signal loss, or from a disarm at the end of Stage 2**.
+**Нет способа мгновенно восстановиться после этапа 2 failsafe, вызванного потерей сигнала, или после дизарма в конце этапа 2**.
 :::
 
-At the end of the stage 2 procedure, the flight controller will disarm. The word `FAILSAFE` will alternate with `RXLOSS` in the warnings field.
+В конце процедуры этапа 2 полётный контроллер дизармится. В поле предупреждений слово `FAILSAFE` будет чередоваться с `RXLOSS`.
 
-The pilot cannot re-arm until after the `failsafe_recovery_delay` period expires. All the usual arming checks apply; arming switches must be off, throttle must be zero, and if the accelerometer is enabled, the quad must be within `small_angle` range.
+Пилот не может армироваться, пока не истечёт период `failsafe_recovery_delay`. Применяются все обычные проверки армирования: тумблеры армирования должны быть выключены, газ должен быть в нуле, а если включён акселерометр, квадрокоптер должен быть в пределах диапазона `small_angle`.
 
-After a failsafe disarm, if the link is restored while the Arming switch is active, the quad will not automatically re-arm itself. The OSD message `NOT_DISARMED` will be shown (`BAD_RX` before 4.5). The user must drop the arm switch to 'disarm' before it can be re-armed.
+После дизарма по failsafe, если связь восстанавливается, пока тумблер армирования активен, квадрокоптер не армируется сам автоматически. В OSD будет показано сообщение `NOT_DISARMED` (`BAD_RX` до 4.5). Пользователь должен перевести тумблер армирования в положение «дизарм», прежде чем снова армироваться.
 
-When Stage 2 is initiated by aux switch, recovery is immediate when the switch is reversed, unless the `failsafe_switch_mode` is set to `KILL`.
+Когда этап 2 запускается AUX-тумблером, восстановление происходит сразу при возврате тумблера, если `failsafe_switch_mode` не задан как `KILL`.
 
-### Drop Mode
+### Режим Drop {#drop-mode}
 
-The default signal loss behavior with 1.5 seconds of stage 1 'guard time' is:
+Поведение по умолчанию при потере сигнала с 1,5 секунды «времени защиты» этапа 1:
 
-- 300ms holding last values
-- the next 1200ms at idle throttle with sticks centered (the default Stage 1 or fallback settings)
-- followed by disarm and drop.
+- 300 мс удержания последних значений
+- следующие 1200 мс на холостом газу с центрированными стиками (настройки этапа 1 или резервные по умолчанию)
+- затем дизарм и падение.
 
-Recovery within the Stage 1 time is immediate, but if Stage 2 completes, and the quad disarms, the `failsafe_recovery_delay` time must expire before re-arming is possible.
+Восстановление в течение времени этапа 1 происходит мгновенно, но если этап 2 завершается и квадрокоптер дизармится, перед повторным армированием должно истечь время `failsafe_recovery_delay`.
 
-Drop Mode is typically used by racers and park fliers. Racers often reduce the `failsafe_recovery_delay` to a short time so they can re-arm quickly.
+Режим Drop обычно используют гонщики и парковые пилоты. Гонщики часто уменьшают `failsafe_recovery_delay` до короткого времени, чтобы быстро армироваться заново.
 
-In Drop Mode, the `failsafe_delay`, or guard time, should be long enough that a brief Rx loss will be tolerated without leading to a disarm. Shorter guard times will stop the motors more quickly when signal is lost. In practice the minimum safe guard time is 200ms. Any shorter and you are vulnerable to false failsafes from brief signal loss.
+В режиме Drop `failsafe_delay`, или время защиты, должно быть достаточно большим, чтобы кратковременная потеря сигнала Rx переносилась без дизарма. Более короткое время защиты остановит моторы быстрее при потере сигнала. На практике минимальное безопасное время защиты — 200 мс. Если меньше, вы уязвимы к ложным failsafe из-за кратковременной потери сигнала.
 
-The `failsafe_recovery_delay` is how long the signal must be 'good' for before you're allowed to re-arm after being disarmed by the Drop procedure. By default this is 0.5 seconds in 4.5, 0.1 seconds in 4.5 if built with the `RACE_PRO` option, and is 1.0s in 4.4. The reason is that some radio links can be erratic when they recover, so don't make the duration too short without first checking that the quad doesn't go bezerk when the signal recovers. Remember that to recover from Stage 2, the pilot must toggle disarm - re-arm. The OSD message `NOT_DISARMED` will be shown (`BAD_RX` before 4.5) if the arm switch is in the armed position and signal has recovered. If you see this, you can re-arm by disarming, then re-arming.
+`failsafe_recovery_delay` — это сколько времени сигнал должен быть «хорошим», прежде чем можно будет снова армироваться после дизарма процедурой Drop. По умолчанию это 0,5 секунды в 4.5, 0,1 секунды в 4.5, если прошивка собрана с опцией `RACE_PRO`, и 1,0 с в 4.4. Причина в том, что некоторые радиолинки могут быть нестабильными при восстановлении, поэтому не делайте длительность слишком короткой, пока не проверите, что квадрокоптер не сходит с ума при восстановлении сигнала. Помните, что для восстановления после этапа 2 пилот должен переключить тумблер: дизарм — армирование. Сообщение OSD `NOT_DISARMED` будет показано (`BAD_RX` до 4.5), если тумблер армирования находится в положении «армировано», а сигнал восстановился. Если вы это видите, можно армироваться, дизармившись, а затем армировавшись заново.
 
-### Landing Mode
+### Режим Landing Mode {#landing-mode}
 
-This can be used to apply a defined set of Aux switch settings and stick values for a set period of time after the Stage 1 or Guard period expires.
+Его можно использовать, чтобы применить заданный набор настроек AUX-тумблеров и значений стиков на определённый период времени после истечения этапа 1 или периода защиты.
 
-Historically, this was used to enable Level mode, and apply sufficient throttle for a gradual fall from a typical flight altitude. It had a role when people would hover at a consistent altitude and not do much else, potentially minimising the damage from a crash from altitude.
+Исторически его использовали, чтобы включить режим Level и задать достаточный газ для постепенного падения с типичной высоты полёта. У него была роль, когда люди висели на постоянной высоте и больше ничего не делали, что потенциально минимизировало ущерб от падения с высоты.
 
-However, it is s a potentially hazardous thing to do, and not generally recommended, because the quad will fall with active PIDs and will drift with the breeze. The motors may be active when it hits the ground, and could burn them out, and the quad could land on top of people with throttle on and fully active PIDs.
+Однако это потенциально опасное занятие, и его обычно не рекомендуют, потому что квадрокоптер будет падать с активными ПИД и дрейфовать по ветру. Моторы могут быть активны при ударе о землю и сгореть, а квадрокоптер может упасть на людей с включённым газом и полностью активными ПИД.
 
-Currently there is no impact detection like in GPS Rescue, but if `RUNAWAY_TAKEOFF` protection is enabled, it may disarm if there are sustained high PID levels in the absence of stick inputs.
+Сейчас нет обнаружения удара, как в GPS Rescue, но если защита `RUNAWAY_TAKEOFF` включена, он может дизармиться при устойчиво высоких уровнях ПИД в отсутствие вводов стиков.
 
-We do not recommend enabling this mode, other than for testing failsafe switches and figuring out suitable hover values for GPS Rescue.
+Мы не рекомендуем включать этот режим, кроме как для тестирования тумблеров failsafe и подбора подходящих значений для зависания для GPS Rescue.
 
-You will only regain normal flight control during Landing Mode after the signal is restored for more than the `failsafe_recovery_delay` period.
+Вы вернёте нормальное управление полётом во время Landing Mode только после того, как сигнал восстановится дольше периода `failsafe_recovery_delay`.
 
-**Configuring Landing Mode.**
+**Настройка Landing Mode.**
 
-1.  Enable Landing Mode as opposed to Drop as the failsafe procedure
-2.  Set `failsafe_off_delay` to an appropriate value based on how high you fly (how long you think it will take to land at the set throttle value).
-3.  Set `failsafe_throttle` to a value that allows the aircraft to descend at approximately one meter per second (default is 1000 which should be throttle off).
+1.  Включите Landing Mode вместо Drop как процедуру failsafe
+2.  Задайте `failsafe_off_delay` подходящее значение в зависимости от того, как высоко вы летаете (сколько, по-вашему, потребуется времени на посадку при заданном значении газа).
+3.  Задайте `failsafe_throttle` такое значение, при котором аппарат снижается примерно на один метр в секунду (по умолчанию 1000, что должно означать выключенный газ).
 
-The behavior with default one second of stage 1 'guard time' and a 10s Landing time is:
+Поведение при стандартной одной секунде «времени защиты» этапа 1 и времени посадки 10 с:
 
-- 300ms holding last values
-- the next 1,200ms at idle throttle with sticks centered (the default fallback settings)
-- 10s of landing throttle
-- your Stage 1 Aux switch values applied
+- 300 мс удержания последних значений
+- следующие 1 200 мс на холостом газу с центрированными стиками (резервные настройки по умолчанию)
+- 10 с газа для посадки
+- применённые значения AUX-тумблеров этапа 1
 
-### GPS Rescue Mode
+### Режим GPS Rescue {#gps-rescue-mode}
 
-The full details of GPS Rescue are covered in the wiki, and elsewhere.
+Полные подробности GPS Rescue описаны в вики и других местах.
 
-You will regain during GPS Rescue Mode only after signal restores for more than the `failsafe_recovery_delay` period AND you move the sticks more than 30 degrees out from center.
+Вы вернёте управление в режиме GPS Rescue только после того, как сигнал восстановится дольше периода `failsafe_recovery_delay` И вы отклоните стики больше чем на 30 градусов от центра.
 
 :::danger
-Do not forget to wiggle the sticks when attempting to recover from a true signal-loss GPS Rescue!
+Не забывайте шевелить стиками, пытаясь восстановиться после настоящего GPS Rescue по потере сигнала!
 :::
 
-You will regain the ability to re-arm after GPS Return terminates and disarms and the signal has been restored for more than the `failsafe_recovery_delay` period.
+Способность снова армироваться вернётся после того, как GPS Return завершится и дизармится, а сигнал будет восстановлен дольше периода `failsafe_recovery_delay`.
 
-### "Just Drop" Mode
+### Режим «Just Drop» {#just-drop-mode}
 
-This is an 'invisible' mode that is always present.
+Это «невидимый» режим, который присутствует всегда.
 
-It is intended to 'catch' the possibility that the pilot has landed, forgotten to disarm, and powered off their transmitter. This would result in a failsafe, and if Landing Mode was active, the motors could spin up.
+Он предназначен для «перехвата» возможности того, что пилот сел, забыл дизармиться и выключил аппаратуру. Это привело бы к failsafe, и если был активен Landing Mode, моторы могли бы раскрутиться.
 
-"Just Drop" looks at the throttle position, and if it has been down for 10s before turning the transmitter off, the failsafe system will immediately disarm the quad, and not enter Landing Mode. This protects the pilot, so long as they have throttle low for 10s before switching the radio off.
+«Just Drop» смотрит на положение газа, и если он был опущен в течение 10 с до выключения аппаратуры, система failsafe немедленно дизармит квадрокоптер и не входит в Landing Mode. Это защищает пилота, если он держит газ внизу 10 с перед выключением радио.
 
-### General Stage 2 SAFETY Considerations
+### Общие меры безопасности этапа 2 {#general-stage-2-safety-considerations}
 
-- Keep the radio on, and the sticks in the disarmed position, until the quad is powered down.
-- When signal is restored while in Stage 2 Landing Mode, or when restoring normal control after a stick test of failsafe, the current throttle and stick positions will be applied to the craft. Take care not to have sticks in extreme positions when terminating a failsafe test, or in Stage 2 Landing Mode.
-- If `MOTOR_STOP` is active, the props may not be spinning while disarmed. If the radio is then switched off, the pilot may think that it is safe to pick up the quad. If Stage 2 is set to `Landing Mode`, **the props may spin up without warning at the end of Stage 1**.
-- Since 4.3, re-arming is possible, after a failsafe, without needing to power cycle the quad, so that if you crash after failsafe in an inaccessible area, and you can get close enough to regain signal, you can re-arm and fly out.
+- Держите радио включённым, а стики в положении дизарма, пока квадрокоптер не выключен.
+- Когда сигнал восстанавливается в Landing Mode этапа 2, или когда вы восстанавливаете нормальное управление после теста failsafe стиками, к аппарату применяются текущие положения газа и стиков. Следите, чтобы при завершении теста failsafe или в Landing Mode этапа 2 стики не были в крайних положениях.
+- Если активен `MOTOR_STOP`, пропеллеры могут не вращаться в дизарме. Если после этого выключить радио, пилот может подумать, что квадрокоптер можно безопасно поднять. Если этап 2 задан как `Landing Mode`, **пропеллеры могут раскрутиться без предупреждения в конце этапа 1**.
+- Начиная с 4.3 повторное армирование после failsafe возможно без перезапуска питания квадрокоптера, так что если вы разбились после failsafe в недоступном месте и можете подойти достаточно близко, чтобы восстановить сигнал, можно армироваться и улететь.
 
-## Failsafe Settings
+## Настройки failsafe {#failsafe-settings}
 
-Failsafe delays are configured in 0.1 second steps.
-1 step = 0.1sec
-1 second = 10 steps
+Задержки failsafe настраиваются шагами по 0,1 секунды.
+1 шаг = 0,1 с
+1 секунда = 10 шагов
 
-#### `failsafe_delay`
+#### `failsafe_delay` {#failsafe_delay}
 
-Guard time, or Failsafe Stage 1 period; the time before for failsafe Stage 2 activation after a lost signal. This is the amount of time the flight controller waits, after a signal loss, before activating Stage 2 Failsafe.
+Время защиты, или период этапа 1 failsafe; время до активации этапа 2 failsafe после потери сигнала. Это то, сколько времени полётный контроллер ждёт после потери сигнала, прежде чем активировать этап 2 failsafe.
 
-#### `failsafe_off_delay`
+#### `failsafe_off_delay` {#failsafe_off_delay}
 
-In Landing Mode, the time from Stage 2 initiation until the motors finally turn off. Throttle will be at 'failsafe_throttle' for this period of time. If you fly at higher altitudes you may need more time to descend safely.
+В Landing Mode — время от начала этапа 2 до окончательного выключения моторов. В течение этого периода газ будет на значении 'failsafe_throttle'. Если вы летаете на больших высотах, может понадобиться больше времени для безопасного снижения.
 
-#### `failsafe_throttle`
+#### `failsafe_throttle` {#failsafe_throttle}
 
-Throttle level used wile in Stage 2 Landing Mode. Specify a value that causes the aircraft to descend at about 1M/sec (relatively slowly).
+Уровень газа, используемый в Landing Mode этапа 2. Задайте значение, при котором аппарат снижается примерно на 1 м/с (относительно медленно).
 
 :::warning
-Default is set to 1000 which means throttle off, and will cause the quad to descend very rapidly
+По умолчанию задано 1000, что означает выключенный газ и приведёт к очень быстрому падению квадрокоптера
 :::
 
-#### `failsafe_switch_mode`
+#### `failsafe_switch_mode` {#failsafe_switch_mode}
 
-Configure the RC switched failsafe action. It can be one of:
+Настраивает действие failsafe по тумблеру RC. Может быть одним из:
 
-- `STAGE1` - activates Stage 1 Failsafe immediately. RC controls are applied as configured for Stage 1, but aux channels remain active. After the `failsafe_delay` guard time, Stage 2 is activated. This is useful if you want to simulate signal loss failsafe behavior. Recovery of signal immediately restores full pilot control.
-- `STAGE2` - skips Stage 1 and immediately activates the selected Stage 2 procedure. Useful if you want to assign instant auto-landing, GPS Return, or Drop, to a switch.
-- `KILL` - immediately disarms the quad with no delay. Your craft will crash. Note that a single glitch on the failsafe channel will immediately crash the quad. Re-arming is blocked for 1 second after signal is restored. A similar, but safer effect can be achieved by:
-  - setting `failsafe_switch_mode` to `STAGE2`, `failsafe_procedure` to `DROP`, and `failsafe delay` to 2. This gives a 200ms delay signal validation period, the shortest allowed, so that transient glitches on the failsafe channel will not falsely trigger a disarm. Drop recovery can be made faster than Kill by configuring a short `failsafe_recovery_delay` time (which can be as short as 200ms).
-  - using the arm switch. This does not introduce re-arming locking.
+- `STAGE1` — немедленно активирует этап 1 failsafe. Управление RC применяется так, как настроено для этапа 1, но AUX-каналы остаются активными. После времени защиты `failsafe_delay` активируется этап 2. Это удобно, если вы хотите сымитировать поведение failsafe при потере сигнала. Восстановление сигнала немедленно возвращает полное управление пилоту.
+- `STAGE2` — пропускает этап 1 и немедленно активирует выбранную процедуру этапа 2. Удобно, если хотите назначить на тумблер мгновенную автопосадку, GPS Return или Drop.
+- `KILL` — немедленно дизармит квадрокоптер без задержки. Ваш аппарат разобьётся. Учтите, что один сбой на канале failsafe немедленно разобьёт квадрокоптер. Повторное армирование блокируется на 1 секунду после восстановления сигнала. Похожего, но более безопасного эффекта можно добиться так:
+  - задать `failsafe_switch_mode` как `STAGE2`, `failsafe_procedure` как `DROP`, а `failsafe delay` как 2. Это даёт 200 мс задержки на проверку сигнала, минимально допустимую, так что кратковременные сбои на канале failsafe не вызовут ложный дизарм. Восстановление после Drop можно сделать быстрее, чем после Kill, настроив короткое время `failsafe_recovery_delay` (оно может быть всего 200 мс).
+  - использовать тумблер армирования. Это не вводит блокировку повторного армирования.
 
-#### `failsafe_throttle_low_delay`
+#### `failsafe_throttle_low_delay` {#failsafe_throttle_low_delay}
 
-Time throttle level must have been below `min_throttle` to prevent false failsafe initiation when the link is established after powering up the quad.
+Время, в течение которого газ должен быть ниже `min_throttle`, чтобы предотвратить ложный запуск failsafe при установлении связи после включения квадрокоптера.
 
-See [Rx documentation](/docs/wiki/guides/current/Rx).
+См. [документацию по Rx](/docs/wiki/guides/current/Rx).
 
-#### `failsafe_procedure`
+#### `failsafe_procedure` {#failsafe_procedure}
 
-- `DROP`: Just kill the motors and disarm (crash the craft). Re-arming is locked until RC link is available for at least 3 seconds and the arm switch (if used) is in the OFF position.
-- `AUTO-LAND`: Enable an auto-level mode, center the flight sticks and set the throttle to a predefined value (`failsafe_throttle`) for a predefined time (`failsafe_off_delay`). This should allow the craft to come to a safer landing. Re-arming is locked until RC link is available for at least 30 seconds and the arm switch (if used) is in the OFF position.
-  = `GPS_RESCUE` : Enable GPS Rescue.
+- `DROP`: просто выключить моторы и дизармиться (разбить аппарат). Повторное армирование заблокировано, пока связь RC доступна как минимум 3 секунды и тумблер армирования (если используется) не окажется в положении OFF.
+- `AUTO-LAND`: включить режим автовыравнивания, центрировать полётные стики и задать газ на предопределённое значение (`failsafe_throttle`) на предопределённое время (`failsafe_off_delay`). Это должно позволить аппарату совершить более безопасную посадку. Повторное армирование заблокировано, пока связь RC доступна как минимум 30 секунд и тумблер армирования (если используется) не окажется в положении OFF.
+  = `GPS_RESCUE` : включить GPS Rescue.
 
-#### `failsafe_recovery_delay`
+#### `failsafe_recovery_delay` {#failsafe_recovery_delay}
 
-Time for a recovered signal to be considered valid while in Stage 2 Failsafe. The signal must be 'good' for at least this time before control is returned to the pilot; the pilot cannot re-arm during this period. In GPS Return mode, this is the time required before the pilot's stick inputs will be assessed for the restoration of control. In Betaflight 4.5, this period is 0.5s by default, unless the `RACE_PRO` option was built into the firmware, when it is 0.1s by default. In Betaflight 4.4, this period is 1.0s. `RXLOSS` will still be shown in the OSD during the `failsafe_recovery_delay` period, since technically the signal is not yet considered OK.
+Время, в течение которого восстановленный сигнал должен считаться достоверным в этапе 2 failsafe. Сигнал должен быть «хорошим» как минимум это время, прежде чем управление вернётся пилоту; в этот период пилот не может армироваться. В режиме GPS Return это время, необходимое до того, как вводы стиков пилота будут оценены для восстановления управления. В Betaflight 4.5 этот период по умолчанию 0,5 с, если только в прошивку не собрана опция `RACE_PRO`, тогда он по умолчанию 0,1 с. В Betaflight 4.4 этот период равен 1,0 с. `RXLOSS` всё равно будет показываться в OSD в течение периода `failsafe_recovery_delay`, так как технически сигнал ещё не считается нормальным.
 
-Note that during the `failsafe_recovery_delay` period, the quad cannot be re-armed. To be re-armed, the quad must first be disarmed. If the arm stick is in the armed position when the `failsafe_recovery_delay` expires, the warning `NOT_DISARMED` will be shown. It means that you need to toggle the arm switch back to the disarm position, and then you can re-arm.
+Учтите, что в течение периода `failsafe_recovery_delay` квадрокоптер нельзя армировать. Чтобы армироваться, его сначала нужно дизармить. Если стик армирования находится в положении «армировано», когда `failsafe_recovery_delay` истекает, будет показано предупреждение `NOT_DISARMED`. Это значит, что нужно перевести тумблер армирования обратно в положение дизарма, и затем можно армироваться.
 
-#### `failsafe_stick_threshold`
+#### `failsafe_stick_threshold` {#failsafe_stick_threshold}
 
-For GPS Return, the angle in degrees that the sticks must be 'wiggled' away from center in order to return control to the pilot, assuming the signal has already recovered.
+Для GPS Return — угол в градусах, на который стики нужно «пошевелить» от центра, чтобы вернуть управление пилоту, при условии что сигнал уже восстановился.
 
-The idea is that as the quad flies home, the pilot leaves the sticks centered. Once they get video back, and see that Rx signal has returned, moving the sticks allows the pilot to regain control at a time that suits them, rather than just immediately signal returns.
+Идея в том, что пока квадрокоптер летит домой, пилот держит стики в центре. Как только он получает видео и видит, что сигнал Rx вернулся, движение стиками позволяет пилоту вернуть управление в удобный ему момент, а не сразу при возврате сигнала.
 
-#### `rx_min_usec`
+#### `rx_min_usec` {#rx_min_usec}
 
-The lowest channel value considered valid. e.g. PWM/PPM pulse length
+Наименьшее значение канала, считающееся достоверным. Например, длина импульса PWM/PPM
 
-#### `rx_max_usec`
+#### `rx_max_usec` {#rx_max_usec}
 
-The highest channel value considered valid. e.g. PWM/PPM pulse length
+Наибольшее значение канала, считающееся достоверным. Например, длина импульса PWM/PPM
 
-The `rx_min_usec` and `rx_max_usec` settings helps detect when your RX stops sending any data, enters failsafe mode or when the RX looses signal.
+Настройки `rx_min_usec` и `rx_max_usec` помогают обнаружить, когда ваш RX перестаёт отправлять данные, входит в режим failsafe или теряет сигнал.
 
-With a Graupner GR-24 configured for PWM output with failsafe on channels 1-4 set to OFF in the receiver settings then this setting, at its default value, will allow failsafe to be activated.
+С приёмником Graupner GR-24, настроенным на выход PWM с failsafe на каналах 1–4, установленным в OFF в настройках приёмника, эта настройка в своём значении по умолчанию позволит активировать failsafe.
 
-## Testing Failsafe
+## Тестирование failsafe {#testing-failsafe}
 
-**A transient Rx failure can emulated on the bench** by:
+**Кратковременный сбой Rx можно сымитировать на стенде** так:
 
-- Powering down the radio transmitter. This can take several button presses, and the radio may not power up unless all unless all switches are 'off'. That may not be helpful since the arm switch would need to be off.
-- Disabling the active Tx module in the radio transmitter. On most radios, this immediately stops sending any data to the receiver, and is the quickest and most effective way to emulate losing the Rx signal. Typically, when the Tx module is re-enabled, the transmitter immediately starts sending data again. This method is recommended.
-- Interrupting the power to the Rx module
+- Выключить аппаратуру. Это может потребовать нескольких нажатий кнопок, и радио может не включиться, если все тумблеры не в положении «off». Это может быть неудобно, так как тумблер армирования должен быть выключен.
+- Отключить активный модуль Tx в аппаратуре. На большинстве радио это немедленно прекращает отправку любых данных на приёмник и является самым быстрым и эффективным способом сымитировать потерю сигнала Rx. Обычно, когда модуль Tx снова включается, аппаратура сразу начинает отправлять данные. Этот метод рекомендуется.
+- Прервать питание модуля Rx
 
-Before testing failsafe, confirm what your radio does in Configurator's Rx tab in response to the actions above.
+Перед тестированием failsafe проверьте, что ваше радио делает на вкладке Rx конфигуратора в ответ на действия выше.
 
-**Bench test of Stage 1 - _remove the props!_.**
+**Стендовый тест этапа 1 — _снимите пропеллеры!_.**
 
-1. Set the Guard, or stage 1 time, to 10s (100)
-1. Set the Stage 2 procedure to Drop and a 'hover' value for the Stage 1 throttle value
-1. Arm the craft and throttle up briefly
-1. While wiggling the sticks, listen to the motors, and cause a loss of Rx link.
-1. Confirm that motors hold RPM for 300ms after the signal is lost, then drop to the configured Stage 1 throttle value, and stay there for 10s, until the quad disarms.
-1. Confirm that RXLOSS appears in the OSD while the link is down
-1. Re-arm the quad, and repeat the test, emulating a link failure.
-1. Within the stage 1 period, restore the link while wiggling the sticks with some throttle active.
-1. Confirm that immediately the link is restored, the motors start responding to the sticks
-1. Restore the Stage 1 time to your preferred value (default is 15, or 1.5s)
+1. Задайте время защиты, или этапа 1, 10 с (100)
+1. Задайте процедуру этапа 2 Drop и значение газа этапа 1 для «зависания»
+1. Армируйте аппарат и кратко поднимите газ
+1. Шевеля стиками, слушайте моторы и вызовите потерю связи Rx.
+1. Убедитесь, что моторы удерживают обороты 300 мс после потери сигнала, затем падают до заданного значения газа этапа 1 и остаются там 10 с, пока квадрокоптер не дизармится.
+1. Убедитесь, что пока связь потеряна, в OSD появляется RXLOSS
+1. Снова армируйте квадрокоптер и повторите тест, имитируя потерю связи.
+1. В течение периода этапа 1 восстановите связь, шевеля стиками при активном газе.
+1. Убедитесь, что сразу после восстановления связи моторы начинают реагировать на стики
+1. Верните время этапа 1 к предпочитаемому значению (по умолчанию 15, или 1,5 с)
 
-**Bench test of Stage 2 Drop Mode - _remove the props!_.**
+**Стендовый тест режима Drop этапа 2 — _снимите пропеллеры!_.**
 
-1. Configure Failsafe Stage 2 to Drop
-1. Arm the craft and throttle up briefly
-1. Emulate a link failure while wiggling throttle up and down
-1. Confirm the normal Stage 1 behavior, which should last 1.5s by default
-1. Confirm that the motors turn off and the quad disarms at the end of Stage 1.
+1. Настройте этап 2 failsafe на Drop
+1. Армируйте аппарат и кратко поднимите газ
+1. Сымитируйте потерю связи, шевеля газ вверх и вниз
+1. Убедитесь в нормальном поведении этапа 1, которое по умолчанию должно длиться 1,5 с
+1. Убедитесь, что в конце этапа 1 моторы выключаются и квадрокоптер дизармится.
 
-**Bench test of Stage 2 Landing Mode - _remove the props!_.**
+**Стендовый тест режима Landing Mode этапа 2 — _снимите пропеллеры!_.**
 
-1. Configure Failsafe Stage 2 to Landing Mode, with a suitable Landing Mode throttle value
-1. Arm the craft and throttle up briefly
-1. Emulate a link failure while wiggling throttle up and down
-1. Confirm the normal Stage 1 behavior, which should last 1.5s by default
-1. Confirm that the motors then receive a fixed throttle value for the Stage 2 duration. Note that if the quad is in Angle mode, the PIDs will cause the motors to spool up.
-1. Confirm that the motors turn off and the quad disarms at the completion of the Landing duration.
-1. Repeat the above, restoring the link while in Landing Mode.
-1. Confirm that control is returned to the pilot shortly after the link is restored
+1. Настройте этап 2 failsafe на Landing Mode с подходящим значением газа Landing Mode
+1. Армируйте аппарат и кратко поднимите газ
+1. Сымитируйте потерю связи, шевеля газ вверх и вниз
+1. Убедитесь в нормальном поведении этапа 1, которое по умолчанию должно длиться 1,5 с
+1. Убедитесь, что затем моторы получают фиксированное значение газа на время этапа 2. Учтите, что если квадрокоптер в режиме Angle, ПИД заставят моторы раскрутиться.
+1. Убедитесь, что по завершении времени посадки моторы выключаются и квадрокоптер дизармится.
+1. Повторите вышеописанное, восстанавливая связь в Landing Mode.
+1. Убедитесь, что управление возвращается пилоту вскоре после восстановления связи
 
-**Field test Landing Mode.**
+**Полевой тест Landing Mode.**
 
-Using a configured transmitter switch is good way to directly enter and exit Stage 2 Failsafe modes.
+Использование настроенного тумблера аппаратуры — хороший способ напрямую входить в режимы этапа 2 failsafe и выходить из них.
 
-1. Perform bench testing first!
-1. Find a place where you can hover at low altitude above something soft (long grass, ferns, heather, foam, etc.) in an unpopulated area away from buildings or people.
-1. Before testing Landing Mode, test Drop Mode, confirming that the Stage 1 value for throttle doesn't cause a flyaway, and that the quad disarms at the end of stage 1.
-1. Configure Stage 2 to Landing Mode, and enable Angle Mode using the relevant Stage 1 Aux channel.
-1. Check that both the Stage 1 and the Stage 2 Landing Mode throttle values are set to a value that should result in a slow descent. If in doubt, start with a LOW value.
-1. Plan how to emulate the link loss, and plan how to restore the link immediately if the quad starts to fly away (eg if the failsafe throttle is set too high), since you will not be able to disarm until the link is restored.
-1. Arm and hover only a meter or so above ground.
-1. Emulate the link loss.
-1. Confirm that the quad descends. Confirm that the motors continue to spin for the configured duration, then disarm. If `RUNAWAY_TAKEOFF` is enabled, the motors may disarm earlier if the PIDs wind up.
-1. Remove flight battery.
+1. Сначала выполните стендовые тесты!
+1. Найдите место, где можно зависнуть на небольшой высоте над чем-то мягким (высокая трава, папоротники, вереск, поролон и т. п.) в безлюдном месте вдали от зданий и людей.
+1. Перед тестированием Landing Mode протестируйте режим Drop, убедившись, что значение газа этапа 1 не вызывает улёта, а квадрокоптер дизармится в конце этапа 1.
+1. Настройте этап 2 на Landing Mode и включите режим Angle соответствующим AUX-каналом этапа 1.
+1. Проверьте, что значения газа и этапа 1, и Landing Mode этапа 2 заданы так, чтобы должен получиться медленный спуск. Если сомневаетесь, начните с НИЗКОГО значения.
+1. Продумайте, как сымитировать потерю связи, и как немедленно восстановить связь, если квадрокоптер начнёт улетать (например, если газ failsafe задан слишком высоким), так как дизармиться вы не сможете до восстановления связи.
+1. Армируйте и зависните всего в метре над землёй.
+1. Сымитируйте потерю связи.
+1. Убедитесь, что квадрокоптер снижается. Убедитесь, что моторы продолжают вращаться заданное время, затем дизарм. Если включён `RUNAWAY_TAKEOFF`, моторы могут дизармиться раньше, если ПИД накрутятся.
+1. Отсоедините полётную батарею.
 
-If the quad descends too quickly, increase failsafe Landing throttle setting.
+Если квадрокоптер снижается слишком быстро, увеличьте настройку газа Landing Mode.
 
-Ensure that the Landing duration is long enough for your craft to reach the ground from the altitudes you normally fly at.
+Убедитесь, что время посадки достаточно велико, чтобы аппарат достиг земли с высот, на которых вы обычно летаете.
 
-**Set up, configure and test GPS Rescue**
+**Настройка, конфигурация и тестирование GPS Rescue**
 
-Using a configured transmitter switch is good way to directly enter and exit Stage 2 Failsafe modes such as GPS Rescue.
+Использование настроенного тумблера аппаратуры — хороший способ напрямую входить в режимы этапа 2 failsafe, такие как GPS Rescue, и выходить из них.
 
-Always perform true emulated Rx loss testing before relying on GPS Rescue.
+Всегда выполняйте настоящий тест с имитацией потери Rx, прежде чем полагаться на GPS Rescue.
 
-See the GPS Rescue Wiki page for your firmware:
+См. страницу GPS Rescue в вики для вашей прошивки:
 
 - [GPS Rescue 4.4+](GPS-Rescue)
 - [GPS Rescue 4.1-4.3](GPS-Rescue-Mode-v4-1-to-v4-3)
-- [GPS Rescue before 4.1](/docs/wiki/guides/archive/GPS-Rescue-Mode)
+- [GPS Rescue до 4.1](/docs/wiki/guides/archive/GPS-Rescue-Mode)
 
-## Firmware code change history
+## История изменений кода прошивки {#firmware-code-change-history}
 
 Betaflight 4.5
 
-- Do not permit arming until the `failsafe_recovery_delay` period has expired
-- Set the `failsafe_recovery_delay`period to 500ms by default
-- The `RACE PRO` build option sets the default `failsafe_recovery_delay`period to 100ms, allowing faster re-arming after a failsafe.
-- Change the `BAD_RX` OSD message to `NOT_DISARMED`
-- GPS Rescue performance improvements
-- Fixes to minimise risk of GPS Rescue activation when armed immediately the link becomes active
-- `DEBUG_FAILSAFE` added
+- Не разрешать армирование, пока не истёк период `failsafe_recovery_delay`
+- Период `failsafe_recovery_delay` по умолчанию задан 500 мс
+- Опция сборки `RACE PRO` задаёт период `failsafe_recovery_delay` по умолчанию 100 мс, что позволяет быстрее армироваться после failsafe.
+- Сообщение OSD `BAD_RX` изменено на `NOT_DISARMED`
+- Улучшения производительности GPS Rescue
+- Исправления для минимизации риска активации GPS Rescue при армировании сразу после того, как связь становится активной
+- Добавлен `DEBUG_FAILSAFE`
 
 Betaflight 4.4
 
-- Dedicated task control for GPS Rescue
-- Many GPS Rescue changes, including automatically enter Level Mode even if switch not set
-- Many failsafe fixes, making the timing more accurate
-- `RX_LOSS` less frequently shown on OSD by requiring at least 100ms signal loss.
-- Immediate responses to stick initiated failsafe
+- Отдельное управление задачей для GPS Rescue
+- Много изменений GPS Rescue, включая автоматический вход в режим Level, даже если тумблер не задан
+- Много исправлений failsafe, делающих тайминги точнее
+- `RX_LOSS` реже показывается в OSD, так как требуется потеря сигнала минимум 100 мс.
+- Немедленные реакции на failsafe, инициируемый стиками

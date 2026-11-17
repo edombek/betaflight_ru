@@ -1,13 +1,13 @@
-# Servos & Servo Tilt
+# Сервоприводы и наклон сервопривода {#servos--servo-tilt}
 
-### Introduction
+### Введение {#introduction}
 
-## Starting with v3.1, default servo output assignments are deleted from the firmware. Instead, servo outputs must be explicitly assigned by`resource` CLI command. (For details of the `resource` command, please refer to [Betaflight resource remapping](/docs/wiki/guides/current/Resource-remapping).
+## Начиная с v3.1 назначения выходов сервоприводов по умолчанию удалены из прошивки. Вместо этого выходы сервоприводов нужно явно назначать командой CLI `resource`. (Подробности команды `resource` см. в разделе [переназначение ресурсов Betaflight](/docs/wiki/guides/current/Resource-remapping). {#starting-with-v31-default-servo-output-assignments-are-deleted-from-the-firmware-instead-servo-outputs-must-be-explicitly-assigned-byresource-cli-command-for-details-of-the-resource-command-please-refer-to-betaflight-resource-remapping}
 
-Background
-Internal on STM32 processors are Timers that are used for timing the output pulse to motor, servos, etc. Each FC board can have different STM32 pins connected to input & outputs on the FC. This is one of the main reasons for different Target hex files. The pins and internal resource are Defined in the "target'c' source files found [here.](https://github.com/betaflight/betaflight/tree/master/src/main/target)
+Предыстория
+Внутри процессоров STM32 есть таймеры, которые используются для формирования выходного импульса для моторов, сервоприводов и т. п. На каждой плате FC могут быть разные пины STM32, подключённые ко входам и выходам на FC. Это одна из главных причин существования разных hex-файлов для разных target. Пины и внутренние ресурсы определены в исходных файлах «target'c'», которые находятся [здесь.](https://github.com/betaflight/betaflight/tree/master/src/main/target)
 
-For example: The timer and channel assignment for outputs SPRacingF3/target.c lists:
+Например: назначение таймеров и каналов для выходов SPRacingF3/target.c выглядит так:
 
 ```
 Output 1: TIM16 CH1
@@ -21,55 +21,55 @@ Output 8: TIM15 CH2
 
 ```
 
-Grand rule is that channels of a timer can not be assigned to different functions.
-If you have motors connected to Outputs 3 and 4, then TIM4 is locked to motor and can not be used for something else. This means that you can not use Output 5 and 6 for servos. (The exceptional case is when motors are controlled by legacy PWM protocol; in this case, motors and servos may be able to be mixed on channels of the same timer. If this does not work for your board, see fixes below.)
+Главное правило — каналы одного таймера нельзя назначать разным функциям.
+Если моторы подключены к выходам 3 и 4, то TIM4 закреплён за моторами и не может использоваться для чего-то другого. Значит, выходы 5 и 6 нельзя использовать для сервоприводов. (Исключение — когда моторы управляются старым протоколом PWM; в этом случае моторы и сервоприводы, возможно, удастся смешать на каналах одного таймера. Если на вашей плате это не работает, см. исправления ниже.)
 
-Options are
-(1) Output 1 & 2: Servos and Output 3~6: Motors
+Возможные варианты:
+(1) Выходы 1 и 2: сервоприводы, а выходы 3–6: моторы
 
-or
+или
 
-(2) Output 1~4: Motors and Output 7 and 8: Servos
+(2) Выходы 1–4: моторы, а выходы 7 и 8: сервоприводы
 
-Then there is another point of consideration if you are using DShot; DMA channel conflict.
+Есть ещё один момент, если вы используете DShot: конфликт каналов DMA.
 
 ---
 
-### General Information
+### Общие сведения {#general-information}
 
-Use `resource list` to view current running assignments.
+Используйте `resource list`, чтобы увидеть текущие действующие назначения.
 
 ```
 resource list
 ```
 
-Servos are assigned to board pads/pins by resource CLI command.
+Сервоприводы назначаются на площадки/пины платы командой CLI resource.
 
 ```
 resource servo n xYY
 ```
 
-Here, n is a servo number starting from 1, xYY is a MCU pin identifier, for example, A8, c8 and B10.
+Здесь n — номер сервопривода, начиная с 1, а xYY — идентификатор пина MCU, например A8, c8 и B10.
 
-Notice that the servo numbers are 1 origin.
-This is different from servo numbering in the configurator's Servos tab.
-Servos you assign here as 1 and 2 corresponds to servos 0 and 1 in the Servos tab.
-
----
-
-### Examples
-
-Here are some examples of assignments. If you can't find a one that fit your needs, then you have to go read the hard boiled story: [Working on your own](#working-on-your-own) in the later half of this page.
-
-**Target/board maintainers, please add example entries that reflect mappings based on the v3.0.1 `pwm_mapping.c`; it can cover all the mappings, not only for servo tilts**
+Учтите, что номера сервоприводов начинаются с 1.
+Это отличается от нумерации сервоприводов на вкладке Servos конфигуратора.
+Сервоприводы, которые вы здесь назначаете как 1 и 2, соответствуют сервоприводам 0 и 1 на вкладке Servos.
 
 ---
 
-#### Example 1: NAZE32 "**Shift by 2**" style assignment
+### Примеры {#examples}
 
-If you have a NAZE32 already setup based on "**Shift Motor Outputs by 2**" rule, and it was working prior to v3.1, here is your assignment.
+Ниже несколько примеров назначений. Если не найдёте подходящего, придётся прочитать подробную историю: [Работа своими силами](#working-on-your-own) во второй половине этой страницы.
 
-**Note:** The default assignment uses motors 1-4 which will cause conflicts if you attempt to reassign servos to motors 5-6. On F1 boards, assign the Servos output to motors #1 & 2 to avoid timer conflicts and reassign Motors 1-4 to previous 3-6 pin assignments to prevent timer issues.
+**Сопровождающие target/плат, пожалуйста, добавляйте примеры, отражающие назначения на основе `pwm_mapping.c` из v3.0.1; это может покрыть все назначения, а не только наклоны сервоприводов**
+
+---
+
+#### Пример 1: назначение в стиле NAZE32 «**Shift by 2**» {#example-1-naze32-shift-by-2-style-assignment}
+
+Если у вас уже настроен NAZE32 по правилу «**Shift Motor Outputs by 2**» и это работало до v3.1, вот ваше назначение.
+
+**Примечание:** назначение по умолчанию использует моторы 1–4, что вызовет конфликты, если попытаться переназначить сервоприводы на моторы 5–6. На платах F1 назначайте выходы сервоприводов на моторы №1 и 2, чтобы избежать конфликтов таймеров, и переназначьте моторы 1–4 на прежние назначения пинов 3–6, чтобы не было проблем с таймерами.
 
 ```
 resource motor 1 none
@@ -85,28 +85,28 @@ save
 
 ---
 
-#### Example 2: SPRacing F3 Controlling External PWM triggered Buzzer
+#### Пример 2: SPRacing F3 управляет внешним бипером с запуском по PWM {#example-2-spracing-f3-controlling-external-pwm-triggered-buzzer}
 
-_This example is for controlling PWM triggered buzzer on Matek 5-in-1 PDB, but can be applied to other cases._
+_Этот пример — для управления бипером с запуском по PWM на PDB Matek 5-in-1, но его можно применить и к другим случаям._
 
-Objective: To control an external PWM controlled device (Matek 5-in-1 PDB buzzer), with SPRacing F3, using `IO_1[4]` (RC CH2) with AUX2 switch.
+Задача: управлять внешним устройством с управлением по PWM (бипером PDB Matek 5-in-1) с SPRacing F3, используя `IO_1[4]` (RC CH2) с тумблером AUX2.
 
-This can be accomplished by one of two ways:
+Это можно сделать одним из двух способов:
 
-> A. (Available for all v3.1) Use SERVO_TILT and assign AUX channel of your choice to servo 0 on the Servo tab.
+> A. (Доступно во всех v3.1) Используйте SERVO_TILT и назначьте выбранный AUX-канал на servo 0 на вкладке Servo.
 >
-> B. (Limited to v3.1.5 and later) Use CHANNEL_FORWARDING and set CLI variable channel_forwarding_start to your switch channel number.
+> B. (Только v3.1.5 и новее) Используйте CHANNEL_FORWARDING и задайте переменную CLI channel_forwarding_start равной номеру канала тумблера.
 
-Option A is recommended if gimbal servo is not used and number of devices are less than or equal to two
-(SERVO_TILT can only control two channels).
+Вариант A рекомендуется, если сервопривод подвеса не используется и устройств не больше двух
+(SERVO_TILT может управлять только двумя каналами).
 
-Here's step by step for option A, controlling `IO_1[4] (RC CH2)` with AUX2:
+Вот пошагово для варианта A — управление `IO_1[4] (RC CH2)` с AUX2:
 
-(1) BF3.1 does not configure any servo for you; you have to assign it explicitly.
+(1) BF3.1 не настраивает за вас никаких сервоприводов; их нужно назначать явно.
 
-(1-1) Make sure you are not using PPM input (CH2 shares a timer with PPM).
+(1-1) Убедитесь, что вы не используете вход PPM (CH2 делит таймер с PPM).
 
-(1-2) Use following CLI command
+(1-2) Используйте следующие команды CLI
 
 ```
 resource pwm 2 none
@@ -114,21 +114,21 @@ resource servo 1 a1
 save
 ```
 
-(2) Turn on `SERVO_TILT`
-(And turn off `CHANNEL_FORWARDING` if you have it on.)
+(2) Включите `SERVO_TILT`
+(и выключите `CHANNEL_FORWARDING`, если он включён.)
 
-(3) On Servo tab, check `A2` on `servo 0`.
-Resource command above specified `servo 1`, but this number is 1-origin, servo tab servos are 0-origin, so these are the same.
+(3) На вкладке Servo отметьте `A2` у `servo 0`.
+Команда resource выше указывала `servo 1`, но этот номер начинается с 1, а сервоприводы на вкладке — с 0, так что это одно и то же.
 
-(4) At this point, you should be able to confirm `servo 0` on Motor tab responding to AUX2 switch inputs.
+(4) В этот момент можно убедиться, что `servo 0` на вкладке Motor реагирует на входы тумблера AUX2.
 
-(5) And if you connect your external device to `IO_1[4]`, you should be able to confirm it is working.
+(5) А если подключить внешнее устройство к `IO_1[4]`, можно убедиться, что оно работает.
 
 ---
 
-#### Example 3: SPRacing F3 EVO Controlling External Still Camera Shutter
+#### Пример 3: SPRacing F3 EVO управляет затвором внешней фотокамеры {#example-3-spracing-f3-evo-controlling-external-still-camera-shutter}
 
-Motor output 8 was used
+Использовался выход мотора 8
 
 ```
 resource servo 1 b1
@@ -136,15 +136,15 @@ resource servo 1 b1
 
 ---
 
-#### Example4: Servo for Tri-Copter on an F3 board (thanks Bking1340)
+#### Пример 4: сервопривод для трикоптера на плате F3 (спасибо Bking1340) {#example4-servo-for-tri-copter-on-an-f3-board-thanks-bking1340}
 
-Just to give some feedback how I got my tricopter servo to work 100% on a F3 board(Xracer F303) and betaflight 3.1.7
+Просто чтобы поделиться опытом, как я заставил сервопривод трикоптера работать на 100 % на плате F3 (Xracer F303) с betaflight 3.1.7
 
-Motor 1-3 are connected to motor pin 1-3.
-I don`t want to draw power from the board with my servo, so the + - of the servo goes to a 5v ubec and the signal goes to motor pin 8 (On F3 boards Servos output to motors #7 & 8 to avoid Timer conflicts).
-Now you must assign your servo in cli:
-If you type 'resource' in the CLI, you will see that motor 8 are on A03, but Serial_Rx 2 are also on A03
-What I did is:
+Моторы 1–3 подключены к пинам моторов 1–3.
+Я не хочу питать сервопривод от платы, поэтому + и - сервопривода идут на 5-вольтовый ubec, а сигнал — на пин мотора 8 (на платах F3 сервоприводы выводятся на моторы №7 и 8, чтобы избежать конфликтов таймеров).
+Теперь нужно назначить сервопривод в CLI:
+Если ввести в CLI 'resource', вы увидите, что motor 8 находится на A03, но Serial_Rx 2 тоже на A03
+Что я сделал:
 
 ```
 Resource motor 8 None
@@ -152,178 +152,176 @@ Resource Serial_Rx 2 None
 Resource servo 1 A03
 ```
 
-And my servo are working, I did not have to change directions on servo or epa etc.
-I'm no pro and still don't know what Serial_Rx 2 are doing, but everything is working correctly in the last 2 flights. I have a taranis with a x4r on Sbus and smartport - pids are showing on my taranis as well as battery voltage - seems like I don't use Serial_Rx 2.
-I halved the P and I 50% from stock on yaw, but the tail were loose, went back to stock and it`s rock solid with no oscillation.
+И мой сервопривод заработал, менять направления на сервоприводе или epa и т. п. не пришлось.
+Я не профи и до сих пор не знаю, что делает Serial_Rx 2, но в последних 2 полётах всё работает правильно. У меня Taranis с x4r на Sbus и smartport — ПИД показываются на Taranis, как и напряжение батареи, — похоже, Serial_Rx 2 я не использую.
+Я уменьшил P и I по рысканию на 50 % от стока, но хвост был рыхлым, вернулся к стоку — и он как камень, без колебаний.
 
 ---
 
-#### Example 5: Setup for Matek F411 mini for Tricopter in Betaflight 3.2.2 by Flashted
+#### Пример 5: настройка Matek F411 mini для трикоптера в Betaflight 3.2.2 от Flashted {#example-5-setup-for-matek-f411-mini-for-tricopter-in-betaflight-322-by-flashted}
 
-If Firmware update is needed on F411, it is best done in the CLI.
+Если на F411 нужно обновить прошивку, лучше всего делать это в CLI.
 
-I have found these instructions work with the Betaflight 3.2.2, Something has changed in the higher versions that have made changes to how the tail servo outputs, and this method does not work with Betaflight 3.4.1, or higher.
+Я обнаружил, что эти инструкции работают с Betaflight 3.2.2. В более новых версиях что-то изменилось в том, как выводятся сигналы на сервопривод хвоста, и этот метод не работает с Betaflight 3.4.1 и новее.
 
-I have not tried between version 3.2.2 - 3.4.0 either. I am at the moment trying to figure out what has changed, and why, but, if you want to try with higher versions, try it, and try to figure it out. Betaflight 3.2.2 works with a minimum of effort to get your craft flying.
+Я также не пробовал версии между 3.2.2 и 3.4.0. Сейчас пытаюсь понять, что изменилось и почему, но если хотите попробовать с более новыми версиями — пробуйте и разбирайтесь. Betaflight 3.2.2 работает с минимумом усилий, чтобы поднять аппарат в воздух.
 
-In the future, I want to experiment with GPS rescue for tricopter, which Betaflight 3.2.2 does not support, so I am going to go forward to version 3.4.1 which supports GPS rescue, and start there.
+В будущем хочу поэкспериментировать с GPS rescue для трикоптера, который Betaflight 3.2.2 не поддерживает, поэтому собираюсь перейти на версию 3.4.1, где есть GPS rescue, и начать с неё.
 
-If you power down the board, press the bootloader button on the Matek F411 flight controller, and plug back in like a lot of other boards, it does not enter bootloader mode, and there is NO blinking LED confirming bootloader mode, at least with my windows 10 laptop. It does not work.
+Если выключить плату и нажать кнопку загрузчика на полётном контроллере Matek F411, а затем снова подключить, как на многих других платах, она не входит в режим загрузчика, и НЕТ мигающего светодиода, подтверждающего этот режим, по крайней мере с моим ноутбуком на Windows 10. Это не работает.
 
-If computer can't detect it, reinstall DFU drivers with zadig or use this https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe
+Если компьютер не видит её, переустановите драйверы DFU через zadig или используйте https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe
 
-To enter bootloader mode in CLI:
+Чтобы войти в режим загрузчика в CLI:
 
-In CLI
-
-Type
+В CLI введите
 
 bl
 
 enter
 
-Then bootloader mode is enabled, and newer firmware can be flashed.
+После этого режим загрузчика включён, и можно прошить более новую прошивку.
 
-Do a full CLI dump, to have a reference to the original file before making ANY changes. You may need a fixed starting point in case you have to start over. You must assign it to be a tricopter "first", and then "save and reboot" it as a tricopter so that all resources, and their designations will show up in the CLI.
+Сделайте полный dump CLI, чтобы иметь ссылку на исходный файл перед ЛЮБЫМИ изменениями. Может понадобиться фиксированная отправная точка, если придётся начать заново. Сначала нужно назначить его трикоптером, а затем «save and reboot» как трикоптер, чтобы в CLI появились все ресурсы и их назначения.
 
-Setup:
+Настройка:
 
-The first servo output channel is used for tail servo
-The first motor output channel is used for tail motor
-The second motor output channel is used for right motor
-The third motor output channel is used for left motor.
+Первый канал выхода сервоприводов используется для сервопривода хвоста
+Первый канал выхода моторов используется для мотора хвоста
+Второй канал выхода моторов используется для правого мотора
+Третий канал выхода моторов используется для левого мотора.
 
-The 2 front motors face forward and (tail) rear motor / servo facing towards you.
+Два передних мотора смотрят вперёд, а (хвостовой) задний мотор / сервопривод — на вас.
 
-On the board:
+На плате:
 
-Motor 1 - (rear) to motor output pin S1
+Мотор 1 — (задний) на пин выхода моторов S1
 
-Motor 2 (right) to motor output pin S2
+Мотор 2 (правый) на пин выхода моторов S2
 
-Motor 3 (left) to motor output pin S3
+Мотор 3 (левый) на пин выхода моторов S3
 
-Motor 4 motor output pin S4 is free, as this is a Tricopter.
+Пин мотора 4 (выход S4) свободен, так как это трикоптер.
 
-Motor pin 4 will not work for tail servo due to timing issue.
+Пин мотора 4 не будет работать для сервопривода хвоста из-за проблем с таймингом.
 
-(Tail servo setup is explained below, keep reading)
+(Настройка сервопривода хвоста объясняется ниже, читайте дальше.)
 
-If you need more outputs for servos, or as I needed strobes, motor 4 (S4) can't be remapped to servo if motor 3 (S3) is assigned to a motor. If S5 is used for a servo, S6 can be remapped to a servo also. I used S5 for telemetry in Taranis.
+Если нужно больше выходов для сервоприводов или, как мне, для стробоскопов, мотор 4 (S4) нельзя переназначить на сервопривод, если мотор 3 (S3) назначен мотору. Если S5 используется для сервопривода, S6 тоже можно переназначить на сервопривод. Я использовал S5 для телеметрии в Taranis.
 
-You can also use RSSI pad or LED pads for servo outputs.
+Можно также использовать площадку RSSI или площадки LED для выходов сервоприводов.
 
-I chose to try to disable motor 4, and noticed that I lost motor 2 when I tried to calibrate the esc's due to some Betaflight strangeness. I re-asigned motor 4 back to the original assignment, and motor 2 worked again, no problems. Go figure...
+Я попробовал отключить мотор 4 и заметил, что потерял мотор 2, когда попытался откалибровать ESC — из-за какой-то странности Betaflight. Я вернул мотору 4 исходное назначение, и мотор 2 снова заработал, без проблем. Поди разберись...
 
-In the BetaFlight GUI in the Receiver Tab is a selection for how the connection to the model is setup.
+В интерфейсе BetaFlight на вкладке Receiver есть выбор того, как настроено подключение к модели.
 
-Betaflight Defaults to AETR1234 Aileron, Elevator, Throttle, Rudder(yaw) Aux 1 2 3 4.
+По умолчанию Betaflight использует AETR1234: Aileron, Elevator, Throttle, Rudder (рыскание), Aux 1 2 3 4.
 
-This is an accepted standard setup on Taranis.
+Это принятая стандартная настройка на Taranis.
 
-In the Configuration tab:
+На вкладке Configuration:
 
 feature SERVO_TILT
 
 feature CHANNEL_FOWARDING
 
-Need to be OFF.
+должны быть ВЫКЛЮЧЕНЫ.
 
-Selecting TRICOPTER sets yaw output to servo automatically.
+Выбор TRICOPTER автоматически задаёт выход рыскания на сервопривод.
 
-How to set the tail servo:
+Как настроить сервопривод хвоста:
 
-I chose to use pin 6 in my setup for tail servo, as pin 5 in my setup is used for telemetry, as I stated earlier.
+В своей настройке я выбрал пин 6 для сервопривода хвоста, так как пин 5, как я говорил, используется для телеметрии.
 
-In the CLI:
+В CLI:
 
-Type
+Введите
 
 resource motor 6 none
 
 save
 
-Then the pin will be free.
+После этого пин освободится.
 
-Pin on board is S6, and B10 is the location of the pin.
+Пин на плате — S6, а местонахождение пина — B10.
 
-Type:
+Введите:
 
 resource servo 1 B10.
 
 save
 
-Nothing needs to be changed in the Servos tab for movement.
+На вкладке Servos для движения ничего менять не нужно.
 
-Do not draw power from the board with a servo especially on a tricopter.
+Не питайте сервопривод от платы, особенно на трикоптере.
 
-Positive, black negative are going to a pdb 5v output.
+Плюс и чёрный минус идут на 5-вольтовый выход PDB.
 
-The yellow or white wire, signal wire can be connected to motor pin 5, motor pin 6, 7 or 8, will work.
+Жёлтый или белый провод, сигнальный, можно подключить к пину мотора 5, 6, 7 или 8 — будет работать.
 
-IF you want to disable the tail servo when it's not armed, go to the CLI.
+ЕСЛИ хотите отключать сервопривод хвоста, когда аппарат не армирован, перейдите в CLI.
 
-Type:
+Введите:
 
 set tri_unarmed_servo = OFF
 
 save
 
-Or if you want it on.
+Или, если хотите, чтобы он был включён.
 
-Type:
+Введите:
 
 set tri_unarmed_servo = ON
 
 save
 
-Now check if your servo/motor are tilting in the correct direction.
+Теперь проверьте, в правильном ли направлении наклоняются сервопривод и мотор.
 
-If you move your yaw stick to the left, the motor must tilt to the right. If not, there are 2 ways to fix this.
+Если двинуть стик рыскания влево, мотор должен наклоняться вправо. Если нет, есть 2 способа это исправить.
 
-In CLI:
+В CLI:
 
-Type
+Введите
 
 Set yaw_control_direction = -1
 
 save
 
-If you quickly move your tail to the right the motor must tilt quickly to the left, and vice versa.
+Если быстро двинуть хвост вправо, мотор должен быстро наклониться влево, и наоборот.
 
-You can just reverse the yaw direction on your Tx, but it is better to do it in the Betaflight App, so the flight controller does not have to process the data.
+Можно просто реверсировать направление рыскания на аппаратуре, но лучше сделать это в приложении Betaflight, чтобы полётному контроллеру не приходилось обрабатывать эти данные.
 
-Set the endpoints in the Betaflight App so you have 40 degrees deflection in both directions, and neutral at as level as you can get it.
+Задайте конечные точки в приложении Betaflight так, чтобы получить отклонение 40 градусов в обе стороны и нейтраль как можно ровнее.
 
-An analog servo works as will a digital one in most cases my directions were not reversed with an analog servo, but may be with a digital.
+Аналоговый сервопривод работает так же, как цифровой; в большинстве случаев у меня направления с аналоговым сервоприводом не реверсировались, но с цифровым могут.
 
-Hopes this helps.
+Надеюсь, это поможет.
 
-Cheers!!!
-
----
+Успехов!!!
 
 ---
 
-#### New Example Place Holder
+---
+
+#### Заглушка для нового примера {#new-example-place-holder}
 
 ---
 
-### Working on your own
+### Работа своими силами {#working-on-your-own}
 
-There are several rules for successful servo MCU pin assignment.
+Есть несколько правил успешного назначения пинов MCU для сервоприводов.
 
-1. **The MCU pin must be connected to an accessible board pad or through-hole**
-   There may be a free unused MCU pin on your board, but without the pin broken out as an accessible pad or through-hole, you will end up with horrendous work of breaking out MCU pins by micro soldering.
+1. **Пин MCU должен быть подключён к доступной площадке или отверстию на плате**
+   На плате может быть свободный неиспользуемый пин MCU, но если он не выведен как доступная площадка или отверстие, придётся заниматься ужасной работой по выведению пинов MCU микропайкой.
 
-2. **The MCU pin must have a timer**
-   MCU pins are associated with different functions. Some are capable of working as UART signal pins, some are capable of working as I2C or SPI bus signal pins, and yet some are only capable of driving the pin logic high or low. Servo outputs need the timer function.
-   Pins associated with timer can be found out by executing `resource list` command and looking for "MOTOR" or "PWM" entries.
+2. **У пина MCU должен быть таймер**
+   Пины MCU связаны с разными функциями. Некоторые могут работать как пины сигнала UART, некоторые — как пины шины I2C или SPI, а некоторые могут только выставлять на пине логическую единицу или ноль. Выходам сервоприводов нужна функция таймера.
+   Пины, связанные с таймером, можно найти, выполнив команду `resource list` и поискав записи «MOTOR» или «PWM».
 
-3. **The timer should not collide with other uses**
-   This rule requires a bit of explanation. An MCU pin associated with _timer_ is connected to a _timer channel_ of the _timer_. Each _timer_ has it's own _time base_ (or clock), and all _timer channels_ on the same _timer_ behaves according to the _time base_.
-   Think, for example, a group of people looking at a (physical) clock with only one hand. Each is given a task of yelling out loud when the second hand advanced certain number of times. If you give them a clock with a hand advancing every second, they will yell based on seconds.
-   Now think of another group of people and give them a clock with a hand that advances once every hour. They will be yelling based on hours.
-   You can NOT mix someone told to yell at every X seconds with someone told to yell at every Y hours in a same group.
+3. **Таймер не должен конфликтовать с другими применениями**
+   Это правило требует небольших объяснений. Пин MCU, связанный с _таймером_, подключён к _каналу таймера_ этого _таймера_. У каждого _таймера_ есть своя _временная база_ (или тактовый генератор), и все _каналы таймера_ одного _таймера_ ведут себя согласно этой _временной базе_.
+   Представьте, например, группу людей, смотрящих на (физические) часы с одной стрелкой. Каждому дано задание громко крикнуть, когда стрелка сдвинется определённое число раз. Если дать им часы, у которых стрелка сдвигается каждую секунду, они будут кричать по секундам.
+   Теперь представьте другую группу людей и дайте им часы, у которых стрелка сдвигается раз в час. Они будут кричать по часам.
+   НЕЛЬЗЯ смешивать в одной группе того, кому велено кричать каждые X секунд, и того, кому велено кричать каждые Y часов.
 
-(To continue...)
+(Продолжение следует...)
