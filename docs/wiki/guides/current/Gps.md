@@ -1,265 +1,265 @@
-# GPS
+# GPS {#gps}
 
-GPS works best if the GPS receiver is mounted above and away from other sources of interference.
+GPS работает лучше всего, если GPS-приёмник установлен выше и вдали от других источников помех.
 
-The compass/mag sensor should be well away from sources of magnetic interference, e.g. keep it away from power wires, motors, ESCs.
+Компас/датчик магнитометра должен быть подальше от источников магнитных помех, например от проводов питания, моторов, ESC.
 
-Two GPS protocols are supported. NMEA text and UBLOX binary.
+Поддерживаются два протокола GPS: текстовый NMEA и двоичный UBLOX.
 
-## Enable GPS in BF Configurator
+## Включение GPS в BF Configurator {#enable-gps-in-bf-configurator}
 
-Enable the GPS from the CLI as follows:
+Включите GPS через CLI так:
 
-1. [configure a serial port to use for GPS.](Serial)
-1. set your GPS baud rate (leave it on AUTO if you are not sure)
-1. enable the `feature GPS`
-1. set the `gps_provider`
-1. connect your GPS to the serial port configured for GPS.
-1. save and reboot.
+1. [настройте последовательный порт для GPS.](Serial)
+1. задайте скорость порта GPS (оставьте AUTO, если не уверены)
+1. включите `feature GPS`
+1. задайте `gps_provider`
+1. подключите GPS к последовательному порту, настроенному для GPS.
+1. сохраните и перезагрузитесь.
 
 :::note
 
-GPS packet loss has been observed at 115200. Try using 57600 if you experience this.
+На 115200 наблюдались потери пакетов GPS. Если столкнётесь с этим, попробуйте 57600.
 
 :::
 
 :::note
 
-**The recommended PID loop rate while using GPS is 8k4k** (CLI: `set pid_process_denom = 2`).
+**Рекомендуемая частота контура PID при использовании GPS — 8k4k** (CLI: `set pid_process_denom = 2`).
 
-8k8k may simply not have enough CPU time available in the loop to support higher baud rates.
+При 8k8k в контуре может просто не хватать процессорного времени для более высоких скоростей порта.
 
-GPS code requires almost as much time as the Rx or OSD code. It is quite expensive.
+Код GPS требует почти столько же времени, сколько код Rx или OSD. Он довольно ресурсоёмкий.
 
-Check the `tasks` CLI command and the percentage CPU usage when using 8k8k.
+Проверьте команду CLI `tasks` и процент использования CPU при 8k8k.
 
 :::
 
-For the connections step check the Board documentation for pins and port numbers.
+Для шага с подключением смотрите документацию платы: пины и номера портов.
 
-### GPS Provider
+### Провайдер GPS {#gps-provider}
 
-Set the `gps_provider` appropriately, for example `set gps_provider=UBLOX`
+Задайте `gps_provider` соответственно, например `set gps_provider=UBLOX`
 
-| Value |
-| ----- |
-| NMEA  |
-| UBLOX |
+| Значение |
+| -------- |
+| NMEA     |
+| UBLOX    |
 
-### GPS Auto configuration
+### Автоконфигурация GPS {#gps-auto-configuration}
 
-When using UBLOX it is a good idea to use GPS auto configuration so your FC gets the GPS messages it needs.
+При использовании UBLOX хорошая идея — автоконфигурация GPS, чтобы FC получал нужные сообщения GPS.
 
-Enable GPS auto configuration as follows `set gps_auto_config=ON`.
+Включите автоконфигурацию GPS так: `set gps_auto_config=ON`.
 
 :::info
 
-In Betaflight 4.5, Auto Config has been rewritten and it is recommended to use. It will work for most pilots.
+В Betaflight 4.5 Auto Config переписан, и его рекомендуется использовать. Он работает для большинства пилотов.
 
 :::
 
-If you are not using GPS auto configuration then ensure your GPS receiver sends out the correct messages at the right frequency. See below for manual UBlox settings.
+Если вы не используете автоконфигурацию GPS, убедитесь, что GPS-приёмник отправляет правильные сообщения с нужной частотой. Ручные настройки UBlox см. ниже.
 
-### SBAS
+### SBAS {#sbas}
 
-When using a UBLOX GPS the SBAS mode can be configured using `gps_sbas_mode`.
+При использовании GPS UBLOX режим SBAS можно настроить через `gps_sbas_mode`.
 
-The default is AUTO.
+По умолчанию AUTO.
 
-| Value             | Region        |
-| ----------------- | ------------- |
-| AUTO              | Global        |
-| EGNOS             | Europe        |
-| WAAS              | North America |
-| MSAS              | Asia          |
-| GAGAN             | India         |
-| SouthPAN (SPAN)\* | Australia     |
+| Значение          | Регион           |
+| ----------------- | ---------------- |
+| AUTO              | Глобально        |
+| EGNOS             | Европа           |
+| WAAS              | Северная Америка |
+| MSAS              | Азия             |
+| GAGAN             | Индия            |
+| SouthPAN (SPAN)\* | Австралия        |
 
-\*NOTE: Currently being rolled out, usable in beta mode (safety-of-life certification planned in 2028). SBAS is region specific, make sure to check if your area is covered by an SBAS, and your receiver is capable of processing the area-specific signal (not all SBAS receivers can work with all SBAS satellites).
+\*ПРИМЕЧАНИЕ: сейчас внедряется, работает в бета-режиме (сертификация safety-of-life планируется на 2028 год). SBAS зависит от региона: обязательно проверьте, покрыт ли ваш район SBAS и способен ли ваш приёмник обрабатывать сигнал этого региона (не все SBAS-приёмники работают со всеми спутниками SBAS).
 
-If you use a regional specific setting you may achieve a faster GPS lock than using AUTO.
+Если задать настройку для конкретного региона, фиксация GPS может произойти быстрее, чем с AUTO.
 
-This setting only works when `gps_auto_config=ON`
+Эта настройка работает только при `gps_auto_config=ON`
 
-## GPS Receiver Configuration
+## Настройка GPS-приёмника {#gps-receiver-configuration}
 
-GPS units can either be configured using BF or manually.
+GPS-модули можно настраивать через BF или вручную.
 
-### u-blox GPS automatic (BF) configuration
+### Автоматическая (BF) настройка GPS u-blox {#u-blox-gps-automatic-bf-configuration}
 
-If `gps_auto_config=ON`, BF will go through several steps to automatically set up your GPS, taking into account whether it is connected to the configurator (enabling satellite view messages), and whether the module supports newer message types. If not, it will fall back to older message models automatically. Have a look in `gps.c`, in the `gpsInitUblox`method, in section `GPS_STATE_CONFIGURE`.
+Если `gps_auto_config=ON`, BF проходит несколько шагов, чтобы автоматически настроить GPS, учитывая, подключён ли он к конфигуратору (включая сообщения с видом спутников) и поддерживает ли модуль более новые типы сообщений. Если нет, он автоматически откатывается на старые модели сообщений. Посмотрите `gps.c`, метод `gpsInitUblox`, раздел `GPS_STATE_CONFIGURE`.
 
-### u-blox GPS manual configuration
+### Ручная настройка GPS u-blox {#u-blox-gps-manual-configuration}
 
-Modern GPS receivers can use the binary UBX protocol to communicate back and forth (in contrast to the old, plain-text NMEA protocol). They can also be configured what to do exactly - how often send a position signal, to include or not to include what satellites are in view, whether to calculate speed, and so on.
+Современные GPS-приёмники могут использовать двоичный протокол UBX для связи в обе стороны (в отличие от старого текстового протокола NMEA). Их также можно настроить, что именно делать: как часто отправлять сигнал позиции, включать ли сведения о видимых спутниках, вычислять ли скорость и так далее.
 
-For our purposes, we want to receive the right amount of data (message types) frequently enough (rate) reliably (baud) using the right protocol (UBX) so we can calculate home-distance, our speed, altitude and so on.
+Для наших целей нужно получать нужный объём данных (типы сообщений) достаточно часто (частота), надёжно (бод) и по правильному протоколу (UBX), чтобы можно было рассчитывать расстояние до дома, скорость, высоту и т. д.
 
-#### Connecting the GPS module for configuration
+#### Подключение GPS-модуля для настройки {#connecting-the-gps-module-for-configuration}
 
-Use the CLI `gpspassthrough` to enable connecting the GPS module through the FC. If you see random code being dumped to your console, it's working, close BF configurator and open the GPS software (below).
+Используйте CLI `gpspassthrough`, чтобы подключиться к GPS-модулю через FC. Если вы видите случайный код, сыплющийся в консоль, значит, всё работает: закройте BF configurator и откройте программу для GPS (см. ниже).
 
-Note that some older boards will not provide +5V from USB to the GPS module, such as the SPRacingF3; if you are using `gpspassthrough` you may need to connect a BEC to the controller if your board permits it, or use a standalone UART adapter. Check your board documentation to see if your GPS port is powered from USB.
+Учтите, что некоторые старые платы не подают +5 В с USB на GPS-модуль, например SPRacingF3; если используете `gpspassthrough`, возможно, придётся подключить BEC к контроллеру, если плата это позволяет, или использовать отдельный UART-адаптер. Сверьтесь с документацией платы, питается ли порт GPS от USB.
 
-#### Configuring using u-blox u-center
+#### Настройка через u-blox u-center {#configuring-using-u-blox-u-center}
 
-You will need [u-blox u-center](https://www.u-blox.com/en/product/u-center) (Windows only). You can use either v1 or v2, their configuration view is a bit different, but they do essentially the same (we will use the old u-center here).
+Понадобится [u-blox u-center](https://www.u-blox.com/en/product/u-center) (только Windows). Можно использовать v1 или v2, вид настроек немного различается, но по сути они делают то же самое (здесь мы используем старый u-center).
 
-Once you enabled `gpspassthrough` and closed BF configurator, open u-center and connect to the FC (same port - but now the GPS module is directly routed through, BF is not active).
+Включив `gpspassthrough` и закрыв BF configurator, откройте u-center и подключитесь к FC (тот же порт, но теперь GPS-модуль подключён напрямую, BF не активен).
 
-Display the View/Packet Console, which will display what type of messages are being received. We will need to both remove some (to spare resources), and add some. You can pause it using the lock icon to have a look at the incoming messages.
+Откройте View/Packet Console, где отображается, какие типы сообщений принимаются. Нам нужно и убрать некоторые (чтобы сэкономить ресурсы), и добавить некоторые. Можно поставить на паузу значком замка, чтобы рассмотреть входящие сообщения.
 
-Display View/Configuration View.
+Откройте View/Configuration View.
 
-Navigate to CFG (Configuration)
+Перейдите в CFG (Configuration)
 
-Select `Revert to default configuration`.
-Click `Send`.
+Выберите `Revert to default configuration`.
+Нажмите `Send`.
 
-#### Port speed
+#### Скорость порта {#port-speed}
 
-At this point you might need to disconnect and reconnect at the default baudrate - probably 9600 baud.
+На этом этапе может понадобиться отключиться и подключиться заново на скорости по умолчанию — вероятно, 9600 бод.
 
-Navigate to PRT (Ports)
+Перейдите в PRT (Ports)
 
-Set `Target` to `1 - Uart 1`
-Set `Protocol In` to `0+1` (NMEA and UBX)
-Set `Protocol Out` to `0+1` (NMEA and UBX)
-Set `Baudrate` to `57600` `115200` (NOTE: 115200 will often have intermittent connection problems)
-Press `Send`
+Задайте `Target` как `1 - Uart 1`
+Задайте `Protocol In` как `0+1` (NMEA и UBX)
+Задайте `Protocol Out` как `0+1` (NMEA и UBX)
+Задайте `Baudrate` `57600` `115200` (ПРИМЕЧАНИЕ: на 115200 часто бывают перебои связи)
+Нажмите `Send`
 
-This will immediately "break" communication to the GPS. Since you haven't saved the new baudrate setting to the non-volatile memory you need to change the baudrate you communicate to the GPS without resetting the GPS. So `Disconnect`, Change baud rate to match, then `Connect`.
+Это немедленно «сломает» связь с GPS. Поскольку вы ещё не сохранили новую скорость в энергонезависимую память, нужно сменить скорость связи с GPS, не сбрасывая GPS. Поэтому `Disconnect`, смените скорость на соответствующую, затем `Connect`.
 
-Click on `PRT` in the Configuration view again and inspect the packet console to make sure messages are being sent and acknowledged.
+Снова нажмите `PRT` в окне Configuration и проверьте консоль пакетов, чтобы убедиться, что сообщения отправляются и подтверждаются.
 
-#### Message types to enable
+#### Типы сообщений для включения {#message-types-to-enable}
 
-Next, to ensure the FC doesn't waste time processing unneeded messages. Click on `MSG` and enable the following on UART1 alone with a rate of 1 (our rate will be set later to 10Hz, 10 messages / sec; rate 1 means for every tick, so every 100ms).
+Далее, чтобы FC не тратил время на обработку ненужных сообщений. Нажмите `MSG` и включите следующие только на UART1 с частотой 1 (нашу частоту позже зададим как 10 Гц, 10 сообщений/с; частота 1 означает каждый тик, то есть каждые 100 мс).
 
-When changing message target and rates remember to click `Send` after changing each message:
+При изменении адресата сообщений и частот не забывайте нажимать `Send` после изменения каждого сообщения:
 
-| Message type | Rate | Description                                                                                                                                          |
-| ------------ | ---: | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NAV-PVT      |    1 | Navigation position velocity time solution, combines position, velocity and time solution, including accuracy figures.                               |
-| NAV-DOP      |    1 | Dilution of precision, a dimensionless number that accounts for the contribution of relative satellite geometry to errors in position determination. |
-| NAV-SAT      |   10 | Displays information about satellites that are either known to be visible or currently tracked by the receiver.                                      |
+| Тип сообщения | Частота | Описание                                                                                                                                         |
+| ------------- | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| NAV-PVT       |       1 | Решение «навигация — позиция — скорость — время», объединяет решение по позиции, скорости и времени, включая показатели точности.                |
+| NAV-DOP       |       1 | Снижение точности (dilution of precision), безразмерное число, учитывающее вклад относительной геометрии спутников в ошибки определения позиции. |
+| NAV-SAT       |      10 | Показывает информацию о спутниках, которые либо известны как видимые, либо в данный момент отслеживаются приёмником.                             |
 
-##### Fallback-only option if you GPS module does not support the above message types:
+##### Запасной вариант, если ваш GPS-модуль не поддерживает указанные типы сообщений: {#fallback-only-option-if-you-gps-module-does-not-support-the-above-message-types}
 
 ~~NAV-POSLLH NAV-DOP NAV-SOL NAV-VELNED~~
-~~With the rate of 10, enable NAV-SVINFO to see what satellites are in view~~
+~~С частотой 10 включите NAV-SVINFO, чтобы видеть, какие спутники в зоне видимости~~
 
-Double-check with the Packet View that you are only receiving the messages we wanted (if more, disable those you don't need; if less, make sure you enabled the ones above).
+Перепроверьте в Packet View, что вы получаете только нужные сообщения (если больше — отключите ненужные; если меньше — убедитесь, что включили указанные выше).
 
-#### Rate of messages
+#### Частота сообщений {#rate-of-messages}
 
-Next change the global update rate, click `Rate (Rates)` in the Configuration view.
+Далее измените глобальную частоту обновления, нажмите `Rate (Rates)` в окне Configuration.
 
-Set `Measurement period` to `100` ms.
-Set `Navigation rate` to `1`.
-Click `Send`.
+Задайте `Measurement period` равным `100` мс.
+Задайте `Navigation rate` равным `1`.
+Нажмите `Send`.
 
-This will cause the GPS receive to send the require messages out 10 times a second (10Hz). If your GPS receiver cannot be set to use `100`ms try `200`ms (5Hz) - this is less precise.
+Это заставит GPS отправлять нужные сообщения 10 раз в секунду (10 Гц). Если ваш GPS-приёмник нельзя настроить на `100` мс, попробуйте `200` мс (5 Гц) — это менее точно.
 
-#### Dynamic Platform Model
+#### Модель динамической платформы {#dynamic-platform-model}
 
 :::info
 
-After Betaflight 4.5 if Auto Config is enabled Dynamic Platform Models can be selected with
-`set gps_ublox_acquire_model` and `set gps_ublox_flight_model` commands.
+После Betaflight 4.5, если включён Auto Config, модели динамической платформы можно выбрать командами
+`set gps_ublox_acquire_model` и `set gps_ublox_flight_model`.
 
 :::
 
-Next change the mode, click `NAV5 (Navigation 5)` in the Configuration View.
+Далее измените режим, нажмите `NAV5 (Navigation 5)` в окне Configuration View.
 
-Set to `Dynamic Model` to `Airborne <1g` and click `Send`.
+Задайте `Dynamic Model` как `Airborne <1g` и нажмите `Send`.
 
-This enables sanity checks for a maximum altitude of 50,000m, maximum vertical or horizontal speed of 100m/s. Any measurement outside these would invalidate the fix as they are not plausible.
+Это включает проверки разумности для максимальной высоты 50 000 м и максимальной вертикальной или горизонтальной скорости 100 м/с. Любое измерение за этими пределами сделает фикс недостоверным, так как оно неправдоподобно.
 
-Betaflight on auto-config will use `Stationary` before arming and `Airborne <4g` after arming.
+Betaflight при автоконфигурации использует `Stationary` до армирования и `Airborne <4g` после армирования.
 
-It is recommended to use Airborne \<1g (see note), but consult the u-blox documentation for sanity checks.
+Рекомендуется использовать Airborne &lt;1g (см. примечание), но сверьтесь с документацией u-blox насчёт проверок разумности.
 
-From the [u-blox protocol specification](https://www.u-blox.com/en/product-resources?query=protocol&legacy=Current):
+Из [спецификации протокола u-blox](https://www.u-blox.com/en/product-resources?query=protocol&legacy=Current):
 
-- Pedestrian - Applications with low acceleration and speed, e.g. how a pedestrian would move. Low acceleration assumed. MAX Altitude [m]: 9000, MAX Velocity [m/s]: 30, MAX Vertical, Velocity [m/s]: 20, Sanity check type: Altitude and Velocity, Max Position Deviation: Small.
-- Portable - Applications with low acceleration, e.g. portable devices. Suitable for most situations. MAX Altitude [m]: 12000, MAX Velocity [m/s]: 310, MAX Vertical Velocity [m/s]: 50, Sanity check type: Altitude and Velocity, Max Position Deviation: Medium.
-- Airborne < 1G - Used for applications with a higher dynamic range and vertical acceleration than a passenger car. No 2D position fixes supported. MAX Altitude [m]: 50000, MAX Velocity [m/s]: 100, MAX Vertical Velocity [m/s]: 100, Sanity check type: Altitude, Max Position Deviation: Large
+- Pedestrian — приложения с малым ускорением и скоростью, например как движется пешеход. Предполагается малое ускорение. Макс. высота [м]: 9000, макс. скорость [м/с]: 30, макс. вертикальная скорость [м/с]: 20, тип проверки разумности: высота и скорость, макс. отклонение позиции: малое.
+- Portable — приложения с малым ускорением, например портативные устройства. Подходит для большинства ситуаций. Макс. высота [м]: 12000, макс. скорость [м/с]: 310, макс. вертикальная скорость [м/с]: 50, тип проверки разумности: высота и скорость, макс. отклонение позиции: среднее.
+- Airborne &lt; 1G — используется для приложений с более высоким динамическим диапазоном и вертикальным ускорением, чем у легкового автомобиля. Двумерные фиксы позиции не поддерживаются. Макс. высота [м]: 50000, макс. скорость [м/с]: 100, макс. вертикальная скорость [м/с]: 100, тип проверки разумности: высота, макс. отклонение позиции: большое
 
 :::note
-The flight modes of 1G, 2G, 4G control the amount and type of filtering the module applies.
+Режимы полёта 1G, 2G, 4G управляют объёмом и типом фильтрации, которую применяет модуль.
 
-- 1G has a lot less filtering, and seemed generally fine for long range cruising. 1G would theoretically have more accurate position updates. But it would be more succeptible to rapid or jerky position changes.
-  Testing has shown that in this situation the module stops reporting a position if the amount of change exceeds the threshold.
+- В 1G фильтрации гораздо меньше, и он в целом казался нормальным для дальних крейсерских полётов. Теоретически в 1G обновления позиции точнее. Но он более чувствителен к резким или дёрганым изменениям позиции.
+  Тесты показали, что в такой ситуации модуль перестаёт сообщать позицию, если величина изменения превышает порог.
 
-- 4G has a lot more filtering. Opposite plus/minus, more accurate at high speeds or rapid position changes. More resistent to position changing all over the place, like when doing acrobatics. Less accurate at smooth flight.
+- В 4G фильтрации гораздо больше. Обратная сторона плюсов/минусов: точнее на высоких скоростях или при резких изменениях позиции. Более устойчив к тому, что позиция «разъезжается» во все стороны, например при акробатике. Менее точен в плавном полёте.
 
-- If 1G is the desired default to accommodate the probably more common long range use case with less dynamic flight, users should be advised to try 2G then 4G if they fly more dynamic as described.
+- Если 1G — желаемое значение по умолчанию, чтобы покрыть вероятно более распространённый случай дальних полётов с менее динамичным пилотажем, пользователям стоит попробовать 2G, а затем 4G, если они летают более динамично, как описано.
 
 :::
 
-#### Satellite-Based Augmentation System (SBAS) settings
+#### Настройки спутниковой системы функционального дополнения (SBAS) {#satellite-based-augmentation-system-sbas-settings}
 
-Click `SBAS (SBAS Settings)` in the Configuration View.
+Нажмите `SBAS (SBAS Settings)` в окне Configuration View.
 
-Set `Subsystem` to `Enabled`.
-Set `PRN Codes` to `Auto-Scan` or select the specific PRN code for your region. [For instance, the PRN for SPAN is 122](https://www.gps.gov/technical/prn-codes/L1-CA-PRN-code-assignments-2019-Oct.pdf).
+Задайте `Subsystem` как `Enabled`.
+Задайте `PRN Codes` как `Auto-Scan` или выберите конкретный PRN-код для своего региона. [Например, PRN для SPAN — 122](https://www.gps.gov/technical/prn-codes/L1-CA-PRN-code-assignments-2019-Oct.pdf).
 
-Click `Send`.
+Нажмите `Send`.
 
-#### Enabling Global Navigation Satellite Systems (GNSS)
+#### Включение глобальных навигационных спутниковых систем (GNSS) {#enabling-global-navigation-satellite-systems-gnss}
 
-Click `GNSS (GNSS config)` in the Configuration View.
+Нажмите `GNSS (GNSS config)` в окне Configuration View.
 
-Most GPS modules support up to 3 concurrent GNSS systems.
+Большинство GPS-модулей поддерживают до 3 одновременных систем GNSS.
 
-Usually it is a good idea to enable GPS (Tick Configure, Enable, Signals).
+Обычно хорошая идея — включить GPS (Tick Configure, Enable, Signals).
 
-If you live in Oceania (Japan/Australia line), the [Quasi-Zenith Satellite System (QZSS)](https://qzss.go.jp/en/overview/services/sv01_what.html) can help you to obtain higher accuracy, if your receiver supports it.
+Если вы живёте в Океании (линия Япония/Австралия), [квазизенитная спутниковая система (QZSS)](https://qzss.go.jp/en/overview/services/sv01_what.html) может помочь получить более высокую точность, если ваш приёмник её поддерживает.
 
-It is typically a good combination to enable GPS, Galileo, BeiDou, and either SBAS or QZSS. Check what satellites are mostly available where you live using a [GNSS View](https://app.qzss.go.jp/GNSSView/gnssview.html).
+Обычно хорошая комбинация — включить GPS, Galileo, BeiDou и либо SBAS, либо QZSS. Проверьте, какие спутники в основном доступны там, где вы живёте, с помощью [GNSS View](https://app.qzss.go.jp/GNSSView/gnssview.html).
 
-Click `Send`. Make sure your configuration was saved (the checkboxes are ticked as needed). The module might reject certain combinations.
+Нажмите `Send`. Убедитесь, что конфигурация сохранилась (галочки отмечены как нужно). Модуль может отклонить некоторые комбинации.
 
-#### Save (persist) the configuration
+#### Сохранение (фиксация) конфигурации {#save-persist-the-configuration}
 
-So far all changes are in the RAM only, we want to save them to permanent storage on the GPS module.
+Пока все изменения только в RAM; нужно сохранить их в постоянную память GPS-модуля.
 
-Click `CFG (Configuration` in the Configuration View.
+Нажмите `CFG (Configuration` в окне Configuration View.
 
-Select `Save current configuration` and click `Send`.
+Выберите `Save current configuration` и нажмите `Send`.
 
-## Hardware
+## Оборудование {#hardware}
 
-There are many GPS receivers available on the market.
-Below are some examples of user-tested hardware.
+На рынке есть много GPS-приёмников.
+Ниже — несколько примеров проверенного пользователями оборудования.
 
-### Ublox
+### Ublox {#ublox}
 
-#### NEO-M8
+#### NEO-M8 {#neo-m8}
 
-| Module                   | Comments                                                                                                                                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| U-blox Neo-M8N w/Compass | Pinout can be found in Pixfalcon manual. SDA and SCL can be attached to I2C bus for compass, TX and RX can be attached to UART for GPS. Power must be applied for either to function.                              |
-| Reyax RY825AI            | NEO-M8N, 18Hz UART USB interface GPS Glonass BeiDou QZSS antenna module flash. [eBay](http://www.ebay.com/itm/RY825AI-18Hz-UART-USB-interface-GPS-Glonass-BeiDou-QZSS-antenna-module-flash/181566850426)           |
-| mRo uGPS w/ LIS3MDL      | Ultra compact and weights just 7.7 grams. Multiple constellation capabilities (GPS and GLONASS). Includes JST-GH pigtail. Available from [mRobotics](https://store.mrobotics.io/product-p/mro-ugps-samm8q-01.htm). |
+| Модуль                    | Комментарии                                                                                                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| U-blox Neo-M8N с компасом | Распиновку можно найти в руководстве Pixfalcon. SDA и SCL можно подключить к шине I2C для компаса, TX и RX — к UART для GPS. Для работы любого из них нужно подать питание.                                         |
+| Reyax RY825AI             | NEO-M8N, интерфейс UART USB 18 Гц, GPS Glonass BeiDou QZSS, антенный модуль, флеш-память. [eBay](http://www.ebay.com/itm/RY825AI-18Hz-UART-USB-interface-GPS-Glonass-BeiDou-QZSS-antenna-module-flash/181566850426) |
+| mRo uGPS с LIS3MDL        | Очень компактный, весит всего 7,7 грамма. Поддержка нескольких созвездий (GPS и GLONASS). В комплекте пигтейл JST-GH. Продаётся в [mRobotics](https://store.mrobotics.io/product-p/mro-ugps-samm8q-01.htm).         |
 
-#### NEO-7
+#### NEO-7 {#neo-7}
 
-| Module                  | Comments                                                                                                                                                                                                                                             |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| U-blox Neo-7M w/Compass | [HobbyKing](http://www.hobbyking.com/hobbyking/store/__55558__Ublox_Neo_7M_GPS_with_Compass_and_Pedestal_Mount.html) You have to set align_mag in the CLI to get the magnetometer working correctly: `set align_mag = 8` and don't forget to `save`. |
+| Модуль                   | Комментарии                                                                                                                                                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| U-blox Neo-7M с компасом | [HobbyKing](http://www.hobbyking.com/hobbyking/store/__55558__Ublox_Neo_7M_GPS_with_Compass_and_Pedestal_Mount.html) Чтобы магнитометр работал правильно, нужно задать align_mag в CLI: `set align_mag = 8`, и не забудьте `save`. |
 
-#### NEO-6
+#### NEO-6 {#neo-6}
 
-| Module                        | Comments                                     |
-| ----------------------------- | -------------------------------------------- |
-| Ublox NEO-6M GPS with Compass | [eBay](http://www.ebay.com/itm/111585855757) |
+| Модуль                      | Комментарии                                  |
+| --------------------------- | -------------------------------------------- |
+| Ublox NEO-6M GPS с компасом | [eBay](http://www.ebay.com/itm/111585855757) |
 
-### Serial NMEA
+### Последовательный NMEA {#serial-nmea}
 
-#### MediaTek
+#### MediaTek {#mediatek}
 
-| Module   | Comments                                                                                                                                                                                                                                                                                                         |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MTK 3329 | Tested on hardware serial at 115200 baud (default) and on softserial at 19200 baud. The baudrate and refresh rate can be adjusted using the MiniGPS software (recommended if you lower the baudrate). The software will estimate the percentage of UART bandwidth used for your chosen baudrate and update rate. |
+| Модуль   | Комментарии                                                                                                                                                                                                                                                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MTK 3329 | Проверен на аппаратном последовательном порту на 115200 бод (по умолчанию) и на softserial на 19200 бод. Скорость и частоту обновления можно настроить программой MiniGPS (рекомендуется, если вы снижаете скорость). Программа оценит процент полосы пропускания UART, используемой при выбранных скорости и частоте обновления. |

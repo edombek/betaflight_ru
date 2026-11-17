@@ -41,10 +41,15 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 
 ## Отметки о выполнении
 
-| Батч | Файлы                           | Коммит  | verify | build |
-| ---- | ------------------------------- | ------- | ------ | ----- |
-| 1    | инфраструктура, UI, категории   | 903ab05 | —      | OK    |
-| 2    | UI-страницы и компоненты        | —       | —      | OK    |
-| 3    | `docs/wiki/getting-started` (8) | —       | OK     | OK    |
-| 4    | `blog` (9)                      | —       | OK     | OK    |
-| 5    | `docs/wiki/app` (11 из 24)      | —       | OK     | OK    |
+| Батч | Содержание                                               | Коммит  | verify | build |
+| ---- | -------------------------------------------------------- | ------- | ------ | ----- |
+| 1    | инфраструктура, i18n `ru`, UI, категории, строгая сборка | 903ab05 | —      | OK    |
+| 2    | UI, getting-started, blog, app (часть 1)                 | dbd9c46 | OK     | OK    |
+| 3    | оставшиеся вкладки `docs/wiki/app`                       | 16f3a1e | OK     | OK    |
+| 4    | `guides/current`, батч 1 (14 файлов до ~40 строк)        | 3635a72 | OK     | OK    |
+| 5    | `guides/current`, батч 2 (18 файлов до ~64 строк)        | a40beee | OK     | OK    |
+| 6    | `guides/current`, батч 3 (8 файлов 90–115 строк)         | 606988c | OK     | OK    |
+| 7    | `guides/current`, батч 4 (6 файлов 119–133 строк)        | 8712c60 | OK     | OK    |
+| 8    | `guides/current`, батч 5 (6 файлов 140–160 строк)        | cbb4ea0 | OK     | OK    |
+| 9    | `guides/current`, батч 6 (7 файлов 170–254 строки)       | ced4aff | OK     | OK    |
+| 10   | `guides/current`, батч 7 (7 файлов 265–308 строк)        | —       | OK     | OK    |

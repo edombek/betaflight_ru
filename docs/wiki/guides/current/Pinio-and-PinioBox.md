@@ -1,19 +1,19 @@
-# Pinio & PinioBox
+# Pinio и PinioBox {#pinio--piniobox}
 
-## Overview
+## Обзор {#overview}
 
-- PINIO is an abstraction of simple GPIO (General Purpose I/O) pin facility, and PINIO BOX is a facility to associate boxes (modes) to PINIO.
-- Most targets are build to be capable of configuring up to four pins for the PINIO facility, which can then be controlled by the PINIO BOX facility.
+- PINIO — абстракция простой функциональности пинов GPIO (General Purpose I/O), а PINIO BOX — средство привязки боксов (режимов) к PINIO.
+- Большинство target собраны с возможностью настроить до четырёх пинов для PINIO, которыми затем можно управлять через PINIO BOX.
 
-## PINIO
+## PINIO {#pinio}
 
-An MCU pin can be assigned to `PINIO` by `resource` CLI command.
+Пин MCU можно назначить на `PINIO` командой CLI `resource`.
 
 ```
 resource PINIO <index> <pinID>
 ```
 
-Example of `resource` with `PINIO`:
+Пример `resource` с `PINIO`:
 
 ```
 [...]
@@ -24,9 +24,9 @@ resource PINIO 4 D02
 [...]
 ```
 
-## PINIO CONFIG
+## PINIO CONFIG {#pinio-config}
 
-I/O configuration of each pin is specified by `pinio_config` CLI variable, which is a comma separated list/array of 8-bit values. MSB represents inversion, and remaining 7-bits specify I/O mode as defined in [drivers/pinio.h](https://github.com/betaflight/betaflight/blob/master/src/main/drivers/pinio.h) (Only push-pull output is defined for this PR).
+Конфигурация ввода-вывода каждого пина задаётся переменной CLI `pinio_config` — разделённым запятыми списком/массивом 8-битных значений. Старший бит означает инверсию, а остальные 7 бит задают режим ввода-вывода, как определено в [drivers/pinio.h](https://github.com/betaflight/betaflight/blob/master/src/main/drivers/pinio.h) (в этом PR определён только режим push-pull).
 
 | PINIO CONFIG              | HEX  | DEC |
 | ------------------------- | ---- | --: |
@@ -34,66 +34,66 @@ I/O configuration of each pin is specified by `pinio_config` CLI variable, which
 | PINIO_CONFIG_MODE_MASK    | 0x7F | 127 |
 | PINIO_CONFIG_MODE_OUT_PP  | 0x01 |   1 |
 
-`Note`: Values can be combined together
+`Note`: значения можно комбинировать
 
-Example of `pinio_config`
+Пример `pinio_config`
 
 ```
 set pinio_config = 1,129,1,1
 ```
 
-Sets Output-Push-Pull for PINIO #1, #3 and #4, and Inverted Output-Push-Pull for PINIO #2.
+Задаёт Output-Push-Pull для PINIO #1, #3 и #4 и инвертированный Output-Push-Pull для PINIO #2.
 
-Default value is `1` (Output-Push-Pull).
+Значение по умолчанию — `1` (Output-Push-Pull).
 
-## PINIO BOX
+## PINIO BOX {#pinio-box}
 
-CLI variable `pinio_box`, comma separated list of permanent ID of boxes, associate the boxes to corresponding PINIOs. Once associated, the boxes's activation status are reflected to the associated PINIOs (and then to pins). Since the PINIO BOX facility has it's own capability of monitoring activation state of boxes, it operates independently from what boxes are meant for. (In other words, the PINIO BOX **adds** PINIO capability to boxes.)
+Переменная CLI `pinio_box` — разделённый запятыми список постоянных ID боксов; она связывает боксы с соответствующими PINIO. После связывания состояние активации боксов отражается на связанных PINIO (а затем на пинах). Поскольку у PINIO BOX есть собственная возможность отслеживать состояние активации боксов, он работает независимо от того, для чего предназначены боксы. (Иными словами, PINIO BOX **добавляет** боксам функциональность PINIO.)
 
-Permanent IDs `40` through `43` are user defined boxes, which are activated and appear as USER1 through USER4 in the list of boxes at places such as Modes tab in configurator.
+Постоянные ID с `40` по `43` — определяемые пользователем боксы, которые активируются и отображаются как USER1–USER4 в списке боксов там, где он есть, например на вкладке Modes конфигуратора.
 
-Example of `pinio_box`
+Пример `pinio_box`
 
 ```
 set pinio_box = 0, 39, 43, 255
 ```
 
-With this assignment, PINIO #1 through #4 are associated with boxes as follow.
+С таким назначением PINIO #1–#4 связаны с боксами так.
 
-| `PINIO` | Description    | Permanent ID |
-| ------- | -------------- | -----------: |
-| `1`     | `ARM`          |          `0` |
-| `2`     | `VTX PIT MODE` |         `39` |
-| `3`     | `USER4`        |         `43` |
-| `4`     | `BOXID_NONE`   |        `255` |
+| `PINIO` | Описание       | Постоянный ID |
+| ------- | -------------- | ------------: |
+| `1`     | `ARM`          |           `0` |
+| `2`     | `VTX PIT MODE` |          `39` |
+| `3`     | `USER4`        |          `43` |
+| `4`     | `BOXID_NONE`   |         `255` |
 
-For permanent ID of boxes (or AUX modes), the table below is based on [msp/msp_box.c](https://github.com/betaflight/betaflight/blob/master/src/main/msp/msp_box.c).
+Таблица ниже основана на [msp/msp_box.c](https://github.com/betaflight/betaflight/blob/master/src/main/msp/msp_box.c) и содержит постоянные ID боксов (или AUX-режимов).
 
-| Box                     | Mode                     |   ID | Notes   |
-| ----------------------- | ------------------------ | ---: | ------- |
+| Бокс                    | Режим                    |   ID | Примечания |
+| ----------------------- | ------------------------ | ---: | ---------- |
 | `BOXARM`                | ARM                      |  `0` |
 | `BOXANGLE`              | ANGLE                    |  `1` |
 | `BOXHORIZON`            | HORIZON                  |  `2` |
-| `BOXALTHOLD`            | ALTITUDE HOLD            |  `3` | 2025.12 |
+| `BOXALTHOLD`            | ALTITUDE HOLD            |  `3` | 2025.12    |
 | `BOXANTIGRAVITY`        | ANTI GRAVITY             |  `4` |
 | `BOXMAG`                | MAG                      |  `5` |
 | `BOXHEADFREE`           | HEADFREE                 |  `6` |
 | `BOXHEADADJ`            | HEADADJ                  |  `7` |
 | `BOXCAMSTAB`            | CAMSTAB                  |  `8` |
-| `BOXCAMTRIG`            | CAMTRIG                  |  `9` | removed |
-| `BOXGPSHOME`            | GPS HOME                 | `10` | removed |
-| `BOXPOSHOLD`            | POSITION HOLD            | `11` | 2025.12 |
+| `BOXCAMTRIG`            | CAMTRIG                  |  `9` | удалён     |
+| `BOXGPSHOME`            | GPS HOME                 | `10` | удалён     |
+| `BOXPOSHOLD`            | POSITION HOLD            | `11` | 2025.12    |
 | `BOXPASSTHRU`           | PASSTHRU                 | `12` |
 | `BOXBEEPERON`           | BEEPER                   | `13` |
-| `BOXLEDMAX`             | LEDMAX                   | `14` | removed |
+| `BOXLEDMAX`             | LEDMAX                   | `14` | удалён     |
 | `BOXLEDLOW`             | LEDLOW                   | `15` |
-| `BOXLLIGHTS`            | LLIGHTS                  | `16` | removed |
+| `BOXLLIGHTS`            | LLIGHTS                  | `16` | удалён     |
 | `BOXCALIB`              | CALIB                    | `17` |
-| `BOXGOV`                | GOVERNOR                 | `18` | removed |
+| `BOXGOV`                | GOVERNOR                 | `18` | удалён     |
 | `BOXOSD`                | OSD DISABLE SW           | `19` |
 | `BOXTELEMETRY`          | TELEMETRY                | `20` |
-| `BOXGTUNE`              | GTUNE                    | `21` | removed |
-| `BOXRANGEFINDER`        | RANGEFINDER              | `22` | removed |
+| `BOXGTUNE`              | GTUNE                    | `21` | удалён     |
+| `BOXRANGEFINDER`        | RANGEFINDER              | `22` | удалён     |
 | `BOXSERVO1`             | SERVO1                   | `23` |
 | `BOXSERVO2`             | SERVO2                   | `24` |
 | `BOXSERVO3`             | SERVO3                   | `25` |
@@ -109,7 +109,7 @@ For permanent ID of boxes (or AUX modes), the table below is based on [msp/msp_b
 | `BOXFLIPOVERAFTERCRASH` | FLIP OVER AFTER CRASH    | `35` |
 | `BOXPREARM`             | PREARM                   | `36` |
 | `BOXBEEPGPSCOUNT`       | BEEP GPS SATELLITE COUNT | `37` |
-| `BOX3DONASWITCH`        | 3D ON A SWITCH           | `38` | removed |
+| `BOX3DONASWITCH`        | 3D ON A SWITCH           | `38` | удалён     |
 | `BOXVTXPITMODE`         | VTX PIT MODE             | `39` |
 | `BOXUSER1`              | USER1                    | `40` |
 | `BOXUSER2`              | USER2                    | `41` |
@@ -123,31 +123,31 @@ For permanent ID of boxes (or AUX modes), the table below is based on [msp/msp_b
 | `BOXLAUNCHCONTROL`      | LAUNCH CONTROL           | `49` |
 | `BOXMSPOVERRIDE`        | MSP OVERRIDE             | `50` |
 
-`Note`: Value 255 is defined as BOXID_NONE which specifies the specified slot is not used.
+`Note`: значение 255 определено как BOXID_NONE — означает, что указанный слот не используется.
 
-## Examples
+## Примеры {#examples}
 
-These are some **general** examples.
+Это некоторые **общие** примеры.
 
-Some inbuilt or external devices/modules come with a dedicated pin/wire to enable/disable it. This depends on the device, but such a pin/wire is _necessary_ for the PINIO function to work the way it is supposed to. On some devices this pin needs to be set `HIGH/ON/1` (about 3,3V ) to enable it, on others, it needs to be `LOW/OFF/0` (about 0 V) to do the same. This really depends on the device.
+У некоторых встроенных или внешних устройств/модулей есть выделенный пин/провод для включения/выключения. Это зависит от устройства, но такой пин/провод _необходим_, чтобы функция PINIO работала так, как задумано. На некоторых устройствах этот пин нужно перевести в `HIGH/ON/1` (около 3,3 В), чтобы включить его, на других — в `LOW/OFF/0` (около 0 В), чтобы сделать то же самое. Это действительно зависит от устройства.
 
-### Find already defined PINIO functions
+### Поиск уже определённых функций PINIO {#find-already-defined-pinio-functions}
 
-Some flight controller targets come with PINIOs _preconfigured_, for example to switch the camera, the VTX supply voltage or an inbuilt Bluetooth device.
+Некоторые target полётных контроллеров поставляются с _преднастроенными_ PINIO, например для переключения камеры, напряжения питания VTX или встроенного Bluetooth-устройства.
 
-Check the [board configuration](https://github.com/betaflight/config/tree/master/configs) of **your** flight controller (`configs/<MANUFACTURER_ID>/<BOARD_NAME>/config.h`) or use the `resource` command on the running board, to find any existing PINIOs -- if any.
+Проверьте [конфигурацию платы](https://github.com/betaflight/config/tree/master/configs) **вашего** полётного контроллера (`configs/<MANUFACTURER_ID>/<BOARD_NAME>/config.h`) или используйте команду `resource` на запущенной плате, чтобы найти существующие PINIO — если они есть.
 
-You may find something like `resource PINIO 1 B00` or `PINIO 1 B00`. This shows us, that there is already a PINIO with the index of `1` (PINIO #1).
+Вы можете найти что-то вроде `resource PINIO 1 B00` или `PINIO 1 B00`. Это показывает, что уже есть PINIO с индексом `1` (PINIO #1).
 
-If you want to add additional PINIOs, **make sure not to remove existing ones in the process, by incrementing the index!**
+Если хотите добавить дополнительные PINIO, **обязательно не удаляйте существующие — увеличивайте индекс!**
 
-### Disable internal Bluetooth device, when craft gets armed
+### Отключение встроенного Bluetooth-устройства при армировании аппарата {#disable-internal-bluetooth-device-when-craft-gets-armed}
 
-Most flight controller targets with an inbuilt Bluetooth module, are already _preconfigured_, so there is often no need to do anything at all!
+Большинство target полётных контроллеров со встроенным модулем Bluetooth уже _преднастроены_, так что часто ничего делать не нужно!
 
-Still, it may be interesting to find out, if and how it is configured.
+Всё же может быть интересно выяснить, настроено ли это и как.
 
-The configuration may look like this:
+Конфигурация может выглядеть так:
 
 ```
 # resource
@@ -165,23 +165,23 @@ Array length: 4
 Default value: 0,255,255,255
 ```
 
-This is PINIO #1(mapped to pin `B00`), so we only look at the _first_ of the four comma separated values in the arrays.
+Это PINIO #1 (привязан к пину `B00`), поэтому смотрим только на _первое_ из четырёх значений через запятую в массивах.
 
-The value of `pinio_box` is `0`, which -- according to the table above -- is set to the `BOXARM` box/mode. So if the craft gets armed, this gets activated, too.
+Значение `pinio_box` равно `0`, что — согласно таблице выше — соответствует боксу/режиму `BOXARM`. Значит, при армировании аппарата он тоже активируется.
 
-The value of `pinio_config` is `129` which -- very simply put -- means it is set to on/off mode _and_ also gets inverted. _Inverted_ means, is gets turned off, when the matching PINIO gets turned on -- and vice versa.
+Значение `pinio_config` равно `129`, что — очень упрощённо — означает, что включён режим вкл/выкл _и_ он инвертирован. _Инвертирован_ значит, что он выключается, когда соответствующий PINIO включается, — и наоборот.
 
-So if the craft gets armed, the `B00` pin will be set to.... `LOW` (about 0 V). In this example, this means, that the inbuilt Bluetooth module turns off, when it senses a LOW signal on this pin (simply because it's built this way).
+Так что при армировании аппарата пин `B00` будет переведён в.... `LOW` (около 0 В). В этом примере это значит, что встроенный модуль Bluetooth выключается, когда видит на этом пине сигнал LOW (просто потому, что он так устроен).
 
-### Disable external Bluetooth UART-Adapter, when the craft gets armed
+### Отключение внешнего Bluetooth UART-адаптера при армировании аппарата {#disable-external-bluetooth-uart-adapter-when-the-craft-gets-armed}
 
-This is bascially the same as with the internal module.
+Это в сущности то же самое, что со встроенным модулем.
 
-The only difference is, that you need to select a free pin to switch the device on and off and you need to know what type of signal (HIGH or LOW) your device expects.
+Разница только в том, что нужно выбрать свободный пин для включения и выключения устройства и знать, какой тип сигнала (HIGH или LOW) ожидает устройство.
 
-Let's say you decide to use the otherwise unused PPM pin to switch your newly added Bluetooth module, which comes with an additional pin/wire that may be labeled POWER or ENABLE. The documentation of the module tells you, that the signal on this pin needs to be LOW for the module to turn off. Please note, that there _maybe_ pins on the breakout board of the Bluetooth module that aren't actually connected to anything!
+Допустим, вы решили использовать иначе неиспользуемый пин PPM для переключения нового Bluetooth-модуля, у которого есть дополнительный пин/провод с маркировкой POWER или ENABLE. Документация модуля говорит, что сигнал на этом пине должен быть LOW, чтобы модуль выключился. Учтите, что на плате-разъёме Bluetooth-модуля _могут_ быть пины, которые на самом деле ни к чему не подключены!
 
-You also need to know if you already have on or more `PINIO` functions configured (see above!).
+Также нужно знать, настроены ли у вас уже одна или несколько функций `PINIO` (см. выше!).
 
 ```
 # resource
@@ -214,33 +214,33 @@ pinio_box set to 40,41,0,255
 # save
 ```
 
-Some things to note here:
+Несколько замечаний:
 
-- There are already _two_ PINIO functions set up, so the one we add will be #3.
+- Уже настроены _две_ функции PINIO, поэтому добавляемая будет #3.
 
-- We set the _third_ value of `pinio_config` from `1` to `129` (inversion), because the device shall switch _off_ when this box/mode turns _on_.
+- Мы меняем _третье_ значение `pinio_config` с `1` на `129` (инверсия), потому что устройство должно выключаться, когда этот бокс/режим включается.
 
-- We set the _third_ value of `pinio_box` from `255` to `0` because we want to activate this, when the device is armed (see table above!).
+- Мы меняем _третье_ значение `pinio_box` с `255` на `0`, потому что хотим активировать это при армировании устройства (см. таблицу выше!).
 
-- Don't forget to save!
+- Не забудьте сохранить!
 
-### Switch Bluetooth device on, when in Pit Mode
+### Включение Bluetooth-устройства в режиме Pit Mode {#switch-bluetooth-device-on-when-in-pit-mode}
 
-This is the exact same setup as above, but instead of setting `pinio_box` for PINIO #3 to `0`, it is set to `39`. Now the Bluetooth module will turn on, when in pit mode.
+Это точно такая же настройка, как выше, но вместо задания `pinio_box` для PINIO #3 равным `0` он задан как `39`. Теперь Bluetooth-модуль будет включаться в режиме pit mode.
 
-### Switch VTX on/off using a USERn function controlled by the sender
+### Включение/выключение VTX функцией USERn, управляемой с аппаратуры {#switch-vtx-onoff-using-a-usern-function-controlled-by-the-sender}
 
-This time, we want to switch the VTX with an actual switch on the sender. For this to work, we need
+На этот раз мы хотим переключать VTX настоящим тумблером на аппаратуре. Для этого нужно:
 
-- A VTX that comes with a pin to switch it off.
+- VTX с пином для его отключения.
 
-- A function on the flight controller board that allows to switch off the supply voltage for the VTX.
+- Функция на плате полётного контроллера, позволяющая отключать напряжение питания VTX.
 
-- A simple circuit with a transistor, that gets placed between VTX supply voltage and VTX. There are ready made modules like "RealPit" available for this.
+- Простая схема с транзистором, которая ставится между напряжением питания VTX и VTX. Для этого есть готовые модули вроде «RealPit».
 
-For this, we use one of the `BOXUSER<n>` modes/boxes (IDs 40 to 43). This will add a matching User mode/function in the Modes tab of the Configurator, which can then be mapped to a channel on the sender.
+Для этого используем один из режимов/боксов `BOXUSER<n>` (ID с 40 по 43). Это добавит соответствующий режим/функцию User на вкладке Modes конфигуратора, которую затем можно назначить на канал аппаратуры.
 
-Let's say we have a "clean" flight controller without any pre-configured PINIOs or User functions and the PPM pin is the one to be used for this:
+Допустим, у нас «чистый» полётный контроллер без преднастроенных PINIO или функций User, и для этого нужно использовать пин PPM:
 
 ```
 #resource
@@ -263,16 +263,16 @@ pinio_box set to 40,255,255,255
 # save
 ```
 
-Some things to note here:
+Несколько замечаний:
 
-- We don't change `pinio_config`, since the example VTX will switch _on_ when the pin is pulled HIGH. So the default value of `1` is fine.
+- Мы не меняем `pinio_config`, так как VTX из примера включается, когда пин переведён в HIGH. Значение по умолчанию `1` подходит.
 
-- We set the first value of `pinio_box` to `40`, since this is the first and only User function on this board (again, see table above!).
+- Мы задаём первое значение `pinio_box` равным `40`, так как это первая и единственная функция User на этой плате (опять же, см. таблицу выше!).
 
-- The only thing left is now to map the function in the Modes tab of the Configurator (not, that this will only show up, after setting an ID of `40-43` in `pinio_box`).
+- Осталось только назначить функцию на вкладке Modes конфигуратора (учтите, что она появится только после задания ID `40-43` в `pinio_box`).
 
-- Don't forget to save!
+- Не забудьте сохранить!
 
-## FAQ
+## FAQ {#faq}
 
-- None yet.
+- Пока нет.

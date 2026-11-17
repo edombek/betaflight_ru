@@ -40,7 +40,14 @@ for (const f of execSync("git diff --name-only -- docs blog",{encoding:"utf8"}).
 
 ## Результаты
 
-| Дата       | Батч                           | verify | build | Примечание                                      |
-| ---------- | ------------------------------ | ------ | ----- | ----------------------------------------------- |
-| 2026-11-17 | инфраструктура                 | —      | OK    | базовая сборка до перевода                      |
-| 2026-11-17 | UI, getting-started, blog, app | OK     | OK    | 28 md-файлов; 2 предупреждения — идентификаторы |
+| Дата       | Батч                           | verify | build | Примечание                                                                                                                            |
+| ---------- | ------------------------------ | ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-17 | инфраструктура                 | —      | OK    | базовая сборка до перевода                                                                                                            |
+| 2026-11-17 | UI, getting-started, blog, app | OK     | OK    | 28 md-файлов; 2 предупреждения — идентификаторы                                                                                       |
+| 2026-11-17 | `guides/current` (батч 1)      | OK     | OK    | 14 небольших файлов                                                                                                                   |
+| 2026-11-17 | `guides/current` (батч 2)      | OK     | OK    | 18 файлов до ~64 строк                                                                                                                |
+| 2026-11-17 | `guides/current` (батч 3)      | OK     | OK    | 8 файлов 90–115 строк                                                                                                                 |
+| 2026-11-17 | `guides/current` (батч 4)      | OK     | OK    | 6 файлов 119–133 строк                                                                                                                |
+| 2026-11-17 | `guides/current` (батч 5)      | OK     | OK    | 6 файлов: 3D, RunCam, Deep-Dive, OSD, Position/Dynamic Idle                                                                           |
+| 2026-11-17 | `guides/current` (батч 6)      | OK     | OK    | 7 файлов: Barometer, Build Options, GPS Rescue, Soft Mounting, Blackbox, Battery, Profiles                                            |
+| 2026-11-17 | `guides/current` (батч 7)      | OK     | OK    | 7 файлов: GPS, FPV camera control, fixed wing, Pinio, SmartAudio, freestyle, in-flight adjustments; 3 предупреждения — идентификаторы |

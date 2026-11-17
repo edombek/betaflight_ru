@@ -1,51 +1,51 @@
-# Setup for Fixed Wing Aircraft
+# Настройка для самолёта {#setup-for-fixed-wing-aircraft}
 
-### **_If you're looking to fly a simple delta wing, scroll to bottom._**
+### **_Если вы хотите полетать на простом дельтакрыле, прокрутите вниз._** {#_if-youre-looking-to-fly-a-simple-delta-wing-scroll-to-bottom_}
 
-Some have asked if BetaFlight can control a Fixed wing aircraft.
+Некоторые спрашивали, может ли BetaFlight управлять самолётом.
 
-### Boris' Note:
+### Заметка Boris: {#boris-note}
 
-#### I would not trust this as nobody is testing it, but it may work.
+#### Я бы не доверял этому, так как никто это не тестирует, но, возможно, оно работает. {#i-would-not-trust-this-as-nobody-is-testing-it-but-it-may-work}
 
-#### iNav fork puts a lot of effort in airplane modes. Its better to try them.
+#### Форк iNav вкладывает много сил в режимы для самолётов. Лучше попробовать их. {#inav-fork-puts-a-lot-of-effort-in-airplane-modes-its-better-to-try-them}
 
-#### The page is to help those that wish to Experiment and Test Fixed Wing functionality with BetaFlight.
+#### Эта страница поможет тем, кто хочет экспериментировать и тестировать функции для самолётов в BetaFlight. {#the-page-is-to-help-those-that-wish-to-experiment-and-test-fixed-wing-functionality-with-betaflight}
 
-#### Do Remember that YOU are the TESTER.
+#### Помните, что ТЕСТИРУЕТЕ вы. {#do-remember-that-you-are-the-tester}
 
-Reference the [Betaflight resource remapping](/docs/wiki/guides/current/Resource-remapping).
-Note: Pin re-mapping requires BetaFlight 3.1 an higher.
+См. [переназначение ресурсов Betaflight](/docs/wiki/guides/current/Resource-remapping).
+Примечание: переназначение пинов требует BetaFlight 3.1 и выше.
 
-#### AresFPV asked this in Boris' ßF Thread and then did research on how to do this. His findings are:
+#### AresFPV спросил об этом в теме Boris о ßF и затем изучил, как это сделать. Его выводы: {#aresfpv-asked-this-in-boris-ßf-thread-and-then-did-research-on-how-to-do-this-his-findings-are}
 
-Fixed wing success:
-For the few of you that are trying to get fixed wing working in BetaFlight, I've been able to have some success on the bench. I'm using BetaFlight because iNAV doesn't have the piko blx target yet. This post helped a lot: https://www.rcgroups.com/forums/showpost.php?p=36886595&postcount=45058
+Успех с самолётом:
+Для тех немногих, кто пытается заставить самолёт работать в BetaFlight, — у меня получилось добиться некоторого успеха на стенде. Я использую BetaFlight, потому что у iNAV пока нет target piko blx. Этот пост очень помог: https://www.rcgroups.com/forums/showpost.php?p=36886595&postcount=45058
 
-Select WING as type.
+Выберите тип WING.
 
-Basically you need to map the right servos to the pins used by motors 3 and 4 (on a wing) using the CLI Resource.
-Use the servos tab to reverse them if needed.
-Set the PWM frequency as separate from PID loop and set it to 50hz to make the servos work (you will lose all of the new ESC protocols but that's not as important on a plane).
-The modes and mixes work fine for me as-is and I expect that everything else will be fine as well(like OSD). I just need to add FPV to it and get it up in the air!
+По сути, нужно назначить нужные сервоприводы на пины, используемые моторами 3 и 4 (на крыле), через CLI Resource.
+Используйте вкладку servos, чтобы при необходимости их реверсировать.
+Задайте частоту ШИМ отдельно от контура PID и установите 50 Гц, чтобы сервоприводы работали (вы потеряете все новые протоколы ESC, но для самолёта это не так важно).
+Режимы и микширование у меня работают как есть, и я ожидаю, что всё остальное тоже будет нормально (вроде OSD). Осталось только добавить FPV и поднять его в воздух!
 
 ---
 
-#### A note from Maine_Guy 1-25-20
+#### Заметка от Maine_Guy 1-25-20 {#a-note-from-maine_guy-1-25-20}
 
-The notes below did not help me in my quest to get my 4 channel micro F4 board running (although helpful). Persistence, luck, and the latest build did.
+Заметки ниже мне не помогли в попытке запустить мою 4-канальную микро-плату F4 (хотя были полезны). Помогли настойчивость, удача и последняя сборка.
 
-The new version of Betaflight allows for timer remapping, which may alleviate issues noted below with the timer conflicts.
+Новая версия Betaflight позволяет переназначать таймеры, что может смягчить описанные ниже проблемы с конфликтами таймеров.
 
---mixer is
+--микшер:
 
 `mixer CUSTOMAIRPLANE`
 
---I kept motor 1 as originally assigned
+--мотор 1 я оставил как было
 
 `resource MOTOR 1 B00`
 
---I reassigned motor outputs 2-4 to servos
+--выходы моторов 2–4 я переназначил на сервоприводы
 
 `resource SERVO 1 A02`
 
@@ -53,11 +53,11 @@ The new version of Betaflight allows for timer remapping, which may alleviate is
 
 `resource SERVO 3 B01`
 
---motor mix
+--микшер моторов
 
 `mmix 0  1.000  0.000  0.000  0.000`
 
---servo mix (this one I found by trial and error - since the servo outputs don't seem to match - but it works!
+--микшер сервоприводов (этот я нашёл методом проб и ошибок — выходы сервоприводов, похоже, не совпадают — но он работает!
 
 `smix reset`
 
@@ -67,33 +67,33 @@ The new version of Betaflight allows for timer remapping, which may alleviate is
 
 `smix 2 4 2 100 0 0 100 0` //
 
-`smix 3 0 3 100 0 0 100 0` //is this needed? not sure
+`smix 3 0 3 100 0 0 100 0` //это нужно? не уверен
 
---lastly, reassign the timer on b01
+--и наконец, переназначьте таймер на b01
 
 `timer B01 AF1`
 
 ---
 
-#### A Post by RCvehicleGuy:
+#### Пост от RCvehicleGuy: {#a-post-by-rcvehicleguy}
 
-Well I messed with trying to get betaflight to work with an airplane. It was clearly not intended to work.
-What I wanted to do was use the resource command to put servos 1-4 on motor outputs 1-4 on my naze board and do a custom smix to assign stabilized roll, stabilized elevator, rc throttle, and stabilized rudder to the outputs respectively. Like a futaba radio. It sounds simple but for the life of me couldn't get it to work last night. I think something is broken somewhere, these possibilities haven't been tested I would think, seeing as betaflight is designed for acro-quad flying it really only gets tested on acro-quads.
+Ну, я повозился с попытками заставить betaflight работать с самолётом. Очевидно, что это не было задумано.
+Я хотел использовать команду resource, чтобы назначить сервоприводы 1–4 на выходы моторов 1–4 на моей плате naze, и сделать кастомный smix, чтобы назначить стабилизированный крен, стабилизированный тангаж, газ RC и стабилизированное рыскание на выходы соответственно. Как в аппаратуре Futaba. Звучит просто, но вчера вечером я никак не мог заставить это работать. Думаю, где-то что-то сломано; полагаю, такие возможности не тестировались, ведь betaflight рассчитан на акро-полёты на квадрокоптере и реально тестируется только на акро-квадрокоптерах.
 
-I think the key is the smix command, either it isn't working correctly or I don't understand it well enough to work. I'll try again when I have more time and see if I can't get this working.
-so to output stabilized roll to servo 1 I believe the smix command is, if you just reset the smix:
-smix 0 0 0 100 0 0 100 0, or something like that. rule 0, servo 0 (1), source 0 (PID roll), 100 (rate), 0 (null speed), 0 (min), 100 (max), 0 (box. don't know what this is).
-As I said I will try again. I already tried iNav but without the resource command I can't map servo 1 to motor output 1, or don't understand how that would work at least.
+Думаю, ключ — команда smix: либо она работает неправильно, либо я понимаю её недостаточно хорошо. Попробую снова, когда будет больше времени, и посмотрю, смогу ли заставить это работать.
+Итак, чтобы вывести стабилизированный крен на сервопривод 1, думаю, команда smix, если просто сбросить smix, такая:
+smix 0 0 0 100 0 0 100 0, или что-то в этом роде. правило 0, сервопривод 0 (1), источник 0 (PID roll), 100 (rate), 0 (null speed), 0 (min), 100 (max), 0 (box. не знаю, что это).
+Как я сказал, попробую ещё раз. Я уже пробовал iNav, но без команды resource не могу назначить сервопривод 1 на выход мотора 1, или по крайней мере не понимаю, как это должно работать.
 
-Part 2:
-OK! I'd like to update that I have the outputs on my Naze32 working for stabilized roll, pitch, and yaw, good for a typical 3 servo 4 channel plane.
-I am using a 1k cycle and pid loop time. I wanted to use motor output 4, resource b07, as rudder, but it seems broken on my Naze so I moved that to 3 and decided to just use the throttle output on my receiver instead.
-It's interesting to watch the PIDs wind-up with throttle applied. They wind up much harder for setpoint changes and hardly at all for board movements. This should make for some interesting flight characteristics. I'm excited to get this on the Crack Laser and in the air to see how it changes the way it flies. It will be funny to be doing a rolling loop and let go of the aileron and have iterm windup keep it rolling another 3 revs or so, lol.
+Часть 2:
+ОК! Хочу сообщить, что у меня заработали выходы на Naze32 для стабилизированного крена, тангажа и рыскания — подходит для типичного самолёта с 3 сервоприводами и 4 каналами.
+Я использую цикл 1k и время контура pid. Я хотел использовать выход мотора 4, resource b07, как руль направления, но на моём Naze он, похоже, сломан, поэтому я перенёс это на 3 и решил просто использовать выход газа на приёмнике.
+Интересно наблюдать, как ПИД «накручиваются» при добавлении газа. Они накручиваются гораздо сильнее при изменениях задания и почти совсем не при движениях платы. Это должно дать интересные особенности поведения в полёте. С нетерпением жду, когда поставлю это на Crack Laser и подниму в воздух, чтобы увидеть, как изменится его полёт. Будет забавно делать бочку с поворотом, отпустить элерон, и пусть накопленный iterm продолжает крутить ещё оборотов 3, ха-ха.
 
-I'm more interested in the applications of level mode. For people new to airplanes or for strangers who ask if they can fly, having a working level mode means hey why not. On small 3d foamies at least, what is usually a touchy aerobatic machine could be turned into what amounts to a 3 channel trainer with level mode working.
+Меня больше интересует применение режима level. Для людей, новичков в самолётах, или для посторонних, которые спрашивают, можно ли полетать, работающий режим level — это «почему бы и нет». По крайней мере на маленьких 3D-пенолётках то, что обычно является капризной акробатической машиной, можно превратить в своего рода 3-канальный тренер с работающим режимом level.
 
-I'll update again after I get it installed in the plane, reversing figured out, and a testflight in.
-Here is a screenshot of my smix:
+Обновлю снова, когда установлю это в самолёт, разберусь с реверсами и сделаю тестовый полёт.
+Вот скриншот моего smix:
 https://www.rcgroups.com/forums/showthread.php?2464844-Betaflight-Flight-Controller-Firmware-Discussion-Thread/page3040#post36958637
 
 smix 0 2 0 100 0 0 100 0
@@ -101,63 +101,63 @@ smix 1 3 1 100 0 0 100 0
 smix 2 4 2 100 0 0 100 0
 smix 3 5 7 100 0 0 100 0
 
-Part 3:
-Well the thing about it continuing a roll for three revs after you finish a rolling maneuver is true, lol. I've set the I-terms to 0. My original understanding was that there is I term decay and I term gradually becomes less and less effective as it wound up and built up error would be forgiven after a while.
-Will try to tune some more. I did put the gyro on a perfectly flying plane, might be impossible to make it any better.
-Part 4:
-Well I've come to the conclusion that airplanes just don't need gyro stabilization, I'll keep playing with it, because it's interesting, the plane does fly. So far the only neat thing it has accomplished are hard stops for point rolls.
-I have D at 3 right now and it still has too much of a dampening effect, As you approach your desired rate it steps in and backs off the rate for you. Putting D at 0 and upping rates a little.
-After turning up the rates and getting rid of D it's starting to make sense. Going to lower my P on ailerons and introduce D back in there and see where it's at. Flies kind of weird, I guess we'll see if it works out.
-Part 4:
-It is interesting to fly. I think the application is better suited to something that is less impacted by the extra 7 grams or so a Naze32 adds. It really isn't awful but you can tell it is carrying more weight. The plane I have it on is a Twisted Hobbies Crack Laser. It's an EPP plane for 3D aerobatics that has an AUW of 160-170g or so. I've been flying 3d foamies for many years now and it's the only thing that I'm pretty good at. Auto level works, I need to tune it in better though. With an airplane, especially a flat wing foamie like this one, the elevator doesn't control pitch proportional to servo travel. So it needs some tuning. It works really well for the roll axis, but it doesn't have enough authority on the pitch axis. I have to hold the stick full back to get it to nose up enough to fly, with 45 degree angle limits in place. The strength parameter of angle mode might need to have pitch and roll decoupled for this to work really well for airplanes. The weather took a turn here so it may be a few days or more before I can really mess with the settings and see if I can get it working well.
-I need to experiment with the D-term and the D setpoint weight. The most interesting application of this is getting roll hesitations to be unnaturally crisp.
+Часть 3:
+Ну, насчёт того, что он продолжает крутить бочку ещё три оборота после завершения манёвра — это правда, ха-ха. Я поставил I-составляющие в 0. Моё изначальное понимание было таково: есть затухание I-составляющей, и она постепенно становится всё менее эффективной по мере накопления ошибки, а накопленная ошибка со временем прощается.
+Попробую ещё настроить. Я поставил гироскоп на идеально летающий самолёт, возможно, лучше уже не сделать.
+Часть 4:
+Ну, я пришёл к выводу, что самолётам просто не нужна гироскопическая стабилизация; продолжу играться, потому что это интересно, самолёт летает. Пока единственное классное, чего удалось добиться, — резкие остановки для точечных бочек.
+Сейчас у меня D на 3, и он всё ещё слишком сильно демпфирует. Когда вы приближаетесь к желаемому темпу, он вмешивается и снижает темп за вас. Ставлю D в 0 и немного поднимаю рейты.
+После повышения рейтов и отказа от D начало обретать смысл. Снижу P на элеронах и верну D, посмотрю, что получится. Летает немного странно, посмотрим, выйдет ли что-то.
+Часть 4:
+Летать интересно. Думаю, это применение лучше подходит для чего-то, что меньше страдает от лишних примерно 7 граммов, которые добавляет Naze32. Это реально не ужасно, но чувствуется, что он несёт больше веса. Самолёт, на котором он стоит, — Twisted Hobbies Crack Laser. Это EPP-самолёт для 3D-акробатики с полётным весом около 160–170 г. Я много лет летаю на 3D-пенолётках, и это единственное, в чём я довольно хорош. Автовыравнивание работает, но мне нужно лучше его настроить. На самолёте, особенно на таком плоском пенолёте, руль высоты не управляет тангажом пропорционально ходу сервопривода. Поэтому нужна настройка. По оси крена всё работает очень хорошо, а по оси тангажа не хватает authority. Приходится держать стик полностью на себя, чтобы нос поднялся достаточно для полёта, с ограничением угла 45 градусов. Возможно, параметр strength в режиме angle нужно развязать по тангажу и крену, чтобы это действительно хорошо работало на самолётах. Погода здесь испортилась, так что может пройти несколько дней или больше, прежде чем я смогу как следует покрутить настройки и посмотреть, смогу ли заставить это работать хорошо.
+Нужно поэкспериментировать с D-term и весом задания D. Самое интересное применение — делать задержки в бочках неестественно чёткими.
 
-Realistically using a gyro on a plane like this is more pain than gain, but it's fun to experiment. I think the best application for these boards are quads and hopefully some experimenting will be done and helicopters will work too.
+Реалистично, гироскоп на таком самолёте даёт больше боли, чем пользы, но экспериментировать весело. Думаю, лучшее применение этих плат — квадрокоптеры, и надеюсь, кто-нибудь поэкспериментирует, и вертолёты тоже заработают.
 
-The smix I'm using looks like this:
+smix, который я использую, выглядит так:
 `# smix`
 `smix 0 2 0 100 0 0 100 0` /_pairs PID roll with motor out 1_/
 `smix 1 3 1 100 0 0 100 0` /_pairs PID pitch with motor out 2_/
 `smix 2 4 2 100 0 0 100 0` /_pairs PID yaw with motor out 3_/
 `smix 3 5 7 100 0 0 100 0` /_Attempt to pair RC Throttle to motor out 4_/
 
-The smix is for single servo ailerons, elevator, and rudder. It's meant to run 3 servos off the first 4 outputs and an esc off the 4th. For my Naze, maybe it's the board or the code, but I can't get anything to output of motor out 4. I ended up hooking the throttle directly to the receiver and that's fine. But for dual aileron applications you'll want to use motor out 4 for another aileron. Or for when you need other things to work.
-To understand what all the parameters of smix do, you can google cleanflight smix and it is explained well.
-I think for flying wing smix there are video tutorials of people setting this up.
+smix — для одиночных сервоприводов элеронов, руля высоты и руля направления. Он рассчитан на 3 сервопривода с первых 4 выходов и ESC с 4-го. На моём Naze — может, дело в плате или в коде — я не могу получить ничего с выхода мотора 4. В итоге я подключил газ напрямую к приёмнику, и это нормально. Но для схем с двумя элеронами захочется использовать выход мотора 4 для второго элерона. Или когда нужно, чтобы работало что-то ещё.
+Чтобы понять, что делают все параметры smix, можно загуглить cleanflight smix — там хорошо объяснено.
+Думаю, для летающего крыла есть видеоуроки, где люди это настраивают.
 
-My resource setup looks like this:
+Моя настройка resource выглядит так:
 `# resource`
 `resource SERVO 1 A08`
 `resource SERVO 2 A11`
 `resource SERVO 3 B06`
 `resource SERVO 4 B07`
-These are the resources used by motors 1-4 typically. Interestingly, as identified in the Betaflight App under the servos tab and in the smix commands, as you may have noticed, all the servo labels in the resource command are -1 in value compared to the values used in smix and in the servos tab. So that is one bug that could be fixed. You must use an index between 1 and 8 when resourcing a servo. I tried to resource servo 0 and servo -1 to compensate for the strangeness and it doesn't let you.
-These resources are also only applicable to the Naze32 I'm pretty sure. Other boards are likely to have a different IO and to determine where to assign the servos can be done with the resource command. You will be able to see where motors 1-4 are resourced and just swap in the servos to these places.
-ISSUES:
-I've been having issues with the BF CLI by the way. Sometimes I get garbage characters in the top of the display and other weird things happen sometimes. I flashed cleanflight to my Naze and in the cleanflight CLI it's all pretty and straight. Not that betaflight doesn't work, but it looks a little weird, thought I'd say something.
-The smix only seems to work on mixer customairplane. When I use mixer custom I can't get the servos to work.
-As mentioned only the first three motor outs do anything, the fourth I couldn't get to work. The last two MAY work, I don't have pins soldered on the board right now....
-I'm not aware of a servo update frequency parameter but having one could be good for airplanes. Those with digital servos can use 200-300hz update frequencies. For future helicopter applications I know that some tail servos have a smaller centerpulse, sort of half way between oneshot and PWM.
+Это ресурсы, которые обычно используются моторами 1–4. Интересно, что, как видно в приложении Betaflight на вкладке servos и в командах smix, все метки сервоприводов в команде resource на 1 меньше значений, используемых в smix и на вкладке servos. Вот один баг, который можно было бы исправить. При назначении ресурса сервоприводу нужно использовать индекс от 1 до 8. Я пробовал назначить servo 0 и servo -1, чтобы компенсировать эту странность, но не даёт.
+Эти ресурсы, я почти уверен, применимы только к Naze32. У других плат, вероятно, другой IO, и определить, куда назначать сервоприводы, можно командой resource. Вы увидите, куда назначены моторы 1–4, и просто подставите туда сервоприводы.
+ПРОБЛЕМЫ:
+Кстати, у меня были проблемы с CLI BF. Иногда в верхней части дисплея появляются мусорные символы и временами происходит что-то странное. Я прошил cleanflight на свой Naze, и в CLI cleanflight всё красиво и ровно. Не то чтобы betaflight не работал, но выглядит немного странно, решил сказать.
+smix, похоже, работает только с микшером customairplane. Когда я использую микшер custom, сервоприводы не работают.
+Как уже говорил, работают только первые три выхода моторов, четвёртый я не смог заставить работать. Последние два МОГУТ работать, но у меня сейчас не припаяны пины на плате....
+Я не знаю параметра частоты обновления сервоприводов, но он мог бы быть полезен для самолётов. Те, у кого цифровые сервоприводы, могут использовать частоты обновления 200–300 Гц. Для будущих применений на вертолётах я знаю, что у некоторых сервоприводов хвоста меньший центральный импульс, что-то среднее между oneshot и ШИМ.
 
-I think that's everything I learned so far regarding betaflight and planes.
+Думаю, это всё, что я узнал о betaflight и самолётах.
 
-#### Post by: touchthebitum
+#### Пост от: touchthebitum {#post-by-touchthebitum}
 
-Not a great video (first test in LOS flight) but it is only to illustrate that Betaflight can work pretty good with a fixed wing.
-I'm impressed of the landing speed in acc mode. It was very windy (about 20kmh)
+Не очень хорошее видео (первый тест в полёте по прямой видимости), но оно лишь показывает, что Betaflight может довольно неплохо работать с самолётом.
+Меня впечатлила скорость посадки в режиме acc. Было очень ветрено (около 20 км/ч)
 https://youtu.be/DpmqeoRGwgA
 
 ---
 
-# Betaflight-Compatible FC on an EPP Foam Plane
+# Совместимая с Betaflight FC на пенолёте EPP {#betaflight-compatible-fc-on-an-epp-foam-plane}
 
-#### by etheli
+#### от etheli {#by-etheli}
 
-I wanted to add a Betaflight-compatible flight controller to a 28" EPP foam plane to get support for OSD, FrSky SBUS receiver, easy VTX frequency configuration, and stabilized flight modes. It took a bit of research and tweaking to come up with a good Betaflight configuration for airplane use. The configuration I came up with lays out on the F3 Omnibus board like this:
+Я хотел поставить совместимый с Betaflight полётный контроллер на пенолёт EPP 28 дюймов, чтобы получить поддержку OSD, приёмника FrSky SBUS, простую настройку частоты VTX и стабилизированные режимы полёта. Понадобилось немного исследований и подстройки, чтобы придумать хорошую конфигурацию Betaflight для самолёта. Полученная конфигурация на плате F3 Omnibus выглядит так:
 
 [![BF_plane_wiring](http://www.etheli.com/FPVFoamCombat/files/Flip32F3Omnibus_plane_wiring_s.png)](http://www.etheli.com/FPVFoamCombat/files/Flip32F3Omnibus_plane_wiring.png)
 
-Using Betaflight v3.3.3, I started with a CUSTOMAIRPLANE model/mix type. The resources are allocated as follows:
+Используя Betaflight v3.3.3, я начал с типа модели/микшера CUSTOMAIRPLANE. Ресурсы назначены так:
 
 `resource MOTOR 1 B08  # motor PWM1 <- Throttle`
 `resource SERVO 1 A02  # motor PWM4 <- Elevator`
@@ -175,7 +175,7 @@ Using Betaflight v3.3.3, I started with a CUSTOMAIRPLANE model/mix type. The res
 `smix 4 6 9 100 0 0 100 0   # Servo 5 <- RC AUX2 (ch6)`
 `smix 5 7 10 100 0 0 100 0  # Servo 6 <- RC AUX3 (ch7)`
 
-Because of internal-processor-timer constraints the PWM2 output cannot run a servo (only a motor). Any needed servo reversing should be done in the flight controller (not in the transmitter). The servo-reversing commands look like this:
+Из-за ограничений внутренних таймеров процессора выход PWM2 не может управлять сервоприводом (только мотором). Все необходимые реверсы сервоприводов нужно делать в полётном контроллере (не в аппаратуре). Команды реверса сервоприводов выглядят так:
 
 `smix reverse 2 1 r   # reverse Servo 1 Elevator`
 `smix reverse 3 0 r   # reverse Servo 2 Aileron`
@@ -184,9 +184,9 @@ Because of internal-processor-timer constraints the PWM2 output cannot run a ser
 `smix reverse 6 9 r   # reverse Servo 5 RC AUX2 (ch6)`
 `smix reverse 7 10 r  # reverse Servo 6 RC AUX3 (ch7)`
 
-In my setup I needed to reverse the Elevator and Rudder servos. See [here](http://www.etheli.com/FPVFoamCombat/settings/diff_Flip32F3Omnibus_plane_basic.txt) for a file containing the basic configuration.
+В моей настройке нужно было реверсировать сервоприводы руля высоты и направления. Файл с базовой конфигурацией см. [здесь](http://www.etheli.com/FPVFoamCombat/settings/diff_Flip32F3Omnibus_plane_basic.txt).
 
-The plane flies great in gyro-stabilized (acro) mode. For tuning I needed to lower most of the values to tame oscillations, and I increased the servo 'rate' values to increase the responsiveness of the controls:
+Самолёт отлично летает в режиме с гиростабилизацией (acro). Для настройки мне пришлось снизить большинство значений, чтобы укротить колебания, а значения «rate» сервоприводов я увеличил, чтобы повысить отзывчивость управления:
 
 `set p_pitch = 40`
 `set i_pitch = 40`
@@ -200,77 +200,77 @@ The plane flies great in gyro-stabilized (acro) mode. For tuning I needed to low
 `set pitch_srate = 80`
 `set yaw_srate = 80`
 
-For the self-leveling flight mode to work well, the plane should be in a somewhat pitch-up position when the accelerometer is calibrated in Betaflight. The calibration can also be trimmed up in that direction. I've posted a full build article for this plane [here](http://www.etheli.com/FPVFoamCombat).
+Чтобы режим самовыравнивания работал хорошо, при калибровке акселерометра в Betaflight самолёт должен стоять с небольшим подъёмом носа. Калибровку тоже можно подстроить в этом направлении. Я опубликовал полную статью о сборке этого самолёта [здесь](http://www.etheli.com/FPVFoamCombat).
 
 ---
 
-# Betaflight for a **Flying Delta Wing** (Using a Betaflight F3)
+# Betaflight для **летающего дельтакрыла** (на Betaflight F3) {#betaflight-for-a-flying-delta-wing-using-a-betaflight-f3}
 
-#### by DangerFlite
+#### от DangerFlite {#by-dangerflite}
 
-I've been reading the above text and following the thread on rcgroups trying to get a simple rate mode working on my delta wing using a Betaflight F3. I ran into problems because:
+Я читал текст выше и следил за темой на rcgroups, пытаясь заставить работать простой режим rate на своём дельтакрыле на Betaflight F3. Я столкнулся с проблемами, потому что:
 
-- I'm not using a Naze32, so the aforementioned resource assignments don't apply
-- I'm only using two elevons, so the mixes applied above don't work for me
-- Betaflight is confusing when it comes to servos (everywhere in betaflight it appears to be servo 3 / 4 for the elevons but when you assign resources, they are referred to as servo 1 / 2)
-- It is a lot easier than it looks. The purpose of this guide is to help someone who doesn't already know
+- я не использую Naze32, поэтому упомянутые назначения ресурсов не подходят
+- я использую только два элевона, поэтому применённые выше миксы мне не подходят
+- Betaflight запутан в отношении сервоприводов (везде в betaflight для элевонов фигурируют сервоприводы 3 / 4, но при назначении ресурсов их называют сервоприводами 1 / 2)
+- это гораздо проще, чем кажется. Цель этого руководства — помочь тому, кто ещё не знает
 
-So far I have the flight controller working great in passthrough mode (manual flight), Acro/rate mode (stabilised), and Angle mode (self-level). Even in passthrough mode the BFF3 is still useful as it enabled the use of an SBUS receiver, telemetry, battery monitoring, and an excellent OSD.
+Пока что полётный контроллер отлично работает в режиме passthrough (ручной полёт), режиме Acro/rate (стабилизация) и режиме Angle (самовыравнивание). Даже в режиме passthrough BFF3 всё равно полезен: он позволяет использовать приёмник SBUS, телеметрию, контроль батареи и отличный OSD.
 
-#### Wiring configuration
+#### Схема подключения {#wiring-configuration}
 
-- Connect the ESC to 'M1' pad on the Betaflight F3 (1/2 in below image)
-- Connect left elevon servo to 'M3' pad on the Betaflight F3 (3 in below image)
-- Connect right elevon servo to 'M4' pad on the Betaflight F3 (4 in below image)
+- Подключите ESC к площадке 'M1' на Betaflight F3 (1/2 на рисунке ниже)
+- Подключите левый сервопривод элевона к площадке 'M3' на Betaflight F3 (3 на рисунке ниже)
+- Подключите правый сервопривод элевона к площадке 'M4' на Betaflight F3 (4 на рисунке ниже)
 
-![betaflight mixer](http://i.imgur.com/EU7EVEJ.png)
+![микшер betaflight](http://i.imgur.com/EU7EVEJ.png)
 
-#### Betaflight Settings
+#### Настройки Betaflight {#betaflight-settings}
 
-- Flash betaflight with full chip erase
-- Configure your ports / receiver / other settings as normal
-- Configuration tab > Select "Flying Wing" mixer type
-- CLI tab > Run the following commands to get the servos working:
+- Прошейте betaflight с полным стиранием чипа
+- Настройте порты / приёмник / прочие настройки как обычно
+- Вкладка Configuration > выберите тип микшера "Flying Wing"
+- Вкладка CLI > выполните следующие команды, чтобы сервоприводы заработали:
   > resource servo 1 b08
 
 > resource servo 2 b09
 
 > save
 
-- Servo tab > Reverse either servo **3** or **4** (if needed) by setting the rate to -100 (assuming 100% of travel is needed)
-- Modes tab > Set your arm switch
-- Modes tab > Set up passthrough mode for manual flight (no stabilisation) and Angle mode for self levelling (useful once you get the trim right). I recommend having passthrough mode set in case of any strange tuning issues so you can take control.
+- Вкладка Servo > реверсируйте сервопривод **3** или **4** (если нужно), задав rate -100 (если нужен полный ход 100 %)
+- Вкладка Modes > назначьте тумблер армирования
+- Вкладка Modes > настройте режим passthrough для ручного полёта (без стабилизации) и режим Angle для самовыравнивания (полезно, когда отстроите триммер). Рекомендую держать режим passthrough на случай странных проблем с настройкой, чтобы можно было взять управление.
 
-# Betaflight for a **Flying Delta Wing** (Using a Matek F405 and Matek FCHUB-W PDB)
+# Betaflight для **летающего дельтакрыла** (на Matek F405 и PDB Matek FCHUB-W) {#betaflight-for-a-flying-delta-wing-using-a-matek-f405-and-matek-fchub-w-pdb}
 
-#### by druckgott
+#### от druckgott {#by-druckgott}
 
-#### Wiring configuration
+#### Схема подключения {#wiring-configuration-1}
 
-- Connect the ESC to 'M1' pad on the Matek FCHUB-W PDB
-- Connect left elevon servo to 'SV3' pad on the Matek FCHUB-W PDB
-- Connect right elevon servo to 'SV4' pad on the Matek FCHUB-W PDB
+- Подключите ESC к площадке 'M1' на PDB Matek FCHUB-W
+- Подключите левый сервопривод элевона к площадке 'SV3' на PDB Matek FCHUB-W
+- Подключите правый сервопривод элевона к площадке 'SV4' на PDB Matek FCHUB-W
 
-![betaflight mixer](http://i.imgur.com/EU7EVEJ.png)
+![микшер betaflight](http://i.imgur.com/EU7EVEJ.png)
 
-You have now to MAP the Servos to this Pins:
+Теперь нужно назначить сервоприводы на эти пины:
 
 > resource servo 1 C07
 > resource servo 2 C08
 > save
 
-Now it works
+Теперь работает
 
-#### Some troubleshooting and extra notes:
+#### Немного об устранении проблем и дополнительные заметки: {#some-troubleshooting-and-extra-notes}
 
-If your plane reacts correctly to roll but wrongly to pitch (or vice versa), swap the resource assignments of the servos
+Если ваш самолёт правильно реагирует на крен, но неправильно на тангаж (или наоборот), поменяйте местами назначения ресурсов сервоприводов
 
-My ESC refused to work at all even though it worked fine when the FC was set to the Quad X configuration. The below configuration fixed the issue. You might be fine to leave these at MULTISHOT125 or one of the DSHOT settings depending on what your ESC supports. It must be something to do with timers. The servos worked regardless of the ESC protocol selected.
+Мой ESC вообще отказывался работать, хотя отлично работал, когда FC был настроен на конфигурацию Quad X. Проблему исправила конфигурация ниже. Возможно, у вас всё будет нормально с MULTISHOT125 или одной из настроек DSHOT в зависимости от того, что поддерживает ваш ESC. Должно быть, дело в таймерах. Сервоприводы работали независимо от выбранного протокола ESC.
 
-- _Configuration tab > Set ESC/Motor protocol to "PWM"†_
-- _Configuration tab > Enabled "Motor PWM Separated from PID Speed"†_
-- _Configuration tab > Set "Motor PWM Frequency" to 480hz†_
+- _Вкладка Configuration > задайте протокол ESC/Motor "PWM"†_
+- _Вкладка Configuration > включите "Motor PWM Separated from PID Speed"†_
+- _Вкладка Configuration > задайте "Motor PWM Frequency" 480 Гц†_
 
-All of the PID loop / gyro update frequency combinations I tried yielded the same results.
+Все комбинации частот контура PID / обновления гироскопа, которые я пробовал, давали одинаковый результат.
 
-I had to raise pitch/roll P significantly and almost completely disable the I term to get the wing feeling responsive (and not overshoot the angles a lot). D remained basically where it was. Great having the OSD to configure this in the field!
+Мне пришлось значительно поднять P по тангажу/крену и почти полностью отключить I, чтобы крыло стало отзывчивым (и не сильно перелетало углы). D остался в основном там же. Здорово иметь OSD, чтобы настраивать это в поле!

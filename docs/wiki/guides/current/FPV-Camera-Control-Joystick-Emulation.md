@@ -1,37 +1,37 @@
-# FPV Camera Control
+# Управление FPV-камерой {#fpv-camera-control}
 
-## Description
+## Описание {#description}
 
-This functionality provides OSD joystick emulation for HS1177-style cameras, e.g. cameras having a single OSD input pin driven by a button resistor divider.
-Most cameras up to date seem to adhere to the design and have the following resistor nominals:
+Эта функция обеспечивает эмуляцию джойстика OSD для камер в стиле HS1177, то есть камер с одним входным пином OSD, управляемым резистивным делителем кнопок.
+Большинство современных камер, похоже, придерживаются этой схемы и имеют следующие номиналы резисторов:
 
-- 47 kΩ - camera internal resistor, 9.9 kΩ for RunCam Sparrow, Foxeer Monster and probably other HS1190 cameras (thanks to @khalinatek)
-- 45 kΩ - enter
-- 27 kΩ - left
-- 15 kΩ - up
-- 6.8 kΩ - right
-- 0 - down
+- 47 кОм — внутренний резистор камеры, 9,9 кОм для RunCam Sparrow, Foxeer Monster и, вероятно, других камер HS1190 (спасибо @khalinatek)
+- 45 кОм — enter
+- 27 кОм — left
+- 15 кОм — up
+- 6,8 кОм — right
+- 0 — down
 
-## Setting up
+## Настройка {#setting-up}
 
-- `resource camera_control PIN` - allows you to designate a `PIN` for camera control functionality. The list of suitable pins depends on the way you're going to wire your camera to the FC.
-- `set camera_control_mode = hardware_pwm` - mode of operation, `software_pwm` is the least restrictive in terms of available PIN selection, but it requires both a resistor and a capacitor to work properly; `hardware_pwm` is almost guaranteed to work with just a resistor given you can spare a timer for it; `dac` (not yet implemented) is going to be supported on the very few FCs that have a DAC pin broken out and unoccupied by other functions, and is going to work by direct connection to the camera once implemented.
-- `set camera_control_ref_voltage = 330` - voltage (in 10 mV steps) measured across your camera's floating `OSD` and `GND` pins, usually 3V3, but not guaranteed, e.g. my RunCam Sky has 3V4, and some cameras have reportedly have as low as 3V1.
-- `set camera_control_key_delay = 180` - the duration of each key press (in ms presence at the `camera_control` pin, after consulting with RunCam it was set to 180 ms to accommodate most cameras, while some of them accept as low as 125 ms.
-- `set camera_control_internal_resistance = 470` - the internal resistance (in 100 Ω steps) of your camera, most HS1177 derivatives have 47 kΩ, but that's not guaranteed. You'll have to derive this value for your camera in case the default one doesn't work.
-- `camera_control_button_resistance = 450,270,150,68,0` - sets the emulated resistance for each button on the equivalent button keypad for the camera. The default values should work for most cameras but in some cases the manufacturer may have unusual values. if you have problems (like one button won't work) then measure the actual resistance generated in the keypad that came with the camera and adjust. The button value ordering is: `ENTER`, `LEFT`, `UP`, `RIGHT`, `DOWN`. **Added in Betaflight 4.1**.
+- `resource camera_control PIN` — позволяет назначить `PIN` для функции управления камерой. Список подходящих пинов зависит от того, как вы собираетесь подключать камеру к FC.
+- `set camera_control_mode = hardware_pwm` — режим работы; `software_pwm` наименее ограничен в выборе пина, но требует и резистора, и конденсатора для правильной работы; `hardware_pwm` почти гарантированно работает только с резистором, если можете выделить для него таймер; `dac` (пока не реализован) будет поддерживаться на очень немногих FC, у которых пин DAC выведен и не занят другими функциями, и после реализации будет работать при прямом подключении к камере.
+- `set camera_control_ref_voltage = 330` — напряжение (с шагом 10 мВ), измеренное на свободных пинах `OSD` и `GND` камеры, обычно 3,3 В, но это не гарантируется; например, у моей RunCam Sky 3,4 В, а у некоторых камер, по сообщениям, всего 3,1 В.
+- `set camera_control_key_delay = 180` — длительность каждого нажатия (время наличия сигнала на пине `camera_control` в мс; после консультации с RunCam было выбрано 180 мс, чтобы подойти большинству камер, хотя некоторые принимают и 125 мс.
+- `set camera_control_internal_resistance = 470` — внутреннее сопротивление камеры (с шагом 100 Ом); у большинства производных HS1177 оно 47 кОм, но это не гарантируется. Возможно, придётся вывести это значение для своей камеры, если значение по умолчанию не работает.
+- `camera_control_button_resistance = 450,270,150,68,0` — задаёт эмулируемое сопротивление каждой кнопки на эквивалентной кнопочной панели камеры. Значения по умолчанию должны подходить большинству камер, но иногда у производителя бывают необычные значения. Если есть проблемы (например, одна кнопка не работает), измерьте фактическое сопротивление, создаваемое идущей с камерой панелью, и скорректируйте. Порядок значений кнопок: `ENTER`, `LEFT`, `UP`, `RIGHT`, `DOWN`. **Добавлено в Betaflight 4.1**.
 
-## Modes of operation
+## Режимы работы {#modes-of-operation}
 
-### Hardware PWM
+### Аппаратный ШИМ {#hardware-pwm}
 
-Requires a 150-600 Ω resistor inline from your FC `PIN` to Camera `OSD`. This is built into some Additional `GND` connection is advised.
+Требует резистор 150–600 Ом последовательно от `PIN` FC к `OSD` камеры. В некоторых FC он уже встроен. Дополнительное подключение `GND` рекомендуется.
 
-Assumes that the camera (or FC) has sufficient capacitance at OSD pin (look at `Tips for hardware designers` section). If you camera is not working, try adding a capacitor between camera `OSD` and `GND`.
+Предполагается, что у камеры (или FC) достаточно ёмкости на пине OSD (см. раздел `Tips for hardware designers`). Если камера не работает, попробуйте добавить конденсатор между `OSD` и `GND` камеры.
 
-#### How do I select a suitable `PIN`?
+#### Как выбрать подходящий `PIN`? {#how-do-i-select-a-suitable-pin}
 
-A pin with a hardware timer output is required to use the hardware PWM mode. Some FCs have a dedicated `CC` pin, which is preferable, as it usually already has the resistor in series, otherwise LED strip output or unused motor outputs (M5/M6) are a fairly safe bet. To check if a pin has a timer output, first find out what pin on the microcontroller the FC pin is wired to. This can be done using the `resource` command, example:
+Для режима аппаратного ШИМ нужен пин с выходом аппаратного таймера. У некоторых FC есть выделенный пин `CC`, который предпочтителен, так как обычно уже имеет последовательный резистор; иначе выход LED-ленты или неиспользуемые выходы моторов (M5/M6) — довольно безопасный вариант. Чтобы проверить, есть ли у пина выход таймера, сначала выясните, к какому пину микроконтроллера подключён пин FC. Это можно сделать командой `resource`, например:
 
 ```
 # resource
@@ -48,7 +48,7 @@ resource MOTOR 8 C09
 resource SERIAL_RX 4 A01
 ```
 
-In this case, if you for example wanted to use the unused M5 output on a quadcopter, the pin to use is `D12`. Check if the pin has a timer using the `timer` command:
+В этом случае, если вы, например, хотели использовать неиспользуемый выход M5 на квадрокоптере, нужный пин — `D12`. Проверьте, есть ли у пина таймер, командой `timer`:
 
 ```
 # timer
@@ -74,18 +74,18 @@ timer C09 AF3
 # pin C09: TIM8 CH4 (AF3)
 ```
 
-We have a timer (`TIM4`) which is not used for anything else (the other pin, `D13`, is the M6 output, which we're not using).
+У нас есть таймер (`TIM4`), который больше ни для чего не используется (другой пин, `D13`, — это выход M6, который мы не используем).
 
-Unmap the motor output pin, map the camera pin:
+Снимите назначение пина выхода мотора, назначьте пин камеры:
 
 ```
 resource MOTOR 5 none
 resource CAMERA_CONTROL 1 D12
 ```
 
-And that's it, your pin should now be configured.
+И всё: ваш пин теперь настроен.
 
-In case you want to use a pin that doesn't have a timer set up by default, you can check the available timers by using the `timer` command again. In this example, let's check if we can remap the rx pin from serial 4, which is on `A01` in this example. As it wasn't listed in the list of configured timers, let's see if the pin can function as a timer output using `timer a01 list`:
+Если нужно использовать пин, для которого таймер не настроен по умолчанию, можно проверить доступные таймеры снова командой `timer`. В этом примере давайте проверим, можно ли переназначить rx-пин с serial 4, который в этом примере на `A01`. Так как его не было в списке настроенных таймеров, посмотрим, может ли пин работать как выход таймера, командой `timer a01 list`:
 
 ```
 # timer a01 list
@@ -93,7 +93,7 @@ In case you want to use a pin that doesn't have a timer set up by default, you c
 # AF2: TIM5 CH2
 ```
 
-In this case, `TIM2` is already in use for pin `B03`, but `TIM5` isn't in use anywhere. Enable the AF (alternate function) using `timer A01 AF2`, and you should be able to remap the pins.
+В этом случае `TIM2` уже используется для пина `B03`, а `TIM5` нигде не используется. Включите AF (альтернативную функцию) командой `timer A01 AF2`, и пины можно будет переназначить.
 
 ```
 timer A01 AF2
@@ -101,73 +101,73 @@ resource SERIAL_RX 4 none
 resource CAMERA_CONTROL 1 A01
 ```
 
-### Software PWM
+### Программный ШИМ {#software-pwm}
 
-Requires a 150-600 Ω resistor and a 1-10 µF capacitor, forming an RC-filter. Resistor goes from `PIN` to `OSD`, while the capacitor should be connected between `OSD` and `GND`.
+Требует резистор 150–600 Ом и конденсатор 1–10 мкФ, образующие RC-фильтр. Резистор идёт от `PIN` к `OSD`, а конденсатор нужно подключить между `OSD` и `GND`.
 
-![Resistor and capacitor schematic](/img/camera-control-software-pwm.svg)
+![Схема с резистором и конденсатором](/img/camera-control-software-pwm.svg)
 
-### DAC
+### DAC {#dac}
 
-(Does not work, not implemented yet!)
+(Не работает, ещё не реализовано!)
 
-Will require no additional components, wire your `PIN` to `OSD`, preferably with a `GND` connection as well.
+Не потребует дополнительных компонентов: подключите `PIN` к `OSD`, желательно также `GND`.
 
-## Accessibility
+## Доступность {#accessibility}
 
-- RC Stick Commands
+- стик-команды RC
 - `MSP_CAMERA_CONTROL`
-- MSP over Telemetry, e.g. Lua scripts for FrSky radios ([Pull Request #23](https://github.com/betaflight/betaflight-tx-lua-scripts/pull/23))
+- MSP через телеметрию, например Lua-скрипты для аппаратуры FrSky ([Pull Request #23](https://github.com/betaflight/betaflight-tx-lua-scripts/pull/23))
 
-## Stick Commands
+## Стик-команды {#stick-commands}
 
-![Camera Control Stick Commands](/img/camera-control-stick-commands.png)
+![Стик-команды управления камерой](/img/camera-control-stick-commands.png)
 
-Some cameras have a secondary OSD menu (for example the RunCam Eagle Pro 2) that allows setting things like voltage monitor, timers, display name, etc. This menu can be accessed as well, but you'll need to determine the appropriate stick commands based on the manual provided with the camera. The stick position will be equivalent to whatever button sequence the camera requires. So for example if the camera requires holding "down" button to enter the menu, this would correspond to holding the pitch stick "down" while entering camera control with the normal left stick throttle centered and yaw right. The point is that the roll/pitch stick corresponds to the up/down/left/right buttons and the throttle centered/yaw right corresponds to the "enter" button on the camera's control keypad or joystick.
+У некоторых камер есть дополнительное меню OSD (например, у RunCam Eagle Pro 2), позволяющее задавать контроль напряжения, таймеры, отображаемое имя и т. п. В это меню тоже можно попасть, но нужные стик-команды придётся определить по руководству, идущему с камерой. Положение стиков будет соответствовать той последовательности кнопок, которая нужна камере. Так, например, если камере нужно удерживать кнопку «down» для входа в меню, это будет соответствовать удержанию стика тангажа «вниз» при входе в управление камерой обычным способом: газ влево по центру, рыскание вправо. Суть в том, что стик крена/тангажа соответствует кнопкам вверх/вниз/влево/вправо, а газ по центру/рыскание вправо соответствует кнопке «enter» на панели управления или джойстике камеры.
 
-## Troubleshooting
+## Устранение проблем {#troubleshooting}
 
-First of all, make sure `resource list` CLI command lists `camera_control` as allocated.
+Прежде всего убедитесь, что команда CLI `resource list` показывает `camera_control` как назначенный.
 
-If your camera doesn't work, chances are you have to adjust values for key delay, reference voltage or internal resistance.
-Defaults work fine for most HS1177-derivatives, if you have issues, try changing the key delay value first.
+Если камера не работает, скорее всего, придётся подстроить значения задержки нажатия, опорного напряжения или внутреннего сопротивления.
+Значения по умолчанию хорошо работают для большинства производных HS1177; если есть проблемы, сначала попробуйте изменить задержку нажатия.
 
-### Key Delay
+### Задержка нажатия {#key-delay}
 
-If you have multi-click occurrences, decrease the delay by 10-15%, if your clicks don't register consistently - try increasing it instead.
-Foxeer Arrow v3 is known to work best with delay of 125 ms.
+Если нажатия срабатывают многократно, уменьшите задержку на 10–15 %; если нажатия срабатывают нестабильно, попробуйте её увеличить.
+Известно, что Foxeer Arrow v3 лучше всего работает с задержкой 125 мс.
 
-### Reference Voltage
+### Опорное напряжение {#reference-voltage}
 
-Just measure the voltage between OSD and GND pins on the camera while it is powered.
+Просто измерьте напряжение между пинами OSD и GND на камере, когда она под питанием.
 
-### Internal Resistance
+### Внутреннее сопротивление {#internal-resistance}
 
-Foxeer Monster, RunCam Micro Sparrow (and probably other cameras I haven't yet discovered) are known to require `camera_control_internal_resistance = 99`.
-RunCam Phoenix 2 Nano requires `camera_control_internal_resistance = 212`.
+Известно, что Foxeer Monster, RunCam Micro Sparrow (и, вероятно, другие ещё не обнаруженные мной камеры) требуют `camera_control_internal_resistance = 99`.
+RunCam Phoenix 2 Nano требует `camera_control_internal_resistance = 212`.
 
-To derive this value for an unknown camera, you'll need a multimeter and a suitable joystick. First set your multimeter to resistance measurement mode and measure the resistance of your OSD joystick while pressing individuals keys, write the values down somewhere, you'll need them later.
+Чтобы вывести это значение для неизвестной камеры, нужны мультиметр и подходящий джойстик. Сначала переключите мультиметр в режим измерения сопротивления и измерьте сопротивление джойстика OSD при нажатии отдельных кнопок, запишите значения куда-нибудь — они понадобятся позже.
 
-Now you'll have to power your camera, connect the OSD joystick to it and find a way to measure the OSD-pin voltage while pressing individual keys on joystick, measuring voltages for all keys is not necessary, one or two is sufficient. Also measure the `Reference Voltage` if you haven't yet.
+Теперь нужно подать питание на камеру, подключить к ней джойстик OSD и найти способ измерять напряжение на пине OSD при нажатии отдельных кнопок джойстика; измерять напряжения для всех кнопок не обязательно, достаточно одной-двух. Также измерьте `Reference Voltage`, если ещё не сделали этого.
 
-You'll end up with a set of resistance and voltage values for each key. To find internal resistance value, plug in your values into this formula:
+В итоге у вас будет набор значений сопротивления и напряжения для каждой кнопки. Чтобы найти внутреннее сопротивление, подставьте значения в формулу:
 `Rin = Rkey * (Vref / Vkey - 1) where key in (enter, left, up, right, down)`
 
-Calculate this value for a few keys as a sanity check, the resulting values should be roughly the same. The `Rin` you've arrived at is your `camera_control_internal_resistance` value, keep in mind it is measured in 100 Ω steps, hence divide your value by 100.
+Для проверки разумности посчитайте это значение для нескольких кнопок — результаты должны быть примерно одинаковыми. Полученное `Rin` и есть значение `camera_control_internal_resistance`; учтите, что оно измеряется с шагом 100 Ом, поэтому разделите значение на 100.
 
-### Keypad Button Resistance Values
+### Значения сопротивления кнопок панели {#keypad-button-resistance-values}
 
-Most cameras use standard resistance values for the keypad buttons, but some can have unusual values. If you have a problem with most of the buttons working but one or two not, try measuring and adjusting the `camera_control_button_resistance` values (**added in Betaflight 4.1**).
+Большинство камер используют стандартные значения сопротивления кнопок панели, но у некоторых бывают необычные. Если большинство кнопок работает, а одна-две нет, попробуйте измерить и подстроить значения `camera_control_button_resistance` (**добавлено в Betaflight 4.1**).
 
-## Example FC configurations
+## Примеры конфигураций FC {#example-fc-configurations}
 
-### Emax Magnum stack + Foxeer Arrow v3
+### Стек Emax Magnum + Foxeer Arrow v3 {#emax-magnum-stack--foxeer-arrow-v3}
 
-600 Ω resistor in line
-Camera control Mapped to Motor 6 output
+Резистор 600 Ом последовательно
+Управление камерой назначено на выход Motor 6
 set camera_control_key_delay = 125
 
-Use following CLI Commands
+Используйте следующие команды CLI
 
 ```
 resource MOTOR 6 none
@@ -176,26 +176,26 @@ set camera_control_key_delay = 125
 save
 ```
 
-### Foxeer Arrow Mini, Arrow Micro, Monster
+### Foxeer Arrow Mini, Arrow Micro, Monster {#foxeer-arrow-mini-arrow-micro-monster}
 
-These cameras have insufficient to no capacitance on OSD pin, as a result you'll have to add at least 0.1 µF to get Hardware PWM working. Foxeer may release a new revision which will address this problem.
+У этих камер недостаточно ёмкости на пине OSD или её нет совсем, поэтому придётся добавить как минимум 0,1 мкФ, чтобы заработал аппаратный ШИМ. Foxeer может выпустить новую ревизию, которая решит эту проблему.
 
-1206 capacitors work perfectly while soldering directly to JST connector backside, here's an illustration of a 100 nF 1206 capacitor soldered onto an Arrow Micro v2, but it also works for Arrow Mini as they share PCB design:
-![Foxeer Arrow Micro v2 modified for camera control](/img/camera-control-foxeer-arrow-micro-mod.png)
+Конденсаторы 1206 идеально подходят при пайке прямо на обратную сторону разъёма JST; вот иллюстрация конденсатора 100 нФ 1206, припаянного на Arrow Micro v2, но это работает и для Arrow Mini, так как у них общий дизайн платы:
+![Foxeer Arrow Micro v2, доработанная для управления камерой](/img/camera-control-foxeer-arrow-micro-mod.png)
 
-A similar trick works for Foxeer Monster.
-@todo add a photo
+Похожий трюк работает для Foxeer Monster.
+@todo добавить фото
 
-### Foxeer Predator
+### Foxeer Predator {#foxeer-predator}
 
-**UP&DOWN do not work**, hopefully future batches will have the firmware flaw addressed.
+**UP и DOWN не работают**; надеюсь, в будущих партиях ошибка прошивки будет исправлена.
 `set camera_control_internal_resistance = 99`
 
-Predator expects a really low value for DOWN, while the FC can't output lower than `3.3 * R / (R + 9.9 kΩ)`.
-Use a resistor of 75-150 Ω to make it work.
+Predator ожидает очень низкое значение для DOWN, а FC не может выдать меньше `3.3 * R / (R + 9.9 kΩ)`.
+Используйте резистор 75–150 Ом, чтобы это заработало.
 
-Reference voltage for my samples seems to be on the higher side, staying at 3.43 V for a 3S battery, which leads to the problem with UP.
-This camera seems to register UP key with a logic like:
+Опорное напряжение у моих экземпляров, похоже, выше обычного: 3,43 В на батарее 3S, что и создаёт проблему с UP.
+Эта камера, похоже, распознаёт нажатие UP по такой логике:
 
 ```
 if voltage is V_up:
@@ -208,31 +208,31 @@ if voltage is V_up:
   else: LONG_UP
 ```
 
-It results in the camera getting stuck in an infinite loop, **even the OSD timer stops counting**, as the FC can never output `Vmax ~= 3.4`.
+В результате камера застревает в бесконечном цикле, **даже таймер OSD перестаёт считать**, так как FC никогда не сможет выдать `Vmax ~= 3.4`.
 
-Foxeer Predator v4 Mini measured internal resistance 47kΩ, reference voltage 3.27V, OSD joystick button resistances are standard (on the top of this article)
+У Foxeer Predator v4 Mini измеренное внутреннее сопротивление 47 кОм, опорное напряжение 3,27 В, сопротивления кнопок джойстика OSD стандартные (в начале статьи)
 
-### Caddx.us Micro Turbo S1
+### Caddx.us Micro Turbo S1 {#caddxus-micro-turbo-s1}
 
-Works perfectly on the default settings, no capacitor required.
+Отлично работает на настройках по умолчанию, конденсатор не нужен.
 
 ```
 set camera_control_internal_resistance = 470
 set camera_control_ref_voltage = 325
 ```
 
-### Caddx.us Micro Turbo F1
+### Caddx.us Micro Turbo F1 {#caddxus-micro-turbo-f1}
 
-This camera has usually low reference voltage, at least no sample, running up a 4S battery it showed 2.77 V, works perfectly otherwise. No capacitor required.
+У этой камеры обычно низкое опорное напряжение; по крайней мере, ни один экземпляр на батарее 4S не показал больше 2,77 В, в остальном работает отлично. Конденсатор не нужен.
 
 ```
 set camera_control_internal_resistance = 470
 set camera_control_ref_voltage = 277
 ```
 
-### Caddx.us Turtle V2
+### Caddx.us Turtle V2 {#caddxus-turtle-v2}
 
-Based on the values measured with the procedure mentioned above. Found the button resistance values to be consistently above the default.
+На основе значений, измеренных описанной выше процедурой. Значения сопротивления кнопок оказались стабильно выше значений по умолчанию.
 
 ```
 set camera_control_internal_resistance = 99
@@ -240,35 +240,35 @@ set camera_control_ref_voltage = 300
 set camera_control_button_resistance = 460,280,160,78,10
 ```
 
-**Please follow manufacturers guidelines from the bottom of this page to avoid such problems!**
+**Пожалуйста, следуйте рекомендациям производителей внизу этой страницы, чтобы избежать таких проблем!**
 
-## Frequently asked questions
+## Частые вопросы {#frequently-asked-questions}
 
-> Which resistor value is best?
+> Какое значение резистора лучше?
 
-Any resistor from the 150-600 Ω will do, with preference to lower values.
+Подойдёт любой резистор от 150 до 600 Ом, предпочтительнее меньшие значения.
 
-> Which resistor power rating is required?
+> Какая мощность резистора нужна?
 
-Irrelevant
+Не имеет значения
 
-> RCG Discussion Thread
+> Тема обсуждения на RCG
 
 https://www.rcgroups.com/forums/showthread.php?2961216-Betaflight-Camera-Control-Compatibility-Reports
 
-Read this thread for help on compatibility.
+Читайте эту тему для помощи по совместимости.
 
-## Tips for hardware designers
+## Советы для разработчиков оборудования {#tips-for-hardware-designers}
 
-If you're designing a flight controller, select an MCU pin which you'll be able to provide a dedicated timer for.
-To add your camera control pin to default target resources assignment, use the following preprocessor macro in `target.h` file:
+Если вы проектируете полётный контроллер, выберите пин MCU, для которого сможете выделить отдельный таймер.
+Чтобы добавить пин управления камерой в назначения ресурсов target по умолчанию, используйте следующий макрос препроцессора в файле `target.h`:
 
 ```
 #define CAMERA_CONTROL_PIN pin_name
 ```
 
-Use 150-220 Ω resistor inline between designated MCU pin and the solder pad.
-Consider adding some additional capacitance to support the widest variety of cameras, a 100 nF ceramic SMD capacitor would be sufficient, anything in the range of 100-500 nF will increase user experience greatly.
+Используйте резистор 150–220 Ом последовательно между выбранным пином MCU и контактной площадкой.
+Подумайте о добавлении ёмкости для поддержки максимально широкого набора камер; достаточно керамического SMD-конденсатора 100 нФ, а любое значение в диапазоне 100–500 нФ сильно улучшит пользовательский опыт.
 
-If you're designing a camera, the same advice about capacitance applies. It provides debouncing for the physical joystick and simplifies FC configuration for the end user.
-Having control over camera firmware, make it less restrictive in terms of _key_ voltage levels with some 5-10% of margin from both sides.
+Если вы проектируете камеру, тот же совет насчёт ёмкости применим. Она обеспечивает подавление дребезга физического джойстика и упрощает настройку FC для конечного пользователя.
+Имея контроль над прошивкой камеры, сделайте её менее строгой к уровням напряжения _кнопок_ с запасом 5–10 % с обеих сторон.

@@ -1,195 +1,195 @@
-# In-Flight Adjustments
+# Регулировки в полёте {#in-flight-adjustments}
 
-With Betaflight it's possible to make adjustments to various settings by using AUX channels from your transmitter while the aircraft is flying.
+В Betaflight можно менять разные настройки с помощью AUX-каналов аппаратуры прямо во время полёта.
 
-## Warning
+## Предупреждение {#warning}
 
-Changing settings during flight can make your aircraft unstable and crash if you are not careful.
+Изменение настроек в полёте может сделать аппарат неустойчивым и привести к падению, если не быть осторожным.
 
-## Recommendations
+## Рекомендации {#recommendations}
 
-- Always make adjustments while flying in a large open area.
-- Make small adjustments and fly carefully to test your adjustment.
-- Give yourself enough flying space and time to adjust to how your changes affect the behavior of the aircraft.
-- Remember to set adjustment channel switches/pots to the center position before powering on your TX and your aircraft.
-- If possible configure switch warnings on your transmitter for dedicated adjustment switches.
-- A momentary 3 position switch is the best choice of switch for this - i.e. one that re-centers itself when you let go of it.
+- Всегда вносите регулировки, летая на большом открытом пространстве.
+- Делайте небольшие изменения и аккуратно летайте, чтобы проверить регулировку.
+- Давайте себе достаточно места и времени, чтобы привыкнуть к тому, как изменения влияют на поведение аппарата.
+- Не забудьте перевести тумблеры/крутилки каналов регулировки в центральное положение перед включением аппаратуры и аппарата.
+- Если возможно, настройте на аппаратуре предупреждения о положении тумблеров для выделенных тумблеров регулировки.
+- Лучший выбор тумблера для этого — моментный трёхпозиционный, то есть такой, который сам возвращается в центр, когда его отпускают.
 
-## Overview
+## Обзор {#overview}
 
-There are two modes of operation. The first supports adjusting settings by incrementing/decrementing them through use of an aux channel, typically a three position switch, where the middle position makes no change, and the other positions either increment or decrement the selected setting.
+Есть два режима работы. Первый поддерживает изменение настроек инкрементом/декрементом через AUX-канал, обычно трёхпозиционный тумблер, где среднее положение ничего не меняет, а другие положения увеличивают или уменьшают выбранную настройку.
 
-The other mode is Absolute mode where a pot (knob/slider) may be directly mapped and changes the selected setting to a value based on a center value, corresponding to mid-postion on the pot and a range of ± adjustment at the min/max positions of the pot.
+Другой режим — абсолютный, где крутилку (ручку/ползунок) можно напрямую связать с настройкой: она меняет выбранную настройку на значение относительно центрального, соответствующего среднему положению крутилки, с диапазоном ± от минимума/максимума крутилки.
 
-Both modes utilise two channels to make an adjustment.
+Оба режима используют два канала для регулировки.
 
-| Channel    | Use                                                                                                                                                                                                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Range      | This channel is used to enable an adjustment. When the channel is set to fall within the specified range, then the corresponding adjustment is enabled. This is similar to mode setting where a given mode is enabled when a channel is within a lower and upper range. |
-| Adjustment | This channel is used to control the change to the specified setting                                                                                                                                                                                                     |
+| Канал      | Назначение                                                                                                                                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Range      | Этот канал включает регулировку. Когда канал попадает в заданный диапазон, соответствующая регулировка активируется. Это похоже на настройку режимов, где данный режим включается, когда канал находится между нижней и верхней границами. |
+| Adjustment | Этот канал управляет изменением заданной настройки                                                                                                                                                                                         |
 
-Settings are not saved automatically, connect a GUI, refresh and save or save using stick position when disarmed.
-Powering off without saving will discard the adjustments.
+Настройки не сохраняются автоматически — подключите GUI, обновите и сохраните или сохраните положением стиков в дизарме.
+Выключение питания без сохранения отбросит регулировки.
 
-Settings can be saved when disarmed using stick positions: Throttle Low, Yaw Left, Pitch Low, Roll Right.
+Настройки можно сохранить в дизарме положением стиков: газ вниз, рыскание влево, тангаж вниз, крен вправо.
 
-### Increment/Decrement mode
+### Режим инкремента/декремента {#incrementdecrement-mode}
 
-Up to 4 RX channels can be used to make different adjustments at the same time.
+Для одновременной регулировки разных настроек можно использовать до 4 RX-каналов.
 
-The adjustment the Adjustment Channel makes is controlled by the Range Channel.
+То, какую регулировку выполняет канал Adjustment, определяется каналом Range.
 
-The available adjustments are listed in [this table](#adjustment-functions).
+Доступные регулировки перечислены в [этой таблице](#adjustment-functions).
 
-Example scenarios:
-Up to 4 3-position switches or pots can be used to adjust 4 different settings at the same time.
-A single 2/3/4/5/6/x position switch can be used to make one 3 position switch adjust one setting at a time.
+Примеры сценариев:
+До 4 трёхпозиционных тумблеров или крутилок можно использовать для одновременной регулировки 4 разных настроек.
+Один тумблер на 2/3/4/5/6/x положений можно использовать, чтобы один трёхпозиционный тумблер регулировал одну настройку за раз.
 
-Any combination of switches and pots can be used. So you could have 6 POS switch.
+Можно использовать любые комбинации тумблеров и крутилок. Так что у вас может быть 6-позиционный тумблер.
 
-#### Adjustment switches
+#### Тумблеры регулировки {#adjustment-switches}
 
-The Adjustment switch is associated with the Adjustment Channel. The switch can be a ON-OFF-ON, POT or momentary ON-OFF-ON switch. The latter is recommended.
+Тумблер регулировки связан с каналом Adjustment. Это может быть тумблер ON-OFF-ON, крутилка или моментный тумблер ON-OFF-ON. Последний рекомендуется.
 
-When the switch is returned to the center position the value will not be increased/decreased.
+Когда тумблер возвращается в центральное положение, значение не увеличивается и не уменьшается.
 
-Each time you can press the switch high/low and then return it to the middle the value will change at least once, you do not have to wait before pressing the switch again if you want to increase/decrease at a faster rate. While the adjustment switch held is high/low, the adjustment function applies and increases/decreases the value being adjusted twice a second and the flight controller will beep shorter/longer, respectively. The system works similar to how a keyboard repeat delay works.
+Каждый раз, когда вы переводите тумблер в верхнее/нижнее положение и возвращаете его в середину, значение изменится минимум один раз; не нужно ждать, прежде чем снова нажать тумблер, если хотите менять значение быстрее. Пока тумблер регулировки удерживается в верхнем/нижнем положении, функция регулировки применяется и увеличивает/уменьшает значение дважды в секунду, а полётный контроллер издаёт соответственно более короткий/длинный бип. Система работает похоже на задержку автоповтора клавиатуры.
 
-Hint: With OpenTX transmitters you can combine two momentary OFF-ON switches to control a single channel. You could make it so that a momentary switch on the left of your transmitter decreases the value and a momentary switch on the right increases the value. Experiment with your mixer!
+Подсказка: на аппаратуре OpenTX можно объединить два моментных тумблера OFF-ON для управления одним каналом. Можно сделать так, чтобы моментный тумблер слева на аппаратуре уменьшал значение, а моментный тумблер справа увеличивал его. Экспериментируйте с микшером!
 
-### Absolute mode
+### Абсолютный режим {#absolute-mode}
 
-The adjustment is made where the Adjustment Channel is an Aux channel connected to a pot (knob/slider). This provides an easier approach than using the Increment/Decrement mode as it is easier to keep track of the setting.
+Регулировка выполняется, когда канал Adjustment — это AUX-канал, подключённый к крутилке (ручке/ползунку). Это проще, чем режим инкремента/декремента, так как за настройкой легче следить.
 
-Note that if the same pot is used as the Adjustment Channel to make multiple adjustments, there is a risk of a jump in values of the second setting when switching from the first if the pot is not centered. To avoid this it is recommended that if adjusting two different settings using the same pot, a three position switch be used for the Range Channel, with neither setting associated with the middle position.
+Учтите: если одна и та же крутилка используется как канал Adjustment для нескольких регулировок, есть риск скачка значений второй настройки при переключении с первой, если крутилка не в центре. Чтобы этого избежать, при регулировке двух разных настроек одной крутилкой рекомендуется использовать трёхпозиционный тумблер для канала Range, причём ни одна настройка не должна быть связана со средним положением.
 
-## Configuration
+## Настройка {#configuration}
 
-The CLI command `adjrange` is used to configure adjustment ranges.
+Для настройки диапазонов регулировки используется команда CLI `adjrange`.
 
-12 adjustment ranges can be defined.
+Можно задать 12 диапазонов регулировки.
 
-Show the current ranges using:
+Показать текущие диапазоны:
 
 `adjrange`
 
-Configure a range using:
+Настроить диапазон:
 
 `adjrange <index> 0 <range channel> <range start> <range end> <adjustment function> <adjustment channel>`
 
-| Argument            | Value                                                                                                                                                                                                                                        | Meaning                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Index               | 0 - 29                                                                                                                                                                                                                                       | Select the adjustment range to configure                        |
-| 0                   | 0                                                                                                                                                                                                                                            | Used as slot before Betaflight 4.1                              |
-| Range Channel       | 0 based index, AUX1 = 0, AUX2 = 1                                                                                                                                                                                                            | The AUX channel to use to select an adjustment for a switch/pot |
-| Range Start         | 900 - 2100. Steps of 25, e.g. 900, 925, 950...                                                                                                                                                                                               | Start of range                                                  |
-| Range End           | 900 - 2100                                                                                                                                                                                                                                   | End of range                                                    |
-| Adjustment function |                                                                                                                                                                                                                                              | See [Adjustment functions table](#adjustment-functions)         |
-| Adjustment channel  | 0 based index, AUX1 = 0, AUX2 = 1                                                                                                                                                                                                            | The channel that is controlled by a 3 Position switch/Pot       |
-| Center Value        | If this is non-zero then Absolute Mode is used for this range otherwise Increment/Decrement Mode is used. In Absolute Mode this value is the value which will be assigned to the setting when the Adjustment Channel is set to mid-position. |
-| Scale Value         | This specifies the amount that will be subtracted/added to the center value when the Adjustment Channel is at min/max respectively.                                                                                                          |
+| Аргумент            | Значение                                                                                                                                                                                                                           | Смысл                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Index               | 0 - 29                                                                                                                                                                                                                             | Выбор диапазона регулировки для настройки                       |
+| 0                   | 0                                                                                                                                                                                                                                  | Используется как слот до Betaflight 4.1                         |
+| Range Channel       | индекс с нуля, AUX1 = 0, AUX2 = 1                                                                                                                                                                                                  | AUX-канал, которым выбирается регулировка для тумблера/крутилки |
+| Range Start         | 900 - 2100. Шаг 25, например 900, 925, 950...                                                                                                                                                                                      | Начало диапазона                                                |
+| Range End           | 900 - 2100                                                                                                                                                                                                                         | Конец диапазона                                                 |
+| Adjustment function |                                                                                                                                                                                                                                    | См. [таблицу функций регулировки](#adjustment-functions)        |
+| Adjustment channel  | индекс с нуля, AUX1 = 0, AUX2 = 1                                                                                                                                                                                                  | Канал, управляемый трёхпозиционным тумблером/крутилкой          |
+| Center Value        | Если значение не равно нулю, для этого диапазона используется абсолютный режим, иначе режим инкремента/декремента. В абсолютном режиме это значение присваивается настройке, когда канал Adjustment находится в среднем положении. |
+| Scale Value         | Задаёт величину, которая вычитается/прибавляется к центральному значению, когда канал Adjustment находится соответственно на минимуме/максимуме.                                                                                   |
 
-Range Start/End values should match the values sent by your receiver.
+Значения Range Start/End должны совпадать со значениями, которые отправляет ваш приёмник.
 
-The Range Channel and the Adjustment Channel can be the same channel. This is useful when you want a single 3 Position switch to be dedicated
-to a single adjustment function regardless of other switch positions.
+Каналы Range и Adjustment могут быть одним и тем же каналом. Это удобно, когда нужно выделить один трёхпозиционный тумблер
+под одну функцию регулировки независимо от положений других тумблеров.
 
-The adjustment function is applied to the adjustment channel when range channel is between the range values.
-The adjustment is made when the adjustment channel is in the high or low position. high = mid_rc + 200, low = mid_rc - 200. by default this is 1700 and 1300 respectively.
+Функция регулировки применяется к каналу Adjustment, когда канал Range находится между значениями диапазона.
+Регулировка выполняется, когда канал Adjustment находится в верхнем или нижнем положении. Верхнее = mid_rc + 200, нижнее = mid_rc - 200. По умолчанию это соответственно 1700 и 1300.
 
-### Adjustment functions
+### Функции регулировки {#adjustment-functions}
 
-| Value | Adjustment               | Notes                                                                 |
-| ----- | ------------------------ | --------------------------------------------------------------------- |
-| 0     | None                     |                                                                       |
-| 1     | RC RATE                  | Step / absolute setting                                               |
-| 2     | RC_EXPO                  | Step / absolute setting                                               |
-| 3     | THROTTLE_EXPO            | Step / absolute setting                                               |
-| 4     | PITCH_ROLL_RATE          | Step / absolute setting                                               |
-| 5     | YAW_RATE                 | Step / absolute setting                                               |
-| 6     | PITCH_ROLL_P             | Step / absolute setting                                               |
-| 7     | PITCH_ROLL_I             | Step / absolute setting                                               |
-| 8     | PITCH_ROLL_D             | Step / absolute setting                                               |
-| 9     | YAW_P                    | Step / absolute setting                                               |
-| 10    | YAW_I                    | Step / absolute setting                                               |
-| 11    | YAW_D                    | Step / absolute setting                                               |
-| 12    | RATE_PROFILE             | Switch between 3 or 6 rate profiles (uses `rate_6pos_switch` setting) |
-| 13    | PITCH_RATE               | Step / absolute setting                                               |
-| 14    | ROLL_RATE                | Step / absolute setting                                               |
-| 15    | PITCH_P                  | Step / absolute setting                                               |
-| 16    | PITCH_I                  | Step / absolute setting                                               |
-| 17    | PITCH_D                  | Step / absolute setting                                               |
-| 18    | ROLL_P                   | Step / absolute setting                                               |
-| 19    | ROLL_I                   | Step / absolute setting                                               |
-| 20    | ROLL_D                   | Step / absolute setting                                               |
-| 21    | RC_RATE_YAW              | Step / absolute setting                                               |
-| 22    | PITCH_ROLL_F             | Step / absolute setting                                               |
-| 23    | FEEDFORWARD_TRANSITION   | Step / absolute setting                                               |
-| 24    | HORIZON_STRENGTH         | Select the horizon strength                                           |
-| 25    | PID_AUDIO                | Select the PID value to be turned into tones                          |
-| 26    | PITCH_F                  | Step / absolute setting                                               |
-| 27    | ROLL_F                   | Step / absolute setting                                               |
-| 28    | YAW_F                    | Step / absolute setting                                               |
-| 29    | OSD_PROFILE              | Switch between 3 OSD profiles                                         |
-| 30    | LED_PROFILE              | Switch between the RACE / BEACON / STATUS LED strip profiles          |
-| 31    | SLIDER_MASTER_MULTIPLIER | Scales the simplified master multiplier for PID tuning. See below.    |
+| Значение | Регулировка              | Примечания                                                                            |
+| -------- | ------------------------ | ------------------------------------------------------------------------------------- |
+| 0        | None                     |                                                                                       |
+| 1        | RC RATE                  | Пошаговая / абсолютная настройка                                                      |
+| 2        | RC_EXPO                  | Пошаговая / абсолютная настройка                                                      |
+| 3        | THROTTLE_EXPO            | Пошаговая / абсолютная настройка                                                      |
+| 4        | PITCH_ROLL_RATE          | Пошаговая / абсолютная настройка                                                      |
+| 5        | YAW_RATE                 | Пошаговая / абсолютная настройка                                                      |
+| 6        | PITCH_ROLL_P             | Пошаговая / абсолютная настройка                                                      |
+| 7        | PITCH_ROLL_I             | Пошаговая / абсолютная настройка                                                      |
+| 8        | PITCH_ROLL_D             | Пошаговая / абсолютная настройка                                                      |
+| 9        | YAW_P                    | Пошаговая / абсолютная настройка                                                      |
+| 10       | YAW_I                    | Пошаговая / абсолютная настройка                                                      |
+| 11       | YAW_D                    | Пошаговая / абсолютная настройка                                                      |
+| 12       | RATE_PROFILE             | Переключение между 3 или 6 профилями рейтов (использует настройку `rate_6pos_switch`) |
+| 13       | PITCH_RATE               | Пошаговая / абсолютная настройка                                                      |
+| 14       | ROLL_RATE                | Пошаговая / абсолютная настройка                                                      |
+| 15       | PITCH_P                  | Пошаговая / абсолютная настройка                                                      |
+| 16       | PITCH_I                  | Пошаговая / абсолютная настройка                                                      |
+| 17       | PITCH_D                  | Пошаговая / абсолютная настройка                                                      |
+| 18       | ROLL_P                   | Пошаговая / абсолютная настройка                                                      |
+| 19       | ROLL_I                   | Пошаговая / абсолютная настройка                                                      |
+| 20       | ROLL_D                   | Пошаговая / абсолютная настройка                                                      |
+| 21       | RC_RATE_YAW              | Пошаговая / абсолютная настройка                                                      |
+| 22       | PITCH_ROLL_F             | Пошаговая / абсолютная настройка                                                      |
+| 23       | FEEDFORWARD_TRANSITION   | Пошаговая / абсолютная настройка                                                      |
+| 24       | HORIZON_STRENGTH         | Выбор силы горизонта                                                                  |
+| 25       | PID_AUDIO                | Выбор значения ПИД, которое превращается в тоны                                       |
+| 26       | PITCH_F                  | Пошаговая / абсолютная настройка                                                      |
+| 27       | ROLL_F                   | Пошаговая / абсолютная настройка                                                      |
+| 28       | YAW_F                    | Пошаговая / абсолютная настройка                                                      |
+| 29       | OSD_PROFILE              | Переключение между 3 профилями OSD                                                    |
+| 30       | LED_PROFILE              | Переключение между профилями LED-ленты RACE / BEACON / STATUS                         |
+| 31       | SLIDER_MASTER_MULTIPLIER | Масштабирует упрощённый общий множитель для настройки ПИД. См. ниже.                  |
 
-## Slider Master Multiplier (ADJUSTMENT_SIMPLIFIED_MASTER_MULTIPLIER)
+## Общий множитель ползунка (ADJUSTMENT_SIMPLIFIED_MASTER_MULTIPLIER) {#slider-master-multiplier-adjustment_simplified_master_multiplier}
 
-This inflight adjustment allows you to use a slider or potentiometer to scale the simplified master multiplier for PID tuning during flight.
+Эта регулировка в полёте позволяет использовать ползунок или потенциометр, чтобы масштабировать упрощённый общий множитель настройки ПИД во время полёта.
 
-- When entering the adjustment range, the slider’s position and current multiplier are saved as the base.
-- Moving the slider adjusts the multiplier by a scaled delta from the base.
-- The value is constrained between 20 and 200, updates are applied immediately, and a beep signals each change.
+- При входе в диапазон регулировки положение ползунка и текущий множитель сохраняются как базовые.
+- Перемещение ползунка меняет множитель на масштабированную дельту от базы.
+- Значение ограничено диапазоном от 20 до 200, изменения применяются сразу, и каждое изменение сопровождается бипом.
 
-**Label (OSD/Configurator display):** `SLIDER MASTER MULTIPLIER`
-**Table identifier:** `SLIDER_MASTER_MULTIPLIER`
+**Метка (отображение в OSD/конфигураторе):** `SLIDER MASTER MULTIPLIER`
+**Идентификатор в таблице:** `SLIDER_MASTER_MULTIPLIER`
 
-These all refer to the same setting, but are used in different contexts: the label is shown in the OSD and Configurator UI, the table identifier appears in the adjustment functions table above, and the implementation enum/function is used in the firmware source code and CLI.
+Всё это относится к одной и той же настройке, но используется в разных контекстах: метка показывается в OSD и интерфейсе конфигуратора, идентификатор из таблицы встречается в таблице функций регулировки выше, а перечисление/функция реализации используется в исходном коде прошивки и CLI.
 
-**Technical details:**
+**Технические подробности:**
 
-- The adjustment function is ADJUSTMENT_SIMPLIFIED_MASTER_MULTIPLIER.
-- The value is scaled by `adjustmentScale`, which is read from the configuration (see the Scale Value in the Configuration table above). If `adjustmentScale` is omitted or the adjrange Scale is set to 0, a default scale factor of 1.25× is used.
-- The multiplier is updated in the PID profile and applied with applySimplifiedTuningPids() and pidInitConfig().
+- Функция регулировки — ADJUSTMENT_SIMPLIFIED_MASTER_MULTIPLIER.
+- Значение масштабируется `adjustmentScale`, который читается из конфигурации (см. Scale Value в таблице настройки выше). Если `adjustmentScale` опущен или Scale в adjrange равен 0, используется коэффициент масштабирования по умолчанию 1,25×.
+- Множитель обновляется в профиле ПИД и применяется через applySimplifiedTuningPids() и pidInitConfig().
 
-## Examples
+## Примеры {#examples}
 
-### Example 1 - 3 Position switch used to adjust pitch/roll rate
+### Пример 1 — трёхпозиционный тумблер для регулировки рейта тангажа/крена {#example-1---3-position-switch-used-to-adjust-pitchroll-rate}
 
 ```
 adjrange 0 0 3 900 2100 4 3 0 0
 ```
 
-explained:
+пояснение:
 
-- configure adjrange 0 so that when aux4
-  (3) in the range 900-2100 then use adjustment 4 (pitch/roll rate) when aux 4 (3)
-  is in the appropriate position.
-- note that Center/Scale values are both zero, so this range will use increment/decrement mode.
+- настройте adjrange 0 так, чтобы, когда aux4
+  (3) находится в диапазоне 900-2100, использовалась регулировка 4 (рейт тангажа/крена), когда aux 4 (3)
+  находится в нужном положении.
+- учтите, что значения Center/Scale равны нулю, поэтому этот диапазон будет использовать режим инкремента/декремента.
 
-### Example 2 - 2 Position switch used to enable adjustment of RC rate via a 3 position switch
+### Пример 2 — двухпозиционный тумблер, включающий регулировку RC rate трёхпозиционным тумблером {#example-2---2-position-switch-used-to-enable-adjustment-of-rc-rate-via-a-3-position-switch}
 
 ```
 adjrange 1 0 0 900 1700 0 2 0 0
 adjrange 2 0 0 1700 2100 1 2 0 0
 ```
 
-explained:
+пояснение:
 
-- configure adjrange 1 so that when aux1
-  (0) in the range 900-1700 then do nothing (0) when aux 3 (2) is in any
-  position.
-- configure adjrange 2 so that when aux1
-  (0) in the range 1700-2100 then use adjustment rc rate (1) when aux 3
-  (2) is in the appropriate position.
-- note that Center/Scale values are both zero, so this range will use increment/decrement mode.
+- настройте adjrange 1 так, чтобы, когда aux1
+  (0) находится в диапазоне 900-1700, ничего не делалось (0), когда aux 3 (2) находится в любом
+  положении.
+- настройте adjrange 2 так, чтобы, когда aux1
+  (0) находится в диапазоне 1700-2100, использовалась регулировка rc rate (1), когда aux 3
+  (2) находится в нужном положении.
+- учтите, что значения Center/Scale равны нулю, поэтому этот диапазон будет использовать режим инкремента/декремента.
 
-Without the entire range of aux1 being defined there is nothing that
-would stop aux 3 adjusting the pitch/roll rate once aux 1 wasn't in the higher
-range.
+Без определения всего диапазона aux1 ничто не мешало бы
+aux 3 регулировать рейт тангажа/крена, когда aux 1 выходит из верхнего
+диапазона.
 
-### Example 3 - 6 Position switch used to select PID tuning adjustments via a 3 position switch
+### Пример 3 — шестипозиционный тумблер для выбора регулировок настройки ПИД трёхпозиционным тумблером {#example-3---6-position-switch-used-to-select-pid-tuning-adjustments-via-a-3-position-switch}
 
 ```
 adjrange 3 0 1 900 1150 6 3 0 0
@@ -200,59 +200,59 @@ adjrange 7 0 1 1700 1850 10 3 0 0
 adjrange 8 0 1 1850 2100 11 3 0 0
 ```
 
-explained:
+пояснение:
 
-- configure adjrange 3 so that when aux2
-  (1) in the range 900-1150 then use adjustment Pitch/Roll P (6) when aux 4
-  (3) is in the appropriate position.
-- configure adjrange 4 so that when aux2
-  (1) in the range 1150-1300 then use adjustment Pitch/Roll I (7) when aux 4
-  (3) is in the appropriate position.
-- configure adjrange 5 so that when aux2
-  (1) in the range 1300-1500 then use adjustment Pitch/Roll D (8) when aux 4
-  (3) is in the appropriate position.
-- configure adjrange 6 so that when aux2
-  (1) in the range 1500-1700 then use adjustment Yaw P (9) when aux 4
-  (3) is in the appropriate position.
-- configure adjrange 7 so that when aux2
-  (1) in the range 1700-1850 then use adjustment Yaw I (10) when aux 4
-  (3) is in the appropriate position.
-- configure adjrange 8 so that when aux2
-  (1) in the range 1850-2100 then use adjustment Yaw D (11) when aux 4
-  (3) is in the appropriate position.
-- note that Center/Scale values are both zero, so this range will use increment/decrement mode.
+- настройте adjrange 3 так, чтобы, когда aux2
+  (1) находится в диапазоне 900-1150, использовалась регулировка Pitch/Roll P (6), когда aux 4
+  (3) находится в нужном положении.
+- настройте adjrange 4 так, чтобы, когда aux2
+  (1) находится в диапазоне 1150-1300, использовалась регулировка Pitch/Roll I (7), когда aux 4
+  (3) находится в нужном положении.
+- настройте adjrange 5 так, чтобы, когда aux2
+  (1) находится в диапазоне 1300-1500, использовалась регулировка Pitch/Roll D (8), когда aux 4
+  (3) находится в нужном положении.
+- настройте adjrange 6 так, чтобы, когда aux2
+  (1) находится в диапазоне 1500-1700, использовалась регулировка Yaw P (9), когда aux 4
+  (3) находится в нужном положении.
+- настройте adjrange 7 так, чтобы, когда aux2
+  (1) находится в диапазоне 1700-1850, использовалась регулировка Yaw I (10), когда aux 4
+  (3) находится в нужном положении.
+- настройте adjrange 8 так, чтобы, когда aux2
+  (1) находится в диапазоне 1850-2100, использовалась регулировка Yaw D (11), когда aux 4
+  (3) находится в нужном положении.
+- учтите, что значения Center/Scale равны нулю, поэтому этот диапазон будет использовать режим инкремента/декремента.
 
-### Example 4 - Use a single 3 position switch to change between 3 different rate profiles
+### Пример 4 — один трёхпозиционный тумблер для переключения между 3 профилями рейтов {#example-4---use-a-single-3-position-switch-to-change-between-3-different-rate-profiles}
 
 ```
 adjrange 11 0 3 900 2100 12 3 0 0
 ```
 
-explained:
+пояснение:
 
-- configure adjrange 11 so that when aux4
-  (3) in the range 900-2100 then use adjustment Rate Profile (12) when aux 4
-  (3) is in the appropriate position.
-- note that Center/Scale values are both zero, so this range will use increment/decrement mode.
+- настройте adjrange 11 так, чтобы, когда aux4
+  (3) находится в диапазоне 900-2100, использовалась регулировка Rate Profile (12), когда aux 4
+  (3) находится в нужном положении.
+- учтите, что значения Center/Scale равны нулю, поэтому этот диапазон будет использовать режим инкремента/декремента.
 
-When the switch is low, rate profile 0 is selected.
-When the switch is medium, rate profile 1 is selected.
-When the switch is high, rate profile 2 is selected.
+Когда тумблер в нижнем положении, выбирается профиль рейтов 0.
+Когда тумблер в среднем положении, выбирается профиль рейтов 1.
+Когда тумблер в верхнем положении, выбирается профиль рейтов 2.
 
-### Example 5 - Use a single switch to enable absolute setting of Roll/Pitch P terms from two pots
+### Пример 5 — один тумблер для абсолютной настройки P по крену/тангажу с двух крутилок {#example-5---use-a-single-switch-to-enable-absolute-setting-of-rollpitch-p-terms-from-two-pots}
 
 ```
 adjrange 0 0 4 1450 1550 18 0 40 10
 adjrange 1 0 4 1450 1550 15 1 58 20
 ```
 
-explained:
+пояснение:
 
-- note that Center value is non-zero, so this range will use absolute mode.
-- configure adjrange 0 so that when aux5 (3) in the range 1450-1550 then use aux 1 (0) to adjust Roll P Adjustment (18) such that the value will be 40 with the pot centered and 30/50 at min/max.
-- configure adjrange 1 so that when aux5 (3) in the range 1450-1550 then use aux 2 (0) to adjust Pitch P Adjustment (15) such that the value will be 58 with the pot centered and 38/78 at min/max.
+- учтите, что значение Center не равно нулю, поэтому этот диапазон будет использовать абсолютный режим.
+- настройте adjrange 0 так, чтобы, когда aux5 (3) находится в диапазоне 1450-1550, aux 1 (0) использовался для регулировки Roll P Adjustment (18), причём при центральной крутилке значение будет 40, а на минимуме/максимуме — 30/50.
+- настройте adjrange 1 так, чтобы, когда aux5 (3) находится в диапазоне 1450-1550, aux 2 (0) использовался для регулировки Pitch P Adjustment (15), причём при центральной крутилке значение будет 58, а на минимуме/максимуме — 38/78.
 
-### Example 6 - Use a single switch to enable absolute setting of Roll/Pitch P/I/D terms from three pots, selected using a single switch
+### Пример 6 — один тумблер для абсолютной настройки P/I/D по крену/тангажу с трёх крутилок, выбираемых одним тумблером {#example-6---use-a-single-switch-to-enable-absolute-setting-of-rollpitch-pid-terms-from-three-pots-selected-using-a-single-switch}
 
 ```
 adjrange 0 0 4 950 1050 18 0 40 20
@@ -263,46 +263,46 @@ adjrange 4 0 4 1950 2050 16 1 138 69
 adjrange 5 0 4 1950 2050 17 2 66 33
 ```
 
-explained:
+пояснение:
 
-- note that Center value is non-zero, so this range will use absolute mode.
+- учтите, что значение Center не равно нулю, поэтому этот диапазон будет использовать абсолютный режим.
 
-This assigns pots aux 1, aux 2, and aux 3 respectively to control P, I and D settings with the pots at mid-position giving the default P/I/D values and providing a range of adjustment of +/- 50%. When the aux 5 switch is in one end position then roll P/I/D will be adjusted and when the aux 5 switch is in the other end position, pitch P/I/D will be adjusted. In the aux 5 switch middle position nether will be adjusted. Thus one could center the pots, select roll on aux 5 and then adjust the P/I/D values in flight. Then land, move the aux 5 switch to center, center the pots, select pitch on the switch and then again adjust P/I/D in flight.
+Так крутилки aux 1, aux 2 и aux 3 назначаются соответственно для управления настройками P, I и D: в среднем положении крутилки дают значения P/I/D по умолчанию и обеспечивают диапазон регулировки ±50 %. Когда тумблер aux 5 в одном крайнем положении, регулируются roll P/I/D, а когда тумблер aux 5 в другом крайнем положении — pitch P/I/D. В среднем положении тумблера aux 5 ничего не регулируется. То есть можно отцентрировать крутилки, выбрать roll на aux 5 и затем регулировать P/I/D в полёте. Потом сесть, перевести тумблер aux 5 в центр, отцентрировать крутилки, выбрать pitch на тумблере и снова регулировать P/I/D в полёте.
 
-## Configurator support for Center and Scale values
+## Поддержка Center и Scale в конфигураторе {#configurator-support-for-center-and-scale-values}
 
-Starting with [Betaflight Configurator PR #4863](https://github.com/betaflight/betaflight-configurator/pull/4863) and firmware API version 1.48, the Adjustments Tab now allows you to set the Center (adjCenter) and Scale (adjScale) values for each adjustment range directly in the UI. This makes configuration of features like the Slider Master Multiplier easier and more accessible.
+Начиная с [Betaflight Configurator PR #4863](https://github.com/betaflight/betaflight-configurator/pull/4863) и версии API прошивки 1.48 вкладка Adjustments позволяет задавать значения Center (adjCenter) и Scale (adjScale) для каждого диапазона регулировки прямо в интерфейсе. Это делает настройку таких функций, как общий множитель ползунка, проще и доступнее.
 
-- These values are only supported via MSP (Configurator/GUI), not via CLI commands (see [Betaflight PR #14920](https://github.com/betaflight/betaflight/pull/14920/changes)).
-- To use these features, ensure your firmware and configurator are updated to support API version 1.48 or newer.
+- Эти значения поддерживаются только через MSP (конфигуратор/GUI), но не через команды CLI (см. [Betaflight PR #14920](https://github.com/betaflight/betaflight/pull/14920/changes)).
+- Чтобы использовать эти функции, обновите прошивку и конфигуратор до версии с поддержкой API 1.48 или новее.
 
-## Configurator examples
+## Примеры в конфигураторе {#configurator-examples}
 
-The following 5 images show valid configurations. In all cases the entire usable range for the Range Channel is used.
+Пять изображений ниже показывают корректные конфигурации. Во всех случаях используется весь доступный диапазон канала Range.
 
-![Configurator example 1](Screenshots/adjustments-rate-profile-selection-via-3pos.png)
-
----
-
-![Configurator example 2](Screenshots/adjustments-pitch-and-roll-rate-adjustment-via-3pos.png)
+![Пример в конфигураторе 1](Screenshots/adjustments-rate-profile-selection-via-3pos.png)
 
 ---
 
-![Configurator example 3](Screenshots/adjustments-pid-via-two-3pos.png)
+![Пример в конфигураторе 2](Screenshots/adjustments-pitch-and-roll-rate-adjustment-via-3pos.png)
 
 ---
 
-![Configurator example 4](Screenshots/adjustments-pid-via-6pos-and-3pos.png)
+![Пример в конфигураторе 3](Screenshots/adjustments-pid-via-two-3pos.png)
 
 ---
 
-![Configurator example 5](Screenshots/adjustments-rates-via-a-2pos-and-3pos.png)
+![Пример в конфигураторе 4](Screenshots/adjustments-pid-via-6pos-and-3pos.png)
 
-The following examples shows **incorrect** configurations - the entire usable range for the Range Channel is not used in both cases.
+---
 
-![Configurator example 6](Screenshots/adjustments-incorrect-config-1.png)
-![Configurator example 7](Screenshots/adjustments-incorrect-config-2.png)
+![Пример в конфигураторе 5](Screenshots/adjustments-rates-via-a-2pos-and-3pos.png)
 
-In the following example, the incorrect configuration (above) has been corrected by adding a range that makes 'No changes'.
+Следующие примеры показывают **некорректные** конфигурации — в обоих случаях используется не весь доступный диапазон канала Range.
 
-![Configurator example 7](Screenshots/adjustments-incorrect-config-2-corrected.png)
+![Пример в конфигураторе 6](Screenshots/adjustments-incorrect-config-1.png)
+![Пример в конфигураторе 7](Screenshots/adjustments-incorrect-config-2.png)
+
+В следующем примере некорректная конфигурация (выше) исправлена добавлением диапазона, который делает «Без изменений».
+
+![Пример в конфигураторе 7](Screenshots/adjustments-incorrect-config-2-corrected.png)

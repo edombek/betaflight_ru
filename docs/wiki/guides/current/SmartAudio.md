@@ -2,286 +2,286 @@
 id: SmartAudio
 ---
 
-# SmartAudio
+# SmartAudio {#smartaudio}
 
-SmartAudio is a single-wire solution for VTx control, originally developed by TBS on their Unify range of Analog Vtx devices.
+SmartAudio — однопроводное решение для управления VTx, изначально разработанное TBS для их линейки аналоговых VTx Unify.
 
-A single wire from a UART Tx pin can be connected to a supported VTx, and then channels, power settings, etc, can be changed via Lua, Configurator etc.
+Один провод от Tx-пина UART можно подключить к поддерживаемому VTx, и после этого каналы, настройки мощности и т. п. можно менять через Lua, конфигуратор и т. д.
 
-Basic requirements are to:
+Основные требования:
 
-- connect the Tx pad for the selected port to the SmartAudio input pin on the VTx
-- in Configurator's Ports Tab, set the matching UART's Peripheral column to `VTX (TBS SmartAudio)`
-- load or create a VTx table (4.1 or higher) so that the firmware knows how to talk to your VTx. For more information, see the VTX pages in the Wiki. Presets exist for common VTx devices.
+- подключить Tx-площадку выбранного порта к входному пину SmartAudio на VTx
+- на вкладке Ports конфигуратора задать в столбце Peripheral соответствующего UART `VTX (TBS SmartAudio)`
+- загрузить или создать таблицу VTx (4.1 и выше), чтобы прошивка знала, как говорить с вашим VTx. Подробнее см. страницы VTX в вики. Для распространённых устройств VTx есть пресеты.
 
-Most of this document is of historical relevance and applies to earlier versions of Betaflight.
+Большая часть этого документа имеет историческое значение и относится к более ранним версиям Betaflight.
 
-## What's new
+## Что нового {#whats-new}
 
-- 2017-02-12 Note on compatibility of SmartAudio V1 devices (Compatibility section)
-- 2018-07-19 Note on operational mode switching
-- 2020-07-25 Updated targets, removed broken link. Added link to latest revision of TBS SmartAudio documentation
-- 2024-01-12 Introductory paragraph, filename change to improve sorting behavior
+- 2017-02-12 заметка о совместимости устройств SmartAudio V1 (раздел «Совместимость»)
+- 2018-07-19 заметка о переключении рабочего режима
+- 2020-07-25 обновлены target, удалена нерабочая ссылка. Добавлена ссылка на последнюю ревизию документации TBS SmartAudio
+- 2024-01-12 вводный абзац, имя файла изменено для лучшей сортировки
 
-#### TBS SmartAudio
+#### TBS SmartAudio {#tbs-smartaudio}
 
-Latest manual: https://www.team-blacksheep.com/tbs_smartaudio_rev09.pdf
+Последнее руководство: https://www.team-blacksheep.com/tbs_smartaudio_rev09.pdf
 
-## Setup
+## Настройка {#setup}
 
-#### From teralift's post in Boris' thread (modified a bit)
+#### Из поста teralift в теме Boris (немного изменено) {#from-teralifts-post-in-boris-thread-modified-a-bit}
 
-- Targets
-  TBS SmartAudio is supported on all F3, F4, F7 and H7 targets (except for those with integrated VTX).
+- Target
+  TBS SmartAudio поддерживается на всех target F3, F4, F7 и H7 (кроме тех, у которых встроенный VTX).
 
-- Wiring
-  Just wire the SmartAudio wire to a free TX port, hardware UART or software serial.
-  For software serial, be careful that your port may not be labelled TX, or port labelled TX may not work. (It can be freely assigned to valid timer port.)
-  (There are some compatibility issues reported; if you have any problems, search the net before going into the BF github repo and cry for help.)
+- Подключение
+  Просто подключите провод SmartAudio к свободному порту TX — аппаратному UART или software serial.
+  Для software serial учтите, что ваш порт может быть не помечен как TX, либо порт с меткой TX может не работать. (Его можно свободно назначить на подходящий порт таймера.)
+  (Сообщалось о некоторых проблемах совместимости; если у вас проблемы, поищите в интернете, прежде чем идти в репозиторий BF на github и плакать о помощи.)
 
-- Configuration
-  The up to date configurator supports easy configuration of the SmartAudio on the selected port.
+- Конфигурация
+  Актуальный конфигуратор поддерживает простую настройку SmartAudio на выбранном порту.
 
-1. Goto Ports tab
-2. Select TBS SmartAudio from Peripherals drop down menu
-3. Speed can be left at AUTO.
+1. Перейдите на вкладку Ports
+2. Выберите TBS SmartAudio в выпадающем меню Peripherals
+3. Скорость можно оставить AUTO.
 
-![Enabling SmartPort in Peripherals](https://cloud.githubusercontent.com/assets/14850998/22005655/804c7c26-dca8-11e6-80b4-3c67765dc0e3.png)
+![Включение SmartPort в Peripherals](https://cloud.githubusercontent.com/assets/14850998/22005655/804c7c26-dca8-11e6-80b4-3c67765dc0e3.png)
 
-- Generic CMS
-  3.1 will come with the generic CMS (Configuration Menu System) that runs on top of multiple display devices; FC-integrated OSD, I2C OLED display and external OSD (MinimOSD variants) running latest version of MWOSD (Release 1.6.5 or later).
-  (You even can switch between OSD and OLED while in CMS.)
-  This means that users of external OSDs can control SmartAudio from the CMS.
+- Общий CMS
+  3.1 будет поставляться с общим CMS (Configuration Menu System), который работает поверх разных устройств отображения: встроенного в FC OSD, OLED-дисплея I2C и внешнего OSD (варианты MinimOSD) с последней версией MWOSD (Release 1.6.5 или новее).
+  (В CMS можно даже переключаться между OSD и OLED.)
+  Это значит, что пользователи внешних OSD могут управлять SmartAudio из CMS.
 
-#### From AILERON8's post in Boris' thread:
+#### Из поста AILERON8 в теме Boris: {#from-aileron8s-post-in-boris-thread}
 
-There is a little info on SmartAudio setup in here, but you may need to do a bit of troubleshooting to make it work for your particular setup. Good luck! I look forward to setting up SmartAudio on my next BFF3 quad myself.
+Здесь есть немного информации о настройке SmartAudio, но, возможно, придётся немного повозиться с устранением проблем, чтобы это заработало в вашей конкретной конфигурации. Удачи! С нетерпением жду, когда сам настрою SmartAudio на своём следующем квадрокоптере с BFF3.
 
 https://github.com/betaflight/betaflight/issues/1029
 
 http://team-blacksheep.com/tbs-unify-pro-5g8-manual.pdf
 
-#### Here is a tutorial by Amano13:
+#### Вот руководство от Amano13: {#here-is-a-tutorial-by-amano13}
 
 https://web.archive.org/web/20180129174917/https://tmr.kiwi/betaflight-mwosd-smartaudio-cms/
 
-#### From Boris:
+#### От Boris: {#from-boris}
 
-The easiest is of course to get fc with OSD. That works absolutely flawless, but
-there is a separate betaflight repository with LUA scripts
+Самый простой вариант, конечно, взять FC с OSD. Это работает абсолютно безупречно, но
+есть отдельный репозиторий betaflight с LUA-скриптами
 https://github.com/betaflight/betaflight-tx-lua-scripts
 
-I am thinking to add more howto videos to github locations. So those who are willing to make nice howto videos please post it in here.
+Думаю добавить больше обучающих видео по адресам github. Так что те, кто готов сделать хорошие обучающие видео, публикуйте их здесь.
 
-## User's Responsibility
+## Ответственность пользователя {#users-responsibility}
 
-The SmartAudio support unlocks certain capabilities of a SmartAudio device, to provide users with maximum flexibility. Therefore, it is user's responsibility to operate the device within the limits of respective local regulations.
+Поддержка SmartAudio открывает определённые возможности устройства SmartAudio, чтобы дать пользователям максимальную гибкость. Поэтому пользователь обязан использовать устройство в пределах соответствующих местных норм.
 
-## Compatibility
+## Совместимость {#compatibility}
 
-- Both SmartAudio V1, V2 and newer devices are supported.
+- Поддерживаются и SmartAudio V1, и V2, и более новые устройства.
 
-- The SmartAudio V1 is NOT compatible with _some_ hardware UARTs (as of 2017-02-12). If you have trouble with V1 devices with hardware UARTs, please try the software serial (available in v3.1.6 patch release or later).
+- SmartAudio V1 НЕ совместим с _некоторыми_ аппаратными UART (по состоянию на 2017-02-12). Если у вас проблемы с устройствами V1 на аппаратных UART, попробуйте software serial (доступен в патч-релизе v3.1.6 или новее).
 
 - Unify 5G8 Pro Race Edition:
-  Lower frequencies are not supported.
-  Power setting can be selected as 500 or 800, but will only go up to 200, as will be indicated on the status line.
+  Низкие частоты не поддерживаются.
+  Мощность можно выбрать 500 или 800, но она будет подниматься только до 200, как и будет указано в строке состояния.
 
 - SPARKY2:
-  Due to the pull-up resistors, Flexi-port is not suitable for Unify 5G8 Pro, Pro HV and Pro HV Race edition.
-  Main-port may be compatible (need testing).
+  Из-за подтягивающих резисторов Flexi-port не подходит для Unify 5G8 Pro, Pro HV и Pro HV Race edition.
+  Main-port может быть совместим (нужно тестирование).
 
-## SmartAudio CMS guide
+## Руководство по SmartAudio CMS {#smartaudio-cms-guide}
 
-### The top menu (Band/Channel mode)
+### Верхнее меню (режим Band/Channel) {#the-top-menu-bandchannel-mode}
 
-The top menu for SmartAudio VTX in band/channel mode looks like this.
-![SmartAudio CMS Top menu (Band/Chan mode)](https://cloud.githubusercontent.com/assets/14850998/21961195/c2639562-db46-11e6-9f98-71d54f6a879b.jpg)
-While most of the entries are intuitive, there are several things that need additional explanation.
+Верхнее меню для SmartAudio VTX в режиме band/channel выглядит так.
+![Верхнее меню SmartAudio CMS (режим Band/Chan)](https://cloud.githubusercontent.com/assets/14850998/21961195/c2639562-db46-11e6-9f98-71d54f6a879b.jpg)
+Хотя большинство пунктов интуитивны, несколько вещей нужно объяснить дополнительно.
 
-### Status Line
+### Строка состояния {#status-line}
 
-The status line on the top menu page of SmartAudio VTX menu indicates current status of the vtx in the following format:
+Строка состояния на странице верхнего меню меню SmartAudio VTX показывает текущее состояние vtx в таком формате:
 
 ```
 m bc ffff ppp
 ```
 
-where
+где
 
-`m` : Operational model, `F` (Freestyle) or `R` (Race).
+`m` : рабочий режим, `F` (Freestyle) или `R` (Race).
 
-`b` : Current transmitting band, `A` (BOSCAM A), `B` (BOSCAM B), `E` (BOSCAM E), `F` (FatShark/NexWave) or 'R' (Raceband).
+`b` : текущий диапазон передачи, `A` (BOSCAM A), `B` (BOSCAM B), `E` (BOSCAM E), `F` (FatShark/NexWave) или 'R' (Raceband).
 
-`c` : Current transmitting channel, `1` through `8`.
+`c` : текущий канал передачи, `1`–`8`.
 
-`ffff`: Current transmitting frequency.
+`ffff`: текущая частота передачи.
 
-`ppp`: Current transmitting RF power, numeric value for mW (`25`, `200`, `500`, `800`), or `PIR` (In-Range Pit mode) or `POR` (Out-Range Pit mode).
+`ppp`: текущая RF-мощность передачи, числовое значение в мВт (`25`, `200`, `500`, `800`), либо `PIR` (In-Range Pit mode), либо `POR` (Out-Range Pit mode).
 
-Note that the status line indicates "running" status of the VTX device, and values may be different from band, channel and power setting entries below the status line.
+Учтите, что строка состояния показывает «рабочее» состояние устройства VTX, и значения могут отличаться от пунктов диапазона, канала и мощности ниже строки состояния.
 
-### Operational Models
+### Рабочие режимы {#operational-models}
 
-In Betaflight, a SmartAudio device operates in one of two operational models:
+В Betaflight устройство SmartAudio работает в одном из двух рабочих режимов:
 
-#### Race
+#### Race {#race}
 
-This is a model that gives minimum interference to other pilots.
-A SmartAudio device powers up in pit mode, and remain in pit mode until transmission is commenced.
+Это режим, дающий минимальные помехи другим пилотам.
+Устройство SmartAudio включается в pit mode и остаётся в pit mode, пока не начнётся передача.
 
-When operating in this model, left most character of the status line is `R`.
-If the device is in pit mode, current power field of the status line is either `PIR` or `POR`, until transmission is commenced.
+При работе в этом режиме самый левый символ строки состояния — `R`.
+Если устройство в pit mode, поле текущей мощности в строке состояния — `PIR` или `POR`, пока не начнётся передача.
 
-While in the pit mode, changes to `BAND`, `CHAN` and `POWER` will not take effect until `SET` menu entry and associated confirmation is done (transmission commencing).
-`BAND`, `CHAN` and `POWER` can be modified after commencing, but they all still require `SET` to take effect.
+Пока устройство в pit mode, изменения `BAND`, `CHAN` и `POWER` не вступят в силу, пока не будет выполнен пункт меню `SET` и связанное с ним подтверждение (начало передачи).
+`BAND`, `CHAN` и `POWER` можно менять после начала передачи, но всем им всё равно нужен `SET`, чтобы вступить в силу.
 
-Refer to TBS Unify 5G8 Pro Manual for explanation of "In-Range" and "Out-Range".
+Объяснение «In-Range» и «Out-Range» см. в руководстве TBS Unify 5G8 Pro.
 
-#### Freestyle
+#### Freestyle {#freestyle}
 
-This is a model used when flying alone. A SmartAudio device will power up actively transmitting at band and channel with power as they were set before the power cycle.
-When operating in this model, left most character of the status line is `F`,
-and current power field matches that of power level selection menu entry.
-Changes to `POWER` takes effect immediately, but changes to `BAND` and `CHAN` must be commenced by `SET`.
+Это режим, используемый при полётах в одиночку. Устройство SmartAudio включается и активно передаёт на диапазоне и канале с мощностью, установленными до перезапуска питания.
+При работе в этом режиме самый левый символ строки состояния — `F`,
+а поле текущей мощности совпадает с пунктом меню выбора уровня мощности.
+Изменения `POWER` вступают в силу сразу, а изменения `BAND` и `CHAN` должны быть запущены через `SET`.
 
-#### Switching between Freestyle and Race
+#### Переключение между Freestyle и Race {#switching-between-freestyle-and-race}
 
-There is an `OPMODEL` entry in the `CONFIG` sub-menu. Select either `FREE` or `RACE`. A device must be power cycled immediately after the selection for the change to take effect.
+В подменю `CONFIG` есть пункт `OPMODEL`. Выберите `FREE` или `RACE`. Чтобы изменение вступило в силу, устройство нужно немедленно перезапустить по питанию после выбора.
 
-### The top menu (Band/Channel mode)
+### Верхнее меню (режим Band/Channel) {#the-top-menu-bandchannel-mode-1}
 
-When a SmartAudio device is in user frequency mode, the SmartAudio CMS Top Menu looks like this.
-![SmartAudio CMS Top menu (Frequency mode)](https://cloud.githubusercontent.com/assets/14850998/22690953/7ac836ee-ed7b-11e6-8c71-139f1eb919aa.png)
-It allows direct entry of arbitrary frequency between 5600 and 5900MHz, by selecting the `FREQ` entry, which will take to a submenu like this.
+Когда устройство SmartAudio находится в режиме пользовательской частоты, верхнее меню SmartAudio CMS выглядит так.
+![Верхнее меню SmartAudio CMS (режим частоты)](https://cloud.githubusercontent.com/assets/14850998/22690953/7ac836ee-ed7b-11e6-8c71-139f1eb919aa.png)
+Оно позволяет напрямую вводить произвольную частоту от 5600 до 5900 МГц, выбрав пункт `FREQ`, который приведёт в такое подменю.
 
-![SmartAudio Frequency selection menu](https://cloud.githubusercontent.com/assets/14850998/22690983/a8db502a-ed7b-11e6-9570-e2f406f5d29b.png)
+![Меню выбора частоты SmartAudio](https://cloud.githubusercontent.com/assets/14850998/22690983/a8db502a-ed7b-11e6-9570-e2f406f5d29b.png)
 
-The `NEW FREQ` allows selection of a new frequency, and `SET` will commence the transmission at the frequency. Accelerating auto repeat can be used here to prevent you from grounded when making a large change.
+`NEW FREQ` позволяет выбрать новую частоту, а `SET` запустит передачу на этой частоте. Здесь можно использовать ускоренное автоповторение, чтобы вас не застали на земле при большом изменении.
 
-#### Switching between band/channel mode and user frequency mode
+#### Переключение между режимом band/channel и режимом пользовательской частоты {#switching-between-bandchannel-mode-and-user-frequency-mode}
 
-To switch from band/channel to user frequency mode:
+Чтобы переключиться с band/channel на режим пользовательской частоты:
 
-(1) Navigate to `SA CONFIG` menu.
+(1) Перейдите в меню `SA CONFIG`.
 
-(2) Change `OP MODEL` to `FREE` if not already `FREE`.
+(2) Измените `OP MODEL` на `FREE`, если там ещё не `FREE`.
 
-(4) Power cycle the SmartAudio device (You don't have to power cycle the FC).
+(4) Перезапустите устройство SmartAudio по питанию (FC перезапускать не нужно).
 
-(5) Navigate back to SmartAudio VTX top menu.
+(5) Вернитесь в верхнее меню SmartAudio VTX.
 
-To switch from user frequency mode to band/channel mode:
+Чтобы переключиться с режима пользовательской частоты на band/channel:
 
-(1) Navigate to `SA CONFIG` menu.
+(1) Перейдите в меню `SA CONFIG`.
 
-(2) Change `FSEL MODE` to `CHAN`.
+(2) Измените `FSEL MODE` на `CHAN`.
 
-(3) Power cycle the SmartAudio device (You don't have to power cycle the FC).
+(3) Перезапустите устройство SmartAudio по питанию (FC перезапускать не нужно).
 
-(4) Navigate back to SmartAudio VTX top menu.
+(4) Вернитесь в верхнее меню SmartAudio VTX.
 
-### CONFIG sub-menu
+### Подменю CONFIG {#config-sub-menu}
 
-![SmartAudio CMS CONFIG submenu](https://cloud.githubusercontent.com/assets/14850998/21961345/de0b760a-db4a-11e6-8309-abc6227ddc7c.jpg)
+![Подменю SmartAudio CMS CONFIG](https://cloud.githubusercontent.com/assets/14850998/21961345/de0b760a-db4a-11e6-8309-abc6227ddc7c.jpg)
 
-#### OP MODEL
+#### OP MODEL {#op-model}
 
-Selection between race operational model (`RACE`) and freestyle operational model (`FREE`).
-Requires power cycle to take effect.
+Выбор между гоночным рабочим режимом (`RACE`) и рабочим режимом freestyle (`FREE`).
+Требует перезапуска по питанию, чтобы вступить в силу.
 
-When race operational model is selected, the frequency selection mode (`FSEL MODE`) will automatically set to `CHAN`. This is by the specification of the current hardware (Unify 5G8 Pro/Pro HV/Race).
+Когда выбран гоночный рабочий режим, режим выбора частоты (`FSEL MODE`) автоматически устанавливается в `CHAN`. Такова спецификация текущего оборудования (Unify 5G8 Pro/Pro HV/Race).
 
-#### FSEL MODE
+#### FSEL MODE {#fsel-mode}
 
-Frequency selection method. Requires power cycle to take effect.
+Способ выбора частоты. Требует перезапуска по питанию, чтобы вступить в силу.
 
-- Channel mode ('CHAN'): Frequency is selected by specifying band and channel.
-- Frequency mode ('FREQ'): Frequency is specified by numerical value in MHz.
-  When set to frequency mode, operational model is automatically set to freestyle, and top menu will be altered to enable direct frequency adjustment.
+- Режим каналов ('CHAN'): частота выбирается указанием диапазона и канала.
+- Режим частот ('FREQ'): частота задаётся числовым значением в МГц.
+  При установке режима частот рабочий режим автоматически становится freestyle, а верхнее меню меняется, чтобы позволить прямую подстройку частоты.
 
-The Frequency mode (`FREQ`) is only available when the operational model is freestyle (`FREE`). To choose the frequency mode, first switch the operational model to free style.
+Режим частот (`FREQ`) доступен только когда рабочий режим — freestyle (`FREE`). Чтобы выбрать режим частот, сначала переключите рабочий режим на free style.
 
-#### PIT FMODE
+#### PIT FMODE {#pit-fmode}
 
-Specifies frequency to use while in pit mode. Requires power cycle to take effect.
+Задаёт частоту, используемую в pit mode. Требует перезапуска по питанию, чтобы вступить в силу.
 
-- In-Range (`PIR`): Pit mode frequency is specified by band and channel set before the power cycle.
-- Out-Range (`POR`): Pit mode frequency is specified by the value of `POR FREQ`.
+- In-Range (`PIR`): частота pit mode задаётся диапазоном и каналом, установленными до перезапуска питания.
+- Out-Range (`POR`): частота pit mode задаётся значением `POR FREQ`.
 
-_*WARNING*_
-Do not change this entry to POR without VRX capable of receiving at frequency specified by the `POR FREQ` entry.
-If you do without such VRX, you will be blinded until Out-Range pit mode is cleared.
+_*ВНИМАНИЕ*_
+Не меняйте этот пункт на POR без VRX, способного принимать на частоте, заданной пунктом `POR FREQ`.
+Если сделаете это без такого VRX, вы ослепнете, пока Out-Range pit mode не будет снят.
 
-#### POR FREQ
+#### POR FREQ {#por-freq}
 
-Specifies frequency to use while in _Out-Range_ pit mode.
+Задаёт частоту, используемую в _Out-Range_ pit mode.
 
-#### STATX
+#### STATX {#statx}
 
-Protocol statistics between a flight controller and a SmartAudio device. May help you to trouble shoot connection problems.
+Статистика протокола между полётным контроллером и устройством SmartAudio. Может помочь в устранении проблем с подключением.
 
-### Trouble shooting
+### Устранение проблем {#trouble-shooting}
 
-#### Recovery from accidental Out-Range pit mode
+#### Восстановление после случайного Out-Range pit mode {#recovery-from-accidental-out-range-pit-mode}
 
-- You can cancel pit mode by button operation. Refer to the Unify manual.
-- You can use alternative CMS device such as I2C OLED to cancel the Out-Range mode.
-- You can tap or connect VIDEO OUTPUT from OSD and connect it to external display or goggle's VIDEO INPUT.
+- Pit mode можно отменить кнопкой. См. руководство Unify.
+- Можно использовать альтернативное CMS-устройство, например OLED I2C, чтобы отменить Out-Range mode.
+- Можно взять или подключить VIDEO OUTPUT от OSD и подать его на внешний дисплей или VIDEO INPUT очков.
 
-## Modify VTX Settings (TBS Unify / TrampHV) using Spektrum VTX Setup Menu
+## Изменение настроек VTX (TBS Unify / TrampHV) через меню настройки VTX Spektrum {#modify-vtx-settings-tbs-unify--tramphv-using-spektrum-vtx-setup-menu}
 
-Please read the Spektrum VTX setup section on the IRC Tramp WiKi page:
+Прочитайте раздел о настройке VTX Spektrum на странице IRC Tramp в вики:
 IRC-Tramp#modify-vtx-settings-tbs-unify--tramp-hv--rtc6705--using-spektrum-vtx-setup-menu
 
-## Modify VTX Settings (TBS Unify / TrampHV) using FrSky TARANIS Menu
+## Изменение настроек VTX (TBS Unify / TrampHV) через меню FrSky TARANIS {#modify-vtx-settings-tbs-unify--tramphv-using-frsky-taranis-menu}
 
 https://web.archive.org/web/20180201174625/http://www.nitbeatfpv.com/tramphv-unify-vtx-settings-taranis
 
-Note: The bf script linked in this 'how to' link isn't the latest one. You need the one linked here.
+Примечание: скрипт bf по ссылке в этом «how to» не последний. Нужен тот, что по ссылке здесь.
 https://github.com/betaflight/betaflight-tx-lua-scripts
 
-### Taranis upgrading and setup
+### Обновление и настройка Taranis {#taranis-upgrading-and-setup}
 
-Originally Posted by elmattbo:
-Ensure opentx 2.2 on the radio and avoid rc11. If upgrading from 2.1 you will have to copy in the new file structure for 2.2 to the sd card - back your sd card up first.
-The early bf 3.1 releases do have SmartAudio selectable in the ports tab but don't necessarily work, so update to the latest bf.
-Install the lua scripts linked from the bf wiki (x7, x9 as appropriate) into the scripts folder on the Taranis sd card.
-Attach the vtx audio lead to either uart 1 or 3 tx pin (RG SSD FC - Connect to the UART available on the FC you use).
-Select tbs SmartAudio for the appropriate UART in the ports tab.
-Go to display in the Taranis and set a screen to 'scripts' it should then offer you the lua script you installed earlier.
-From the main model screen a long press of page will bring up the bf scripts and you press menu to cycle to the vtx screen.
-Update from elmattbo:
-So after trying it today I found that the vtx didn't respond to changes in the lua script. Tried a power reboot after changing settings but it made no difference. I suspect I'm missing something in the set up, but it could be that the taranis reads the vtx, but doesn't write any changes. I have read that the half wave duplex (or whatever it is) communications protocol took a little figuring out for the devs so the issue may be in betaflight too.
+Оригинальный пост elmattbo:
+Убедитесь, что на аппаратуре opentx 2.2, и избегайте rc11. При обновлении с 2.1 придётся скопировать новую структуру файлов для 2.2 на sd-карту — сначала сделайте резервную копию sd-карты.
+В ранних релизах bf 3.1 SmartAudio можно выбрать на вкладке ports, но он не обязательно работает, так что обновитесь до последнего bf.
+Установите lua-скрипты по ссылке из вики bf (x7, x9 по необходимости) в папку scripts на sd-карте Taranis.
+Подключите аудиопровод vtx к tx-пину uart 1 или 3 (RG SSD FC — подключайте к UART, доступному на используемой FC).
+Выберите tbs SmartAudio для соответствующего UART на вкладке ports.
+Перейдите в display на Taranis и назначьте экран 'scripts'; он должен предложить установленный ранее lua-скрипт.
+С главного экрана модели долгое нажатие page вызовет скрипты bf, а нажатие menu переключает на экран vtx.
+Обновление от elmattbo:
+Итак, попробовав сегодня, я обнаружил, что vtx не реагирует на изменения в lua-скрипте. Пробовал перезапуск по питанию после изменения настроек, но без разницы. Подозреваю, что чего-то не хватает в настройке, но может быть и так, что taranis читает vtx, но не записывает изменения. Я читал, что с полудуплексным (или как его там) протоколом связи разработчикам пришлось немного разбираться, так что проблема может быть и в betaflight.
 
-Fixed! I hadn't saved the settings with a long press of the Taranis menu.
-Change VTX Settings
-Store or Reload values - Long Press MENU button
-Switch screens - Short Press MENU button
-Navigate between values - "+" & "-" buttons
-EDIT value - Press ENTER
+Исправлено! Я не сохранил настройки долгим нажатием меню Taranis.
+Изменение настроек VTX
+Сохранить или перезагрузить значения — долгое нажатие кнопки MENU
+Переключение экранов — короткое нажатие кнопки MENU
+Навигация между значениями — кнопки «+» и «-»
+РЕДАКТИРОВАНИЕ значения — нажать ENTER
 
-## Modify VTX Configuration (TBS Unify / TrampHV) using CLI Settings
+## Изменение конфигурации VTX (TBS Unify / TrampHV) настройками CLI {#modify-vtx-configuration-tbs-unify--tramphv-using-cli-settings}
 
-As of Betaflight version 3.3.0, CLI settings to modify the VTX configuration are supported. See the [VTX CLI Settings](/docs/wiki/guides/current/VTX#vtx-cli-settings) page for more information.
+Начиная с Betaflight 3.3.0 поддерживаются настройки CLI для изменения конфигурации VTX. Подробнее см. страницу [настроек VTX в CLI](/docs/wiki/guides/current/VTX#vtx-cli-settings).
 
-## Using both SmartAudio and microphone at the same time
+## Одновременное использование SmartAudio и микрофона {#using-both-smartaudio-and-microphone-at-the-same-time}
 
-#### General concept of wiring
+#### Общая идея подключения {#general-concept-of-wiring}
 
-The digital signal can be connected either directly or using a Resistor.
+Цифровой сигнал можно подключить напрямую или через резистор.
 
-If it comes from a microcontroller with 3.3V, best solution is to use a voltage divider to ~0.9V for a proper audio level (4k7 and 1k8 resistor values in our case).
+Если он идёт с микроконтроллера с 3,3 В, лучшее решение — делитель напряжения до ~0,9 В для правильного уровня аудио (в нашем случае номиналы резисторов 4k7 и 1k8).
 
-The analog signal needs to be ac coupled using a series capacitor from audio source to the SmartAudio signal. Ideal capacitance is around 100nF.
+Аналоговый сигнал нужно развязать по переменному току последовательным конденсатором от источника аудио к сигналу SmartAudio. Идеальная ёмкость около 100 нФ.
 
-(The click sound in your audio will disappear after arming)
+(Щелчок в аудио исчезнет после армирования)
 
-#### Ideal connection:
+#### Идеальное подключение: {#ideal-connection}
 
 ![](https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/4037455969/original/GsQVQvCDbXk1zf8WJPaz9NLTZu1eNrbL3g?1490626337)
 
-#### These two configurations might work as well depending on how it is used and connected:
+#### Эти две конфигурации тоже могут работать в зависимости от того, как это используется и подключено: {#these-two-configurations-might-work-as-well-depending-on-how-it-is-used-and-connected}
 
 ![](https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/4037456019/original/SWkM-JY1Fsh8h8loM_yMxBJCPFVLSd0bsw?1490626407)
 

@@ -1,291 +1,293 @@
-# Freestyle Tuning Principles
+# Принципы настройки для фристайла {#freestyle-tuning-principles}
 
-## This is a work in progress and not a final document.
+## Это рабочий черновик, а не финальный документ. {#this-is-a-work-in-progress-and-not-a-final-document}
 
-> Authors: Elia Palme, Daniel Appel, Hugo Chiang(DusKing1), Mark Spatz and co.
+> Авторы: Elia Palme, Daniel Appel, Hugo Chiang (DusKing1), Mark Spatz и др.
 
-## Motivation
+## Мотивация {#motivation}
 
-Provide easy and simple guidelines to set-up Betaflight for freestyle.
+Дать простые и понятные рекомендации по настройке Betaflight для фристайла.
 
-While Betaflight benefits from a large and vivid developers community
-with frequent updates and new features releases, it has often been
-criticized by freestyle pilots for being too complicated to use and hard
-to keep up with.
+Betaflight выигрывает от большого и живого сообщества разработчиков
+с частыми обновлениями и новыми функциями, но фристайл-пилоты часто
+критикуют его за то, что им сложно пользоваться и трудно
+поспевать за изменениями.
 
-This guide aims to provide simple guiding principles and tune
-suggestions to make the best out of Betaflight for freestyle purposes.
+Это руководство призвано дать простые принципы и советы по настройке,
+чтобы выжать максимум из Betaflight для фристайла.
 
-Note: before editing this guide consider discussing changes on the original [document](https://docs.google.com/document/d/1ki5_OdsD6xIo6t1pZLV04wH0uaplabWEtOenDJmnYX4).
+Примечание: перед правкой этого руководства обсудите изменения в оригинальном [документе](https://docs.google.com/document/d/1ki5_OdsD6xIo6t1pZLV04wH0uaplabWEtOenDJmnYX4).
 
-## Principles and Attributes
+## Принципы и свойства {#principles-and-attributes}
 
-Freestyle is mainly about the footage of a smooth and precise acrobatic
-flight.
+Фристайл — это в первую очередь съёмка плавного и точного акробатического
+полёта.
 
-To achieve such goals a freestyle quad should be tuned with the
-following principles in mind:
+Чтобы достичь этих целей, фристайл-квадрокоптер стоит настраивать
+с учётом следующих принципов:
 
-1.  Optimized for smoothness over low latency and sharp control.
+1.  Приоритет плавности, а не низкой задержки и резкого управления.
 
-> Freestyle pilots tend to prefer a smoother and "looser"
-> quad over an extremely reactive (brain reading feeling) one. Mainly
-> because it helps to smooth out micro correction and makes the footage
-> look more organic and fluid.
+> Фристайл-пилоты обычно предпочитают более плавный и «мягкий»
+> квадрокоптер, а не предельно отзывчивый (читающий мысли). В основном
+> потому, что это помогает сгладить микрокоррекции и делает картинку
+> более органичной и текучей.
 
-2.  Optimized to behave predictively and with consistency.
+2.  Приоритет предсказуемого и стабильного поведения.
 
-> Consistency helps pilots to build muscle memory and get a feel of the
-> quad, hence gain confidence and precision. One among the best pilots,
-> Mr. Steel is known for running the same setup for several years and he
-> very rarely makes changes to it.
+> Стабильность помогает пилотам нарабатывать мышечную память и чувство
+> квадрокоптера, а значит обретать уверенность и точность. Один из лучших
+> пилотов, мистер Steel, известен тем, что годами летает на одной и той же
+> настройке и очень редко что-то в ней меняет.
 
-With the above principles in mind we can distill three attributes we
-should optimize for:
+С учётом этих принципов можно выделить три свойства, которые
+стоит оптимизировать:
 
-|                    |                                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Consistency**    | Consistency is the ability of the craft to behave based in a consistent and predictable manner given the provided stick inputs. The more predictable is the quad behaving the more **precision and confidence the pilot will gain**.                                                                                                   |
-| **Attitude Hold**  | Attitude hold is the ability of the craft to keep it’s trajectory and behave as expected. A quadcopter with good attitude resists changes in orientation from outside forces, and responds only to user stick inputs. These outside forces can include wind, propwash, vibrations, and other forces. Attitude provides **smoothness**. |
-| **Responsiveness** | Responsiveness is the ability of the craft to track setpoint (stick inputs) as close as possible. A responsive quad has very **low latency and feels connected**.                                                                                                                                                                      |
+|                          |                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Стабильность**         | Стабильность — это способность аппарата вести себя последовательно и предсказуемо при заданных движениях стиков. Чем предсказуемее ведёт себя квадрокоптер, тем больше **точности и уверенности обретает пилот**.                                                                                                                                      |
+| **Удержание ориентации** | Удержание ориентации — это способность аппарата сохранять траекторию и вести себя ожидаемо. Квадрокоптер с хорошим удержанием ориентации сопротивляется изменениям положения от внешних сил и реагирует только на движения стиков пилота. К таким внешним силам относятся ветер, propwash, вибрации и другие. Удержание ориентации даёт **плавность**. |
+| **Отзывчивость**         | Отзывчивость — это способность аппарата как можно точнее отслеживать задание (движения стиков). Отзывчивый квадрокоптер имеет очень **низкую задержку и ощущается связанным**.                                                                                                                                                                         |
 
-In theory all three attributes are equally important in practice an
-increase of responsiveness might affect the pilot ability to fly
-smoothly and consistently.
+Теоретически все три свойства одинаково важны, но на практике
+рост отзывчивости может мешать пилоту летать плавно и стабильно.
 
-Therefore it is advised to compromise on responsiveness to keep the
-quad behaving in a predictive and consistent manner
+Поэтому рекомендуется идти на компромисс по отзывчивости, чтобы
+квадрокоптер вёл себя предсказуемо и стабильно.
 
-## Betaflight Tune
+## Настройка Betaflight {#betaflight-tune}
 
-**Important note:** the suggested tuning values are intended for a typical 5" setup either 6S with [1600 to 1800] KV motors or 4S with [2400-2600] KV motors.
+**Важное примечание:** предложенные значения настройки рассчитаны на типичную 5" сборку: либо 6S с моторами [1600–1800] KV, либо 4S с моторами [2400–2600] KV.
 
-### VBat Sag Compensation
+### Компенсация просадки VBat {#vbat-sag-compensation}
 
-This feature aims to provide motor response consistency across the
-entire flight ([BF doc ref](/docs/wiki/tuning/4-2-Tuning-Notes#dynamic-battery-sag-compensation).
-By enabling VBat Sag Compensation the craft will fly more consistently
-and predictively.
+Эта функция призвана обеспечить стабильность отклика моторов на
+протяжении всего полёта ([документация BF](/docs/wiki/tuning/4-2-Tuning-Notes#dynamic-battery-sag-compensation).
+Если включить компенсацию просадки VBat, аппарат будет летать стабильнее
+и предсказуемее.
 
-If you plan to use this feature it's crucial to enable it before
-performing the PID tuning.
+Если вы планируете использовать эту функцию, крайне важно включить её до
+настройки ПИД.
 
-#### Suggested setting: values for a 5"
+#### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5}
 
-|                                           | **Value**       |
+|                                           | **Значение**    |
 | ----------------------------------------- | --------------- |
-| **VBat Sag Period (vbat_sag_lpf_period)** | 200 (20 second) |
-| **VBat compensation**                     | 40-70           |
+| **VBat Sag Period (vbat_sag_lpf_period)** | 200 (20 секунд) |
+| **Компенсация VBat**                      | 40–70           |
 
-#### :bulb: Advanced Considerations
+#### :bulb: Дополнительные соображения {#bulb-advanced-considerations}
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Нажмите, чтобы развернуть!</summary>
 
-VBatSagCompensation works by adjusting the overall motor outputs depending on battery voltage. Using higher values of VBatSagCompensation, such as 100, will attempt to completely eliminate reduction in power from battery response down to the 3.3V/cell threshold. This will reduce opportunities for a pilot to perceive battery sag .While a very consistent response for the same throttle inputs from the start of a flight towards the end of the flight is great, the inherent risk with this approach is that flight performance will go from nominal to battery dropping below 3.0V/cell very quickly if all the battery capacity is used. For this reason, many pilots would prefer to run lower values if they are accustomed to using the battery sag response to gauge when it is prudent to land.
+Компенсация просадки VBat работает, корректируя общую выходную мощность моторов в зависимости от напряжения батареи. При высоких значениях компенсации просадки VBat, например 100, она будет пытаться полностью устранить снижение мощности из-за реакции батареи вплоть до порога 3,3 В на ячейку. Это уменьшит возможности пилота замечать просадку батареи. Хотя очень стабильный отклик на одинаковые движения газа от начала к концу полёта — это здорово, присущий этому подходу риск в том, что лётные характеристики перейдут от нормальных к падению батареи ниже 3,0 В на ячейку очень быстро, если использовать всю ёмкость батареи. По этой причине многие пилоты предпочтут меньшие значения, если привыкли по просадке батареи определять, когда пора садиться.
 
-Due to the chemistry of Lithium Polymer batteries, operating them below 3.0V/cell results in plating lithium onto the anode, which permanently reduces both the capacity and to a peak discharge capability of the battery. This is to be avoided if at all possible.
+Из-за химии литий-полимерных аккумуляторов работа ниже 3,0 В на ячейку приводит к осаждению лития на аноде, что необратимо снижает и ёмкость, и пиковую способность батареи к разряду. Этого по возможности следует избегать.
 
 </details>
 
-## PID
+## ПИД {#pid}
 
-PID are at the core of a quad tuning, with PID tuning we can achieve a
-good quadcopter attitude.
+ПИД — основа настройки квадрокоптера; настройкой ПИД можно добиться
+хорошего удержания ориентации.
 
-D is the most important PID term to achieve smooth flying, D helps to
-minimize propwash as well as dampening any quads movement. Freestyle
-quads tend to use higher D gains.
+D — самая важная составляющая ПИД для плавного полёта: D помогает
+минимизировать propwash и демпфировать любое движение квадрокоптера. Фристайл-квадрокоптеры
+обычно используют более высокие коэффициенты D.
 
-To counterbalance a higher than usual D gain P needs to be increased as
-well.
+Чтобы уравновесить более высокий, чем обычно, коэффициент D, нужно так же
+увеличить P.
 
-A simple approach to tune P and D is to set a desired D gain (e.g. 45)
-and slowly increase P as high as possible without producing any bounce
-back on flips and rolls (see [UAV Tech video](https://www.youtube.com/watch?v=qK5APBg76AU)).
+Простой подход к настройке P и D — задать желаемый коэффициент D (например, 45)
+и медленно повышать P настолько, насколько возможно, без отскока
+на флипах и бочках (см. [видео UAV Tech](https://www.youtube.com/watch?v=qK5APBg76AU)).
 
-The I term is generally good enough on default, however if the quad
-feels sloppy increasing the gain could improve the overall attitude.
+Составляющая I обычно достаточно хороша по умолчанию, но если квадрокоптер
+кажется вялым, увеличение коэффициента может улучшить общее удержание ориентации.
 
-### Suggested settings: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-settings-values-for-a-5}
 
-|           | **P** | **I**  | **D** |
-| --------- | ----- | ------ | ----- |
-| **Roll**  | 60-70 | 90-100 | 40-50 |
-| **Pitch** | 60-70 | 90-100 | 40-50 |
-| **Yaw**   | 30-40 | 90-100 | 0     |
+|              | **P** | **I**  | **D** |
+| ------------ | ----- | ------ | ----- |
+| **Крен**     | 60–70 | 90–100 | 40–50 |
+| **Тангаж**   | 60–70 | 90–100 | 40–50 |
+| **Рыскание** | 30–40 | 90–100 | 0     |
 
-### :bulb: Advanced Considerations
+### :bulb: Дополнительные соображения {#bulb-advanced-considerations-1}
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Нажмите, чтобы развернуть!</summary>
 
-**Equal setpoint tracking latency across axes**
+**Одинаковая задержка отслеживания задания по всем осям**
 
-To further improve consistency it's important to properly tune all axes
-(Roll, Pitch and Yaw) this will ensure that the setpoint tracking
-latency is equal for each axe.
-Yaw can tolerate some additional tracking latency, just because of how differently it produces torque about the yaw axis. This is likely a very minor note, but why increasing Yaw P values can very frequently improve performance, particularly with larger frames or other designs that have more frame mass farther from the CG.
+Чтобы ещё повысить стабильность, важно правильно настроить все оси
+(крен, тангаж и рыскание): это обеспечит одинаковую задержку отслеживания
+задания для каждой оси.
+Рыскание может допускать немного большую задержку отслеживания просто потому,
+что оно создаёт момент вокруг оси рыскания иначе. Вероятно, это очень незначительное
+замечание, но, возможно, именно поэтому увеличение значений P по рысканию так часто
+улучшает поведение, особенно на крупных рамах и других конструкциях, где масса рамы
+находится дальше от центра тяжести.
 
-**Motor max out**
+**Полная мощность моторов**
 
-Another big factor for consistency is that when the craft is commanded
-to make a move, the motors should not max out. If that happens you'll
-get completely different responsiveness, and somewhat unpredictably.
-This is again a key factor in consistency: having enough power and
-authority on all axes.
+Ещё один важный фактор стабильности: когда аппарату дают команду
+на манёвр, моторы не должны выходить на максимум. Если это происходит,
+отзывчивость становится совершенно другой и отчасти непредсказуемой.
+Это снова ключевой фактор стабильности: достаточно мощности и authority
+по всем осям.
 
 </details>
 
-## Feed Forward
+## Feed Forward {#feed-forward}
 
-Feed Forward is used to help the quad copter tracking the setpoint
-(stick inputs) closer. In other words it reduces the latency between
-stick movement and quadcopter movement.
+Feed Forward помогает квадрокоптеру точнее отслеживать задание
+(движения стиков). Иными словами, он снижает задержку между движением
+стика и движением квадрокоптера.
 
-Feed Forward is intended to increase responsiveness by more directly applying stick inputs into the mixer ahead of other PID inputs, reducing the need for the PID controller to respond to setpoint error in order to respond to inputs
-Feed Forward is great to increase responsiveness by anticipating a soon expected PID error based on stick movement.
+Feed Forward призван повысить отзывчивость, более напрямую подавая движения стиков в миксер раньше других входов ПИД и уменьшая потребность регулятора ПИД реагировать на ошибку задания, чтобы откликнуться на вводы.
+Feed Forward отлично повышает отзывчивость, предугадывая ожидаемую ошибку ПИД по движению стиков.
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-1}
 
 |                             |       |
 | --------------------------- | ----- |
-| **Feed Forward Transition** | 0.9-1 |
+| **Feed Forward Transition** | 0,9–1 |
 
-|           | **Feed Forward** |
-| --------- | ---------------- |
-| **Roll**  | 90-100           |
-| **Pitch** | 90-100           |
-| **Yaw**   | 90-100           |
+|              | **Feed Forward** |
+| ------------ | ---------------- |
+| **Крен**     | 90–100           |
+| **Тангаж**   | 90–100           |
+| **Рыскание** | 90–100           |
 
-## Dynamic D
+## Dynamic D {#dynamic-d}
 
-Dynamic D keeps base D lower during smooth flight (reducing motor heat and noise) and boosts it toward the ceiling on sharp moves and propwash. On noisy or not-perfectly-clean builds this lets you run a manageable base D without sacrificing damping when it matters.
+Dynamic D держит базовое D ниже во время плавного полёта (уменьшая нагрев моторов и шум) и поднимает его к потолку на резких движениях и при propwash. На шумных или не идеально чистых сборках это позволяет использовать управляемое базовое D, не жертвуя демпфированием там, где это важно.
 
-Dynamic D can negatively affect consistency, as D is no longer constant but varies with how quick the move is. Running lower D in calm flight may also reduce smoothness slightly.
+Dynamic D может негативно влиять на стабильность, так как D перестаёт быть постоянным и меняется в зависимости от резкости движения. Более низкое D в спокойном полёте также может немного снизить плавность.
 
-### Suggested setting: disabled or conservative
+### Рекомендуемые настройки: отключено или консервативно {#suggested-setting-disabled-or-conservative}
 
-**For clean, low-noise builds, disabling Dynamic D (set `d_max_roll` and `d_max_pitch` to 0, or equal to the base D) keeps D constant and maximises flight consistency.**
+**Для чистых, малошумных сборок отключение Dynamic D (задайте `d_max_roll` и `d_max_pitch` равными 0 или базовому D) сохраняет D постоянным и максимизирует стабильность полёта.**
 
-See the [Dynamic D guide](/docs/wiki/guides/current/Dynamic-D) for full details.
+Полные подробности см. в [руководстве по Dynamic D](/docs/wiki/guides/current/Dynamic-D).
 
-## TPA
+## TPA {#tpa}
 
-TPA lowers the D and P gain after a certain throttle threshold. It has
-been introduced to address fast oscillations induced by high throttle
-motor noises on quads running high PID gains.
+TPA снижает коэффициенты D и P после определённого порога газа. Он был
+введён, чтобы бороться с быстрыми колебаниями, вызванными шумом моторов на высоком газе
+на квадрокоптерах с высокими коэффициентами ПИД.
 
-Similar to Dynamic D, this setting can negatively affect consistency, leading to an increased rotation rate when more throttle is applied. [BF doc ref](/docs/wiki/guides/current/PID-Tuning-Guide#tpa-throttle-pid-attenuation)
+Как и Dynamic D, эта настройка может негативно влиять на стабильность, приводя к росту скорости вращения при добавлении газа. [Документация BF](/docs/wiki/guides/current/PID-Tuning-Guide#tpa-throttle-pid-attenuation)
 
-**Increasing the default breakpoint value allows to keep D constant also
-around mid throttle .**
+**Увеличение значения точки перегиба по умолчанию позволяет сохранять D постоянным также
+в районе среднего газа.**
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-2}
 
-|         | **Rate**  | **Breakpoint** |
-| ------- | --------- | -------------- |
-| **TPA** | 0.40-0.50 | 1600- 1750     |
+|         | **Rate**  | **Точка перегиба** |
+| ------- | --------- | ------------------ |
+| **TPA** | 0,40–0,50 | 1600–1750          |
 
-Lower rate and higher breakpoint will increase consistency but
-eventually introduce oscillations, carefully tune the settings to
-minimize the impact of TPA while avoiding oscillations.
+Меньший rate и более высокая точка перегиба повысят стабильность, но
+в итоге приведут к колебаниям; аккуратно настраивайте параметры, чтобы
+минимизировать влияние TPA, избегая колебаний.
 
-## Thrust Linear
+## Thrust Linear {#thrust-linear}
 
-If a unusually large TPA is required to avoid high-throttle oscillations whilst good performance is observed at low and mid throttle then consider reducing TPA and employing thrust_linear. Thrust linearization is designed to account for situations where a linear throttle input produces an exponential throttle output. This can happen on builds which fall outside of the normal power/weight ratio. In these cases thrust_linear can be used to PID boost response at low throttle and reduce PID response at high throttle.
+Если для избежания колебаний на высоком газу требуется необычно большой TPA, но на низком и среднем газу поведение хорошее, подумайте о снижении TPA и применении thrust_linear. Линеаризация тяги рассчитана на ситуации, когда линейный ввод газа даёт экспоненциальный выход тяги. Это может случаться на сборках вне обычного соотношения мощности и веса. В таких случаях thrust_linear можно использовать, чтобы усилить отклик ПИД на низком газу и уменьшить отклик ПИД на высоком газу.
 
-thrust_linear defaults to 0. If you experience oscillations which TPA cannot sufficiently correct then thrust_linear is a good next step.
+По умолчанию thrust_linear равен 0. Если вы видите колебания, которые TPA не может достаточно исправить, thrust_linear — хороший следующий шаг.
 
-Because thrust_linear will boost PID response at low throttle the master PID values should be reduced one or two notches on the slider before introducing thrust_linear.
-Set thrust_linear initially at a value around 25 and then increase in increments of 5 whilst observing the effect on high-throttle oscillations.
+Поскольку thrust_linear усиливает отклик ПИД на низком газу, перед вводом thrust_linear основные значения ПИД стоит уменьшить на одно-два деления ползунка.
+Сначала задайте thrust_linear около 25, затем увеличивайте шагами по 5, наблюдая за влиянием на колебания на высоком газу.
 
-## I term relax and iterm_windup
+## I term relax и iterm_windup {#i-term-relax-and-iterm_windup}
 
-I term relax aims to inhibit I during fast manoeuvres by preventing it
-from further accumulating avoiding I term induced bounce back on flips
-and rolls ([BF doc ref](I-Term-Relax-Explained)).
+I term relax призван подавлять I на быстрых манёврах, не давая ему
+дальше накапливаться, чтобы избежать отскока из-за I-term на флипах
+и бочках ([документация BF](I-Term-Relax-Explained)).
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-3}
 
-|                 | **Axes**            | **Type** | **Cutoff** |
-| --------------- | ------------------- | -------- | ---------- |
-| **Iterm Relax** | RP (Increment only) | Setpoint | 7-12       |
+|                 | **Оси**             | **Тип**  | **Отсечка** |
+| --------------- | ------------------- | -------- | ----------- |
+| **Iterm Relax** | RP (только прирост) | Setpoint | 7–12        |
 
-## Anti gravity
+## Anti gravity {#anti-gravity}
 
-Anti Gravity boosts the I term when fast throttle changes are detected.
-It has been introduced to mitigate the craft nose tilt on throttle
-changes ([BF doc ref](/docs/wiki/guides/current/PID-Tuning-Guide#antigravity)).
+Anti Gravity усиливает I-term при обнаружении быстрых изменений газа.
+Он был введён, чтобы смягчить наклон носа аппарата при изменениях газа ([документация BF](/docs/wiki/guides/current/PID-Tuning-Guide#antigravity)).
 
-Anti gravity helps to increase smoothness and hold the attitude on
-maneuvers with fast throttle changes like boosts, powerloops, etc.
+Anti gravity помогает повысить плавность и удерживать ориентацию на манёврах с быстрыми изменениями газа: бустах, powerloop и т. п.
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-4}
 
-|                  | **Gain** |
-| ---------------- | -------- |
-| **Anti gravity** | 3.5 - 5  |
+|                  | **Коэффициент** |
+| ---------------- | --------------- |
+| **Anti gravity** | 3,5–5           |
 
-## Motor Idle Throttle Value, Dynamic Idle Value & Thrust Linear
+## Значение газа холостого хода моторов, Dynamic Idle и Thrust Linear {#motor-idle-throttle-value-dynamic-idle-value--thrust-linear}
 
-Lower than default Motor Idle Throttle Value allows for greater hang
-time and cleaner dives. However it comes at the cost of a weaker
-attitude hold at zero throttle and increased risk of de-sync.
+Меньшее, чем по умолчанию, значение газа холостого хода моторов даёт большее время
+зависания и более чистые пикирования. Однако ценой этого будет более слабое
+удержание ориентации на нулевом газу и повышенный риск десинка.
 
-Dynamic Idle Value and Thrust Linear will help to mitigate those
-collateral effects.
+Dynamic Idle и Thrust Linear помогут смягчить эти побочные эффекты.
 
-Dynamic Idle Value allows to define minimum motor RPM, if set at a
-reasonable amount it avoids de-sync due to too low motor RPM.
+Dynamic Idle позволяет задать минимальные обороты моторов; при разумном значении он
+предотвращает десинк из-за слишком низких оборотов.
 
-Thrust Linear helps to boost the PID gains low throttle helping to offset reduced motor responsiveness in low RPM operation compared to higher RPM responsiveness of motors. This can have some interactions with D gains at higher throttle values, which may require use of higher TPA_rate to offset.
+Thrust Linear помогает усилить коэффициенты ПИД на низком газу, компенсируя сниженную
+отзывчивость моторов на низких оборотах по сравнению с их отзывчивостью на высоких. Это может
+взаимодействовать с коэффициентами D на высоком газу, что может потребовать более высокого TPA_rate для компенсации.
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-5}
 
-|                               | **Value**                                                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Motor Idle Throttle Value** | 3% - 4%                                                                                                        |
-| **Dynamic Idle**              | Needs to be computed according to [doc](/docs/wiki/guides/current/Dynamic-Idle#setup---enabling-dynamic-idle). |
-| **Thrust Linear**             | 20-25                                                                                                          |
+|                                          | **Значение**                                                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Значение газа холостого хода моторов** | 3 %–4 %                                                                                                  |
+| **Dynamic Idle**                         | Нужно вычислять по [документации](/docs/wiki/guides/current/Dynamic-Idle#setup---enabling-dynamic-idle). |
+| **Thrust Linear**                        | 20–25                                                                                                    |
 
-## RC smoothing
+## Сглаживание RC {#rc-smoothing}
 
-Higher than default RC smoothing helps reducing stick input glitches caused by noise in the RC link.
+Сглаживание RC выше значения по умолчанию помогает уменьшить дрожание движений стиков, вызванное шумом в RC-канале.
 
-### Suggested setting:
+### Рекомендуемые настройки: {#suggested-setting}
 
-|                  | **Value** |
-| ---------------- | --------- |
-| **RC smoothing** | 20        |
+|                    | **Значение** |
+| ------------------ | ------------ |
+| **Сглаживание RC** | 20           |
 
-# Betaflight Filtering
+# Фильтрация Betaflight {#betaflight-filtering}
 
-Generally speaking the less the better as filtering introduces latency, for freestyling a more conservative approach with enough amount of filtering is advised.
-Not enough filtering can negatively affect smoothness and in some cases even burn motors.
+Вообще говоря, чем меньше, тем лучше, так как фильтрация вносит задержку; для фристайла рекомендуется более консервативный подход с достаточным объёмом фильтрации.
+Недостаточная фильтрация может негативно влиять на плавность, а в некоторых случаях даже сжигать моторы.
 
-Via incremental tuning effort try minimizing Gyro LPF filtering (biggest drain on phase delay that makes propwash response poor) followed by minimizing how much delay is coming from dynamic notch filtering (ideally single notch with smaller DFT bins - W=0, Q=250, MinHz 105, MaxHz 465).
+Постепенно снижая фильтрацию, старайтесь сначала минимизировать фильтрацию Gyro LPF (главный источник фазовой задержки, из-за которой propwash ощущается плохо), затем — насколько велика задержка от динамического режекторного фильтра (в идеале один режектор с меньшими DFT-бинами: W=0, Q=250, MinHz 105, MaxHz 465).
 
-Lastly, try reducing the D-term filtering, slider values up to 1.4 range, still attenuates most D_term noise very well but reduces phase latency.
+Наконец, попробуйте уменьшить фильтрацию D-term: значения ползунка вплоть до 1,4 всё ещё хорошо ослабляют большую часть шума D_term, но снижают фазовую задержку.
 
-# ESC Settings
+# Настройки ESC {#esc-settings}
 
-## PWM Frequency
+## Частота ШИМ {#pwm-frequency}
 
-Increasing PWM frequency helps to run smoother motors, and provide greater control at the cost of losing some thrust.
+Повышение частоты ШИМ помогает моторам работать плавнее и даёт больше контроля ценой потери части тяги.
 
-> **Warning:** Increasing PWM frequency can introduce wobbles at zero or low throttle. Such undesired effect can be mitigated by increasing Thrust Linear or Dynamic Idle values.
+> **Предупреждение:** повышение частоты ШИМ может вызвать качания на нулевом или низком газу. Этот нежелательный эффект можно смягчить, увеличив значения Thrust Linear или Dynamic Idle.
 
-### Suggested setting: values for a 5"
+### Рекомендуемые настройки: значения для 5" {#suggested-setting-values-for-a-5-6}
 
-|                   | **Value**                                   |
-| ----------------- | ------------------------------------------- |
-| **PWM Frequency** | 48kHz - 96kHz or use Variable PWM Frequency |
+|                 | **Значение**                                         |
+| --------------- | ---------------------------------------------------- |
+| **Частота ШИМ** | 48 кГц–96 кГц или используйте Variable PWM Frequency |
 
-### :bulb: Advanced Considerations
+### :bulb: Дополнительные соображения {#bulb-advanced-considerations-2}
 
 <details>
-  <summary>Click to expand!</summary>
+  <summary>Нажмите, чтобы развернуть!</summary>
   
- Increasing PWM frequency tends to result in smoother running motors and may mitigate issues with aliasing that results in some mid-throttle oscillations, however higher PWM frequencies have downside. As the PWM frequency increases, the PWM resolution is bound to decrease, and depending on ESC deadtime required in switching, lower throttle responsiveness may also be reduced.
+ Повышение частоты ШИМ обычно даёт более плавную работу моторов и может смягчить проблемы с алиасингом, вызывающим колебания на среднем газу, однако у более высоких частот ШИМ есть минусы. С ростом частоты ШИМ разрешение ШИМ неизбежно падает, и в зависимости от мёртвого времени ESC, необходимого при переключении, отзывчивость на низком газу тоже может снизиться.
 </details>

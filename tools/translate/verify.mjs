@@ -342,6 +342,7 @@ for (const file of args) {
 
   // MDX-безопасность: сырой '<' вне кода ломает сборку
   const mdxSafe = stripCodeForMdx(translated)
+    .replace(/`[^`\n]*`/g, ' ')
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/\$[^$\n]*\$/g, ' ')
     .split('\n');
