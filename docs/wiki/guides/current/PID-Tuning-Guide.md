@@ -1,41 +1,41 @@
-# PID Tuning Guide
+# Руководство по настройке PID {#pid-tuning-guide}
 
-## Quadcopter and Betaflight cheat sheet
+## Шпаргалка по квадрокоптеру и Betaflight {#quadcopter-and-betaflight-cheat-sheet}
 
-## Introduction
+## Введение {#introduction}
 
-On my journey, though hundreds of videos, tutorials and manuals (Bardwell, UAV Tech, JohnnyFPV, Mr. Steele, Le Drib, RotorRiot (sorry, for the missed ones) and wrote down their suggestions). This is the result of my notes. It should provide the least necessary but most compressed information to start tuning and setting your Quadcopter.
-In my case I use the widely spread `Taranis X7` remote control.
+На своём пути я просмотрел сотни видео, руководств и мануалов (Bardwell, UAV Tech, JohnnyFPV, Mr. Steele, Le Drib, RotorRiot — извините, если кого-то пропустил) и записал их советы. Это результат моих заметок. Здесь должен быть минимум необходимой, но максимально сжатой информации, чтобы начать настраивать квадрокоптер.
+В моём случае я использую распространённый пульт `Taranis X7`.
 
-I am a **freestyle pilot**, so keep in mind, that these settings are in this scope (more smooth, softer flight behavior).
+Я **фристайл-пилот**, поэтому учитывайте, что эти настройки относятся к этой области (более плавное, мягкое поведение в полёте).
 
-# Remote Control (Taranis X7)
+# Аппаратура управления (Taranis X7) {#remote-control-taranis-x7}
 
-## Channel Mapping
+## Раскладка каналов {#channel-mapping}
 
 `TAER Throttle/Aileron(Roll)/Elevator(Pit)/Rudder(Yaw)`
 `TRPY`
 
-| Short | Name     | Heli     | Plane    | German      | Chinese | Channel |
-| ----- | -------- | -------- | -------- | ----------- | ------- | ------- |
-| A     | Ailerons | Roll     | Roll     | Querruder   | 横滚    | CH1     |
-| E     | Elevator | Pitch    | Nick     | Höhenruder  | 俯仰    | CH2     |
-| T     | Throttle | Throttle | Throttle | Gas         | 油门    | CH3     |
-| R     | Rudder   | Yaw      | Gear     | Seitenruder | 偏航    | CH4     |
+| Сокр. | Название | Вертолёт | Самолёт  | Немецкий    | Китайский | Канал |
+| ----- | -------- | -------- | -------- | ----------- | --------- | ----- |
+| A     | Ailerons | Roll     | Roll     | Querruder   | 横滚      | CH1   |
+| E     | Elevator | Pitch    | Nick     | Höhenruder  | 俯仰      | CH2   |
+| T     | Throttle | Throttle | Throttle | Gas         | 油门      | CH3   |
+| R     | Rudder   | Yaw      | Gear     | Seitenruder | 偏航      | CH4   |
 
-# Betaflight
+# Betaflight {#betaflight}
 
-## Default startoff settings
+## Начальные настройки {#default-startoff-settings}
 
-- **Gyro update** freq 8k
-- **PID Loop freq** 8k sampling
-- **Airmode** ALWAYS ON
-- **Antigravity** gain ON
-- **Dynamic Filter** ON
-- **Filter** (turn notch filters off)
-- **PID:** Add "your" rates as a reference
-- **Blackbox:** 2-4k sampling
-- **Bardwell's starting rates (mostly 5" copters):**
+- **Gyro update** — частота 8k
+- **Частота PID-цикла** — выборка 8k
+- **Airmode** ВСЕГДА ВКЛЮЧЁН
+- **Усиление Antigravity** ВКЛЮЧЕНО
+- **Динамический фильтр** ВКЛЮЧЁН
+- **Фильтр** (отключите notch-фильтры)
+- **PID:** добавьте «свои» rates как ориентир
+- **Blackbox:** выборка 2–4k
+- **Стартовые rates по Bardwell (в основном для 5-дюймовых коптеров):**
 
 |       | P   | I   | D   | FF  | RC   | SR   | RCexpo |
 | ----- | --- | --- | --- | --- | ---- | ---- | ------ |
@@ -43,167 +43,167 @@ I am a **freestyle pilot**, so keep in mind, that these settings are in this sco
 | Pitch | 50  | 50  | 27  | 100 | 1.55 | 0.73 | 0.3    |
 | yawD  | 65  | 45  | 0   | 100 | 1.0  | 0.73 | 0.3    |
 
-# Batteries / Lipo Values
+# Батареи / параметры LiPo {#batteries--lipo-values}
 
-Here are some suggested ranges based on tests.
+Ниже приведены рекомендуемые диапазоны, основанные на тестах.
 
-For your radio:
+Для вашей аппаратуры:
 
-| Cells          | mAh     | Volt           | Desc                                                      |
-| -------------- | ------- | -------------- | --------------------------------------------------------- |
-| _NiMh_ 6 cells | 800mAh  | 7 to 8 volts   | About 1 hour remaining at 7 volts, 4 hours at 8 volts.    |
-| _NiMh_ 6 cells | 2400mAh | 7 to 8 volts   | About 2 hour remaining at 7 volts, 12.5 hours at 8 volts. |
-| _Lipo_ 3 cell  | 800mAh  | 11 to 12 volts | About 1 hour remaining at 11 volts, 6 hours at 12 volts.  |
+| Элементов      | mAh     | Вольт          | Описание                                               |
+| -------------- | ------- | -------------- | ------------------------------------------------------ |
+| _NiMh_ 6 cells | 800mAh  | 7 to 8 volts   | Около 1 часа при 7 вольтах, 4 часа при 8 вольтах.      |
+| _NiMh_ 6 cells | 2400mAh | 7 to 8 volts   | Около 2 часов при 7 вольтах, 12,5 часов при 8 вольтах. |
+| _Lipo_ 3 cell  | 800mAh  | 11 to 12 volts | Около 1 часа при 11 вольтах, 6 часов при 12 вольтах.   |
 
-## Under Load
+## Под нагрузкой {#under-load}
 
-**_The voltage of a discharged LiPo cell is 3.00V, and discharging below this will definitely damage the cell._**
+**_Напряжение разряженной ячейки LiPo составляет 3,00 В, и разряд ниже этого значения точно повредит ячейку._**
 
-| Cells | min           | average | max   | Desc |
-| ----- | ------------- | ------- | ----- | ---- |
-| 1     | 3.2V - 3.3V   | 3.7V    | 4.2V  |      |
-| 2     | 6.4V - 6.6V   | 7.4V    | 8.4V  |      |
-| 3     | 9.6V - 9.9V   | 11.1V   | 12.6V |      |
-| 4     | 12.8V - 13.2V | 14.8V   | 16.8V |      |
-| 5     | 16.0V - 16.5V | 18.5V   | 21.0V |      |
-| 6     | 19.2V - 19.8V | 22.2V   | 25.2V |      |
+| Ячеек | мин           | среднее | макс  | Описание |
+| ----- | ------------- | ------- | ----- | -------- |
+| 1     | 3.2V - 3.3V   | 3.7V    | 4.2V  |          |
+| 2     | 6.4V - 6.6V   | 7.4V    | 8.4V  |          |
+| 3     | 9.6V - 9.9V   | 11.1V   | 12.6V |          |
+| 4     | 12.8V - 13.2V | 14.8V   | 16.8V |          |
+| 5     | 16.0V - 16.5V | 18.5V   | 21.0V |          |
+| 6     | 19.2V - 19.8V | 22.2V   | 25.2V |          |
 
-## C (constantly discharge)
+## C (постоянный разряд) {#c-constantly-discharge}
 
 `2600mAh (2.6Ah) and a C rating of 55C
 55 * 2.6 = max constant output, which is 143A.`
 
 `5C 1300mAh: 5 * 1.3A == 5.6A`
 
-## Cell capacity / percentage
+## Ёмкость ячейки / процент {#cell-capacity--percentage}
 
-voltage chart vs remaining capacity.
+график напряжения в зависимости от остаточной ёмкости.
 
-| Cell Voltage | Percentage |
-| ------------ | ---------- |
-| 4.00V        | 84%        |
-| 3.96         | 77%        |
-| 3.93         | 70%        |
-| 3.90         | 63%        |
-| 3.86         | 56%        |
-| 3.83         | 48%        |
-| 3.80         | 43%        |
-| 3.76         | 35%        |
-| 3.73         | 27%        |
-| 3.70         | 21%        |
-| 3.67         | 14%        |
+| Напряжение ячейки | Процент |
+| ----------------- | ------- |
+| 4.00V             | 84%     |
+| 3.96              | 77%     |
+| 3.93              | 70%     |
+| 3.90              | 63%     |
+| 3.86              | 56%     |
+| 3.83              | 48%     |
+| 3.80              | 43%     |
+| 3.76              | 35%     |
+| 3.73              | 27%     |
+| 3.70              | 21%     |
+| 3.67              | 14%     |
 
-# PID
+# PID {#pid}
 
-![PID animation](https://github.com/bw1129/PIDtoolbox/raw/master/images/PID_Compensation_Animated.gif)
+![Анимация PID](https://github.com/bw1129/PIDtoolbox/raw/master/images/PID_Compensation_Animated.gif)
 
-- **P** = The Present (proportional)
-- **I** = The Past (integral)
-- **D** = The Future (derivative / damping) !Dangerous
+- **P** = настоящее (пропорциональная)
+- **I** = прошлое (интегральная)
+- **D** = будущее (дифференциальная / демпфирование) !Опасно
 
-[Community Presets](Community-Presets?fbclid=IwAR10HqBt_ZjxHivCQ8Os55f1TzKGcTH9vdOiiuNWeWOKA_IlLX4JYaDLoJY#2---3-quad---11xx-12xx-motors)
+[Пресеты сообщества](Community-Presets?fbclid=IwAR10HqBt_ZjxHivCQ8Os55f1TzKGcTH9vdOiiuNWeWOKA_IlLX4JYaDLoJY#2---3-quad---11xx-12xx-motors)
 
-## P-term
+## P-составляющая {#p-term}
 
-Controls the strength of how tightly the machine tracks the sticks (the Setpoint).
+Управляет тем, насколько сильно аппарат отслеживает стики (уставку).
 
-Higher value (gains) provide tighter tracking, but can cause overshoot if too high in proportion to the Derivative (D-term). Think of the P-term as the spring on a car.
+Более высокие значения (усиления) дают более точное отслеживание, но при слишком большом значении относительно D-составляющей могут вызвать перерегулирование. Представьте P-составляющую как пружину в автомобиле.
 
-P gain determines **how hard the flight controller works to correct error to achieve the desired flight path** (i.e. where the pilot wants the quad to go by moving the transmitter sticks).
+Усиление P определяет, **насколько усердно контроллер работает над исправлением ошибки, чтобы достичь нужной траектории полёта** (то есть того, куда пилот хочет направить квадрокоптер движением стиков).
 
-Think of it as a sensitivity and responsiveness setting. The snappy response provided with a high P gain can even make it feel like you have increased your rates.
+Воспринимайте это как настройку чувствительности и отзывчивости. Резкий отклик при высоком усилении P может даже создать ощущение, что вы увеличили rates.
 
-**Generally speaking, higher P gain means sharper control while low P gain means softer control.**
+**В целом, более высокое усиление P означает более острое управление, а низкое — более мягкое.**
 
-**If P is too high, the quadcopter becomes too sensitive and tends to over-correct**, eventually it will cause overshoots, and you will have **high frequency oscillations**.
+**Если P слишком велико, квадрокоптер становится слишком чувствительным и склонен к избыточной коррекции**, в итоге появляются перерегулирования и **высокочастотные колебания**.
 
-You can lower P to reduce the oscillations, but reduce it too much and your quadcopter will start to feel sloppy.
+Можно снизить P, чтобы уменьшить колебания, но если снизить слишком сильно, квадрокоптер начнёт казаться вялым.
 
-- It is proportional to the magnitude of error (setpoint and gyro).
-- **Bigger error** means push harder to get to the setpoint
-- **Smaller error** means keep trying but don't push as hard
-- **zero error** means do nothing
+- Пропорциональна величине ошибки (уставка и гироскоп).
+- **Большая ошибка** — сильнее толкать к уставке
+- **Меньшая ошибка** — продолжать, но не так сильно
+- **Нулевая ошибка** — ничего не делать
 
-- The primary determinant of your copter's flight-feel and handling
-- **High P-gain** means the copter accelerates harder to reach the target rotational rate
-- **Higher P-gain** feels `sharper`
-- **Lower P-gain** feels `softer`
-- **Too high P-gain** results in more (slow, sluggish) oscillation
+- Основной фактор, определяющий ощущение полёта и управляемость коптера
+- **Высокое усиление P** — коптер резче ускоряется к целевой скорости вращения
+- **Более высокое усиление P** ощущается `sharper`
+- **Более низкое усиление P** ощущается `softer`
+- **Слишком высокое усиление P** приводит к более выраженным (медленным, вялым) колебаниям
 
-## I-Term (integral)
+## I-составляющая (интегральная) {#i-term-integral}
 
-I term determines **how hard the FC works to hold the drone’s attitude against external forces**, such as wind and off-centered CG.
+I-составляющая определяет, **насколько усердно FC удерживает ориентацию дрона против внешних сил**, например ветра и смещённого центра тяжести.
 
-Think of it as the stiffness setting in the stall motion of your quadcopter, and how well it holds its attitude.
+Воспринимайте её как настройку жёсткости в поведении квадрокоптера и то, насколько хорошо он держит ориентацию.
 
-**if you notice some drifting without user command, then increase it**
+**если вы замечаете дрейф без команд пилота, увеличьте её**
 
-When **I-gain gets too high, your quadcopter will be overly constrained by this, and start to feel stiff and unresponsive**. It’s similar to having a slower reaction and a decreased P gain. Excessive I gain in extreme cases can create a low frequency oscillation.
+Когда **усиление I становится слишком высоким, квадрокоптер оказывается слишком скованным и начинает казаться жёстким и неотзывчивым**. Это похоже на замедленную реакцию и сниженное усиление P. Чрезмерное I в крайних случаях может вызвать низкочастотные колебания.
 
-You can increase I-gain to “fix” these tiny details in the flight performance. To avoid undesired “stiffness” with high I-gain use “Anti Gravity“. It allows to have lower I-gain when cruising, and only increase your I-gain when doing throttle punches.
+Можно увеличить усиление I, чтобы «исправить» мелкие детали в поведении. Чтобы избежать нежелательной «жёсткости» при высоком I, используйте «Anti Gravity». Он позволяет держать I ниже в крейсерском полёте и повышать его только при резких дачах газа.
 
-- Proportional to magnitude and duration of error
-- corrects for accumulated, un-corrected error
-- corrects for steady-state error and persist bias
-- **If too low**, quad is slipping, skating, like on ice
-- Raise I-gain until the copter holds attitude on all three axes in response to strong throttle moves (the rest will be done by `anti_gravity_gain`)
-- in betaflight, raise I-gain just until the copter holds attitude during normal flight, then add `anti_gravity_gain` to control throttle coupling
+- Пропорциональна величине и длительности ошибки
+- исправляет накопленную, неисправленную ошибку
+- исправляет установившуюся ошибку и постоянное смещение
+- **Если слишком мало**, квад скользит, как на льду
+- Повышайте усиление I, пока коптер не начнёт держать ориентацию по всем трём осям при резких движениях газа (остальное сделает `anti_gravity_gain`)
+- в betaflight повышайте I, пока коптер не начнёт держать ориентацию в обычном полёте, затем добавьте `anti_gravity_gain` для управления связью с газом
 
-## D-term (dangerous) (dampening)
+## D-составляющая (опасная) (демпфирование) {#d-term-dangerous-dampening}
 
-Controls the strength of dampening to ANY motion on the craft. For stick moves, the D-term dampens the command. For an outside influence (prop wash OR wind gust) the D-term dampens the influence.
+Управляет силой демпфирования ЛЮБОГО движения аппарата. При движениях стиков D-составляющая демпфирует команду. При внешнем воздействии (поток от винтов ИЛИ порыв ветра) D-составляющая демпфирует это воздействие.
 
-Higher gains provide more dampening and reduce overshoot by P-term and FF.
-However, the D-term is VERY sensitive to gyro high frequency vibrations (noise | magnifies by 10x to 100x).
+Более высокие усиления дают больше демпфирования и уменьшают перерегулирование от P и FF.
+Однако D-составляющая ОЧЕНЬ чувствительна к высокочастотным вибрациям гироскопа (шум | усиливается в 10–100 раз).
 
-High frequency noise can cause motor heat and burn out motors if D-gains are too high or the gyro noise is not filtered well (see Filters tab).
+Высокочастотный шум может привести к нагреву и сгоранию моторов, если усиление D слишком велико или шум гироскопа плохо отфильтрован (см. вкладку Filters).
 
-Think of the D-term as the shock absorber on your car, but with the negative inherent property of magnifying high frequency gyro noise.
+Представьте D-составляющую как амортизатор автомобиля, но с врождённым недостатком: она усиливает высокочастотный шум гироскопа.
 
-**Too high D-gain can burn your motors!**
-D-gain works as a **damper and reduces the over-correcting and overshoots caused by P-term**. Like a shock absorber stops the suspension from being bouncy, **adding D-gain can “soften” and counteract the oscillations caused by excessive P-gain, as well as minimizing propwash oscillations.**
+**Слишком высокое усиление D может сжечь моторы!**
+Усиление D работает как **демпфер и уменьшает избыточную коррекцию и перерегулирование, вызванные P-составляющей**. Подобно тому как амортизатор не даёт подвеске раскачиваться, **усиление D может «смягчить» и нейтрализовать колебания от чрезмерного P, а также уменьшить колебания propwash.**
 
-When **D-term is too low, your quad will have bad bounce-backs** at the end of a flip or roll, and you will also experience the worst propwash oscillations in vertical descents.
-Increasing D-gain can improve these problems, however, an excessive D-gain value can introduce vibration in your quadcopter because it amplifies the noise in the system. Eventually this will lead to motor overheat and quad oscillation.
+Когда **D-составляющая слишком мала, у квада будут плохие отскоки** в конце флипа или ролла, а также худшие колебания propwash при вертикальном снижении.
+Увеличение усиления D может исправить эти проблемы, но чрезмерное значение D может внести вибрации, потому что оно усиливает шум в системе. В итоге это приведёт к перегреву моторов и колебаниям квадрокоптера.
 
-Another side effect of **excessive D-term is the decrease in the quad’s response, this effect is often described as “mushy”**.
+Ещё один побочный эффект **чрезмерной D-составляющей — снижение отзывчивости квада, этот эффект часто описывают как «mushy»**.
 
-`set debug_mode = D_MAX` _(see [Dynamic D guide](/docs/wiki/guides/current/Dynamic-D))_
+`set debug_mode = D_MAX` _(см. [руководство по Dynamic D](/docs/wiki/guides/current/Dynamic-D))_
 
-- Proportional to the _change in magnitude_ of error
-- Anticipates the _future state_ of the system based on its current movement
-- It reduces the P-term overshoot and oscillation (_damping effect_)
-- But accelerates the P term too!
+- Пропорциональна _изменению величины_ ошибки
+- Предсказывает _будущее состояние_ системы по текущему движению
+- Уменьшает перерегулирование и колебания от P (_эффект демпфирования_)
+- Но и ускоряет P!
 
-- _Amplifies noise_ (vibration) in the system
-  1.  motors make vibrations
-  2.  vibration comes to gyro
-  3.  D-Term amplifies the vibrations
-  4.  motors burn up
-- **low-pass filter on the D-term** is _mandatory_ to remove high-frequency noise
+- _Усиливает шум_ (вибрации) в системе
+  1.  моторы создают вибрации
+  2.  вибрация доходит до гироскопа
+  3.  D-составляющая усиливает вибрации
+  4.  моторы сгорают
+- **низкочастотный фильтр на D-составляющей** _обязателен_ для удаления высокочастотного шума
 
-- reduces the effect of P-term oscillations
-- **allows higher P-gain** (for sharper handling) without excess oscillation
-- The only PID-term that can respond quickly enough to handle fast-changing situations like propwash oscillation
-- Is the only PID-term that can and will smoke motors if you are not careful
-- always to raise D-gain in relatively small increments
-- **always do a short test flight and check for hot motors after raising D gain!**
+- уменьшает влияние колебаний P
+- **позволяет поднять усиление P** (для более острого управления) без лишних колебаний
+- единственная PID-составляющая, которая успевает реагировать на быстро меняющиеся ситуации вроде propwash
+- единственная PID-составляющая, которая может сжечь моторы, если не быть осторожным
+- повышайте усиление D относительно небольшими шагами
+- **после повышения D всегда делайте короткий тестовый полёт и проверяйте, не горячие ли моторы!**
 
-## Dynamic D
+## Dynamic D {#dynamic-d}
 
-Dynamic D varies the D-term between a lower base value (active in smooth flight) and a higher peak value (active during fast moves and propwash). This keeps motors cooler in cruise while still providing strong damping when needed.
+Dynamic D меняет D-составляющую между нижним базовым значением (активно в плавном полёте) и более высоким пиковым (активно при быстрых манёврах и propwash). Это сохраняет моторы холоднее в крейсере и при этом даёт сильное демпфирование, когда нужно.
 
-See the [Dynamic D guide](/docs/wiki/guides/current/Dynamic-D) for full tuning guidance, CLI variable reference, debug logging, and version migration notes.
+Полное руководство по настройке, справку по переменным CLI, отладку и заметки о миграции версий см. в [руководстве по Dynamic D](/docs/wiki/guides/current/Dynamic-D).
 
-## PID-tuning in a nutshell
+## Настройка PID в двух словах {#pid-tuning-in-a-nutshell}
 
-- Raise P till quad is "sharp"
-- Raise D till it's soft enough
-- Raise I till (too much looses control (slow response))
-- if oscillation is fast, reduce D
-- if oscillation is slow, raise D (or lower P)
+- Поднимайте P, пока квад не станет «острым»
+- Поднимайте D, пока он не станет достаточно мягким
+- Поднимайте I, пока (слишком много — теряется контроль (медленная реакция))
+- если колебания быстрые, уменьшайте D
+- если колебания медленные, увеличивайте D (или уменьшайте P)
 
-**If you try to explore errors in a Blackbox Tool, set FF (FeedForward) to zero (disable it)!**
+**Если вы пытаетесь разбирать ошибки в Blackbox Tool, установите FF (FeedForward) в ноль (отключите)!**
 
 ```
 P -> Higher makes Quad more sharp (oscillates if too high or low)
@@ -211,53 +211,53 @@ I -> High Makes the quad more digital / mechanical (measures errors) holds the a
 D -> High values dampen the P (works against P, flattens the curve) D-term relates on the gyro measurements
 ```
 
-### Solve
+### Решение {#solve}
 
-- high D / Low P = Low PD ratio = Bounces back
-- Low D / High P = High PD ratio =
+- высокое D / низкое P = низкое отношение PD = отскок
+- низкое D / высокое P = высокое отношение PD =
 
-### Yaw PID
+### PID по рысканию {#yaw-pid}
 
-- `P -> too low, too sloppy, like on ice` turn it up to 60, 90, 100
+- `P -> too low, too sloppy, like on ice` увеличивайте до 60, 90, 100
 - `I maybe 120`
 - `D could be 0`
-- then use FeedForward to get sharpness back (100?)
+- затем используйте FeedForward, чтобы вернуть остроту (100?)
 
-## Tuning for Freestyle
+## Настройка для фристайла {#tuning-for-freestyle}
 
-- my tuning approach focuses on:
-  - minimizing propwash
-  - eliminating bouncebacks after flips and rolls
-  - solid attitude hold on throttle change
-- the main maneuvers I use to tune are sharp turns, flips and rolls, and throttle punches
+- мой подход к настройке сосредоточен на:
+  - минимизации propwash
+  - устранении отскоков после флипов и роллов
+  - надёжном удержании ориентации при изменении газа
+- основные манёвры, которые я использую для настройки, — резкие повороты, флипы и роллы, а также резкие дачи газа
 
-## PID Tuning (borrowed from Betaflight's manual)
+## Настройка PID (по материалам руководства Betaflight) {#pid-tuning-borrowed-from-betaflights-manual}
 
-[Guide](PID-Tuning-Guide)
+[Руководство](PID-Tuning-Guide)
 
-Start with slightly lower than default P gains as provided by the installed BetaFlight firmware. P of 4.0 on Pitch and Roll are good starting points. Also lower the I and D gains on pitch and roll in order to tune P with minimal interference from I and D. I of 20 and D of 5 are good starting points. For yaw, it is prudent to decrease default P by HALF and reduce I just a bit, to eliminate that axis as a source of oscillations. Yaw will be tuned last.
+Начните с усилений P немного ниже значений по умолчанию из установленной прошивки Betaflight. P около 4.0 на тангаже и крене — хорошая отправная точка. Также снизьте усиления I и D на тангаже и крене, чтобы настраивать P при минимальном вмешательстве I и D. I около 20 и D около 5 — хорошие стартовые значения. Для рыскания разумно уменьшить P по умолчанию ВДВОЕ и немного снизить I, чтобы исключить эту ось как источник колебаний. Рыскание настраивается последним.
 
-Over a series of flights, increase P gain on Roll axis until you see oscillations when you approach full throttle and you get very rapid visible and audible shakes. Then set P term to roughly 70% of the value that caused the oscillations.
+За несколько полётов увеличивайте усиление P на оси крена, пока не увидите колебания при приближении к полному газу — очень быстрые видимые и слышимые тряски. Затем установите P примерно в 70% от значения, вызвавшего колебания.
 
-Test to see if the quad holds the desired roll angle and does not drift by rolling the copter to a specific angle, and then punch and drop throttle several times. The angle you gave it relative to the horizon should not change significantly. If the angle appears to drift, increase I gain. If you don't see drift, don't change I. You can change the "feel" of your copter by raising or lowering I after you achieve a good tune. (I does not really affect final P and D values.
+Проверьте, держит ли квад заданный угол крена и не уходит ли он, наклонив коптер на определённый угол и несколько раз резко дав газ и сбросив его. Угол относительно горизонта не должен заметно меняться. Если угол дрейфует, увеличьте усиление I. Если дрейфа нет, не меняйте I. После получения хорошей настройки можно менять «ощущение» коптера, повышая или понижая I. (I почти не влияет на итоговые значения P и D.)
 
-Increase D gain on each axis ONLY to the extent that it helps reduce bounceback after flips/rolls or prop-wash oscillations after an abrupt descent. If neither is a problem, then LEAVE D LOW. At this point the Copter should be around 80-90% tuned.
+Увеличивайте усиление D на каждой оси ТОЛЬКО настолько, насколько это помогает уменьшить отскок после флипов/роллов или колебания propwash после резкого снижения. Если ни то ни другое не проблема, ОСТАВЛЯЙТЕ D НИЗКИМ. На этом этапе коптер должен быть настроен примерно на 80–90%.
 
-Note: Too high of D term can cause motors to get hot. Do a short flight, 10-30 seconds, land and check motors. If you can hold your finger on the motors then they are not too hot.
+Примечание: слишком высокая D-составляющая может привести к нагреву моторов. Сделайте короткий полёт, 10–30 секунд, приземлитесь и проверьте моторы. Если вы можете держать палец на моторах, они не слишком горячие.
 
-Yaw often requires the least tuning, but it may still introduce significant oscillation if you ignore it. Start with the Yaw P that you chopped in half in step one and verify that you do not get significant vibrations when you do a long punch-out or fast forward flight. Start pushing up Yaw P by .5 increments until you start to see roughness through your fpv camera when in fast forward flight or punches. Then decrease a bit. Fine tune by looking at Yaw P term in blackbox. It MAY be oscillating a bit, but pull up the Yaw gyro trace to see if those P oscillations actually make it to the Gyro. If the yaw gyro looks relatively smooth, you're ok.
+Рыскание обычно требует наименьшей настройки, но при его игнорировании оно всё равно может давать заметные колебания. Начните с P по рысканию, которое вы уменьшили вдвое на первом шаге, и убедитесь, что нет существенных вибраций при длинной даче газа или быстром полёте вперёд. Повышайте P по рысканию шагами по .5, пока не начнёте видеть грубость в FPV-камере при быстром полёте вперёд или дачах газа. Затем немного уменьшите. Тонкая настройка — по графику P-составляющей рыскания в blackbox. Он МОЖЕТ немного колебаться, но посмотрите на трассу гироскопа рыскания, доходят ли эти колебания P до гироскопа. Если гироскоп рыскания выглядит относительно гладким, всё в порядке.
 
-**Note:** Because yaw inherently has less positive control (a.k.a. authority), than pitch and roll, a wider range of values are acceptable. Relatively higher P and I values and relatively low D values are the norm because of the inherent lack of authority compared to pitch and roll. A blackbox log is usually necessary to fine-tune. Most excess P oscillation comes from either roll or pitch, but if any roughness at full throttle remains, look at a blackbox log to see if yaw P starts to oscillate on full throttle. If so, decrease yaw P.
+**Примечание:** Поскольку рыскание изначально имеет меньший положительный контроль (то есть «авторитет»), чем тангаж и крен, допустим более широкий диапазон значений. Относительно высокие значения P и I и относительно низкие D — норма из-за inherentного недостатка авторитета по сравнению с тангажом и креном. Для тонкой настройки обычно нужен лог blackbox. Большая часть избыточных колебаний P происходит от крена или тангажа, но если при полном газе остаётся какая-то грубость, посмотрите лог blackbox: не начинают ли колебания P по рысканию при полном газе. Если да, уменьшите P по рысканию.
 
-Finally, refine the relationship between P and I by looking for a tendency to resist or "fall into" strong turns. Very low I values will result in an axis that drifts over time. Low I values on an axis will allow that axis to change attitude more freely but may still hold attitude. Higher I values on an axis will hold attitude very well, but may tend to resist movement and can add a feeling of inertia. Very high I values can create an overly "robotic" feeling and even oscillations. Can also refine P by analyzing Blackbox Logs. This may get you closer to a perfect tune.
+Наконец, уточните соотношение P и I, следя за склонностью сопротивляться сильным поворотам или «проваливаться» в них. Очень низкие значения I приведут к тому, что ось будет со временем дрейфовать. Низкие значения I на оси позволят ей свободнее менять ориентацию, но всё же могут удерживать её. Более высокие значения I очень хорошо держат ориентацию, но могут сопротивляться движению и добавлять ощущение инерции. Очень высокие значения I могут создать чрезмерно «роботизированное» ощущение и даже колебания. Также можно уточнить P, анализируя логи Blackbox. Это может приблизить вас к идеальной настройке.
 
-**Notes:** The undesirable flight characteristic called **bounce-back oscillation** occurs when you abruptly return the pitch/roll stick to center, and the copter rotation does not make a "clean" stop. It could be the result of:
+**Примечания:** Нежелательная характеристика полёта под названием **отскок (bounce-back oscillation)** возникает, когда вы резко возвращаете стик тангажа/крена в центр, а вращение коптера не останавливается «чисто». Это может быть следствием:
 
-1. D that is too low
-2. P that is too high
-3. or even P that is too low (a low P gain can cause slow, sloppy oscillations because it's not providing enough authority to get to the intended end-state).
+1. слишком низкого D
+2. слишком высокого P
+3. или даже слишком низкого P (низкое усиление P может вызывать медленные, вялые колебания, потому что не даёт достаточного авторитета для достижения нужного конечного состояния).
 
-##### Trashcan PIDs
+##### PID для Trashcan {#trashcan-pids}
 
 |       | P   | I   | D   | FF  | RC   | SR   | RCexpo |
 | ----- | --- | --- | --- | --- | ---- | ---- | ------ |
@@ -265,196 +265,196 @@ Finally, refine the relationship between P and I by looking for a tendency to re
 | Pitch | 50  | 50  | 27  | 100 | 1.20 | 0.75 | 0.0    |
 | yawD  | 45  | 100 | 0   | 100 | 1.30 | 0.80 | 0.0    |
 
-### PID Masterclass
+### Мастер-класс по PID {#pid-masterclass}
 
-#### Autoselect Profile depending on your Battery Voltage
+#### Автовыбор профиля в зависимости от напряжения батареи {#autoselect-profile-depending-on-your-battery-voltage}
 
-This selects profile 1 if you connect a 3S battery and
-selects profile 2 if you connect a 4S battery
-`profile 0` to select Profile 1
-`set auto_profile_cell_count=3` for 3S Profile
-`profile 1` to select Profile 2
-`set auto_profile_cell_count=4` for 4S Profile
+Выбирает профиль 1, если подключить батарею 3S, и
+профиль 2, если подключить батарею 4S
+`profile 0` для выбора профиля 1
+`set auto_profile_cell_count=3` для профиля 3S
+`profile 1` для выбора профиля 2
+`set auto_profile_cell_count=4` для профиля 4S
 
-# Filter
+# Фильтры {#filter}
 
-If your quad "bumps" or "flip out" or fly away, you may have too less filtering
+Если ваш квад «бьётся», «кувыркается» или улетает, возможно, фильтрации слишком мало
 
-1. Reduce Filtering for better propwash handling
-2. Raise D-Gain about 5 points
-3. Each filter introduces delay/lag
+1. Уменьшите фильтрацию для лучшей обработки propwash
+2. Поднимите усиление D примерно на 5 пунктов
+3. Каждый фильтр вносит задержку
 
-#### Default / Optimal flight performance:
+#### По умолчанию / оптимальная производительность: {#default--optimal-flight-performance}
 
 gyro_lowpass = 100
 dterm_lowpass = 110
 gyro_lpf = OFF
 
-#### Slightly noisy setup:
+#### Слегка шумная сборка: {#slightly-noisy-setup}
 
 gyro_lowpass = 80
 dterm_lowpass = 100
 gyro_lpf = OFF
 
-#### Very noisy setup
+#### Очень шумная сборка {#very-noisy-setup}
 
 gyro_lowpass = 50
 dterm_lowpass = 100
 gyro_lpf = 188HZ
 
-## Dynamic Notch Filter ON
+## Динамический notch-фильтр ВКЛ {#dynamic-notch-filter-on}
 
-**You can always switch it on**
-(mid 100 - 400Hz) Motor noise filter / READS the ESC motor speed and let follow the filter to it (it is not "static", it "moves" with the speed of the motors)
+**Его всегда можно включить**
+(середина 100–400 Гц) фильтр шума моторов / ЧИТАЕТ скорость моторов из ESC и подстраивает фильтр под неё (он не «статичный», а «движется» со скоростью моторов)
 
-(Gyro Low pass < 90Hz)
+(Gyro Low pass \< 90 Гц)
 
-Width could be 20-40 (suggested by UAV-Tech)
+Ширина может быть 20–40 (рекомендует UAV-Tech)
 
-## Dynamic Filter (mostly off)
+## Динамический фильтр (в основном выключен) {#dynamic-filter-mostly-off}
 
-If you have use Dynamic Filter on, then (UAV Tech suggests) turn off Gyro Notch Filter 1 and 2 (they got "replaced" by the dynamic filter")
+Если у вас включён Dynamic Filter, то (UAV Tech советует) отключите Gyro Notch Filter 1 и 2 (они «заменены» динамическим фильтром)
 
-### dyn_filter_range
+### dyn_filter_range {#dyn_filter_range}
 
-- Low (1kHz sampling)
-  - 83Hz to 500Hz
-  - lower min = 67 Hz | Ctr Min 83Hz
-  - bigger Low RPM QUads (6" + props or low KV quads)
-- Medium (1.3KHz sampling)
-  - 110Hz to 660Hz
-  - lower min = 89Hz | Ctr min = 110Hz
-  - normal 4s 5" quads"
-- High (2KHz sampling)
-  - 166Hz to 900Hz
-  - lower min = 133Hz | Ctr min = 166Hz
-  - smaller \<3" Quads | High KV | 5 on 6S
+- Low (выборка 1 кГц)
+  - от 83 Гц до 500 Гц
+  - lower min = 67 Hz | Ctr Min 83Hz
+  - крупные квады с низкими оборотами (пропеллеры 6" и больше или моторы с низким KV)
+- Medium (выборка 1,3 кГц)
+  - от 110 Гц до 660 Гц
+  - lower min = 89Hz | Ctr min = 110Hz
+  - обычные квады 4s 5"
+- High (выборка 2 кГц)
+  - от 166 Гц до 900 Гц
+  - lower min = 133Hz | Ctr min = 166Hz
+  - маленькие квады \<3" | высокий KV | 5 на 6S
 
-### Always check motors temperature after changing any filter
+### Всегда проверяйте температуру моторов после изменения любого фильтра {#always-check-motors-temperature-after-changing-any-filter}
 
-- You have to add filters because you get hot motors (Too much noise)
-- Each filter delays, they more filter, the more muddy
+- Фильтры приходится добавлять из-за горячих моторов (слишком много шума)
+- Каждый фильтр вносит задержку: чем больше фильтров, тем более «мутным» становится управление
 
-## D-Term Lowpass
+## Низкочастотный фильтр D-составляющей {#d-term-lowpass}
 
-- Most in need of filtering
-- Too low makes more delay
+- Больше всех нуждается в фильтрации
+- Слишком низкий даёт больше задержки
 
-- _PT1_ = at least one (faster, better propwash handling)
-- (you should not use BIQUAD - Bardwell said, UAF-Tech said PT1 is not good enough, BIQUAD has more lag but is stronger)
+- _PT1_ = минимум один (быстрее, лучше обработка propwash)
+- (не стоит использовать BIQUAD — Bardwell говорил, UAF-Tech говорил, что PT1 недостаточно хорош, у BIQUAD больше задержка, но он сильнее)
 
-## Gyro Notch Filters
+## Notch-фильтры гироскопа {#gyro-notch-filters}
 
-- Mostly everyone does not need Gyro notch filters.
-- Could be switched off if motors not getting hot after disabled them.
+- Почти никому не нужны notch-фильтры гироскопа.
+- Их можно отключить, если после этого моторы не греются.
 
-## Gyro Lowpass
+## Низкочастотный фильтр гироскопа {#gyro-lowpass}
 
-- Look in Betaflight-Blackbox-Explorer or PID-Toolbox where to set the Lowpass frequency
+- Смотрите в Betaflight-Blackbox-Explorer или PID-Toolbox, где задавать частоту низкочастотного фильтра
 
-## D-Term Notch
+## Notch D-составляющей {#d-term-notch}
 
-- If your motors get hot after 30s - 1m flight, then you maybe need a D-term notch.
-- **When hardware condition is not good** (propeller and motor vibrations) you can switch on.
-- Disable it if you wanna tune till the end
+- Если моторы греются через 30 с – 1 мин полёта, возможно, нужен notch для D-составляющей.
+- **Когда состояние железа не очень хорошее** (вибрации от пропеллеров и моторов), можно включить.
+- Отключите, если хотите настраивать до конца.
 
-## Yaw Lowpass
+## Низкочастотный фильтр рыскания {#yaw-lowpass}
 
-Most often noisier than other axis
+Чаще всего шумнее других осей
 
-# Oscillations
+# Колебания {#oscillations}
 
-- Regular to the fixed frequency = P-term issue
-- Randomly / irregular Vibration could be D-term (amplifies noise)
-- Props (punch throttle) oscillation higher frequency
+- Регулярные на постоянной частоте = проблема P-составляющей
+- Случайная / нерегулярная вибрация может быть от D-составляющей (усиливает шум)
+- Колебания от пропеллеров (при даче газа) — более высокой частоты
 
-# Propwash
+# Propwash {#propwash}
 
-Prop wash happens when changing speed or if you suddenly accelerate from a dead stop.
-These sudden movements cause the prop's spin to create turbulence, causing instability while steering..
+Propwash возникает при изменении скорости или при резком ускорении с места.
+Эти резкие движения создают турбулентность от вращения пропеллеров, что вызывает нестабильность при управлении.
 
-- change ratio between P/D
-- Lower P and Raise De (raise d makes motors hotter)
-- Or use feedforward
+- меняйте соотношение P/D
+- уменьшайте P и повышайте D (повышение D греет моторы)
+- или используйте feedforward
 
-## RC Smoothing
+## Сглаживание RC {#rc-smoothing}
 
-- Smoothing Type = Filter
-- Ch Smoothed = RPYT
-- If you don't smooth on Y then you cant have ff on yaw
+- Тип сглаживания = Filter
+- Сглаживаемые каналы = RPYT
+- Если не сглаживать Y, то нельзя использовать ff на рыскании
 - Input cutoffType = AUTO
 - Input FilterType = BIQUAD
 - Derivative CutoffType = AUTO
 - Derivative FilterType = BIQUAD
 
-# Throttle Boost
+# Throttle Boost {#throttle-boost}
 
-Boosts throttle faster than you command
+Ускоряет газ быстрее, чем вы командуете
 
-# Absolute Control
+# Absolute Control {#absolute-control}
 
-Good for windy days
-1-5 (10) may best experience
+Хорошо для ветреных дней
+1–5 (10) — возможно, лучший опыт
 
-# FeedForward
+# FeedForward {#feedforward}
 
-**F-gain is only active during stick movements** and is responsible for the responsiveness of the craft.
-To put it simply, **if you want sharper response, increase F gain. If you want smoother ending of a rapid movement, increase D gain. The more D, the smoother everything will be, the more F, the more control you will have.**
+**Усиление F активно только во время движений стиков** и отвечает за отзывчивость аппарата.
+Проще говоря, **если хотите более острый отклик, повышайте усиление F. Если хотите более плавное завершение быстрого движения, повышайте усиление D. Чем больше D, тем плавнее всё будет, чем больше F, тем больше контроля у вас будет.**
 
-If you have **oscillation in Yaw, you can try higher F and I values**, then drop P to maintain the responsiveness while keeping oscillations caused by P gain to a minimum.
+Если у вас **колебания по рысканию, попробуйте более высокие значения F и I**, затем снизьте P, чтобы сохранить отзывчивость и свести к минимуму колебания от усиления P.
 
-The faster the sticks are moving, the more FeedForward we get. FeedForward helps P drive the quad into turns. Unlike P, FeedForward cannot cause oscillation, no matter how much FF is added.
+Чем быстрее двигаются стики, тем больше FeedForward. FeedForward помогает P вводить квад в повороты. В отличие от P, FeedForward не может вызвать колебания, сколько бы FF ни добавить.
 
-With FeedForward, we get better stick responsiveness without pushing P so high as to cause wobbles. It also reduces the delay time between input and response. Less delay means less error and less I windup/overshoot. It is great for racing, LOS and radical freestyle flying. It isn't great for cinematic HD.
+С FeedForward мы получаем лучшую отзывчивость на стики, не поднимая P настолько, чтобы вызвать болтанку. Он также уменьшает задержку между входом и откликом. Меньше задержки — меньше ошибки и меньше накопления I и перерегулирования. Это отлично для гонок, LOS и радикального фристайла. Это не очень хорошо для кинематографичного HD.
 
-Too much causes:
+Слишком много вызывает:
 
-- overshoot at the start of a flip, particularly when the sticks hit 100% travel
-- exaggerated responsiveness to RC steps
-- amplification of shaking when the pilot is cold or nervous
-- spikes in the motor traces and brief shakes with big RC steps
-- gyro getting ahead of setpoint
+- перерегулирование в начале флипа, особенно когда стики доходят до 100% хода
+- преувеличенную отзывчивость на ступенчатые изменения RC
+- усиление дрожи, когда пилот замёрз или нервничает
+- всплески на трассах моторов и кратковременную тряску при больших ступенчатых изменениях RC
+- опережение гироскопом уставки
 
-## advantages:
+## Преимущества: {#advantages}
 
-- adjustable per axis
-- directly calculates off RC-Rate
-  - (derivative = magnitude of slope)
-- no gyro noise influence
-- no additional D-term latency
-- works on yaw (w/o d-term)
-- provides a better fundamental for future development (cleaner)
+- настраивается отдельно для каждой оси
+- напрямую вычисляется от RC-Rate
+  - (производная = величина наклона)
+- не подвержен влиянию шума гироскопа
+- не добавляет задержку D-составляющей
+- работает на рыскании (без d-term)
+- даёт лучшую основу для будущего развития (чище)
 
-## Smart feedforward
+## Умный feedforward {#smart-feedforward}
 
-- makes FF and P-term NOT sum
-- can be used to have FF push moves
-- can be used to have moves based on measurement (old setpoint weight = 0) BUT then also have FF value for sharp stick inputs
-- requires higher FF values (>200) to have FF values be of any affect
+- делает так, что FF и P-составляющая НЕ суммируются
+- можно использовать, чтобы FF «толкал» движения
+- можно использовать для движений на основе измерений (старый setpoint weight = 0), но при этом иметь значение FF для резких движений стиков
+- требует более высоких значений FF (>200), чтобы FF вообще влиял
 
-### feedforward transition / OLD way: Setpoint Weight
+### Переход feedforward / СТАРЫЙ способ: Setpoint Weight {#feedforward-transition--old-way-setpoint-weight}
 
 - _feedforward_ == Setpoint Weight
-- low is more smoother / sluggish
-- Raise FF if it feels to stiff / decrease cutoff
-- Add more sharp movement when stick is changing fast
-- otherwise it is more soft
-- 70 - 200 for example
+- низкое — более плавно / вяло
+- повышайте FF, если кажется слишком жёстким / уменьшайте отсечку
+- добавляет более резкое движение, когда стик меняется быстро
+- в остальном — мягче
+- 70–200, например
 
-**Freestyle pilots love more smooth movements, so lower it.**
-**it could be very helpful on yaw axis**
+**Фристайл-пилоты любят более плавные движения, поэтому уменьшайте.**
+**это может быть очень полезно на оси рыскания**
 
-_0.15 means the center 15% of my stick travel are softer._
+_0.15 означает, что центральные 15% хода стика мягче._
 
-FeedForward provides 'dynamic stick boost' or 'dynamic stick responsiveness'. It pushes the quad quicker into turns when the sticks are moved quickly. With feedforward, the faster the sticks are moved, the bigger the push. And it doesn't wait for any error to develop, the response is instantaneous.
+FeedForward даёт «динамическое усиление стиков» или «динамическую отзывчивость стиков». Он быстрее вводит квад в повороты, когда стики двигаются быстро. С feedforward чем быстрее двигаются стики, тем сильнее толчок. И он не ждёт появления ошибки — отклик мгновенный.
 
-The feedforward effect is attenuated around center sticks by the transition parameter, so the quad can be made more damped (less twitchy) around center for freestyle type flying by setting transition to 0.5 or 0.1 as usual, but for racing and for direct responses it's best to leave transition at 0.
+Эффект feedforward ослабляется около центра стиков параметром перехода, поэтому квад можно сделать более демпфированным (менее дёрганым) около центра для фристайла, установив переход 0.5 или 0.1, как обычно, но для гонок и прямого отклика лучше оставлять переход на 0.
 
-Zero FeedForward allows D-term to dampen the quad all the time, even when the quad is instructed to turn quickly.
+Нулевой FeedForward позволяет D-составляющей демпфировать квад всё время, даже когда кваду приказано быстро поворачивать.
 
-**Too much FeedForward may make the quad too twitchy**, and may cause overshoot.
+**Слишком много FeedForward может сделать квад слишком дёрганым** и вызвать перерегулирование.
 
-**[D-gain]/26 x [setpoint] x 100 = FF gain**
+**[Усиление D]/26 x [setpoint] x 100 = усиление FF**
 
 ```
 
@@ -473,155 +473,155 @@ set dshot_idle_value = 250
 
 ```
 
-## ff_boost
+## ff_boost {#ff_boost}
 
-This is a fantastic new feature that markedly reduces delay in fast setpoint changes.
+Это отличная новая функция, которая заметно уменьшает задержку при быстрых изменениях уставки.
 
-Most motors take time to spin up / slow down. They need to be pushed harder at the very start of a move than in the middle. FF and P both ramp up slowly at the start of a move because initially our fingers move slowly and most pilots use Expo in their Rates setup. So until now, the motors haven't got that immediate push needed unless really high FF gains were used (250+). But with FF gains of that magnitude, overshoot is hard to control, especially because of SuperRate being applied at the end of the stick travel, really casing FF to boost the move right when we need the quad to start to slow down to not overshoot.
+Большинству моторов нужно время, чтобы раскрутиться / замедлиться. В самом начале манёвра их нужно толкать сильнее, чем в середине. FF и P в начале манёвра нарастают медленно, потому что сначала наши пальцы двигаются медленно, а большинство пилотов используют Expo в настройке Rates. Так что до сих пор моторы не получали нужного мгновенного толчка, если не использовать очень высокие усиления FF (250+). Но при таких усилениях FF трудно контролировать перерегулирование, особенно потому что SuperRate применяется в конце хода стика, из-за чего FF усиливает манёвр именно тогда, когда кваду нужно начать замедляться, чтобы не проскочить.
 
-'ff_boost' is a PID parameter that is proportional to the stick acceleration. Technically it is the second derivative of Setpoint.
+«ff_boost» — параметр PID, пропорциональный ускорению стика. Технически это вторая производная уставки.
 
-### Setpoint weight (is outdated > 4.x, new one: is FeedForward)
+### Setpoint weight (устарело > 4.x, новое: FeedForward) {#setpoint-weight-is-outdated--4x-new-one-is-feedforward}
 
-- setpoint is _degrees-per-second_ of rotational rate, as commanded by _stick position_
-- Measurement is _degrees-per-second_ of rotational rate as reported by the _gyro_
-- We are talking only about Acro/Rate Mode here, not autolevel
+- setpoint — это _градусы в секунду_ скорости вращения, заданные _положением стика_
+- Измерение — _градусы в секунду_ скорости вращения по данным _гироскопа_
+- Здесь речь только о режиме Acro/Rate, не об автоуровне
 
-* 0.5 is may too sluggish
+* 0.5 может быть слишком вяло
 * 2.0
 * D26/26 SW1 == FF 100
 
-* _HIGH_ -> more aggressive, each stick move is copied instantly - 255
-* _LOW_ -> more smushier / Smoother, good for freestyle - 0 (then you need more D)
+* _HIGH_ -> агрессивнее, каждое движение стика копируется мгновенно — 255
+* _LOW_ -> мягче / плавнее, хорошо для фристайла — 0 (тогда нужно больше D)
 
-### Setpoint (deprecated) / FeedForward-transition
+### Setpoint (устарело) / Переход FeedForward {#setpoint-deprecated--feedforward-transition}
 
-- Reduces the weight when the stick is returning to center
-- 0.15 = 15% of stick travel is smooth
+- Уменьшает вес при возврате стика в центр
+- 0.15 = 15% хода стика сглажены
 
-- When nose is raising/lowering when giving throttle punch raise AG.
-- Is a virtual `I` booster if changed.
+- Когда нос поднимается/опускается при даче газа, повышайте AG.
+- Это виртуальный усилитель `I`, если его изменить.
 
-## I-term rotation
+## Поворот I-составляющей (I-term rotation) {#i-term-rotation}
 
-Rotates the current I Term vector properly to other axes as the quad rotates when yawing continuously during rolls and when performing funnels and other tricks. Very appreciated by LOS acro pilots.
+Правильно поворачивает текущий вектор I-составляющей на другие оси при вращении квада во время непрерывного рыскания в роллах и при выполнении воронок и других трюков. Очень ценится LOS-acro пилотами.
 
-## I-term Relax
+## I-term Relax {#i-term-relax}
 
-Reduces I accumulation on fast stick movements. It markedly reduces I bounce-back after flips or rolls, and allows higher levels of I than before. **Typically I can be increased by 50% or more, which improves directional stability** while flying in turbulent air or when approaching gates at high speed.
+Уменьшает накопление I при быстрых движениях стиков. Он заметно уменьшает отскок I после флипов или роллов и позволяет использовать более высокие уровни I, чем раньше. **Обычно I можно увеличить на 50% или больше, что улучшает путевую устойчивость** при полёте в турбулентном воздухе или при подходе к воротам на высокой скорости.
 
-- _LOW_ -> more looser feeling (10) (even without feedforward)
-- _HIGH_ -> more stiff (especially for freestyle tracking moves)
-- **I-term relax on** = less bounce backs at the end of flips and rolls
-- you feel it on racing type settings
+- _LOW_ -> более свободное ощущение (10) (даже без feedforward)
+- _HIGH_ -> более жёстко (особенно для фристайл-манёвров с отслеживанием)
+- **I-term relax включён** = меньше отскоков в конце флипов и роллов
+- это чувствуется на гоночных настройках
 
-Freestyle:
+Фристайл:
 
-- Cutoff: 10
-- Type: Gyro
+- Отсечка: 10
+- Тип: Gyro
 
-Race:
+Гонки:
 
-- Cutoff: 20
-- Type: Setpoint
+- Отсечка: 20
+- Тип: Setpoint
 
-## Integrated Yaw
+## Integrated Yaw {#integrated-yaw}
 
-Integrated Yaw is a feature which corrects a fundamental issue with quad control: while the pitch and roll axis are controlled by the thrust differentials the props generate yaw is different. Integrated Yaw fixes this by integrating the output of the yaw pid before applying them to the mixer. This normalizes the way the pids work. You can now tune as any other axis. It requires use of absolute control since no I is needed with Integrated Yaw.
+Integrated Yaw — функция, исправляющая фундаментальную проблему управления квадом: тангаж и крен управляются разницей тяги, которую создают пропеллеры, а рыскание — иначе. Integrated Yaw исправляет это, интегрируя выход PID рыскания перед подачей в микшер. Это нормализует работу PID. Теперь ось можно настраивать как любую другую. Требуется использование absolute control, поскольку при Integrated Yaw I не нужна.
 
-## I-term relax Type
+## Тип I-term relax {#i-term-relax-type}
 
-Limits the accumulation of I Term when fast movements happen. This helps specially to reduce the bounceback at the end of rolls and other fast movements. You can choose the axes in which this is active, and if the fast movement is detected using the Gyro or the Setpoint (stick).
+Ограничивает накопление I-составляющей при быстрых движениях. Особенно помогает уменьшить отскок в конце роллов и других быстрых движений. Можно выбрать оси, на которых это активно, и определяется ли быстрое движение по гироскопу или по уставке (стику).
 
-- **Gyro** = more for Freestyle pilots (good at bouncebacks, bad in turns)
-  - uses a high-pass filter based on rate of change stick movements
+- **Gyro** = больше для фристайл-пилотов (хорошо с отскоками, плохо в поворотах)
+  - использует фильтр высоких частот на основе скорости изменения движений стика
   -
-- **Setpoint** = more better for racers and all around (bad in bouncebacks, better in turns) (but try for yourself)
-  - better landing after flips
+- **Setpoint** = больше подходит гонщикам и в целом (плохо с отскоками, лучше в поворотах) (но попробуйте сами)
+  - лучше выход из флипов
   -
 
-### I-term relax cutoff
+### Отсечка I-term relax {#i-term-relax-cutoff}
 
-- lower for looser stick-feel instead of high feedforward
-- it's not stiff anymore
-- 20 default, 15 - 10
+- ниже для более свободного ощущения стиков вместо высокого feedforward
+- он больше не жёсткий
+- 20 по умолчанию, 15–10
 
-## Antigravity
+## Antigravity {#antigravity}
 
-Fixes the problem when you move throttle stick rapidly, to tilt the quad up or down the nose.
+Исправляет проблему, когда при резком движении стика газа квад наклоняет нос вверх или вниз.
 `0 - 30`
 
-Anti Gravity boosts the I term when fast throttle changes are detected. Higher gain values provide stability and better attitude hold when you pump the throttle.
+Anti Gravity повышает I-составляющую при обнаружении быстрых изменений газа. Более высокие значения усиления дают стабильность и лучшее удержание ориентации при работе газом.
 
 - Throttle Mid 0.5
 - Throttle expo 0
 
-## TPA (Throttle PID Attenuation)
+## TPA (Throttle PID Attenuation) {#tpa-throttle-pid-attenuation}
 
-TPA is a setting to reduce the effectiveness of PD gains as throttle increases(only D-term by default).
+TPA — настройка, снижающая эффективность усилений PD с ростом газа (по умолчанию только D-составляющей).
 
-TPA basically allows an aggressively tuned multi-rotor (one that feels very locked in) to reduce its PID gains when throttle is applied beyond the TPA threshold/breakpoint in order to eliminate fast oscillations
+TPA позволяет агрессивно настроенному мультиротору (который ощущается очень «зажатым») снижать усиления PID при газе выше порога TPA, чтобы убрать быстрые колебания
 
-- tpa_mode: PD/D (Only acts on D-term by default)
-- tpa_rate: TPA 0.6 means 60% PIDs decrease on full throttle
-- tpa_breakpoint: TPA breakpoint 1250(25%) - throttle value at which TPA starts to work
+- tpa_mode: PD/D (по умолчанию действует только на D-составляющую)
+- tpa_rate: TPA 0.6 означает снижение PID на 60% при полном газе
+- tpa_breakpoint: порог TPA 1250 (25%) — значение газа, при котором TPA начинает работать
 
 ![TPA](https://user-images.githubusercontent.com/15355893/165534786-978e3129-04e6-4943-9be0-bcc79ed3d622.png)
 
-Better propwash (before move D gain up, move TPA up)
+Лучше propwash (прежде чем поднимать усиление D, поднимите TPA)
 
-# Throttle Limit
+# Ограничение газа {#throttle-limit}
 
-never get up to 100% Throttle
+никогда не доходит до 100% газа
 
 - scale / clip
-- throttle limit (percentage)
+- ограничение газа (процент)
 
-# Radio Frequencies and Systems
+# Радиочастоты и системы {#radio-frequencies-and-systems}
 
-- Taranis 2,4Ghz (factory standard)
-- Crossfire 900MHz (longer range / more expensive)
+- Taranis 2,4 ГГц (заводской стандарт)
+- Crossfire 900 МГц (больше дальность / дороже)
 
-# Analysis Tools
+# Инструменты анализа {#analysis-tools}
 
 - Blackbox Explorer
 - PID Toolbox
 - Plasmatree
 - blackbox-tools
 
-## BLACKBOX EXPLORER
+## BLACKBOX EXPLORER {#blackbox-explorer}
 
-Use UAV-Tech's JSON File to have the most important views available
+Используйте JSON-файл UAV-Tech, чтобы иметь самые важные представления
 https://drive.google.com/drive/folders/1hWgcADCI3Aa4XLUiGsGQbPHxdkE94taP
 
-1. Holistic Flight performance
-2. PID Operations
-3. Prop wash eval. \*
+1. Общая оценка полёта
+2. Работа PID
+3. Оценка propwash. \*
 
-- How gyro is following setpoint
+- Насколько гироскоп следует за уставкой
 
 4. SAND BOX
-5. Smoothing
+5. Сглаживание
 6. SAND BOX
-7. Yaw evaluation
+7. Оценка рыскания
 
-- bounce backs
+- отскоки
 
-8. Pitch evaluation
+8. Оценка тангажа
 
-- bounce backs
+- отскоки
 
-9. Roll evaluation
+9. Оценка крена
 
-- bounce backs
+- отскоки
 
-0. Noise analysis
+0. Анализ шума
 
-- noise trails
+- шумовые следы
 
-# Debug Mode (to Log Filter on Logger)
+# Режим отладки (для логирования фильтра в логгере) {#debug-mode-to-log-filter-on-logger}
 
-Mostly `set debug_mode = GYRO_SCALED` could be used.
+В основном можно использовать `set debug_mode = GYRO_SCALED`.
 
 - get debug
 - set gyro_filter_debug_axis = ROLL
@@ -635,95 +635,95 @@ Mostly `set debug_mode = GYRO_SCALED` could be used.
 - `set debug_mode=gyro`
 - `set debug_mode=dfilter`
 
-- If PID-error is Zero, you have a perfectly tuned quad (also if in windy condition)
-- D-term should be soft (not noisy), otherwise you cant handle Propwash
+- Если PID-error равен нулю, у вас идеально настроенный квад (в том числе в ветреную погоду)
+- D-составляющая должна быть мягкой (не шумной), иначе не справиться с propwash
 
-### I-term
+### I-составляющая {#i-term}
 
-- below zero your quad is more heavy to the right
-- above zero your quad is more heavy to the left
-- could also occur on windy days (force from outside)
-- is your gyro multiplied by a gain
+- ниже нуля ваш квад тяжелее вправо
+- выше нуля ваш квад тяжелее влево
+- также может возникать в ветреные дни (внешняя сила)
+- ваш гироскоп умножается на усиление
 
-### PID error
+### Ошибка PID {#pid-error}
 
-- is the offset of your setpoint and gyro
-- the "perfect tuned quad" always has zero PID error
-- gyro should exactly track setpoint
-- biggest errors occur if you start a sharp pitch or roll
-- propwash also generates PID error
-- drives the PID
+- это разница между уставкой и гироскопом
+- у «идеально настроенного квада» ошибка PID всегда нулевая
+- гироскоп должен точно следовать уставке
+- наибольшие ошибки возникают при резком начале тангажа или крена
+- propwash также создаёт ошибку PID
+- она управляет PID
 
-### PID SUM
+### Сумма PID {#pid-sum}
 
-- is the Setpoint minus Gyro
+- это уставка минус гироскоп
 
-# Tuning Tricks
+# Приёмы настройки {#tuning-tricks}
 
-TL;TR from https://oscarliang.com/quadcopter-pid-explained-tuning/
+TL;TR с https://oscarliang.com/quadcopter-pid-explained-tuning/
 
-Tune one axis at a time: first roll, then pitch, and finally yaw
-Every time you change a value, you should ask yourself: “is it getting better or worse?” Try to find the peak where the quad has the best flight characteristics before performance starts to degrade again.
+Настраивайте по одной оси за раз: сначала крен, затем тангаж и наконец рыскание
+Каждый раз, меняя значение, спрашивайте себя: «становится лучше или хуже?» Старайтесь найти пик, где квад имеет лучшие характеристики полёта, прежде чем поведение снова начнёт ухудшаться.
 
-When P-gain is too low: slow oscillation.
-When P-gain is too high: very fast oscillations.
+Когда усиление P слишком мало: медленные колебания.
+Когда усиление P слишком велико: очень быстрые колебания.
 
-Fine tune it until you get to a point where the quad feels very responsive and nimble, making sure there is no excessive amount of vibration. Also listen to your motors, twitching motors are a sign of excess P gain which might not be visible in the camera.
+Настраивайте тонко, пока не дойдёте до точки, где квад ощущается очень отзывчивым и вёртким, следя за тем, чтобы не было избыточной вибрации. Также слушайте моторы: подёргивающиеся моторы — признак избыточного усиления P, который может быть не виден в камере.
 
-If your quad flies fine in low to mid throttle, but only gets oscillations with high throttle, then increasing TPA will help.
+Если квад нормально летает на малом и среднем газе, но колебания появляются только на высоком, поможет увеличение TPA.
 
-Do a punch out and see if there is any fast oscillations, if so, increase TPA. Good TPA will give you a relatively smooth punch out. I personally wouldn’t use TPA higher than 0.4, otherwise your quad might feel “loose” at high throttle.
+Сделайте резкую дачу газа и посмотрите, нет ли быстрых колебаний; если есть, увеличьте TPA. Хороший TPA даст относительно плавную дачу газа. Лично я не стал бы использовать TPA выше 0.4, иначе квад может казаться «расхлябанным» на высоком газе.
 
-When you do aggressive maneuvers like flips and rolls, and your quad overshoots at the end of the move then bounce back, increase D for the affected axis.
+Когда вы делаете агрессивные манёвры вроде флипов и роллов и квад проскакивает в конце манёвра, а затем отскакивает, увеличьте D для затронутой оси.
 
-Increasing D-gain can also help reduce prop wash (oscillation when you descent).
+Увеличение усиления D также может помочь уменьшить propwash (колебания при снижении).
 
-Be careful because excessive D-gain can introduce oscillations to your quad, and also make motors run hot, so use just enough to minimize propwash. Another sign of too much D-term is fast oscillations at the end of a roll or flip.
+Будьте осторожны: чрезмерное усиление D может внести колебания в квад и привести к нагреву моторов, поэтому используйте ровно столько, сколько нужно для минимизации propwash. Ещё один признак слишком большой D-составляющей — быстрые колебания в конце ролла или флипа.
 
-Note that to eliminate bounces at the end of a flip or roll, you can also use Setpoint Transition which we will talk about next.
+Учтите, что для устранения отскоков в конце флипа или ролла можно также использовать Setpoint Transition, о котором речь пойдёт далее.
 
-Bank your quad to the left and right to see if it’s holding the angle well. Ideally it should just stay at the same attitude as you release the roll stick. If the quad can’t hold the angle then it’s an indication that I gain is probably too low.
+Наклоняйте квад влево и вправо, чтобы проверить, хорошо ли он держит угол. В идеале он должен просто оставаться в той же ориентации, когда вы отпускаете стик крена. Если квад не может удержать угол, это признак того, что усиление I, вероятно, слишком мало.
 
-Your quad can drift with the wind, so you might want to increase I a bit more on a windy day depending how bad it is.
+Ваш квад может сносить ветром, поэтому в ветреный день, в зависимости от силы ветра, возможно, стоит немного увеличить I.
 
-I recommend setting I-term just high enough to stay level, excessively high I gain can result in a stiff, robotic feeling, and even oscillations.
+Я рекомендую устанавливать I-составляющую ровно настолько высокой, чтобы держать горизонт; чрезмерно высокое усиление I может дать жёсткое, роботизированное ощущение и даже колебания.
 
-**Setpoint** is the commanded Roll rate.
-**Gyro** is tracking Setpoint as good as possible (windy days...)
+**Setpoint** — это заданная скорость крена.
+**Гироскоп** отслеживает Setpoint настолько хорошо, насколько возможно (ветреные дни...)
 
-## Tiny PID process explained
+## Как устроен процесс PID (кратко) {#tiny-pid-process-explained}
 
-D-term always works against P-term:
+D-составляющая всегда работает против P-составляющей:
 
-- If P raises, D goes high
-- If P goes low, D goes high again
+- Если P растёт, D возрастает
+- Если P падает, D снова возрастает
 
-## PID Toolbox
+## PID Toolbox {#pid-toolbox}
 
 https://github.com/bw1129/PIDtoolbox/wiki/PIDtoolbox-user-guide
 
 PID-error = Setpoint - Gyro
 
-## Pins / Resource
+## Пины / ресурсы {#pins--resource}
 
 - `resource`
-- `resource show` `resource list (bf 3.x)` then it shows which Pins are used (Example: LedStrip, I2C)
-- `resource i2c_scl 1 none` unassign current I2C
-- `resource led_strip 1 none` unassign current LedStrip
-- `resource camera_control B06` Whatever your PIN ID you have
-- `resource list` check if your change is applied
+- `resource show` `resource list (bf 3.x)` затем показывает, какие пины используются (например: LedStrip, I2C)
+- `resource i2c_scl 1 none` освободить текущий I2C
+- `resource led_strip 1 none` освободить текущий LedStrip
+- `resource camera_control B06` ваш ID пина
+- `resource list` проверить, применилось ли изменение
 - `set camera_control_key_delay = 125`
 - `save`
 
-# List Difference to Default Settings
+# Список отличий от настроек по умолчанию {#list-difference-to-default-settings}
 
 `diff`
 
-# CameraControl
+# CameraControl {#cameracontrol}
 
-### Mamba F405 (FURYF4OSD)
+### Mamba F405 (FURYF4OSD) {#mamba-f405-furyf4osd}
 
-- 1kohm resistor
+- резистор 1 кОм
 - `resource LED_STRIP 1 NONE`
 - `resource CAMERA_CONTROL 1 A00`
 - `set camera_control_ref_voltage = 300`
@@ -731,9 +731,9 @@ PID-error = Setpoint - Gyro
 - `set camera_control_internal_resistance = 100`
 
 camera_control_button_resistance = 450,270,150,68,0
-->>> measured 450,270,150,68,0
+->>> измерено 450,270,150,68,0
 
-# Crossfire
+# Crossfire {#crossfire}
 
 CF Nano RX:
 
@@ -741,79 +741,79 @@ CF Nano RX:
 - Ch2 - TX
 - Ch4 - LQ (for RSSI)
 
-# SmartAudio
+# SmartAudio {#smartaudio}
 
-SmartAudio uses a UART
+SmartAudio использует UART
 
 SBUS - RX
 Smart Port - TX
 
-## Protocols
+## Протоколы {#protocols}
 
-# Radio Setup
+# Настройка аппаратуры {#radio-setup}
 
-**1RSS** - Antenna 1 Signal Strength Uplink - received signal strength antenna 1 (RSSI)
+**1RSS** — сила сигнала антенны 1 на восходящей линии — уровень принятого сигнала антенной 1 (RSSI)
 
-**2RSS** - Antenna 2 Signal Strength Uplink - received signal strength antenna 2 (RSSI)
+**2RSS** — сила сигнала антенны 2 на восходящей линии — уровень принятого сигнала антенной 2 (RSSI)
 
-**TRSS** - TX Radio Signal Strength (downlink signal strength)
+**TRSS** — сила сигнала радиоаппаратуры (уровень сигнала нисходящей линии)
 
-**RQly** - Uplink - link quality (valid packets) (receiver link quality)
+**RQly** — восходящая линия — качество связи (действительные пакеты) (качество связи приёмника)
 
-**RSNR** - Uplink - signal-to-noise ratio - RX Uplink SNR - Uplink - signal-to-noise ratio
+**RSNR** — восходящая линия — отношение сигнал/шум — SNR восходящей линии RX — восходящая линия — отношение сигнал/шум
 
-**TQly** - Downlink - link quality (transmitter link quality)
+**TQly** — нисходящая линия — качество связи (качество связи передатчика)
 
-**TPWR** - TX Power (transmit power)
+**TPWR** — мощность TX (мощность передачи)
 
-**TSNR** - TX Downlink SNR - Downlink - signal-to-noise ratio
+**TSNR** — SNR нисходящей линии TX — нисходящая линия — отношение сигнал/шум
 
-**FM** - Flight mode
+**FM** — режим полёта
 
-**RFMD** - Update rate 0 = 4Hz; 1 = 50Hz; 2 = 150Hz
+**RFMD** — частота обновления 0 = 4 Гц; 1 = 50 Гц; 2 = 150 Гц
 
-**GPS** - GPS Coordinates
+**GPS** — координаты GPS
 
-**GSpd** - GPS Speed
+**GSpd** — скорость GPS
 
-**Hdg** - GPS Heading
+**Hdg** — курс GPS
 
-**Alt** - GPS Altitude
+**Alt** — высота GPS
 
-**Sats** - Number of satellites
+**Sats** — количество спутников
 
-**Ptch** - Pitch angle of MFD
+**Ptch** — угол тангажа MFD
 
-**Roll** - Roll angle of MFD
+**Roll** — угол крена MFD
 
-**Yaw** - Yaw angle of MFD (relative to north?)
+**Yaw** — угол рыскания MFD (относительно севера?)
 
-**RXBt** - Receiver battery voltage
+**RXBt** — напряжение батареи приёмника
 
-**Curr** - Current (0.00 A)
+**Curr** — ток (0.00 A)
 
-**Capa** - Capacity (0 mAh) (battery capacity)
+**Capa** — ёмкость (0 mAh) (ёмкость батареи)
 
-**VFAS** - Voltage of flight controller
+**VFAS** — напряжение контроллера
 
-# BLHeli Settings
+# Настройки BLHeli {#blheli-settings}
 
-Basically, this is it!
+В общем, вот и всё!
 
-- _PWM Frequency: 48KHz for freestyle_; Default (or higher) for racing
-- _Motor Timing: 22 or Auto for freestyle_; 25 (or higher) for racing
-- ESC Protocol: DShot1200 or Multishot
+- _Частота PWM: 48 кГц для фристайла_; по умолчанию (или выше) для гонок
+- _Моторный тайминг: 22 или Auto для фристайла_; 25 (или выше) для гонок
+- Протокол ESC: DShot1200 или Multishot
 
-# Motors
+# Моторы {#motors}
 
-2200KV == 2200 rpm per Volt
-KV == *V*elocity *C*onstant (K in science)
+2200KV == 2200 об/мин на вольт
+KV == *V*elocity *C*onstant (K в физике)
 
-## Remap Motors
+## Переназначение моторов {#remap-motors}
 
-type `resource`
+введите `resource`
 
-Example: Lets say 1 and 4 are wrong
+Пример: допустим, 1 и 4 назначены неверно
 
 ```text
 resource MOTOR 1 B01
@@ -822,8 +822,8 @@ resource MOTOR 3 A03
 resource MOTOR 4 B00
 ```
 
-then unset 1 and 4
-and remap them by:
+затем снимите назначение с 1 и 4
+и переназначьте их так:
 
 ```text
 resource MOTOR 1 none
@@ -833,21 +833,11 @@ resource MOTOR 4 B01
 save
 ```
 
-Done
+Готово
 
-## Super Mario as startup sound
+## Super Mario как звук запуска {#super-mario-as-startup-sound}
 
-### Motor 1
-
-```text
-Set Music On
-Set Gen. Length 5
-Set Gen. Interval 0
-Paste these notes:
-C6 8 G5 8 C6 8 E6 8 G6 8 C7 8 G6 8 G#5 8 C6 8 D#6 8 G#6 8 D#6 8 G#6 8 C7 8 D#7 8 G#7 8 D#7 8 D6 8 F6 8 A#6 8 F6 8 A#6 8 D7 8 F7 8 D7 8 F7 8 A#7 8 F7 8
-```
-
-### Motor 2
+### Мотор 1 {#motor-1}
 
 ```text
 Set Music On
@@ -857,7 +847,7 @@ Paste these notes:
 C6 8 G5 8 C6 8 E6 8 G6 8 C7 8 G6 8 G#5 8 C6 8 D#6 8 G#6 8 D#6 8 G#6 8 C7 8 D#7 8 G#7 8 D#7 8 D6 8 F6 8 A#6 8 F6 8 A#6 8 D7 8 F7 8 D7 8 F7 8 A#7 8 F7 8
 ```
 
-### Motor 3
+### Мотор 2 {#motor-2}
 
 ```text
 Set Music On
@@ -867,7 +857,7 @@ Paste these notes:
 C6 8 G5 8 C6 8 E6 8 G6 8 C7 8 G6 8 G#5 8 C6 8 D#6 8 G#6 8 D#6 8 G#6 8 C7 8 D#7 8 G#7 8 D#7 8 D6 8 F6 8 A#6 8 F6 8 A#6 8 D7 8 F7 8 D7 8 F7 8 A#7 8 F7 8
 ```
 
-### Motor 4
+### Мотор 3 {#motor-3}
 
 ```text
 Set Music On
@@ -877,41 +867,51 @@ Paste these notes:
 C6 8 G5 8 C6 8 E6 8 G6 8 C7 8 G6 8 G#5 8 C6 8 D#6 8 G#6 8 D#6 8 G#6 8 C7 8 D#7 8 G#7 8 D#7 8 D6 8 F6 8 A#6 8 F6 8 A#6 8 D7 8 F7 8 D7 8 F7 8 A#7 8 F7 8
 ```
 
-# BiDirectional DShot
+### Мотор 4 {#motor-4}
 
-Update BLHeli && Upgrade to latest Firmware
-Count your Magnets on motors and type that in the Betaflight App
-Set Dshot 300/600
-go to Motors tab, connect your Battery and look that error rate (percentage) MUST be 0% (100% if Batt not connected)
-OG to Filter settings and Switch on Gyro RPM Filter
-Harmonics 1 (most cases) (BUT YOU SHOULD SET IT TO 3 )
+```text
+Set Music On
+Set Gen. Length 5
+Set Gen. Interval 0
+Paste these notes:
+C6 8 G5 8 C6 8 E6 8 G6 8 C7 8 G6 8 G#5 8 C6 8 D#6 8 G#6 8 D#6 8 G#6 8 C7 8 D#7 8 G#7 8 D#7 8 D6 8 F6 8 A#6 8 F6 8 A#6 8 D7 8 F7 8 D7 8 F7 8 A#7 8 F7 8
+```
 
-you can now use dynamic notch to watch something else (noise) than the motors (loose cables, screws,...)
-Set Dyn filter range to "low"
-Q to 200
+# BiDirectional DShot {#bidirectional-dshot}
 
-Make a slight test flight, if motors cool or slightly warm you can reduce filter by move "Gyro Filter Multiplier" and "D term Filter multiplier" to the right (less filtering)
-Do not use very new props (to prevent too less filtering)
+Обновите BLHeli && обновите прошивку до последней
+Посчитайте магниты на моторах и введите это число в Betaflight App
+Установите Dshot 300/600
+перейдите на вкладку Motors, подключите батарею и убедитесь, что частота ошибок (процент) ДОЛЖНА быть 0% (100%, если батарея не подключена)
+Перейдите в настройки фильтров и включите Gyro RPM Filter
+Harmonics 1 (в большинстве случаев) (НО СТОИТ УСТАНОВИТЬ 3)
 
-##### you can use this too
+теперь можно использовать динамический notch, чтобы следить за чем-то другим (шумом), а не за моторами (незакреплённые кабели, винты, ...)
+Установите диапазон Dyn filter в «low»
+Q на 200
 
-remove other filers (only Version == 4.0)
+Сделайте небольшой тестовый полёт: если моторы холодные или слегка тёплые, можно уменьшить фильтрацию, сдвинув «Gyro Filter Multiplier» и «D term Filter multiplier» вправо (меньше фильтрации)
+Не используйте совсем новые пропеллеры (чтобы не получить слишком мало фильтрации)
+
+##### это тоже можно использовать {#you-can-use-this-too}
+
+уберите другие фильтры (только Version == 4.0)
 d-term lp 1 dyn min cutoff 60
 d-term lp 1 dyn max cutoff 175
 
-# VTX
+# VTX {#vtx}
 
-Just based on my past experience in VTX testing, lower frequency channels usually have higher output power. For example, on Raceband, R1 usually has higher output power than R8.
+Судя по моему опыту тестирования VTX, каналы с меньшей частотой обычно имеют более высокую выходную мощность. Например, на Raceband R1 обычно имеет более высокую выходную мощность, чем R8.
 
-Another thing to take into account is the tuning of your transmitter antenna and receiver antenna. Assuming they are both tuned to 5800MHz, then the performance is going to be better on channel F4 (Fatshark 4) or R5 (Raceband). If they are tuned to 5700MHz, then the best channels would be E1 or R2.
+Ещё один момент — настройка антенн передатчика и приёмника. Если обе настроены на 5800 МГц, то производительность будет лучше на канале F4 (Fatshark 4) или R5 (Raceband). Если они настроены на 5700 МГц, лучшими каналами будут E1 или R2.
 
-# VTX TABLES
+# ТАБЛИЦЫ VTX {#vtx-tables}
 
-See [VTX Tables](/docs/wiki/guides/current/VTX#vtx-tables).
+См. [Таблицы VTX](/docs/wiki/guides/current/VTX#vtx-tables).
 
-### TBS UNIFY PRO 5G8 HV
+### TBS UNIFY PRO 5G8 HV {#tbs-unify-pro-5g8-hv}
 
-### vtx
+### vtx {#vtx-1}
 
 ```text
 vtxtable bands 5
@@ -926,7 +926,7 @@ vtxtable powervalues 0 1 2 3
 vtxtable powerlabels 25 200 500 800
 ```
 
-### master
+### master {#master}
 
 ```text
 set vtx_power = 3
@@ -935,62 +935,62 @@ set vtx_channel = 3
 set vtx_freq = 5665
 ```
 
-# Personal PID Tunes
+# Личные настройки PID {#personal-pid-tunes}
 
-#### Trashcan
+#### Trashcan {#trashcan}
 
-- `set dshot_idle_value = 250` (instead of 450, was too floaty)
+- `set dshot_idle_value = 250` (вместо 450, было слишком «плавучим»)
 - `set throttle_limit_type = SCALE`
-- `set throttle_limit_percent = 80` // or 70 or 50
+- `set throttle_limit_percent = 80` // или 70 или 50
 
-##### Throttle
+##### Газ {#throttle}
 
 `set thr_mid = 0`
 `set thr_expo = 25`
 
-# Cinewhoop
+# Cinewhoop {#cinewhoop}
 
-## Motors
+## Моторы {#motors-1}
 
-3800 is fine.
-Sweet spot for these whoops is 1407 or 1507 and 3600/3800kv on 4s.
-2800-3100kv if going 6s.
+3800 — нормально.
+Оптимум для таких whoop — 1407 или 1507 и 3600/3800kv на 4s.
+2800–3100kv, если переходить на 6s.
 
-# Banggood Parcel / Shipping
+# Посылки Banggood / доставка {#banggood-parcel--shipping}
 
-_Priority Direct_ seems to get imported to Europe legally and then re-shipped from .nl. Very fast. It _bypasses any tax charges_ for parcels from outside EU.
+_Priority Direct_, похоже, легально ввозится в Европу, а затем переотправляется из .nl. Очень быстро. Он _обходит любые налоговые сборы_ для посылок из-за пределов ЕС.
 
-_European Direct_ is the same as Priority Direct, it ships with a parcel company instead of regular mail, I have personally had some trouble getting these packages.
+_European Direct_ — то же, что Priority Direct, но отправляет через курьерскую компанию вместо обычной почты; лично у меня были проблемы с получением таких посылок.
 
-_Default Shipping_ everything that's non taxable (shipments \<E21 over here) and I can wait for, I do with the default free shipping.
-_Air Parcel Register_ Chinese airmail, will not always taxed.
+_Default Shipping_ — всё, что не облагается налогом (посылки \<E21 у нас), и чего я могу подождать, отправляю бесплатной доставкой по умолчанию.
+_Air Parcel Register_ — китайская авиапочта, не всегда облагается налогом.
 
-_EMS_ will get taxed but the service charge for the tax handling should be included in the shipping price.
+_EMS_ — облагается налогом, но стоимость услуги по обработке налога должна входить в цену доставки.
 
-_Expedited Shipping_ parcel service that charges a fairly high service charge for customs and tax handling.
+_Expedited Shipping_ — курьерская служба, взимающая довольно высокую плату за таможенное оформление и обработку налогов.
 
-# BF 4.2
+# BF 4.2 {#bf-42}
 
-set ff_interpolate_sp = AVERAGED_3 for Freestyle
+set ff_interpolate_sp = AVERAGED_3 для фристайла
 
-# In a Nutshell
+# В двух словах {#in-a-nutshell}
 
-1 - Bounce back on rolls or flip. If the quad overshoot and then bounce back, Increases D for the affect axis.
+1 — Отскок на роллах или флипе. Если квад проскакивает и затем отскакивает, увеличьте D для затронутой оси.
 
-2 - If you are pitched and going forward and the angle of your pitch changes, Increase I on pitch. If the angle of the tilt is not holding, then increase I for roll.
+2 — Если вы в тангаже и летите вперёд, а угол тангажа меняется, увеличьте I на тангаже. Если угол наклона не держится, увеличьте I для крена.
 
-3 - Slow oscillations is too low P term
+3 — Медленные колебания — слишком малая P-составляющая
 
-4 - Punch throttle and cut. If there is movement then add anti-gravity gain.
+4 — Дайте газ и сбросьте. Если есть движение, добавьте усиление anti-gravity.
 
-5 - If nose wanders without increase in throttle then increase I gain. Similar to #2
+5 — Если нос уходит без увеличения газа, увеличьте усиление I. Аналогично п. 2.
 
-6 - If nose wanders with throttle then increase anti-gravity gain
+6 — Если нос уходит вместе с газом, увеличьте усиление anti-gravity.
 
-7 - Propwash on hard turn. Increase D or Lower P. You will have to try it with both pitch and roll
+7 — Propwash при резком повороте. Увеличьте D или уменьшите P. Придётся попробовать и с тангажом, и с креном.
 
-8 - Sliding out in turn. Increase Yaw I gain
+8 — Снос наружу в повороте. Увеличьте усиление I по рысканию.
 
-9 - Oscillations with high throttle only. Increase TPA
+9 — Колебания только на высоком газе. Увеличьте TPA.
 
-10 - If you want a more robotic feel to your quad, Increase I for pitch and roll.
+10 — Если хотите более роботизированное ощущение квада, увеличьте I для тангажа и крена.

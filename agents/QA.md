@@ -55,3 +55,4 @@ for (const f of execSync("git diff --name-only -- docs blog",{encoding:"utf8"}).
 | 2026-11-17 | `guides/current` (батч 9)      | OK     | OK    | 4 файла: приёмники, микшер, VTX, режимы отладки                                                                                       |
 | 2026-11-17 | `guides/current` (батч 10)     | OK     | OK    | 12 файлов 67–91 строка: PSD, дисплей, телеметрия ESC, Launch Control, IRC Tramp, serial passthrough, армирование, MSP, SPI RX, FF 2.0 |
 | 2026-11-18 | `guides/current` (батч 11)     | OK     | OK    | 3 крупных файла: Serial, GPS-Rescue, Magnetometer; 1 предупреждение — индентированный код `serialpassthrough`                         |
+| 2026-11-18 | `guides/current` (батч 12)     | OK     | OK    | `LED-Strip-Functionality`, `PID-Tuning-Guide`; 140 якорей, предупреждений нет                                                         |

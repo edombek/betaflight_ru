@@ -1,32 +1,32 @@
-# LED Strip
+# Светодиодная лента {#led-strip}
 
-Betaflight supports the use of addressable LED strips. Addressable LED strips allow each LED in the strip to be programmed with a unique and independent color. This is far more advanced than the normal RGB strips which require that all the LEDs in the strip show the same color.
+Betaflight поддерживает адресные светодиодные ленты. В адресной ленте каждый светодиод можно запрограммировать на свой независимый цвет. Это гораздо гибче обычных RGB-лент, где все светодиоды светятся одним цветом.
 
-## Basics
+## Основы {#basics}
 
-IMPORTANT: The Flight Controller must be flashed with the `LED strip` option enabled!
+ВАЖНО: прошивка контроллера должна быть собрана с включённой опцией `LED strip`!
 
-Every programmable LED strip has a digital control input marked `D in` at one end, and a digital control output marked `D out` at the other.
-The `DIN` of the first strip should be connected to the LED pad on the FC. One strip can be connected to another, in series, if the `DOUT` of the first is connected to the `DIN` of the next.
+У каждой программируемой светодиодной ленты на одном конце есть цифровой вход управления с маркировкой `D in`, а на другом — цифровой выход `D out`.
+`DIN` первой ленты подключается к светодиодному пину (LED pad) на FC. Одну ленту можно соединить с другой последовательно: для этого `DOUT` первой подключают к `DIN` следующей.
 
-Each LED in a strip gets an ID number, from 0 to however many there are along the digital line, when they are powered up. Betaflight commands each LED individually, by number.
+При включении питания каждый светодиод ленты получает номер от 0 до последнего в цепочке. Betaflight управляет каждым светодиодом отдельно, по номеру.
 
-Strips can be connected in parallel, sharing a common `D in` connection, but then each LED in each strip will do the same thing.
+Ленты можно подключать параллельно, с общим входом `D in`, но тогда каждый светодиод каждой ленты будет делать одно и то же.
 
-NOTE: Betaflight disables all LEDs on a strip by default, to conserve CPU usage.
+ПРИМЕЧАНИЕ: по умолчанию Betaflight отключает все светодиоды ленты, чтобы экономить ресурсы CPU.
 
-Unless you first tell Betaflight how many LEDs you have on your strip, nothing will happen.
+Пока вы не сообщите Betaflight, сколько светодиодов в вашей ленте, ничего не произойдёт.
 
-That's why the first thing to do is to go to the `LED Strip` Tab in Betaflight's Configurator, and:
+Поэтому первым делом нужно открыть вкладку `LED Strip` в Betaflight Configurator и:
 
-1. Select `Wire Ordering Mode`
-   Now Betaflight knows you have 4 LEDs in your strip, and that they display solid red when the `STATUS`, or default, LED strip profile is active.
+1. Выбрать `Wire Ordering Mode`
+   Теперь Betaflight знает, что в ленте 4 светодиода и что они светятся красным, когда активен профиль `STATUS` (профиль по умолчанию).
 
-If you were to now choose the Beacon Profile, or the Race Profile (see below), their commands will be sent to the first four LEDs on your strip, because they are now active.
-Note: To get back to the starting point, click the `clear All Wiring` and `Clear All` buttons, and save.
-Sometimes the wiring order you select doesn't get remembered. The key thing is to 'wire up' each LED and assign at least a basic colour function to it.
+Если теперь выбрать профиль Beacon или Race (см. ниже), их команды будут отправлены первым четырём светодиодам ленты, потому что они теперь активны.
+Примечание: чтобы вернуться к исходному состоянию, нажмите кнопки `clear All Wiring` и `Clear All` и сохраните.
+Иногда выбранный порядок подключения не запоминается. Главное — «прописать» каждый светодиод и назначить ему хотя бы базовую функцию цвета.
 
-Pasting this snippet into the CLI should reliably set LEDs 0, 1, 2 and 3 to red:
+Вставка этого фрагмента в CLI надёжно установит светодиоды 0, 1, 2 и 3 в красный:
 
 ```text
 led 0 0,0::C:2
@@ -35,236 +35,236 @@ led 2 2,0::C:2
 led 3 3,0::C:2
 ```
 
-## Supported hardware
+## Поддерживаемое оборудование {#supported-hardware}
 
-Only strips of 32 WS2811/WS2812 LEDs are supported currently. If the strip is longer than 32 LEDs it does not matter, but only the first 32 are used.
+Сейчас поддерживаются только ленты из 32 светодиодов WS2811/WS2812. Если лента длиннее 32 светодиодов, это не важно, но используются только первые 32.
 
-WS2812 LEDs require an 800khz signal and precise timings and thus requires the use of a dedicated hardware timer.
+Светодиоды WS2812 требуют сигнала 800 кГц и точных таймингов, поэтому нужен выделенный аппаратный таймер.
 
-Note: Not all WS2812 ICs use the same timings, some batches use different timings.
+Примечание: не все микросхемы WS2812 используют одинаковые тайминги, в некоторых партиях они отличаются.
 
-It could be possible to be able to specify the timings required via CLI if users request it.
+При необходимости можно добавить возможность задавать нужные тайминги через CLI, если пользователи об этом попросят.
 
-### Tested Hardware
+### Проверенное оборудование {#tested-hardware}
 
-- [Adafruit NeoPixel Jewel 7](https://www.adafruit.com/products/2226) (preliminary testing)
-  - Measured current consumption in all white mode ~ 350 mA.
-  - Fits well under motors on mini 250 quads.
-- [Adafruit NeoPixel Stick](https://www.adafruit.com/products/1426) (works well)
-  - Measured current consumption in all white mode ~ 350 mA.
-- [Aliexpress SK6812 RGBWW strip](https://www.aliexpress.com/wholesale?SearchText=rgbw+sk6812) (works well)
-  - Alternative [Adafruit NeoPixel Stick RGBW](https://www.adafruit.com/product/2869)
+- [Adafruit NeoPixel Jewel 7](https://www.adafruit.com/products/2226) (предварительное тестирование)
+  - Измеренное потребление тока в режиме «все белые» ~ 350 мА.
+  - Хорошо помещается под моторами на мини-квадрокоптерах 250 мм.
+- [Adafruit NeoPixel Stick](https://www.adafruit.com/products/1426) (работает хорошо)
+  - Измеренное потребление тока в режиме «все белые» ~ 350 мА.
+- [лента Aliexpress SK6812 RGBWW](https://www.aliexpress.com/wholesale?SearchText=rgbw+sk6812) (работает хорошо)
+  - Альтернатива — [Adafruit NeoPixel Stick RGBW](https://www.adafruit.com/product/2869)
 
-### WS2811 vs WS2812
+### WS2811 и WS2812 {#ws2811-vs-ws2812}
 
-The [WS2811](https://cdn-shop.adafruit.com/datasheets/WS2811.pdf) is a LED driver IC which is connected to an RGB LED. It accepts data in the form of 8 bits each of Red-Green-Blue.
+[WS2811](https://cdn-shop.adafruit.com/datasheets/WS2811.pdf) — микросхема драйвера светодиода, подключённая к RGB-светодиоду. Она принимает данные в виде 8 бит на каждый канал Red-Green-Blue.
 
-The [WS2812](https://cdn-shop.adafruit.com/datasheets/WS2812.pdf) is integrated into the package of a 50:50 LED rather than as a separate device. It accepts data in the form of 8 bits each of Green-Red-Blue.
+[WS2812](https://cdn-shop.adafruit.com/datasheets/WS2812.pdf) встроена в корпус светодиода 50:50, а не выполнена отдельным устройством. Она принимает данные в виде 8 бит на каждый канал Green-Red-Blue.
 
-With the [SK6812](https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf) also GRBW variants are supported, which have a fourth (white) channel and such provide a much cleaner white color.
+С [SK6812](https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf) также поддерживаются варианты GRBW с четвёртым (белым) каналом, что даёт гораздо более чистый белый цвет.
 
-It is thus possible, depending on the LED board/strip being used that either Red-Green-Blue or Green-Red-Blue encoding may be required. This may be controlled by setting the following.
+Поэтому в зависимости от используемой платы или ленты может потребоваться кодировка Red-Green-Blue или Green-Red-Blue. Это управляется следующей настройкой.
 
 ```text
 set ledstrip_grb_rgb = RGB
 ```
 
-or
+или
 
 ```text
 set ledstrip_grb_rgb = GRB
 ```
 
-or
+или
 
 ```text
 set ledstrip_grb_rgb = GRBW
 ```
 
-Then confirm the required setting by simply setting an LED to be green. If it lights up red, you have the wrong setting.
-Afterwards check if the second LED also lights up red - if not, you might have 4-color SK6812 LEDs and would have to select GRBW.
+Затем проверьте нужную настройку, просто установив светодиод в зелёный. Если он загорится красным, настройка неверна.
+После этого проверьте, не загорается ли красным второй светодиод — если нет, у вас могут быть четырёхцветные светодиоды SK6812, и нужно выбрать GRBW.
 
-## Connections
+## Подключение {#connections}
 
-WS2812 LED strips generally require a single data line, 5V and GND.
+Ленты WS2812 обычно требуют одну линию данных, 5 В и GND.
 
-WS2812 LEDs on full brightness can consume quite a bit of current. It is recommended to verify the current draw and ensure your supply can cope with the load. On a multirotor that uses multiple BEC ESC's you can try use a different BEC to the one the FC uses. e.g. ESC1/BEC1 -> FC, ESC2/BEC2 -> LED strip. It's also possible to power one half of the strip from one BEC and the other half from another BEC. Just ensure that the GROUND is the same for all BEC outputs and LEDs.
+Светодиоды WS2812 на полной яркости могут потреблять довольно большой ток. Рекомендуется проверить потребление и убедиться, что источник питания справится с нагрузкой. На мультикоптере с несколькими BEC в ESC можно попробовать запитать ленту от другого BEC, не того, что питает FC, например: ESC1/BEC1 → FC, ESC2/BEC2 → светодиодная лента. Также можно запитать половину ленты от одного BEC, а другую половину — от другого. Только убедитесь, что GROUND общий для всех выходов BEC и светодиодов.
 
-| Target                | Pin  | LED Strip | Signal |
-| --------------------- | ---- | --------- | ------ |
-| Naze                  | RC5  | Data In   | PA6    |
-| CC3D                  | RCO5 | Data In   | PB4    |
-| ChebuzzF3/F3Discovery | PB8  | Data In   | PB8    |
-| Sparky                | PWM5 | Data In   | PA6    |
+| Таргет                | Пин  | Светодиодная лента | Сигнал |
+| --------------------- | ---- | ------------------ | ------ |
+| Naze                  | RC5  | Data In            | PA6    |
+| CC3D                  | RCO5 | Data In            | PB4    |
+| ChebuzzF3/F3Discovery | PB8  | Data In            | PB8    |
+| Sparky                | PWM5 | Data In            | PA6    |
 
-Since RC5 is also used for SoftSerial on the Naze it means that you cannot use SoftSerial and LED strips at the same time. Additionally, since RC5 is also used for Parallel PWM RC input on both the Naze, Chebuzz and STM32F3Discovery targets, LED strips can not be used at the same time at Parallel PWM.
+Поскольку RC5 на Naze также используется для SoftSerial, нельзя одновременно использовать SoftSerial и светодиодную ленту. Кроме того, поскольку RC5 также служит входом Parallel PWM RC на таргетах Naze, Chebuzz и STM32F3Discovery, светодиодные ленты нельзя использовать одновременно с Parallel PWM.
 
-If you have LEDs that are intermittent, flicker or show the wrong colors then drop the VIN to less than 4.7v, e.g. by using an inline diode on the VIN to the LED strip. The problem occurs because of the difference in voltage between the data signal and the power signal. The WS2811 LEDs require the data signal (DIN) to be between 0.3 × VIN (max) and 0.7 × VIN (min) to register valid logic low/high signals. The LED pin on the CPU will always be between 0v to ~3.3v, so the VIN should be 4.7v (3.3v / 0.7 = 4.71v). Some LEDs are more tolerant of this than others.
+Если светодиоды работают с перебоями, мерцают или показывают неправильные цвета, снизьте VIN до значения меньше 4,7 В, например с помощью последовательного диода на линии VIN к ленте. Проблема возникает из-за разницы напряжений между сигналом данных и питанием. Светодиодам WS2811 нужно, чтобы сигнал данных (DIN) находился в диапазоне от 0,3 × VIN (макс.) до 0,7 × VIN (мин.), чтобы логические низкий и высокий уровни распознавались. Пин LED на CPU всегда выдаёт от 0 В до ~3,3 В, поэтому VIN должен быть 4,7 В (3,3 В / 0,7 = 4,71 В). Некоторые светодиоды более терпимы к этому, чем другие.
 
-The datasheet can be found here: https://www.adafruit.com/datasheets/WS2812.pdf
+Даташит можно найти здесь: https://www.adafruit.com/datasheets/WS2812.pdf
 
-## Configuration
+## Настройка {#configuration}
 
-First, read the Basics above, and make sure your FC has been flashed with support for LED_STRIP.
-Then enable the LED strip feature, either by:
+Сначала прочитайте раздел «Основы» выше и убедитесь, что прошивка FC собрана с поддержкой LED_STRIP.
+Затем включите функцию светодиодной ленты одним из способов:
 
-checking LED Strip in the Configuration tab of Betaflight Configurator, or,
-by typing into the CLI:
+поставив галочку LED Strip на вкладке Configuration в Betaflight Configurator, или
+введя в CLI:
 
 ```text
 feature LED_STRIP
 ```
 
-If you try to enable LED_STRIP feature, but find that the feature keeps getting turned off again after a reboot, then check your config does not conflict with other features, as above.
+Если вы включаете функцию LED_STRIP, но после перезагрузки она снова отключается, проверьте, не конфликтует ли конфигурация с другими функциями, как описано выше.
 
-## Initial setup
+## Первоначальная настройка {#initial-setup}
 
-By default, all LEDs in the strip are 'disabled'. Before any of them will do anything, and before the RACE or BEACON profiles will work, Betaflight needs to know how many LEDs exist in your LED Strip
+По умолчанию все светодиоды ленты «отключены». Прежде чем хоть один из них начнёт что-то делать и прежде чем заработают профили RACE или BEACON, Betaflight должен знать, сколько светодиодов в ленте.
 
-## Betaflight LED strip Profiles
+## Профили светодиодной ленты Betaflight {#betaflight-led-strip-profiles}
 
-Betaflight provides three LED strip 'Profiles', or operating modes: STATUS, RACE and BEACON.
-Only one of these may be active at a time.
+Betaflight предоставляет три «профиля», или режима работы, светодиодной ленты: STATUS, RACE и BEACON.
+Одновременно может быть активен только один из них.
 
-### Selecting the Profile to use
+### Выбор профиля {#selecting-the-profile-to-use}
 
-The profile may be selected using the CLI, the OSD LED strip menu, or from an adjustment channel, i.e. switch on your radio. Note that the adjustment channel from your radio overrides all other LED strip profile selection options.
+Профиль можно выбрать через CLI, через меню светодиодной ленты в OSD или через канал регулировки, то есть переключателем на аппаратуре. Обратите внимание: канал регулировки с аппаратуры перекрывает все остальные способы выбора профиля.
 
-#### OPTION 1: Use the CLI to select the LED strip profile.
+#### ВАРИАНТ 1: выбор профиля через CLI. {#option-1-use-the-cli-to-select-the-led-strip-profile}
 
-1. Open the CLI.
-2. Type `get ledstrip_profile` followed by enter to display the currently selected LED strip profile.
-3. Type `set ledstrip_profile=x` where x is the profile STATUS, RACE or BEACON and press enter.
-4. Type `save` followed by enter to save the selected LED strip profile.
+1. Откройте CLI.
+2. Введите `get ledstrip_profile` и нажмите Enter, чтобы показать текущий профиль светодиодной ленты.
+3. Введите `set ledstrip_profile=x`, где x — профиль STATUS, RACE или BEACON, и нажмите Enter.
+4. Введите `save` и нажмите Enter, чтобы сохранить выбранный профиль.
 
-#### OPTION 2: By using the OSD
+#### ВАРИАНТ 2: через OSD {#option-2-by-using-the-osd}
 
-1. Open the OSD menu by yawing left and pitching forward on your radio.
-2. Using the pitch stick, move down to the LED Strip menu and roll right to enter the menu.
-3. The profile and race color can be configured using the left stick to go back and the right stick to navigate up/down and to change the selected value.
-4. Use the left stick to go to the top level menu and select save & reboot to complete.
+1. Откройте меню OSD, отклонив стик рыскания влево и стик тангажа от себя.
+2. Стиком тангажа перейдите вниз к меню LED Strip и отклоните стик крена вправо, чтобы войти в меню.
+3. Профиль и цвет гонки настраиваются левым стиком (назад) и правым стиком (вверх/вниз и изменение выбранного значения).
+4. Левым стиком вернитесь в верхнее меню и выберите save & reboot, чтобы завершить.
 
-#### OPTION 3: Choose the LED strip Profile from your radio using an adjustment range.
+#### ВАРИАНТ 3: выбор профиля светодиодной ленты с аппаратуры через диапазон регулировки. {#option-3-choose-the-led-strip-profile-from-your-radio-using-an-adjustment-range}
 
-1. Turn on Expert mode at the top right of Configurator, "Enable Expert Mode".
-2. Go to the Configurator Adjustments tab.
-   - Enable an adjustment. ("If enabled")
-   - Select the AUX channel to be used to change the LED strip profile. ("when channel")
-   - Set the range to cover the entire range of the selected AUX channel. ("is in ranges")
-   - For the action select "RC Rate Adjustment". ("then apply") This will be configured in the CLI since LED strip profiles is not supported by Configurator 10.4.0 and earlier. "RC Rate Adjustment" is only selected to make the configuration in the CLI a little easier below.
-   - Select the "via channel" to match the selected AUX channel of above. ("when channel").
-   - Save
-3. Open the CLI and type `adjrange` followed by enter.
-4. Copy the adjrange configured in step 2. above and paste it in the command window. Change the '1' following the range of the channel to '30' and press enter. Type `save` and press enter. The configured adjrange will now be saved and the FC will reboot.
-5. Configure the AUX channel on your radio. When this channel is changed the selected LED strip profile will change between STATUS, RACE and BEACON, you should see the LED function change as you do this.
+1. Включите экспертный режим в правом верхнем углу Configurator — «Enable Expert Mode».
+2. Перейдите на вкладку Adjustments в Configurator.
+   - Включите регулировку. («If enabled»)
+   - Выберите канал AUX, который будет использоваться для смены профиля. («when channel»)
+   - Задайте диапазон, покрывающий весь диапазон выбранного канала AUX. («is in ranges»)
+   - В качестве действия выберите «RC Rate Adjustment». («then apply») Это будет настроено через CLI, поскольку профили светодиодной ленты не поддерживаются Configurator 10.4.0 и более ранними версиями. «RC Rate Adjustment» выбирается только для того, чтобы упростить настройку через CLI, описанную ниже.
+   - В поле «via channel» выберите тот же канал AUX, что и выше. («when channel»).
+   - Сохраните.
+3. Откройте CLI и введите `adjrange`, затем нажмите Enter.
+4. Скопируйте adjrange, настроенный на шаге 2, и вставьте его в окно команд. Измените «1» после диапазона канала на «30» и нажмите Enter. Введите `save` и нажмите Enter. Настроенный adjrange будет сохранён, а FC перезагрузится.
+5. Настройте канал AUX на аппаратуре. При изменении этого канала профиль светодиодной ленты будет переключаться между STATUS, RACE и BEACON; вы должны видеть, как меняется работа светодиодов.
 
-### The RACE Profile
+### Профиль RACE {#the-race-profile}
 
-The RACE profile sets all LEDs to one single color, either the colour selected by the user, or to a colour that reflects the currently active VTx channel.
+Профиль RACE устанавливает всем светодиодам один цвет — либо выбранный пользователем, либо цвет, соответствующий текущему каналу VTx.
 
-While the RACE profile is active, no other information is displayed by the LEDs, and all settings in Configurator's LED Configuration Tab, other than the brightness of the whole strip, are ignored.
-It must be configured via the CLI:
+Пока профиль RACE активен, светодиоды не показывают никакой другой информации, а все настройки на вкладке LED Configuration в Configurator, кроме яркости всей ленты, игнорируются.
+Его нужно настраивать через CLI:
 
-Type `get ledstrip_race_color` followed by enter to display the currently selected race color.
+Введите `get ledstrip_race_color` и нажмите Enter, чтобы показать текущий цвет гонки.
 
-Type `set ledstrip_race_color = abc` where abc is the name of the required color from the color table below.
-Type `save` followed by enter to save.
+Введите `set ledstrip_race_color = abc`, где abc — название нужного цвета из таблицы ниже.
+Введите `save` и нажмите Enter, чтобы сохранить.
 
-#### Setting LED color to the VTx Frequency
+#### Цвет светодиодов по частоте VTx {#setting-led-color-to-the-vtx-frequency}
 
-The profile must be RACE, the race_color must be black, and the VTx must be communicating with the FC with SmartAudio or IRC Tramp.
-It can be activated with these CLI commands:
+Профиль должен быть RACE, race_color должен быть black, а VTx должен общаться с FC по SmartAudio или IRC Tramp.
+Это можно включить такими командами CLI:
 
 ```text
 set ledstrip_profile = RACE
 set ledstrip_race_color = BLACK
 ```
 
-The color will then be set according to VTx frequency, as per the following table:
+Цвет будет выставлен по частоте VTx согласно таблице:
 
-| Frequency range | Channels   | Color       | Color index |
-| --------------- | ---------- | ----------- | ----------- |
-| \<= 5672        | R1         | WHITE       | 1           |
-| > 5672 \<= 5711 | R2         | RED         | 2           |
-| > 5711 \<= 5750 | R3, F1     | ORANGE      | 3           |
-| > 5750 \<= 5789 | F2, F3     | YELLOW      | 4           |
-| > 5789 \<= 5829 | R5, F4, F5 | GREEN       | 6           |
-| > 5829 \<= 5867 | R6, F6, F7 | BLUE        | 10          |
-| > 5867 \<= 5906 | R7, F8     | DARK_VIOLET | 11          |
-| > 5906          | R8         | DEEP_PINK   | 13          |
+| Диапазон частот | Каналы     | Цвет        | Индекс цвета |
+| --------------- | ---------- | ----------- | ------------ |
+| \<= 5672        | R1         | WHITE       | 1            |
+| > 5672 \<= 5711 | R2         | RED         | 2            |
+| > 5711 \<= 5750 | R3, F1     | ORANGE      | 3            |
+| > 5750 \<= 5789 | F2, F3     | YELLOW      | 4            |
+| > 5789 \<= 5829 | R5, F4, F5 | GREEN       | 6            |
+| > 5829 \<= 5867 | R6, F6, F7 | BLUE        | 10           |
+| > 5867 \<= 5906 | R7, F8     | DARK_VIOLET | 11           |
+| > 5906          | R8         | DEEP_PINK   | 13           |
 
-The only way change the color assigned to a given frequency range is to edit the HSV values for the color itself, but this will change how that color appears in all modes and profiles.
+Единственный способ изменить цвет, назначенный диапазону частот, — отредактировать значения HSV самого цвета, но это изменит его отображение во всех режимах и профилях.
 
-### The BEACON Profile
+### Профиль BEACON {#the-beacon-profile}
 
-This flashes all LEDs white once per second. It is typically enabled via the radio or OSD to help find a lost quad. When in this profile, no other information is displayed on the LEDs.
+Он мигает всеми светодиодами белым раз в секунду. Обычно включается с аппаратуры или через OSD, чтобы найти потерянный квадрокоптер. В этом профиле светодиоды не показывают никакой другой информации.
 
-### The STATUS Profile
+### Профиль STATUS {#the-status-profile}
 
-The STATUS profile is the default profile, and the most complex.
+Профиль STATUS — профиль по умолчанию и самый сложный.
 
-It is used to configure LEDs individually, or in groups.
-Each LED must be set up via the LED strip tab in Configurator. Typically the user first numbers their LEDs in sequence, in 'wiring mode', and then applies their requested functions to each LED.
+Он используется для настройки светодиодов по отдельности или группами.
+Каждый светодиод настраивается на вкладке LED Strip в Configurator. Обычно пользователь сначала нумерует светодиоды по порядку в «режиме подключения», а затем назначает каждому светодиоду нужные функции.
 
-The current implementation supports the following:
+Текущая реализация поддерживает:
 
-- Up to 32 LEDs. (Support for more than 32 LEDs is possible, it just requires additional development.)
-- solid colours
-- Indicators showing pitch/roll/throttle stick positions.
-- Heading/Orientation lights.
-- Flight mode specific color schemes.
-- Low battery warning and other warnings
-- AUX operated on/off switch.
-- GPS state.
-- RSSI level.
-- Battery level.
-- Larson scanner, rainbow, and similar effects.
+- До 32 светодиодов. (Поддержка большего числа возможна, требуется лишь доработка.)
+- сплошные цвета
+- индикаторы положения стиков тангажа/крена/газа.
+- огни курса/ориентации.
+- цветовые схемы для конкретных режимов полёта.
+- предупреждение о низком заряде и другие предупреждения
+- переключатель вкл/выкл, управляемый по AUX.
+- состояние GPS.
+- уровень RSSI.
+- уровень заряда батареи.
+- сканер Ларсона, радуга и подобные эффекты.
 
-#### BRIGHTNESS:
+#### ЯРКОСТЬ: {#brightness}
 
-The overall brightness of the LED Strip can be configured using the slider on the LED Strip tab or using the CLI:
+Общую яркость светодиодной ленты можно настроить ползунком на вкладке LED Strip или через CLI:
 
-1. Open the CLI.
-2. Type `get ledstrip_brightness` followed by enter to display the current brightness.
-3. Type `set ledstrip_brightness=x` where x is the brightness in percentage between 5 and 100.
-4. Type `save` followed by enter to save the brightness level to be used.
+1. Откройте CLI.
+2. Введите `get ledstrip_brightness` и нажмите Enter, чтобы показать текущую яркость.
+3. Введите `set ledstrip_brightness=x`, где x — яркость в процентах от 5 до 100.
+4. Введите `save` и нажмите Enter, чтобы сохранить нужный уровень яркости.
 
-Configure the LEDs from the Led Strip tab in the Betaflight GUI.
-First setup how the LEDs are laid out so that you can visualize it later as you configure and so the flight controller knows how many LEDs there are available.
+Настройте светодиоды на вкладке Led Strip в интерфейсе Betaflight.
+Сначала задайте расположение светодиодов, чтобы визуализировать его при настройке и чтобы контроллер знал, сколько светодиодов доступно.
 
-There is a step by step guide on how to use the Betaflight App to configure the Led Strip feature using the Betaflight App https://oscarliang.com/setup-led-betaflight/ which was published early 2015 by Oscar Liang which may or may not be up-to-date by the time you read this.
+Есть пошаговое руководство по настройке светодиодной ленты в Betaflight App: https://oscarliang.com/setup-led-betaflight/ — оно опубликовано в начале 2015 года Oscar Liang и может быть неактуальным к моменту прочтения.
 
-#### Advanced LED configuration
+#### Расширенная настройка светодиодов {#advanced-led-configuration}
 
-The configuration values for each LED can be displayed in the CLI using the `led` command.
+Значения конфигурации каждого светодиода можно вывести в CLI командой `led`.
 
-The `led` command with no arguments prints out the current LED configuration, which can be copied for future reference.
+Команда `led` без аргументов выводит текущую конфигурацию светодиодов, которую можно скопировать на будущее.
 
-Otherwise, `led` expects two arguments - a zero-based LED index number, a space, and then a sequence of parameters in the form:
-`index x,y:ddd:mmm:cc`, where:
+Иначе `led` ожидает два аргумента — номер светодиода с отсчётом от нуля, пробел и последовательность параметров в виде:
+`index x,y:ddd:mmm:cc`, где:
 
-an `index` value of 0 refers to the first LED in the strip, 14 to the 15th LED, etc
-`x` and `y` are grid coordinates of a 0 based 16x16 grid,
-`ddd` is the direction that the LED is pointing in
-`mmm` is the operating mode of the LED,
+значение `index`, равное 0, относится к первому светодиоду ленты, 14 — к пятнадцатому и т. д.
+`x` и `y` — координаты сетки 16x16 с отсчётом от нуля,
+`ddd` — направление, в котором «смотрит» светодиод,
+`mmm` — режим работы светодиода,
 
-For the `x,y` grid directions, north west (top left) is 0,0; the next one to the right is 1,0; south east is 15,15
-`ddd` specifies the direction in which the LED is pointing; since an LED can face in any direction it can have multiple directions. Directions are:
+В сетке `x,y` северо-запад (верхний левый угол) — это 0,0; следующая вправо — 1,0; юго-восток — 15,15.
+`ddd` задаёт направление, в котором смотрит светодиод; поскольку светодиод может смотреть в любую сторону, направлений может быть несколько. Направления:
 
-`N` - North
-`E` - East
-`S` - South
-`W` - West
-`U` - Up
-`D` - Down
+`N` — север
+`E` — восток
+`S` — юг
+`W` — запад
+`U` — вверх
+`D` — вниз
 
-An LED that faces South-east at a 45 degree downwards angle could be configured as `SED`.
+Светодиод, смотрящий на юго-восток под углом 45° вниз, можно записать как `SED`.
 
-Note: No direction, or direction of 0 is un-specified. It is possible to configure an LED to have all directions using `NESWUD` but probably doesn't make sense.
+Примечание: отсутствие направления или направление 0 означает «не задано». Можно задать светодиоду все направления с помощью `NESWUD`, но вряд ли это имеет смысл.
 
-`mmm` specifies the functions to apply to the LED.
-Each LED may have up to three of the following base functions or overlays applied:
-Base functions:
+`mmm` задаёт функции, применяемые к светодиоду.
+К каждому светодиоду можно применить до трёх базовых функций или наложений:
+Базовые функции:
 
 - `C` - `C`olor.
 - `F` - `F`light mode & Orientation
@@ -274,7 +274,7 @@ Base functions:
 - `S` - R`S`SI level.
 - `L` - Battery `L`evel.
 
-Overlays:
+Наложения:
 
 - `W` - `W`arnings.
 - `I` - `I`ndicator.
@@ -284,9 +284,9 @@ Overlays:
 - `Y` - Rainbow effect.
 - `V` - `V`TX Frequency.
 
-`cc` specifies the color number (0 based index).
+`cc` задаёт номер цвета (индекс с отсчётом от нуля).
 
-Examples:
+Примеры:
 
 ```text
 led 0 0,15:SD:AWI:0
@@ -302,15 +302,15 @@ led 6 8,9::B:1
 led 0 0,0::CW:2
 ```
 
-This sets the first LED on the strip to a Red `C`olor with a `W`arnings overlay; it will be configured to the top left of the Configurator LED array, and has no direction information.
+Это устанавливает первому светодиоду ленты красный `C`olor с наложением `W`arnings; он будет расположен в левом верхнем углу массива светодиодов в Configurator и не имеет информации о направлении.
 
-To erase an led, and to mark the end of the chain, use the `led` command with `0,0::C:0` (position 0,0; no directions; color mode; color index 0 / BLACK), like this:
+Чтобы стереть светодиод и обозначить конец цепочки, используйте команду `led` с `0,0::C:0` (позиция 0,0; без направлений; режим цвета; индекс цвета 0 / BLACK), вот так:
 
 ```text
 led 4 0,0::C:0
 ```
 
-It is best to erase all LEDs that you do not have connected. This can be done for LEDs 3-8 with
+Лучше стереть все светодиоды, которые у вас не подключены. Для светодиодов 3–8 это делается так:
 
 ```text
 led 3 0,0::C:0
@@ -321,36 +321,36 @@ led 7 0,0::C:0
 led 8 0,0::C:0
 ```
 
-It seems that the mode is always set to `C` for color-only entries.
+Похоже, для записей «только цвет» режим всегда устанавливается в `C`.
 
-### Modes
+### Режимы {#modes}
 
-#### Warning
+#### Предупреждения {#warning}
 
-This mode simply uses the LEDs to flash when warnings occur.
+Этот режим просто мигает светодиодами при возникновении предупреждений.
 
-| Warning          | LED Pattern                         | Notes                                                                                               |
-| ---------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Arm-lock enabled | flash between green and off         | occurs during calibration or when unarmed and the aircraft is tilted too much                       |
-| Low Battery      | flash red and off                   | battery monitoring must be enabled. May trigger temporarily under high-throttle due to voltage drop |
-| Failsafe         | flash between light blue and yellow | Failsafe must be enabled                                                                            |
+| Предупреждение   | Узор светодиодов                    | Примечания                                                                                                          |
+| ---------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Arm-lock включён | мигание между зелёным и выключенным | возникает при калибровке или когда аппарат не армирован и слишком сильно наклонён                                   |
+| Низкий заряд     | мигание красным и выключенным       | мониторинг батареи должен быть включён. Может кратковременно срабатывать при высоком газе из-за просадки напряжения |
+| Failsafe         | мигание между голубым и жёлтым      | Failsafe должен быть включён                                                                                        |
 
-Flash patterns appear in order, so that it's clear which warnings are enabled.
+Узоры мигания отображаются по порядку, чтобы было понятно, какие предупреждения включены.
 
-#### GPS state
+#### Состояние GPS {#gps-state}
 
-This mode shows the GPS state and satellite count.
+Этот режим показывает состояние GPS и количество спутников.
 
-No fix = red LED
-3D fix = green LED
+Нет фикса = красный светодиод
+3D-фикс = зелёный светодиод
 
-The LEDs will blink as many times as the satellite count, then pause and start again.
+Светодиоды мигнут столько раз, сколько спутников, затем сделают паузу и начнут снова.
 
-#### RSSI level
+#### Уровень RSSI {#rssi-level}
 
-This mode binds the LED color to RSSI level.
+Этот режим привязывает цвет светодиодов к уровню RSSI.
 
-| Color      | RSSI |
+| Цвет       | RSSI |
 | ---------- | ---- |
 | GREEN      | 100% |
 | LIME_GREEN | 80%  |
@@ -359,210 +359,209 @@ This mode binds the LED color to RSSI level.
 | RED        | 20%  |
 | DEEP_PINK  | 0%   |
 
-When RSSI falls below 50%, LEDs blink slowly, and they blink fast under 20%.
+Когда RSSI падает ниже 50%, светодиоды мигают медленно, а ниже 20% — быстро.
 
-#### Battery level
+#### Уровень заряда батареи {#battery-level}
 
-This mode binds the LED color to remaining battery capacity.
+Этот режим привязывает цвет светодиодов к оставшейся ёмкости батареи.
 
-| Color      | Capacity |
-| ---------- | -------- |
-| GREEN      | 100%     |
-| LIME_GREEN | 80%      |
-| YELLOW     | 60%      |
-| ORANGE     | 40%      |
-| RED        | 20%      |
-| DEEP_PINK  | 0%       |
+| Цвет       | Ёмкость |
+| ---------- | ------- |
+| GREEN      | 100%    |
+| LIME_GREEN | 80%     |
+| YELLOW     | 60%     |
+| ORANGE     | 40%     |
+| RED        | 20%     |
+| DEEP_PINK  | 0%      |
 
-When Warning or Critical voltage is reached, LEDs will blink slowly or fast.
-Note: this mode requires a current sensor. If you don't have the actual device you can set up a virtual current sensor (see [Battery](/docs/wiki/guides/current/Battery)).
+При достижении напряжения Warning или Critical светодиоды мигают медленно или быстро.
+Примечание: этому режиму нужен датчик тока. Если реального датчика нет, можно настроить виртуальный (см. [Battery](/docs/wiki/guides/current/Battery)).
 
-#### Blink
+#### Мигание {#blink}
 
-This mode blinks the current LED, alternatively from black to the current active color.
+Этот режим мигает текущим светодиодом, попеременно переключая его с чёрного на текущий активный цвет.
 
-#### Larson Scanner (Cylon Effect)
+#### Сканер Ларсона (эффект Цилона) {#larson-scanner-cylon-effect}
 
-The Larson Scanner replicates the scanning "eye" effect seen on the mechanical Cylons and on Kitt from Knight Rider.
-This overlay dims all of the LEDs it is assigned to and brightens certain ones at certain times in accordance with the animation. The animation is active regardless of arm state.
+Сканер Ларсона воспроизводит эффект «сканирующего глаза» механических Цилонов и Kitt из «Рыцаря дорог».
+Это наложение приглушает все светодиоды, которым оно назначено, и в нужные моменты повышает яркость отдельных из них согласно анимации. Анимация работает независимо от состояния армирования.
 
-#### Rainbow Effect
+#### Эффект радуги {#rainbow-effect}
 
-This mode is cycling through HSV colors periodically. Animation frequency and delta can be changed from the LED Strip tab with sliders.
+Этот режим периодически перебирает цвета в пространстве HSV. Частоту и шаг анимации можно менять ползунками на вкладке LED Strip.
 
-Alternatively you can use CLI:
+Или можно использовать CLI:
 
-1. `set ledstrip_rainbow_freq = x` where x is the frequency in Hz between 1 and 2000.
-2. `set ledstrip_rainbow_delta = y` where y is the HSV color difference between adjacent LEDs (from 0 to 359).
+1. `set ledstrip_rainbow_freq = x`, где x — частота в Гц от 1 до 2000.
+2. `set ledstrip_rainbow_delta = y`, где y — разница цветов HSV между соседними светодиодами (от 0 до 359).
 
 :::info
 
-Can also be used with [Larson Scanner](#larson-scanner-cylon-effect) or [Blink](#blink).
+Можно также использовать вместе со [сканером Ларсона](#larson-scanner-cylon-effect) или [миганием](#blink).
 
 :::
 
-#### VTX Frequency
+#### Частота VTX {#vtx-frequency}
 
-This overlay makes the LED color dependent on the current channel of the VTX, in case it is equipped with SmartAudio or IRC Tramp.
-The color is selected according to the following table:
+Это наложение делает цвет светодиодов зависимым от текущего канала VTX, если он поддерживает SmartAudio или IRC Tramp.
+Цвет выбирается по таблице:
 
-| Frequency range | Default color | Color index |
-| --------------- | ------------- | ----------- |
-| \<= 5672        | White         | 1           |
-| > 5672 \<= 5711 | Red           | 2           |
-| > 5711 \<= 5750 | Orange        | 3           |
-| > 5750 \<= 5789 | Yellow        | 4           |
-| > 5789 \<= 5829 | Green         | 6           |
-| > 5829 \<= 5867 | Blue          | 10          |
-| > 5867 \<= 5906 | Dark violet   | 11          |
-| > 5906          | Deep pink     | 13          |
+| Диапазон частот | Цвет по умолчанию | Индекс цвета |
+| --------------- | ----------------- | ------------ |
+| \<= 5672        | White             | 1            |
+| > 5672 \<= 5711 | Red               | 2            |
+| > 5711 \<= 5750 | Orange            | 3            |
+| > 5750 \<= 5789 | Yellow            | 4            |
+| > 5789 \<= 5829 | Green             | 6            |
+| > 5829 \<= 5867 | Blue              | 10           |
+| > 5867 \<= 5906 | Dark violet       | 11           |
+| > 5906          | Deep pink         | 13           |
 
-The default color can be changed by double-clicking the color and moving the Hue slider or by using the color command in the CLI.
+Цвет по умолчанию можно изменить, дважды щёлкнув по цвету и сдвинув ползунок Hue, или командой color в CLI.
 
-#### Flight Mode & Orientation
+#### Режим полёта и ориентация {#flight-mode--orientation}
 
-This mode shows the flight mode and orientation.
+Этот режим показывает режим полёта и ориентацию.
 
-When flight modes are active then the LEDs are updated to show different colors depending on the mode, placement on the grid and direction.
+Когда режимы полёта активны, светодиоды меняют цвета в зависимости от режима, расположения в сетке и направления.
 
-LEDs are set in a specific order:
+Светодиоды устанавливаются в определённом порядке:
 
-- LEDs that marked as facing up or down.
-- LEDs that marked as facing west or east AND are on the west or east side of the grid.
-- LEDs that marked as facing north or south AND are on the north or south side of the grid.
+- светодиоды, отмеченные как смотрящие вверх или вниз;
+- светодиоды, отмеченные как смотрящие на запад или восток И находящиеся на западной или восточной стороне сетки;
+- светодиоды, отмеченные как смотрящие на север или юг И находящиеся на северной или южной стороне сетки.
 
-That is, south facing LEDs have priority.
+То есть приоритет у светодиодов, смотрящих на юг.
 
-The mapping between modes LED placement and colors is currently fixed and cannot be changed.
+Соответствие между режимами, расположением светодиодов и цветами сейчас фиксировано и не может быть изменено.
 
-#### Indicator
+#### Индикатор {#indicator}
 
-This mode flashes LEDs that correspond to roll and pitch stick positions. i.e. they indicate the direction the craft is going to turn.
+Этот режим мигает светодиодами, соответствующими положению стиков крена и тангажа, то есть указывает направление, в котором собирается повернуть аппарат.
 
-| Mode        | Direction | LED Color   |
-| ----------- | --------- | ----------- |
-| Orientation | North     | WHITE       |
-| Orientation | East      | DARK_VIOLET |
-| Orientation | South     | RED         |
-| Orientation | West      | DEEP_PINK   |
-| Orientation | Up        | BLUE        |
-| Orientation | Down      | ORANGE      |
-|             |           |             |
-| Head Free   | North     | LIME_GREEN  |
-| Head Free   | East      | DARK_VIOLET |
-| Head Free   | South     | ORANGE      |
-| Head Free   | West      | DEEP_PINK   |
-| Head Free   | Up        | BLUE        |
-| Head Free   | Down      | ORANGE      |
-|             |           |             |
-| Horizon     | North     | BLUE        |
-| Horizon     | East      | DARK_VIOLET |
-| Horizon     | South     | YELLOW      |
-| Horizon     | West      | DEEP_PINK   |
-| Horizon     | Up        | BLUE        |
-| Horizon     | Down      | ORANGE      |
-|             |           |             |
-| Angle       | North     | CYAN        |
-| Angle       | East      | DARK_VIOLET |
-| Angle       | South     | YELLOW      |
-| Angle       | West      | DEEP_PINK   |
-| Angle       | Up        | BLUE        |
-| Angle       | Down      | ORANGE      |
-|             |           |             |
-| Mag         | North     | MINT_GREEN  |
-| Mag         | East      | DARK_VIOLET |
-| Mag         | South     | ORANGE      |
-| Mag         | West      | DEEP_PINK   |
-| Mag         | Up        | BLUE        |
-| Mag         | Down      | ORANGE      |
-|             |           |             |
-| Baro        | North     | LIGHT_BLUE  |
-| Baro        | East      | DARK_VIOLET |
-| Baro        | South     | RED         |
-| Baro        | West      | DEEP_PINK   |
-| Baro        | Up        | BLUE        |
-| Baro        | Down      | ORANGE      |
+| Режим      | Направление | Цвет светодиода |
+| ---------- | ----------- | --------------- |
+| Ориентация | Север       | WHITE           |
+| Ориентация | Восток      | DARK_VIOLET     |
+| Ориентация | Юг          | RED             |
+| Ориентация | Запад       | DEEP_PINK       |
+| Ориентация | Вверх       | BLUE            |
+| Ориентация | Вниз        | ORANGE          |
+|            |             |                 |
+| Head Free  | Север       | LIME_GREEN      |
+| Head Free  | Восток      | DARK_VIOLET     |
+| Head Free  | Юг          | ORANGE          |
+| Head Free  | Запад       | DEEP_PINK       |
+| Head Free  | Вверх       | BLUE            |
+| Head Free  | Вниз        | ORANGE          |
+|            |             |                 |
+| Horizon    | Север       | BLUE            |
+| Horizon    | Восток      | DARK_VIOLET     |
+| Horizon    | Юг          | YELLOW          |
+| Horizon    | Запад       | DEEP_PINK       |
+| Horizon    | Вверх       | BLUE            |
+| Horizon    | Вниз        | ORANGE          |
+|            |             |                 |
+| Angle      | Север       | CYAN            |
+| Angle      | Восток      | DARK_VIOLET     |
+| Angle      | Юг          | YELLOW          |
+| Angle      | Запад       | DEEP_PINK       |
+| Angle      | Вверх       | BLUE            |
+| Angle      | Вниз        | ORANGE          |
+|            |             |                 |
+| Mag        | Север       | MINT_GREEN      |
+| Mag        | Восток      | DARK_VIOLET     |
+| Mag        | Юг          | ORANGE          |
+| Mag        | Запад       | DEEP_PINK       |
+| Mag        | Вверх       | BLUE            |
+| Mag        | Вниз        | ORANGE          |
+|            |             |                 |
+| Baro       | Север       | LIGHT_BLUE      |
+| Baro       | Восток      | DARK_VIOLET     |
+| Baro       | Юг          | RED             |
+| Baro       | Запад       | DEEP_PINK       |
+| Baro       | Вверх       | BLUE            |
+| Baro       | Вниз        | ORANGE          |
 
-#### Armed state
+#### Состояние армирования {#armed-state}
 
-This mode toggles LEDs between green and blue when disarmed and armed, respectively.
+Этот режим переключает цвет светодиодов между зелёным (не армирован) и синим (армирован).
 
-Note: Armed State cannot be used with Flight Mode.
+Примечание: состояние армирования нельзя использовать вместе с режимом полёта.
 
-#### Thrust state
+#### Состояние тяги {#thrust-state}
 
-This mode fades the current LED color to the previous/next color in the HSB color space depending on throttle stick position. When the throttle is in the middle position the color is unaffected, thus it can be mixed with orientation colors to indicate orientation and throttle at the same time. Thrust should normally be combined with Color or Mode/Orientation.
+Этот режим смещает текущий цвет светодиода к предыдущему или следующему цвету в пространстве HSB в зависимости от положения стика газа. В среднем положении газа цвет не меняется, поэтому его можно комбинировать с цветами ориентации, чтобы одновременно показывать ориентацию и газ. Обычно Thrust сочетают с Color или Mode/Orientation.
 
-#### Thrust ring state
+#### Состояние тяги кольца {#thrust-ring-state}
 
-This mode allows you to use one or multiple LED rings (e.g. NeoPixel ring) for an afterburner effect. LEDs with this mode will light up with their assigned color in a repeating sequence. Assigning the color black to an LED with the ring mode will prevent the LED from lighting up.
+Этот режим позволяет использовать одно или несколько светодиодных колец (например, кольцо NeoPixel) для эффекта форсажа. Светодиоды с этим режимом загораются своим назначенным цветом в повторяющейся последовательности. Если назначить светодиоду в режиме кольца чёрный цвет, он не будет загораться.
 
-A better effect is achieved when LEDs configured for thrust ring have no other functions.
+Лучший эффект получается, когда у светодиодов, настроенных для тяги кольца, нет других функций.
 
-LED direction and X/Y positions are irrelevant for thrust ring LED state. The order of the LEDs that have the state determines how the LED behaves, and the throttle value determines the animation rate. The animation is only active while armed.
+Направление и координаты X/Y для режима тяги кольца не важны. Порядок светодиодов с этим состоянием определяет их поведение, а значение газа задаёт скорость анимации. Анимация работает только в армированном состоянии.
 
-Each LED of the ring can be a different color. The color can be selected between the 16 colors available.
+Каждый светодиод кольца может быть своего цвета. Цвет выбирается из 16 доступных.
 
-For example, LED 0 is set as a `R`ing thrust state LED in color 13 as follow.
+Например, светодиод 0 назначен светодиодом состояния тяги кольца (`R`) с цветом 13 следующим образом.
 
 ```text
 led 0 2,2::R:13
 ```
 
-LED strips and rings can be combined.
+Светодиодные ленты и кольца можно комбинировать.
 
-#### Solid Color
+#### Сплошной цвет {#solid-color}
 
-The mode allows you to set an LED to be permanently on and set to a specific color.
+Режим позволяет включить светодиод постоянно и задать ему конкретный цвет.
 
-x,y position and directions are ignored when using this mode.
+Позиция x,y и направления в этом режиме игнорируются.
 
-Other modes will override or combine with the color mode.
+Другие режимы переопределяют цветовой режим или комбинируются с ним.
 
-For example, to set LED 0 to always use color 10 you would issue this command.
+Например, чтобы светодиод 0 всегда использовал цвет 10, нужно выполнить такую команду.
 
 ```text
 led 0 0,0::C:10
 ```
 
-### Colors
+### Цвета {#colors}
 
-Colors can be configured using the cli `color` command.
+Цвета настраиваются командой CLI `color`.
 
-If no arguments are provided, `color` prints out the current
-color configuration, which can be copied for future reference.
+Если аргументы не указаны, `color` выводит текущую конфигурацию цветов, которую можно скопировать на будущее.
 
-If two arguments are provided, they must be separated by a space.
-The first is a zero-based color identifier number between 0 and 15.
-The second contains the three HSV values that define that color, separated by commas.
-Hue is in the range 0-359 (degrees) where 0 is red, 60 is yellow, 120 is green, 180 is cyan, returning to red at 359.
-S is color saturation, from 0-255, where 0 means fully saturated and 255 means no saturation (no colour). This is the reverse of 'normal' HSV formats where 100 means fully saturated.
-V means Brightness Value. It is a value from 0-255, where 0 always means black, and 255 means 100% bright. Zero brightness always returns black.
+Если указаны два аргумента, они должны быть разделены пробелом.
+Первый — номер цвета с отсчётом от нуля от 0 до 15.
+Второй содержит три значения HSV, определяющие этот цвет, через запятую.
+Hue (тон) — в диапазоне 0–359 (градусы), где 0 — красный, 60 — жёлтый, 120 — зелёный, 180 — голубой, с возвратом к красному на 359.
+S — насыщенность цвета, от 0 до 255, где 0 означает полную насыщенность, а 255 — отсутствие насыщенности (нет цвета). Это обратно «обычному» формату HSV, где 100 означает полную насыщенность.
+V — значение яркости (Brightness Value), от 0 до 255, где 0 всегда означает чёрный, а 255 — 100% яркости. При нулевой яркости всегда получается чёрный.
 
-See https://en.wikipedia.org/wiki/HSL_and_HSV, noting that Betaflight handles saturation differently.
+См. https://en.wikipedia.org/wiki/HSL_and_HSV, учитывая, что Betaflight обрабатывает насыщенность иначе.
 
-The default color configuration is as follows:
+Конфигурация цветов по умолчанию:
 
-| Index | Color Name  | Betaflight HSV |
-| ----- | ----------- | -------------- |
-| 0     | BLACK       | 0,0,0          |
-| 1     | WHITE       | 0,255,255      |
-| 2     | RED         | 0,0,255        |
-| 3     | ORANGE      | 30,0,255       |
-| 4     | YELLOW      | 60,0,255       |
-| 5     | LIME_GREEN  | 90,0,255       |
-| 6     | GREEN       | 120,0,255      |
-| 7     | MINT_GREEN  | 150,0,255      |
-| 8     | CYAN        | 180,0,255      |
-| 9     | LIGHT_BLUE  | 210,0,255      |
-| 10    | BLUE        | 240,0,255      |
-| 11    | DARK_VIOLET | 270,0,255      |
-| 12    | MAGENTA     | 300,0,255      |
-| 13    | DEEP_PINK   | 330,0,255      |
-| 14    | NOT USED    | -              |
-| 15    | NOT USED    | -              |
+| Индекс | Название цвета | Betaflight HSV |
+| ------ | -------------- | -------------- |
+| 0      | BLACK          | 0,0,0          |
+| 1      | WHITE          | 0,255,255      |
+| 2      | RED            | 0,0,255        |
+| 3      | ORANGE         | 30,0,255       |
+| 4      | YELLOW         | 60,0,255       |
+| 5      | LIME_GREEN     | 90,0,255       |
+| 6      | GREEN          | 120,0,255      |
+| 7      | MINT_GREEN     | 150,0,255      |
+| 8      | CYAN           | 180,0,255      |
+| 9      | LIGHT_BLUE     | 210,0,255      |
+| 10     | BLUE           | 240,0,255      |
+| 11     | DARK_VIOLET    | 270,0,255      |
+| 12     | MAGENTA        | 300,0,255      |
+| 13     | DEEP_PINK      | 330,0,255      |
+| 14     | NOT USED       | -              |
+| 15     | NOT USED       | -              |
 
-The following snippet will reset colors to defaults.
+Следующий фрагмент сбросит цвета к значениям по умолчанию.
 
 ```text
 color 0 0,0,0
@@ -583,70 +582,70 @@ color 14 0,0,0
 color 15 0,0,0
 ```
 
-### Mode Colors Assignment
+### Назначение цветов режимов {#mode-colors-assignment}
 
-Mode Colors can be configured using the cli `mode_color` command.
+Цвета режимов настраиваются командой CLI `mode_color`.
 
-- No arguments: lists all mode colors
-- arguments: mode, function, color
+- Без аргументов: выводит все цвета режимов
+- С аргументами: режим, функция, цвет
 
-First 8 groups of ModeIndexes are :
+Первые 8 групп ModeIndexes:
 
-| mode | name        |
-| ---- | ----------- |
-| 0    | orientation |
-| 1    | headfree    |
-| 2    | horizon     |
-| 3    | angle       |
-| 4    | mag         |
-| 5    | baro        |
-| 6    | special     |
-| 7    | channel     |
+| режим | название    |
+| ----- | ----------- |
+| 0     | orientation |
+| 1     | headfree    |
+| 2     | horizon     |
+| 3     | angle       |
+| 4     | mag         |
+| 5     | baro        |
+| 6     | special     |
+| 7     | channel     |
 
-Modes 0 to 5 functions:
+Функции режимов 0–5:
 
-| function | name  |
-| -------- | ----- |
-| 0        | north |
-| 1        | east  |
-| 2        | south |
-| 3        | west  |
-| 4        | up    |
-| 5        | down  |
+| функция | название |
+| ------- | -------- |
+| 0       | north    |
+| 1       | east     |
+| 2       | south    |
+| 3       | west     |
+| 4       | up       |
+| 5       | down     |
 
-Mode 6 use these functions:
+Режим 6 использует такие функции:
 
-| function | name               |
-| -------- | ------------------ |
-| 0        | disarmed           |
-| 1        | armed              |
-| 2        | animation          |
-| 3        | background         |
-| 4        | blink background   |
-| 5        | gps: no satellites |
-| 6        | gps: no fix        |
-| 7        | gps: 3D fix        |
+| функция | название           |
+| ------- | ------------------ |
+| 0       | disarmed           |
+| 1       | armed              |
+| 2       | animation          |
+| 3       | background         |
+| 4       | blink background   |
+| 5       | gps: no satellites |
+| 6       | gps: no fix        |
+| 7       | gps: 3D fix        |
 
-The ColorIndex is picked from the colors array ("palette").
+ColorIndex берётся из массива цветов («палитры»).
 
-Mode 7 is used along with Thrust state to make the LED color dependent on a channel different from the throttle.
+Режим 7 используется вместе с Thrust state, чтобы цвет светодиодов зависел от канала, отличного от газа.
 
-Examples (using the default colors):
+Примеры (с цветами по умолчанию):
 
-- set armed color to red: `mode_color 6 1 2`
-- set disarmed color to yellow: `mode_color 6 0 4`
-- set Headfree mode 'south' to CYAN: `mode_color 1 2 8`
-- set color dependent on AUX 1 in Thrust state: `mode_color 7 0 4`
+- установить цвет «армирован» в красный: `mode_color 6 1 2`
+- установить цвет «не армирован» в жёлтый: `mode_color 6 0 4`
+- установить «юг» режима Headfree в CYAN: `mode_color 1 2 8`
+- сделать цвет зависимым от AUX 1 в Thrust state: `mode_color 7 0 4`
 
-## Positioning
+## Расположение {#positioning}
 
-Cut the strip into sections as per diagrams below. When the strips are cut ensure you reconnect each output to each input with cable where the break is made. e.g. connect 5V out to 5V in, GND to GND and Data Out to Data In.
+Разрежьте ленту на секции согласно схемам ниже. При разрезании обязательно соедините каждый выход с каждым входом проводом в месте разреза, например: 5V out к 5V in, GND к GND и Data Out к Data In.
 
-Orientation is when viewed with the front of the aircraft facing away from you and viewed from above.
+Ориентация указана при взгляде сверху, когда нос аппарата направлен от вас.
 
-### Example 32 LED config
+### Пример конфигурации на 32 светодиода {#example-32-led-config}
 
-The default configuration is as follows
+Конфигурация по умолчанию:
 
 ```text
 led 0 15,15:ES:IA:0
@@ -683,7 +682,7 @@ led 30 0,0:::0
 led 31 0,0:::0
 ```
 
-Which translates into the following positions:
+Что соответствует следующим позициям:
 
 ```text
      6             3
@@ -698,15 +697,15 @@ Which translates into the following positions:
        RING 16-27
 ```
 
-LEDs 0,3,6 and 9 should be placed underneath the quad, facing downwards.
-LEDs 1-2, 4-5, 7-8 and 10-11 should be positioned so they face east/north/west/south, respectively.
-LEDs 12-13 should be placed facing down, in the middle
-LEDs 14-15 should be placed facing up, in the middle
-LEDs 16-27 should be placed in a ring and positioned at the rear facing south.
+Светодиоды 0, 3, 6 и 9 следует разместить под квадрокоптером, направив вниз.
+Светодиоды 1–2, 4–5, 7–8 и 10–11 следует расположить так, чтобы они смотрели на восток/север/запад/юг соответственно.
+Светодиоды 12–13 следует разместить в середине, направив вниз
+Светодиоды 14–15 следует разместить в середине, направив вверх
+Светодиоды 16–27 следует расположить кольцом сзади, направив на юг.
 
-This is the default so that if you don't want to place LEDs top and bottom in the middle just connect the first 12 LEDs.
+Это конфигурация по умолчанию: если вы не хотите размещать светодиоды сверху и снизу в середине, просто подключите первые 12 светодиодов.
 
-### Example 16 LED config
+### Пример конфигурации на 16 светодиодов {#example-16-led-config}
 
 ```text
 led 0 15,15:SD:IA:0
@@ -727,7 +726,7 @@ led 14 7,7:U:FW:0
 led 15 8,7:U:FW:0
 ```
 
-Which translates into the following positions:
+Что соответствует следующим позициям:
 
 ```text
      6             3
@@ -741,12 +740,12 @@ Which translates into the following positions:
      9             0
 ```
 
-LEDs 0,3,6 and 9 should be placed underneath the quad, facing downwards.
-LEDs 1-2, 4-5, 7-8 and 10-11 should be positioned so they face east/north/west/south, respectively.
-LEDs 12-13 should be placed facing down, in the middle
-LEDs 14-15 should be placed facing up, in the middle
+Светодиоды 0, 3, 6 и 9 следует разместить под квадрокоптером, направив вниз.
+Светодиоды 1–2, 4–5, 7–8 и 10–11 следует расположить так, чтобы они смотрели на восток/север/запад/юг соответственно.
+Светодиоды 12–13 следует разместить в середине, направив вниз
+Светодиоды 14–15 следует разместить в середине, направив вверх
 
-### Example 28 LED config
+### Пример конфигурации на 28 светодиодов {#example-28-led-config}
 
 ```text
 #right rear cluster
@@ -795,21 +794,21 @@ led 27 2,9:S:FWT:0
        25-27   0-2
 ```
 
-All LEDs should face outwards from the chassis in this configuration.
+В этой конфигурации все светодиоды должны смотреть наружу от рамы.
 
-## Troubleshooting
+## Устранение неполадок {#troubleshooting}
 
-On initial power up the LEDs on the strip will be set to WHITE. This means you can attach a current meter to verify the current draw if your measurement equipment is fast enough. Most 5050 LEDs will draw 0.3 Watts a piece.
-This also means that you can make sure that each R,G and B LED in each LED module on the strip is also functioning. After a short delay the LEDs will show the unarmed color sequence and or low-battery warning sequence.
+При первом включении светодиоды ленты устанавливаются в WHITE. Это позволяет подключить амперметр и проверить потребление, если ваше измерительное оборудование достаточно быстрое. Большинство светодиодов 5050 потребляют 0,3 Вт каждый.
+Это также позволяет убедиться, что каждый светодиод R, G и B в каждом модуле ленты работает. Через короткую задержку светодиоды покажут последовательность цвета «не армирован» и/или последовательность предупреждения о низком заряде.
 
-Also check that the feature `LED_STRIP` was correctly enabled and that it does not conflict with other features, as above.
-Some LED configurations can be CPU intensive, check 'TASKS' in CLI to review this. RACE mode uses very little CPU.
+Также проверьте, что функция `LED_STRIP` включена правильно и не конфликтует с другими функциями, как описано выше.
+Некоторые конфигурации светодиодов могут сильно нагружать CPU; проверьте «TASKS» в CLI. Режим RACE почти не использует CPU.
 
-## Resource remapping
+## Переназначение ресурсов {#resource-remapping}
 
-If your board does not have a physical LED_STRIP pin you still can use this feature but configuration is dependent on target resources.
+Если на вашей плате нет физического пина LED_STRIP, эту функцию всё равно можно использовать, но настройка зависит от ресурсов таргета.
 
-An example for a Foxeer F745V3_AIO board using SERIAL_RX 1 as LED_STRIP:
+Пример для платы Foxeer F745V3_AIO, где SERIAL_RX 1 используется как LED_STRIP:
 
 ```text
 resource SERIAL_RX 1 A10
