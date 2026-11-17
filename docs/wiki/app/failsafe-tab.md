@@ -2,133 +2,135 @@
 sidebar_position: 5
 ---
 
-# Failsafe Tab
+# Вкладка Failsafe {#failsafe-tab}
 
-Failsafe is the action your craft takes when it loses connection to the transmitter.
-This tab allows you to configure what your craft does in an event of a failsafe.
+Failsafe — это действие, которое выполняет аппарат при потере связи с аппаратурой управления.
+Эта вкладка позволяет настроить, что будет делать аппарат в случае срабатывания фейлсейфа.
 
 :::danger
-It is very important to set up your failsafe correctly to prevent your craft from flying away or crashing when you lose connection.
+Очень важно правильно настроить фейлсейф, чтобы аппарат не улетел или не разбился при потере связи.
 :::
 
-![Failsafe tab](/img/betaflight_configurator_failsafe_tab.png)
+![Вкладка Failsafe](/img/betaflight_configurator_failsafe_tab.png)
 
-## Failsafe Stages
+## Этапы Failsafe {#failsafe-stages}
 
-There are two stages of failsafe:
+Существует два этапа фейлсейфа:
 
-- **Stage 1** - entered when a flight channel has an invalid pulse length, the receiver reports failsafe mode, or there is no signal from the receiver for 100ms or more; at that point the channel fallback settings are applied. Stage 1 failsafe will terminate automatically if valid data is received. Stage 1 duration is configured using the `failsafe_delay` setting, which defaults to 1.5s.
+- **Stage 1** — включается, когда полётный канал имеет недопустимую длину импульса, приёмник сообщает о режиме failsafe или
+  сигнал от приёмника отсутствует 100 мс и более; в этот момент применяются настройки резервных значений каналов. Failsafe этапа 1
+  завершается автоматически при получении корректных данных. Длительность этапа 1 задаётся настройкой `failsafe_delay`, по умолчанию 1.5 с.
 
-- **Stage 2** - entered when radio link is lost for more than the configured Stage 1 duration, and the quad is armed.
-  Stage 2 Failsafe Mode will be activated. Channels that are not controlled by the failsafe mode remain at their fallback setting.
+- **Stage 2** — включается, когда радиосвязь потеряна дольше заданной длительности этапа 1 и квад взведён.
+  Активируется Failsafe Mode этапа 2. Каналы, которые не управляются режимом failsafe, остаются на своих резервных значениях.
 
 :::note
-Prior to entering **stage 1**, channel fallback settings are also applied to individual AUX channels that have invalid pulses.
+До наступления **этапа 1** настройки резервных значений также применяются к отдельным AUX-каналам с недопустимыми импульсами.
 :::
 
-## Valid Pulse Range Settings
+## Настройки допустимого диапазона импульсов {#valid-pulse-range-settings}
 
-**Minimum length** - The minimum length of the valid pulse range. If a channel goes below this value, the FC will be put into failsafe mode.
+**Minimum length** — минимальная длина допустимого диапазона импульса. Если значение канала опускается ниже этого значения, FC переходит в режим failsafe.
 
-**Maximum length** - The maximum length of the valid pulse range. If a channel goes above this value, the FC will be put into failsafe mode.
+**Maximum length** — максимальная длина допустимого диапазона импульса. Если значение канала поднимается выше этого значения, FC переходит в режим failsafe.
 
 :::info
-For most cases, leave these settings at their default values.
+В большинстве случаев эти настройки следует оставлять по умолчанию.
 :::
 
-## Failsafe Switch
+## Переключатель Failsafe {#failsafe-switch}
 
-This setting determines which stage of failsafe will be activated when manually engaging the Failsafe mode from your
-controller using the `Failsafe` Aux Mode.
+Эта настройка определяет, какой этап фейлсейфа будет активирован при ручном включении режима Failsafe с
+аппаратуры с помощью Aux Mode `Failsafe`.
 
-- **Stage 1** - activates both Stage 1 and then Stage 2 failsafe, in their normal sequence.
-  This is useful if you want to simulate the exact signal loss failsafe behavior.
-- **Stage 2** - skips Stage 1 and activates the Stage 2 procedure immediately
-- **Kill** - disarms instantly (your craft will crash)
+- **Stage 1** — активирует сначала фейлсейф этапа 1, а затем этапа 2, в их обычной последовательности.
+  Полезно, если нужно сымитировать точное поведение при потере сигнала.
+- **Stage 2** — пропускает этап 1 и немедленно запускает процедуру этапа 2
+- **Kill** — мгновенно дизармит (аппарат разобьётся)
 
-## Stage 1 - Channel Fallback Settings
+## Stage 1 - настройки резервных значений каналов {#stage-1---channel-fallback-settings}
 
-These settings are applied to invalid individual AUX channels or to all channels when entering **stage 1**.
+Эти настройки применяются к недопустимым отдельным AUX-каналам или ко всем каналам при входе в **этап 1**.
 
 :::note
-Values are saved in steps of 25usec, so small changes disappear
+Значения сохраняются шагами по 25 мкс, поэтому небольшие изменения пропадают
 :::
 
-You can set the channel fallback settings for each channel individually.
+Резервные значения каналов можно задать для каждого канала отдельно.
 
-The available options for each channel are:
+Возможные варианты для каждого канала:
 
-- **Auto** - Roll, Pitch and Yaw will be set to the center position, Throttle will be set to the minimum value (the quad will drop, fast).
-  _This is only available for the first 4 channels_
-- **Hold** - The channel will hold its last valid value.
-- **Set** - You can set a custom value for the channel.
+- **Auto** — Roll, Pitch и Yaw устанавливаются в центральное положение, Throttle — в минимальное значение (квад упадёт быстро).
+  _Доступно только для первых 4 каналов_
+- **Hold** — канал удерживает последнее корректное значение.
+- **Set** — можно задать собственное значение для канала.
 
-## Stage 2 - Failsafe Procedure
+## Stage 2 - процедура Failsafe {#stage-2---failsafe-procedure}
 
-There are three options for the failsafe procedure:
+Для процедуры фейлсейфа есть три варианта:
 
-- **Drop** (default) - The craft will disarm and fall out of the sky.
-- **Land** - The craft will attempt to land.
-- **GPS Rescue** - The craft will attempt to return to the home position.
+- **Drop** (по умолчанию) — аппарат дизармится и падает с неба.
+- **Land** — аппарат пытается приземлиться.
+- **GPS Rescue** — аппарат пытается вернуться в домашнюю точку.
 
-### Land options
+### Параметры Land {#land-options}
 
-- **Throttle value used while landing** - The throttle value the craft will use while landing, unless the firmware includes
-  Altitude Hold, in which case the throttle will be automatically adjusted to provide a controlled descent.
-- **Delay for turning off the motors during Failsafe [seconds]** - Time to stay in landing mode until the motors turn off.
+- **Throttle value used while landing** — значение газа, которое аппарат использует при посадке, если только в прошивке нет
+  Altitude Hold; в этом случае газ автоматически корректируется для контролируемого снижения.
+- **Delay for turning off the motors during Failsafe [seconds]** — время пребывания в режиме посадки до выключения моторов.
 
 :::note
-If Altitude Hold is included in the firmware, and Failsafe Landing Mode is activated, the quad will enter a controlled descent and will automatically disarm on landing.
+Если в прошивке есть Altitude Hold и активирован Failsafe Landing Mode, квад перейдёт в контролируемое снижение и автоматически дизармится при посадке.
 :::
 
 :::warning
-If Altitude Hold is not included in the firmware:
+Если Altitude Hold в прошивке нет:
 
-- the quad will not disarm automatically, and will only disarm after the Landing Delay period has expired, which by default is 60s;
-- If the Failsafe Landing Throttle value is too high, the craft will ascend instead of landing;
-- If the Failsafe Landing Throttle value is too low, the craft will descend rapidly and may crash badly;
+- квад не дизармится автоматически и сделает это только после истечения периода Landing Delay, который по умолчанию составляет 60 с;
+- если значение Failsafe Landing Throttle слишком велико, аппарат будет набирать высоту вместо посадки;
+- если значение Failsafe Landing Throttle слишком мало, аппарат будет быстро снижаться и может сильно разбиться;
   :::
 
-### GPS Rescue options
+### Параметры GPS Rescue {#gps-rescue-options}
 
-Here’s the revised table with the sublists formatted in one row:
+Ниже приведена обновлённая таблица, в которой подсписки оформлены в одной строке:
 
-| **Option**                              | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Altitude mode**                       | <li>**Maximum Altitude** - The craft will ascend to the maximum altitude during that flight plus `GPS_RESCUE_INITIAL_CLIMB`.</li><li>**Fixed Altitude** - The craft will ascend to the configured Return Altitude.</li><li>**Current Altitude** - The craft will fly back at the altitude it was at when the failsafe occurred, plus the Initial Climb altitude, or at the Initial Climb Altitude if the failsafe occurred below the Home Altitude.</li> |
-| **Initial climb (meters)**              | The distance the quad will climb, above the current altitude, when a rescue is initiated and the altitude mode is set to **Current Altitude**; also added when in **Maximum Altitude** mode.                                                                                                                                                                                                                                                             |
-| **Return altitude (meters)**            | The altitude the craft will fly back at when the altitude mode is set to **Fixed Altitude**.                                                                                                                                                                                                                                                                                                                                                             |
-| **Ascent rate (meter/second)**          | The rate at which the craft will ascend to the necessary altitude.                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Return ground speed (meters/second)** | The speed at which the craft will return to the home position.                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Maximum pitch angle**                 | The maximum pitch angle the craft will use to return to the home position. Rescue throttle usually needs to be increased if the pitch angle is increased. If pitch angle is too low, the craft might not be able to return in high winds.                                                                                                                                                                                                                |
-| **Descent rate (meters/second)**        | The rate at which the craft will descend to the ground when it reaches the home position.                                                                                                                                                                                                                                                                                                                                                                |
-| **Throttle minimum**                    | The **minimum** throttle value the craft will use to return to the home position.                                                                                                                                                                                                                                                                                                                                                                        |
-| **Throttle maximum**                    | The **maximum** throttle value the craft will use to return to the home position. Make sure that the craft has enough Throttle Maximum to be capable of achieving the set return velocity, and maintaining altitude at high pitch angles, into any expected headwind!                                                                                                                                                                                    |
-| **Throttle hover**                      | The initial throttle value that is applied when the rescue first starts. It is important to set this value accurately. If the quad drops every time the rescue starts, this value is probably too low.                                                                                                                                                                                                                                                   |
-| **Minimum distance to home (meters)**   | The minimum distance that the craft has to be from the home position for a 'clean' GPS Rescue. If the rescue starts within the minimum distance, the craft will fly away until at least this distance is reached, before starting the normal rescue behavior. The craft may travel a considerable distance in a random direction before returning to Home, so it is best to avoid initiating within the minimum distance.                                |
-| **Minimum satellites**                  | The minimum number of satellites required to activate GPS Rescue. If the number of satellites is below this value, GPS Rescue will not be activated.                                                                                                                                                                                                                                                                                                     |
-| **Allow arming without fix**            | Allows arming without a GPS fix. If this option is enabled, the quad may be armed without a GPS Home location being determined. If there is no GPS Home location, and a GPS Rescue is initiated, the quad will immediately disarm and crash. The (much safer) default is for this option to be off, so that if GPS Rescue is set for Failsafe, arming is not possible until a Home location has been acquired.                                           |
-| **Sanity checks**                       | <li>**On (highly recommended)**: The craft will perform sanity checks before starting the rescue; if the checks fail, the craft will disarm.</li><li>**Off**: The craft will not perform sanity checks before starting the rescue, potentially leading to flying away or crashing.</li><li>**Failsafe only**: Sanity checks will only be performed on an actual loss of signal, not triggered if GPS Rescue is activated using the Aux mode.</li>        |
+| **Option**                              | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Altitude mode**                       | <li>**Maximum Altitude** — аппарат наберёт максимальную высоту за этот полёт плюс `GPS_RESCUE_INITIAL_CLIMB`.</li><li>**Fixed Altitude** — аппарат наберёт заданную высоту возврата (Return Altitude).</li><li>**Current Altitude** — аппарат вернётся на высоте, на которой он находился в момент срабатывания фейлсейфа, плюс высота Initial Climb, либо на высоте Initial Climb, если фейлсейф сработал ниже высоты домашней точки.</li>                           |
+| **Initial climb (meters)**              | Высота, на которую квад поднимется над текущей высотой при запуске спасения, если режим высоты установлен в **Current Altitude**; также добавляется в режиме **Maximum Altitude**.                                                                                                                                                                                                                                                                                    |
+| **Return altitude (meters)**            | Высота, на которой аппарат будет возвращаться, если режим высоты установлен в **Fixed Altitude**.                                                                                                                                                                                                                                                                                                                                                                     |
+| **Ascent rate (meter/second)**          | Скорость, с которой аппарат набирает необходимую высоту.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Return ground speed (meters/second)** | Скорость, с которой аппарат возвращается в домашнюю точку.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Maximum pitch angle**                 | Максимальный угол тангажа, который аппарат использует для возврата в домашнюю точку. При увеличении угла тангажа обычно нужно увеличивать и газ при спасении. Если угол тангажа слишком мал, аппарат может не справиться с возвратом при сильном ветре.                                                                                                                                                                                                               |
+| **Descent rate (meters/second)**        | Скорость, с которой аппарат снижается к земле, достигнув домашней точки.                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Throttle minimum**                    | **Минимальное** значение газа, которое аппарат использует для возврата в домашнюю точку.                                                                                                                                                                                                                                                                                                                                                                              |
+| **Throttle maximum**                    | **Максимальное** значение газа, которое аппарат использует для возврата в домашнюю точку. Убедитесь, что Throttle Maximum достаточно велик, чтобы аппарат мог достичь заданной скорости возврата и удерживать высоту при больших углах тангажа против любого ожидаемого встречного ветра!                                                                                                                                                                             |
+| **Throttle hover**                      | Начальное значение газа, которое применяется при первом запуске спасения. Важно задать это значение точно. Если квад проседает каждый раз при запуске спасения, значение, вероятно, слишком мало.                                                                                                                                                                                                                                                                     |
+| **Minimum distance to home (meters)**   | Минимальное расстояние, на которое аппарат должен быть удалён от домашней точки для «чистого» GPS Rescue. Если спасение запускается в пределах минимального расстояния, аппарат будет улетать, пока не достигнет хотя бы этого расстояния, и только потом начнёт обычное поведение спасения. Аппарат может пролететь значительное расстояние в случайном направлении, прежде чем вернуться домой, поэтому лучше не запускать спасение внутри минимального расстояния. |
+| **Minimum satellites**                  | Минимальное количество спутников, необходимое для активации GPS Rescue. Если количество спутников ниже этого значения, GPS Rescue не активируется.                                                                                                                                                                                                                                                                                                                    |
+| **Allow arming without fix**            | Разрешает армирование без GPS-фикса. Если эта опция включена, квад можно взвести, даже если домашняя точка GPS ещё не определена. Если домашней точки GPS нет, а GPS Rescue запускается, квад немедленно дизармится и разобьётся. Гораздо более безопасное значение по умолчанию — выключенная опция, чтобы при назначении GPS Rescue на фейлсейф армирование было невозможно, пока не получена домашняя точка.                                                       |
+| **Sanity checks**                       | <li>**On (highly recommended)**: аппарат выполняет проверки перед запуском спасения; если проверки не пройдены, аппарат дизармится.</li><li>**Off**: аппарат не выполняет проверки перед запуском спасения, что может привести к улёту или аварии.</li><li>**Failsafe only**: проверки выполняются только при реальной потере сигнала и не срабатывают, если GPS Rescue запущен через Aux mode.</li>                                                                  |
 
-For more information about GPS Rescue, see the [GPS Rescue guide](/docs/wiki/guides/current/GPS-Rescue).
+Подробнее о GPS Rescue см. в [руководстве по GPS Rescue](/docs/wiki/guides/current/GPS-Rescue).
 
-## Testing Failsafe
+## Проверка Failsafe {#testing-failsafe}
 
 :::danger
-It is very important to make sure your failsafe works as expected
+Очень важно убедиться, что фейлсейф работает так, как ожидается
 
-Failure to do so can result in lost or damaged equipment, or even injury to yourself or others.
+Несоблюдение этого может привести к потере или повреждению оборудования и даже к травмам вас или окружающих.
 :::
 
-- When using the **Drop** failsafe, the easiest way to test it is to arm your craft **with your props off**,
-  then turn off your transmitter. The motors should stop after the configured failsafe delay time.
-- When using other failsafe procedures, you can test them by settings up the **failsafe** mode on a switch,
-  and carefully activating it in an open area. If something goes wrong, you can revert the position of the switch
-  to stop the failsafe procedure.
-- For GPS Rescue, there is a **GPS Rescue** mode that can be activated independently of the failsafe mode.
-  This mode will immediately activate Stage 2 GPS Rescue, bypassing Stage 1.
+- При использовании фейлсейфа **Drop** проще всего проверить его так: взвести аппарат **со снятыми пропеллерами**,
+  а затем выключить аппаратуру. Моторы должны остановиться по истечении настроенной задержки фейлсейфа.
+- При использовании других процедур фейлсейфа их можно проверить, назначив режим **failsafe** на тумблер
+  и аккуратно активировав его на открытой площадке. Если что-то пойдёт не так, можно вернуть тумблер
+  в исходное положение, чтобы остановить процедуру фейлсейфа.
+- Для GPS Rescue есть режим **GPS Rescue**, который можно активировать независимо от режима failsafe.
+  Этот режим немедленно активирует GPS Rescue этапа 2, минуя этап 1.
 
 :::tip
-If a switch-induced Landing or Rescue test has a problem, or seems to float around, DO NOT DISARM IN PANIC!
-Undo the Rescue switch promptly and you'll get full control back immediately. Do not wait more than 15s or it may disarm and crash.
+Если тест Landing или Rescue, запущенный тумблером, проходит с проблемами или аппарат будто плавает, НЕ ДИЗАРМИТЕ В ПАНИКЕ!
+Своевременно верните тумблер Rescue, и вы сразу получите полный контроль обратно. Не ждите больше 15 с, иначе аппарат может дизармиться и разбиться.
 :::

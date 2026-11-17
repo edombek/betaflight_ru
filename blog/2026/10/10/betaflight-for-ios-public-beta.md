@@ -1,67 +1,67 @@
 ---
-title: Betaflight for iOS Is Now in Public Beta
+title: Betaflight для iOS теперь в публичной бете
 date: 2026-10-10
 authors: ['blckmn']
 ---
 
-The Betaflight App is coming to the iPhone, and it is native from top to bottom. It is being prepared for the upcoming Betaflight 2026.12 release, and the public beta is open now on TestFlight: [join the beta](https://testflight.apple.com/join/E6bH9Rcf).
+Betaflight App выходит на iPhone — полностью нативный, сверху донизу. Приложение готовят к предстоящему релизу Betaflight 2026.12, а публичная бета уже открыта в TestFlight: [присоединиться к бете](https://testflight.apple.com/join/E6bH9Rcf).
 
-![Betaflight for iOS](/img/ios-app/header.jpg)
+![Betaflight для iOS](/img/ios-app/header.jpg)
 
 <!--truncate-->
 
-## Built for the field
+## Создано для поля {#built-for-the-field}
 
-This is not the desktop app squeezed onto a phone. Betaflight for iOS is a field companion for the moments between packs, when you want to check, tweak and go without opening a laptop.
+Это не десктопное приложение, ужатое до размеров телефона. Betaflight для iOS — это полевой помощник для моментов между комплектами батарей, когда нужно что-то проверить, подстроить и полететь, не открывая ноутбук.
 
-It is written entirely in Swift and SwiftUI, including its own MSP implementation built from scratch. Being fully native means the app talks directly to iOS's Bluetooth and local network stacks, with no web layer in between, which makes for faster and more reliable connections on the phone.
+Оно полностью написано на Swift и SwiftUI, включая собственную реализацию MSP, написанную с нуля. Полная нативность означает, что приложение напрямую обращается к стекам Bluetooth и локальной сети iOS, без веб-слоя между ними, что обеспечивает более быстрое и надёжное подключение на телефоне.
 
-## What you can do
+## Что можно делать {#what-you-can-do}
 
-- **Pre-flight:** battery, a live receiver channel monitor, and arming-disable reasons in plain language, so you know exactly why the quad will not arm.
-- **Attitude:** a live 3D model of your quad.
-- **Tune:** PIDs using the firmware's simplified tuning sliders, with an optional Expert mode, and rates with a live curve. A diff backup is taken before any change is written.
-- **Filters:** the gyro and D-term filter sliders.
-- **VTX:** band, channel and power from your VTX table.
-- **GPS:** satellite count and fix, plus your GPS Rescue minimum satellites.
-- **Flight plan:** draft waypoint missions on the phone and follow progress in flight (requires firmware built with `USE_FLIGHT_PLAN`).
-- **Backups:** sign in with your Betaflight account to store configuration backups and restore them, with compatibility warnings before anything is written.
-- **CLI:** the full CLI, with the transcript kept as you move between tabs.
+- **Предполётная проверка:** батарея, живой монитор каналов приёмника и причины, по которым арминг запрещён, простым языком — чтобы точно понимать, почему квад не взводится.
+- **Ориентация:** живая 3D-модель вашего квада.
+- **Настройка:** ПИДы с помощью упрощённых слайдеров настройки прошивки, с опциональным Expert mode, и рейты с живым графиком. Перед записью любого изменения делается резервная копия diff.
+- **Фильтры:** слайдеры фильтров гироскопа и D-составляющей.
+- **VTX:** диапазон, канал и мощность из вашей таблицы VTX.
+- **GPS:** количество спутников и факт фикса, а также минимальное число спутников для GPS Rescue.
+- **План полёта:** составление миссий по путевым точкам на телефоне и отслеживание прогресса в полёте (требуется прошивка, собранная с `USE_FLIGHT_PLAN`).
+- **Резервные копии:** вход в аккаунт Betaflight для хранения резервных копий конфигурации и их восстановления, с предупреждениями о совместимости перед записью.
+- **CLI:** полный CLI с сохранением стенограммы при переключении между вкладками.
 
-Tabs that write settings are locked while the craft is armed.
+Вкладки, которые записывают настройки, блокируются, пока аппарат взведён.
 
 <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-  <img src="/img/ios-app/preflight.png" alt="Pre-flight checks" width="30%" />
-  <img src="/img/ios-app/tune.png" alt="PID and rate tuning" width="30%" />
+  <img src="/img/ios-app/preflight.png" alt="Предполётные проверки" width="30%" />
+  <img src="/img/ios-app/tune.png" alt="Настройка ПИДов и рейтов" width="30%" />
   <img src="/img/ios-app/gps.png" alt="GPS" width="30%" />
 </div>
 
-## Is it worth flying?
+## Стоит ли лететь? {#is-it-worth-flying}
 
-The **Conditions** tab answers that with a verdict from GO to NO-GO for your location or a saved site. That verdict is based on the current weather, wind at 10, 80 and 120 metres, and the geomagnetic Kp index, because a disturbed magnetic field can upset your GPS fix and GPS Rescue. An optional airspace and NOTAM check is available if you supply your own API keys. If you lose signal at the field, the last reading is still there.
+Вкладка **Conditions** отвечает на этот вопрос вердиктом от GO до NO-GO для вашего местоположения или сохранённой точки. Вердикт основан на текущей погоде, ветре на высотах 10, 80 и 120 метров и геомагнитном индексе Kp, потому что возмущённое магнитное поле может нарушить фикс GPS и работу GPS Rescue. Если указать собственные ключи API, доступна опциональная проверка воздушного пространства и NOTAM. Если в поле пропадёт сигнал, последние показания останутся на месте.
 
 <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-  <img src="/img/ios-app/conditions.png" alt="Flying conditions" width="30%" />
+  <img src="/img/ios-app/conditions.png" alt="Условия для полёта" width="30%" />
 </div>
 
-## Connecting
+## Подключение {#connecting}
 
-iPhones do not do USB serial to a flight controller, so the app connects wirelessly. You will need one of:
+iPhone не умеет работать с USB-последовательным портом полётного контроллера, поэтому приложение подключается по беспроводной связи. Понадобится что-то одно из перечисленного:
 
-- **A Bluetooth flight controller**, or a BLE serial module on an MSP UART. Modules using the common `FFE0` serial service (HM-10, HC-08, CC2541 style) or the Nordic UART Service are supported. Pick yours from the scan list.
-- **The [Betaflight bridge](https://github.com/betaflight/bridge)**, an ESP32-S3 that plugs into your flight controller's USB port and exposes it over Wi-Fi. Enter its address in the Network option (port 5761).
-- **An ExpressLRS receiver in Wi-Fi mode**, connected the same way over the network. ExpressLRS turns the radio link off while Wi-Fi is on, so this is for the bench, not for flying.
+- **Полётный контроллер с Bluetooth** или модуль последовательного порта BLE на MSP UART. Поддерживаются модули с распространённым последовательным сервисом `FFE0` (типа HM-10, HC-08, CC2541) и Nordic UART Service. Свой модуль выбирается из списка найденных устройств.
+- **[Betaflight bridge](https://github.com/betaflight/bridge)** — ESP32-S3, который подключается к USB-порту полётного контроллера и предоставляет к нему доступ по Wi-Fi. Его адрес вводится в опции Network (порт 5761).
+- **Приёмник ExpressLRS в режиме Wi-Fi**, подключённый таким же образом по сети. ExpressLRS отключает радиолинк, пока включён Wi-Fi, так что это для стенда, а не для полётов.
 
-Recent connections are remembered for one-tap reconnect. The first time you connect over the network, iOS will ask for Local Network permission, which the app needs.
+Последние подключения запоминаются для переподключения одним касанием. При первом подключении по сети iOS запросит разрешение на доступ к локальной сети, которое приложению необходимо.
 
-## Requirements and limitations
+## Требования и ограничения {#requirements-and-limitations}
 
-- iPhone running iOS 17 or later. The layout is iPhone and portrait only for now.
-- Firmware flashing and full setup (ports, receiver, modes, motors, OSD, Blackbox, presets and so on) stay in the desktop and web app at [app.betaflight.com](https://app.betaflight.com).
-- Betaflight 2026.12 firmware or later. The app is being prepared alongside the upcoming 2026.12 release, so beta testers will need a 2026.12 build on their flight controller.
+- iPhone с iOS 17 или новее. Пока что интерфейс рассчитан только на iPhone и только на портретную ориентацию.
+- Прошивка и полная настройка (порты, приёмник, режимы, моторы, OSD, Blackbox, пресеты и так далее) остаются в десктопном и веб-приложении на [app.betaflight.com](https://app.betaflight.com).
+- Прошивка Betaflight 2026.12 или новее. Приложение готовится вместе с предстоящим релизом 2026.12, поэтому бета-тестерам понадобится сборка 2026.12 на своём полётном контроллере.
 
-## Feedback
+## Обратная связь {#feedback}
 
-This is a beta, and we want to hear what breaks. Send feedback from inside TestFlight: take a screenshot in the app, or use **Send Beta Feedback** in the TestFlight app. Tell us your flight controller, firmware version and how you connected.
+Это бета, и мы хотим знать, что ломается. Отзывы можно отправлять прямо из TestFlight: достаточно сделать скриншот в приложении или воспользоваться **Send Beta Feedback** в приложении TestFlight. Стоит указать свой полётный контроллер, версию прошивки и способ подключения.
 
-The App Store release follows once the beta has settled. Until then, [join the TestFlight beta](https://testflight.apple.com/join/E6bH9Rcf).
+Релиз в App Store состоится после того, как бета стабилизируется. А пока можно [присоединиться к бете в TestFlight](https://testflight.apple.com/join/E6bH9Rcf).

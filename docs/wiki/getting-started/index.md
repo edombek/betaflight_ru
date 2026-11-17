@@ -1,15 +1,15 @@
 ---
 sidebar_position: 0
-title: About Betaflight
+title: О Betaflight
 ---
 
-Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings. It exists so that every pilot, whatever they fly and whoever made their hardware, gets precise, predictable and reliable flight, and so that the knowledge behind it stays open to everyone.
+Betaflight — свободное программное обеспечение с открытым исходным кодом для управления полётом дронов любого типа: от гоночных и фристайл до киносъёмки, дальних полётов, микроаппаратов и крыльев. Оно существует для того, чтобы каждый пилот — независимо от того, на чём он летает и кто сделал его оборудование, — получал точный, предсказуемый и надёжный полёт, а знания, стоящие за этим, оставались открытыми для всех.
 
-We fix Betaflight. Manufacturers support their hardware. Pilots own their builds. See [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support) for who to ask when something goes wrong.
+Мы исправляем Betaflight. Производители поддерживают своё оборудование. Пилоты отвечают за свои сборки. О том, к кому обращаться, когда что-то идёт не так, см. [Поддержка оборудования и получение помощи](/docs/wiki/getting-started/hardware-support).
 
-If you're flying an FPV quadcopter, you're probably running Betaflight on the flight controller. A flight controller is basically a computer that reads the sensors (gyro, accelerometer, GPS, etc...), computes the desired actions to take, sends the commands to the ESC to control the motors, generate thrust, and keep the quadcopter in the air. It can also control other peripherals (VTX control, radio link telemetry, LEDs).
+Если речь идёт о FPV-квадрокоптере, то на полётном контроллере почти наверняка работает Betaflight. Полётный контроллер — по сути компьютер, который читает показания датчиков (гироскоп, акселерометр, GPS и т. д.), вычисляет нужные действия, отправляет команды на ESC для управления моторами, создаёт тягу и удерживает квадрокоптер в воздухе. Он также может управлять другими периферийными устройствами (управление VTX, телеметрия радиолинка, светодиоды).
 
-Betaflight is the software that runs on the flight controller to do all of this
+Betaflight — это программное обеспечение, которое работает на полётном контроллере и делает всё это
 
 ```mermaid
 %%{ init: { 'flowchart': { 'curve': 'basis' } } }%%
@@ -66,7 +66,7 @@ style hdvtx stroke-dasharray: 3 3
 
 ```
 
-## A bit about Betaflight's history...
+## Немного об истории Betaflight… {#a-bit-about-betaflights-history}
 
 ```mermaid
 flowchart LR
@@ -81,22 +81,22 @@ baseflight -- Fork --> cleanflight
 cleanflight -- Fork --> betaflight
 ```
 
-Starting with a bit of a history lesson, the first flight controller software was called Multiwii. It ran on 8-bit microcontrollers, like an arduino, and as the name suggests, using a gyro board from the Nintendo Wii controllers. It was a great start, but was limited by the 8-bit microcontroller.
+Начнём с небольшого экскурса в историю: первое программное обеспечение для полётных контроллеров называлось Multiwii. Оно работало на 8-битных микроконтроллерах вроде Arduino и, как следует из названия, использовало плату гироскопа от контроллеров Nintendo Wii. Это было отличное начало, но возможности ограничивал 8-битный микроконтроллер.
 
-The next step was to move to more powerful microcontrollers, and the flight controller software to do this was called Baseflight, which was a port of Multiwii to 32-bit microcontrollers.
+Следующим шагом стал переход на более мощные микроконтроллеры, и программное обеспечение для этого называлось Baseflight — это был порт Multiwii на 32-битные микроконтроллеры.
 
-Due to some disagreements, the Baseflight project was forked into Cleanflight. Cleanflight was a norm for a pretty good while.
+Из-за некоторых разногласий проект Baseflight был ответвлён в Cleanflight. Cleanflight довольно долго оставался нормой.
 
-For even further experimentation, Betaflight was forked from Cleanflight as a way to have more cutting-edge features in a separate firmware option (thus the name, coined by [Grimreach July 2015](https://www.rcgroups.com/forums/showthread.php?p=32240128)). You also see a lot of the support section having Cleanflight mentioned, but we're working on getting everything up to date. Betaflight has since overtaken Cleanflight in popularity, and is now the most popular flight controller software out there, with a lot of features and very active development.
+Для дальнейших экспериментов Betaflight был ответвлён от Cleanflight как способ получить более передовые функции в отдельном варианте прошивки (отсюда и название, придуманное [Grimreach в июле 2015 года](https://www.rcgroups.com/forums/showthread.php?p=32240128)). В разделе поддержки до сих пор часто упоминается Cleanflight, но мы работаем над тем, чтобы всё было актуально. С тех пор Betaflight обошёл Cleanflight по популярности и теперь является самым популярным программным обеспечением для полётных контроллеров, с множеством функций и очень активной разработкой.
 
-## Betaflight Features
+## Возможности Betaflight {#betaflight-features}
 
-Betaflight is constantly being updated with new features and improvements. It flies everything from tiny whoops, racing and freestyle quads to cinematic rigs, long range craft, tri/hex/octocopters and wings, and is expanding into GPS rescue and autonomous flight.
+Betaflight постоянно обновляется новыми функциями и улучшениями. Он летает на всём: от крошечных tinywhoop, гоночных и фристайл-квадов до киносъёмочных платформ, дальнолётных аппаратов, три-/гекса-/октокоптеров и крыльев, — и развивается в сторону GPS Rescue и автономного полёта.
 
-- **Wide Target Support** - Betaflight runs on flight controllers from a considerable number of manufacturers. Support for each board comes from its manufacturer, see [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support).
-- **Receiver Protocol Support** - Betaflight supports a wide variety of receiver protocols, including CRSF, Ghost, FPort, SBUS, Spektrum, and more.
-- **ESC Protocol Support** - Betaflight supports a wide variety of ESC protocols. The main one used on nearly everything is DShot, but there are also other protocols like Oneshot, Multishot, and even PWM if you really need them.
-- **Precision Tuning** - Whether you're tuning a tinywhoop, a 5" quad, or a 7"+ macro, you can tune your craft to get the best performance out of it. With tune and filter presets, you can get a good starting point within seconds.
-- **RGB LEDs** - Using any standard WS2811 LED strip, you can add a pop of color to your quad. You can even use the LEDs to display flight information, like battery level warnings, flight mode, status for troubleshooting, and more.
-- **Wide Sensor Variety** - Betaflight can take advantage of a wide variety of sensors. The gyroscope is used for most basic flight control with acro mode, but you can also use an accelerometer for self-leveling, a magnetometer for global heading, a barometer for altitude measurement, and a GPS for GPS rescue and info.
-- **OSD** - Betaflight supports on-screen display for pretty much any video system, be it analog or digital. You can display pretty much any information you want, from battery voltage and current draw, to GPS coordinates, speed, flight timers, artificial horizons, and more. You can also use the OSD to configure some settings and check post-flight statistics.
+- **Широкая поддержка таргетов** — Betaflight работает на полётных контроллерах от значительного числа производителей. Поддержку каждой платы обеспечивает её производитель, см. [Поддержка оборудования и получение помощи](/docs/wiki/getting-started/hardware-support).
+- **Поддержка протоколов приёмников** — Betaflight поддерживает множество протоколов приёмников, включая CRSF, Ghost, FPort, SBUS, Spektrum и другие.
+- **Поддержка протоколов ESC** — Betaflight поддерживает множество протоколов ESC. Основной, используемый почти везде, — DShot, но есть и другие протоколы, такие как Oneshot, Multishot и даже PWM, если они действительно нужны.
+- **Точный тюнинг** — идёт ли речь о tinywhoop, 5-дюймовом кваде или макроаппарате от 7 дюймов, можно настроить аппарат так, чтобы получить от него максимальную производительность. С пресетами тюнинга и фильтров хорошая отправная точка появляется за считаные секунды.
+- **RGB-светодиоды** — с любой стандартной светодиодной лентой WS2811 можно добавить кваду ярких красок. Светодиоды можно даже использовать для отображения полётной информации: предупреждений о заряде батареи, режима полёта, состояния для устранения неполадок и многого другого.
+- **Большое разнообразие датчиков** — Betaflight может использовать множество датчиков. Гироскоп применяется для базового управления полётом в режиме Acro, но также можно использовать акселерометр для самовыравнивания, магнитометр для глобального курса, барометр для измерения высоты и GPS для GPS Rescue и получения информации.
+- **OSD** — Betaflight поддерживает экранный дисплей практически для любой видеосистемы, аналоговой или цифровой. На экран можно вывести почти любую информацию: от напряжения батареи и потребляемого тока до координат GPS, скорости, таймеров полёта, искусственного горизонта и многого другого. С помощью OSD также можно настроить некоторые параметры и посмотреть статистику после полёта.

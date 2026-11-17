@@ -2,152 +2,152 @@
 sidebar_position: 3
 ---
 
-# Configuration Tab
+# Вкладка Configuration {#configuration-tab}
 
-This is where most of the main configuration of your flight controller will be done. This includes things
-like setting up your PID Loop and gyro frequencies, enabling sensors not set in the ports tab, and many others
+Здесь выполняется большая часть основной настройки полётного контроллера. Это включает в себя
+такие вещи, как настройка частоты контура ПИД и гироскопа, включение датчиков, не заданных во вкладке Ports, и многое другое
 
-![Ports tab](/img/betaflight_configurator_configuration_tab.png)
+![Вкладка Ports](/img/betaflight_configurator_configuration_tab.png)
 
-## System Configuration
+## Системная конфигурация {#system-configuration}
 
-### Gyro Update Frequency
+### Частота обновления гироскопа {#gyro-update-frequency}
 
-The rate at which the gyro is sampled. In most recent versions of Betaflight, it will default and lock to the frequency
-that the gyro runs best at (8KHz for the MPU6000, 3.2KHz for the BMI270, etc...)
+Частота, с которой сэмплируется гироскоп. В большинстве последних версий Betaflight она по умолчанию фиксируется на частоте,
+на которой гироскоп работает лучше всего (8KHz для MPU6000, 3.2KHz для BMI270 и т. д.)
 
-### PID Loop Frequency
+### Частота контура ПИД {#pid-loop-frequency}
 
-The frequency at which the PID loop computations are done. This is basically all of the math that goes into actual
-flight control. When using dshot300 you may see the PID loop reset to 4K if you manually attempt to set 8K, dshot300
-does not send updates fast enough to make use of 8K PID loop so 4K is selected to save CPU time.
+Частота, с которой выполняются вычисления контура ПИД. По сути, это вся математика, которая обеспечивает собственно
+управление полётом. При использовании dshot300 можно увидеть, что контур ПИД сбрасывается на 4K, если вручную попытаться задать 8K: dshot300
+не отправляет обновления достаточно быстро, чтобы использовать преимущества контура ПИД 8K, поэтому выбирается 4K для экономии процессорного времени.
 
-Recommended PID loop and motor output combinations, With RPM filtering enabled, are 2K/dshot150, 4K/dshot300 and
-8K/dshot600. Exception is when using the BMI270 gyro in which case the rates are 3.2K/1.6K
-
-:::info
-
-Usually it's best to have it set to the same frequency as the gyro, or a half of it if you are using a slower MCU
-and a high gyro frequency (8KHz gyro would be 4KHz PID loop on an F411)
-
-:::
-
-### Sensor Toggles
-
-| Sensor        | Description                                                                                  |
-| :------------ | :------------------------------------------------------------------------------------------- |
-| Accelerometer | Enable or disable the accelerometer, which is used for self-stabilization features           |
-| Barometer     | Enable or disable the barometer. If present, it's used for altitude measurement              |
-| Magnetometer  | Enable or disable the magnetometer. If present, it's used to tell the real world orientation |
-
-## Accelerometer Trim
-
-Trim the accelerometer to compensate for any errors in the accelerometer readings. Only visible when the
-accelerometer option is enabled
-
-## Camera
-
-Used to set the camera angle to be used for things like FPV angle mix mode and artificial horizon. Only visible
-when the accelerometer option is enabled
-
-## Arming
-
-Set a maximum angle that the craft can be tilted at while arming, to prevent arming the craft when it's in an unsafe
-position
+Рекомендуемые сочетания частоты контура ПИД и выходов моторов при включённой RPM-фильтрации — 2K/dshot150, 4K/dshot300 и
+8K/dshot600. Исключение — гироскоп BMI270, для которого частоты составляют 3.2K/1.6K
 
 :::info
 
-Unless you specifically need a failsafe like this, setting it to 180 degrees will disable the check, and you can arm
-the craft in any position, useful for flip over after crash
+Обычно лучше задавать ту же частоту, что и у гироскопа, или вдвое меньшую, если используется более медленный MCU
+и высокая частота гироскопа (при гироскопе 8KHz контур ПИД будет 4KHz на F411)
 
 :::
 
-## Board and Sensor Alignment
+### Датчики {#sensor-toggles}
 
-Allows you to virtually offset the FC and other sensors if they're mounted in a non-standard way.
-For a full explanation of orientation conventions, see the [Flight Controller Orientation guide](/docs/wiki/guides/current/Flight-Controller-Orientation).
+| Датчик        | Описание                                                                                                          |
+| :------------ | :---------------------------------------------------------------------------------------------------------------- |
+| Accelerometer | Включить или отключить акселерометр, который используется для функций самовыравнивания                            |
+| Barometer     | Включить или отключить барометр. Если он есть, используется для измерения высоты                                  |
+| Magnetometer  | Включить или отключить магнитометр. Если он есть, используется для определения реальной ориентации в пространстве |
+
+## Триммирование акселерометра {#accelerometer-trim}
+
+Триммирование акселерометра для компенсации погрешностей в его показаниях. Отображается только при
+включённой опции акселерометра
+
+## Камера {#camera}
+
+Используется для задания угла камеры, который нужен для таких вещей, как режим FPV angle mix и искусственный горизонт. Отображается только
+при включённой опции акселерометра
+
+## Арминг {#arming}
+
+Задаёт максимальный угол наклона аппарата при армировании, чтобы предотвратить армирование, когда аппарат находится в небезопасном
+положении
+
+:::info
+
+Если только такой фейлсейф не нужен специально, значение 180 градусов отключает проверку, и аппарат можно взвести в любом
+положении — удобно для переворота после краша
+
+:::
+
+## Ориентация платы и датчиков {#board-and-sensor-alignment}
+
+Позволяет виртуально смещать FC и другие датчики, если они установлены нестандартным образом.
+Полное объяснение соглашений об ориентации см. в [руководстве по ориентации полётного контроллера](/docs/wiki/guides/current/Flight-Controller-Orientation).
 
 :::tip
 
-If the 3d model preview is not responding correctly to real world movement, it's most likely because the board
-alignment is incorrect. Use the alignment options to fix it. Go in increments of 90 degrees (45 if it's a diagonally mounted FC)
-and test the preview after each change
+Если предпросмотр 3D-модели не реагирует на движения в реальном мире корректно, скорее всего, неверна ориентация
+платы. Исправьте её с помощью параметров выравнивания. Двигайтесь шагами по 90 градусов (45, если FC установлен по диагонали)
+и проверяйте предпросмотр после каждого изменения
 
 :::
 
-## Personalization
+## Персонализация {#personalization}
 
-Allows you to set a craft and pilot name to be shown in the OSD, blackbox logs and diff/dump outputs
+Позволяет задать имя аппарата и пилота, которое будет отображаться в OSD, логах чёрного ящика и выводе diff/dump
 
-## DShot Beacon Configuration
+## Настройка DShot Beacon {#dshot-beacon-configuration}
 
-Running a high frequency signal on the motor output to make the motors resonate and make a sound. A good alternative
-for an actual buzzer, but it cannot be activated in flight (as the motors are spinning), isn't as loud, and can't be
-used for a long time as the motors may draw excessive current and overheat
+Подача высокочастотного сигнала на выходы моторов, чтобы моторы резонировали и издавали звук. Хорошая альтернатива
+настоящему зуммеру, но его нельзя активировать в полёте (так как моторы вращаются), он не такой громкий и не может
+использоваться долго, поскольку моторы могут потреблять чрезмерный ток и перегреваться
 
-| Setting     | Description                                             |
-| :---------- | :------------------------------------------------------ |
-| Beacon Tone | You can pick from 5 different tones                     |
-| RX_LOST     | Enable or disable the tone when the RX signal is lost   |
-| RX_SET      | Enable or disable the tone when the `BEEPER` mode is on |
+| Настройка   | Описание                                                 |
+| :---------- | :------------------------------------------------------- |
+| Beacon Tone | Можно выбрать один из 5 разных тонов                     |
+| RX_LOST     | Включить или отключить тон при потере сигнала RX         |
+| RX_SET      | Включить или отключить тон, когда включён режим `BEEPER` |
 
-## Other features
+## Другие функции {#other-features}
 
-A list of various different features that can be enabled or disabled, and may or may not be present on your flight
-controller
+Список различных функций, которые можно включить или отключить; они могут присутствовать на вашем полётном
+контроллере, а могут и не присутствовать
 
-| Setting            | Description                                                                                                                                                                                                                    |
-| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AIRMODE            | Permanently enable airmode, which will give the craft more control authority in the air when at 0 throttle                                                                                                                     |
-| CHANNEL_FORWARDING | Allows you to forward an aux channel to a motor/servo output                                                                                                                                                                   |
-| DISPLAY            | Enables the display feature, which allows you to use a small OLED display to show various information. If enabled and no display is connected, the FC will take about 10s longer to boot. It's not recommended to use nowadays |
-| GPS                | Enable GPS support, do not enable when there is no GNSS unit attached                                                                                                                                                          |
-| INFLIGHT_ACC_CAL   | Allows you to calibrate the accelerometer in flight                                                                                                                                                                            |
-| LED_STRIP          | Enables the LED strip feature, which allows you to control WS2812B RGB LEDs                                                                                                                                                    |
-| OSD                | Enables the OSD, you can configure it in the OSD tab that will appear when you enable this                                                                                                                                     |
-| SERVO_TILT         | Enables the `CAMSTAB` mode, which will stabilize the camera angle by up to two servos set in a gimbal configuration                                                                                                            |
-| SOFTSERIAL         | Emulates a serial port on a different output, or splits an RX-TX UART pair. Allows you to use it as an extra UART                                                                                                              |
-| SONAR              | Enables sonar support, but this feature is not recommended for use nowadays                                                                                                                                                    |
-| TRANSPONDER        | Enables the race transponder feature if your hardware supports it                                                                                                                                                              |
+| Настройка          | Описание                                                                                                                                                                                                                                   |
+| :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AIRMODE            | Постоянно включает airmode, что даёт аппарату больше управляемости в воздухе при нулевом газе                                                                                                                                              |
+| CHANNEL_FORWARDING | Позволяет перенаправлять AUX-канал на выход мотора или сервопривода                                                                                                                                                                        |
+| DISPLAY            | Включает функцию дисплея, которая позволяет использовать небольшой OLED-дисплей для отображения различной информации. Если функция включена, а дисплей не подключён, FC будет загружаться примерно на 10 с дольше. Сейчас не рекомендуется |
+| GPS                | Включает поддержку GPS; не включайте, если модуль GNSS не подключён                                                                                                                                                                        |
+| INFLIGHT_ACC_CAL   | Позволяет калибровать акселерометр в полёте                                                                                                                                                                                                |
+| LED_STRIP          | Включает функцию светодиодной ленты, позволяющую управлять RGB-светодиодами WS2812B                                                                                                                                                        |
+| OSD                | Включает OSD; настроить его можно во вкладке OSD, которая появится после включения                                                                                                                                                         |
+| SERVO_TILT         | Включает режим `CAMSTAB`, который стабилизирует угол камеры с помощью до двух сервоприводов, настроенных по схеме подвеса                                                                                                                  |
+| SOFTSERIAL         | Эмулирует последовательный порт на другом выходе или разделяет пару RX-TX UART. Позволяет использовать его как дополнительный UART                                                                                                         |
+| SONAR              | Включает поддержку сонара, но сейчас эту функцию не рекомендуется использовать                                                                                                                                                             |
+| TRANSPONDER        | Включает функцию гоночного транспондера, если ваше оборудование её поддерживает                                                                                                                                                            |
 
 :::info
 
-Softserial is useful for FCs that don't have enough UARTs to support all of the features you want to use. However,
-there are some limitations.
+Softserial полезен для FC, у которых не хватает UART для всех нужных функций. Однако
+у него есть некоторые ограничения.
 
-- It runs at a lower baud rate. Works well at 9600, but not so well on higher rates
-- Consumes more CPU resources, and puts an extra load on the CPU. So not ideal for lower performance MCUs
-- It's not ideal to run a receiver on a softserial port due to duty cycle limitations
-- Some ports may work better than others. `LED_STRIP` usually works all the time, but you may need to experiment with others
-- And lastly, you cannot have more than two softserial ports active at the same time
+- Он работает на меньшей скорости передачи. Хорошо работает на 9600, но не так хорошо на более высоких скоростях
+- Потребляет больше ресурсов CPU и создаёт дополнительную нагрузку на процессор. Поэтому не идеален для малопроизводительных MCU
+- Из-за ограничений рабочего цикла не идеально использовать softserial-порт для приёмника
+- Некоторые порты могут работать лучше других. `LED_STRIP` обычно работает всегда, но с остальными может понадобиться поэкспериментировать
+- И последнее: одновременно нельзя иметь более двух активных softserial-портов
 
 :::
 
-## Beeper Configuration
+## Настройка зуммера {#beeper-configuration}
 
-Toggle different triggers when the beeper should be active
+Переключение различных триггеров, при которых должен срабатывать зуммер
 
-| Setting                | Description                                                                                                            |
-| :--------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| GYRO_CALIBRATED        | Beeps when the gyroscope has been calibrated                                                                           |
-| RX_LOST                | Beeps when the RX signal is lost (repeats until the signal is regained)                                                |
-| RX_LOST_LANDING        | Beeps when the RX signal is lost, and the craft is in a landing phase                                                  |
-| DISARMING              | Beeps when the craft is disarmed                                                                                       |
-| ARMING                 | Beeps when the craft is armed                                                                                          |
-| ARMING_GPS_FIX         | Beeps when the craft is armed, and the GPS has a fix                                                                   |
-| BAT_CRIT_LOW           | Beeps when the battery is critically low according to the value set in the Battery tab (repeats)                       |
-| BAT_LOW                | Beeps when the battery is low according to the value set in the Battery tab (repeats)                                  |
-| GPS_STATUS             | Beeps x amount of times depending on the amount of satellites found                                                    |
-| RX_SET                 | Beeps when the `BEEPER` mode is on                                                                                     |
-| ACC_CALIBRATION        | Beeps when the inflight accelerometer calibration is successful                                                        |
-| ACC_CALIBRATION_FAIL   | Beeps when the inflight accelerometer calibration fails                                                                |
-| READY_BEEP             | Beeps when the craft has a GPS fix and is ready to be armed                                                            |
-| DISARM_REPEAT          | Beeps when the sticks are in a disarm position                                                                         |
-| ARMED                  | Beeps when the craft is armed and motors are not spinning (repeats until throttle is raised, or the craft is disarmed) |
-| SYSTEM_INIT            | Beeps when the FC has been powered on                                                                                  |
-| USB                    | Beeps when the FC is powered by USB, disable this to prevent beeping when configuring on the bench                     |
-| BLACKBOX_ERASE         | Beeps when the blackbox has been erased                                                                                |
-| CRASH_FLIP             | Beeps when the crash flip mode is active                                                                               |
-| CAM_CONNECTION_OPEN    | Beeps when the 5 key OSD menu is opened                                                                                |
-| CAM_CONNECTION_CLOSE   | Beeps when the 5 key OSD menu is closed                                                                                |
-| RC_SMOOTHING_INIT_FAIL | Beeps when the craft is armed and RC smoothing has not been initialized                                                |
+| Настройка              | Описание                                                                                                      |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------ |
+| GYRO_CALIBRATED        | Пищит после калибровки гироскопа                                                                              |
+| RX_LOST                | Пищит при потере сигнала RX (повторяется до восстановления сигнала)                                           |
+| RX_LOST_LANDING        | Пищит при потере сигнала RX, когда аппарат находится на этапе посадки                                         |
+| DISARMING              | Пищит при дизарме аппарата                                                                                    |
+| ARMING                 | Пищит при армировании аппарата                                                                                |
+| ARMING_GPS_FIX         | Пищит при армировании аппарата, когда у GPS есть фикс                                                         |
+| BAT_CRIT_LOW           | Пищит при критически низком заряде аккумулятора согласно значению во вкладке Battery (повторяется)            |
+| BAT_LOW                | Пищит при низком заряде аккумулятора согласно значению во вкладке Battery (повторяется)                       |
+| GPS_STATUS             | Пищит определённое число раз в зависимости от количества найденных спутников                                  |
+| RX_SET                 | Пищит, когда включён режим `BEEPER`                                                                           |
+| ACC_CALIBRATION        | Пищит при успешной калибровке акселерометра в полёте                                                          |
+| ACC_CALIBRATION_FAIL   | Пищит при неудачной калибровке акселерометра в полёте                                                         |
+| READY_BEEP             | Пищит, когда у аппарата есть GPS-фикс и он готов к армированию                                                |
+| DISARM_REPEAT          | Пищит, когда стики находятся в положении для дизарма                                                          |
+| ARMED                  | Пищит, когда аппарат взведён и моторы не вращаются (повторяется, пока не поднят газ или аппарат не дизармлен) |
+| SYSTEM_INIT            | Пищит при подаче питания на FC                                                                                |
+| USB                    | Пищит, когда FC питается от USB; отключите, чтобы не было писков при настройке на стенде                      |
+| BLACKBOX_ERASE         | Пищит после стирания чёрного ящика                                                                            |
+| CRASH_FLIP             | Пищит, когда активен режим переворота после краша (crash flip)                                                |
+| CAM_CONNECTION_OPEN    | Пищит при открытии OSD-меню с пятью кнопками                                                                  |
+| CAM_CONNECTION_CLOSE   | Пищит при закрытии OSD-меню с пятью кнопками                                                                  |
+| RC_SMOOTHING_INIT_FAIL | Пищит, когда аппарат взведён, а сглаживание RC не инициализировано                                            |

@@ -1,27 +1,27 @@
 ---
-title: The Betaflight App Is Adopting TypeScript, Incrementally
+title: Betaflight App постепенно переходит на TypeScript
 date: 2026-09-06
 authors: ['blckmn']
 ---
 
-The Betaflight App is now type-checked. Three TypeScript files had already made their way into the tree over the past fortnight, but nothing was checking them: Vite quietly stripped the types and moved on. With [#5503](https://github.com/betaflight/betaflight-configurator/pull/5503) the repository has a `tsconfig.json`, `vue-tsc` runs as part of `npm run lint`, and ESLint understands `.ts` files and `<script setup lang="ts">` blocks. CI and the pre-commit hook gate on it like they do on lint.
+Теперь Betaflight App проходит проверку типов. За последние две недели в дерево уже попали три файла TypeScript, но никто их не проверял: Vite молча отбрасывал типы и шёл дальше. С [#5503](https://github.com/betaflight/betaflight-configurator/pull/5503) в репозитории появился `tsconfig.json`, `vue-tsc` запускается в составе `npm run lint`, а ESLint понимает файлы `.ts` и блоки `<script setup lang="ts">`. CI и pre-commit hook проверяют это так же, как и lint.
 
 <!--truncate-->
 
-## Why
+## Зачем {#why}
 
-The app talks to the flight controller through a large, loosely typed object graph: the `FC` state, MSP replies, CLI output. Most of the bugs we chase are shape mismatches: a field that moved, a `null` nobody handled, a wire format that changed. Last week a port-annotation feature was built against a function mask the firmware had already stopped sending; the code was fine, the assumption was not. Types make those assumptions visible, and the compiler enforces them on every refactor rather than relying on grep.
+Приложение общается с полётным контроллером через большой, слабо типизированный граф объектов: состояние `FC`, ответы MSP, вывод CLI. Большинство ошибок, которые мы ищем, — это несовпадения форм: поле, которое переехало, `null`, который никто не обработал, изменившийся формат передачи. На прошлой неделе функция аннотации портов была построена на маске функций, которую прошивка уже перестала отправлять; код был в порядке, а предположение — нет. Типы делают такие предположения видимыми, и компилятор проверяет их при каждом рефакторинге, а не полагается на grep.
 
-## The Approach
+## Подход {#the-approach}
 
-- **No rewrite.** `src/js` (MSP, FC, serial) stays JavaScript. Users see no change.
-- **New code is TypeScript**, as `.ts` files or `<script setup lang="ts">`, in strict mode from day one.
-- **Legacy JavaScript is importable, not judged.** `allowJs` lets TypeScript consume it; `checkJs: false` means it is not type-checked. Where TS needs a shape from a JS module, a JSDoc `@type` on that module is enough.
-- **Convert as you touch.** A composable or store you materially change may be converted in the same pull request, one file per PR so reviews stay small.
-- **Ratchet later.** Once enough of a folder is TypeScript, `allowJs` is switched off there and the FC state gets a sealed interface. That is the next phase, tracked in the repository's `AGENTS.md`.
+- **Без переписывания.** `src/js` (MSP, FC, serial) остаётся на JavaScript. Пользователи не заметят изменений.
+- **Новый код — на TypeScript** в виде файлов `.ts` или `<script setup lang="ts">`, в строгом режиме с первого дня.
+- **Легаси-JavaScript можно импортировать, но его не судят.** `allowJs` позволяет TypeScript его использовать; `checkJs: false` означает, что он не проверяется на типы. Там, где TS нужна форма из модуля JS, достаточно JSDoc `@type` в этом модуле.
+- **Конвертировать по мере правок.** Композабл или стор, который существенно меняется, можно конвертировать в том же пул-реквесте, по одному файлу на PR, чтобы ревью оставались небольшими.
+- **Постепенно ужесточать.** Когда в папке станет достаточно TypeScript, там отключат `allowJs`, а состояние FC получит закрытый интерфейс. Это следующая фаза, она отслеживается в `AGENTS.md` репозитория.
 
-## For Contributors
+## Для контрибьюторов {#for-contributors}
 
-Nothing changes in how you build or run the app. `npm run lint` now includes the type-check; `npm run typecheck` runs it alone. If you open a pull request that adds a JavaScript file where a TypeScript one would do, expect a reviewer to ask for the `.ts` version.
+В том, как собирать и запускать приложение, ничего не меняется. `npm run lint` теперь включает проверку типов; `npm run typecheck` запускает её отдельно. Если в пул-реквесте добавляется файл JavaScript там, где подошёл бы TypeScript, стоит ожидать, что ревьюер попросит версию с `.ts`.
 
-Questions and discussion are welcome in the development channels on the [Betaflight Discord](https://discord.betaflight.com/invite).
+Вопросы и обсуждение приветствуются в каналах разработки [Betaflight Discord](https://discord.betaflight.com/invite).

@@ -2,10 +2,10 @@
 sidebar_position: 17
 ---
 
-# Led Strip Tab
+# Вкладка Led Strip {#led-strip-tab}
 
 :::note
-Sorry; this Wiki page has not yet been written.
+К сожалению, эта страница Wiki ещё не написана.
 :::
 
-For more information about LED strip configuration, see the [LED Strip Functionality guide](/docs/wiki/guides/current/LED-Strip-Functionality).
+Дополнительную информацию о настройке светодиодной ленты см. в [руководстве по функциональности светодиодной ленты](/docs/wiki/guides/current/LED-Strip-Functionality).

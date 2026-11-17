@@ -2,187 +2,187 @@
 sidebar_position: 3
 ---
 
-# Troubleshooting
+# Устранение неполадок {#troubleshooting}
 
-It is an unfortunate fact that sometimes things just go wrong. Be that on by a fault in the software, or a user configuration error. This page will cover some of the more common issues that you may encounter, and how to resolve them
+К сожалению, иногда что-то идёт не так — из-за ошибки в программном обеспечении или из-за ошибки в конфигурации пользователя. На этой странице разобраны некоторые из наиболее частых проблем, с которыми можно столкнуться, и способы их решения
 
-## Connecting Issues
+## Проблемы с подключением {#connecting-issues}
 
-### No COM Port Appears
+### Не появляется COM-порт {#no-com-port-appears}
 
-- Make sure that you are plugging the USB cable into the flight controller. There may be parts that may have a USB port, so don't confuse it with your flight controller A DJI Air Unit is a video transmitter.
-  Neither should you try to connect your radio to the configurator. The Betaflight App is not meant be used to set up your radio, use your radio's software for that (OpenTX companion, EdgeTX Buddy, etc.)
-- Make sure you are using a USB cable that is capable of data transfer. Some USB cables are only for charging
-- You may need to install the drivers for your flight controller. There is a download link for the ImpulseRC Driver
-  Fixer tool in the configurator, or you can download it from [here](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer)
-- If you are still experiencing issues, try shutting down/uninstalling any other software that may be using the COM
-  port. 3d printing software is a common culprit
+- Убедитесь, что USB-кабель подключён к полётному контроллеру. В устройстве могут быть части с USB-портом, поэтому не путайте их с полётным контроллером: DJI Air Unit — это видеопередатчик.
+  Не стоит также пытаться подключить к конфигуратору аппаратуру управления. Betaflight App не предназначено для настройки аппаратуры, для этого используйте её собственное ПО (OpenTX companion, EdgeTX Buddy и т. п.)
+- Убедитесь, что используется USB-кабель, способный передавать данные. Некоторые USB-кабели предназначены только для зарядки
+- Возможно, потребуется установить драйверы для полётного контроллера. В конфигураторе есть ссылка для скачивания утилиты ImpulseRC Driver
+  Fixer, или её можно скачать [здесь](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer)
+- Если проблемы остаются, попробуйте закрыть или удалить другое программное обеспечение, которое может использовать COM-порт.
+  Часто виновато ПО для 3D-печати
 
-### No COM Port Appears After Enabling HID
+### COM-порт не появляется после включения HID {#no-com-port-appears-after-enabling-hid}
 
-If you enable HID Joystil emulation in the configurator, it will take over the USB connection. If you need to connect to the FC normally again, enable `Show all serial devices` in the configurator options
+Если в конфигураторе включить эмуляцию HID-джойстика, она займёт USB-подключение. Чтобы снова подключиться к FC обычным образом, включите `Show all serial devices` в настройках конфигуратора
 
-![Show all serial devices](/img/betaflight_configurator_show_all_serial_devices.png)
+![Показать все последовательные устройства](/img/betaflight_configurator_show_all_serial_devices.png)
 
-### Can Connect to the FC, But Can't Flash
+### Подключение к FC есть, но прошивка не устанавливается {#can-connect-to-the-fc-but-cant-flash}
 
-Usually also caused by missing drivers. You can install the drivers using the ImpulseRC Driver Fixer tool, which can be downloaded [here](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer). You may also want to install all the necessary drivers manually. Starting from Windows 10 we no longer require STM32 VCP drivers.
+Обычно это тоже вызвано отсутствующими драйверами. Драйверы можно установить с помощью утилиты ImpulseRC Driver Fixer, скачать её можно [здесь](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer). Возможно, стоит установить все необходимые драйверы вручную. Начиная с Windows 10 драйверы STM32 VCP больше не требуются.
 
-## Setup
+## Настройка {#setup}
 
-### Sensors Not Detected
+### Датчики не обнаруживаются {#sensors-not-detected}
 
-If all of the sensor indicators in the configurator are grayed out, it means that the flight controller is not detecting any sensors. This can be caused by a number of things:
+Если все индикаторы датчиков в конфигураторе серые, значит полётный контроллер не обнаруживает ни одного датчика. Это может быть вызвано несколькими причинами:
 
-- The sensor(s) are not configured correctly and/or not enabled
+- Датчик(и) настроены неправильно и/или не включены
 
-- If using an external sensor or peripheral, make sure it's also connected correctly (If connected to a UART port, make sure that the signal wires connect as "TX to RX" and "RX to TX". If they're connected "TX to TX" and "RX to RX", it will not work)
+- Если используется внешний датчик или периферийное устройство, убедитесь, что оно тоже подключено правильно (если подключение идёт к UART-порту, сигнальные провода должны быть соединены по схеме «TX к RX» и «RX к TX». Если они соединены «TX к TX» и «RX к RX», работать не будет)
 
-- If you have flashed the wrong firmware, the flight controller may not have the correct drivers for the sensors. Make sure you chose the correct target for your flight controller when flashing, and applied the custom defaults when prompted to
+- Если прошита неправильная прошивка, у полётного контроллера может не быть нужных драйверов для датчиков. Убедитесь, что при прошивке выбран правильный таргет для полётного контроллера и применены пользовательские значения по умолчанию, когда это предлагается
 
-- With Betaflight 4.4 and the new cloud build system, make sure that you have the appropriate options selected when building the firmware
+- В Betaflight 4.4 и новой системе облачных сборок убедитесь, что при сборке прошивки выбраны подходящие опции
 
-### Gyro Response Does Not Match Real Movement
+### Отклик гироскопа не соответствует реальному движению {#gyro-response-does-not-match-real-movement}
 
-Usually caused by the FC being mounted at an angle different to its default orientation. You can fix this by changing the `Board Alignment` settings in the configurator
+Обычно это вызвано тем, что FC установлен под углом, отличным от его ориентации по умолчанию. Это исправляется изменением настроек `Board Alignment` в конфигураторе
 
-### Settings Reset to Default
+### Настройки сбрасываются на значения по умолчанию {#settings-reset-to-default}
 
-If you're trying to save a specific configuration, but it keeps resetting to default, it's likely that you have an incompatible set of changes. For example when trying to enable both `MSP` and `Serial Rx` in the ports tab at the same time. Make sure that the settings you want to save don't conflict with each other
+Если нужно сохранить определённую конфигурацию, но она постоянно сбрасывается на значения по умолчанию, скорее всего, выбран несовместимый набор изменений. Например, при попытке включить одновременно `MSP` и `Serial Rx` на вкладке портов. Убедитесь, что сохраняемые настройки не конфликтуют друг с другом
 
-### CPU Usage Too High
+### Слишком высокая загрузка CPU {#cpu-usage-too-high}
 
-CPU usage being too high can result in inconsistent loop times, which can cause various issues of varying severity. This is mainly an issue on F411 or F405-based boards. If you're experiencing issues, try the following:
+Слишком высокая загрузка CPU приводит к нестабильному времени цикла, что может вызывать различные проблемы разной степени серьёзности. В основном это проблема плат на F411 или F405. Если проблемы возникают, попробуйте следующее:
 
-- Disable any features that you don't need. The new Cloud Build system allows you to select which features you want to include in your firmware. But if you're using a version preceding 4.4, you may need to disable features manually
+- Отключите функции, которые не нужны. Новая система Cloud Build позволяет выбрать, какие функции включить в прошивку. Но если используется версия до 4.4, функции, возможно, придётся отключать вручную
 
-- Lower the DShot speed. Going from DShot600 to DShot300 is often enough
+- Снизьте скорость DShot. Перехода с DShot600 на DShot300 часто достаточно
 
-- Disable BiDirectional DShot. BiDir DShot allows for more direct filtering, but is more CPU intensive
+- Отключите BiDirectional DShot. BiDir DShot позволяет фильтровать более точно, но сильнее нагружает CPU
 
-- Disable some OSD elements. If you have too many active elements, it can put a lot of strain on the CPU
+- Отключите некоторые элементы OSD. Если активных элементов слишком много, это создаёт большую нагрузку на CPU
 
-### BiDirectional DShot Not Working
+### BiDirectional DShot не работает {#bidirectional-dshot-not-working}
 
-Enabling BiDirectional DShot in Betaflight is often not enough. You may need to change your ESC settings, the specific changed vary between BLHeli_S and BLHeli_32 ESCs:
+Включить BiDirectional DShot в Betaflight часто недостаточно. Может потребоваться изменить настройки ESC; конкретные изменения зависят от ESC BLHeli_S и BLHeli_32:
 
-- BLHeli_S cannot do BiDir DShot on its own. You need to flash a custom firmware like [Bluejay](https://github.com/mathiasvr/bluejay)
+- BLHeli_S не может работать с BiDir DShot самостоятельно. Нужно прошить специальную прошивку, например [Bluejay](https://github.com/mathiasvr/bluejay)
 
-- BLHeli_32 can do BiDir DShot on newer firmware versions. Make sure to update your ESCs to the latest release
+- BLHeli_32 может работать с BiDir DShot на новых версиях прошивки. Убедитесь, что ESC обновлены до последнего релиза
 
-## Receiver
+## Приёмник {#receiver}
 
-### No Receiver Input Detected
+### Входной сигнал от приёмника не обнаруживается {#no-receiver-input-detected}
 
-- Make sure that the receiver is powered on and bound to your transmitter
+- Убедитесь, что приёмник включён и связан с аппаратурой управления
 
-- Make sure that your receiver is connected correctly - make sure that the signal wires connect as "TX to RX" and "RX to TX". If they're connected "TX to TX" and "RX to RX", it will not work
+- Убедитесь, что приёмник подключён правильно — сигнальные провода должны быть соединены по схеме «TX к RX» и «RX к TX». Если они соединены «TX к TX» и «RX к RX», работать не будет
 
-- In the [Ports Tab](/docs/wiki/app/ports-tab), make sure that the `Serial Rx` option is enabled for the port that your receiver is connected to
+- На [вкладке Ports](/docs/wiki/app/ports-tab) убедитесь, что для порта, к которому подключён приёмник, включена опция `Serial Rx`
 
-- In the [Receiver Tab](/docs/wiki/app/receiver-tab), make sure that the `Serial Receiver Provider` is set to the correct protocol for your receiver
+- На [вкладке Receiver](/docs/wiki/app/receiver-tab) убедитесь, что `Serial Receiver Provider` установлен в протокол, соответствующий приёмнику
 
-- If you are using an external receiver but also have a DJI Air Unit connected, make sure that the Air Unit SBUS wire is removed from the plug
+- Если используется внешний приёмник, но при этом подключён DJI Air Unit, убедитесь, что провод SBUS от Air Unit удалён из разъёма
 
-### No Switches Detected
+### Переключатели не обнаруживаются {#no-switches-detected}
 
-If you only get input from the four main channels, but not the aux channels, it's most likely that your transmitter itself is not transmitting any additional inputs. You can add individual switches to the channels in the `Mixes` page in your radio's menu if it's running OpenTX or EdgeTX
+Если входной сигнал приходит только с четырёх основных каналов, а не с AUX-каналов, скорее всего, сама аппаратура управления не передаёт дополнительных входных сигналов. Отдельные переключатели можно назначить на каналы на странице `Mixes` в меню аппаратуры, если на ней установлены OpenTX или EdgeTX
 
-### The Channel Order is Wrong
+### Неправильный порядок каналов {#the-channel-order-is-wrong}
 
-If your radio input does not match up to what you see in the preview, you need to change the channel map. There are also preset options for some of the more common systems:
+Если входной сигнал с аппаратуры не совпадает с тем, что видно в предпросмотре, нужно изменить карту каналов. Для некоторых распространённых систем есть готовые пресеты:
 
-- FrSky/Futaba/Hitec - FrSky, Futaba, and Hitec receivers output the channels in the same order as the Betaflight default (AETR1234)
-- Spektrum/Graupned/JR - Spektrum receivers output the channels in a different order than the Betaflight default (TAER1234)
+- FrSky/Futaba/Hitec — приёмники FrSky, Futaba и Hitec выводят каналы в том же порядке, что и Betaflight по умолчанию (AETR1234)
+- Spektrum/Graupned/JR — приёмники Spektrum выводят каналы в другом порядке, чем Betaflight по умолчанию (TAER1234)
 
-If the preset options don't work, you can try changing the channel map manually. The channel map is a string where each letter represents a channel. The default is `AETR`, which means that the first character is the Aileron channel, the second is Elevator, and so on. You can change the order of the letters to match your transmitter
+Если пресеты не подходят, карту каналов можно изменить вручную. Карта каналов — это строка, в которой каждая буква обозначает канал. По умолчанию используется `AETR`, то есть первый символ — канал элеронов (Aileron), второй — руля высоты (Elevator) и так далее. Порядок букв можно изменить под свою аппаратуру
 
-## Video
+## Видео {#video}
 
-### No OSD
+### Нет OSD {#no-osd}
 
-- Analog:
+- Аналоговое:
 
-  - You need the video signal to pass through the FCs onboard OSD chip. If your camera is connected to the VTX directly, you won't get any OSD
+  - Видеосигнал должен проходить через микросхему OSD на плате FC. Если камера подключена напрямую к VTX, OSD не будет
 
-  - Make sure that the `OSD` option is enabled in the [Configuration Tab](/docs/wiki/app/configuration-tab)
+  - Убедитесь, что на [вкладке Configuration](/docs/wiki/app/configuration-tab) включена опция `OSD`
 
-  - The preview in the configurator may not be accurate to what you see on your goggles. Some elements on the edges may be cut off. Start by placing them near the center, then move them slowly to the edges to see when they get cut off
+  - Предпросмотр в конфигураторе может не соответствовать тому, что видно в очках. Некоторые элементы по краям могут обрезаться. Начните с размещения их ближе к центру, затем медленно смещайте к краям, чтобы увидеть, где они обрезаются
 
-  - Although rare, there are some FCs that do not have an OSD chip at all. If you're using one of these, you will not be able to get analog OSD
+  - Хотя это редкость, есть FC, у которых вообще нет микросхемы OSD. Если используется такой FC, аналоговое OSD получить не удастся
 
-- Digital:
+- Цифровое:
 
-  As digital systems are still relatively new, and so is fully-customizable OSD, the setup process may change from version to version. If you're following an external tutorial, make sure that it's up to date
+  Поскольку цифровые системы пока относительно новы, как и полностью настраиваемое OSD, процесс настройки может меняться от версии к версии. Если вы следуете внешнему руководству, убедитесь, что оно актуально
 
-  - In 4.3 and earlier, the setup was a little more convoluted, requiring a bit of CLI work. In 4.4 and later, the setup is much easier, and you can simply enable the `VTX (MSP + Displayport)` option in the [Ports Tab](/docs/wiki/app/ports-tab)
+  - В 4.3 и более ранних версиях настройка была несколько запутаннее и требовала немного поработать в CLI. В 4.4 и более новых настройка намного проще: достаточно включить опцию `VTX (MSP + Displayport)` на [вкладке Ports](/docs/wiki/app/ports-tab)
 
-  - There are presets to make the following setup easier, pick the correct one for your system
+  - Есть пресеты, упрощающие описанную ниже настройку; выберите подходящий для своей системы
 
-  - If you're using DJI with WTFOS, make sure that it's up to date
+  - Если используется DJI с WTFOS, убедитесь, что он актуален
 
-### Little to No Video Range
+### Малая дальность видео или её отсутствие {#little-to-no-video-range}
 
-- Make sure that the VTX antenna is connected. If it's only partially connected, or disconnected entirely, you will get very little range and you will likely damage the VTX
+- Убедитесь, что антенна VTX подключена. Если она подключена частично или отключена полностью, дальность будет очень маленькой, и VTX, скорее всего, выйдет из строя
 
-- Make sure that the VTX is getting sufficient power. Some VTXs take 5V and 5V only, some accept a wide range of voltages. Make sure to use a high-enough voltage to power the VTX
+- Убедитесь, что VTX получает достаточное питание. Некоторые VTX питаются только от 5 В, другие принимают широкий диапазон напряжений. Используйте достаточно высокое напряжение для питания VTX
 
-- The VTX may be in Pit Mode. Pit Mode is a feature that makes the VTX transmit at very low power, or even to not transmit at all. If you're using a VTX that supports Pit Mode, make sure that it's not enabled when you're flying
+- Возможно, VTX находится в Pit Mode. Pit Mode — функция, при которой VTX передаёт на очень низкой мощности или вообще не передаёт. Если используется VTX с поддержкой Pit Mode, убедитесь, что при полёте она не включена
 
-- The VTX may be running at low power. Most VTXs have adjustable power outputs, but they may need to be changed to output at full power. Similar to Pit Mode, you need to change it in the [Video Transmitter Tab](/docs/wiki/app/vtx-tab)
+- Возможно, VTX работает на низкой мощности. У большинства VTX мощность регулируется, но её может потребоваться переключить на полную. Как и в случае с Pit Mode, это делается на [вкладке видеопередатчика](/docs/wiki/app/vtx-tab)
 
-### Cannot Change Font
+### Не удаётся сменить шрифт {#cannot-change-font}
 
-- The FC may need to be powered on from the battery to make sure that the OSD chip itself gets power, some FCs do not power the OSD chip when powered from USB
+- Возможно, FC нужно запитать от аккумулятора, чтобы сама микросхема OSD получила питание: некоторые FC не подают питание на микросхему OSD при питании от USB
 
-- SImilarly to the `No OSD` problem above, there are some FCs that do not have an OSD chip at all. If you're using one of these, you will not be able to change the font
+- Как и в случае с проблемой `No OSD` выше, есть FC, у которых вообще нет микросхемы OSD. Если используется такой FC, сменить шрифт не удастся
 
-## Flight Issues
+## Проблемы в полёте {#flight-issues}
 
-### Drone Won't Arm
+### Дрон не армится {#drone-wont-arm}
 
-- You need to have an `ARM` mode set up, which can be done in the [Modes tab](/docs/wiki/app/auxiliary-tab). You can also arm using a stick command, but that is pretty dangerous and not recommended
+- Должен быть настроен режим `ARM`, это делается на [вкладке Modes](/docs/wiki/app/auxiliary-tab). Армить можно и стик-командой, но это довольно опасно и не рекомендуется
 
-- There is a lot of checks that need to pass before the drone can arm. If any of them fail, the drone fail to do so. You can see the different arm prevention flags in the OSD, or in the [CLI tab](/docs/wiki/app/cli-tab) after sending a `status` command
+- Перед армингом дрон должен пройти множество проверок. Если хотя бы одна из них не проходит, дрон не взведётся. Различные флаги запрета арминга видны в OSD или на [вкладке CLI](/docs/wiki/app/cli-tab) после отправки команды `status`
 
-  Some of the more common arm prevention flags are:
+  Некоторые из наиболее частых флагов запрета арминга:
 
-  - `THROTTLE` - Throttle is above the specified `min_check` value. Make sure that the throttle stick is all the way down when arming
-  - `ANGLE` - The drone angle exceeds the specified angle limit. Make sure that the drone is level
-  - `NOPREARM` - The prearm mode is not active
-  - `CALIB` - The onboard sensors are still calibrating and are not ready to be used. Wait a little bit after powering on the drone
-  - `RPMFILTER` - BiDirectional DShot is enabled on the FC side, but the ESC is not sending RPM telemetry
+  - `THROTTLE` — газ выше указанного значения `min_check`. Убедитесь, что стик газа полностью опущен при арминге
+  - `ANGLE` — угол дрона превышает заданный предел угла. Убедитесь, что дрон стоит ровно
+  - `NOPREARM` — режим prearm не активен
+  - `CALIB` — встроенные датчики ещё калибруются и не готовы к использованию. Подождите немного после включения дрона
+  - `RPMFILTER` — на стороне FC включён BiDirectional DShot, но ESC не отправляет телеметрию RPM
 
-  There are also some that should only appear when using some sort of configuration interface (ie. connected to the Betaflight App):
+  Есть также флаги, которые должны появляться только при использовании какого-либо интерфейса настройки (т. е. при подключении к Betaflight App):
 
-  - `MSP` - The drone is connected to mentioned configuration interface (Betaflight App)
-  - `CLI` - You're in the CLI tab in the Betaflight App
-  - `OSD` or `CMS` - You're connected using the CMS (Configuration Menu System), be that in the OSD menu, or the radio LUA script
+  - `MSP` — дрон подключён к упомянутому интерфейсу настройки (Betaflight App)
+  - `CLI` — открыта вкладка CLI в Betaflight App
+  - `OSD` или `CMS` — подключение через CMS (Configuration Menu System), будь то меню OSD или LUA-скрипт на аппаратуре
 
-### Motors Increase RPM Without Throttle Input
+### Моторы повышают обороты без команды газа {#motors-increase-rpm-without-throttle-input}
 
-This is called I-term windup. In simple terms, the PID controller is attempting to correct itself, but it isn't able to do so. And so it keeps increasing the output, which in turn increases the error, which in turn increases the output, and so on.
+Это называется накоплением I-составляющей (I-term windup). Простыми словами, ПИД-регулятор пытается себя скорректировать, но не может. Поэтому он продолжает увеличивать выходной сигнал, что, в свою очередь, увеличивает ошибку, что снова увеличивает выходной сигнал, и так далее.
 
-- Usually caused by the props not being on. If the drone cannot move, it will not be able to correct itself
+- Обычно причина в том, что пропеллеры не установлены. Если дрон не может двигаться, он не сможет себя скорректировать
 
-- If you have the motors or props oriented in such a way that they're all pushing the air upwards, not down, it will introduce the same effect
+- Если моторы или пропеллеры ориентированы так, что все они толкают воздух вверх, а не вниз, эффект будет тем же
 
-### Drone Flips And Shuts Off on Takeoff
+### Дрон переворачивается и отключается при взлёте {#drone-flips-and-shuts-off-on-takeoff}
 
-The "shut-off" part is an intended behavior, meant to protect against the drone spinning out of control, or even a complete flyaway. The FC will shut it down if it detects a large enough error
+Часть с «отключением» — предусмотренное поведение, предназначенное для защиты от выхода дрона из-под контроля или даже полной потери. FC отключит моторы, если обнаружит достаточно большую ошибку
 
-- If the props are spinning in the wrong direction, the thrust will not be equal on one side, and the drone will flip. Make sure that the motor direction is correct, and that the props are oriented correctly
+- Если пропеллеры вращаются в неправильном направлении, тяга с одной стороны будет неодинаковой, и дрон перевернётся. Убедитесь, что направление моторов правильное и пропеллеры ориентированы правильно
 
-- The motor and prop orientation may be correct, but Betaflight may expect a different orientation entirely. Make sure that the `Motor direction is reversed` option is set correctly in the [Motors Tab](/docs/wiki/app/motors-tab)
+- Направление моторов и пропеллеров может быть правильным, но Betaflight может ожидать совершенно другую ориентацию. Убедитесь, что опция `Motor direction is reversed` на [вкладке Motors](/docs/wiki/app/motors-tab) установлена правильно
 
-![Betaflight Motor Direction](/img/betaflight_props_in_out.png)
+![Направление моторов Betaflight](/img/betaflight_props_in_out.png)
 
-- As shown in the image above, the motors are also expected to be mapped in a certain way. Make sure that spinning up Motor 1 in betaflight spins up the correct motor as on the diagram, and so on. This can be re-mapped through the CLI, or in new configurator versions in the graphical interface as well
+- Как показано на изображении выше, моторы также должны быть сопоставлены определённым образом. Убедитесь, что при раскрутке мотора 1 в Betaflight крутится правильный мотор, как на схеме, и так далее. Это можно переназначить через CLI или, в новых версиях конфигуратора, также в графическом интерфейсе
 
-- Make sure the gyroscope is correctly aligned. This can easily be checked by moving the quad around, and seeing if every rotation responds correctly in the Betaflight model preview. If not, you can offset the gyro on each axis in the Configuration tab
+- Убедитесь, что гироскоп правильно сориентирован. Это легко проверить, повращав квад и посмотрев, правильно ли реагирует каждая ось в предпросмотре модели в Betaflight. Если нет, смещение гироскопа по каждой оси можно задать на вкладке Configuration
 
-- Make sure that your radio axis channels are centered
+- Убедитесь, что каналы осей аппаратуры отцентрованы
 
-### Random Twitches During Flight
+### Случайные подёргивания в полёте {#random-twitches-during-flight}
 
-Usually caused by something mechanically loose in the drone, or even something directly touching the gyro. Clear the space around the gyro of any obstruction, and make sure that everything is tightened down and nothing is loose. If you're still experiencing bad flight performance, go through the [Tuning Notes](/docs/wiki/tuning/4-3-Tuning-Notes) to get a proper PID tune. There are also great presets and tutorials on youtube as well
+Обычно причина в чём-то механически незакреплённом в дроне или даже в чём-то, что напрямую касается гироскопа. Освободите пространство вокруг гироскопа от препятствий и убедитесь, что всё затянуто и ничего не болтается. Если качество полёта всё ещё плохое, пройдите [заметки по тюнингу](/docs/wiki/tuning/4-3-Tuning-Notes), чтобы получить правильную настройку ПИД. Также есть отличные пресеты и руководства на YouTube

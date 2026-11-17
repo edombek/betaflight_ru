@@ -1,82 +1,82 @@
 ---
-title: Calendar Versioning & Release Cadence
+title: Календарное версионирование и график релизов
 date: 2025-09-01
 authors: ['blckmn']
 ---
 
-:::warning[Announcement]
+:::warning[Объявление]
 
-New Versioning Scheme & Release Cadence
+Новая схема версионирования и график релизов
 
 :::
 
-### Introduction
+### Введение {#introduction}
 
-To create a more predictable release schedule, we're moving to a new versioning system and development cycle, starting with the next release. The versioning scheme we will be moving to is known as [CalVer](https://calver.org/) or Calendar Versioning.
+Чтобы сделать график релизов более предсказуемым, начиная со следующего выпуска мы переходим на новую систему версионирования и новый цикл разработки. Схема версионирования, на которую мы переходим, называется [CalVer](https://calver.org/) — календарное версионирование.
 
 <!--truncate-->
 
-This style of versioning works well when there is a predictable release cadence, and that is something we are going to establish for the Betaflight project. Our release cadence will move to two major releases per year, with patch releases in between. Our target months for a major release will be June and December each year.
+Такой подход к версионированию хорошо работает, когда график выпусков предсказуем, и именно это мы собираемся установить для проекта Betaflight. Наш график перейдёт на два мажорных релиза в год с патч-релизами между ними. Целевые месяцы для мажорного релиза — июнь и декабрь каждого года.
 
-### Our CalVer Format
+### Наш формат CalVer {#our-calver-format}
 
-The **New Format** will be: `YYYY.M.PATCH` (e.g., `2025.12.0`)
+**Новый формат** будет таким: `YYYY.M.PATCH` (например, `2025.12.0`).
 
-This means the successor to our current `4.x` series will be Betaflight `2025.12.0`, followed by Betaflight `2026.6.0`. We will also align the Betaflight App and Firmware to the same `YYYY.M` releases (and cadence).
+Это значит, что преемником текущей серии `4.x` станет Betaflight `2025.12.0`, а за ним — Betaflight `2026.6.0`. Мы также приведём Betaflight App и прошивку к одним и тем же релизам `YYYY.M` (и к одному графику).
 
-You can expect the major release version of the App and the Firmware to work together seamlessly and without issues.
+Можно рассчитывать на то, что мажорные версии приложения и прошивки будут работать вместе бесшовно и без проблем.
 
-### Our New Release Cycle
+### Наш новый цикл релизов {#our-new-release-cycle}
 
-To support this schedule, our development phases will be structured as follows:
+Чтобы обеспечить такой график, наши фазы разработки будут устроены следующим образом:
 
 - **Alpha:**
-  
-  For new feature development. Alpha builds for the next version will be available shortly after a stable release is published. This will be the `master` branch, and will always be available.
 
-  This will be available in the App Firmware Flasher tab when **Development** is selected.
+  Для разработки новых функций. Alpha-сборки следующей версии будут появляться вскоре после публикации стабильного релиза. Это ветка `master`, и она будет доступна всегда.
+
+  Они будут доступны на вкладке Firmware Flasher в приложении, если выбран вариант **Development**.
   <br></br>
 
   :::info
 
-  _"**Expert mode**"_ must be activated in the [Betaflight App](https://app.betaflight.com/).
+  Для этого нужно активировать режим _«**Expert mode**»_ в [Betaflight App](https://app.betaflight.com/).
 
   :::
 
 - **Release Candidate (RC):**
-  
-  A one-month feature freeze for final stabilization and testing before the official release, starting approximately one month before a major release. This will be the beginning of the `*-maintenance` branch. Fixes placed into the `master` branch will be periodically merged to the `*-maintenance` branch during this period.
 
-  This will be available in the App Firmware Flasher tab when **Release and Release Candidates** is selected.
+  Месячная заморозка функционала для финальной стабилизации и тестирования перед официальным релизом, начинающаяся примерно за месяц до мажорного релиза. Это будет начало ветки `*-maintenance`. Исправления, попадающие в ветку `master`, в этот период будут периодически переноситься в ветку `*-maintenance`.
+
+  Они будут доступны на вкладке Firmware Flasher в приложении, если выбран вариант **Release and Release Candidates**.
   <br></br>
 
   :::info
 
-  _"**Show release candidates**"_ must be activated on the Firmware Flasher tab in the [Betaflight App](https://app.betaflight.com/).
+  Для этого нужно активировать режим _«**Show release candidates**»_ на вкладке Firmware Flasher в [Betaflight App](https://app.betaflight.com/).
 
   :::
 
 - **Final:**
-  
-  The suffixes are removed from the version, the code is tagged, the release prepared and then announced.
 
-  This will be available in the App Firmware Flasher tab when the default of **Release** is selected.
+  Из версии убираются суффиксы, код помечается тегом, релиз готовится и затем анонсируется.
+
+  Он будет доступен на вкладке Firmware Flasher в приложении, если выбран вариант по умолчанию — **Release**.
 
 - **Patch:**
-  
-  Periodically we will make a patch release (incrementing the patch number) for any notable bugs that need resolving. These will generally be placed into `master` and backported to the `*-maintenance` branch.
 
-  These will be available in the App Firmware Flasher tab when the default of **Release** is selected.
+  Периодически мы будем выпускать патч-релиз (увеличивая номер патча) для заметных ошибок, которые нужно исправить. Обычно они попадают в `master` и переносятся обратно в ветку `*-maintenance`.
 
-#### 2025.12 Special Mention
+  Они будут доступны на вкладке Firmware Flasher в приложении, если выбран вариант по умолчанию — **Release**.
 
-:::warning[Important Note for the `2025.12.0` Release]
+#### Особая заметка о 2025.12 {#202512-special-mention}
 
-- For this first cycle, due to the timing since the last release, we are **extending the RC period to two months**. The Release Candidate phase will begin in October and run through November.
-- The `2025.12.0-beta` pre-release will be made available today around 1200 UTC. Once in `beta` **only bug fix pull requests will be merged**, with all other items held over to the next `alpha` pre-release.
+:::warning[Важное замечание о релизе `2025.12.0`]
+
+- В этом первом цикле из-за сроков после прошлого релиза мы **продлеваем период RC до двух месяцев**. Фаза Release Candidate начнётся в октябре и продлится весь ноябрь.
+- Предварительный релиз `2025.12.0-beta` станет доступен сегодня около 1200 UTC. После перехода в `beta` **будут приниматься только пул-реквесты с исправлением ошибок**, а всё остальное переносится в следующий предварительный релиз `alpha`.
 
 :::
 
-### Questions
+### Вопросы {#questions}
 
-If you have any questions please feel free to ask on the Betaflight [Discord](https://discord.gg/n4E6ak4u3c).
+Если есть вопросы, задавайте их в [Discord](https://discord.gg/n4E6ak4u3c) Betaflight.

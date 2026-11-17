@@ -2,10 +2,10 @@
 sidebar_position: 19
 ---
 
-# Tethered Logging Tab
+# Вкладка Tethered Logging {#tethered-logging-tab}
 
 :::note
-Sorry; this Wiki page has not yet been written.
+К сожалению, эта страница Wiki ещё не написана.
 :::
 
-For more information about serial/tethered blackbox logging, see the [Serial BlackBox Logging guide](/docs/wiki/guides/current/Serial-BlackBox-Logging).
+Дополнительную информацию о логировании чёрного ящика по последовательному порту (tethered) см. в [руководстве по логированию Serial BlackBox](/docs/wiki/guides/current/Serial-BlackBox-Logging).

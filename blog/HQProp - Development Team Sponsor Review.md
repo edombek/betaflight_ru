@@ -1,33 +1,33 @@
 ---
-title: HQProp - Betaflight Development Team Sponsor
+title: HQProp — спонсор команды разработки Betaflight
 date: 2023-01-25
 authors: ['SupaflyFPV']
 ---
 
-Founded in 2012, **HQProp** are devoted to supplying the RC community with High Quality props. This brand has been fundamental to the development of the FPV quadcopter hobby by producing cutting edge designs over the whole range of drone size and uses, and they are a popular choice in the Betaflight development team.
+Основанная в 2012 году компания **HQProp** посвятила себя снабжению RC-сообщества высококачественными пропеллерами. Этот бренд сыграл основополагающую роль в развитии хобби FPV-квадрокоптеров, выпуская передовые конструкции для дронов всех размеров и назначений, а его продукция популярна в команде разработки Betaflight.
 
 <!--truncate-->
 
-We are therefore delighted to partner with them as an official Betaflight Team Sponsor.
+Поэтому мы рады сотрудничать с компанией как с официальным спонсором команды Betaflight.
 
-## Some comments from developers
+## Отзывы разработчиков {#some-comments-from-developers}
 
-#### SugarK:
+#### SugarK: {#sugark}
 
-> _“Been a fan of HQ and their props for a long time. I love the way they are easy to bend back with the simple shapes which is a big plus in racing. I race ultralite quads and the Ethix range has the perfect range of sub 4g props with different amounts of pitch to suit all the different tracks i might fly. Having been in the hobby a long time the owner of HQ is a real gentleman and very supportive of the hobby, so he was the first person I reached out to when I started looking for sponsors for the Betaflight Dev team.”_
+> _“Давно являюсь поклонником HQ и их пропеллеров. Мне нравится, как легко их выправлять благодаря простым формам — это большой плюс в гонках. Я гоняю на ультралёгких квадах, и линейка Ethix предлагает идеальный набор пропеллеров весом менее 4 г с разным шагом под все трассы, где мне доводится летать. Я давно в хобби, а владелец HQ — настоящий джентльмен и очень поддерживает хобби, так что он был первым, к кому я обратился, когда начал искать спонсоров для команды разработки Betaflight.”_
 
-#### Vitroid:
+#### Vitroid: {#vitroid}
 
-> _“I love the J37 and P3.5 for all of my 5” builds, and the 3x2x3 for my 3” practice rig. So far a set has outlived an arm or two! HQ did an amazing job!”_
+> _“Обожаю J37 и P3.5 для всех своих 5-дюймовых сборок и 3x2x3 для 3-дюймового тренировочного аппарата. Пока что один комплект пережил пару лучей! HQ отлично постарались!”_
 
-#### Limon:
+#### Limon: {#limon}
 
-> _“R36 is my favourite prop ever. R38 are also good. They are very durable for racing and crashing, well-designed to be fast enough, but not too fast draining the battery. R36 is an awesome combination of authority, power, and style. HQProp is always super supportive for droneracing community, love that!”_
+> _“R36 — мой любимый пропеллер. R38 тоже хороши. Они очень прочные для гонок и крашей и хорошо спроектированы: достаточно быстрые, но не настолько, чтобы слишком быстро садить батарею. R36 — потрясающее сочетание управляемости, мощности и стиля. HQProp всегда очень поддерживает сообщество гонщиков на дронах, обожаю!”_
 
-#### Un!t:
+#### Un!t: {#unt}
 
-> _“Rocking R37 and R38 for all my 5”. The R37 work perfectly for freestyle, when i want a little bit faster, the R38 are just perfect. Also after a crash, you bend them back and they are nearly as new! Love them!”_
+> _“Ставлю R37 и R38 на все свои 5-дюймовые. R37 идеальны для фристайла, а когда хочется чуть быстрее, R38 просто идеальны. К тому же после краша их выправляешь — и они почти как новые! Люблю их!”_
 
-#### SupaflyFPV:
+#### SupaflyFPV: {#supaflyfpv}
 
-> _“I fly HQ J37 props exclusively for 5" freestyle because they have an awesome feel and balance - J for the Juice... HQ are quality by name and quality by nature. Thanks Zhong!”_
+> _“Я летаю исключительно на пропеллерах HQ J37 для 5-дюймового фристайла, потому что у них потрясающее ощущение и баланс — J значит Juice… HQ — качество и по названию, и по сути. Спасибо, Zhong!”_

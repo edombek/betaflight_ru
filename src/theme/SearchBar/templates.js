@@ -8,7 +8,7 @@ const templates = {
     {{#isCategoryHeader}}${suggestionPrefix}__main{{/isCategoryHeader}}
     {{#isSubCategoryHeader}}${suggestionPrefix}__secondary{{/isSubCategoryHeader}}
     "
-    aria-label="Link to the result"
+    aria-label="Ссылка на результат"
     href="{{{url}}}"
     >
     <div class="${suggestionPrefix}--category-header">
@@ -87,14 +87,14 @@ const templates = {
   searchBox: `
   <form novalidate="novalidate" onsubmit="return false;" class="searchbox">
     <div role="search" class="searchbox__wrapper">
-      <input id="docsearch" type="search" name="search" placeholder="Search the docs" autocomplete="off" required="required" class="searchbox__input"/>
-      <button type="submit" title="Submit your search query." class="searchbox__submit" >
-        <svg width=12 height=12 role="img" aria-label="Search">
+      <input id="docsearch" type="search" name="search" placeholder="Поиск по документации" autocomplete="off" required="required" class="searchbox__input"/>
+      <button type="submit" title="Отправить поисковый запрос." class="searchbox__submit" >
+        <svg width=12 height=12 role="img" aria-label="Поиск">
           <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sbx-icon-search-13"></use>
         </svg>
       </button>
-      <button type="reset" title="Clear the search query." class="searchbox__reset hide">
-        <svg width=12 height=12 role="img" aria-label="Reset">
+      <button type="reset" title="Очистить поисковый запрос." class="searchbox__reset hide">
+        <svg width=12 height=12 role="img" aria-label="Сбросить">
           <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sbx-icon-clear-3"></use>
         </svg>
       </button>

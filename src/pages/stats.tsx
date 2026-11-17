@@ -178,7 +178,7 @@ const MajorChart = ({ data, maxY, error }: MajorChartProps) => {
             stacked: true,
             reverse: false,
           }}
-          tooltip={({ point }) => <Tooltip point={point}> Builds</Tooltip>}
+          tooltip={({ point }) => <Tooltip point={point}> Сборки</Tooltip>}
           areaBaselineValue={2000}
           enableGridX={false}
           enableGridY={true}
@@ -206,7 +206,7 @@ const MajorChart = ({ data, maxY, error }: MajorChartProps) => {
           useMesh={true}
         />
       ) : (
-        <div>Loading...</div>
+        <div>Загрузка...</div>
       )}
     </div>
   );
@@ -304,7 +304,7 @@ const MinorChart = ({ data, maxY, error }: MinorChartProps) => {
           ]}
         />
       ) : (
-        <div>Loading...</div>
+        <div>Загрузка...</div>
       )}
     </div>
   );
@@ -323,17 +323,17 @@ export default function Stats() {
   return (
     <BetaflightLayout>
       <div className="xl:max-w-[1920px] w-full p-6 mt-0 xl:mt-16">
-        <HomepageFeature blur title="Cloud Build Statistics">
+        <HomepageFeature blur title="Статистика Cloud Build">
           <div className="flex flex-col w-full h-full">
-            <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Total Builds</h2>
+            <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Всего сборок</h2>
             <MajorChartWrapper stats={stats} error={error} />
             <div className="flex xl:flex-row flex-col mt-12">
               <div className="xl:w-1/2 w-full">
-                <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Top 5 Targets</h2>
+                <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Топ-5 таргетов</h2>
                 <MinorChartWrapper stats={stats} error={error} type="targets" />
               </div>
               <div className="xl:w-1/2 w-full xl:mt-0 mt-12">
-                <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Top 3 Releases</h2>
+                <h2 className="text-primary-600 text-xl md:text-2xl font-bold">Топ-3 релиза</h2>
                 <MinorChartWrapper stats={stats} error={error} type="releases" />
               </div>
             </div>

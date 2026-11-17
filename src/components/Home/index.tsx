@@ -42,32 +42,32 @@ export default function Home({ recentPosts }: BlogProps) {
         <div className="flex flex-col xl:w-4/5 m-4 space-y-4">
           <div className="backdrop-blur-md shadow-xl flex xl:self-start p-4 rounded-2xl bg-neutral-500/10">
             <div className="text-center text-md">
-              <h2 className="text-primary-600 font-bold text-2xl md:text-2xl mb-4">Pushing the Limits of UAV Performance</h2>
-              <p className="text-center xs:text-sm sm:text-lg xl:text-lg">Betaflight is free, open-source flight control software for every kind of drone.</p>
+              <h2 className="text-primary-600 font-bold text-2xl md:text-2xl mb-4">Расширяя пределы возможностей БПЛА</h2>
+              <p className="text-center xs:text-sm sm:text-lg xl:text-lg">Betaflight — бесплатное программное обеспечение с открытым исходным кодом для управления полётом дронов любого типа.</p>
               <p className="text-center xs:text-sm sm:text-lg xl:text-lg">
-                From racing and freestyle to cinematic filming, long range, micros and wings, pilots choose Betaflight for its performance, precision, cutting edge features, reliability and hardware
-                choice.
+                От гонок и фристайла до киносъёмок, дальних полётов, микро-дронов и крыльев — пилоты выбирают Betaflight за производительность, точность, передовые функции, надёжность и выбор
+                оборудования.
               </p>
             </div>
           </div>
         </div>
       </div>
       <div className="m-4 flex flex-col space-y-4">
-        <HomepageFeature title="Sponsors" blur={true}>
+        <HomepageFeature title="Спонсоры" blur={true}>
           <SponsorBanner />
         </HomepageFeature>
-        <HomepageFeature title="Latest News" compact={true}>
+        <HomepageFeature title="Последние новости" compact={true}>
           <RecentPosts recentPosts={recentPosts} />
         </HomepageFeature>
-        <HomepageFeature title="About" compact={true}>
+        <HomepageFeature title="О проекте" compact={true}>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 w-full">
-            <FancyAboutCard title="Hardware" className="text-primary-600" Icon={CpuChipIcon}>
+            <FancyAboutCard title="Оборудование" className="text-primary-600" Icon={CpuChipIcon}>
               <p className="text-justify">
-                Betaflight runs on flight controllers from a considerable number of manufacturers, and{' '}
+                Betaflight работает на полётных контроллерах множества производителей, и{' '}
                 <a className="fancy-link no-underline" href="/docs/wiki/getting-started/hardware-support">
-                  each manufacturer supports its own hardware
+                  каждый производитель поддерживает собственное оборудование
                 </a>
-                . Boards that the development team has reviewed, and whose manufacturer has committed to support them, are marked Betaflight Supported, and the{' '}
+                . Платы, которые проверила команда разработки и производитель которых обязался их поддерживать, получают отметку Betaflight Supported, а{' '}
                 <a className="fancy-link no-underline" href="/docs/sponsors/partners">
                   Betaflight Partner
                 </a>{' '}
@@ -75,57 +75,57 @@ export default function Home({ recentPosts }: BlogProps) {
               </p>
             </FancyAboutCard>
 
-            <FancyAboutCard title="Community" className="text-primary-600" Icon={UsersIcon}>
+            <FancyAboutCard title="Сообщество" className="text-primary-600" Icon={UsersIcon}>
               <p className="text-justify">
-                The user community is active and helpful, and is the place to ask about your build and setup, with a Facebook group of over 30,000 members and a growing{' '}
+                Сообщество пользователей активное и отзывчивое — здесь можно спросить о сборке и настройке. В группе на Facebook более 30 000 участников и растёт{' '}
                 <a className="fancy-link no-underline" href="https://discord.betaflight.com/invite">
                   Discord server
                 </a>
-                . Considerable support resources also exist on Youtube, made by third parties.
+                . Кроме того, на YouTube есть немало обучающих материалов, созданных сторонними авторами.
               </p>
             </FancyAboutCard>
 
-            <FancyAboutCard title="Open Source" className="text-primary-600" Icon={CodeBracketIcon}>
+            <FancyAboutCard title="Открытый исходный код" className="text-primary-600" Icon={CodeBracketIcon}>
               <p className="text-justify">
-                Betaflight is 'Open Source', so you can look at the source code and contribute to the project on{' '}
+                Betaflight — проект с открытым исходным кодом: вы можете изучить исходный код и внести вклад в проект на{' '}
                 <a className="fancy-link no-underline" href="https://github.com/betaflight/betaflight">
                   GitHub
                 </a>
-                . The team has a robust review system in order to maintain clean code, and we are always looking for talented contributors.
+                . Команда использует строгую систему ревью, чтобы поддерживать чистоту кода, и мы всегда рады талантливым участникам.
               </p>
             </FancyAboutCard>
             <FancyAboutCard className="text-primary-600" title="OSD" Icon={CameraIcon}>
               <p className="text-justify">
-                With the Betaflight On Screen Display you can use drag-and-drop to set up key flight metrics into your FPV video feed. This allows data such as battery metrics, speed, altitude and
-                home direction.
+                С помощью экранного дисплея Betaflight можно перетаскиванием разместить ключевые полётные показатели в видеопотоке FPV. Так выводятся данные о батарее, скорости, высоте и направлении
+                на дом.
               </p>
             </FancyAboutCard>
-            <FancyAboutCard className="text-primary-600" title="Safety Features" Icon={ShieldCheckIcon}>
+            <FancyAboutCard className="text-primary-600" title="Функции безопасности" Icon={ShieldCheckIcon}>
               <p className="text-justify">
-                Alerts for and arming blocks for improper setup, and disarm mechanisms are built in to avoid accidents. A comprehensive failsafe mechanism is featured to assist in flight issues.
+                Предупреждения и блокировка армирования при неправильной настройке, а также механизмы дизармирования встроены, чтобы избежать аварий. Предусмотрен комплексный фейлсейф для помощи при
+                проблемах в полёте.
               </p>
             </FancyAboutCard>
-            <FancyAboutCard className="text-primary-600" title="Flight Dynamics" Icon={JetIcon}>
+            <FancyAboutCard className="text-primary-600" title="Динамика полёта" Icon={JetIcon}>
               <p className="text-justify">
-                Betaflight was created for cutting edge flight performance. This has been achieved by optimizing the reaction time to disturbances, the accuracy of stick tracking, and the processing
-                of digital signals.
+                Betaflight создавался для передовой производительности в полёте. Это достигается за счёт оптимизации реакции на возмущения, точности отслеживания стиков и обработки цифровых сигналов.
               </p>
             </FancyAboutCard>
           </div>
         </HomepageFeature>
-        <HomepageFeature title="Team">
+        <HomepageFeature title="Команда">
           <TeamFeature></TeamFeature>
         </HomepageFeature>
-        <HomepageFeature title="Donations">
+        <HomepageFeature title="Пожертвования">
           <div className="flex flex-col xl:flex-row space-x-4 justify-center items-center gap-4">
             <div className="space-y-4">
               <div className="float-right">
                 <p className="text-md text-center">
-                  Highly skilled developers lend their time for free in order to develop and maintain this project. If you enjoy this firmware or use it for professional work we would really
-                  appreciate your support. We use the donations to help with out of pocket costs, e.g. test hardware, hardware analysis equipment and running build servers.
+                  Высококвалифицированные разработчики бесплатно тратят своё время на развитие и поддержку проекта. Если вам нравится эта прошивка или вы используете её в профессиональной работе, мы
+                  будем очень признательны за поддержку. Пожертвования помогают покрывать личные расходы, например на тестовое оборудование, аппаратуру для анализа железа и работу сборочных серверов.
                   <br />
                   <br />
-                  For those who do donate either their time or funds, we are exceptionally grateful for your contribution.
+                  Тем, кто жертвует своё время или средства, мы особенно благодарны за вклад.
                 </p>
               </div>
             </div>
@@ -135,16 +135,16 @@ export default function Home({ recentPosts }: BlogProps) {
                   <FontAwesomeIcon icon={faPaypal} className="text-blue-600 mr-2" />
                   Paypal
                 </h1>
-                <p className="my-4">For a once off donation to the cause with no ongoing commitment.</p>
-                <Button onClick={onClickDonate('paypal')}>Donate</Button>
+                <p className="my-4">Разовое пожертвование без регулярных обязательств.</p>
+                <Button onClick={onClickDonate('paypal')}>Пожертвовать</Button>
               </div>
               <div className="mt-4 md:mt-0 md:w-60 w-full text-center rounded-2xl bg-neutral-500/10 p-6 flex flex-col justify-between">
                 <h1 className="font-bold text-xl">
                   <FontAwesomeIcon icon={faPatreon} className="text-red-600 mr-2" />
                   Patreon
                 </h1>
-                <p className="my-4">To setup a monthly recurring donation for ongoing support, commitment and thanks.</p>
-                <Button onClick={onClickDonate('patreon')}>Donate</Button>
+                <p className="my-4">Ежемесячное регулярное пожертвование для постоянной поддержки проекта.</p>
+                <Button onClick={onClickDonate('patreon')}>Пожертвовать</Button>
               </div>
             </div>
           </div>

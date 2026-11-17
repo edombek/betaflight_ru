@@ -1,26 +1,26 @@
 ---
-title: Build Server Retention Policy
+title: Политика хранения на сервере сборок
 date: 2026-07-22
 authors: ['blckmn']
 ---
 
-To keep our build server sustainable, we're introducing retention limits on the firmware builds we host.
+Чтобы сервер сборок оставался устойчивым, мы вводим ограничения на срок хранения сборок прошивки, которые размещаем.
 
 <!--truncate-->
 
-## What's Changing
+## Что меняется {#whats-changing}
 
-- **Release Candidate (RC) builds** will be kept for **30 days**, then removed.
-- **Point releases** will be kept for a **maximum of 2 years**, then removed.
+- **Сборки Release Candidate (RC)** будут храниться **30 дней**, затем удаляться.
+- **Промежуточные релизы** будут храниться **не более 2 лет**, затем удаляться.
 
-## What Stays Available
+## Что остаётся доступным {#what-stays-available}
 
-The **latest point release of every major version from 4.3 onwards** will always remain available, regardless of age. Even once the 2-year window has passed, you'll still be able to download the final build of each major release (4.3.x, 4.4.x, 4.5.x, 2025.12.x, and so on).
+**Последний промежуточный релиз каждой мажорной версии начиная с 4.3** будет доступен всегда, независимо от возраста. Даже после истечения двухлетнего окна можно будет скачать финальную сборку каждого мажорного релиза (4.3.x, 4.4.x, 4.5.x, 2025.12.x и так далее).
 
-## Please Note
+## Обратите внимание {#please-note}
 
-We may remove any point release at any time where it's in the interests of the community to do so, for example due to a safety issue.
+Мы можем удалить любой промежуточный релиз в любое время, если это отвечает интересам сообщества, например из-за проблемы безопасности.
 
-If you rely on an older build, we recommend downloading and archiving it locally before it ages out.
+Если есть зависимость от более старой сборки, рекомендуется скачать её и сохранить локально до истечения срока хранения.
 
-Remember that every release is tagged in our source repository, so you can clone [betaflight/betaflight](https://github.com/betaflight/betaflight) and build any version yourself, at any time.
+Помните, что каждый релиз помечен тегом в нашем репозитории исходного кода, поэтому можно клонировать [betaflight/betaflight](https://github.com/betaflight/betaflight) и собрать любую версию самостоятельно в любое время.

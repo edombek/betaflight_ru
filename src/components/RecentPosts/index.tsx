@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import { BlogProps } from '@site/src/types';
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString('en-AU', {
+  return new Date(date).toLocaleDateString('ru-RU', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -28,7 +28,7 @@ export default function RecentPosts({ recentPosts }: BlogProps) {
         ))}
       </div>
       <Link to="/blog" className="self-end mt-4 fancy-link no-underline">
-        All posts →
+        Все записи →
       </Link>
     </div>
   );

@@ -37,12 +37,12 @@ export default function VersionInfo() {
         signal: abortController.signal,
       });
       if (!response.ok) {
-        throw new Error(`Unable to load the latest Betaflight release (${response.status})`);
+        throw new Error(`Не удалось загрузить последний выпуск Betaflight (${response.status})`);
       }
 
       const release: unknown = await response.json();
       if (!release || typeof release !== 'object' || !('tag_name' in release) || typeof release.tag_name !== 'string') {
-        throw new Error('The latest Betaflight release has an invalid response format');
+        throw new Error('Последний выпуск Betaflight вернул данные в неверном формате');
       }
 
       if (abortController.signal.aborted) {
@@ -67,7 +67,7 @@ export default function VersionInfo() {
       {versionGte && (
         <div className="flex items-center">
           <div className="w-1 rounded-full bg-lime-500 mr-2 h-6"></div>
-          <div className="mr-2 font-bold">Applies to versions after:</div>
+          <div className="mr-2 font-bold">Применимо к версиям после:</div>
           <div className="bg-lime-500/20 font-bold dark:text-lime-500 text-lime-600 flex w-fit flex-row p-1 border-2 border-current rounded-full text-sm items-center min-w-[3rem] justify-center">
             <div>{versionGte}</div>
           </div>
@@ -76,7 +76,7 @@ export default function VersionInfo() {
       {versionLte && (
         <div className="flex items-center">
           <div className="w-1 rounded-full bg-lime-500 mr-2 h-6"></div>
-          <div className="mr-2 font-bold">Applies to versions before:</div>
+          <div className="mr-2 font-bold">Применимо к версиям до:</div>
           <div className="bg-lime-500/20 font-bold dark:text-lime-500 text-lime-600 flex w-fit flex-row p-1 border-2 border-current rounded-full text-sm items-center min-w-[3rem] justify-center">
             <div>{versionLte}</div>
           </div>
@@ -94,7 +94,7 @@ export default function VersionInfo() {
                 />
               </svg>
               <p>
-                This page applies to versions before <span className="text-[--ifm-color-danger-dark] font-bold">{`${versionLte}`}</span>, the latest release is{' '}
+                Эта страница относится к версиям до <span className="text-[--ifm-color-danger-dark] font-bold">{`${versionLte}`}</span>, последний выпуск —{' '}
                 <a
                   className="text-[--ifm-color-danger-dark] font-bold"
                   href={`https://github.com/betaflight/betaflight/releases/tag/${versionLatest}`}
@@ -103,7 +103,7 @@ export default function VersionInfo() {
                 >{`${versionLatest}`}</a>
               </p>
             </div>
-            <p>The information on this page may be outdated, please refer to the latest release notes to check for any changes. Proceed with caution.</p>
+            <p>Информация на этой странице может быть устаревшей. Сверьтесь с примечаниями к последнему релизу на предмет изменений. Действуйте осторожно.</p>
           </div>
         </div>
       )}

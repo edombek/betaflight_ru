@@ -1,135 +1,135 @@
-# ESC Firmware
+# Прошивка ESC {#esc-firmware}
 
-An ESC is the Electronic Speed Controller which supplies power to the craft's motors.
+ESC — это электронный регулятор оборотов (Electronic Speed Controller), который подаёт питание на моторы аппарата.
 
-- ESCs can support brushed or brushless motors, although brushed motors tend to only be seen in older, very lightweight quadcopters.
-- The ESC takes motor commands from the Flight Controller and outputs pulses of power to accelerate or decelerate each motor.
-- DShot is the preferred, one-wire, two-way, fully digital protocol for communication between a flight controller and the ESCs connected to it. DShot requires no calibration. DShot is the only way to get RPM and other extended telemetry data back from the ESC to the FC.
-- Older ESCs support analog protocols like PWM, Oneshot, and Multishot, or hybrid protocols like Proshot. Analog protocols require two-point calibration, are susceptible to noise, and can only provide telemetry over an additional serial connection. This is not suitable for RPM filtering.
-- Betaflight is enhanced by the ability of modern ESCs to supply in-band telemetry back to the Flight Controller via the DShot protocol.
-- Using telemetry from ESC to FC in addition to the normal motor commands from FC to ESC is referred to as Bidirectional DShot.
-- Bidirectional DShot is different from bidirectional motor control. Bidirectional motor control allows the ESC to actively rotate the motors forward and backwards, with the 'off' position at center stick, as in 3D Flight Mode. Bidirectional motor control is not required for Bidirectional DShot telemetry.
+- ESC поддерживают коллекторные или бесколлекторные моторы, хотя коллекторные обычно встречаются только на старых, очень лёгких квадрокоптерах.
+- ESC принимает команды для моторов от полётного контроллера и выдаёт импульсы питания, чтобы ускорить или замедлить каждый мотор.
+- DShot — предпочтительный однопроводный двунаправленный полностью цифровой протокол связи между полётным контроллером и подключёнными к нему ESC. DShot не требует калибровки. DShot — единственный способ получить от ESC обратно в FC данные RPM и другую расширенную телеметрию.
+- Более старые ESC поддерживают аналоговые протоколы вроде PWM, Oneshot и Multishot или гибридные вроде Proshot. Аналоговые протоколы требуют двухточечной калибровки, подвержены помехам и могут передавать телеметрию только по дополнительному последовательному соединению. Это не подходит для RPM-фильтрации.
+- Возможности Betaflight расширяются благодаря тому, что современные ESC умеют передавать внутриполосную (in-band) телеметрию обратно на полётный контроллер по протоколу DShot.
+- Использование телеметрии от ESC к FC в дополнение к обычным командам от FC к ESC называется Bidirectional DShot.
+- Bidirectional DShot отличается от двунаправленного управления моторами. Двунаправленное управление моторами позволяет ESC активно вращать моторы вперёд и назад, с положением «выключено» при стике в центре, как в режиме 3D Flight Mode. Для телеметрии Bidirectional DShot двунаправленное управление моторами не требуется.
 
-## Bidirectional DShot Firmware
+## Прошивка для Bidirectional DShot {#bidirectional-dshot-firmware}
 
-The Bidirectional DShot protocol can be enabled in the [Configurator Motors Tab](/docs/wiki/app/motors-tab#escmotor-features). Modern Bidirectional DShot is different (and more robust) in BetaFlight 4.5 than BetaFlight 4.0. The ESC firmware must be correct to ensure support for DShot Telemetry and provide the best Betaflight performance. We strongly recommend the use of DShot in conjunction with RPM filtering for the benefits in handling and smooth flight.
+Протокол Bidirectional DShot можно включить во [вкладке Motors конфигуратора](/docs/wiki/app/motors-tab#escmotor-features). Современный Bidirectional DShot в Betaflight 4.5 отличается (и более надёжен), чем в Betaflight 4.0. Прошивка ESC должна быть правильной, чтобы обеспечить поддержку DShot Telemetry и наилучшую производительность Betaflight. Настоятельно рекомендуется использовать DShot вместе с RPM-фильтрацией ради преимуществ в управляемости и плавности полёта.
 
-### Bidirectional DShot Versions
+### Версии Bidirectional DShot {#bidirectional-dshot-versions}
 
-Bidirectional DShot has evolved from simple RPM telemetry using the ESC signal wire to return data from MCUs without requiring a UART dedicated to ESC_SENSOR. EDT expands the remit of Bidirectional DShot to enable MCUs without a dedicated telemetry wire to report voltage and temperature.
+Bidirectional DShot развился из простой телеметрии RPM, когда данные с MCU возвращались по сигнальному проводу ESC без необходимости выделять под ESC_SENSOR отдельный UART. EDT расширяет возможности Bidirectional DShot: MCU без отдельного провода телеметрии могут сообщать напряжение и температуру.
 
-| Version       | Features                                                                                                                                       |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| RPM telemetry | Sends RPM data from ESC to FC using ESC signal wires.                                                                                          |
-| EDTv1         | Adds voltage, current, temperature to RPM data returned over the ESC signal wires.                                                             |
-| EDTv2         | Adds ESC status events (stress level, stall, desync). ESC detects the demag/no-cross/cross sequence and reports when sequence is not followed. |
+| Версия        | Возможности                                                                                                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RPM telemetry | Передаёт данные RPM с ESC на FC по сигнальным проводам ESC.                                                                                                                                    |
+| EDTv1         | Добавляет напряжение, ток и температуру к данным RPM, передаваемым обратно по сигнальным проводам ESC.                                                                                         |
+| EDTv2         | Добавляет события состояния ESC (уровень нагрузки, заклинивание, рассинхронизация). ESC определяет последовательность demag/no-cross/cross и сообщает, если последовательность не соблюдается. |
 
-Note - Current telemetry is not usually available via EDT on 4in1 ESCs because there is usually only a single current sensor, not a sensor connected to each ESC.
+Примечание — телеметрия тока обычно недоступна через EDT на ESC 4-в-1, поскольку там обычно один датчик тока, а не датчик на каждом ESC.
 
-## 32bit ESC firmwares
+## Прошивки ESC для 32 бит {#32bit-esc-firmwares}
 
-**For 32bit ESCs**, options include the following
+**Для 32-битных ESC** возможны следующие варианты
 
-| Option    | Model       | Link                                                                                      |
-| --------- | ----------- | ----------------------------------------------------------------------------------------- |
-| AM32      | Free/Open   | https://github.com/AlkaMotors/AM32_MULTI_MCU compatible with https://esc-configurator.com |
-| BLHeli_32 | Paid/Closed | https://github.com/bitdump/BLHeli/blob/master/BLHeli_32%20ARM/README.md                   |
+| Вариант   | Модель              | Ссылка                                                                                 |
+| --------- | ------------------- | -------------------------------------------------------------------------------------- |
+| AM32      | Бесплатная/открытая | https://github.com/AlkaMotors/AM32_MULTI_MCU совместима с https://esc-configurator.com |
+| BLHeli_32 | Платная/закрытая    | https://github.com/bitdump/BLHeli/blob/master/BLHeli_32%20ARM/README.md                |
 
-### AM32
+### AM32 {#am32}
 
-AM32 fully supports RPM filtering and EDT telemetry and is recommended for 32bit ESCs. AM32 is a fully Open Source 32bit ESC firmware under active development. AM32 is compatible with all major 32bit MCUs including SMT32F051, STM32G071, STM32L432, GD32E230, AT32F421, AT32F415 and AT32F4A. The last few years have seen new features appear in AM32 and then some make their way into BLHeli_32. For these reasons BetaFlight recommends AM32 on your 32bit ESCs.
-Developers note - prior to 2.00 the AM32 project used a repo for each family of MCUs. 2.00 unified these repos under https://github.com/AlkaMotors/AM32_MULTI_MCU.
+AM32 полностью поддерживает RPM-фильтрацию и телеметрию EDT и рекомендуется для 32-битных ESC. AM32 — полностью открытая прошивка ESC для 32-битных MCU, которая активно развивается. AM32 совместима со всеми основными 32-битными MCU, включая SMT32F051, STM32G071, STM32L432, GD32E230, AT32F421, AT32F415 и AT32F4A. За последние несколько лет в AM32 появлялись новые функции, а затем некоторые из них переходили в BLHeli_32. По этим причинам Betaflight рекомендует AM32 для 32-битных ESC.
+Примечание для разработчиков — до версии 2.00 проект AM32 использовал отдельный репозиторий для каждого семейства MCU. В версии 2.00 эти репозитории объединены в https://github.com/AlkaMotors/AM32_MULTI_MCU.
 
-| Version | Recommended | Comment                                                                                                                                                                 |
-| ------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2.00    | `N`         | Cleanup of target structure, unify projects                                                                                                                             |
-| 2.01    | `N`         | Increase 10khz timer to 20khz, increase max duty cycle change.                                                                                                          |
-| 2.02    | `N`         | Increase startup power for inverted output targets.                                                                                                                     |
-| 2.03    | `N`         | Move chime from DShot direction change commands to save command.                                                                                                        |
-| 2.04    | `Y`         | Fix current protection, max duty cycle not increasing. Fix double startup chime. Change current averaging method for more precision. Fix startup ramp speed adjustment. |
-| 2.05    | `Y`         | Fix ramp tied to input frequency                                                                                                                                        |
+| Версия | Рекомендуется | Комментарий                                                                                                                                                                                                                    |
+| ------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2.00   | `N`           | Упорядочена структура таргетов, проекты объединены                                                                                                                                                                             |
+| 2.01   | `N`           | Таймер 10 кГц увеличен до 20 кГц, увеличен максимум изменения скважности.                                                                                                                                                      |
+| 2.02   | `N`           | Увеличена мощность запуска для таргетов с инвертированным выходом.                                                                                                                                                             |
+| 2.03   | `N`           | Звуковой сигнал перенесён из команд смены направления DShot в команду сохранения.                                                                                                                                              |
+| 2.04   | `Y`           | Исправлена защита по току и отсутствие роста максимальной скважности. Исправлен двойной звуковой сигнал при запуске. Изменён метод усреднения тока для большей точности. Исправлена настройка скорости нарастания при запуске. |
+| 2.05   | `Y`           | Исправлена привязка нарастания к входной частоте                                                                                                                                                                               |
 
-### BLHeli_32
-
-:::warning
-Stuck motors, hot motors and unexpected behavior have been observed in BLHeli_32 releases after 32.7. Betaflight recommends avoiding newer releases until a well-tested BLHeli_32 release is available.
-:::
-
-BLHeli_32 is only available pre-installed on ESCs, the cost of BLHeli_32 licenses are included in the hardware cost of each ESC. BLHeli_32 was a continuation of the original BLHeli project which introduced support for 32bit ESCs. Bidirectional DShot is now a fully supported feature in version 32.7.0. Just upgrade using blheli32 configurator.
-
-| Version | Recommended | Comment                                                                                                                      |
-| ------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 32.7    | `Y`         | RPM filtering available, recommended stable version for fixed-PWM output                                                     |
-| 32.8    | `N`         | Reports of DShot communication errors, stuck/hot motors. Introduced variable PWM, 32.8.3 added ByRPM support similar to AM32 |
-| 32.9    | `N`         | Reports of DShot communication errors, stuck/hot motors. EDT telemetry added                                                 |
-| 32.10   | `N`         | Potential fix for stuck motor issues, initial reports indicate 32.10 still has errors                                        |
-
-## 8bit ESC firmwares
-
-**For 8bit BLHeli-S ESCs**, options for the BusyBee family of MCUs BB1 (L), BB21 (H) and BB51 (X) include:
-
-| Option       | Model | Link                                                                               |
-| ------------ | ----- | ---------------------------------------------------------------------------------- |
-| BlueJay      | Free  | https://github.com/bird-sanctuary/bluejay using https://esc-configurator.com       |
-| JFlight      | Paid  | https://jflight.net/                                                               |
-| JazzMaverick | Free  | https://github.com/JazzMaverick/BLHeli/tree/JazzMaverick-patch-1/BLHeli_S%20SiLabs |
-
-### BlueJay
-
-BlueJay fully supports RPM filtering and EDT telemetry and is the recommended ESC firmware for 8bit ESCs. Originally developed by Mathias, a Betaflight developer, more recently BlueJay has been transferred to the BirdSanctuary team and is maintained by Damosvil and Stylesuxx in close partnership with the esc-configurator project.
-
-BlueJay is easily flashed with an elegant online flashing tool [ESC Configurator](https://esc-configurator.com/). An older offline configurator (https://github.com/mathiasvr/bluejay-configurator/releases) is available but not recommended for current releases. The firmware supports both L and H type ESCs as well as newer Z type, with a range of options, and has been tested on various ESC models.
-
-[Extended DShot Telemetry (EDT)](https://github.com/bird-sanctuary/extended-DShot-telemetry) was created by the BlueJay team and allows ESCs without a separate telemetry UART to send additional telemetry alongside RPM data. EDT enables BlueJay ESCs to report voltage, current and temperature as well as signalling error events.
-
-| Version    | Recommended | Comment                                                                                                |
-| ---------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| 0.17       | `N`         | EDTv1, 3D mode broken.                                                                                 |
-| 0.18       | `N`         | EDTv1, 3D mode broken.                                                                                 |
-| 0.19.2     | `Y`         | Current stable version, supports RPM filtering & EDTv2. Upgrade to this version unless you fly 3D mode |
-| 0.20       | `N`         | Old testing version, withdrawn from release due to problems.                                           |
-| 0.20.1-RC2 | `N`\*       | Latest test code. Includes EDT v2 support. 3D mode working                                             |
-
-_\*Recommended if you fly 3D as this fixes 3D mode transitions. Please read [Configurator Guide notes on 3D Mode](/docs/wiki/app/motors-tab#3d-escmotor-features) before enabling._
-
-### JFlight
-
-This is the original BlHeli-S RPM firmware, from the developer of the underlying RPM filtering and DShot telemetry code. JFlight requires a license purchased for each ESC you wish to enable RPM telemetry on. Go to [jflight.net](https://jflight.net), check that your ESC and FC are supported, purchase enough licences, and follow the install instructions - download the custom JESC BLHeli-S configurator, select your ESC, select the correct hex, click the blue 'flash all' button, then flash the telemetry code over that by clicking 'flash all telemetry'. Use the flash version at the top of the list. JESC requires Betaflight 4.1+.
-
-Only supports L and H MCUs, not recommended for new installs.
-
-### JazzMaverick
-
-JazzMaverick is a fork of the original BLHeli-S codebase with patches to enable RPM telemetry amongst other features.
+### BLHeli_32 {#blheli_32}
 
 :::warning
-JazzMaverick firmware should be avoided. For reliable flight performance you should replace JazzMaverick with BlueJay.
-
-JazzMaverick was poorly documented and has not been maintained for years.
+В релизах BLHeli_32 после 32.7 наблюдались заклинившие моторы, горячие моторы и неожиданное поведение. Betaflight рекомендует избегать новых релизов, пока не появится хорошо протестированный релиз BLHeli_32.
 :::
 
-The current build of JazzMaverick's BLHeli fork is 16.9, often referred to as [BlHeli-M](https://www.rcgroups.com/forums/showthread.php?3621257-BLHeli_M-Maverick-version). The easiest way to flash 16.9 is with Asizon's Configurator.
-For earlier versions, go to [JazzMaverick](https://github.com/JazzMaverick/BLHeli/tree/JazzMaverick-patch-1/BLHeli_S%20SiLabs)'s code on github. Flash as usual with the conventional [BlHeli-S Configurator](https://github.com/blheli-configurator/blheli-configurator/releases) or use the convenient browser-based [ESC Configurator](https://esc-configurator.com/). Take a look which version you have to flash correctly. Use either version 16.73 or 16.9.
+BLHeli_32 поставляется только уже предустановленной на ESC; стоимость лицензий BLHeli_32 включена в стоимость оборудования каждого ESC. BLHeli_32 стала продолжением оригинального проекта BLHeli, в котором появилась поддержка 32-битных ESC. Bidirectional DShot теперь полностью поддерживается в версии 32.7.0. Достаточно обновить через конфигуратор blheli32.
 
-Betaflight strongly recommends that users avoid JazzMaverick due to the lack of maintenance and the author's experimental approach. This ESC firmware included versions with non-linear throttle response and other features that surprised or confused users.
+| Версия | Рекомендуется | Комментарий                                                                                                                                |
+| ------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 32.7   | `Y`           | Доступна RPM-фильтрация, рекомендуемая стабильная версия для выхода с фиксированным ШИМ                                                    |
+| 32.8   | `N`           | Сообщения об ошибках связи DShot, заклинивших/горячих моторах. Введён переменный ШИМ, в 32.8.3 добавлена поддержка ByRPM, аналогичная AM32 |
+| 32.9   | `N`           | Сообщения об ошибках связи DShot, заклинивших/горячих моторах. Добавлена телеметрия EDT                                                    |
+| 32.10  | `N`           | Возможное исправление проблем с заклиниванием моторов, первые сообщения указывают, что в 32.10 ошибки остаются                             |
 
-### BLHeli-S
+## Прошивки ESC для 8 бит {#8bit-esc-firmwares}
 
-[BLHeli-S](https://www.rcgroups.com/forums/showthread.php?2640796-BLHeli_S-Smooth-as-Silk) introduced support for the BusyBee line of 8bit MCUs for ESC use. These MCUs featured hardware PWM generation unlike the earlier [BLHeli](https://www.rcgroups.com/forums/showthread.php?2136895-BLHeli-for-Atmel-and-Silabs-united-by-BLHeliSuite) hardware, synchronising the motor PWM tyo the MCU clock and supporting higher eRPM speed output. Damped light mode was also standard, allowing all ESCs to decelerate as well as accelerate the motor.
+**Для 8-битных ESC BLHeli-S** варианты для семейства MCU BusyBee BB1 (L), BB21 (H) и BB51 (X) включают:
 
-Whilst these features may sound great these are now standard features and available in all other ESC firmware on this page. Note that DShot support was only added in revision 16.5 and turtle mode and DShot beeper only arrived in the last official 16.7 release. If you receive an ESC with BLHeli-S we recommend connecting to [ESC Configurator](https://esc-configurator.com/) and flashing BlueJay, you can check a box to copy over the reversed/forward settings from BLHeli-S to BlueJay.
+| Вариант      | Модель     | Ссылка                                                                             |
+| ------------ | ---------- | ---------------------------------------------------------------------------------- |
+| BlueJay      | Бесплатная | https://github.com/bird-sanctuary/bluejay с https://esc-configurator.com           |
+| JFlight      | Платная    | https://jflight.net/                                                               |
+| JazzMaverick | Бесплатная | https://github.com/JazzMaverick/BLHeli/tree/JazzMaverick-patch-1/BLHeli_S%20SiLabs |
+
+### BlueJay {#bluejay}
+
+BlueJay полностью поддерживает RPM-фильтрацию и телеметрию EDT и является рекомендуемой прошивкой ESC для 8-битных ESC. Изначально её разработал Mathias, разработчик Betaflight, а позднее BlueJay перешла к команде BirdSanctuary и поддерживается Damosvil и Stylesuxx в тесном сотрудничестве с проектом esc-configurator.
+
+BlueJay легко прошить элегантным онлайн-инструментом [ESC Configurator](https://esc-configurator.com/). Более старый офлайн-конфигуратор (https://github.com/mathiasvr/bluejay-configurator/releases) доступен, но не рекомендуется для текущих релизов. Прошивка поддерживает ESC типов L и H, а также более новые типа Z, с набором опций, и протестирована на различных моделях ESC.
+
+[Extended DShot Telemetry (EDT)](https://github.com/bird-sanctuary/extended-DShot-telemetry) была создана командой BlueJay и позволяет ESC без отдельного UART телеметрии отправлять дополнительную телеметрию вместе с данными RPM. EDT позволяет ESC BlueJay сообщать напряжение, ток и температуру, а также сигнализировать о событиях ошибок.
+
+| Версия     | Рекомендуется | Комментарий                                                                                                              |
+| ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 0.17       | `N`           | EDTv1, режим 3D не работает.                                                                                             |
+| 0.18       | `N`           | EDTv1, режим 3D не работает.                                                                                             |
+| 0.19.2     | `Y`           | Текущая стабильная версия, поддерживает RPM-фильтрацию и EDTv2. Обновляйтесь до этой версии, если не летаете в режиме 3D |
+| 0.20       | `N`           | Старая тестовая версия, снята с релиза из-за проблем.                                                                    |
+| 0.20.1-RC2 | `N`\*         | Новейший тестовый код. Включает поддержку EDT v2. Режим 3D работает                                                      |
+
+_\*Рекомендуется, если вы летаете в 3D, так как это исправляет переходы режима 3D. Перед включением прочитайте [примечания к режиму 3D в руководстве конфигуратора](/docs/wiki/app/motors-tab#3d-escmotor-features)._
+
+### JFlight {#jflight}
+
+Это оригинальная прошивка BlHeli-S с поддержкой RPM от разработчика базового кода RPM-фильтрации и телеметрии DShot. Для JFlight требуется лицензия, приобретаемая для каждого ESC, на котором нужно включить телеметрию RPM. Перейдите на [jflight.net](https://jflight.net), проверьте, что ваш ESC и FC поддерживаются, купите достаточное количество лицензий и следуйте инструкции по установке: скачайте специальный конфигуратор JESC BLHeli-S, выберите свой ESC, выберите правильный hex, нажмите синюю кнопку «flash all», а затем прошейте поверх телеметрию, нажав «flash all telemetry». Используйте версию прошивки из начала списка. JESC требует Betaflight 4.1+.
+
+Поддерживаются только MCU L и H, не рекомендуется для новых установок.
+
+### JazzMaverick {#jazzmaverick}
+
+JazzMaverick — форк оригинальной кодовой базы BLHeli-S с патчами, включающими телеметрию RPM, и другими функциями.
+
+:::warning
+Прошивок JazzMaverick следует избегать. Для надёжной работы в полёте замените JazzMaverick на BlueJay.
+
+JazzMaverick плохо документирована и не поддерживается уже много лет.
+:::
+
+Текущая сборка форка BLHeli от JazzMaverick — 16.9, её часто называют [BlHeli-M](https://www.rcgroups.com/forums/showthread.php?3621257-BLHeli_M-Maverick-version). Проще всего прошить 16.9 с помощью конфигуратора Asizon.
+Для более ранних версий перейдите к коду [JazzMaverick](https://github.com/JazzMaverick/BLHeli/tree/JazzMaverick-patch-1/BLHeli_S%20SiLabs) на github. Прошивайте как обычно с помощью обычного [BlHeli-S Configurator](https://github.com/blheli-configurator/blheli-configurator/releases) или используйте удобный браузерный [ESC Configurator](https://esc-configurator.com/). Посмотрите, какая у вас версия, чтобы прошить правильно. Используйте версию 16.73 или 16.9.
+
+Betaflight настоятельно рекомендует избегать JazzMaverick из-за отсутствия поддержки и экспериментального подхода автора. Эта прошивка ESC включала версии с нелинейным откликом на газ и другими функциями, которые удивляли или сбивали с толку пользователей.
+
+### BLHeli-S {#blheli-s}
+
+[BLHeli-S](https://www.rcgroups.com/forums/showthread.php?2640796-BLHeli_S-Smooth-as-Silk) добавила поддержку линейки 8-битных MCU BusyBee для использования в ESC. Эти MCU имели аппаратную генерацию ШИМ, в отличие от более ранних решений [BLHeli](https://www.rcgroups.com/forums/showthread.php?2136895-BLHeli-for-Atmel-and-Silabs-united-by-BLHeliSuite), синхронизируя ШИМ моторов с тактированием MCU и поддерживая более высокую частоту eRPM. Режим damped light также был стандартным, позволяя всем ESC замедлять мотор так же, как и разгонять его.
+
+Хотя эти функции могут звучать заманчиво, сегодня они стандартны и доступны во всех остальных прошивках ESC на этой странице. Учтите, что поддержка DShot была добавлена только в ревизии 16.5, а режим Turtle и пищалка DShot появились лишь в последнем официальном релизе 16.7. Если вы получили ESC с BLHeli-S, рекомендуется подключиться к [ESC Configurator](https://esc-configurator.com/) и прошить BlueJay — там можно поставить галочку, чтобы скопировать настройки реверса/прямого вращения из BLHeli-S в BlueJay.
 
 :::info
-These versions are for informational purposes only. Always upgrade BLHeli-S equipment to use BlueJay.
+Эти версии приведены только для справки. Всегда обновляйте оборудование с BLHeli-S до BlueJay.
 :::
 
-| Version | Recommended | Comment                                                                                                                                                                                                                                                                                                            |
-| ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 16.0    | `N`         | Built upon rev 14.5 of base code. Using hardware pwm for very smooth throttle response, silent running and support of very high rpms. Implemented reverse bidirectional mode. Implemented separate throttle gains fwd and rev in bidirectional mode. Implemented support for Oneshot42 and Multishot               |
-| 16.1    | `N`         | Made low rpm power limiting programmable through the startup power parameter                                                                                                                                                                                                                                       |
-| 16.2    | `N`         | Fixed bug that prevented temperature protection. Improved robustness to very high input signal rates. Beeps can be turned off by programming beep strength to 1. Throttle cal difference is checked to be above required minimum before storing. Throttle cal max is not stored until successful min throttle cal. |
-| 16.3    | `N`         | Implemented programmable temperature protection. Improved protection of bootloader and generally reduced risk of flash corruption. Some small changes for improved sync hold.                                                                                                                                      |
-| 16.4    | `N`         | Fixed bug where bootloader operation could be blocked by a defective "eeprom" signature.                                                                                                                                                                                                                           |
-| 16.5    | `N`         | Added support for DShot150, DShot300 and DShot600.                                                                                                                                                                                                                                                                 |
-| 16.6    | `N`         | Fixed signal detection issue of multishot at 32kHz. Improved bidirectional mode for high input signal rates.                                                                                                                                                                                                       |
-| 16.7    | `N`         | Addition of DShot commands for beeps and temporary reverse direction (largely by bycedjohnson)                                                                                                                                                                                                                     |
+| Версия | Рекомендуется | Комментарий                                                                                                                                                                                                                                                                                                                                                           |
+| ------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 16.0   | `N`           | Основана на ревизии 14.5 базового кода. Аппаратный ШИМ обеспечивает очень плавный отклик на газ, тихую работу и поддержку очень высоких оборотов. Реализован реверсивный двунаправленный режим. Реализованы отдельные коэффициенты газа вперёд и назад в двунаправленном режиме. Реализована поддержка Oneshot42 и Multishot                                          |
+| 16.1   | `N`           | Ограничение мощности на низких оборотах сделано программируемым через параметр startup power                                                                                                                                                                                                                                                                          |
+| 16.2   | `N`           | Исправлена ошибка, мешавшая температурной защите. Повышена устойчивость к очень высоким частотам входного сигнала. Звуковые сигналы можно отключить, установив силу сигнала 1. Перед сохранением проверяется, что разница калибровки газа выше требуемого минимума. Максимум калибровки газа не сохраняется, пока не выполнена успешная калибровка минимального газа. |
+| 16.3   | `N`           | Реализована программируемая температурная защита. Улучшена защита загрузчика и в целом снижен риск повреждения прошивки. Небольшие изменения для лучшего удержания синхронизации.                                                                                                                                                                                     |
+| 16.4   | `N`           | Исправлена ошибка, из-за которой работу загрузчика могла блокировать дефектная подпись «eeprom».                                                                                                                                                                                                                                                                      |
+| 16.5   | `N`           | Добавлена поддержка DShot150, DShot300 и DShot600.                                                                                                                                                                                                                                                                                                                    |
+| 16.6   | `N`           | Исправлена проблема обнаружения сигнала Multishot на 32 кГц. Улучшен двунаправленный режим для высоких частот входного сигнала.                                                                                                                                                                                                                                       |
+| 16.7   | `N`           | Добавлены команды DShot для звуковых сигналов и временного реверса направления (в основном bycedjohnson)                                                                                                                                                                                                                                                              |

@@ -2,126 +2,126 @@
 sidebar_position: 1
 ---
 
-# Setup Guide
+# Руководство по настройке {#setup-guide}
 
-This is a step-by-step guide to help you configure a flight controller running Betaflight from scratch. Some basic RC knowledge is assumed — if you are completely new to RC aircraft, consider familiarising yourself with fundamentals such as basic controls, soldering, and transmitter operation first. [RCGroups](http://www.rcgroups.com/forums/index.php) and [FliteTest](https://www.youtube.com/user/flitetest) are good starting points.
+Это пошаговое руководство, которое поможет настроить полётный контроллер с Betaflight с нуля. Предполагается наличие базовых знаний об RC — если вы совсем новичок в RC-авиации, сначала стоит освоить основы: базовое управление, пайку и работу с аппаратурой управления. [RCGroups](http://www.rcgroups.com/forums/index.php) и [FliteTest](https://www.youtube.com/user/flitetest) — хорошие отправные точки.
 
-:::caution Disclaimer
-This document is intended as a practical guide, not an authoritative safety checklist. Always exercise common sense, critical thinking, and caution when building and flying RC aircraft.
+:::caution Отказ от ответственности
+Этот документ задуман как практическое руководство, а не как исчерпывающий контрольный список по безопасности. Всегда руководствуйтесь здравым смыслом, критическим мышлением и осторожностью при сборке и полётах на RC-аппаратах.
 :::
 
-## Hardware
+## Оборудование {#hardware}
 
-:::info Accelerometer Care
-Flight controllers are equipped with accelerometers that are sensitive to shock. Before the FC is mounted on a frame, the bare board has very little mass — a drop or sharp bump applies significant force to the accelerometer and can damage it. Handle the board carefully until it is securely installed on an aircraft.
+:::info Уход за акселерометром
+Полётные контроллеры оснащены акселерометрами, чувствительными к ударам. Пока FC не установлен на раму, у голой платы очень малая масса — падение или резкий удар прикладывает к акселерометру значительную силу и может его повредить. Обращайтесь с платой осторожно, пока она надёжно не установлена на аппарат.
 :::
 
-Before connecting your FC to a computer, plan how you intend to use it. This determines which pads to solder and which features to configure later:
+Перед подключением FC к компьютеру продумайте, как вы собираетесь его использовать. От этого зависит, какие пады паять и какие функции настраивать позже:
 
-- Read the manual that came with your FC. You can skip the vendor software setup sections — this guide covers that.
-- Decide how you will connect your receiver. See the [Receiver documentation](/docs/wiki/guides/current/Rx) for the available options.
-- Determine how many output pins you need (for ESCs and servos) by reading about [Mixers](/docs/wiki/guides/current/Mixer).
-- If you want to monitor battery voltage, see [Battery Monitoring](/docs/wiki/guides/current/Battery).
-- If you want audible feedback from a buzzer, see the [Buzzer documentation](/docs/wiki/guides/current/Buzzer).
-- If you want your receiver's RSSI forwarded to the FC, see the [RSSI documentation](/docs/wiki/guides/current/Rssi).
-- If you want GPS-assisted flight (such as GPS Rescue), see the [GPS documentation](/docs/wiki/guides/current/Gps).
-- If you plan to use a Blackbox logger, OSD, or telemetry, see the [Serial documentation](/docs/wiki/guides/current/Serial).
+- Прочитайте руководство, прилагаемое к FC. Разделы о настройке фирменного ПО можно пропустить — они описаны в этом руководстве.
+- Решите, как будет подключён приёмник. Доступные варианты см. в [документации по приёмникам](/docs/wiki/guides/current/Rx).
+- Определите, сколько выходных выводов нужно (для ESC и сервоприводов), прочитав о [микшерах](/docs/wiki/guides/current/Mixer).
+- Если нужно контролировать напряжение аккумулятора, см. [мониторинг батареи](/docs/wiki/guides/current/Battery).
+- Если нужно звуковое оповещение от зуммера, см. [документацию по зуммеру](/docs/wiki/guides/current/Buzzer).
+- Если нужно передавать RSSI приёмника в FC, см. [документацию по RSSI](/docs/wiki/guides/current/Rssi).
+- Если нужен полёт с поддержкой GPS (например, GPS Rescue), см. [документацию по GPS](/docs/wiki/guides/current/Gps).
+- Если планируется использовать логгер чёрного ящика, OSD или телеметрию, см. [документацию по последовательным портам](/docs/wiki/guides/current/Serial).
 
-Once you know which features and pins you need, solder only what is required to keep the build tidy. Practice on scrap material before soldering the FC itself.
+Когда известно, какие функции и выводы нужны, паяйте только необходимое, чтобы сборка оставалась аккуратной. Потренируйтесь на ненужном материале, прежде чем паять сам FC.
 
-## Software Setup
+## Настройка программного обеспечения {#software-setup}
 
-You need the [Betaflight Configurator](https://github.com/betaflight/betaflight-configurator/releases/latest) installed on your PC. This is the application used to connect to, configure, and update your flight controller.
+На ПК должен быть установлен [Betaflight Configurator](https://github.com/betaflight/betaflight-configurator/releases/latest). Это приложение используется для подключения к полётному контроллеру, его настройки и обновления.
 
-## Connecting to Your Flight Controller
+## Подключение к полётному контроллеру {#connecting-to-your-flight-controller}
 
-Once the configurator is installed and open, you will see the welcome screen:
+Когда конфигуратор установлен и открыт, отображается экран приветствия:
 ![Betaflight App](/img/betaflight_configurator_welcome.png)
 
-Connect your flight controller to your computer via USB. If successful, a new COM port will appear in the top-right dropdown:
+Подключите полётный контроллер к компьютеру по USB. При успешном подключении в выпадающем списке справа вверху появится новый COM-порт:
 ![Betaflight App](/img/betaflight_configurator_com_ports.png)
 
-Select the COM port and click **Connect**.
+Выберите COM-порт и нажмите **Connect**.
 
-### Not Showing Up/Connecting?
+### Не отображается или не подключается? {#not-showing-upconnecting}
 
 :::info
 
-If no new COM port appears, or the configurator cannot connect, try the following:
+Если новый COM-порт не появляется или конфигуратор не может подключиться, попробуйте следующее:
 
-- Make sure that you are plugging the USB cable into the flight controller, nothing else. Do not connect the Betaflight App to an HD system. Do not connect the Betaflight App to a radio transmitter. the Betaflight App is not meant be used with anything other than a flight controller
-- Make sure you are using a USB cable that is capable of data transfer. Some USB cables are only for charging
-- You may need to install the drivers for your flight controller. There is a download link for the ImpulseRC Driver Fixer tool in the configurator, or you can download it from the [ImpulseRC Driver Fixer repository](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer)
-- If you are using Linux you may need to add your user to the dialout group and also change udev rules
-- If you are still experiencing issues, try shutting down/uninstalling any other software that may be using the COM port. 3d printing software is a common culprit
+- Убедитесь, что USB-кабель подключён именно к полётному контроллеру, а не к чему-то ещё. Не подключайте Betaflight App к HD-системе. Не подключайте Betaflight App к аппаратуре управления: Betaflight App предназначено только для полётного контроллера
+- Убедитесь, что используется USB-кабель, способный передавать данные. Некоторые USB-кабели предназначены только для зарядки
+- Возможно, потребуется установить драйверы для полётного контроллера. В конфигураторе есть ссылка для скачивания утилиты ImpulseRC Driver Fixer, или её можно скачать из [репозитория ImpulseRC Driver Fixer](https://github.com/ImpulseRC/ImpulseRC_Driver_Fixer)
+- Если используется Linux, может потребоваться добавить пользователя в группу dialout, а также изменить правила udev
+- Если проблемы остаются, попробуйте закрыть или удалить другое программное обеспечение, которое может использовать COM-порт. Часто виновато ПО для 3D-печати
 
 :::
 
 :::tip
 
-If you do need to install or reinstall firmware, see the [Firmware Installation](/docs/wiki/getting-started/firmware-installation) guide. Otherwise, connect and inspect the existing configuration first — especially on pre-built drones, which are often already configured correctly by the manufacturer.
+Если прошивку всё же нужно установить или переустановить, см. руководство по [установке прошивки](/docs/wiki/getting-started/firmware-installation). В остальных случаях сначала подключитесь и осмотрите существующую конфигурацию — особенно на заводских дронах, которые часто уже правильно настроены производителем.
 
 :::
 
-## First Connection and Backup
+## Первое подключение и резервная копия {#first-connection-and-backup}
 
-Once connected, you will land on the [Setup Tab](/docs/wiki/app/setup-tab). Move the flight controller and confirm the 3D model in the configurator moves accordingly — a good sign that the board is alive and working.
+После подключения откроется [вкладка Setup](/docs/wiki/app/setup-tab). Подвигайте полётный контроллер и убедитесь, что 3D-модель в конфигураторе движется соответственно — хороший признак того, что плата жива и работает.
 
-In App 2026.6.1 and later, open the [Sensors Tab](/docs/wiki/app/sensors-tab#accelerometer) to calibrate the accelerometer. For older app versions, see the version note on the Setup Tab page. [Magnetometer calibration](/docs/wiki/app/sensors-tab#magnetometer) is only relevant if your flight controller has a magnetometer.
+В приложении 2026.6.1 и новее откройте [вкладку Sensors](/docs/wiki/app/sensors-tab#accelerometer), чтобы откалибровать акселерометр. Для более старых версий приложения см. примечание о версии на странице вкладки Setup. [Калибровка магнитометра](/docs/wiki/app/sensors-tab#magnetometer) актуальна только при наличии магнитометра на полётном контроллере.
 
-### Backup Your Configuration
+### Резервная копия конфигурации {#backup-your-configuration}
 
-Before making any changes, back up your current configuration. In the [CLI Tab](/docs/wiki/app/cli-tab), send either the `diff all` or `dump` command, then copy or save the output. This lets you restore the original settings if anything goes wrong.
+Перед любыми изменениями сделайте резервную копию текущей конфигурации. На [вкладке CLI](/docs/wiki/app/cli-tab) отправьте команду `diff all` или `dump`, затем скопируйте или сохраните вывод. Это позволит восстановить исходные настройки, если что-то пойдёт не так.
 
-## Receiver Settings
+## Настройки приёмника {#receiver-settings}
 
-Find which UART your receiver is connected to. A receiver connected to the `RX1`/`TX1` pads is on UART1, `RX2`/`TX2` is UART2, and so on. In the [Ports Tab](/docs/wiki/app/ports-tab), enable `Serial RX` on the correct UART.
+Определите, к какому UART подключён приёмник. Приёмник, подключённый к падам `RX1`/`TX1`, находится на UART1, `RX2`/`TX2` — на UART2 и так далее. На [вкладке Ports](/docs/wiki/app/ports-tab) включите `Serial RX` на нужном UART.
 
 :::caution
 
-Do not use the MSP toggle as a general on/off switch for the current UART. Enabling both MSP and Serial RX on the same UART causes a conflict, and the configurator will refuse to save those settings to prevent unintended behaviour.
+Не используйте переключатель MSP как общий выключатель текущего UART. Включение одновременно MSP и Serial RX на одном UART вызывает конфликт, и конфигуратор откажется сохранять такие настройки, чтобы предотвратить нежелательное поведение.
 
 :::
 
 :::info
 
-If your flight controller has a built-in SPI receiver, no UART configuration is needed. Proceed directly to the [Receiver Tab](/docs/wiki/app/receiver-tab) setup below.
+Если на полётном контроллере есть встроенный SPI-приёмник, настройка UART не требуется. Переходите сразу к настройке на [вкладке Receiver](/docs/wiki/app/receiver-tab) ниже.
 
 :::
 
-With `Serial RX` enabled, open the [Receiver Tab](/docs/wiki/app/receiver-tab) and configure the receiver-specific settings:
+Когда `Serial RX` включён, откройте [вкладку Receiver](/docs/wiki/app/receiver-tab) и настройте параметры приёмника:
 
-### UART-Based Receivers
+### Приёмники на основе UART {#uart-based-receivers}
 
-Set the `Receiver Mode` to `Serial (via UART)` and select the `Serial Receiver Provider` matching your protocol:
+Установите `Receiver Mode` в `Serial (via UART)` и выберите `Serial Receiver Provider`, соответствующий протоколу:
 
 - **ELRS / Crossfire / Tracer** — CRSF
-- **FrSky** — SBUS or FPort
-- **Spektrum** — Spektrum1024/2048 or Spektrum SRXL2
+- **FrSky** — SBUS или FPort
+- **Spektrum** — Spektrum1024/2048 или Spektrum SRXL2
 - **FlySky** — IBUS
 
-### SPI-Based Receivers
+### Приёмники на основе SPI {#spi-based-receivers}
 
-Set the `Receiver Mode` to `SPI Rx (e.g. built-in Rx)` and select the `SPI Bus Receiver Provider`:
+Установите `Receiver Mode` в `SPI Rx (e.g. built-in Rx)` и выберите `SPI Bus Receiver Provider`:
 
 - **ELRS** — EXPRESSLRS
 - **FrSky** — FrSky_D (D8), FrSky_X(\_LBT) (ACCST D16), FrSky_X_V2(\_LBT) (ACCST V2 D16)
 - **Spektrum** — SPEKTRUM
 - **FlySky** — A7105_FLYSKY(\_2A)
 
-Once configured, confirm that moving the sticks causes the channel values to update and the 3D model to respond. If channels are misaligned, adjust the [Channel Map](/docs/wiki/app/receiver-tab#channel-map) option.
+После настройки убедитесь, что при движении стиков значения каналов обновляются, а 3D-модель реагирует. Если каналы перепутаны, настройте опцию [Channel Map](/docs/wiki/app/receiver-tab#channel-map).
 
-## VTX Settings
+## Настройки VTX {#vtx-settings}
 
-In most systems you do not need to configure anything in Betaflight to get basic video working. However, VTX control and HD OSD require additional setup.
+В большинстве систем для базовой работы видео ничего настраивать в Betaflight не нужно. Однако управление VTX и HD OSD требуют дополнительной настройки.
 
-### Analog VTXs
+### Аналоговые VTX {#analog-vtxs}
 
-Analog is the most common video system and generally works without any configuration. If you need to control channel or power level via Betaflight, you need to set up SmartAudio or Tramp. In the [Ports Tab](/docs/wiki/app/ports-tab), enable `SmartAudio` or `Tramp` as a peripheral on the UART your VTX is connected to. Then configure the VTX in the [VTX Tab](/docs/wiki/app/vtx-tab).
+Аналоговое видео — самая распространённая видеосистема, и обычно она работает без какой-либо настройки. Если нужно управлять каналом или уровнем мощности через Betaflight, нужно настроить SmartAudio или Tramp. На [вкладке Ports](/docs/wiki/app/ports-tab) включите `SmartAudio` или `Tramp` как периферийное устройство на UART, к которому подключён VTX. Затем настройте VTX на [вкладке VTX](/docs/wiki/app/vtx-tab).
 
-You may need a VTX Table for your specific VTX, which can be in two formats:
+Для конкретного VTX может понадобиться таблица VTX, которая бывает двух форматов:
 
-- **CLI Code** — Paste directly into the CLI:
+- **Код CLI** — вставьте прямо в CLI:
 
 ```text
 # vtxtable
@@ -137,10 +137,10 @@ vtxtable powervalues 25 100 200 400 600
 vtxtable powerlabels 25 200 500 1.5 2.5
 ```
 
-- **JSON** — Load or paste into the VTX Table section of the configurator:
+- **JSON** — загрузите или вставьте в раздел VTX Table конфигуратора:
 
 <details>
-	<summary>Click to expand</summary>
+	<summary>Нажмите, чтобы развернуть</summary>
 
 ```json
 {
@@ -171,118 +171,118 @@ vtxtable powerlabels 25 200 500 1.5 2.5
 
 </details>
 
-If you cannot find a preset or a VTX Table, consult your VTX's manual.
+Если не удаётся найти пресет или таблицу VTX, обратитесь к руководству вашего VTX.
 
 :::tip
 
-If your VTX cannot be set to certain channels or power levels, it may need to be unlocked first. This is usually done by holding the button on the VTX during power-up — tutorials are available online for specific models.
+Если VTX не удаётся переключить на определённые каналы или уровни мощности, возможно, его сначала нужно разблокировать. Обычно для этого при включении питания удерживают кнопку на VTX — руководства для конкретных моделей есть в интернете.
 
 :::
 
-### Digital VTXs
+### Цифровые VTX {#digital-vtxs}
 
-Digital VTXs need setup to enable OSD and VTX control. In the [Ports Tab](/docs/wiki/app/ports-tab), enable `VTX (MSP + Displayport)` on the UART your VTX is connected to — MSP will be enabled automatically. On versions older than 4.4, enable only MSP and follow the relevant guide.
+Цифровым VTX нужна настройка для работы OSD и управления VTX. На [вкладке Ports](/docs/wiki/app/ports-tab) включите `VTX (MSP + Displayport)` на UART, к которому подключён VTX, — MSP включится автоматически. В версиях старше 4.4 включайте только MSP и следуйте соответствующему руководству.
 
-In the [Presets Tab](/docs/wiki/app/presets-tab), there are system-specific presets to simplify setup:
+На [вкладке Presets](/docs/wiki/app/presets-tab) есть пресеты для конкретных систем, упрощающие настройку:
 
 - HDZero for 4.2/4.3 and 4.4
 - Avatar 4.2/4.3
 - FPV.WTF MSP OSD 4.2/4.3
 - FPV.WTF + O3 + Avatar for 4.4
 
-For more detail on 4.4 and newer, see the [Release Notes](/docs/wiki/release/Betaflight-4-4-Release-Notes#2-hd-osd).
+Подробнее о 4.4 и новее см. в [примечаниях к релизу](/docs/wiki/release/Betaflight-4-4-Release-Notes#2-hd-osd).
 
-## Motor Settings
+## Настройки моторов {#motor-settings}
 
-In the [Motors Tab](/docs/wiki/app/motors-tab), set the `ESC/Motor Output` dropdown to the correct protocol. This is usually `DShot300` or `DShot600` for most modern ESCs.
+На [вкладке Motors](/docs/wiki/app/motors-tab) установите в выпадающем списке `ESC/Motor Output` правильный протокол. Для большинства современных ESC это обычно `DShot300` или `DShot600`.
 
-:::info Choosing the Correct DShot Speed
+:::info Выбор правильной скорости DShot
 
-- **DShot300** is better for slower processors (e.g. F411 boards) and gyros running at 3.2 kHz (e.g. BMI270).
-- **DShot600** is better for faster processors (e.g. F7 family). Gyros running at 8 kHz (e.g. MPU6000) can take full advantage of this speed.
+- **DShot300** лучше подходит для более медленных процессоров (например, плат на F411) и гироскопов, работающих на 3,2 кГц (например, BMI270).
+- **DShot600** лучше подходит для более быстрых процессоров (например, семейства F7). Гироскопы, работающие на 8 кГц (например, MPU6000), могут полностью использовать эту скорость.
 
-Using a higher DShot speed than the gyro supports won't cause issues, but won't provide any benefit either.
+Использование более высокой скорости DShot, чем поддерживает гироскоп, не вызовет проблем, но и пользы не принесёт.
 
 :::
 
-**Remove propellers before testing motors.** Plug in a battery, tick the confirmation checkbox, and slowly raise the `Master` slider. The motors may stutter slightly at very low values but should spin smoothly at slightly higher values. Verify that all motors spin in the correct direction as set by the `Motor direction is reversed` toggle (Props In vs. Props Out):
-![Motor Direction](/img/betaflight_props_in_out.png)
+**Перед проверкой моторов снимите пропеллеры.** Подключите аккумулятор, поставьте галочку подтверждения и медленно поднимайте ползунок `Master`. На очень низких значениях моторы могут слегка подрагивать, но на чуть более высоких должны вращаться плавно. Убедитесь, что все моторы вращаются в правильном направлении, заданном переключателем `Motor direction is reversed` (Props In или Props Out):
+![Направление моторов](/img/betaflight_props_in_out.png)
 
-If a motor spins in the wrong direction, reverse it in the `Motor direction` sub-menu. If the motor numbers do not match the diagram, remap them.
+Если мотор вращается не в ту сторону, разверните его в подменю `Motor direction`. Если номера моторов не совпадают со схемой, переназначьте их.
 
-## Mode Settings
+## Настройки режимов {#mode-settings}
 
-Modes let you change quadcopter behaviour in flight by assigning AUX channel switches as inputs. In the [Modes Tab](/docs/wiki/app/auxiliary-tab) you will find all available modes.
+Режимы позволяют менять поведение квадрокоптера в полёте, назначая переключатели AUX-каналов в качестве входов. На [вкладке Modes](/docs/wiki/app/auxiliary-tab) перечислены все доступные режимы.
 
-The only mode you strictly need is **ARM**:
-![ARM Mode](/img/betaflight_configurator_modes_arm.png)
+Единственный режим, который строго необходим, — **ARM**:
+![Режим ARM](/img/betaflight_configurator_modes_arm.png)
 
-`ARM` activates the PID loop and allows the motors to spin. To assign it:
+`ARM` запускает контур ПИД и позволяет моторам вращаться. Чтобы назначить его:
 
-1. Click **Add Range** — this creates a range slider tied to an AUX channel. The mode is active when the channel value falls within the range.
-2. The `AUTO` dropdown auto-selects the AUX channel when you flip the switch you want to use. Flip it now and the dropdown updates automatically. You can also select the channel manually.
-3. Move the range slider so it covers the indicator when the switch is in the arm position.
+1. Нажмите **Add Range** — будет создан ползунок диапазона, привязанный к AUX-каналу. Режим активен, когда значение канала попадает в диапазон.
+2. Выпадающий список `AUTO` автоматически выбирает AUX-канал, когда вы переключаете нужный тумблер. Переключите его сейчас, и список обновится автоматически. Канал также можно выбрать вручную.
+3. Переместите ползунок диапазона так, чтобы он закрывал индикатор, когда переключатель находится в положении армирования.
 
-Recommended additional modes:
+Рекомендуемые дополнительные режимы:
 
-- `BEEPER` — Activates the beeper and/or motor beeping to help locate a downed quad.
-- `ANGLE` — A self-levelling mode useful for beginners or as a recovery aid.
+- `BEEPER` — включает зуммер и/или звуковые сигналы моторов, помогая найти упавший квад.
+- `ANGLE` — режим самовыравнивания, полезный новичкам или как средство восстановления.
   :::tip
 
-  The default flight mode is **Acro** (also called Rate mode): stick position controls the rate of rotation of the quad. This is the standard mode for most flying, and any other flight mode overrides it.
+  Режим полёта по умолчанию — **Acro** (также называемый Rate mode): положение стика управляет скоростью вращения квада. Это стандартный режим для большинства полётов, и любой другой режим полёта его переопределяет.
 
-  Angle mode holds the aircraft at the angle commanded by the sticks rather than rotating it, and is useful for beginners or structured practice.
+  Режим Angle удерживает аппарат под углом, заданным стиками, а не вращает его, и полезен новичкам или для отработки упражнений.
 
   :::
 
-- `FLIP OVER AFTER CRASH` — Reverses the motors to flip the quad upright after a crash.
+- `FLIP OVER AFTER CRASH` — реверсирует моторы, чтобы перевернуть квад в нормальное положение после краша.
   :::danger
 
-  This puts extreme stress on motors and ESCs when the motors are obstructed after a crash. Only use it when you are confident it is safe to do so.
+  Это создаёт экстремальную нагрузку на моторы и ESC, когда после краша они чем-то заблокированы. Используйте, только если уверены, что это безопасно.
 
   :::
 
-## OSD Settings
+## Настройки OSD {#osd-settings}
 
-The OSD overlays flight information on your video feed. In the [OSD Tab](/docs/wiki/app/osd-tab), you have a list of elements on the left and three checkbox columns — one per OSD profile. OSD profiles let you switch between different layouts in flight.
+OSD накладывает полётную информацию на видеосигнал. На [вкладке OSD](/docs/wiki/app/osd-tab) слева находится список элементов, а справа — три столбца флажков, по одному на профиль OSD. Профили OSD позволяют переключаться между разными раскладками в полёте.
 
-Enable an element's checkbox to add it to the corresponding profile. Enabled elements appear in the preview and can be dragged to reposition them. Some elements have additional settings such as units, timer source, or warning thresholds.
+Поставьте флажок у элемента, чтобы добавить его в соответствующий профиль. Включённые элементы появляются в предпросмотре, и их можно перетаскивать для изменения положения. У некоторых элементов есть дополнительные настройки: единицы измерения, источник таймера или пороги предупреждений.
 
-At minimum, enable:
+Как минимум включите:
 
-- `Warnings` — Alerts for low battery, low RSSI, and other critical conditions.
-- `Battery average cell voltage` — Shows per-cell voltage regardless of pack size.
-- One of `Link quality`, `RSNR Value`, `RSSI Value`, or `RSSI dBm Value` — Choose the metric your radio system supports (check the manufacturer's documentation).
+- `Warnings` — оповещения о низком заряде батареи, низком RSSI и других критических состояниях.
+- `Battery average cell voltage` — показывает напряжение на банку независимо от размера аккумулятора.
+- Одно из `Link quality`, `RSNR Value`, `RSSI Value` или `RSSI dBm Value` — выберите метрику, которую поддерживает ваша система управления (проверьте документацию производителя).
 
-## Final Testing and Safety
+## Финальная проверка и безопасность {#final-testing-and-safety}
 
-Before flying, verify that your aircraft is correctly configured. Do not skip these steps — a misconfigured quad can fly away or cause harm to people and property.
+Перед полётом убедитесь, что аппарат настроен правильно. Не пропускайте эти шаги — неправильно настроенный квад может улететь или причинить вред людям и имуществу.
 
-1. Read the [Safety documentation](/docs/wiki/guides/current/Safety) before doing anything else.
-2. Learn how to arm and disarm the FC, and review the [Controls documentation](/docs/wiki/guides/current/Controls).
-3. Set up [Failsafe](/docs/wiki/guides/current/Failsafe) properly. Take your time and do it right.
-4. **On the bench, without propellers**: confirm that Failsafe triggers as configured.
-5. Test aileron and elevator input on the transmitter: does the aircraft respond in the correct direction?
-6. **Without propellers, throttle at approximately 30%**: tilt the aircraft — do the motors momentarily compensate for the tilt, simulating a wind gust correction?
-7. **In ANGLE mode, without propellers, throttle at approximately 30%**: tilt the aircraft so one motor points toward the ground — does that motor spin up and stay at high RPM until the craft is levelled again?
+1. Прежде чем что-либо делать, прочитайте [документацию по безопасности](/docs/wiki/guides/current/Safety).
+2. Узнайте, как армить и дизармить FC, и изучите [документацию по управлению](/docs/wiki/guides/current/Controls).
+3. Правильно настройте [Failsafe](/docs/wiki/guides/current/Failsafe). Не торопитесь и сделайте всё как следует.
+4. **На столе, без пропеллеров**: убедитесь, что Failsafe срабатывает так, как настроено.
+5. Проверьте ввод элеронов и руля высоты на аппаратуре: реагирует ли аппарат в правильном направлении?
+6. **Без пропеллеров, газ примерно 30 %**: наклоните аппарат — компенсируют ли моторы наклон на мгновение, имитируя коррекцию при порыве ветра?
+7. **В режиме ANGLE, без пропеллеров, газ примерно 30 %**: наклоните аппарат так, чтобы один мотор смотрел к земле — раскручивается ли этот мотор и остаётся ли на высоких оборотах, пока аппарат снова не выровняют?
 
-If any of these tests fail, do not attempt to fly. Return to the relevant configuration steps, check for reversed channels, and verify that the board orientation is set correctly.
+Если какая-либо из этих проверок не проходит, не пытайтесь лететь. Вернитесь к соответствующим шагам настройки, проверьте каналы на реверс и убедитесь, что ориентация платы задана правильно.
 
-## Ready to Fly!
+## Готово к полёту! {#ready-to-fly}
 
-With everything configured and tested, do a final check that all settings look correct, then do a quick hover test to confirm everything works as expected.
+Когда всё настроено и проверено, сделайте финальную проверку, что все настройки выглядят правильно, а затем проведите короткий тест зависания, чтобы убедиться, что всё работает как ожидается.
 
-If something is not working, review this guide for common mistakes. You can also check the [troubleshooting page](/docs/wiki/getting-started/troubleshooting) for additional solutions. If you are still stuck, ask in the [Betaflight Discord](https://discord.betaflight.com/invite).
+Если что-то не работает, просмотрите это руководство на предмет частых ошибок. Также можно заглянуть на [страницу устранения неполадок](/docs/wiki/getting-started/troubleshooting) за дополнительными решениями. Если проблема остаётся, спросите в [Discord Betaflight](https://discord.betaflight.com/invite).
 
-## Advanced Topics
+## Продвинутые темы {#advanced-topics}
 
-Once you are comfortable with the basics, explore these additional features and guides:
+Когда основы освоены, изучите эти дополнительные функции и руководства:
 
-- [Profiles](/docs/wiki/guides/current/Profiles)
-- [PID Tuning](/docs/wiki/guides/current/PID-Tuning-Guide)
-- [In-flight Adjustments](/docs/wiki/guides/current/Inflight-Adjustments)
-- [Blackbox Logging](/docs/wiki/guides/current/Black-Box-logging-and-usage)
-- [GPS and GPS Rescue](/docs/wiki/guides/current/Gps)
+- [Профили](/docs/wiki/guides/current/Profiles)
+- [Тюнинг ПИД](/docs/wiki/guides/current/PID-Tuning-Guide)
+- [Корректировки в полёте](/docs/wiki/guides/current/Inflight-Adjustments)
+- [Логирование чёрного ящика](/docs/wiki/guides/current/Black-Box-logging-and-usage)
+- [GPS и GPS Rescue](/docs/wiki/guides/current/Gps)
 - [Spektrum Bind](/docs/wiki/guides/current/Spektrum-bind)
-- [Telemetry](/docs/wiki/guides/current/Telemetry)
-- [LED Strip](/docs/wiki/guides/current/LED-Strip-Functionality)
+- [Телеметрия](/docs/wiki/guides/current/Telemetry)
+- [Светодиодная лента](/docs/wiki/guides/current/LED-Strip-Functionality)

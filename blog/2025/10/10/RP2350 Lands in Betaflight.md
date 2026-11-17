@@ -1,37 +1,37 @@
 ---
-title: RP2350 Lands in Betaflight!
+title: RP2350 приходит в Betaflight!
 date: 2025-10-10
 authors: ['blckmn']
 ---
 
-## A New Challenger Enters the Ring: RP2350 Lands in Betaflight!
+## Новый претендент выходит на ринг: RP2350 приходит в Betaflight! {#a-new-challenger-enters-the-ring-rp2350-lands-in-betaflight}
 
-Get ready for a game-changer! 🚀 The Betaflight **2025.12** release officially introduces support for a powerful new target: the **Raspberry Pi RP2350** aka **PICO 2**. This impressive little chip is set to shake up the FPV world, offering a unique blend of smart features, solid performance, and incredible value.
+Впереди большие перемены! 🚀 Релиз Betaflight **2025.12** официально представляет поддержку нового мощного таргета — **Raspberry Pi RP2350**, он же **PICO 2**. Этот внушительный маленький чип должен встряхнуть мир FPV, предлагая уникальное сочетание умных функций, солидной производительности и невероятной ценности.
 
-The Betaflight and Raspberry Pi team worked together to bring the **RP2350** to you.
+Команды Betaflight и Raspberry Pi работали вместе, чтобы **RP2350** появился у пользователей.
 
 <!--truncate-->
 
-## Smart Performance Over Raw Speed
+## Умная производительность вместо голой скорости {#smart-performance-over-raw-speed}
 
-While the core clock speed of the **RP2350** may not top the charts when compared to some rivals, it delivers a serious punch where it counts. This processor is all about working smarter, not just harder. Its architecture is designed for efficiency, ensuring a smooth and locked-in flight experience without needing the absolute highest clock rates.
+Хотя тактовая частота ядра **RP2350** может и не быть рекордной по сравнению с некоторыми конкурентами, там, где это важно, он наносит серьёзный удар. Этот процессор про то, чтобы работать умнее, а не просто напряжённее. Его архитектура рассчитана на эффективность, что обеспечивает плавный полёт с надёжным контролем без необходимости в абсолютно максимальных частотах.
 
-## The PIO Advantage: Offloading the CPU
+## Преимущество PIO: разгрузка CPU {#the-pio-advantage-offloading-the-cpu}
 
-One of the **RP2350's** standout features is its Programmable I/O (PIO). Think of PIO as a set of small, dedicated co-processors that can be programmed to handle I/O tasks independently.
+Одна из выдающихся особенностей **RP2350** — программируемый ввод-вывод (PIO). PIO можно представить как набор небольших специализированных сопроцессоров, которые можно запрограммировать на самостоятельную обработку задач ввода-вывода.
 
-This is a massive advantage for Betaflight. It means that complex, timing-sensitive tasks like running ESC protocols (like DSHOT) or receiver protocols (like CRSF) can be completely offloaded from the main CPU cores. This frees up the CPU to dedicate 100% of its resources to what matters most: executing the flight control loop as quickly and precisely as possible.
+Для Betaflight это огромное преимущество. Это значит, что сложные задачи, чувствительные к таймингам, — такие как работа протоколов ESC (например, DSHOT) или протоколов приёмника (например, CRSF) — можно полностью снять с основных ядер CPU. Это освобождает CPU, чтобы он на 100% посвятил свои ресурсы самому важному: выполнению контура управления полётом максимально быстро и точно.
 
-## Future-Proofed with Multicore Capability
+## Задел на будущее благодаря многоядерности {#future-proofed-with-multicore-capability}
 
-The **RP2350** is a dual-core processor, with each core operating at 150mhz. While this initial release lays the crucial groundwork for the new target, future Betaflight versions will be built to take full advantage of this multicore architecture. This opens up exciting possibilities for dividing tasks between cores, leading to even greater performance, lower latency, and the ability to run more complex features without breaking a sweat.
+**RP2350** — двухъядерный процессор, каждое ядро работает на частоте 150 МГц. Хотя этот первый релиз закладывает важную основу для нового таргета, будущие версии Betaflight будут построены так, чтобы полностью использовать эту многоядерную архитектуру. Это открывает захватывающие возможности для распределения задач между ядрами, что даст ещё большую производительность, меньшую задержку и способность выполнять более сложные функции без всякого напряжения.
 
-Previous versions of the PICO have seen overclocking be officially supported so we expect the possibility of the **RP2350** getting this speed boost in the future also.
+Предыдущие версии PICO официально поддерживали разгон, так что мы ожидаем, что в будущем **RP2350** тоже сможет получить такой прирост скорости.
 
-## Watch This Space!
+## Следите за новостями! {#watch-this-space}
 
-Perhaps the most compelling aspect of the **RP2350** is its fantastic price point. This combination of smart performance, the PIO advantage, and future-proof multicore design makes it an incredibly attractive option for hardware manufacturers.
+Пожалуй, самая привлекательная сторона **RP2350** — его фантастическая цена. Сочетание умной производительности, преимущества PIO и многоядерной архитектуры с заделом на будущее делает его невероятно привлекательным вариантом для производителей оборудования.
 
-Keep your eyes peeled! You can expect to see a new wave of innovative and affordable flight controllers featuring this great little chip hitting the market very soon. The future of flight controllers is looking bright and budget-friendly!
+За новостями стоит следить: совсем скоро на рынке появится новая волна инновационных и доступных полётных контроллеров с этим замечательным маленьким чипом. Будущее полётных контроллеров выглядит светлым и бюджетным!
 
-For more details on the **RP2350** you can check out the Raspberry Pi [**Pico series**](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html).
+Больше подробностей о **RP2350** можно найти на странице [**Pico series**](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html) от Raspberry Pi.

@@ -282,6 +282,17 @@ for (const file of args) {
     }
   }
 
+  // MDX-безопасность: сырой '<' вне кода ломает сборку
+  const mdxSafe = stripFences(translated)
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    .replace(/\$[^$\n]*\$/g, ' ')
+    .split('\n');
+  mdxSafe.forEach((line, i) => {
+    if (/<(?![A-Za-z/!?])/.test(line)) {
+      fileErrors.push(`MDX: сырой '<' в строке ${i + 1} — используйте &lt; или переформулируйте`);
+    }
+  });
+
   // Заголовки и якоря
   const aH = headings(original);
   const bH = headings(translated);
@@ -310,6 +321,10 @@ for (const file of args) {
 }
 
 for (const e of errors) {
+  if (typeof e === 'string') {
+    console.error(`\n✗ ${e}`);
+    continue;
+  }
   console.error(`\n✗ ${e.file}`);
   for (const msg of e.fileErrors) console.error(`   - ${msg}`);
 }

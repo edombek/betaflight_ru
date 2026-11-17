@@ -75,9 +75,9 @@ function fitScaleFor(svg: { w: number; h: number } | null, port: { w: number; h:
 }
 
 const PARAM_CHOICES: [ParamMode, string, string][] = [
-  ['auto', 'Auto', 'Shown once zoomed in far enough to read them'],
-  ['on', 'Show', 'Always shown'],
-  ['off', 'Hide', 'Always hidden'],
+  ['auto', 'Авто', 'Показываются, когда масштаб достаточно велик, чтобы их прочитать'],
+  ['on', 'Показать', 'Показывать всегда'],
+  ['off', 'Скрыть', 'Скрывать всегда'],
 ];
 
 /** the Auto / Show / Hide switch for the CLI parameter captions */
@@ -85,12 +85,12 @@ function ParamsControl({ params, off, onChange }: Readonly<{ params: ParamMode; 
   return (
     <div className={`${styles.params} ${off ? styles.paramsOff : ''}`}>
       <span className={styles.muted} aria-hidden="true">
-        Parameters
+        Параметры
       </span>
       <fieldset className={styles.track}>
-        <legend className={styles.srOnly}>Parameters</legend>
+        <legend className={styles.srOnly}>Параметры</legend>
         {PARAM_CHOICES.map(([mode, label, title]) => (
-          <button key={mode} type="button" onClick={() => onChange(mode)} aria-pressed={params === mode} disabled={off} title={`CLI parameter names: ${title.toLowerCase()}`}>
+          <button key={mode} type="button" onClick={() => onChange(mode)} aria-pressed={params === mode} disabled={off} title={`Имена CLI-параметров: ${title.toLowerCase()}`}>
             {label}
           </button>
         ))}
@@ -101,7 +101,7 @@ function ParamsControl({ params, off, onChange }: Readonly<{ params: ParamMode; 
 
 /** the full-screen toggle; below 640 px only the icon shows, so the name comes from aria-label */
 function FullScreenButton({ full, onToggle }: Readonly<{ full: boolean; onToggle: () => void }>): JSX.Element {
-  const label = full ? 'Exit full screen' : 'Full screen';
+  const label = full ? 'Выйти из полноэкранного режима' : 'Полный экран';
   return (
     // the label carries the state, so no aria-pressed as well
     <button type="button" className={styles.btn} onClick={onToggle} aria-label={label}>
@@ -440,7 +440,7 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
   const [spokenZoom, setSpokenZoom] = useState('');
   useEffect(() => {
     if (fitted && !spokenZoom) return;
-    const t = setTimeout(() => setSpokenZoom(`Zoom ${Math.round(view.s * 100)} %`), 500);
+    const t = setTimeout(() => setSpokenZoom(`Масштаб ${Math.round(view.s * 100)} %`), 500);
     return () => clearTimeout(t);
   }, [view.s, fitted, spokenZoom]);
 
@@ -455,9 +455,9 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
     <div ref={rootRef} className={`${styles.root} ${full ? styles.full : ''}`}>
       {/* a fieldset (native grouping, named by its hidden legend), not role="toolbar": it has no arrow-key navigation */}
       <fieldset className={styles.toolbar}>
-        <legend className={styles.srOnly}>Diagram controls</legend>
+        <legend className={styles.srOnly}>Управление диаграммой</legend>
         <div className={styles.group}>
-          <button type="button" className={styles.icon} onClick={() => zoomAt(1 / STEP)} aria-label="Zoom out" title="Zoom out (−)">
+          <button type="button" className={styles.icon} onClick={() => zoomAt(1 / STEP)} aria-label="Уменьшить" title="Уменьшить (−)">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path d="M3 7h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
@@ -466,27 +466,27 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
           <span className={styles.srOnly} aria-live="polite">
             {spokenZoom}
           </span>
-          <button type="button" className={styles.icon} onClick={() => zoomAt(STEP)} aria-label="Zoom in" title="Zoom in (+)">
+          <button type="button" className={styles.icon} onClick={() => zoomAt(STEP)} aria-label="Увеличить" title="Увеличить (+)">
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path d="M3 7h8M7 3v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
           <span className={styles.sep} />
-          <button type="button" onClick={fit} title="Fit the whole diagram (0)">
+          <button type="button" onClick={fit} title="Вписать всю диаграмму (0)">
             Fit
           </button>
-          <button type="button" onClick={actual} title="Actual size (1)">
+          <button type="button" onClick={actual} title="Реальный размер (1)">
             1:1
           </button>
         </div>
         {hasOverview && (
           <fieldset className={styles.track}>
-            <legend className={styles.srOnly}>Level of detail</legend>
-            <button type="button" onClick={() => chooseDetail('simplified')} aria-pressed={detail === 'simplified'} title="One box per module and the connections between them">
-              Simplified
+            <legend className={styles.srOnly}>Уровень детализации</legend>
+            <button type="button" onClick={() => chooseDetail('simplified')} aria-pressed={detail === 'simplified'} title="Один блок на модуль и связи между ними">
+              Упрощённо
             </button>
-            <button type="button" onClick={() => chooseDetail('detailed')} aria-pressed={detail === 'detailed'} title="Every block, signal, parameter and note">
-              Detailed
+            <button type="button" onClick={() => chooseDetail('detailed')} aria-pressed={detail === 'detailed'} title="Каждый блок, сигнал, параметр и примечание">
+              Подробно
             </button>
           </fieldset>
         )}
@@ -506,8 +506,8 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
           <input
             type="search"
             value={query}
-            placeholder="Find block or parameter"
-            aria-label="Find a block or parameter in the diagram"
+            placeholder="Найти блок или параметр"
+            aria-label="Найти блок или параметр на диаграмме"
             onChange={(e) => {
               setQuery(e.target.value);
               matchIndex.current = -1;
@@ -520,7 +520,7 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
               }
             }}
           />
-          {hit && <span className={styles.hits}>{hit.of ? `${hit.n} / ${hit.of}` : 'no match'}</span>}
+          {hit && <span className={styles.hits}>{hit.of ? `${hit.n} / ${hit.of}` : 'нет совпадений'}</span>}
         </form>
         <span className={styles.spacer} />
         <FullScreenButton full={full} onToggle={toggleFull} />
@@ -535,8 +535,8 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
         style={{ height: port.h || undefined }}
         tabIndex={0}
         role="application"
-        aria-roledescription="zoomable diagram"
-        aria-label={`${alt}. Drag to pan; plus and minus keys zoom, 0 fits, arrow keys pan.`}
+        aria-roledescription="масштабируемая диаграмма"
+        aria-label={`${alt}. Перетаскивайте для панорамирования; клавиши плюс и минус масштабируют, 0 вписывает, стрелки перемещают.`}
         data-params={showParams ? 'show' : 'hide'}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -555,7 +555,7 @@ export default function DiagramViewer({ light, dark, alt, overviewLight, overvie
           <img className={styles.fallback} src={url} alt={alt} />
         )}
         <div className={`${styles.hint} ${hint ? styles.hintOn : ''}`} aria-hidden="true">
-          Ctrl or ⌘ + scroll to zoom
+          Ctrl или ⌘ + прокрутка для масштабирования
         </div>
       </div>
     </div>

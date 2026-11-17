@@ -2,10 +2,10 @@
 sidebar_position: 20
 ---
 
-# Blackbox Tab
+# Вкладка Blackbox {#blackbox-tab}
 
 :::note
-Sorry; this Wiki page has not yet been written.
+К сожалению, эта страница Wiki ещё не написана.
 :::
 
-For more information about Blackbox, see the [Wiki document](/docs/wiki/guides/current/Black-Box-logging-and-usage)
+Дополнительную информацию о чёрном ящике см. в [документе Wiki](/docs/wiki/guides/current/Black-Box-logging-and-usage).

@@ -49,7 +49,7 @@ export default function SponsorBanner(): React.JSX.Element {
       ) : (
         <div className="min-h-[99px] text-2xl flex justify-center items-center">
           <FontAwesomeIcon className="mr-2" icon={faSpinner} spin />
-          Loading...
+          Загрузка...
         </div>
       )}
       <div className="justify-center flex gap-4 mt-4">

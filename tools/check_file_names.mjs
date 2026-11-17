@@ -5,6 +5,8 @@ import path from 'path';
 const skipDirs = [
   'docs/development',
   'docs/wiki',
+  // Имена файлов блога заданы в upstream и участвуют в URL — не переименовываем.
+  'blog',
 ];
 
 const log = console.log;

@@ -30,7 +30,7 @@ export default function TeamFeature() {
       {(!userData || userData.length === 0) && (
         <div className="text-2xl">
           <FontAwesomeIcon className="mr-2" icon={faSpinner} spin />
-          Loading...
+          Загрузка...
         </div>
       )}
       {userData && (

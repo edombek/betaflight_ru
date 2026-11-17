@@ -1,49 +1,49 @@
-# VTX
+# VTX {#vtx}
 
-Video Transmitters are commonly referred to as VTX units. These are typically analogue or digital systems transmitting on the 5.8GHz band, although other frequency bands are sometimes used for specialist long-range craft.
+Видеопередатчики обычно называют VTX. Как правило, это аналоговые или цифровые системы, передающие в диапазоне 5,8 ГГц, хотя для специализированных дальнолётных аппаратов иногда используются и другие диапазоны.
 
-## Analog FPV Video
+## Аналоговое FPV-видео {#analog-fpv-video}
 
-Analogue video systems transmit a CVBS signal in either PAL or NTSC using channels in the 5.8GHz band.
+Аналоговые видеосистемы передают сигнал CVBS в формате PAL или NTSC, используя каналы диапазона 5,8 ГГц.
 
-- Originally the FPV hardware in quadcopters was based on analogue security cameras and the associated transmission equipment.
-  - Early boards required manual channel selection using physical switches on the transmitter which was inconvenient for pilots
-  - Pilots could easily power on and interrupt video for pilots already flying.
-- Cameras improved over time and VTX hardware has become more tightly integrated into the overall FPV experience.
-  - [SmartAudio from TBS](/docs/wiki/guides/current/SmartAudio) and [Tramp from ImmersionRC](/docs/wiki/guides/current/IRC-Tramp) - allow users to change their video channel, band and power output from the FC. Pilots must supply a list of valid channels, bands and power levels to the FC called a [VTX Table](/docs/wiki/guides/current/VTX#vtx-tables)
-  - [OpenVTX](https://github.com/OpenVTx/OpenVTx) introduced MSP VTX control. MSP VTXs can announce available channel, band and power information so VTX Tables are not required.
-  - [ExpressLRS backpack](https://github.com/ExpressLRS/Backpack/wiki) combines the ability to control any SmartAudio, Tramp or MSP VTX whilst simultaneously setting the same channel on the goggles.
+- Изначально FPV-оборудование в квадрокоптерах основывалось на аналоговых камерах наблюдения и соответствующей передающей аппаратуре.
+  - Ранние платы требовали ручного выбора канала с помощью физических переключателей на передатчике, что было неудобно для пилотов
+  - Пилоты могли легко включить питание и прервать видео для пилотов, которые уже летают.
+- Камеры со временем улучшались, а VTX-оборудование стало теснее интегрироваться в общий процесс FPV.
+  - [SmartAudio от TBS](/docs/wiki/guides/current/SmartAudio) и [Tramp от ImmersionRC](/docs/wiki/guides/current/IRC-Tramp) позволяют менять канал, диапазон и мощность видео с FC. Пилот должен передать в FC список допустимых каналов, диапазонов и уровней мощности — так называемую [таблицу VTX](/docs/wiki/guides/current/VTX#vtx-tables)
+  - [OpenVTX](https://github.com/OpenVTx/OpenVTx) представил управление VTX по MSP. MSP VTX могут сообщать доступную информацию о каналах, диапазонах и мощности, поэтому таблицы VTX не требуются.
+  - [ExpressLRS backpack](https://github.com/ExpressLRS/Backpack/wiki) объединяет возможность управлять любым SmartAudio, Tramp или MSP VTX с одновременной установкой того же канала на очках.
 
-Originally the OSD for these systems was a separate add-in board such as Minim OSD, these have been replaced by OSD chips onboard the FC. This AT7456 is used on many FCs for this purpose and combines a black/white text-based OSD onto a video feed from the camera before sending the video signal to the VTX for transmission.
+Изначально OSD для этих систем представляло собой отдельную плату-надстройку, например Minim OSD; её заменили микросхемы OSD на самой FC. Для этой цели на многих FC используется AT7456, который совмещает чёрно-белое текстовое OSD с видеосигналом с камеры, прежде чем отправить сигнал на VTX для передачи.
 
-## Digital FPV Video
+## Цифровое FPV-видео {#digital-fpv-video}
 
-- [HDZero](https://www.hd-zero.com/) is a unidirectional digital video system seen as the continuation of prior analogue video techniques
-  - Uses the same frequency bands and analogue Raceband inter-operates with pilots flying analogue video without disruption to other channels.
-  - Allows MSP VTX control of band and channel from the FC
-  - Integrates with eLRS backpacks for seamless VTX and Goggles integration
-  - MSP Displayport is implemented and working.
-- [DJI FPV](https://www.dji.com/fpv) v1 was launched in 2019 as the first widely available digital FPV system suitable for installation in 5" quadcopters.
-  - DJI FPV v1 consisted of the Goggles v1 (and later Goggles v2)
-  - 2 VTXs were available - a large dual-antenna "air unit" with no mounting holes and a smaller single-antenna "air unit lite" with 20x20 M2 mounting holes
-  - Larger VTX claimed 1080p onboard microSD DVR recording. Recording on air unit was unreliable and recordings would often stop after several seconds.
-  - Digital video performance is adequate but the OSD is poorly implemented and lacks support for critical elements like Warnings
-  - WTFOS is an after-market system enabling full OSD support for the original DJI FPV system
-  - Several models of non-DJI camera have been available from Caddx and Runcam.
-- [DJI O3](https://www.dji.com/newsroom/news/dji-launches-o3-air-unit) launched in 2022 as the successor to the v1 system.
-  - New Goggles were launched called the Goggles 2 (different from the Goggles v2)
-  - New VTX and camera was launched called the O3 Air Unit. Image quality and range are improved from v1.
-  - Goggles 2 can work with previous generation Air Unit Lite with a firmware update (will stop the air unit working on Goggles v1 and v2)
-  - Goggles v2 can switch to a mode that works with O3 Air Units, but this can erase pairings with previous generation Air Units
-  - Onboard 4K DVR is available comparable to the DJI Action 2, and compatible with free [GyroFlow stabilisation](https://gyroflow.xyz/).
-  - MSP Displayport is partially implemented but some characters are not drawn correctly and bugs exist.
-- [Caddx WalkSnail Avatar](https://caddxfpv.com/collections/walksnail-avatar-system) launched in 2022 as a new digital VTX.
+- [HDZero](https://www.hd-zero.com/) — однонаправленная цифровая видеосистема, которую можно считать продолжением прежних аналоговых методов.
+  - Использует те же частотные диапазоны, а аналоговый Raceband совместим с пилотами, летающими на аналоговом видео, без помех другим каналам.
+  - Позволяет управлять диапазоном и каналом VTX по MSP с FC
+  - Интегрируется с бэкпаками eLRS для бесшовной работы VTX и очков
+  - MSP Displayport реализован и работает.
+- [DJI FPV](https://www.dji.com/fpv) v1 был выпущен в 2019 году как первая широкодоступная цифровая FPV-система, подходящая для установки на 5-дюймовые квадрокоптеры.
+  - DJI FPV v1 состоял из очков Goggles v1 (а позже Goggles v2)
+  - Были доступны 2 VTX — большой двухантенный «air unit» без монтажных отверстий и меньший одноантенный «air unit lite» с крепёжными отверстиями 20x20 M2
+  - Больший VTX заявлял запись DVR на встроенную microSD в 1080p. Запись на air unit была ненадёжной, и записи часто прекращались через несколько секунд.
+  - Качество цифрового видео приемлемое, но OSD реализовано плохо и не поддерживает критически важные элементы, например предупреждения
+  - WTFOS — сторонняя система, обеспечивающая полную поддержку OSD для оригинальной системы DJI FPV
+  - Доступны несколько моделей камер не от DJI — от Caddx и Runcam.
+- [DJI O3](https://www.dji.com/newsroom/news/dji-launches-o3-air-unit) выпущен в 2022 году как преемник системы v1.
+  - Выпущены новые очки Goggles 2 (отличаются от Goggles v2)
+  - Выпущены новый VTX и камера O3 Air Unit. Качество изображения и дальность улучшены по сравнению с v1.
+  - Goggles 2 могут работать с Air Unit Lite предыдущего поколения после обновления прошивки (это прекратит работу air unit с Goggles v1 и v2)
+  - Goggles v2 могут переключиться в режим, работающий с O3 Air Unit, но это может стереть сопряжения с Air Unit предыдущего поколения
+  - Доступен встроенный DVR 4K, сопоставимый с DJI Action 2 и совместимый с бесплатной [стабилизацией GyroFlow](https://gyroflow.xyz/).
+  - MSP Displayport реализован частично, некоторые символы отрисовываются неправильно, есть ошибки.
+- [Caddx WalkSnail Avatar](https://caddxfpv.com/collections/walksnail-avatar-system) выпущен в 2022 году как новый цифровой VTX.
 
-  - Variety of goggles, standalone VRX, VTX and cameras are available.
-  - Goggles initially based on FatShark partnership, new models produced by Caddx.
-  - Similar performance to DJI v1 but smaller VTXs
-  - Onboard DVR at 1080p to internal flash - 8GB or 32GB
-  - v2 and newer cameras feature onboard gyros and can record data for use in free [GyroFlow stabilisation](https://gyroflow.xyz/).
-  - MSP displayport is fully implemented and supports coloured fonts with Betaflight 4.5.
+  - Доступны разные очки, отдельный VRX, VTX и камеры.
+  - Очки изначально основаны на партнёрстве с FatShark, новые модели производит Caddx.
+  - Производительность похожа на DJI v1, но VTX меньше
+  - Встроенный DVR 1080p во внутреннюю флеш-память — 8 ГБ или 32 ГБ
+  - Камеры v2 и новее имеют встроенные гироскопы и могут записывать данные для использования в бесплатной [стабилизации GyroFlow](https://gyroflow.xyz/).
+  - MSP displayport полностью реализован и поддерживает цветные шрифты с Betaflight 4.5.
 
-  Digital video systems typically render the OSD in the FPV goggles instead of prior to transmitting. This is due to a number of factors, including the processing cost of overlaying OSD onto high resolution digital video in the low-power VTX and also the tendency of digital video compression algorithms to deal poorly with sharp text characters. Rendering the OSD on the goggles is a compromise that provides low latency video with clear OSD text. OSD data is sent via a UART from the FC to the VTX using the [MSP Displayport protocol](/docs/development/API/DisplayPort) and sent a separate OSD data feed is sent alongside the video stream to the goggles.
+  Цифровые видеосистемы, как правило, отрисовывают OSD в FPV-очках, а не до передачи. Это связано с рядом факторов, включая вычислительную стоимость наложения OSD на цифровое видео высокого разрешения в маломощном VTX, а также склонность алгоритмов сжатия цифрового видео плохо справляться с резкими текстовыми символами. Отрисовка OSD на очках — компромисс, дающий видео с низкой задержкой и чёткий текст OSD. Данные OSD передаются по UART с FC на VTX по [протоколу MSP Displayport](/docs/development/API/DisplayPort), а отдельный поток данных OSD отправляется вместе с видеопотоком на очки.

@@ -14,12 +14,12 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 
 | Фаза | Каталог                                                             |  Файлов |  Строк |                   Батчей (план) | Статус   |
 | ---- | ------------------------------------------------------------------- | ------: | -----: | ------------------------------: | -------- |
-| 2    | `docs/wiki/getting-started` + `docs/wiki/app`                       |      29 |  3 346 |                             3–4 | в работе |
+| 2    | `docs/wiki/getting-started` + `docs/wiki/app`                       |      32 |  3 380 |                             3–4 | в работе |
 | 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | ожидает  |
-| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      33 | 11 674 |                             ~10 | ожидает  |
+| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | ожидает  |
 | 5    | `docs/wiki/boards`                                                  |     151 | 13 180 |                             ~12 | ожидает  |
 | 6    | `docs/development`                                                  |      56 | 12 733 |                             ~10 | ожидает  |
-| 7    | `docs/sponsors`, `blog`, `src/pages`, UI-компоненты                 | 22 + UI | ~1 500 |                              ~5 | ожидает  |
+| 7    | `docs/sponsors`, `blog`, `src/pages`, UI-компоненты                 | 11 + UI |   ~560 |                              ~2 | в работе |
 | 8    | Финальная вычитка и вёрстка                                         |       — |      — |                               — | ожидает  |
 
 ## Крупные файлы (переводить отдельными батчами)
@@ -41,6 +41,10 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 
 ## Отметки о выполнении
 
-| Батч | Файлы                         | Коммит | verify | build |
-| ---- | ----------------------------- | ------ | ------ | ----- |
-| 1    | инфраструктура, UI, категории | —      | —      | OK    |
+| Батч | Файлы                           | Коммит  | verify | build |
+| ---- | ------------------------------- | ------- | ------ | ----- |
+| 1    | инфраструктура, UI, категории   | 903ab05 | —      | OK    |
+| 2    | UI-страницы и компоненты        | —       | —      | OK    |
+| 3    | `docs/wiki/getting-started` (8) | —       | OK     | OK    |
+| 4    | `blog` (9)                      | —       | OK     | OK    |
+| 5    | `docs/wiki/app` (11 из 24)      | —       | OK     | OK    |

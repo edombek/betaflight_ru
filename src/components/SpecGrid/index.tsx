@@ -44,10 +44,10 @@ export default function VersionInfo({ children }: { children?: React.ReactNode }
   } = meta;
 
   const statusMeta: Record<string, { label: string; cls: string }> = {
-    complete: { label: 'Complete', cls: 'bg-green-500/15 text-green-600 dark:text-green-400' },
-    partial: { label: 'Partial', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
-    'config-only': { label: 'Config-only', cls: 'bg-blue-500/15 text-blue-600 dark:text-blue-400' },
-    blocked: { label: 'Needs verification', cls: 'bg-red-500/15 text-red-600 dark:text-red-400' },
+    complete: { label: 'Заполнена', cls: 'bg-green-500/15 text-green-600 dark:text-green-400' },
+    partial: { label: 'Частично', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' },
+    'config-only': { label: 'Только конфиг', cls: 'bg-blue-500/15 text-blue-600 dark:text-blue-400' },
+    blocked: { label: 'Требует проверки', cls: 'bg-red-500/15 text-red-600 dark:text-red-400' },
   };
   const status = statusMeta[docStatus];
 
@@ -76,11 +76,11 @@ export default function VersionInfo({ children }: { children?: React.ReactNode }
           <SpecBox icon={<Save />} title="Blackbox:" color="neutral-light">
             {dash(flash)}
           </SpecBox>
-          <SpecBox icon={<Ruler />} title="Measurements:" color="neutral-light" colSpan={2}>
+          <SpecBox icon={<Ruler />} title="Размеры:" color="neutral-light" colSpan={2}>
             <div className="flex gap-x-2 flex-wrap">
-              <div>Size: {dash(dimensions)}</div>
-              <div>Mounting: {dash(mounting)}</div>
-              <div>Weight: {dash(weight)}</div>
+              <div>Размер: {dash(dimensions)}</div>
+              <div>Крепление: {dash(mounting)}</div>
+              <div>Вес: {dash(weight)}</div>
             </div>
           </SpecBox>
         </div>
@@ -89,8 +89,8 @@ export default function VersionInfo({ children }: { children?: React.ReactNode }
       {hasFooter && (
         <div className="w-full flex flex-wrap items-center gap-x-4 gap-y-2 text-sm px-1">
           {status && (
-            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${status.cls}`} title="Documentation status and confidence">
-              Docs: {status.label}
+            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold ${status.cls}`} title="Статус документации и достоверность">
+              Документация: {status.label}
               {typeof confidence === 'number' && <span className="opacity-80">· {confidence}%</span>}
             </span>
           )}
@@ -100,18 +100,18 @@ export default function VersionInfo({ children }: { children?: React.ReactNode }
             </span>
           )}
           {connectorStandard && (
-            <span className="inline-flex items-center gap-1 font-semibold" title="Uses the Betaflight Connector Standard">
-              <ConnectorLogo className="invertable h-5 w-auto" /> Connector Standard
+            <span className="inline-flex items-center gap-1 font-semibold" title="Использует стандарт разъёмов Betaflight">
+              <ConnectorLogo className="invertable h-5 w-auto" /> Стандарт разъёмов
             </span>
           )}
           {supportUrl && (
             <a href={supportUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1">
-              <LifeBuoy size={16} /> Manufacturer support
+              <LifeBuoy size={16} /> Поддержка производителя
             </a>
           )}
           {lastUpdated && (
             <span className="inline-flex items-center gap-1 text-neutral-500 ml-auto">
-              <Clock size={16} /> Updated {lastUpdated}
+              <Clock size={16} /> Обновлено {lastUpdated}
             </span>
           )}
         </div>

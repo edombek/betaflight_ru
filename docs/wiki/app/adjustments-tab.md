@@ -2,11 +2,11 @@
 sidebar_position: 10
 ---
 
-# Adjustments Tab
+# Вкладка Adjustments {#adjustments-tab}
 
 :::note
-Sorry; this Wiki page has not yet been written.
+К сожалению, эта страница Wiki ещё не написана.
 :::
 
-For more information about in-flight adjustments, see the [Inflight Adjustments guide](/docs/wiki/guides/current/Inflight-Adjustments).
-For information about PID and rate profiles, see the [Profiles guide](/docs/wiki/guides/current/Profiles).
+Дополнительную информацию о настройках в полёте (inflight adjustments) см. в [руководстве по настройкам в полёте](/docs/wiki/guides/current/Inflight-Adjustments).
+Информацию о профилях ПИД и профилях рейтов см. в [руководстве по профилям](/docs/wiki/guides/current/Profiles).

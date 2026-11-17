@@ -2,31 +2,31 @@
 sidebar_position: 2
 ---
 
-# Hardware
+# Оборудование {#hardware}
 
-There's a lot of parts that go into making FCs function the way they do, with different sensors, power management and outputs. This page will go over the different parts of a FC, what they do, and which parts are being used.
+Полётный контроллер состоит из множества компонентов — датчиков, систем питания и выходов, — которые обеспечивают его работу. На этой странице разобрано, из каких частей состоит FC, что они делают и какие варианты используются.
 
-## Main Components & General IO
+## Основные компоненты и общие входы/выходы {#main-components--general-io}
 
-### MCU
+### MCU {#mcu}
 
-MCU (Microcontroller Unit) is the main chip on the FC, you can think of it as the "brain". It's responsible for running the flight controller software, and processing all the data from the sensors. From those inputs it does a bunch of ~~magic~~ computation to generate the signals that go to the ESCs and run the motors.
+MCU (микроконтроллер, Microcontroller Unit) — главная микросхема на FC, его можно считать «мозгом». Она выполняет программное обеспечение полётного контроллера и обрабатывает все данные с датчиков. На основе этих входных данных MCU производит множество ~~магических~~ вычислений, чтобы сформировать сигналы для ESC и вращения моторов.
 
-Most FCs use MCUs that are based on the ARM Cortex architecture. Most often made by STM, but recently there's been a few MCUs from ArteryTek used.
+В большинстве FC используются MCU на архитектуре ARM Cortex. Чаще всего производства STM, но в последнее время появилось несколько MCU от ArteryTek.
 
 :::info
 
-You have most likely seen something like "F4", "F7", or maybe further specified as "F411", "F405", and "F722". These are designations for the different MCU lines. They vary in flash size, RAM, and clock speed. Generally, the higher the number, the more powerful the MCU is.
+Вы наверняка встречали обозначения вроде «F4», «F7» или более конкретные — «F411», «F405» и «F722». Так обозначаются разные линейки MCU. Они различаются объёмом флеш-памяти, ОЗУ и тактовой частотой. Как правило, чем больше число, тем мощнее MCU.
 
-In order of power, from least to most:
+В порядке возрастания мощности:
 
-- STM32F411 - Very common in budget and/or AIO FCs due to its low cost and small size. But it's not that powerful compared to most other MCUs
-- STM32G473 - A newer option from STM, it's a bit more powerful than the F411, but not as developed and established
-- STM32F405 - Pretty much the most common option, it's a good balance of power and cost, being in use for a long time
-- AT32F435 - ArteryTek's new alternative to the F405, directly pin-compatible, but with a bit more power
-- STM32F722 - Very popular high-end option, but it has a limited flash size. This is not much of a problem nowadays with the Cloud Build system which allows a lot of space saving
-- STM32F745 - Somewhat more powerful than the F722, but with more available flash space make it a good option for high-end builds without going overboard
-- STM32H743 - The most powerful (and expensive) option. It's not really needed for most builds, but it's a good option if you want to go all out
+- STM32F411 — очень распространён в бюджетных и AIO FC благодаря низкой стоимости и небольшим размерам. Но по сравнению с большинством других MCU он не такой мощный
+- STM32G473 — более новый вариант от STM, немного мощнее F411, но менее развитый и распространённый
+- STM32F405 — пожалуй, самый распространённый вариант: хороший баланс мощности и стоимости, используется уже давно
+- AT32F435 — новый аналог F405 от ArteryTek, полностью совместим по выводам, но немного мощнее
+- STM32F722 — очень популярный вариант верхнего сегмента, но с ограниченным объёмом флеш-памяти. Сегодня это не такая большая проблема благодаря системе Cloud Build, которая позволяет существенно экономить место
+- STM32F745 — несколько мощнее F722, а больший объём флеш-памяти делает его хорошим выбором для сборок верхнего сегмента без излишеств
+- STM32H743 — самый мощный (и дорогой) вариант. Для большинства сборок он не нужен, но подойдёт, если вы хотите выжать максимум
 
 :::
 
@@ -36,44 +36,44 @@ In order of power, from least to most:
 
 </div>
 
-### Voltage Regulator
+### Регулятор напряжения {#voltage-regulator}
 
-The voltage regulator is responsible for taking the input voltage and stepping it up/down to the voltage that the MCU and other components need. The MCU and onboard sensors usually run at 3.3V, and external peripherals like receivers, cameras, and some lower-power VTXs run at 5V. For running higher power VTXs, or basically most of the Digital options out there, you may see a 9/10/12V regulator (though 12V is recommended nowadays).
+Регулятор напряжения принимает входное напряжение и повышает или понижает его до значения, необходимого MCU и другим компонентам. MCU и встроенные датчики обычно работают от 3,3 В, а внешние периферийные устройства — приёмники, камеры и некоторые маломощные VTX — от 5 В. Для мощных VTX и практически всех цифровых вариантов может использоваться регулятор на 9/10/12 В (хотя сегодня рекомендуется 12 В).
 
 :::caution
 
-If one or more of the regulators are overloaded, they may cause the rest of the electronics to not function properly, not function at all, or even destroy the regulation circuitry (in some cases the components connected to it as well). This is why it's important to make sure that the regulator is rated for the current draw of the components you're using. On most hardware configurations this should not be an issue, but for example when running a lot of LEDs, it is possible to overload the 5V regulator.
+Если один или несколько регуляторов перегружены, остальная электроника может работать неправильно, не работать вовсе или даже выйти из строя вместе с цепью регулирования (а в некоторых случаях и подключённые к ней компоненты). Поэтому важно убедиться, что регулятор рассчитан на потребляемый ток ваших компонентов. В большинстве конфигураций это не проблема, но, например, при большом количестве светодиодов можно перегрузить регулятор на 5 В.
 
 :::
 
-### OSD
+### OSD {#osd}
 
-To get OSD on analog video, the FC takes in the raw video signal directly from the camera, and feeds it through the MAX7456 chip (also the AT7456E - a drop-in replacement) which is used to overlay basic sprites defined in the font file on top of the video. The modified analog video is then sent out to the VTX to be transmitted.
+Чтобы получить OSD на аналоговом видео, FC принимает необработанный видеосигнал напрямую с камеры и пропускает его через микросхему MAX7456 (также AT7456E — полный аналог для замены), которая накладывает поверх видео простые спрайты, заданные в файле шрифта. Затем изменённый аналоговый видеосигнал отправляется на VTX для передачи.
 
 :::note
 
-For Digital video systems, an analog OSD chip is not necessary, as the OSD information is transmitted to the digital VTX to be sent out along with the video, and only gets overlaid in the goggles. This allows clean video recording, and export of the OSD data among other things.
+Для цифровых видеосистем аналоговая микросхема OSD не нужна: информация OSD передаётся на цифровой VTX и отправляется вместе с видео, а накладывается только в очках. Это позволяет, помимо прочего, записывать чистое видео и экспортировать данные OSD.
 
 :::
 
-## Positioning Sensors
+## Датчики положения {#positioning-sensors}
 
-### Gyroscope/Accelerometer
+### Гироскоп/акселерометр {#gyroscopeaccelerometer}
 
-Uses gyroscopic principles to measure the orientation and angular velocity of the FC. The gyroscope measures the angular velocity, and the accelerometer measures the orientation.
+Использует гироскопические принципы для измерения ориентации и угловой скорости FC. Гироскоп измеряет угловую скорость, а акселерометр — ориентацию.
 
-- The gyro is used for flight modes that do not require the FC to know how it's oriented, only needing the velocity, such as Acro mode
-- An accelerometer is used to measure the orientation of the FC in flight modes/features that require spatial orientation, such as Angle/Horizon mode, and GPS Rescue
+- Гироскоп используется в режимах полёта, где FC не нужно знать свою ориентацию, а нужна только скорость, например в режиме Acro
+- Акселерометр используется для определения ориентации FC в режимах и функциях, требующих пространственной ориентации, например в режимах Angle/Horizon и GPS Rescue
 
 :::info
 
-Pretty much every FC has a single chip package that contains both the gyro and accelerometer, usually communicating over SPI. Similar to the MCU's, there is a lot of variety:
+Практически в каждом FC есть один корпус с гироскопом и акселерометром, обычно они общаются по SPI. Как и в случае с MCU, вариантов очень много:
 
-- Invensense MPU6000 - It has been in use for a very long time, and is still regarded by many as the best option. It went out of production at one point (which pretty much kickstarted all of the other options), but it's back now
+- Invensense MPU6000 — используется очень давно и многими по-прежнему считается лучшим вариантом. В какой-то момент он был снят с производства (что, по сути, дало старт всем остальным вариантам), но сейчас снова доступен
 
-- Bosch BMI270 - One of the best alternatives to the MPU6000. However to make it perform the best, it runs at a lower speed than most of the rest (8KHz on the MPU6000, 3.2KHz on the BMI270)
+- Bosch BMI270 — один из лучших аналогов MPU6000. Однако для максимальной производительности он работает на более низкой частоте, чем большинство остальных (8 кГц у MPU6000, 3,2 кГц у BMI270)
 
-- Invensense ICM42xxx/ICM20xxx - A newer option, spread in use when the MPU6000 went out of production for a little while. It used to perform worse, but past version 4.4.1, it's on par (or even better) than the MPU6000. No need to worry about products using them
+- Invensense ICM42xxx/ICM20xxx — более новый вариант, получивший распространение, когда MPU6000 на некоторое время ушёл с производства. Раньше он работал хуже, но начиная с версии 4.4.1 не уступает MPU6000 (или даже превосходит его). За продукты с ними можно не беспокоиться
 
 :::
 
@@ -85,19 +85,19 @@ Pretty much every FC has a single chip package that contains both the gyro and a
 
 </div>
 
-### Barometer
+### Барометр {#barometer}
 
-Used to measure the air pressure, which can be used to calculate the altitude of the sensor. It's used in GPS Rescue modes to safely lnd and more. In the future planned for altitude hold and even more advanced features.
+Используется для измерения атмосферного давления, по которому можно вычислить высоту датчика. Применяется в режимах GPS Rescue для безопасной посадки и не только. В будущем планируется для удержания высоты и других более продвинутых функций.
 
 :::info
 
-The most often-used barometer you'll see on most FCs is the Bosch BMP280. There are some others like the BMP180, MS5611 or DPS310, but they're not as common.
+Чаще всего на FC встречается барометр Bosch BMP280. Есть и другие, например BMP180, MS5611 или DPS310, но они менее распространены.
 
 :::
 
 :::caution
 
-The barometer chips need to have a hole in the package itself (see pictures below), so that it can even get a reading of the air pressure. You put use a piece of open-cell foam on top to help get a better measurement. If you are using conformal coating, make sure to not cover the hole, or the barometer will not work.
+В корпусе микросхемы барометра должно быть отверстие (см. фотографии ниже), иначе он не сможет измерять атмосферное давление. Сверху стоит положить кусочек открытопористого поролона, чтобы улучшить измерения. Если используете конформное покрытие, следите, чтобы не залить отверстие, иначе барометр не будет работать.
 
 :::
 
@@ -107,22 +107,22 @@ The barometer chips need to have a hole in the package itself (see pictures belo
 
 </div>
 
-### Magnetometer
+### Магнитометр {#magnetometer}
 
-Measures the magnetic field around itself - basically just a compass. Used to tell the orientation of the FC relative to the Earth's magnetic field. In the current 4.4.1 release, it's not yet fully worked out to aid the advanced GPS Rescue, but it's planned for releases to come.
+Измеряет магнитное поле вокруг себя — по сути, это компас. Используется, чтобы определить ориентацию FC относительно магнитного поля Земли. В текущем выпуске 4.4.1 он ещё не полностью задействован для помощи продвинутому GPS Rescue, но это планируется в будущих версиях.
 
 :::caution
 
-Magnetometers (as the name would suggest) are very sensitive to magnetic fields. This includes electronic interference, be that from the motors, ESCs, or the VTX/receiver. It's recommended to keep the magnetometer as far away from these as possible if you're using an external one (GPS units often come with them integrated), and to calibrate it carefully to get usable results.
+Магнитометры (как следует из названия) очень чувствительны к магнитным полям, включая электромагнитные помехи от моторов, ESC или VTX/приёмника. Если вы используете внешний магнитометр (часто он встроен в GPS-модули), рекомендуется располагать его как можно дальше от этих источников и тщательно калибровать, чтобы получить пригодные результаты.
 
 :::
 
-### GPS
+### GPS {#gps}
 
-Used to get the position of the FC, and the speed it's moving at, utilizing the Global Positioning System which is a network of satellites orbiting the Earth. Can also be used with more local systems like GLONASS, and Galileo. This gives the FC accurate position and speed data, which can be displayed on the OSD, sent back to the radio for localization after a crash, or even bring the craft back to you with GPS Rescue.
+Используется для определения положения FC и скорости его движения с помощью Глобальной системы позиционирования — сети спутников на орбите Земли. Может также работать с более локальными системами, такими как GLONASS и Galileo. Это даёт FC точные данные о положении и скорости, которые можно вывести на OSD, отправить обратно на аппаратуру для поиска после падения или даже вернуть аппарат к вам с помощью GPS Rescue.
 
 :::danger
 
-Most GPS units on the market are based on the M8 chipset from uBlox. However, there are newer modules that use the M10 chipset. These work much better than M8... with a slight catch. Prior to the 4.5.0 release, the M10 was not supported for auto-configuration in Betaflight, As such, it required manual configuration in the u-center software. When not properly configured, it results in unreliable performance. From release 4.5.0, manual configuration is no longer necessary.
+Большинство GPS-модулей на рынке основаны на чипсете M8 от uBlox. Однако есть более новые модули на чипсете M10. Они работают намного лучше M8... но есть нюанс. До версии 4.5.0 M10 не поддерживался для автоматической настройки в Betaflight, поэтому требовал ручной настройки в программе u-center. При неправильной настройке это приводит к ненадёжной работе. Начиная с версии 4.5.0 ручная настройка больше не требуется.
 
 :::

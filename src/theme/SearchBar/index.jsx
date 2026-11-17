@@ -88,7 +88,7 @@ const Search = (props) => {
   let placeholder;
   if (isBrowser) {
     loadAlgolia();
-    placeholder = window.navigator.platform.startsWith('Mac') ? 'Search ⌘+K' : 'Search Ctrl+K';
+    placeholder = window.navigator.platform.startsWith('Mac') ? 'Поиск ⌘+K' : 'Поиск Ctrl+K';
   }
 
   return (
@@ -96,8 +96,8 @@ const Search = (props) => {
       <input
         id="search_input_react"
         type="search"
-        placeholder={indexReady ? placeholder : 'Loading...'}
-        aria-label="Search"
+        placeholder={indexReady ? placeholder : 'Загрузка...'}
+        aria-label="Поиск"
         className={clsx('navbar__search-input', { 'search-bar-expanded': props.isSearchBarExpanded }, { 'search-bar': !props.isSearchBarExpanded })}
         onClick={loadAlgolia}
         onMouseOver={loadAlgolia}

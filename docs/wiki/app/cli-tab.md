@@ -2,14 +2,14 @@
 sidebar_position: 22
 ---
 
-# CLI Tab
+# Вкладка CLI {#cli-tab}
 
-BetaFlight has a command line interface (CLI) that can be used to:
+В Betaflight есть интерфейс командной строки (CLI), с помощью которого можно:
 
-- review, change and save settings and configure the FC, including those not accessible via the Configurator's GUI
-- check the version of the firmware
-- check task timing and late runs
-- check the hardware status
-- and do a lot more, including bad things that can burn out the motor break functionality.
+- просматривать, изменять и сохранять настройки и конфигурировать FC, в том числе те, что недоступны через графический интерфейс конфигуратора
+- проверять версию прошивки
+- проверять тайминги задач и поздние запуски (late runs)
+- проверять состояние оборудования
+- и многое другое, включая рискованные действия, способные сжечь функцию торможения моторов.
 
-For more information see our [CLI reference document](/docs/wiki/guides/current/Cli)
+Дополнительную информацию см. в [справочном документе по CLI](/docs/wiki/guides/current/Cli).

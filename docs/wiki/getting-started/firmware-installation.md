@@ -2,110 +2,110 @@
 sidebar_position: 2
 ---
 
-# Firmware Installation
+# Установка прошивки {#firmware-installation}
 
-## How to Install Betaflight Firmware on Your FC
+## Как установить прошивку Betaflight на FC {#how-to-install-betaflight-firmware-on-your-fc}
 
 :::caution
 
-Resist the urge to flash your flight controller with the latest firmware right away. If it is a pre-built drone, the manufacturer has likely pre-configured it with the correct settings, and flashing will wipe all of that. Even for a self-built drone, the FC may ship with a default configuration needed for certain features. Connect and inspect first.
+Не поддавайтесь желанию сразу прошить полётный контроллер последней прошивкой. Если дрон собран на заводе, производитель, скорее всего, уже настроил его правильно, и прошивка сотрёт все эти настройки. Даже для самостоятельно собранного дрона FC может поставляться с конфигурацией по умолчанию, необходимой для некоторых функций. Сначала подключитесь и осмотрите.
 
 :::
 
-Using the Betaflight App, select the Firmware Flasher tab and select what firmware to flash in one of two different ways, online or local firmware.
+С помощью Betaflight App откройте вкладку Firmware Flasher и выберите прошивку для установки одним из двух способов: онлайн или локальный файл.
 
-1. Load online firmware.
-   Select Target and Version in the upper left corner. Press "Load Firmware [Online]", lower right part of the screen.
-2. Load local firmware.
-   Press the "Load firmware [Local]" button, you can now browse to the folder you have the local Betaflight firmware file. Select the correct firmware hex-file matching your Flight Controller.
+1. Загрузка онлайн-прошивки.
+   Выберите Target и Version в левом верхнем углу. Нажмите «Load Firmware [Online]» в правой нижней части экрана.
+2. Загрузка локальной прошивки.
+   Нажмите кнопку «Load firmware [Local]», после чего можно перейти в папку с локальным файлом прошивки Betaflight. Выберите правильный hex-файл прошивки, соответствующий вашему полётному контроллеру.
    ![](https://user-images.githubusercontent.com/25552059/43810531-307d9cc8-9a86-11e8-9e2c-55cbfe386258.png)
-   Leaving all options unchecked \*\* (defaults) press "Flash firmware". The Configuration tool should now erase the target and flash the selected firmware to your Flight controller. All this assumes you have the correct drivers etc setup correctly, read further on for details.
+   Оставив все опции неотмеченными \*\* (значения по умолчанию), нажмите «Flash firmware». Утилита настройки должна стереть таргет и прошить выбранную прошивку в полётный контроллер. Всё это предполагает, что нужные драйверы и т. п. установлены правильно; подробности читайте далее.
 
-There are basically two classes of USB devices used by all FCs:
+Существует два основных класса USB-устройств, используемых всеми FC:
 
-- Type 1. Using a Silabs CP2103 USB interface chip.
-  1.1 Needs the Silabs CP210x driver. Used in both BootLoader mode for flashing and normal config mode. Shows up as a "COMx" device in BFC.
+- Тип 1. С использованием USB-интерфейсной микросхемы Silabs CP2103.
+  1.1 Требуется драйвер Silabs CP210x. Используется как в режиме BootLoader для прошивки, так и в обычном режиме настройки. Отображается как устройство «COMx» в BFC.
   http://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers
 
-- Type 2. Using the MCU integrated STM32 VCP USB interface.
-  2.1 Needs WinUSB driver when in BootLoader mode, for flashing. Installed by Zadig or ImpulseRC DF. Shows up as a "DFU" device in BFC.
-  2.2 Needs STM VCP driver for connection and configuration with BFC Shows up as a "COMx" device in BFC.
+- Тип 2. С использованием встроенного в MCU USB-интерфейса STM32 VCP.
+  2.1 Требуется драйвер WinUSB в режиме BootLoader для прошивки. Устанавливается через Zadig или ImpulseRC DF. Отображается как устройство «DFU» в BFC.
+  2.2 Для подключения и настройки через BFC требуется драйвер STM VCP. Отображается как устройство «COMx» в BFC.
 
-- CC3D is a special case.
-  It is an type 2 FC, but it is lacking the 2.1 USB-DFU interface as it is an STM32F1 based FC. All F1 based FC only has serial UART based bootloader interfaces. CC3D needs an external USB-serial adapter on UART1 for bootloader connection and flashing. (Or a secondary bootloader flashed, OP Bootloader for example).
+- CC3D — особый случай.
+  Это FC типа 2, но у него отсутствует USB-DFU-интерфейс из п. 2.1, поскольку он основан на STM32F1. Все FC на F1 имеют только загрузчик через последовательный UART. Для CC3D нужен внешний USB-последовательный адаптер на UART1 для подключения к загрузчику и прошивки. (Либо прошитый вторичный загрузчик, например OP Bootloader).
 
-## Native USB based flight controllers - type 2
+## Полётные контроллеры с нативным USB — тип 2 {#native-usb-based-flight-controllers---type-2}
 
-Note that this is for those controllers that are _not_ using a hardware serial bridge - e.g. FTDI or SiLabs CP210x.
+Учтите, что это относится к контроллерам, которые _не_ используют аппаратный последовательный мост — например, FTDI или SiLabs CP210x.
 
-Driver issues can be fixed using this handy tool: [https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe](https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe)
+Проблемы с драйверами можно исправить этой удобной утилитой: [https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe](https://impulserc.blob.core.windows.net/utilities/ImpulseRC_Driver_Fixer.exe)
 
-It requires .net framework v4.5. Available here: https://www.microsoft.com/en-au/download/details.aspx?id=30653
+Для неё требуется .NET Framework v4.5. Доступен здесь: https://www.microsoft.com/en-au/download/details.aspx?id=30653
 
-If you are having trouble connecting to your flight controller:
+Если возникли проблемы с подключением к полётному контроллеру:
 [![](https://img.youtube.com/vi/m4ygG6Y5zXI/0.jpg)](https://www.youtube.com/watch?v=m4ygG6Y5zXI)
 
-### DFU flashing under Windows - USB DFU:
+### Прошивка через DFU в Windows — USB DFU: {#dfu-flashing-under-windows---usb-dfu}
 
-Make sure you have zadig if you're using Windows to enable the DFU driver. Instructions:
+Убедитесь, что в Windows установлен Zadig, чтобы включить драйвер DFU. Инструкция:
 
-1. Download Zadig: [http://zadig.akeo.ie/](http://zadig.akeo.ie/)
-1. Put device in DFU mode. If this is the first time to put Betaflight on you need to short the BL or BOOT pads (or press and hold the BOOT tactile button) while plugging the USB into the board.
-1. Open Zadig.
+1. Скачайте Zadig: [http://zadig.akeo.ie/](http://zadig.akeo.ie/)
+1. Переведите устройство в режим DFU. Если Betaflight прошивается впервые, нужно замкнуть пады BL или BOOT (или зажать тактовую кнопку BOOT) при подключении USB к плате.
+1. Откройте Zadig.
 1. Options > List All Devices
-1. Click on the drop down box and click the device listed STM32 BOOTLOADER
-   ![Zadig Screenshot](https://raw.githubusercontent.com/rs2k/raceflight/raceflight/docs/assets/images/zadig-dfu.png)
-1. In the box to the right of the green arrow, select WinUSB (v6.1.7600.16385)
-1. Click Install Driver
-1. After the install completes, restart your computer (you can cheat and ensure no browser is running - but it is not guaranteed to work). The board should stay in DFU mode - IF - usb power remains during the reboot. If not, execute step 2 again.
-1. Open up the Betaflight App.
-1. Go to firmware flasher, select "No reboot sequence"
-1. On F4 targets disable "Full Chip Erase". Use the config reset in Configurator later. ([#200](https://github.com/betaflight/betaflight-configurator/issues/200) reports the issue.)
+1. Нажмите на выпадающий список и выберите устройство с именем STM32 BOOTLOADER
+   ![Скриншот Zadig](https://raw.githubusercontent.com/rs2k/raceflight/raceflight/docs/assets/images/zadig-dfu.png)
+1. В поле справа от зелёной стрелки выберите WinUSB (v6.1.7600.16385)
+1. Нажмите Install Driver
+1. После завершения установки перезагрузите компьютер (можно схитрить и убедиться, что не запущен браузер, но это не гарантирует успеха). Плата должна оставаться в режиме DFU — при условии, что питание по USB сохраняется во время перезагрузки. Если нет, повторите шаг 2.
+1. Откройте Betaflight App.
+1. Перейдите в прошивальщик и выберите «No reboot sequence»
+1. На таргетах F4 отключите «Full Chip Erase». Позже используйте сброс конфигурации в конфигураторе. ([#200](https://github.com/betaflight/betaflight-configurator/issues/200) описывает эту проблему.)
 1. Load Firmware [Local]
-1. Browse to and select the proper hex file. (betaflight_REVO.hex for the revo, for example)
-1. Click flash firmware.
-1. The board should start flashing. First indicating an erase, then flash and finally verification.
-1. Once flashed your board will reboot, but you may need to install the STM VCP driver (see below) for the Betaflight App to connect to the board.
+1. Перейдите к нужному hex-файлу и выберите его. (например, betaflight_REVO.hex для revo)
+1. Нажмите Flash firmware.
+1. Плата должна начать прошиваться. Сначала отображается стирание, затем прошивка и, наконец, проверка.
+1. После прошивки плата перезагрузится, но для подключения Betaflight App к плате может потребоваться установить драйвер STM VCP (см. ниже).
 
-### Installing STMicro Virtual Com Port (VCP) Driver under Windows:
+### Установка драйвера виртуального COM-порта STMicro (VCP) в Windows: {#installing-stmicro-virtual-com-port-vcp-driver-under-windows}
 
-Many of the F7, F4 (REVO, ALIENFLIGHTF4, BLUEJAYF4, etc), and some F3 boards (SPRacingF3EVO, STM32DISCOVERY) utilise the STM32 Virtual Com Port (VCP) - a CDC serial implementation. This allows the UARTs on board to be utilised whilst the USB is connected. This requires the STM VCP driver to be installed so that the VCP to be recognised as an additional comm port on the PC.
-**NOTE:** this is similar to installing a USB serial driver, e.g. FTDI or SiLabs
+Многие платы F7, F4 (REVO, ALIENFLIGHTF4, BLUEJAYF4 и т. д.) и некоторые платы F3 (SPRacingF3EVO, STM32DISCOVERY) используют виртуальный COM-порт STM32 (VCP) — реализацию последовательного интерфейса CDC. Это позволяет использовать UART на плате при подключённом USB. Для этого нужно установить драйвер STM VCP, чтобы VCP распознавался как дополнительный COM-порт на ПК.
+**ПРИМЕЧАНИЕ:** это аналогично установке драйвера USB-последовательного порта, например FTDI или SiLabs
 
-The STM32 VCP driver can be downloaded here --> http://www.st.com/web/en/catalog/tools/PF257938
+Драйвер STM32 VCP можно скачать здесь --> http://www.st.com/web/en/catalog/tools/PF257938
 
-**NOTE:** Once you download and run the installation it has not installed the driver, merely unpacked the choice of drivers. Locate the installation directory and then run the EXE file pertaining to your system.
+**ПРИМЕЧАНИЕ:** после скачивания и запуска установщика драйвер ещё не устанавливается — он лишь распаковывает набор драйверов. Найдите каталог установки и запустите EXE-файл, соответствующий вашей системе.
 
-e.g. C:\Program Files (x86)\STMicroelectronics\Software\Virtual comport driver\Win8\ \<- will have two files present. One for 64 bit systems (dpinst_amd64.exe) and one for 32 bit systems (dpinst_x86.exe).
+Например, C:\Program Files (x86)\STMicroelectronics\Software\Virtual comport driver\Win8\ &lt;- будет содержать два файла. Один для 64-битных систем (dpinst_amd64.exe) и один для 32-битных (dpinst_x86.exe).
 
-### Windows 10
+### Windows 10 {#windows-10}
 
-in many cases, the above might not work. installing Virtual COM port drivers from SiLabs will solve the issues:
+во многих случаях описанное выше может не сработать. Установка драйверов виртуального COM-порта от SiLabs решит проблемы:
 https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers
 
-### Platform Specific: Linux
+### Особенности платформы: Linux {#platform-specific-linux}
 
-Linux does not know the concept of product specific 'device drivers', so no driver installation is needed. But there are a couple of steps required to make the Betaflight App work on linux:
+Linux не знает понятия «драйверов устройств» для конкретных продуктов, поэтому установка драйверов не нужна. Но есть несколько шагов, чтобы Betaflight App работал в Linux:
 
-Linux requires udev rules to allow write access to USB devices for users. If you are not familiar with udev rules don’t worry, we will walk you through the process in the proceeding steps using the command line interface (CLI).
+Linux требует правила udev, чтобы разрешить пользователям доступ на запись к USB-устройствам. Если вы не знакомы с правилами udev, не волнуйтесь: в следующих шагах мы проведём вас через процесс с помощью интерфейса командной строки (CLI).
 
-Note: you might need to install libatomic:
+Примечание: возможно, потребуется установить libatomic:
 
 ```sh
 sudo apt install libatomic1
 ```
 
-#### Step 0:
+#### Шаг 0: {#step-0}
 
-Without next command the configurator will not launch on at least ubuntu 20.04 and higher
+Без следующей команды конфигуратор не запустится как минимум на Ubuntu 20.04 и новее
 
 ```sh
 sudo usermod -a -G plugdev $USER
 ```
 
-#### Step 1:
+#### Шаг 1: {#step-1}
 
-Since we will be using the CLI, simply copy and paste this command into your terminal, it will create the required file for you:
+Поскольку мы будем использовать CLI, просто скопируйте и вставьте эту команду в терминал — она создаст нужный файл:
 
 ```sh
 sudo tee /etc/udev/rules.d/45-stdfu-permissions.rules > /dev/null <<'EOF'
@@ -129,19 +129,19 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --action=add --subsystem-match=usb
 ```
 
-The file created is `/etc/udev/rules.d/45-stdfu-permissions.rules`, which is used when your flight controller is in its bootloader (DFU, or BOOTSEL on RP2350). The last two commands reload the rules and apply them to a board that is already connected.
+Созданный файл — `/etc/udev/rules.d/45-stdfu-permissions.rules`; он используется, когда полётный контроллер находится в загрузчике (DFU или BOOTSEL на RP2350). Последние две команды перезагружают правила и применяют их к уже подключённой плате.
 
-#### Step 2:
+#### Шаг 2: {#step-2}
 
-Make sure you've got permissions to access your flight controller in non-DFU mode (borrowed from https://github.com/GoldenCheetah/GoldenCheetah/wiki/Allowing-your-linux-userid-permission-to-use-your-usb-device):
+Убедитесь, что у вас есть разрешения на доступ к полётному контроллеру в режиме, отличном от DFU (взято с https://github.com/GoldenCheetah/GoldenCheetah/wiki/Allowing-your-linux-userid-permission-to-use-your-usb-device):
 
-Note: This example assumes that you know the device name of you USB device and that your userid has sudo privileges.
+Примечание: в этом примере предполагается, что вы знаете имя USB-устройства и что ваш идентификатор пользователя имеет права sudo.
 
-In this example our Linux userid is _user_ and we are on the server called _machine_.
+В этом примере наш идентификатор пользователя Linux — _user_, а сервер называется _machine_.
 
-Our USB device is called _/dev/ttyUSB0_.
+Наше USB-устройство называется _/dev/ttyUSB0_.
 
-Check the current permissions and owner/group of the device.
+Проверьте текущие разрешения, а также владельца и группу устройства.
 
 ```sh
 ls -la /dev/ttyUSB0
@@ -149,63 +149,63 @@ ls -la /dev/ttyUSB0
 crw-rw----. 1 root dialout 188, 0 Apr  3 21:16 /dev/ttyUSB0
 ```
 
-For this configuration, the owner is _root_, the group is _dialout_ and both the owner/group have _read/write_ permissions.
+В этой конфигурации владелец — _root_, группа — _dialout_, и у владельца и группы есть разрешения _read/write_.
 
-What you need to do is make your login userid part of the group associated with the USB device.
+Нужно сделать так, чтобы идентификатор вашего пользователя входил в группу, связанную с USB-устройством.
 
-For this case, we add the group _dialout_ to our userid _user_ using the _usermod_ command. This command requires root privileges to run.
+В этом случае мы добавляем группу _dialout_ нашему пользователю _user_ с помощью команды _usermod_. Для запуска этой команды требуются права root.
 
 ```sh
 sudo usermod -a -G dialout $USER
 ```
 
-You will need to log out then log back in and now you should have access to the device.
+После этого нужно выйти из системы и войти снова — теперь доступ к устройству должен быть.
 
-If you are still not added to the _dialout_ group (you can check that using the `groups` command), try restarting your system.
+Если вы всё ещё не добавлены в группу _dialout_ (это можно проверить командой `groups`), попробуйте перезагрузить систему.
 
-#### Troubleshooting installation problems:
+#### Устранение проблем при установке: {#troubleshooting-installation-problems}
 
-If you see your ttyUSB device disappear right after the board is connected, chances are that the ModemManager service (that handles network connectivity for you) thinks it is a GSM modem. If this happens, you can issue the following command to disable the service:
+Если устройство ttyUSB исчезает сразу после подключения платы, вероятно, служба ModemManager (которая отвечает за сетевое подключение) считает его GSM-модемом. В этом случае можно выполнить следующую команду, чтобы отключить службу:
 
 ```sh
 sudo systemctl stop ModemManager.service
 ```
 
-If your system lacks the systemctl command, use any equivalent command that works on your system to disable services. You can likely add your device ID to a blacklist configuration file to stop ModemManager from touching the device, if you need it for cellular networking, but that is beyond the scope of Betaflight documentation.
+Если в системе нет команды systemctl, используйте любую эквивалентную команду, работающую в вашей системе, для отключения служб. Скорее всего, можно добавить идентификатор устройства в конфигурационный файл чёрного списка, чтобы ModemManager не трогал устройство, если оно нужно для сотовой связи, но это выходит за рамки документации Betaflight.
 
-If you see the ttyUSB device appear and immediately disappear from the list in Cleanflight Configurator when you plug in your flight controller via USB, chances are that NetworkManager thinks your board is a GSM modem and hands it off to the ModemManager daemon as the flight controllers are not known to the blacklisted
+Если устройство ttyUSB появляется и сразу исчезает из списка в Cleanflight Configurator при подключении полётного контроллера по USB, вероятно, NetworkManager считает вашу плату GSM-модемом и передаёт её демону ModemManager, поскольку полётные контроллеры не внесены в чёрный список
 
-Sometimes, after other programs (configuration scripts, ESC firmware uploaders) have used the port that your flight controller is recognised as, and (i.e. `/dev/ttyUSB0` or `/dev/ttyACM0`), and change modes on the port without resetting them. This leaves the configurator unable to connect to the flight controller, even after unplugging / replugging the USB cable. In this situation, the following command will reset the port settings to defaults:
+Иногда после того, как другие программы (скрипты настройки, загрузчики прошивки ESC) использовали порт, под которым распознаётся ваш полётный контроллер (т. е. `/dev/ttyUSB0` или `/dev/ttyACM0`), и меняли режимы порта без его сброса. Из-за этого конфигуратор не может подключиться к полётному контроллеру даже после отключения и повторного подключения USB-кабеля. В такой ситуации следующая команда сбросит настройки порта к значениям по умолчанию:
 
 ```sh
 stty sane -F /dev/\<your port>
 ```
 
-## Diagnosing if your CPU is dead, or just missing firmware (Blue LED of Death)
+## Диагностика: CPU мёртв или просто нет прошивки (синий светодиод смерти) {#diagnosing-if-your-cpu-is-dead-or-just-missing-firmware-blue-led-of-death}
 
-The symptoms between a fried CPU, and a CPU that is missing firmware is almost identical, with the exception that it is impossible to flash firmware to a dead CPU. CPUs may arrive from the manufacture dead, die when it first powers on do to a manufacturing defect, or die when if you wire up your board incorrectly (e.g. connect the 5v rail or battery power to a UART port). When a CPU dies, you may or may not see magic smoke.
+Симптомы сгоревшего CPU и CPU без прошивки почти одинаковы, за исключением того, что в мёртвый CPU невозможно прошить прошивку. CPU могут прийти от производителя мёртвыми, умереть при первом включении из-за производственного дефекта или умереть при неправильном подключении платы (например, если подать питание 5 В или от аккумулятора на UART-порт). Когда CPU умирает, можно увидеть или не увидеть «волшебный дым».
 
-The STM32 chipset requires 3.3v of power to operate, and so on-board dedicated voltage regulators are required to provide stable power to the CPU during operation. Since this is usually the only thing on the board requiring this voltage, you can determine if the CPU is fried using the following two methods:
+Чипсет STM32 требует питания 3,3 В, поэтому на плате нужны специальные регуляторы напряжения, обеспечивающие стабильное питание CPU во время работы. Поскольку обычно это единственное, что на плате требует такого напряжения, определить, сгорел ли CPU, можно двумя способами:
 
-- Use a multimeter to measure the resistance between the 3.3v pad on your flight controller, and any ground pin on the board. The resistance should be in the mid to high kilo-ohm range if the CPU is operational. The resistance will be near zero (1-3 ohms) if the CPU is dead.
-- If you do not have a multimeter available, find the 3.3v voltage regulator on your flight controller, and connect it to power (i.e. USB). If the temperature remains low (about 30C), then the flight controller is probably okay. If temperatures rise quickly (between 80-150C), then the CPU is probably dead.
+- Измерьте мультиметром сопротивление между падом 3,3 В на полётном контроллере и любым выводом земли на плате. Если CPU работает, сопротивление должно быть в диапазоне от нескольких до десятков килоом. Если CPU мёртв, сопротивление будет близко к нулю (1–3 Ом).
+- Если мультиметра нет, найдите регулятор напряжения 3,3 В на полётном контроллере и подайте на него питание (например, от USB). Если температура остаётся низкой (около 30 °C), полётный контроллер, вероятно, в порядке. Если температура быстро растёт (в пределах 80–150 °C), CPU, вероятно, мёртв.
 
-Video Tutorial:
+Видеоруководство:
 
 [![](https://i.ytimg.com/vi/qQ86-GsXVQE/hqdefault.jpg)](https://www.youtube.com/watch?v=qQ86-GsXVQE)
 
-## Additional Tutorial Links
+## Дополнительные ссылки на руководства {#additional-tutorial-links}
 
-Start with the following video that gives a very comprehensive guide on Betaflight and the best practice approach for it's configuration:
+Начните со следующего видео — в нём очень подробно рассказывается о Betaflight и о лучших практиках его настройки:
 http://www.youtube.com/watch?v=xSzO6HP6yzs
 
-New Video by Joshua Bardwell on the Betaflight App:
+Новое видео от Joshua Bardwell о Betaflight App:
 https://www.youtube.com/watch?v=VAHUZZXIn9o
 
-There is a step-by-step guide on how to flash the flight controller with Betaflight here: https://web.archive.org/web/20201108123620/https://quadquestions.com/blog/2015/12/25/betaflight_flashing/
+Пошаговое руководство по прошивке полётного контроллера Betaflight доступно здесь: https://web.archive.org/web/20201108123620/https://quadquestions.com/blog/2015/12/25/betaflight_flashing/
 
-How to flash Betaflight on CC3D video guide:
+Видеоруководство по прошивке Betaflight на CC3D:
 http://www.rcgroups.com/forums/showpost.php?p=34196999&postcount=21477
 
-There is a topic on this FAQ page called "Which HEX target do I download and flash to my Flight Controller" that will help when it comes to deciding which file to use on your Flight Controller board.
-Also check the Boards section for more info on the FC board you have. Most have information (Note: these pages are to be maintained by the FC Designed/Seller or by dedicated Users) but some are blank.
+На этой странице FAQ есть тема «Which HEX target do I download and flash to my Flight Controller», которая поможет определиться, какой файл использовать для вашей платы полётного контроллера.
+Также загляните в раздел Boards, чтобы узнать больше о вашей плате FC. У большинства есть информация (примечание: эти страницы должны поддерживаться производителем/продавцом FC или специально назначенными пользователями), но некоторые пусты.

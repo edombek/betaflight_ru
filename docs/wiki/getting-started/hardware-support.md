@@ -1,49 +1,49 @@
 ---
 sidebar_position: 4
-title: Hardware Support and Getting Help
+title: Поддержка оборудования и получение помощи
 ---
 
-Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings. It runs on flight controllers from a considerable number of manufacturers, and pilots build and fly an endless variety of machines with it. No small team could support every one of those boards and builds, so support is shared:
+Betaflight — свободное программное обеспечение с открытым исходным кодом для управления полётом дронов любого типа: от гоночных и фристайл до киносъёмки, дальних полётов, микроаппаратов и крыльев. Оно работает на полётных контроллерах от значительного числа производителей, и пилоты собирают и летают на бесконечном разнообразии машин. Небольшая команда не способна поддерживать каждую из этих плат и сборок, поэтому поддержка распределена:
 
-**We fix Betaflight. Manufacturers support their hardware. Pilots own their builds.**
+**Мы исправляем Betaflight. Производители поддерживают своё оборудование. Пилоты отвечают за свои сборки.**
 
-## Where to Go
+## Куда обращаться {#where-to-go}
 
-| Problem                                                                                                                        | Where to go                                                                                                                                                          |
-| :----------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The board or a component is faulty, damaged or not working as advertised                                                       | The manufacturer or the shop you bought it from. They handle faults and warranty.                                                                                    |
-| A feature, pad or pin on the board does not work, or the board is missing from the firmware flasher                            | The manufacturer, who maintains the board's config and documentation, or the named maintainer for community and homebrew boards.                                     |
-| Wiring, setup, receivers, video, GPS, tuning or presets                                                                        | The community on [Discord](https://discord.betaflight.com/invite), plus the [setup guide](setup-guide), [troubleshooting](troubleshooting) and the rest of the wiki. |
-| Betaflight itself misbehaves in a way you can reproduce: the firmware, the [Betaflight App](/docs/wiki/app) or the cloud build | A [bug report](#reporting-a-betaflight-bug) to the Betaflight team.                                                                                                  |
+| Проблема                                                                                                                         | Куда обращаться                                                                                                                                                           |
+| :------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Плата или компонент неисправны, повреждены или работают не так, как заявлено                                                     | Производитель или магазин, где устройство было куплено. Они занимаются неисправностями и гарантией.                                                                       |
+| Функция, пад или вывод на плате не работает, либо платы нет в прошивальщике                                                      | Производитель, который поддерживает конфигурацию и документацию платы, или назначенный мейнтейнер для community- и самодельных плат.                                      |
+| Подключение, настройка, приёмники, видео, GPS, тюнинг или пресеты                                                                | Сообщество в [Discord](https://discord.betaflight.com/invite), а также [руководство по настройке](setup-guide), [устранение неполадок](troubleshooting) и остальная вики. |
+| Betaflight сам ведёт себя неправильно, и это можно воспроизвести: прошивка, [Betaflight App](/docs/wiki/app) или облачная сборка | [Сообщение об ошибке](#reporting-a-betaflight-bug) команде Betaflight.                                                                                                    |
 
-Not sure whether it is the hardware or Betaflight? Start with the manufacturer. If they confirm a firmware bug, they can raise it with us and we will work on it with them.
+Не уверены, дело в оборудовании или в Betaflight? Начните с производителя. Если они подтвердят ошибку прошивки, то смогут сообщить о ней нам, и мы будем разбираться вместе с ними.
 
-## Board Status in the Firmware Flasher
+## Статус платы в прошивальщике {#board-status-in-the-firmware-flasher}
 
-Every board in the [firmware flasher](/docs/wiki/app/firmware-flasher-tab) carries one of three statuses. Whatever the status, hardware faults and warranty go to the manufacturer. The board's config is maintained by its manufacturer, or by the named maintainer for community and homebrew boards. Legacy boards have no active maintainer, although the community may help.
+Каждая плата в [прошивальщике](/docs/wiki/app/firmware-flasher-tab) имеет один из трёх статусов. Независимо от статуса, аппаратные неисправности и гарантия — это к производителю. Конфигурацию платы поддерживает её производитель или назначенный мейнтейнер для community- и самодельных плат. У устаревших плат нет активного мейнтейнера, хотя сообщество может помочь.
 
-- **✅ Betaflight Supported**: the Betaflight team has reviewed the design, and the manufacturer has committed to support it. Firmware regressions on these boards are fixed before release.
-- **⚠️ Manufacturer supported**: the Betaflight team has reviewed and accepted the board's config, but not its design in depth, and the manufacturer supports it. If a release turns out not to work on the board, the board is withdrawn from that release.
-- **Legacy**: can still be flashed, but nobody maintains it any more. Use at your own discretion.
+- **✅ Betaflight Supported**: команда Betaflight проверила дизайн, и производитель обязался поддерживать плату. Регрессии прошивки на таких платах исправляются до релиза.
+- **⚠️ Manufacturer supported**: команда Betaflight проверила и приняла конфигурацию платы, но не изучала дизайн глубоко, а поддержку обеспечивает производитель. Если в каком-то релизе плата не работает, она исключается из этого релиза.
+- **Legacy**: прошить всё ещё можно, но плату больше никто не поддерживает. Использовать на своё усмотрение.
 
-## Firmware From a Manufacturer's Website
+## Прошивка с сайта производителя {#firmware-from-a-manufacturers-website}
 
-Some manufacturers distribute their own Betaflight firmware, for example for a board that is not in the firmware flasher, or with their own defaults. You flash it with "Load Firmware [Local]". The manufacturer built it and supports it; the Betaflight team has not reviewed the board or the build, and cannot help with it. If you think you have found a Betaflight bug and the board is in the firmware flasher, check that it also happens with firmware from there before reporting it. If the board is not in the flasher, ask the manufacturer to confirm the bug first, and they can raise it with us.
+Некоторые производители распространяют собственную прошивку Betaflight — например, для платы, которой нет в прошивальщике, или со своими значениями по умолчанию. Она прошивается кнопкой «Load Firmware [Local]». Прошивку собрал и поддерживает производитель; команда Betaflight не проверяла ни плату, ни сборку и не может с этим помочь. Если есть подозрение на ошибку Betaflight и плата присутствует в прошивальщике, перед сообщением об ошибке проверьте, воспроизводится ли она на прошивке оттуда. Если платы в прошивальщике нет, попросите производителя сначала подтвердить ошибку — он сможет сообщить о ней нам.
 
-## Choosing a Board
+## Выбор платы {#choosing-a-board}
 
-If you are choosing a new flight controller and want the most thoroughly checked option, look for Betaflight Supported, and check that the manufacturer offers a support channel you can reach. Manufacturers can find what we recommend in the [Hardware Policy](/docs/development/manufacturer/hardware-policy).
+Если выбирается новый полётный контроллер и нужен максимально тщательно проверенный вариант, стоит искать Betaflight Supported и проверить, что у производителя есть доступный канал поддержки. Производители могут найти наши рекомендации в [политике по оборудованию](/docs/development/manufacturer/hardware-policy).
 
-## Reporting a Betaflight Bug
+## Сообщение об ошибке Betaflight {#reporting-a-betaflight-bug}
 
-The GitHub issue trackers are for bugs in Betaflight, not for help with a board or a build. Before opening an issue, check that the problem happens on the current release and is not already reported.
+Трекеры issue на GitHub предназначены для ошибок в Betaflight, а не для помощи с платой или сборкой. Перед созданием issue проверьте, что проблема возникает на текущем релизе и ещё не была описана.
 
-- Firmware: [github.com/betaflight/betaflight/issues](https://github.com/betaflight/betaflight/issues)
+- Прошивка: [github.com/betaflight/betaflight/issues](https://github.com/betaflight/betaflight/issues)
 - Betaflight App: [github.com/betaflight/betaflight-configurator/issues](https://github.com/betaflight/betaflight-configurator/issues)
 
-Include:
+Укажите:
 
-- the Betaflight and Betaflight App versions, and the board;
-- the output of `diff all` from the [CLI](/docs/wiki/app/cli-tab);
-- the steps that reproduce the problem;
-- a [blackbox log](/docs/wiki/guides/current/Black-Box-logging-and-usage) if it happens in flight.
+- версии Betaflight и Betaflight App, а также плату;
+- вывод `diff all` из [CLI](/docs/wiki/app/cli-tab);
+- шаги, воспроизводящие проблему;
+- [лог чёрного ящика](/docs/wiki/guides/current/Black-Box-logging-and-usage), если проблема возникает в полёте.

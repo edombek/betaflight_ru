@@ -6,148 +6,154 @@ export default function PrivacyPolicy() {
   return (
     <BetaflightLayout>
       <div className="m-auto p-6 mt-0 xl:mt-16 w-full max-w-6xl">
-        <HomepageFeature blur title="Privacy Policy">
+        <HomepageFeature blur title="Политика конфиденциальности">
           <div className="w-full max-w-5xl">
             <p className="text-sm mb-6 text-neutral-600 dark:text-neutral-400">
-              <strong>Effective date:</strong> October 25, 2026
+              <strong>Дата вступления в силу:</strong> 25 октября 2026 г.
             </p>
 
             <div className="space-y-8 text-sm leading-relaxed">
-              <p>Betaflight ("us", "we", or "our") operates the Website, the Betaflight App for desktop, web and Android, and the Betaflight app for iOS (collectively the "Service").</p>
+              <p>
+                Betaflight («мы», «нас» или «наш») управляет веб-сайтом, приложением Betaflight App для настольных компьютеров, веба и Android, а также приложением Betaflight для iOS (совместно —
+                «Сервис»).
+              </p>
 
-              <p>This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
+              <p>Эта страница описывает наши правила сбора, использования и раскрытия персональных данных при использовании Сервиса, а также доступные вам варианты в отношении этих данных.</p>
 
               <p>
-                We use your data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this policy. Unless otherwise defined
-                in this Privacy Policy, terms used in this Privacy Policy have the same meanings as in our Terms and Conditions.
+                Мы используем ваши данные для предоставления и улучшения Сервиса. Используя Сервис, вы соглашаетесь на сбор и использование информации в соответствии с настоящей политикой. Если в
+                настоящей Политике конфиденциальности не указано иное, термины имеют те же значения, что и в наших Условиях использования.
               </p>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Information Collection And Use</h2>
-                <p className="mb-4">We collect several different types of information for various purposes to provide and improve our Service to you.</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Сбор и использование информации</h2>
+                <p className="mb-4">Мы собираем несколько типов информации для различных целей, чтобы предоставлять и улучшать Сервис.</p>
 
-                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Types of Data Collected</h3>
+                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Типы собираемых данных</h3>
 
                 <div className="ml-4 space-y-4">
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Usage Data</h4>
-                    <p className="mb-2">We may also collect information that your browser sends whenever you visit our Service or when you access the Service by or through a device ("Usage Data").</p>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Данные об использовании</h4>
+                    <p className="mb-2">Мы также можем собирать информацию, которую ваш браузер отправляет при посещении Сервиса или при доступе к Сервису с устройства («Данные об использовании»).</p>
                     <p className="mb-2">
-                      This Usage Data may include information such as your computer's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that you
-                      visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data.
+                      Эти Данные об использовании могут включать IP-адрес вашего компьютера, тип и версию браузера, страницы Сервиса, которые вы посещаете, время и дату посещения, время, проведённое
+                      на этих страницах, уникальные идентификаторы устройства и другие диагностические данные.
                     </p>
                     <p>
-                      When you access the Service by or through a device, this Usage Data may include information such as the type of device you use, your device unique ID, the IP address of your
-                      device, your operating system, the type of Internet browser you use, unique device identifiers and other diagnostic data.
+                      При доступе к Сервису с устройства эти Данные об использовании могут включать тип используемого устройства, его уникальный идентификатор, IP-адрес устройства, операционную
+                      систему, тип интернет-браузера, уникальные идентификаторы устройства и другие диагностические данные.
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Betaflight Account</h4>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Аккаунт Betaflight</h4>
                     <p className="mb-2">
-                      If you create or sign in to a Betaflight account, we collect your email address and, if you add them, your name, postal address, country and avatar, and keep them on Betaflight
-                      servers. We use the email address to send one-time sign-in codes and to identify your account. Sign-in codes expire after 30 minutes or once used. Passkeys you register are kept
-                      by your device or password manager; we store only the public key needed to verify them. Sign-in tokens are kept in secure storage on your device.
+                      Если вы создаёте аккаунт Betaflight или входите в него, мы собираем адрес электронной почты, а также имя, почтовый адрес, страну и аватар, если вы их добавите, и храним их на
+                      серверах Betaflight. Адрес электронной почты используется для отправки одноразовых кодов входа и идентификации аккаунта. Коды входа действуют 30 минут или до момента
+                      использования. Зарегистрированные вами ключи доступа (passkeys) хранятся на вашем устройстве или в менеджере паролей; мы храним только открытый ключ, необходимый для их проверки.
+                      Токены входа хранятся в защищённом хранилище на вашем устройстве.
                     </p>
-                    <p>Your account is linked to your email address. We use it only to run your account, and never sell it or use it for advertising.</p>
+                    <p>Аккаунт привязан к адресу электронной почты. Мы используем его только для работы аккаунта и никогда не продаём его и не используем для рекламы.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Cloud Backups</h4>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Облачные резервные копии</h4>
                     <p>
-                      When you choose to back up a flight controller, we store the backup with your account on Betaflight servers: the craft name, board, firmware version, flight controller serial
-                      number and the configuration itself. Backups are only created when you ask for one.
+                      Когда вы решаете создать резервную копию полётного контроллера, мы сохраняем её вместе с аккаунтом на серверах Betaflight: название аппарата, плату, версию прошивки, серийный
+                      номер полётного контроллера и саму конфигурацию. Резервные копии создаются только по вашему запросу.
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Location</h4>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Местоположение</h4>
                     <p className="mb-2">
-                      The iOS app asks for your location only while it is in use, and only if you allow it. It uses your location to show the distance and bearing to your craft, and on the Conditions
-                      screen to look up weather, elevation and airspace for where you are flying. Distance and bearing are worked out on your device.
+                      Приложение для iOS запрашивает ваше местоположение только во время использования и только с вашего разрешения. Оно используется, чтобы показать расстояние и направление до
+                      аппарата, а на экране Conditions — чтобы узнать погоду, высоту над уровнем моря и воздушное пространство в месте полёта. Расстояние и направление вычисляются на вашем устройстве.
                     </p>
                     <p className="mb-2">
-                      The Betaflight App uses your craft's GPS position where it has one. Otherwise it can use your device's location, if you allow it, or an approximate location worked out from your
-                      IP address, to set magnetic declination, centre the flight plan map and check airspace.
+                      Betaflight App использует GPS-позицию вашего аппарата, если она доступна. В противном случае он может использовать местоположение устройства с вашего разрешения или
+                      приблизительное местоположение, определённое по IP-адресу, чтобы задать магнитное склонение, отцентрировать карту плана полёта и проверить воздушное пространство.
                     </p>
-                    <p>Where a location is needed from an outside service, it is sent to the services listed under Service Providers. We do not receive or store your location.</p>
+                    <p>Если местоположение требуется внешнему сервису, оно передаётся сервисам, перечисленным в разделе «Поставщики услуг». Мы не получаем и не храним ваше местоположение.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Flight Controller Data</h4>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Данные полётного контроллера</h4>
                     <p>
-                      The Betaflight App and the iOS app read and change your flight controller's settings over USB, Bluetooth or your local network. This data, including your craft's GPS position,
-                      stays on your device unless you choose to save it as a cloud backup. The iOS app keeps your craft's last known position on the device so it can help you find the craft.
+                      Betaflight App и приложение для iOS читают и изменяют настройки полётного контроллера через USB, Bluetooth или локальную сеть. Эти данные, включая GPS-позицию аппарата, остаются
+                      на вашем устройстве, если вы не решите сохранить их в облачную резервную копию. Приложение для iOS хранит последнюю известную позицию аппарата на устройстве, чтобы помочь найти
+                      его.
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Tracking & Cookies Data</h4>
-                    <p className="mb-2">We use cookies and similar tracking technologies to track the activity on our Service and hold certain information.</p>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Отслеживание и файлы cookie</h4>
+                    <p className="mb-2">Мы используем файлы cookie и аналогичные технологии отслеживания, чтобы фиксировать активность в Сервисе и хранить определённую информацию.</p>
                     <p className="mb-2">
-                      Cookies are files with small amounts of data which may include an anonymous unique identifier. Cookies are sent to your browser from a website and stored on your device. Tracking
-                      technologies also used are beacons, tags, and scripts to collect and track information and to improve and analyze our Service.
+                      Cookie — это файлы с небольшим объёмом данных, которые могут содержать анонимный уникальный идентификатор. Файлы cookie отправляются в ваш браузер с веб-сайта и хранятся на вашем
+                      устройстве. Также используются технологии отслеживания: маячки, теги и скрипты для сбора и отслеживания информации, а также для улучшения и анализа Сервиса.
                     </p>
-                    <p className="mb-2">Examples of Cookies we use:</p>
+                    <p className="mb-2">Примеры используемых файлов cookie:</p>
                     <ul className="list-disc ml-8 space-y-1">
                       <li>
-                        <strong>Session Cookies.</strong> We use Session Cookies to operate our Service.
+                        <strong>Сеансовые cookie.</strong> Используются для работы Сервиса.
                       </li>
                       <li>
-                        <strong>Preference Cookies.</strong> We use Preference Cookies to remember your preferences and various settings.
+                        <strong>Пользовательские cookie.</strong> Используются для запоминания ваших предпочтений и различных настроек.
                       </li>
                     </ul>
-                    <p className="mt-2">The iOS app does not use cookies and does not show advertising.</p>
+                    <p className="mt-2">Приложение для iOS не использует файлы cookie и не показывает рекламу.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-primary-600 mb-2">Usage Statistics</h4>
+                    <h4 className="text-lg font-bold text-primary-600 mb-2">Статистика использования</h4>
                     <p className="mb-2">
-                      The Betaflight App and the iOS app collect anonymous usage statistics and send them to Betaflight servers. This can include the number of launches, your app version and operating
-                      system, your approximate region, the types of flight controller and firmware versions you connect, which tabs and screens you use, settings you change and errors the app reports.
+                      Betaflight App и приложение для iOS собирают анонимную статистику использования и отправляют её на серверы Betaflight. Она может включать количество запусков, версию приложения и
+                      операционную систему, приблизительный регион, типы подключаемых полётных контроллеров и версии прошивок, используемые вкладки и экраны, изменяемые настройки и ошибки, о которых
+                      сообщает приложение.
                     </p>
                     <p className="mb-2">
-                      Each install is identified by a random ID created on your device. It is not linked to your Betaflight account, name or email address. We use these statistics to understand how
-                      the apps are used and to improve them.
+                      Каждая установка идентифицируется случайным идентификатором, созданным на вашем устройстве. Он не связан с вашим аккаунтом Betaflight, именем или адресом электронной почты. Мы
+                      используем эту статистику, чтобы понимать, как используются приложения, и улучшать их.
                     </p>
-                    <p>You can opt out at any time in the app's options or settings. When you opt out, the app stops sending usage statistics.</p>
+                    <p>Вы можете в любой момент отказаться от этого в настройках приложения. После отказа приложение перестаёт отправлять статистику использования.</p>
                   </div>
                 </div>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Use of Data</h2>
-                <p className="mb-2">We use the collected data for various purposes:</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Использование данных</h2>
+                <p className="mb-2">Мы используем собранные данные для различных целей:</p>
                 <ul className="list-disc ml-8 space-y-1">
-                  <li>To provide and maintain the Service</li>
-                  <li>To notify you about changes to our Service</li>
-                  <li>To allow you to participate in interactive features of our Service when you choose to do so</li>
-                  <li>To provide customer care and support</li>
-                  <li>To provide analysis or valuable information so that we can improve the Service</li>
-                  <li>To monitor the usage of the Service</li>
-                  <li>To detect, prevent and address technical issues</li>
-                  <li>To comply with legal obligations</li>
+                  <li>Для предоставления и поддержки Сервиса</li>
+                  <li>Для уведомления вас об изменениях в Сервисе</li>
+                  <li>Для предоставления вам возможности участвовать в интерактивных функциях Сервиса по вашему выбору</li>
+                  <li>Для обслуживания и поддержки пользователей</li>
+                  <li>Для анализа и получения полезной информации, чтобы улучшать Сервис</li>
+                  <li>Для мониторинга использования Сервиса</li>
+                  <li>Для выявления, предотвращения и решения технических проблем</li>
+                  <li>Для соблюдения правовых обязательств</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Retention and Deletion</h2>
-                <p className="mb-2">We keep your account and cloud backups until you delete them.</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Хранение и удаление</h2>
+                <p className="mb-2">Мы храним ваш аккаунт и облачные резервные копии, пока вы их не удалите.</p>
                 <ul className="list-disc ml-8 space-y-1 mb-2">
-                  <li>You can delete individual cloud backups at any time in the Betaflight App or the iOS app.</li>
+                  <li>Отдельные облачные резервные копии можно удалить в любой момент в Betaflight App или приложении для iOS.</li>
                   <li>
-                    You can delete your account from the account screen in the Betaflight App or the iOS app, or on the web at{' '}
+                    Вы можете удалить аккаунт с экрана аккаунта в Betaflight App или приложении для iOS, либо в веб-версии по адресу{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://app.betaflight.com/delete">
                       app.betaflight.com/delete
                     </a>
-                    . Deleting your account permanently removes your profile, cloud backups, passkeys and sign-in tokens from Betaflight servers, and completes within 30 days. See{' '}
+                    . Удаление аккаунта безвозвратно удаляет профиль, облачные резервные копии, ключи доступа и токены входа с серверов Betaflight и завершается в течение 30 дней. См.{' '}
                     <a className="fancy-link" href="/support#delete-account">
-                      how to delete your account
+                      как удалить аккаунт
                     </a>
                     .
                   </li>
                   <li>
-                    You can also ask us to delete your account, or to send you a copy of your data, by emailing{' '}
+                    Вы также можете попросить нас удалить аккаунт или прислать копию ваших данных, написав на{' '}
                     <a className="fancy-link" href="mailto:privacy@betaflight.com">
                       privacy@betaflight.com
                     </a>
@@ -155,136 +161,140 @@ export default function PrivacyPolicy() {
                   </li>
                 </ul>
                 <p>
-                  Data kept only on your device, such as settings, recent connections and your craft's last known position, is removed when you delete the app. You can withdraw location access at any
-                  time in your device settings, and sign out to stop using your account on that device.
+                  Данные, которые хранятся только на вашем устройстве, например настройки, недавние подключения и последняя известная позиция аппарата, удаляются при удалении приложения. Вы можете в
+                  любой момент отозвать доступ к местоположению в настройках устройства и выйти из аккаунта, чтобы прекратить его использование на этом устройстве.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Transfer Of Data</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Передача данных</h2>
                 <p className="mb-2">
-                  Your information, including Personal Data, may be transferred to and maintained on computers located outside of your state, province, country or other governmental jurisdiction where
-                  the data protection laws may differ than those from your jurisdiction.
+                  Ваша информация, включая персональные данные, может передаваться на компьютеры за пределами вашего штата, провинции, страны или иной государственной юрисдикции и храниться там, где
+                  законы о защите данных могут отличаться от законов вашей юрисдикции.
                 </p>
                 <p className="mb-2">
-                  If you are located outside of Australia or the United States and choose to provide information to us, please note that we transfer the data, including Personal Data, to Australia or
-                  the United States and process it there.
+                  Если вы находитесь за пределами Австралии или США и решите предоставить нам информацию, учтите, что мы передаём данные, включая персональные данные, в Австралию или США и
+                  обрабатываем их там.
                 </p>
-                <p className="mb-2">Where required, we rely on appropriate safeguards for such transfers, including Standard Contractual Clauses and other measures to protect your Personal Data.</p>
-                <p className="mb-2">Your consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.</p>
+                <p className="mb-2">
+                  Там, где это требуется, мы применяем надлежащие гарантии для такой передачи, включая стандартные договорные условия и другие меры защиты ваших персональных данных.
+                </p>
+                <p className="mb-2">Ваше согласие с настоящей Политикой конфиденциальности и последующее предоставление такой информации означает ваше согласие на такую передачу.</p>
                 <p>
-                  We will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take
-                  place to an organization or a country unless there are adequate controls in place including the security of your data and other personal information.
+                  Мы предпримем все разумно необходимые шаги, чтобы ваши данные обрабатывались безопасно и в соответствии с настоящей Политикой конфиденциальности. Передача ваших персональных данных
+                  организации или в страну не будет осуществляться без надлежащих мер контроля, включая обеспечение безопасности ваших данных и другой личной информации.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Disclosure Of Data</h2>
-                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Legal Requirements</h3>
-                <p className="mb-2">We may disclose your Personal Data in the good faith belief that such action is necessary to:</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Раскрытие данных</h2>
+                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Правовые требования</h3>
+                <p className="mb-2">Мы можем раскрывать ваши персональные данные, добросовестно полагая, что такие действия необходимы, чтобы:</p>
                 <ul className="list-disc ml-8 space-y-1">
-                  <li>To comply with a legal obligation</li>
-                  <li>To protect and defend our rights or property</li>
-                  <li>To prevent or investigate possible wrongdoing in connection with the Service</li>
-                  <li>To protect the personal safety of users of the Service or the public</li>
-                  <li>To protect against legal liability</li>
+                  <li>Соблюсти правовое обязательство</li>
+                  <li>Защитить и отстоять наши права или собственность</li>
+                  <li>Предотвратить или расследовать возможные правонарушения, связанные с Сервисом</li>
+                  <li>Защитить личную безопасность пользователей Сервиса или общества</li>
+                  <li>Защититься от юридической ответственности</li>
                 </ul>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Security Of Data</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Безопасность данных</h2>
                 <p>
-                  The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use
-                  commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.
+                  Безопасность ваших данных важна для нас, но помните: ни один способ передачи данных через интернет или электронного хранения не является на 100 % безопасным. Мы стремимся
+                  использовать коммерчески приемлемые средства защиты ваших персональных данных, но не можем гарантировать их абсолютную безопасность.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Service Providers</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Поставщики услуг</h2>
                 <p className="mb-2">
-                  We may employ third party companies and individuals to facilitate our Service ("Service Providers"), to provide the Service on our behalf, to perform Service-related services or to
-                  assist us in analyzing how our Service is used.
+                  Мы можем привлекать сторонние компании и частных лиц для содействия работе Сервиса («Поставщики услуг»), предоставления Сервиса от нашего имени, выполнения связанных с Сервисом услуг
+                  или помощи в анализе того, как используется наш Сервис.
                 </p>
                 <p className="mb-4">
-                  These third parties have access to your Personal Data only to perform these tasks on our behalf and are obligated not to disclose or use it for any other purpose.
+                  Эти третьи стороны имеют доступ к вашим персональным данным только для выполнения таких задач от нашего имени и обязаны не раскрывать и не использовать их для любых других целей.
                 </p>
 
-                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Location, Maps, Weather and Airspace</h3>
+                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Местоположение, карты, погода и воздушное пространство</h3>
                 <p className="mb-4">
-                  The Betaflight App and the iOS app fetch some information directly from these services. Each request carries the coordinates or map area involved, along with your IP address as with
-                  any internet request. No account details or other identifiers are sent. Airspace services are only contacted if you turn them on and enter your own key for that service.
+                  Betaflight App и приложение для iOS получают часть информации напрямую от этих сервисов. Каждый запрос содержит соответствующие координаты или область карты, а также ваш IP-адрес,
+                  как и любой интернет-запрос. Данные аккаунта и другие идентификаторы не отправляются. К сервисам воздушного пространства мы обращаемся только в том случае, если вы их включили и
+                  ввели собственный ключ для этого сервиса.
                 </p>
 
                 <ul className="list-disc ml-8 space-y-1 mb-4">
                   <li>
-                    Open-Meteo, for weather and elevation in the iOS app:{' '}
+                    Open-Meteo — погода и высота над уровнем моря в приложении для iOS:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://open-meteo.com/en/terms">
                       open-meteo.com/en/terms
                     </a>
                   </li>
                   <li>
-                    NOAA Space Weather Prediction Center, for the planetary K-index in the iOS app (no location is sent):{' '}
+                    NOAA Space Weather Prediction Center — планетарный K-индекс в приложении для iOS (местоположение не передаётся):{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://www.noaa.gov/protecting-your-privacy">
                       noaa.gov/protecting-your-privacy
                     </a>
                   </li>
                   <li>
-                    FAA NOTAM API, for airspace notices if you choose it:{' '}
+                    FAA NOTAM API — уведомления о воздушном пространстве, если вы его выберете:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://www.faa.gov/privacy">
                       faa.gov/privacy
                     </a>
                   </li>
                   <li>
-                    OpenAIP, for airspace if you choose it:{' '}
+                    OpenAIP — воздушное пространство, если вы его выберете:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://www.openaip.net/legal#privacy-policy">
                       openaip.net/legal
                     </a>
                   </li>
                   <li>
-                    ipapi.co and GeoJS, for an approximate location from your IP address in the Betaflight App:{' '}
+                    ipapi.co и GeoJS — приблизительное местоположение по IP-адресу в Betaflight App:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://ipapi.co/privacy/">
                       ipapi.co/privacy
                     </a>{' '}
-                    and{' '}
+                    и{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://www.geojs.io/privacy/">
                       geojs.io/privacy
                     </a>
                   </li>
                   <li>
-                    OpenStreetMap, for street maps in the Betaflight App:{' '}
+                    OpenStreetMap — уличные карты в Betaflight App:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://osmfoundation.org/wiki/Privacy_Policy">
                       osmfoundation.org/wiki/Privacy_Policy
                     </a>
                   </li>
                   <li>
-                    Google Maps, for satellite maps in the Betaflight App:{' '}
+                    Google Maps — спутниковые карты в Betaflight App:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://policies.google.com/privacy">
                       policies.google.com/privacy
                     </a>
                   </li>
                   <li>
-                    Apple Maps, for maps in the iOS app:{' '}
+                    Apple Maps — карты в приложении для iOS:{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/">
                       apple.com/legal/privacy
                     </a>
                   </li>
                 </ul>
 
-                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Analytics</h3>
+                <h3 className="text-xl font-bold text-primary-600 mt-6 mb-3">Аналитика</h3>
                 <p className="mb-4">
-                  We may use third-party Service Providers to monitor and analyze the use of the Website. Current versions of the Betaflight App and the iOS app send their usage statistics only to
-                  Betaflight servers. Older versions of the Betaflight App may still send them to Google Analytics.
+                  Мы можем использовать сторонних Поставщиков услуг для мониторинга и анализа использования Сайта. Текущие версии Betaflight App и приложения для iOS отправляют статистику
+                  использования только на серверы Betaflight. Более старые версии Betaflight App могут по-прежнему отправлять её в Google Analytics.
                 </p>
 
                 <div className="space-y-4 ml-4">
                   <div className="bg-neutral-500/5 p-4 rounded-lg">
                     <h4 className="text-lg font-bold text-primary-600 mb-2">Google Analytics</h4>
                     <p className="mb-2">
-                      Google Analytics is a web analytics service offered by Google that tracks and reports website traffic. Google uses the data collected to track and monitor the use of our Service.
-                      This data is shared with other Google services. Google may use the collected data to contextualize and personalize the ads of its own advertising network.
+                      Google Analytics — сервис веб-аналитики, предоставляемый Google, который отслеживает и формирует отчёты о посещаемости сайта. Google использует собранные данные для отслеживания
+                      и мониторинга использования нашего Сервиса. Эти данные передаются другим сервисам Google. Google может использовать собранные данные для контекстуализации и персонализации
+                      рекламы в своей рекламной сети.
                     </p>
                     <p>
-                      For more information on the privacy practices of Google, please visit the Google Privacy & Terms web page:{' '}
+                      Подробнее о правилах конфиденциальности Google см. на странице Google Privacy &amp; Terms:{' '}
                       <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://policies.google.com/privacy?hl=en">
                         policies.google.com/privacy
                       </a>
@@ -293,10 +303,12 @@ export default function PrivacyPolicy() {
 
                   <div className="bg-neutral-500/5 p-4 rounded-lg">
                     <h4 className="text-lg font-bold text-primary-600 mb-2">Telemetry Deck</h4>
-                    <p className="mb-2">Telemetry Deck is a telemetry and analytics service offered by TelemetryDeck GmbH. We use it to measure app events and performance.</p>
-                    <p className="mb-2">We configure Telemetry Deck to avoid collecting directly identifying information (such as names or email addresses) unless hashed.</p>
+                    <p className="mb-2">Telemetry Deck — сервис телеметрии и аналитики, предоставляемый TelemetryDeck GmbH. Мы используем его для измерения событий и производительности приложения.</p>
+                    <p className="mb-2">
+                      Мы настроили Telemetry Deck так, чтобы избежать сбора напрямую идентифицирующей информации (например, имён или адресов электронной почты), если она не хеширована.
+                    </p>
                     <p>
-                      For more information on the privacy practices of TelemetryDeck GmbH, please visit the TelemetryDeck GmbH Privacy & Terms web page:{' '}
+                      Подробнее о правилах конфиденциальности TelemetryDeck GmbH см. на странице TelemetryDeck GmbH Privacy &amp; Terms:{' '}
                       <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://telemetrydeck.com/privacy/">
                         telemetrydeck.com/privacy
                       </a>
@@ -306,45 +318,45 @@ export default function PrivacyPolicy() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Links To Other Sites</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Ссылки на другие сайты</h2>
                 <p className="mb-2">
-                  Our Service may contain links to other sites that are not operated by us. If you click on a third party link, you will be directed to that third party's site. We strongly advise you
-                  to review the Privacy Policy of every site you visit.
+                  Наш Сервис может содержать ссылки на другие сайты, которыми мы не управляем. При переходе по ссылке третьей стороны вы попадёте на её сайт. Мы настоятельно рекомендуем ознакомиться с
+                  Политикой конфиденциальности каждого посещаемого сайта.
                 </p>
-                <p>We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.</p>
+                <p>Мы не контролируем и не несём ответственности за содержание, политику конфиденциальности или практики любых сторонних сайтов или сервисов.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Children's Privacy</h2>
-                <p className="mb-2">Our Service does not address anyone under the age of 18 ("Children").</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Конфиденциальность детей</h2>
+                <p className="mb-2">Наш Сервис не предназначен для лиц младше 18 лет («Дети»).</p>
                 <p>
-                  We do not knowingly collect personally identifiable information from anyone under the age of 18. If you are a parent or guardian and become aware that your child has provided us with
-                  Personal Data, please contact us. If we become aware that we have collected Personal Data from a minor without verification of parental consent, we will remove that information from
-                  our servers.
+                  Мы сознательно не собираем персональные данные лиц младше 18 лет. Если вы являетесь родителем или опекуном и узнали, что ваш ребёнок предоставил нам персональные данные, пожалуйста,
+                  свяжитесь с нами. Если нам станет известно, что мы собрали персональные данные несовершеннолетнего без подтверждения согласия родителей, мы удалим эту информацию со своих серверов.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Changes To This Privacy Policy</h2>
-                <p className="mb-2">We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Изменения настоящей Политики конфиденциальности</h2>
+                <p className="mb-2">Мы можем время от времени обновлять Политику конфиденциальности. Мы уведомим вас об изменениях, опубликовав новую Политику конфиденциальности на этой странице.</p>
                 <p className="mb-2">
-                  We will let you know via email and/or a prominent notice on our Service, prior to the change becoming effective and update the "effective date" at the top of this Privacy Policy.
+                  Мы сообщим вам по электронной почте и/или заметным уведомлением в Сервисе до вступления изменений в силу и обновим «дату вступления в силу» в верхней части Политики
+                  конфиденциальности.
                 </p>
-                <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+                <p>Рекомендуем периодически просматривать настоящую Политику конфиденциальности на предмет изменений. Изменения вступают в силу с момента их публикации на этой странице.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Contact Us</h2>
-                <p className="mb-2">If you have any questions about this Privacy Policy, please contact us:</p>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Связаться с нами</h2>
+                <p className="mb-2">Если у вас есть вопросы по настоящей Политике конфиденциальности, свяжитесь с нами:</p>
                 <ul className="list-disc ml-8">
                   <li>
-                    By email:{' '}
+                    По электронной почте:{' '}
                     <a className="fancy-link" href="mailto:privacy@betaflight.com">
                       privacy@betaflight.com
                     </a>
                   </li>
                   <li>
-                    By lodging an issue on{' '}
+                    Создав обращение на{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight.com/issues">
                       GitHub
                     </a>

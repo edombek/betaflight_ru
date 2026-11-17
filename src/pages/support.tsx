@@ -6,47 +6,50 @@ export default function Support() {
   return (
     <BetaflightLayout>
       <div className="m-auto p-6 mt-0 xl:mt-16 w-full max-w-6xl">
-        <HomepageFeature blur title="Support">
+        <HomepageFeature blur title="Поддержка">
           <div className="w-full max-w-5xl">
             <div className="space-y-8 text-sm leading-relaxed">
               <section id="delete-account" className="scroll-mt-24">
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Delete your Betaflight account</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Удаление аккаунта Betaflight</h2>
                 <div className="bg-neutral-500/5 p-4 rounded-lg space-y-4">
-                  <p>You can delete the Betaflight account you use with the Betaflight App, and the data stored with it, at any time.</p>
+                  <p>Вы можете в любой момент удалить аккаунт Betaflight, который используете в приложении Betaflight, вместе со всеми связанными данными.</p>
                   <div>
-                    <h3 className="text-xl font-bold text-primary-600 mb-3">How to delete your account</h3>
+                    <h3 className="text-xl font-bold text-primary-600 mb-3">Как удалить аккаунт</h3>
                     <ul className="list-disc ml-8 space-y-1">
                       <li>
-                        <strong>In the Betaflight App:</strong> open the account menu, select <strong>Profile</strong>, then <strong>Delete account</strong>, and confirm.
+                        <strong>В приложении Betaflight:</strong> откройте меню аккаунта, выберите <strong>Профиль</strong>, затем <strong>Удалить аккаунт</strong> и подтвердите.
                       </li>
                       <li>
-                        <strong>On the web:</strong> go to{' '}
+                        <strong>В веб-версии:</strong> перейдите на{' '}
                         <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://app.betaflight.com/delete">
                           app.betaflight.com/delete
                         </a>
-                        , sign in, select <strong>Delete account</strong> and confirm.
+                        , войдите, выберите <strong>Удалить аккаунт</strong> и подтвердите.
                       </li>
                       <li>
-                        <strong>By email:</strong> email{' '}
+                        <strong>По электронной почте:</strong> напишите на{' '}
                         <a className="fancy-link" href="mailto:privacy@betaflight.com">
                           privacy@betaflight.com
                         </a>{' '}
-                        from the address on your account and ask us to delete it.
+                        с адреса, указанного в аккаунте, и попросите удалить его.
                       </li>
                     </ul>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-primary-600 mb-3">What is deleted</h3>
+                    <h3 className="text-xl font-bold text-primary-600 mb-3">Что удаляется</h3>
                     <p className="mb-2">
-                      Deleting your account permanently removes your profile (name, email address, postal address, country and avatar), passkeys, sign-in tokens and cloud backups from Betaflight
-                      servers. Deletion completes within 30 days.
+                      При удалении аккаунта безвозвратно удаляются профиль (имя, адрес электронной почты, почтовый адрес, страна и аватар), ключи доступа, токены входа и облачные резервные копии с
+                      серверов Betaflight. Удаление завершается в течение 30 дней.
                     </p>
-                    <p>Anonymous app usage statistics use a random install ID that isn't linked to your account, so they aren't affected. You can turn them off in the app's Options.</p>
+                    <p>
+                      Анонимная статистика использования приложения основана на случайном идентификаторе установки, не связанном с вашим аккаунтом, поэтому её это не затрагивает. Её можно отключить в
+                      настройках приложения.
+                    </p>
                   </div>
                   <p>
-                    For more about the data we keep, see our{' '}
+                    Подробнее о том, какие данные мы храним, см. в{' '}
                     <a className="fancy-link" href="/privacy">
-                      Privacy Policy
+                      Политике конфиденциальности
                     </a>
                     .
                   </p>
@@ -54,30 +57,30 @@ export default function Support() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Getting help</h2>
+                <h2 className="text-2xl font-bold text-primary-600 mt-8 mb-4">Как получить помощь</h2>
                 <ul className="list-disc ml-8 space-y-1">
                   <li>
-                    Check whether your flight controller is supported in the{' '}
+                    Проверьте, поддерживается ли ваш полётный контроллер, в руководстве по{' '}
                     <a className="fancy-link" href="/docs/wiki/getting-started/hardware-support">
-                      hardware support
-                    </a>{' '}
-                    guide.
+                      поддержке оборудования
+                    </a>
+                    .
                   </li>
                   <li>
-                    Browse the{' '}
+                    Изучите{' '}
                     <a className="fancy-link" href="/docs/wiki">
-                      documentation
+                      документацию
                     </a>{' '}
-                    for setup, tuning and troubleshooting guides.
+                    — там есть руководства по настройке, тюнингу и устранению неполадок.
                   </li>
                   <li>
-                    Report a bug or request a feature on GitHub for the{' '}
+                    Сообщите об ошибке или предложите функцию на GitHub для{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight-configurator/issues">
-                      Betaflight App
+                      приложения Betaflight
                     </a>{' '}
-                    or the{' '}
+                    или{' '}
                     <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight/issues">
-                      firmware
+                      прошивки
                     </a>
                     .
                   </li>

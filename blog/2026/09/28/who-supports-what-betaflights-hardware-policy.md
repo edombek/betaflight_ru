@@ -1,25 +1,25 @@
 ---
-title: "Who Supports What: Betaflight's Hardware Policy"
+title: 'Кто что поддерживает: политика Betaflight в отношении оборудования'
 date: 2026-09-28
 authors: ['blckmn']
 ---
 
-Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings. It runs on flight controllers from a considerable number of manufacturers, and we want to keep it that way. Today we are publishing a [Hardware Policy](/docs/development/manufacturer/hardware-policy) that sets out how we keep that breadth sustainable, in one sentence:
+Betaflight — это свободное программное обеспечение с открытым исходным кодом для управления полётом дронов любого типа: от гонок и фристайла до кинематографичной съёмки, дальних полётов, микродронов и крыльевых аппаратов. Оно работает на полётных контроллерах немалого числа производителей, и мы хотим, чтобы так и оставалось. Сегодня мы публикуем [Политику в отношении оборудования](/docs/development/manufacturer/hardware-policy), которая объясняет в одном предложении, как мы сохраняем эту широту устойчивой:
 
-**We fix Betaflight, manufacturers support their hardware, and pilots own their builds.**
+**Мы исправляем Betaflight, производители поддерживают своё оборудование, а пилоты владеют своими сборками.**
 
 <!--truncate-->
 
-## Why
+## Почему {#why}
 
-The config repository holds a significant and growing number of boards. The Betaflight team is small and largely volunteer, and our automated builds exercise only a handful of those boards on every change. We cannot test, diagnose or support every board and every build, and pretending otherwise helps nobody: pilots wait for answers we cannot give, and our time goes into hardware questions instead of Betaflight.
+В репозитории конфигураций хранится значительное и растущее число плат. Команда Betaflight небольшая и в основном состоит из добровольцев, а наши автоматические сборки при каждом изменении прогоняются лишь на горстке этих плат. Мы не можем тестировать, диагностировать и поддерживать каждую плату и каждую сборку, и делать вид, что это не так, никому не помогает: пилоты ждут ответов, которых мы не можем дать, а наше время уходит на вопросы об оборудовании вместо Betaflight.
 
-## For Pilots
+## Для пилотов {#for-pilots}
 
-The firmware flasher shows each board as **Betaflight Supported** (reviewed by the team), **Manufacturer supported** (config reviewed and accepted) or **Legacy** (no longer maintained). Whatever the status, hardware faults and warranty go to the manufacturer, and a board's config is maintained by its manufacturer or, for community and homebrew boards, its named maintainer. Legacy boards have no active maintainer. [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support) says where to take each kind of problem, and how to report a genuine Betaflight bug so that we can fix it.
+Прошивальщик показывает каждую плату как **Betaflight Supported** (проверена командой), **Manufacturer supported** (конфигурация проверена и принята) или **Legacy** (больше не поддерживается). Каким бы ни был статус, неисправности оборудования и гарантийные вопросы — это к производителю, а конфигурацию платы поддерживает её производитель или, для общественных и самодельных плат, назначенный мейнтейнер. У плат Legacy активного мейнтейнера нет. В разделе [Поддержка оборудования и как получить помощь](/docs/wiki/getting-started/hardware-support) рассказано, куда обращаться с каждой разновидностью проблем и как сообщить о настоящей ошибке Betaflight, чтобы мы могли её исправить.
 
-## For Manufacturers
+## Для производителей {#for-manufacturers}
 
-There are two routes to pilots, and they are not mutually exclusive. The **cloud build** carries designs the Betaflight team has reviewed and accepted. Some choices are **not accepted** on new designs (such as F4/F7 with more than four motors, a new F411, an SPI receiver or a gyro sharing its SPI bus), some are **not recommended** and accepted only within limits (a BMI270 only as a second source), and some we simply **warn against** (such as clone barometers). A Betaflight logo on a product requires adherence to Betaflight standards (such as the [Connector Standard](/docs/development/manufacturer/connector-standard)) and written permission from Betaflight, except the connector logo, which may be used once we have verified that the product meets the Connector Standard. A manufacturer's **own distribution** is theirs: Betaflight is free software under the GPLv3, and any manufacturer can build firmware for any board and publish it on their website, where we neither review nor support it. Accepted designs that follow our **preferred** guidance, and whose manufacturer commits to supporting them, can become Betaflight Supported, and we fix firmware regressions on those boards before release.
+Есть два пути к пилотам, и они не исключают друг друга. **Облачная сборка** содержит конструкции, которые команда Betaflight проверила и приняла. Некоторые решения **не принимаются** в новых конструкциях (например, F4/F7 с более чем четырьмя моторами, новый F411, SPI-приёмник или гироскоп, делящий свою шину SPI), некоторые **не рекомендуются** и принимаются только в определённых пределах (BMI270 — только как второй источник), а против некоторых мы просто **предупреждаем** (например, клонов барометров). Логотип Betaflight на продукте требует соблюдения стандартов Betaflight (таких как [Connector Standard](/docs/development/manufacturer/connector-standard)) и письменного разрешения от Betaflight, кроме логотипа разъёма, который можно использовать после того, как мы убедились, что продукт соответствует Connector Standard. **Собственная дистрибуция** производителя — это его дело: Betaflight — свободное ПО под GPLv3, и любой производитель может собрать прошивку для любой платы и опубликовать её на своём сайте, где мы её не проверяем и не поддерживаем. Принятые конструкции, которые следуют нашим **предпочтительным** рекомендациям и производитель которых обязуется их поддерживать, могут стать Betaflight Supported, и на таких платах мы исправляем регрессии прошивки до релиза.
 
-The guidance applies to new designs from today. Existing boards keep their status, and nothing that works today is being removed. If you are designing a board, talk to us early at [hardware@betaflight.com](mailto:hardware@betaflight.com).
+Эти рекомендации применяются к новым конструкциям начиная с сегодняшнего дня. Существующие платы сохраняют свой статус, и ничего из работающего сегодня не удаляется. При проектировании платы стоит связаться с нами заранее по адресу [hardware@betaflight.com](mailto:hardware@betaflight.com).

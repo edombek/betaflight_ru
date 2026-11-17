@@ -21,7 +21,7 @@ export default function PartnerOverview(): React.JSX.Element {
     return (
       <div className="min-h-[60px] text-2xl flex justify-center items-center">
         <FontAwesomeIcon className="mr-2" icon={faSpinner} spin />
-        Loading...
+        Загрузка...
       </div>
     );
   }
