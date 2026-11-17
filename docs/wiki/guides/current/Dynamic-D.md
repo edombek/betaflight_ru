@@ -1,95 +1,95 @@
-# Dynamic D
+# Dynamic D {#dynamic-d}
 
-Dynamic D varies the D-term between a base **D** value (active during calm, smooth flight) and a higher **D Max** value (active during fast moves and propwash). It lets you keep D low enough to avoid motor heat and noise in cruise, while still having strong damping available when the quad needs it, e.g., during hard flips or in propwash.
+Dynamic D меняет D-составляющую между базовым значением **D** (активно в спокойном, плавном полёте) и более высоким **D Max** (активно при быстрых движениях и в propwash). Это позволяет держать D достаточно низким, чтобы избегать нагрева моторов и шума в крейсерском полёте, но при этом иметь сильное демпфирование, когда оно нужно кваду, например при резких переворотах или в propwash.
 
-Dynamic D has been available since Betaflight 4.3. It is enabled by default.
+Dynamic D доступен с Betaflight 4.3. Он включён по умолчанию.
 
-## How It Works
+## Как это работает {#how-it-works}
 
-In calm flight, D stays at the **D** value. When the quad detects fast movement, D rises toward **D Max**. Two signals independently trigger the boost — whichever is stronger wins:
+В спокойном полёте D остаётся на значении **D**. Когда квад обнаруживает быстрое движение, D растёт к **D Max**. Усиление запускают два сигнала независимо друг от друга — побеждает более сильный:
 
-1. **Gyro signal** — detects actual quad movement: fast flips/rolls, propwash oscillations, vibration from a bent prop. Sensitivity is set by **D Max Gain**.
-2. **Setpoint signal** — detects stick input before the quad has moved, allowing D to rise earlier and anticipate the move. Contribution is set by **D Max Advance**.
+1. **Сигнал гироскопа** — обнаруживает фактическое движение квада: быстрые перевороты/бочки, колебания propwash, вибрации от погнутого пропеллера. Чувствительность задаётся параметром **D Max Gain**.
+2. **Сигнал уставки** — обнаруживает движение стика до того, как квад начал двигаться, позволяя D расти раньше и предугадывать движение. Вклад задаётся параметром **D Max Advance**.
 
-A 10 Hz low-pass filter is applied to the gyro signal before boost calculation. This introduces a brief delay, which is intentional — the boost ramps up toward the _end_ of a flip rather than immediately, so it doesn't dampen the quad's initial responsiveness to your input.
+К сигналу гироскопа перед расчётом усиления применяется фильтр низких частот 10 Гц. Он вносит небольшую задержку, и это сделано намеренно: усиление нарастает к _концу_ переворота, а не сразу, поэтому оно не приглушает начальную отзывчивость квада на ваш ввод.
 
-When **D Max** is set to 0, Dynamic D is effectively disabled and D stays constant at the base **D** value.
+Если **D Max** задан равным 0, Dynamic D фактически отключён, и D остаётся постоянным на базовом значении **D**.
 
-## Tuning in the Configurator
+## Настройка в конфигураторе {#tuning-in-the-configurator}
 
-Dynamic D settings are on the **PID Tuning** tab. The PID sliders show **Damping (D Gains)** (base) and **Dynamic Damping (D Max)** (peak) for each axis. In the **PID Controller Settings** section, **D Max Gain** and **D Max Advance** control the boost response.
+Настройки Dynamic D находятся на вкладке **PID Tuning**. Слайдеры ПИД показывают **Damping (D Gains)** (базовое значение) и **Dynamic Damping (D Max)** (пиковое) для каждой оси. В разделе **PID Controller Settings** параметры **D Max Gain** и **D Max Advance** управляют реакцией усиления.
 
-### Step-by-step approach
+### Пошаговый подход {#step-by-step-approach}
 
-1. **Disable Dynamic D first.** Set **D Max** for roll and pitch to 0 in the PID table. Fly and find your optimal **D** with constant damping — this is your baseline.
+1. **Сначала отключите Dynamic D.** Задайте **D Max** для крена и тангажа равным 0 в таблице ПИД. Полетайте и найдите оптимальное **D** при постоянном демпфировании — это ваша базовая линия.
 
-2. **Re-enable and set D Max.** Once you have a good base D, set **D Max** to 20–30% above **D** as a starting point (e.g. D = 30 → D Max = 38–40).
+2. **Снова включите и задайте D Max.** Когда базовое D найдено, для начала задайте **D Max** на 20–30 % выше **D** (например, D = 30 → D Max = 38–40).
 
-3. **Adjust D Max Gain.** Default (37) is conservative and safe for most builds. Raise toward 45 on very clean freestyle builds; lower toward 20–25 for racing or noisier setups.
+3. **Подстройте D Max Gain.** Значение по умолчанию (37) консервативно и безопасно для большинства сборок. Повышайте к 45 на очень чистых фристайл-сборках; снижайте к 20–25 для гонок или более шумных конфигураций.
 
-4. **Check D Max Advance.** Default (20) is intentionally low — enough to take the edge off overshoot on hard moves without adding noticeable delay. Set to 0 for racing. Higher values (up to 60–80) cause D to rise earlier but introduce more delay; only explore this if gyro-triggered boost alone doesn't control overshoot on very responsive builds.
+4. **Проверьте D Max Advance.** Значение по умолчанию (20) намеренно низкое: его достаточно, чтобы немного снять перерегулирование при резких движениях, не добавляя заметной задержки. Для гонок задайте 0. Более высокие значения (до 60–80) заставляют D расти раньше, но добавляют больше задержки; пробуйте это только если усиления от гироскопа недостаточно для контроля перерегулирования на очень отзывчивых сборках.
 
-5. **Verify with logs or motor temperature.** After any change, do a short hover and check motor temperature. If motors are significantly hotter, reduce **D Max Gain** or lower **D Max**.
+5. **Проверяйте по логам или температуре моторов.** После любого изменения сделайте короткое висение и проверьте температуру моторов. Если моторы заметно греются, уменьшите **D Max Gain** или снизьте **D Max**.
 
-## When to Use Dynamic D
+## Когда использовать Dynamic D {#when-to-use-dynamic-d}
 
-**Freestyle / cinematic** — Great for propwash control. Set **D** to your comfortable cruising value and **D Max** 20–40% higher to absorb propwash. **D Max Gain** of 35–45 works well on clean builds.
+**Фристайл / кинематографичный полёт** — отлично подходит для контроля propwash. Задайте **D** на комфортном крейсерском значении, а **D Max** — на 20–40 % выше, чтобы гасить propwash. **D Max Gain** 35–45 хорошо работает на чистых сборках.
 
-**Racing** — Responsiveness matters more than propwash control. Keep **D Max Gain** at or below the default (37) so **D** stays near the base value during normal flying and only peaks on hard moves. Some racers disable Dynamic D entirely for predictable, constant D.
+**Гонки** — отзывчивость важнее контроля propwash. Держите **D Max Gain** на уровне по умолчанию (37) или ниже, чтобы **D** оставался около базового значения в обычном полёте и поднимался только на резких движениях. Некоторые гонщики полностью отключают Dynamic D ради предсказуемого постоянного D.
 
-**Hot motors / noisy build** — Set **D** lower than you otherwise would (reducing noise and heat in cruise), then set **D Max** higher proportionally to recover damping during fast moves where it's most needed.
+**Горячие моторы / шумная сборка** — задайте **D** ниже, чем задали бы иначе (уменьшив шум и нагрев в крейсере), а затем пропорционально поднимите **D Max**, чтобы вернуть демпфирование при быстрых движениях, где оно нужнее всего.
 
-## When Not to Use Dynamic D
+## Когда не использовать Dynamic D {#when-not-to-use-dynamic-d}
 
-If your build is noisy (bent props, loose hardware, dirty motors), a high **D Max Gain** will cause D to spike whenever there is vibration, pushing toward **D Max** continuously. Either lower **D Max Gain** significantly or disable **Dynamic D** until the build is cleaned up.
+Если сборка шумная (погнутые пропеллеры, незатянутое крепление, грязные моторы), высокий **D Max Gain** будет вызывать скачки D при любой вибрации, постоянно подталкивая его к **D Max**. Либо существенно снизьте **D Max Gain**, либо отключите **Dynamic D**, пока сборка не приведена в порядок.
 
-## CLI Reference (2025.12)
+## Справочник по CLI (2025.12) {#cli-reference-202512}
 
-| Variable        | Default | Range | Configurator label | Description                                                                                              |
-| --------------- | ------- | ----- | ------------------ | -------------------------------------------------------------------------------------------------------- |
-| `d_roll`        | 30      | 0–250 | D (roll)           | Base D on roll — active in smooth flight                                                                 |
-| `d_pitch`       | 34      | 0–250 | D (pitch)          | Base D on pitch                                                                                          |
-| `d_yaw`         | 0       | 0–250 | D (yaw)            | Base D on yaw                                                                                            |
-| `d_max_roll`    | 40      | 0–250 | D Max (roll)       | Peak D on roll — reached during fast moves and propwash                                                  |
-| `d_max_pitch`   | 46      | 0–250 | D Max (pitch)      | Peak D on pitch                                                                                          |
-| `d_max_yaw`     | 0       | 0–250 | D Max (yaw)        | Peak D on yaw                                                                                            |
-| `d_max_gain`    | 37      | 0–100 | D Max Gain         | Boost sensitivity — higher values push D toward D Max more quickly and aggressively                      |
-| `d_max_advance` | 20      | 0–200 | D Max Advance      | Setpoint contribution to the boost trigger — higher values cause D to rise earlier when sticks are moved |
+| Переменная      | По умолчанию | Диапазон | Подпись в конфигураторе | Описание                                                                                         |
+| --------------- | ------------ | -------- | ----------------------- | ------------------------------------------------------------------------------------------------ |
+| `d_roll`        | 30           | 0–250    | D (roll)                | Базовое D по крену — активно в плавном полёте                                                    |
+| `d_pitch`       | 34           | 0–250    | D (pitch)               | Базовое D по тангажу                                                                             |
+| `d_yaw`         | 0            | 0–250    | D (yaw)                 | Базовое D по рысканию                                                                            |
+| `d_max_roll`    | 40           | 0–250    | D Max (roll)            | Пиковое D по крену — достигается при быстрых движениях и в propwash                              |
+| `d_max_pitch`   | 46           | 0–250    | D Max (pitch)           | Пиковое D по тангажу                                                                             |
+| `d_max_yaw`     | 0            | 0–250    | D Max (yaw)             | Пиковое D по рысканию                                                                            |
+| `d_max_gain`    | 37           | 0–100    | D Max Gain              | Чувствительность усиления — большие значения быстрее и агрессивнее подталкивают D к D Max        |
+| `d_max_advance` | 20           | 0–200    | D Max Advance           | Вклад уставки в запуск усиления — большие значения заставляют D расти раньше при движении стиков |
 
-These are profile-specific settings.
+Это настройки, зависящие от профиля.
 
-## Debug Logging
+## Отладка в логе {#debug-logging}
 
-To inspect Dynamic D in Blackbox:
+Чтобы посмотреть Dynamic D в чёрном ящике:
 
 ```text
 set debug_mode = D_MAX
 ```
 
-| Channel | Content                                                                                                                                 |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [0]     | Gyro factor — contribution of gyro to boost (%, relative to **D Max Gain**)                                                             |
-| [1]     | Setpoint factor — contribution of sticks to boost (%, relative to **D Max Advance**). The larger of [0] and [1] determines boost level. |
-| [2]     | Actual active D gain on roll (instantaneous)                                                                                            |
-| [3]     | Actual active D gain on pitch (instantaneous)                                                                                           |
+| Канал | Содержимое                                                                                                                      |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [0]   | Фактор гироскопа — вклад гироскопа в усиление (%, относительно **D Max Gain**)                                                  |
+| [1]   | Фактор уставки — вклад стиков в усиление (%, относительно **D Max Advance**). Большее из [0] и [1] определяет уровень усиления. |
+| [2]   | Фактическое активное усиление D по крену (мгновенное)                                                                           |
+| [3]   | Фактическое активное усиление D по тангажу (мгновенное)                                                                         |
 
-A well-tuned Dynamic D setup shows [2] and [3] sitting near **D** in smooth flight, rising to near **D Max** during hard flips and propwash, and returning quickly.
+Хорошо настроенный Dynamic D показывает [2] и [3] около **D** в плавном полёте, рост почти до **D Max** при резких переворотах и в propwash и быстрый возврат.
 
-## Version History
+## История версий {#version-history}
 
-The variable naming has changed significantly across firmware versions. If you are migrating from an older tune, note the following:
+Названия переменных заметно менялись между версиями прошивки. Если вы переходите со старой настройки, обратите внимание на следующее:
 
-| Firmware        | Configurator "D" label | Configurator "D Max" label | CLI base D variable | CLI peak D variable |
-| --------------- | ---------------------- | -------------------------- | ------------------- | ------------------- |
-| 4.2 and earlier | D (constant)           | —                          | `d_roll`            | —                   |
-| 4.3–4.5         | D (base)               | D Max (peak)               | `d_min_roll`        | `d_roll`            |
-| 2025.12+        | D (base)               | D Max (peak)               | `d_roll`            | `d_max_roll`        |
+| Прошивка     | Подпись «D» в конфигураторе | Подпись «D Max» в конфигураторе | Переменная базового D в CLI | Переменная пикового D в CLI |
+| ------------ | --------------------------- | ------------------------------- | --------------------------- | --------------------------- |
+| 4.2 и раньше | D (постоянное)              | —                               | `d_roll`                    | —                           |
+| 4.3–4.5      | D (базовое)                 | D Max (пиковое)                 | `d_min_roll`                | `d_roll`                    |
+| 2025.12+     | D (базовое)                 | D Max (пиковое)                 | `d_roll`                    | `d_max_roll`                |
 
-The Configurator's labels ("D" for base, "D Max" for peak) were consistent from 4.3 onward. However, the underlying CLI variable names were swapped relative to the labels until 2025.12, when the firmware was updated to align with the Configurator's mental model.
+Подписи конфигуратора («D» для базового, «D Max» для пикового) были неизменны начиная с 4.3. Однако базовые названия переменных CLI были перепутаны относительно подписей вплоть до 2025.12, когда прошивку обновили, чтобы она соответствовала логике конфигуратора.
 
-**Migrating a 4.5 tune to 2025.12:**
+**Перенос настройки с 4.5 на 2025.12:**
 
-- Your old `d_roll` value (which was peak D) becomes `d_max_roll`
-- Your old `d_min_roll` value (which was base D) becomes `d_roll`
+- Ваше старое значение `d_roll` (которое было пиковым D) становится `d_max_roll`
+- Ваше старое значение `d_min_roll` (которое было базовым D) становится `d_roll`
 - `d_min_boost_gain` → `d_max_gain`
 - `d_min_advance` → `d_max_advance`

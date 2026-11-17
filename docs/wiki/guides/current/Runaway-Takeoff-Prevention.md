@@ -1,114 +1,114 @@
-# Runaway Takeoff Prevention
+# Защита от улёта при взлёте {#runaway-takeoff-prevention}
 
-## Description
+## Описание {#description}
 
-Runaway Takeoff Prevention is a safety feature designed to detect and auto-disarm if an unsafe response is detected by the PID controller on the first takeoff after power-up. Sometimes referred to as a "Tasmanian Devil", some configuration or hardware issues can cause a violent and dangerous out-of-control spin immediately after arming or as the throttle is raised for takeoff. Some common causes are:
+Защита от улёта при взлёте — функция безопасности, которая обнаруживает и автоматически дизармит аппарат, если ПИД-регулятор при первом взлёте после включения питания видит опасную реакцию. Иногда это называют «Tasmanian Devil»: некоторые проблемы конфигурации или оборудования могут вызвать яростное и опасное неуправляемое вращение сразу после армирования или при поднятии газа для взлёта. Частые причины:
 
-- Props on incorrectly
-- Motor order wrong
-- Motors spinning the wrong direction
-- Flight controller (gyro) orientation incorrect
+- Пропеллеры установлены неправильно
+- Неверный порядок моторов
+- Моторы вращаются не в ту сторону
+- Неверная ориентация полётного контроллера (гироскопа)
 
-This feature is designed to only intervene and auto-disarm during a runaway event on first takeoff after powering up, and should have no impact on normal flight.
+Функция рассчитана на вмешательство и авто-дизарм только при событии улёта во время первого взлёта после включения питания и не должна влиять на обычный полёт.
 
-## WARNING
+## ВНИМАНИЕ {#warning}
 
-**While this feature is designed to prevent most types of runaway takeoff events, it cannot be guaranteed that all such occurrences will be prevented. The wide range of hardware and variable circumstances mean that there may be cases where this feature may be unable to provide additional protection. As always it is the pilot's responsibility to ensure their aircraft is configured properly and safe to fly.**
+**Хотя функция рассчитана на предотвращение большинства типов улёта при взлёте, нельзя гарантировать, что все такие случаи будут предотвращены. Из-за огромного разнообразия оборудования и обстоятельств возможны случаи, когда эта функция не сможет дать дополнительную защиту. Как всегда, пилот отвечает за то, чтобы его аппарат был настроен правильно и безопасен для полёта.**
 
-## Operation
+## Работа {#operation}
 
-The Runaway Takeoff Prevention feature is enabled by default beginning with Betaflight 3.3. There are two phases of operation:
+Защита от улёта при взлёте включена по умолчанию начиная с Betaflight 3.3. В её работе две фазы:
 
-**Takeoff:**
+**Взлёт:**
 
-After the first arm after powering up, the feature looks for excessive PID responses that indicate the craft is not responding properly and escalating towards an out-of-control runaway event. If detected the flight controller will automatically disarm. A [beep pattern](Arming-Sequence-And-Safety#beeper) - one long, one short - will indicate that a runaway takeoff event occurred and "RUNAWAY" will be displayed as the arming disabled reason in both the OSD and CLI.
+После первого армирования после включения питания функция ищет чрезмерные реакции ПИД, указывающие на то, что аппарат отвечает неправильно и приближается к неуправляемому улёту. При обнаружении полётный контроллер автоматически дизармится. [Звуковой сигнал](Arming-Sequence-And-Safety#beeper) — один длинный, один короткий — сообщит, что произошло событие улёта при взлёте, а в OSD и CLI в качестве причины блокировки армирования будет показано «RUNAWAY».
 
-**Successful Flight:**
+**Успешный полёт:**
 
-Once the craft successfully takes off and is in controlled flight the feature will deactivate for the remainder of the battery. After that finial successful take-off, the pilot can arm and disarm at any time without re-activating the feature.
+Как только аппарат успешно взлетел и находится в управляемом полёте, функция отключается до конца заряда аккумулятора. После этого финального успешного взлёта пилот может армироваться и дизармиться в любое время без повторной активации функции.
 
-The detection of successful flight involves looking at throttle level and control stick activity along with the craft responding correctly to the PID controller over a period of time. By deactivating the feature after successful flight is detected we prevent subsequent inadvertent disarming caused by crashes or gate/branch clips.
+Обнаружение успешного полёта учитывает уровень газа и активность стиков, а также правильную реакцию аппарата на ПИД-регулятор в течение некоторого времени. Отключая функцию после обнаружения успешного полёта, мы предотвращаем последующий случайный дизарм из-за крашей или задевания ворот/веток.
 
-This short video is an example of the feature activating: https://youtu.be/FEczCjAWv_0
+Короткое видео с примером срабатывания функции: https://youtu.be/FEczCjAWv_0
 
-**Unsuccessful Flight:**
+**Неуспешный полёт:**
 
-If triggered, the pilot should disarm immediately. The feature will remain active until a successful flight clears the problem. Re-arming without solving the problem will likely re-trigger the protection. False triggering can, rarely, occur. It can be minimised by modifying the configuration parameters.
+При срабатывании пилот должен немедленно дизармиться. Функция останется активной, пока успешный полёт не устранит проблему. Повторное армирование без решения проблемы, скорее всего, снова вызовет защиту. Ложные срабатывания бывают, хотя и редко. Их можно свести к минимуму, изменив параметры конфигурации.
 
-## Configuration
+## Конфигурация {#configuration}
 
-In general there shouldn't be any need to adjust the configuration parameters. Default values were chosen based on testing and should give good results. However as is always the case, additional testing and feedback from the users may identify some further optimization to these settings. It's anticipated that once the Runaway Takeoff Prevention feature matures that some of the tunable values might be eliminated and replaced with optimized hard-coded values to simplify the configuration.
+В целом менять параметры конфигурации не требуется. Значения по умолчанию выбраны по результатам тестирования и должны давать хорошие результаты. Однако, как всегда, дополнительное тестирование и отзывы пользователей могут выявить дальнейшую оптимизацию этих настроек. Ожидается, что по мере развития защиты от улёта при взлёте некоторые настраиваемые значения могут быть убраны и заменены оптимизированными жёстко заданными значениями для упрощения конфигурации.
 
-The first group of parameters configure how the feature detects and activates during a runaway takeoff event:
+Первая группа параметров определяет, как функция обнаруживает и активируется при событии улёта при взлёте:
 
 `runaway_takeoff_prevention = ON`
 
-Set this to `OFF` to completely disable the feature. Note that there will be no protection against runaway takeoff events and the firmware will behave as it did before the feature was implemented. **WE DO NOT RECOMMEND DISABLING THE FEATURE.** Runaway events can be quite violent and personal injury or damage to property can occur for even seemingly minor setup issues like putting the props on incorrectly.
+Задайте `OFF`, чтобы полностью отключить функцию. Учтите, что защиты от улёта при взлёте не будет, и прошивка будет вести себя так же, как до появления функции. **МЫ НЕ РЕКОМЕНДУЕМ ОТКЛЮЧАТЬ ЭТУ ФУНКЦИЮ.** Улёты бывают довольно яростными, и даже при, казалось бы, мелких ошибках настройки, вроде неправильно установленных пропеллеров, возможны травмы или повреждение имущества.
 
-The remaining parameters affect the logic used to detect normal controlled flight and deactivate the feature for the remainder of the battery:
+Остальные параметры влияют на логику обнаружения нормального управляемого полёта и отключения функции до конца заряда аккумулятора:
 
-`runaway_takeoff_deactivate_throttle_percent = 25` (reduced to 20 in BF4.0)
+`runaway_takeoff_deactivate_throttle_percent = 25` (уменьшено до 20 в BF4.0)
 
-Determines the minimum throttle percentage threshold where successful flight can be considered. Valid values range from 0 to 100. Along with throttle level the logic also requires activity on the roll, pitch or yaw sticks (minimum 15% deflection) along with the PID controller successfully controlling the craft with the PID_sum staying under control. When these conditions are met the logic accumulates successful flight time. Generally you won't need to adjust this value as most quads require around 25% or more throttle to takeoff/hover. The exception may be if you have and extremely powerful or light craft that is capable of flying well below 25% throttle. In this case you may want to lower this value closer to your actual hover throttle percent. If this value is set too low it's possible that the logic will deactivate too quickly and may not trigger in a real runaway event. Setting it too high will result in the logic taking more flight time to deactivate as it only accumulates flight time when the throttle is above the setting.
+Определяет минимальный порог газа в процентах, при котором полёт может считаться успешным. Допустимые значения от 0 до 100. Помимо уровня газа, логика требует активности по стикам крена, тангажа или рыскания (отклонение не менее 15 %), а также успешного управления аппаратом ПИД-регулятором при PID_sum, остающемся под контролем. Когда эти условия выполнены, логика накапливает время успешного полёта. Обычно это значение менять не нужно, так как большинству квадов для взлёта и висения требуется около 25 % газа или больше. Исключением может быть очень мощный или лёгкий аппарат, способный хорошо летать ниже 25 % газа. В этом случае значение стоит приблизить к фактическому проценту газа для висения. Если задать его слишком низко, логика может отключиться слишком быстро и не сработать при реальном улёте. Слишком высокое значение приведёт к тому, что логике потребуется больше времени полёта для отключения, так как она накапливает время только когда газ выше настройки.
 
 `runaway_takeoff_deactivate_delay = 500`
 
-This is the amount of successful flight time in milliseconds that must be accumulated to deactivate the feature. Valid values range from 100 (0.1 seconds) to 1000 (1 second). The default value of 500 (0.5 seconds) seems to be very reliable and shouldn't need to be adjusted. The goal is to deactivate the logic after a "reasonable" but short period of time once we've determined the craft is flying normally. However we want it to deactivate before we might reach the first point where a crash or other event may occur (like at the first gate during a race). Raising this value will delay the deactivation and it's possible that a crash or gate/branch clip could cause an unintended disarm. Lowering this value too much could result in the logic deactivating too soon and not providing protection in a runaway event. It's important to note that the delay is the **accumulated** amount of flight time where the other criteria like throttle level, stick activity (minimum 15% deflection), etc. are met. Thus the "real" elapsed time before deactivation may be longer than 0.5 seconds if the throttle was dropping below the limit or if the R/P/Y sticks were centered. The actual behavior can be viewed by using blackbox logging - see the debugging section below.
+Это количество успешного времени полёта в миллисекундах, которое нужно накопить для отключения функции. Допустимые значения от 100 (0,1 секунды) до 1000 (1 секунда). Значение по умолчанию 500 (0,5 секунды), похоже, очень надёжно, и менять его не нужно. Цель — отключить логику через «разумный», но короткий промежуток времени после того, как мы определили, что аппарат летит нормально. При этом нужно отключить её до того, как мы достигнем первой точки, где возможен краш или другое событие (например, первых ворот на гонке). Повышение значения задержит отключение, и краш или задевание ворот/ветки может вызвать непреднамеренный дизарм. Слишком сильное снижение может привести к тому, что логика отключится слишком рано и не защитит при улёте. Важно понимать, что задержка — это **накопленное** время полёта, в котором выполнены остальные критерии: уровень газа, активность стиков (отклонение не менее 15 %) и т. д. Поэтому «реальное» прошедшее время до отключения может быть больше 0,5 секунды, если газ опускался ниже предела или стики R/P/Y были в центре. Фактическое поведение можно посмотреть с помощью логирования чёрного ящика — см. раздел отладки ниже.
 
-## Debugging
+## Отладка {#debugging}
 
-Additional data may be captured in a blackbox log that will give insight into the operation of the Runaway Takeoff Prevention feature. Enable capturing this additional data by:
+Дополнительные данные можно записать в лог чёрного ящика, чтобы понять работу защиты от улёта при взлёте. Включите запись этих данных так:
 
 `set debug_mode = RUNAWAY_TAKEOFF`
 
-This will enable additional debug values in the log that can be used to observer the operation of the feature.
+Так в логе появятся дополнительные значения отладки, по которым можно наблюдать работу функции.
 
-**debug[0]** - boolean value (0/1)
+**debug[0]** — логическое значение (0/1)
 
-This value indicates whether the feature is active (1) and in detection mode. Once successful flight deactivates the feature the value will be (0).
+Показывает, активна ли функция (1) и находится ли она в режиме обнаружения. После отключения функции успешным полётом значение станет (0).
 
-**debug[1]** - boolean value (0/1)
+**debug[1]** — логическое значение (0/1)
 
-Indicates whether the PID_sum value for some axis has exceeded the `runaway_takeoff_threshold` and we are in a countdown for `runaway_takeoff_activate_delay` milliseconds. The logic is preparing to auto-disarm assuming the PID_sum value continues to exceed the threshold.
+Показывает, превысил ли PID_sum какой-либо оси значение `runaway_takeoff_threshold` и идёт ли отсчёт `runaway_takeoff_activate_delay` миллисекунд. Логика готовится к авто-дизарму, предполагая, что PID_sum продолжит превышать порог.
 
-**debug[2]** - boolean value (0/1)
+**debug[2]** — логическое значение (0/1)
 
-Indicates that the criteria for deactivation (throttle level, stick activity and PID response) has been met and we are accumulating in-flight time.
+Показывает, что критерии отключения (уровень газа, активность стиков и реакция ПИД) выполнены и идёт накопление времени полёта.
 
-**debug[3]** - number
+**debug[3]** — число
 
-Indicates the in-flight milliseconds accumulated so far. Once this reaches `runaway_takeoff_deactivate_delay` the feature will be disabled. Any time debug[2] = 1 then debug[3] will be accumulating time.
+Показывает накопленные на данный момент миллисекунды полёта. Когда значение достигнет `runaway_takeoff_deactivate_delay`, функция отключится. Всё время, пока debug[2] = 1, debug[3] будет накапливать время.
 
-As the Runaway Takeoff Prevention feature matures based on feedback from the user community the debugging features may become unnecessary and removed to save space some time in the future.
+По мере развития защиты от улёта при взлёте на основе отзывов сообщества отладочные функции могут со временем стать ненужными и быть удалены для экономии места.
 
-## Known Issues
+## Известные проблемы {#known-issues}
 
-- Crashing severely immediately on takeoff may cause an auto-disarm. Not really an issue and probably a good thing. Simply don't crash on takeoff. :)
-- Severe bouncing/bumping the ground on takeoff may cause a disarm. This is not actually very likely to occur as it takes a really big hit to trigger the disarm with the default configuration.
-- Arming with no props and moving the R/P/Y sticks significantly may trigger a disarm. This is normal and is caused because the PID controller is trying to control the craft and it's not responding properly (because there are no props!). As a result the PID_sum values will grow as the PID controller begins to push harder and harder to make something happen. This can end up looking like a runaway PID_sum event. The feature has provisions in place to allow limited bench testing without disarming. Heavy yaw movements could still trigger a disarm but generally "wiggling" the sticks to see the motor responses won't be a problem. Testing **while connected to the configurator** will temporarily disable runaway takeoff prevention and allow unlimited bench testing without props.
-- "Hand flying" with the props off could trigger a disarm. **NEVER TRY TO HOLD AN ARMED CRAFT IN YOUR HANDS WHILE THE PROPS ARE ON!!** If the props are off and you move the craft around while the motors are spinning the PID controller will oppose the motion but because there are no props the PID_sum value will grow possibly triggering a disarm. On the other hand, holding the craft still while moving the sticks to feel the motor response will not trigger a disarm.
+- Сильный краш сразу при взлёте может вызвать авто-дизарм. Это не настоящая проблема и, вероятно, даже хорошо. Просто не крашьтесь при взлёте. :)
+- Сильные удары или подпрыгивания о землю при взлёте могут вызвать дизарм. В действительности это не очень вероятно, так как для срабатывания дизарма с конфигурацией по умолчанию нужен действительно сильный удар.
+- Армирование без пропеллеров и значительное движение стиками R/P/Y может вызвать дизарм. Это нормально и происходит потому, что ПИД-регулятор пытается управлять аппаратом, а тот не отвечает правильно (потому что пропеллеров нет!). В результате PID_sum растёт, так как ПИД-регулятор начинает давить всё сильнее и сильнее, чтобы что-то произошло. Это может выглядеть как событие улёта по PID_sum. В функции предусмотрены меры, позволяющие ограниченное тестирование на стенде без дизарма. Сильные движения по рысканию всё ещё могут вызвать дизарм, но обычно «покачивание» стиками, чтобы увидеть реакцию моторов, проблемой не будет. Тестирование **при подключении к конфигуратору** временно отключает защиту от улёта при взлёте и позволяет неограниченное тестирование на стенде без пропеллеров.
+- «Полёт в руках» без пропеллеров может вызвать дизарм. **НИКОГДА НЕ ПЫТАЙТЕСЬ ДЕРЖАТЬ АРМИРОВАННЫЙ АППАРАТ В РУКАХ С УСТАНОВЛЕННЫМИ ПРОПЕЛЛЕРАМИ!!** Если пропеллеры сняты и вы двигаете аппарат, пока моторы крутятся, ПИД-регулятор будет противодействовать движению, но из-за отсутствия пропеллеров PID_sum вырастет и может вызвать дизарм. С другой стороны, удержание аппарата неподвижным при движении стиков, чтобы почувствовать реакцию моторов, дизарм не вызовет.
 
-## Version History
+## История версий {#version-history}
 
 **Betaflight 4.0**
 
-- Changed `runaway_takeoff_deactivate_throttle_percent` default to 20.
+- Значение `runaway_takeoff_deactivate_throttle_percent` по умолчанию изменено на 20.
 
 **Betaflight 3.3**
 
-- Simplified configuration by removing unnecessary tuning parameters `runaway_takeoff_threshold` and `runaway_takeoff_activate_delay`. The previous default values were found to be appropriate and unnecessary to tune.
-- Enhance logic to accelerate deactivation under higher throttle conditions.
+- Конфигурация упрощена удалением ненужных параметров настройки `runaway_takeoff_threshold` и `runaway_takeoff_activate_delay`. Прежние значения по умолчанию оказались подходящими и не требующими настройки.
+- Логика доработана, чтобы ускорить отключение при более высоком газе.
 
 **Betaflight 3.3RC3**
 
-- Added gyro rate checking to activation detection to improve bench testing
+- Добавлена проверка угловой скорости гироскопа при обнаружении активации, чтобы улучшить тестирование на стенде
 
 **Betaflight 3.3RC2**
 
-- Reactivate the feature after the pilot uses crash-flip to recover from a crash. Provides protection for the next arming and takeoff in case of broken props or other problems that might cause a runaway.
-- Disable the feature temporarily while crash-flip is active to prevent triggering while the pilot is attempting to flip over.
-- In coordination with the Betaflight App 10.2.0 or later, temporarily disable the feature when arming while connected to the configurator. This allows unrestricted bench testing without risk of triggering a disarm. Prevents any need to manually disable the feature which may result in forgetting to re-enable before flying.
+- Функция снова активируется после того, как пилот использует crash-flip для восстановления после краша. Это даёт защиту при следующем армировании и взлёте на случай сломанных пропеллеров или других проблем, которые могут вызвать улёт.
+- Функция временно отключается, пока активен crash-flip, чтобы не сработать, когда пилот пытается перевернуть аппарат.
+- В связке с Betaflight App 10.2.0 или новее функция временно отключается при армировании с подключённым конфигуратором. Это позволяет неограниченно тестировать на стенде без риска вызвать дизарм. Так не нужно вручную отключать функцию, из-за чего можно забыть включить её обратно перед полётом.
 
 **Betaflight 3.3RC1**
 
-- Initial release
+- Первый выпуск

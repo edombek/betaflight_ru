@@ -1,113 +1,113 @@
-# Multicopter Spazzing Out?
+# Мультикоптер «сходит с ума»? {#multicopter-spazzing-out}
 
-**Since I've run into this issue so often on various facebook threads and /r/multicopter posts, I decided it would be worthwhile to compile a (written) checklist for to diagnose your quad**
+**Поскольку я очень часто сталкиваюсь с этой проблемой в разных ветках Facebook и постах /r/multicopter, я решил, что стоит собрать (письменный) чек-лист для диагностики вашего квада**
 
-**This is prior to Anti-taz (Runaway takeoff prevention) being implemented**
+**Это ещё до появления Anti-taz (защиты от улёта при взлёте)**
 
-When you attempt to arm your multirotor, does it?....
+Когда вы пытаетесь армировать мультикоптер, он что делает?....
 
-- Spin around
-- Flip itself around
-- Attack you and your family
-- Behave in an unexpected manner
+- Крутится вокруг
+- Переворачивается
+- Атакует вас и вашу семью
+- Ведёт себя неожиданным образом
 
-Then this guide might be for you.
+Тогда это руководство, возможно, для вас.
 
 ---
 
-## 4 main items to check
+## 4 основных пункта для проверки {#4-main-items-to-check}
 
-### Flight Controller Orientation
+### Ориентация полётного контроллера {#flight-controller-orientation}
 
-1. **Remove your props!**
-2. Plug your multirotor into your computer
-3. Navigate to the Betaflight App
-4. In the _Setup_ tab, you should see a 3D model of a quadcopter
-5. Move your model around in your hand, verifying that each movement correctly corresponds to whats shown on the screen (with the arrow aligning with what is supposed to be the front of your quad)
-6. If this is **NOT** correct:
-   - Navigate to the _Configuration_ tab
-   - Depending on which way the board was misaligned, offset the angle under "Board and Sensor Alignment"
-   - Normally this means, "Yaw Degrees" gets set to "-90" or "90", or whatever angle your board is offset by
-   - Save and reboot, verify direction in _Setup_ and repeat as needed
+1. **Снимите пропеллеры!**
+2. Подключите мультикоптер к компьютеру
+3. Откройте Betaflight App
+4. На вкладке _Setup_ вы должны увидеть 3D-модель квадрокоптера
+5. Повертите модель в руке, проверяя, что каждое движение правильно соответствует тому, что показано на экране (стрелка должна совпадать с тем, что считается передом квада)
+6. Если это **НЕ** так:
+   - Перейдите на вкладку _Configuration_
+   - В зависимости от того, как была смещена плата, скорректируйте угол в разделе «Board and Sensor Alignment»
+   - Обычно это значит, что «Yaw Degrees» задаётся как «-90» или «90», либо другой угол, на который смещена плата
+   - Сохраните и перезагрузитесь, проверьте направление на вкладке _Setup_ и повторите при необходимости
 
-**Notes:**
+**Примечания:**
 
-- Board alignment should be indicated by an silkscreen arrow, but always use BF for reference.
-- There is no need to plug in the battery for this check, and if you do, make sure to remove props
+- Ориентация платы должна быть обозначена шёлкографической стрелкой, но всегда сверяйтесь с BF.
+- Для этой проверки не нужно подключать аккумулятор, а если подключаете, обязательно снимите пропеллеры
 
-### Prop Direction
+### Направление пропеллеров {#prop-direction}
 
-1. According to the motor direction reference image at the bottom, look at each individual prop
-2. If you spin the appropriate motor in the correct direction, the higher (leading edge) of the prop should be forwards in the direction of travel.
-3. Opposing motor corners in a quad must have the same direction propeller.
-4. If this is **NOT** correct:
-   - Change the props to be appropriate, verify once again before powering.
+1. По справочному изображению направления моторов внизу посмотрите на каждый пропеллер
+2. Если крутить нужный мотор в правильном направлении, высокая (передняя) кромка пропеллера должна смотреть вперёд по направлению движения.
+3. Противоположные углы квада должны иметь пропеллеры одинакового направления.
+4. Если это **НЕ** так:
+   - Замените пропеллеры на подходящие, ещё раз проверьте перед подачей питания.
 
-**Notes:**
+**Примечания:**
 
-- NEVER ATTEMPT TO CHECK PROP DIRECTION WHILE PLUGGED IN
-- In normal configuration, this means the front two motors should spin inside towards the front and vice versa
-- Once again, running reversed props, everything should spin in the opposite direction (Towards the sides)
+- НИКОГДА НЕ ПРОВЕРЯЙТЕ НАПРАВЛЕНИЕ ПРОПЕЛЛЕРОВ ПРИ ПОДКЛЮЧЁННОМ ПИТАНИИ
+- В обычной конфигурации это значит, что два передних мотора должны вращаться внутрь к переду, и наоборот
+- Опять же, при использовании реверсивных пропеллеров всё должно вращаться в противоположную сторону (к бортам)
 
 ---
 
 :::danger
 
-**You must remove propellers before following any of the instructions below!**
+**Перед выполнением любой из приведённых ниже инструкций вы должны снять пропеллеры!**
 
 :::
 
-### Motor Direction
+### Направление моторов {#motor-direction}
 
-1. **Remove your props!**
-1. Plug your multirotor into your computer
-1. Navigate to the Betaflight App
-1. Plug in your LiPo (PROPS OFF)
-1. Navigate to the _Motors_ tab
-1. Click the checkbox verifying that you've taken off your props
-1. Slowly raise the master slider until all 4 motors are just barely spinning smoothly
-1. Take your finger and make sure that they follow the direction indicated by the reference image at the bottom
-1. If this is **NOT** correct:
-   - Make note of the corresponding motor numbers that are spinning the wrong way
-   - _Option 1_:
-     - Disconnect from betaflight and open the BLHeli configurator (Must have supported ESCs)
-     - Click "Read Setup"
-     - For "Motor Direction" select "Reversed" for the motor numbers that need it
-     - Click "Write Setup"
-   - _Option 2_:
-     - Reverse any 2 of the 3 motor wires on your ESC by resoldering them
+1. **Снимите пропеллеры!**
+1. Подключите мультикоптер к компьютеру
+1. Откройте Betaflight App
+1. Подключите LiPo (ПРОПЕЛЛЕРЫ СНЯТЫ)
+1. Перейдите на вкладку _Motors_
+1. Поставьте флажок, подтверждающий, что пропеллеры сняты
+1. Медленно поднимайте общий слайдер, пока все 4 мотора не начнут едва заметно и ровно вращаться
+1. Пальцем убедитесь, что они вращаются в направлении, указанном на справочном изображении внизу
+1. Если это **НЕ** так:
+   - Запишите номера моторов, которые вращаются не в ту сторону
+   - _Вариант 1_:
+     - Отключитесь от Betaflight и откройте конфигуратор BLHeli (нужны поддерживаемые ESC)
+     - Нажмите «Read Setup»
+     - Для «Motor Direction» выберите «Reversed» для нужных моторов
+     - Нажмите «Write Setup»
+   - _Вариант 2_:
+     - Перепаяйте любые 2 из 3 проводов мотора на ESC, чтобы изменить направление
 
-**Notes:**
+**Примечания:**
 
-- If you are running reversed props, everything should spin in the opposite direction and you must have turned it on in the configuration tab)
+- Если вы используете реверсивные пропеллеры, всё должно вращаться в противоположную сторону, и это нужно включить на вкладке configuration)
 
-### Motor Order
+### Порядок моторов {#motor-order}
 
-1. **Remove your props**
-2. Plug your multirotor into your computer
-3. Navigate to the Betaflight App
-4. Plug in your LiPo (PROPS OFF)
-5. Navigate to the _Motors_ tab
-6. Click the checkbox verifying that you've taken off your props
-7. Raise each slider one by one
-8. The number on the slider should be the same as the motor that it is spinning, according to the reference image below (or the image in the configurator)
-9. If this is **NOT** correct
-   - Grab a piece of paper and make a chart for any that differ
-   - || Slider that's being moved ||VS|| The motor number that actually spins ||
-   - Open CLI
-     - Type `resource`
-     - Scroll up find the list that looks like `resource MOTOR 1 ___`
-     - type `resource MOTOR "The motor number that actually spins" "the letter-number combo next to the original slider #"`
-     - For example, if I moved slider 1 and motor 2 spun up, then when I typed resource, I saw:
+1. **Снимите пропеллеры**
+2. Подключите мультикоптер к компьютеру
+3. Откройте Betaflight App
+4. Подключите LiPo (ПРОПЕЛЛЕРЫ СНЯТЫ)
+5. Перейдите на вкладку _Motors_
+6. Поставьте флажок, подтверждающий, что пропеллеры сняты
+7. Поднимайте слайдеры по одному
+8. Номер на слайдере должен совпадать с мотором, который раскручивается, согласно справочному изображению ниже (или изображению в конфигураторе)
+9. Если это **НЕ** так
+   - Возьмите лист бумаги и составьте таблицу для всех несовпадений
+   - || Слайдер, который двигают ||VS|| Номер мотора, который реально крутится ||
+   - Откройте CLI
+     - Введите `resource`
+     - Прокрутите вверх и найдите список вида `resource MOTOR 1 ___`
+     - введите `resource MOTOR "The motor number that actually spins" "the letter-number combo next to the original slider #"`
+     - Например, если я двинул слайдер 1, а раскрутился мотор 2, то, введя resource, я увидел:
      - `resource MOTOR 1 A03`
      - `resource MOTOR 2 B00`
-     - I'd type `resource MOTOR 2 A03` and hit enter
-     - Continue this until all motors are remaped, than type `save` to save the configuration
+     - Я бы ввёл `resource MOTOR 2 A03` и нажал Enter
+     - Продолжайте, пока все моторы не будут переназначены, затем введите `save`, чтобы сохранить конфигурацию
 
-**Notes:**
+**Примечания:**
 
 - https://www.youtube.com/watch?v=z5aO-3_n-Hs
 
-_Reference Image (this is the Betaflight default):_
+_Справочное изображение (это конфигурация Betaflight по умолчанию):_
 
-![Motor Direction](/img/betaflight/quad_x.svg)
+![Направление моторов](/img/betaflight/quad_x.svg)

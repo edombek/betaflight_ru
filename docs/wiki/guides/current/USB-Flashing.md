@@ -1,28 +1,28 @@
-# USB Flashing
+# Прошивка через USB {#usb-flashing}
 
-Some newer boards with full USB support must be flashed in USB DFU mode. This is a straightforward process in Configurator versions 0.67 and newer. The standard flashing procedure should work successfully with the caveat of some platform specific problems as noted below. The "No reboot sequence" checkbox has no effect as the device will automatically be detected when already in bootloader mode (a DFU device will appear in the connect dropdown if this is the case). The Full chip erase checkbox operates as normal. The baudrate checkbox is ignored as it has no relevance to USB.
+Некоторые более новые платы с полной поддержкой USB нужно прошивать в режиме USB DFU. В конфигураторе версий 0.67 и новее это простой процесс. Стандартная процедура прошивки должна работать успешно, с оговоркой о некоторых проблемах, специфичных для платформы, о которых сказано ниже. Флажок «No reboot sequence» не действует, так как устройство будет автоматически обнаружено, если оно уже в режиме загрузчика (в этом случае устройство DFU появится в выпадающем списке подключения). Флажок Full chip erase работает как обычно. Флажок baudrate игнорируется, так как к USB он не относится.
 
-### Charging-Only Cables
+### Кабели только для зарядки {#charging-only-cables}
 
-If you see no signs of life on your host computer when you plug in your board, check your cable with your mobile phone or some other USB device - some charging cables have only the power pins connected. These will power up the board, so the leds light up, but the host computer will not react to the device at all. You need a proper USB cable to connect your board to the Betaflight App.
+Если при подключении платы на компьютере нет никаких признаков жизни, проверьте кабель на мобильном телефоне или другом USB-устройстве: у некоторых зарядных кабелей подключены только контакты питания. Они подадут питание на плату, поэтому светодиоды загорятся, но компьютер вообще не будет реагировать на устройство. Чтобы подключить плату к Betaflight App, нужен нормальный USB-кабель.
 
-### Entering DFU Mode
+### Вход в режим DFU {#entering-dfu-mode}
 
-To force your board into DFU mode, simply hold the boot button pressed when plugging in the USB cable. You can release the switch once the USB cable is connected. In case your USB device is then not recognized, e.g., Windows shows it as Unknown USB Device (Device Descriptor Failed), you might need to unsolder the data lines of UART1 as they can prevent the board from entering DFU mode correctly. See Joshua Bardwell's [Video](https://www.youtube.com/watch?v=Zj24aEOyTWs) for more info.
+Чтобы принудительно перевести плату в режим DFU, просто зажмите кнопку boot при подключении USB-кабеля. Кнопку можно отпустить, когда USB-кабель подключён. Если после этого USB-устройство не распознаётся — например, Windows показывает его как Unknown USB Device (Device Descriptor Failed), — возможно, придётся отпаять линии данных UART1, так как они могут мешать плате правильно войти в режим DFU. Подробнее см. [видео](https://www.youtube.com/watch?v=Zj24aEOyTWs) Джошуа Бардвелла.
 
-## Platform Specific: Linux
+## Особенности платформ: Linux {#platform-specific-linux}
 
-In order for the Betaflight App to be able to access serial ports, your account needs to be in the `dialout` group. You can add yourself to this group as below:
+Чтобы Betaflight App мог обращаться к последовательным портам, ваша учётная запись должна входить в группу `dialout`. Добавить себя в неё можно так:
 
 ```sh
 sudo usermod -a -G dialout $USER
 ```
 
-If your logs show `unable to open serial port` you might have skipped this step.
+Если в логах есть `unable to open serial port`, возможно, вы пропустили этот шаг.
 
-### Ubuntu
+### Ubuntu {#ubuntu}
 
-Linux requires udev rules to allow write access to USB devices for users. An example shell command to achieve this on Ubuntu is shown here:
+В Linux нужны правила udev, разрешающие пользователям запись в USB-устройства. Пример команды для Ubuntu:
 
 ```sh
 sudo tee /etc/udev/rules.d/45-stdfu-permissions.rules > /dev/null <<'EOF'
@@ -46,16 +46,16 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --action=add --subsystem-match=usb
 ```
 
-This assigns the device to the plugdev group(a standard group in Ubuntu). To check that your account is in the plugdev group type `groups` in the shell and ensure plugdev is listed. If not you can add yourself as shown (`$USER` automatically refers to your currently logged-in account, so nothing needs to be replaced):
+Так устройство назначается группе plugdev (стандартная группа в Ubuntu). Чтобы проверить, что ваша учётная запись входит в группу plugdev, введите в оболочке `groups` и убедитесь, что plugdev в списке. Если нет, добавьте себя, как показано ниже (`$USER` автоматически означает вашу текущую учётную запись, поэтому ничего заменять не нужно):
 
 ```sh
 sudo usermod -a -G plugdev $USER
 ```
 
-### Fedora
+### Fedora {#fedora}
 
-If you are using Fedora, you will not need to add your account to the plugdev group.
-Instead use the `uaccess` tag in your udev rule for dfu:
+Если вы используете Fedora, добавлять учётную запись в группу plugdev не нужно.
+Вместо этого используйте тег `uaccess` в правиле udev для dfu:
 
 ```sh
 sudo tee /etc/udev/rules.d/45-stdfu-permissions.rules > /dev/null <<'EOF'
@@ -79,34 +79,34 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --action=add --subsystem-match=usb
 ```
 
-### Connectivity Issues: Modem Manager
+### Проблемы с подключением: Modem Manager {#connectivity-issues-modem-manager}
 
-If you see your ttyUSB device disappear right after the board is connected, chances are that the ModemManager service (that handles network connectivity for you) thinks it is a GSM modem. If this happens, you can issue the following command to disable the service:
+Если устройство ttyUSB исчезает сразу после подключения платы, скорее всего, служба ModemManager (которая отвечает за сетевое подключение) считает его GSM-модемом. В этом случае можно отключить службу командой:
 
 ```sh
 sudo systemctl stop ModemManager.service
 ```
 
-If your system lacks the systemctl command, use any equivalent command that works on your system to disable services. You can likely add your device ID to a blacklist configuration file to stop ModemManager from touching the device, if you need it for cellural networking, but that is beyond the scope of betaflight documentation.
+Если в системе нет команды systemctl, используйте любую эквивалентную команду для отключения служб. Скорее всего, можно добавить ID устройства в конфигурационный файл чёрного списка, чтобы ModemManager не трогал устройство, если он нужен вам для сотовой связи, но это выходит за рамки документации Betaflight.
 
-If you see the ttyUSB device appear and immediately disappear from the list in the Betaflight App when you plug in your flight controller via USB, chances are that NetworkManager thinks your board is a GSM modem and hands it off to the ModemManager daemon as the flight controllers are not known to the blacklisted.
+Если при подключении полётного контроллера по USB устройство ttyUSB появляется и сразу исчезает из списка в Betaflight App, скорее всего, NetworkManager считает плату GSM-модемом и передаёт её демону ModemManager, так как полётные контроллеры не внесены в чёрный список.
 
-## Platform Specific: Windows
+## Особенности платформ: Windows {#platform-specific-windows}
 
-Chrome can have problems accessing USB devices on Windows. A driver should be automatically installed by Windows for the ST Device in DFU Mode but this doesn't always allow access for Chrome. The solution is to replace the ST driver with a libusb driver. The easiest way to do that is to download [Zadig](http://zadig.akeo.ie/).
-With the board connected and in bootloader mode (reset it by sending the character R via serial, or simply attempt to flash it with the correct serial port selected in Configurator):
+У Chrome могут быть проблемы с доступом к USB-устройствам в Windows. Windows должна автоматически установить драйвер для устройства ST в режиме DFU, но это не всегда даёт Chrome доступ. Решение — заменить драйвер ST драйвером libusb. Проще всего скачать [Zadig](http://zadig.akeo.ie/).
+Когда плата подключена и находится в режиме загрузчика (сбросьте её, отправив символ R по последовательному порту, или просто попробуйте прошить её с выбранным в конфигураторе правильным последовательным портом):
 
-- Open Zadig
-- Choose Options > List All Devices
-- Select `STM32 BOOTLOADER` in the device list
-- Choose `WinUSB (v6.x.x.x)` in the right hand box
-  ![Zadig Driver Procedure](assets/images/zadig-dfu.png)
-- Click Replace Driver
-- Restart Chrome (make sure it is completely closed, logout and login if unsure)
-- Now the DFU device should be seen by Configurator
+- Откройте Zadig
+- Выберите Options > List All Devices
+- Выберите `STM32 BOOTLOADER` в списке устройств
+- Выберите `WinUSB (v6.x.x.x)` в поле справа
+  ![Процедура с драйвером Zadig](assets/images/zadig-dfu.png)
+- Нажмите Replace Driver
+- Перезапустите Chrome (убедитесь, что он полностью закрыт; если не уверены — выйдите из системы и войдите снова)
+- Теперь конфигуратор должен видеть устройство DFU
 
-## See Also
+## См. также {#see-also}
 
-- [Firmware Installation](/docs/wiki/getting-started/firmware-installation) — standard firmware flashing procedure
-- [Broken USB Rescue](/docs/wiki/guides/current/Broken-USB-Rescue) — recovering a board that won't connect via USB
-- [DFU Hijacking](/docs/wiki/guides/current/DFU-Hijacking) — advanced DFU mode recovery techniques
+- [Установка прошивки](/docs/wiki/getting-started/firmware-installation) — стандартная процедура прошивки
+- [Спасение FC со сломанным USB](/docs/wiki/guides/current/Broken-USB-Rescue) — восстановление платы, которая не подключается по USB
+- [Перехват DFU](/docs/wiki/guides/current/DFU-Hijacking) — продвинутые методы восстановления режима DFU

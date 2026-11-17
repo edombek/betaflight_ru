@@ -1,91 +1,91 @@
-# Yaw Spin Recovery and Gyro Overflow Detect
+# Восстановление после вращения по рысканию и обнаружение переполнения гироскопа {#yaw-spin-recovery-and-gyro-overflow-detect}
 
-## Yaw Spin Recovery Notes
+## Заметки о восстановлении после вращения по рысканию {#yaw-spin-recovery-notes}
 
-This new feature, enabled by default in betaflight 3.4, reduces the severity and duration of un-commanded severe yaw spins.
+Эта новая функция, включённая по умолчанию в Betaflight 3.4, уменьшает серьёзность и длительность неуправляемых сильных вращений по рысканию.
 
-For example, if a quadcopter clips a gate, tree, branch or other object and causes a high rate yaw spin, it may go into a 'never-ending' uncontrollable spin. Typically it makes a distinctive warbling noise and climbs rapidly - the so-called Yaw Spin To The Moon (YSTTM) problem. 3.4 introduces two code features that should bring such spins under control more quickly and cleanly.
+Например, если квадрокоптер задел ворота, дерево, ветку или другой объект и вошёл в быстрое вращение по рысканию, он может уйти в «бесконечное» неуправляемое вращение. Обычно при этом слышен характерный дребезжащий звук, а аппарат быстро набирает высоту — так называемая проблема Yaw Spin To The Moon (YSTTM). В 3.4 появились две функции кода, которые должны быстрее и чище справляться с такими вращениями.
 
-Yaw Spin Recovery is intended primarily for FPV pilots, and works best with MPU gyros.
+Yaw Spin Recovery рассчитан в первую очередь на FPV-пилотов и лучше всего работает с гироскопами MPU.
 
-LOS acro pilots who use high yaw rates may prefer to disable this function.
+LOS-пилоты acro, использующие высокие рейты по рысканию, возможно, предпочтут отключить эту функцию.
 
-### Usage
+### Использование {#usage}
 
-yaw_spin_recovery can be enabled or disabled in the CLI:
+yaw_spin_recovery можно включить или выключить в CLI:
 
-`set yaw_spin_recovery = ON` or `set yaw_spin_recovery = OFF`
+`set yaw_spin_recovery = ON` или `set yaw_spin_recovery = OFF`
 
-The 'threshold' value is the spin rate, in degrees per second, at which the spin protection kicks in. The default threshold of 1950 was chosen to minimise false triggering. For FPV, a lower value, e.g. 100-200 above your maximum configured yaw rate, is recommended. For example, a quad with a maximum configured yaw rate of 700 degrees/sec:
+Значение «threshold» — это скорость вращения в градусах в секунду, при которой срабатывает защита от вращения. Порог по умолчанию 1950 выбран так, чтобы свести ложные срабатывания к минимуму. Для FPV рекомендуется меньшее значение — например, на 100–200 выше максимального настроенного рейта по рысканию. Например, для квада с максимальным рейтом по рысканию 700 град/с:
 
 `set yaw_spin_threshold = 850`
 
-Too low a threshold may cause false triggering, and delay return to normal control.
+Слишком низкий порог может вызывать ложные срабатывания и задерживать возврат к нормальному управлению.
 
-### How does it work?
+### Как это работает? {#how-does-it-work}
 
-Once triggered, yaw*spin_recovery assigns full motor authority to the correction of the spin, and stops all unrelated PID and throttle activity. One pair of motors goes full on, the others go to minimum rpm. Once the yaw spin rate falls \_below* threshold by 100 degrees per second, and stays below threshold for 20ms, full control is returned to the pilot.
+После срабатывания yaw*spin_recovery отдаёт всю мощность моторов на исправление вращения и прекращает всю постороннюю активность ПИД и газа. Одна пара моторов включается на полную, остальные уходят на минимальные обороты. Как только скорость вращения по рысканию падает \_ниже* порога на 100 град/с и держится ниже порога 20 мс, управление полностью возвращается пилоту.
 
-Without this feature active, it is possible for any quad to get indefinite spins when the spin rate confuses the gyro. See "What is the underlying cause" below...
+Без этой функции любой квад может уйти в бесконечное вращение, когда скорость вращения сбивает гироскоп. См. «В чём глубинная причина» ниже...
 
-### Should I lower the threshold?
+### Стоит ли снижать порог? {#should-i-lower-the-threshold}
 
-A threshold of 1000 will reduce the total time spent in a typical out of control yaw spin by about half, compared to a threshold of 1950.
+Порог 1000 примерно вдвое сократит общее время типичного неуправляемого вращения по рысканию по сравнению с порогом 1950.
 
-For quads configured with a maximum yaw rate of about 800 degrees/sec, a threshold of 1000 works well, and should result in a return to normal control in about a quarter of a second after clipping a gate.
+Для квадов с максимальным рейтом по рысканию около 800 град/с порог 1000 работает хорошо, и после задевания ворот управление обычно возвращается примерно за четверть секунды.
 
-False triggering will occur if the quad's yaw rate exceeds the threshold during normal flying. It is very unusual for FPV pilots to exceed 500 degrees/sec in normal racing, even during very quick turns. Exceeding 500 degrees/sec usually only happens if the pilot performs 'tricks' involving sustained commanded yaw spins.
+Ложные срабатывания будут, если рейт по рысканию превышает порог в обычном полёте. FPV-пилоты очень редко превышают 500 град/с в обычных гонках, даже в очень быстрых поворотах. Превышение 500 град/с обычно бывает только при выполнении «трюков» с продолжительным вращением по рысканию по команде.
 
-Personally, I run 850 and find that works very well for me. My maximum yaw rate is configured to 800 but even if I do a deliberate full yaw spin, I don't see anything suggesting that I hit the limit.
+Лично я использую 850, и мне это отлично подходит. Максимальный рейт по рысканию у меня 800, но даже при намеренном полном вращении по рысканию я не вижу ничего, что говорило бы о достижении предела.
 
-### What happens if the threshold is too low?
+### Что будет, если порог слишком низкий? {#what-happens-if-the-threshold-is-too-low}
 
-If the maximum yaw rate is configured to be greater than the threshold, a sustained yaw spin will cause the quad to 'stutter' in yaw. The motors will push past threshold, then the PIDs will be disabled and the quad's spin will be slowed down, then the motors will push past threshold, again and again. The solution is to reduce the maximum commanded yaw rate, or set the threshold higher.
+Если максимальный рейт по рысканию настроен выше порога, продолжительное вращение по рысканию заставит квад «заикаться» по рысканию. Моторы выйдут за порог, затем ПИД отключатся и вращение замедлится, затем моторы снова выйдут за порог, и так снова и снова. Решение — уменьшить максимальный рейт по рысканию или поднять порог.
 
-### What should I do if I clip a gate and spin?
+### Что делать, если я задел ворота и меня закрутило? {#what-should-i-do-if-i-clip-a-gate-and-spin}
 
-No specific actions are required by the pilot. The safest thing to do is to cut throttle, center sticks, and mentally prepare for either re-gaining control, or disarming.
+Никаких особых действий от пилота не требуется. Самое безопасное — сбросить газ, поставить стики в центр и мысленно подготовиться либо вернуть управление, либо дизармиться.
 
-When yaw spin protection is triggered, the quad gets driven with 50% effective throttle. It will accelerate briefly, perpendicular to the spin axis, but control should be returned to the pilot quickly, and should not climb much. There is no need to increase throttle manually.
+Когда защита от вращения по рысканию срабатывает, квад управляется с эффективным газом 50 %. Он кратковременно ускорится перпендикулярно оси вращения, но управление должно быстро вернуться пилоту, и сильно набрать высоту он не должен. Вручную добавлять газ не нужно.
 
-Control will be returned to the pilot 20ms after the spin rate falls 100 degrees/sec below threshold. Although the quad will still be spinning, the PIDs will become fully active, and will quickly stabilise the quad. By the time the pilot can see which way the quad is pointing, it should be easy to control.
+Управление вернётся пилоту через 20 мс после того, как скорость вращения станет на 100 град/с ниже порога. Хотя квад ещё будет вращаться, ПИД полностью активируются и быстро стабилизируют аппарат. К моменту, когда пилот увидит, куда смотрит квад, управлять им будет уже несложно.
 
-If the spin is prolonged, for example more than half a second, there may be a gyro overflow, a badly bent prop or some other hardware problem, and the pilot should disarm.
+Если вращение затянулось, например больше половины секунды, возможны переполнение гироскопа, сильно погнутый пропеллер или другая аппаратная проблема, и пилоту стоит дизармиться.
 
-### I have an ICM gyro, will this work with gyro_overflow_detect active?
+### У меня гироскоп ICM — будет ли это работать с включённым gyro_overflow_detect? {#i-have-an-icm-gyro-will-this-work-with-gyro_overflow_detect-active}
 
-Gyro_overflow_detect is special code intended to deal with overflow issues on ICM gyros. The default is to be on, for all axes. It is unwise to disable this if your quad has an ICM gyro. It is not needed or helpful for MPU gyros.
+Gyro_overflow_detect — специальный код для проблем переполнения гироскопов ICM. По умолчанию он включён для всех осей. Отключать его на кваде с гироскопом ICM неразумно. Для гироскопов MPU он не нужен и не помогает.
 
-ICM gyros are susceptible to overflow-inversion problems if exposed to very high turn rates. If enabled and set to ALL, overflow protection will kick in and disable all PIDs whenever any axis exceeds 1950 degrees/second. Because the FC then won't know the actual direction of the spin, it slows down all motors to their minimum / idle throttle value, until all axes fall below 1850 degrees per second. This can take a long time, since the quad does not actively oppose the spin. 1850 degrees/second is still a very fast spin. If yaw spin recovery is active at a lower threshold (say 800), recovery to below 800 will be faster and cleaner than otherwise.
+Гироскопы ICM подвержены проблемам инверсии при переполнении, если их подвергнуть очень высоким скоростям вращения. Если защита включена и задана как ALL, она сработает и отключит все ПИД, когда любая ось превысит 1950 град/с. Поскольку FC после этого не знает фактического направления вращения, он снижает все моторы до минимального / холостого газа, пока все оси не опустятся ниже 1850 град/с. Это может занять много времени, так как квад активно не противодействует вращению. 1850 град/с — всё ещё очень быстрое вращение. Если восстановление после вращения по рысканию активно с более низким порогом (скажем, 800), возврат ниже 800 будет быстрее и чище.
 
-So the answer is yes, yaw_spin_recovery is useful for ICM gyros even if Gyro_overflow_detect is enabled.
+Так что ответ — да: yaw_spin_recovery полезен для гироскопов ICM даже при включённом Gyro_overflow_detect.
 
-### Why can't the quad re-orient itself to the original heading and attitude?
+### Почему квад не может сам вернуться к прежнему курсу и положению? {#why-cant-the-quad-re-orient-itself-to-the-original-heading-and-attitude}
 
-That would require valid accelerometer and mag sensor data, which could be inaccurate immediately after a crash. In any case, any such recovery would take some time, may interfere with more accurate pilot inputs, might glitch at the point of transfer back to acro mode and may fly away the wrong way.
+Для этого нужны корректные данные акселерометра и магнитометра, которые сразу после краша могут быть неточными. В любом случае такое восстановление заняло бы время, могло бы помешать более точному вводу пилота, дать сбой в момент передачи управления обратно в режим acro и увести аппарат не в ту сторону.
 
-### What would happen if I set the threshold too low?
+### Что будет, если задать слишком низкий порог? {#what-would-happen-if-i-set-the-threshold-too-low}
 
-Yaw will jitter around whenever commanded yaw rate is held long enough for the quad to hit the yaw spin protection threshold, and normal pitch and roll control would get a bit messed up.
+Рыскание будет дёргаться всякий раз, когда заданный рейт по рысканию удерживается достаточно долго, чтобы квад достиг порога защиты от вращения, а обычное управление по тангажу и крену немного нарушится.
 
-In normal FPV flying and racing, actual yaw rates more than 500 degrees/sec are unusual even in the fastest turns. However, some FPV freestyle pilots like to do fast yaw spins, and may set a maximum yaw spin rate (in the rates part of the configurator) as high as 1000, and actually achieve that sometimes.
+В обычных FPV-полётах и гонках фактические рейты по рысканию выше 500 град/с редки даже в самых быстрых поворотах. Однако некоторые FPV-фристайл-пилоты любят быстрые вращения по рысканию и могут задавать максимальный рейт по рысканию (в разделе рейтов конфигуратора) вплоть до 1000 и иногда действительно его достигают.
 
-If, say, the quad was configured for yaw rates of 1000 degrees/second and the yaw spin protection threshold was set at 800, and if the pilot then did a flat yaw spin by holding yaw at 100% with pitch and roll centered... the quad would rotate faster and faster, using one pair of motors to generate the yaw. When the quad hit the yaw spin protection point of 800, the _opposite_ pair of motors would spin maximally, quickly slowing the yaw rate down to 700 degrees/second. This would probably take only 100ms. The quad might climb momentarily and wobble a bit, and for this short time there would be zero pitch and roll authority. This would quickly terminate, and if the higher yaw spin rate was still being commanded, the quad would again speed up to 800 degrees per second. An FPV pilot would see the yaw rate jittering between 700 and 800, there may be some pitch and roll artefacts, and the quad would make a strange noise.
+Если, скажем, квад настроен на рейты по рысканию 1000 град/с, а порог защиты от вращения установлен на 800, и пилот выполняет плоское вращение по рысканию, удерживая рыскание на 100 % при тангаже и крене в центре... квад будет вращаться всё быстрее, используя одну пару моторов для создания рыскания. Когда квад достигнет точки защиты 800, _противоположная_ пара моторов включится на максимум и быстро замедлит рыскание до 700 град/с. Вероятно, это займёт всего около 100 мс. Квад может на мгновение подскочить и немного качнуться, и на это короткое время управление по тангажу и крену будет нулевым. Это быстро закончится, и если высокий рейт по рысканию всё ещё задаётся, квад снова разгонится до 800 град/с. FPV-пилот увидит, что рейт по рысканию дёргается между 700 и 800, возможны артефакты по тангажу и крену, а квад будет издавать странный звук.
 
-If this happens just turn the threshold up a bit.
+Если это происходит, просто немного поднимите порог.
 
-### What does it look like in a blackbox log?
+### Как это выглядит в логе чёрного ящика? {#what-does-it-look-like-in-a-blackbox-log}
 
-Here is a real log of clipping the ground during an arcing turn with an MPU gyro. It's only a small impact. Peak yaw rate of about -1800 degrees/sec is attained within 2ms, exceeding the threshold of 800 and initiating yaw_spin_protection. At that point, two motors get 100% drive and the opposing pair 0% drive, resulting in maximum authority to slow the spin. During this time the roll and yaw components passively rotate the quad (it does a kind of axle roll around one arm at the same time). After about 120ms yaw rate drops below 700, then there is a 20ms delay period, and about 140ms after impact, normal PID control is returned to the pilot. The quad still is rolling in excess of 2000 degrees per second but now that the quad is not spinning, the PID system corrects this within about another 140ms. The quad becomes flyable again about ¼ second after impact. Note that if the threshold was set at default value of 1950, the yaw_spin_protection code would not be activated with this impact.
+Вот реальный лог задевания земли при повороте по дуге с гироскопом MPU. Удар небольшой. Пиковый рейт по рысканию около -1800 град/с достигается за 2 мс, превышая порог 800 и запуская yaw_spin_protection. В этот момент два мотора получают 100 % привода, а противоположная пара — 0 %, что даёт максимальные возможности для замедления вращения. В это время составляющие крена и рыскания пассивно вращают квад (он одновременно делает своеобразный «осевой» перекат вокруг одного луча). Примерно через 120 мс рейт по рысканию падает ниже 700, затем идёт 20-мс период задержки, и примерно через 140 мс после удара пилоту возвращается обычное управление ПИД. Квад всё ещё вращается по крену быстрее 2000 град/с, но теперь, когда он не крутится по рысканию, система ПИД исправляет это ещё примерно за 140 мс. Квад снова становится управляемым примерно через ¼ секунды после удара. Учтите, что при пороге по умолчанию 1950 yaw_spin_protection при таком ударе не сработала бы.
 
-![betaflight yaw spin protection small spin example blackbox log image](https://user-images.githubusercontent.com/11737748/39326254-b72d6d02-49d7-11e8-95e2-62a01f78e6c6.jpg)
+![пример лога чёрного ящика: малое вращение, защита Betaflight от вращения по рысканию](https://user-images.githubusercontent.com/11737748/39326254-b72d6d02-49d7-11e8-95e2-62a01f78e6c6.jpg)
 
-This is a log of a much more significant impact. The peak yaw spin rate probably exceeded 8000 degrees per second, judging by rate of return to normal, and involved bent props. The total time in full yaw_spin_recovery mode (one pair of motors full on) is about 600ms. This is the longest spin yet recorded with yaw spin protection. The vast majority resolve in under 400ms. Note that there is also significant pitch and roll wobble from the impact, as well as yaw spin. The instant of impact there is more than 2000 degrees/sec in pitch and, soon after, more than 2000 deg/sec in roll. If this was an ICM gyro, all PIDs would have been zeroed and there would be no active suppression of these spins - it would most likely take more than 3-4 seconds to passively slow down enough for control to be returned to the pilot, if this was an ICM gyro. This was an MPU6000 gyro, so yaw_spin_protection could actively stop the spin with full motor authority regardless of the magnitude of the spin. During the yaw spin correction period, all pitch and roll wobbles died out without any active PID involvement. By the time the spin had resolved, there was no meaningful pitch and roll problem. Most likely the reasonably rapid passive attenuation of pitch and roll wobble is because of the gyroscopic stabilisation effect of having two motors running full on in opposite directions, and the substantial air resistance in the pitch and roll axis of a quad that is actively suppressing a yaw spin.
+Это лог гораздо более сильного удара. Пиковый рейт по рысканию, судя по скорости возврата к норме, вероятно, превысил 8000 град/с, и в этом случае были погнуты пропеллеры. Общее время в режиме полного yaw_spin_recovery (одна пара моторов на полную) — около 600 мс. Это самое длинное вращение, зафиксированное с защитой от вращения по рысканию. Подавляющее большинство разрешается менее чем за 400 мс. Учтите, что от удара есть также заметное качание по тангажу и крену, помимо вращения по рысканию. В момент удара по тангажу было более 2000 град/с, а вскоре после — более 2000 град/с по крену. Будь это гироскоп ICM, все ПИД были бы обнулены и активного подавления этих вращений не было бы — скорее всего, пассивное замедление до возврата управления пилоту заняло бы больше 3–4 секунд. Здесь был гироскоп MPU6000, поэтому yaw_spin_protection мог активно остановить вращение с полной мощностью моторов независимо от его величины. Во время коррекции вращения по рысканию все качания по тангажу и крену затухли без какого-либо активного участия ПИД. К моменту, когда вращение закончилось, значимой проблемы по тангажу и крену не было. Скорее всего, довольно быстрое пассивное затухание качаний по тангажу и крену объясняется гироскопическим стабилизирующим эффектом двух моторов, работающих на полную в противоположных направлениях, и существенным сопротивлением воздуха по осям тангажа и крена квада, который активно подавляет вращение по рысканию.
 
-![betaflight yaw spin protection massive yaw spin example blackbox log image](https://user-images.githubusercontent.com/11737748/39326261-be444840-49d7-11e8-887f-a1b86e988311.jpg)
+![пример лога чёрного ящика: сильное вращение по рысканию, защита Betaflight от вращения по рысканию](https://user-images.githubusercontent.com/11737748/39326261-be444840-49d7-11e8-887f-a1b86e988311.jpg)
 
-With yaw_spin_protection, this massive spin stopped relatively quickly.
+С yaw_spin_protection это сильное вращение остановилось относительно быстро.
 
-### What is the underlying cause of these indefinite yaw spins - how does this code work?
+### В чём глубинная причина таких бесконечных вращений по рысканию и как работает этот код? {#what-is-the-underlying-cause-of-these-indefinite-yaw-spins---how-does-this-code-work}
 
-A spin of this magnitude rotates the frame so fast that motors swap position (move 180 degrees opposite to their previous position) in 40ms or less. This is as fast as a motor can speed up or slow down. The normal PID responses to pitch and roll wobbles will not actually make any difference to motor speed until it has rotated to the opposite location from where it should have been. This means that pitch and roll PID responses in a rapidly rotating spin will feed back positively on themselves, maintaining or worsening the pitch and roll wobbles as long as the quad keeps spinning. Additionally, because the PID system is switching motors on and off randomly to deal with the massive swings in gyro values on pitch and roll, it does not put full authority into suppressing the spin. As a result the spin persists for a very long time. It is possible that at some point the motor speed changes may feed back positively into the spin. This bizarre combination of factors is what causes yaw spin to the moon events on MPU gyros. The key factor is having an extremely high yaw spin component. Very high rate pure pitch spins do not have this problem, nor do high rate axle rolls involving high rates of pitch and roll at the same time. But when pitch and roll is combined with high spin rates, logs show the gyros and PIDs going all over the place on all axes in a chaotic manner. By focusing the quad on actively suppressing the yaw spin component, these kinds of long duration flyways are prevented. That's what this code does.
+Вращение такой величины поворачивает раму настолько быстро, что моторы меняются местами (смещаются на 180 градусов от прежнего положения) за 40 мс или меньше. Это так же быстро, как мотор может ускориться или замедлиться. Обычные реакции ПИД на качания по тангажу и крену на самом деле ничего не изменят в оборотах моторов, пока аппарат не повернётся в противоположную точку от той, где он должен был быть. Это значит, что реакции ПИД по тангажу и крену при быстром вращении дают положительную обратную связь сами на себя, поддерживая или ухудшая качания по тангажу и крену, пока квад продолжает вращаться. Кроме того, поскольку система ПИД случайным образом включает и выключает моторы, реагируя на огромные колебания значений гироскопа по тангажу и крену, она не направляет всю мощность на подавление вращения. В результате вращение сохраняется очень долго. Возможно, в какой-то момент изменения оборотов моторов начинают положительно подпитывать вращение. Именно эта причудливая комбинация факторов и вызывает события «yaw spin to the moon» на гироскопах MPU. Ключевой фактор — крайне высокая составляющая вращения по рысканию. Очень быстрые чистые вращения по тангажу такой проблемы не имеют, как и быстрые «осевые» перекаты с одновременными высокими рейтами по тангажу и крену. Но когда тангаж и крен сочетаются с высокими скоростями вращения, логи показывают, что гироскопы и ПИД хаотично «разъезжаются» по всем осям. Сосредоточив квад на активном подавлении составляющей рыскания, такие длительные улёты предотвращаются. Именно это и делает этот код.

@@ -1,109 +1,109 @@
-# RSSI
+# RSSI {#rssi}
 
-RSSI is a measurement of signal strength and is very handy so you know when your aircraft is going out of range or if it is suffering RF interference.
+RSSI — это измерение уровня сигнала, очень удобное, чтобы понимать, когда аппарат выходит за пределы дальности или страдает от радиопомех.
 
-Some receivers have RSSI outputs. 3 types are supported.
+У некоторых приёмников есть выходы RSSI. Поддерживаются 3 типа.
 
-1. RSSI via PPM channel
-1. RSSI via Parallel PWM channel
-1. RSSI via ADC with PPM RC that has an RSSI output - aka RSSI ADC
+1. RSSI по каналу PPM
+1. RSSI по каналу Parallel PWM
+1. RSSI через АЦП при PPM RC с выходом RSSI — так называемый RSSI ADC
 
-## RSSI via PPM
+## RSSI по PPM {#rssi-via-ppm}
 
-Configure your receiver to output RSSI on a spare channel, then select the channel used via the CLI.
+Настройте приёмник так, чтобы он выдавал RSSI на свободный канал, затем выберите используемый канал через CLI.
 
-e.g. if you used channel 9 then you would set:
+Например, если вы используете канал 9, задайте:
 
 ```
 set rssi_channel = 9
 ```
 
-Note: Some systems such as EZUHF invert the RSSI ( 0 = Full signal / 100 = Lost signal). To correct this problem you can invert the channel input so you will get a correct reading by using command:
+Примечание: некоторые системы, например EZUHF, инвертируют RSSI (0 = полный сигнал / 100 = сигнал потерян). Чтобы исправить это, можно инвертировать вход канала и получить корректное значение командой:
 
 ```
 set rssi_invert = ON
 ```
 
-Default is set to "OFF" for normal operation ( 100 = Full signal / 0 = Lost signal).
+По умолчанию задано «OFF» для нормальной работы (100 = полный сигнал / 0 = сигнал потерян).
 
-## RSSI via Parallel PWM channel
+## RSSI по каналу Parallel PWM {#rssi-via-parallel-pwm-channel}
 
-Connect the RSSI signal to any PWM input channel then set the RSSI channel as you would for RSSI via PPM
+Подключите сигнал RSSI к любому входному каналу PWM, затем задайте канал RSSI так же, как для RSSI по PPM.
 
-## RSSI from Futaba S.Bus receiver
+## RSSI с приёмника Futaba S.Bus {#rssi-from-futaba-sbus-receiver}
 
-The S.Bus serial protocol includes detection of dropped frames. These may be monitored and reported as RSSI by using the following command.
+Последовательный протокол S.Bus включает обнаружение потерянных кадров. Их можно отслеживать и передавать как RSSI с помощью следующей команды.
 
 ```
 set rssi_src_frame_errors = ON
 ```
 
-Note that RSSI stands for Received Signal Strength Indicator; the detection of S.Bus dropped frames is really a signal quality, not strength indication. Consequently you may experience a more rapid drop in reported RSSI at the extremes of range when using this facility than when using RSSI reporting signal strength.
+Учтите, что RSSI расшифровывается как Received Signal Strength Indicator (индикатор уровня принимаемого сигнала); обнаружение потерянных кадров S.Bus на самом деле показывает качество сигнала, а не его уровень. Поэтому при использовании этой возможности вы можете увидеть более резкое падение отображаемого RSSI на пределе дальности, чем при использовании RSSI, сообщающего уровень сигнала.
 
-## RSSI ADC
+## RSSI ADC {#rssi-adc}
 
-Connect the RSSI signal to the RC2/CH2 input. The signal must be between 0v and 3.3v.
-Use inline resistors to lower voltage if required; inline smoothing capacitors may also help.
-A simple PPM->RSSI conditioner can easily be made. See the PPM-RSSI conditioning.pdf for details.
+Подключите сигнал RSSI к входу RC2/CH2. Сигнал должен быть в диапазоне от 0 до 3,3 В.
+При необходимости используйте последовательные резисторы, чтобы понизить напряжение; последовательные сглаживающие конденсаторы тоже могут помочь.
+Простой преобразователь PPM->RSSI легко сделать самому. Подробности см. в PPM-RSSI conditioning.pdf.
 
-Under CLI :
+В CLI:
 
-- enable using the RSSI_ADC feature : `feature RSSI_ADC`
-- set the RSSI_SCALE parameter (between 1 and 255) to adjust RSSI level according to your configuration. The raw ADC value is divided by the value of this parameter.
+- включите функцию RSSI_ADC: `feature RSSI_ADC`
+- задайте параметр RSSI_SCALE (от 1 до 255), чтобы подстроить уровень RSSI под свою конфигурацию. Сырое значение АЦП делится на значение этого параметра.
 
-Note: Some systems invert the RSSI ( 0 = Full signal / 100 = Lost signal). To correct this problem you can invert the input so you will get a correct reading by using command:
+Примечание: некоторые системы инвертируют RSSI (0 = полный сигнал / 100 = сигнал потерян). Чтобы исправить это, можно инвертировать вход и получить корректное значение командой:
 
 ```
 set rssi_invert = ON
 ```
 
-### RSSI_SCALE setup method
+### Метод настройки RSSI_SCALE {#rssi_scale-setup-method}
 
-- set rssi_scale = 100. The displayed percentage will then be the raw ADC value.
-- turn on RX (close to board). RSSI value should vary a little.
-- Update rssi_scale to the maximum RSSI value previously measured.
+- задайте rssi_scale = 100. Тогда отображаемый процент будет сырым значением АЦП.
+- включите передатчик (рядом с платой). Значение RSSI должно немного меняться.
+- обновите rssi_scale до максимального ранее измеренного значения RSSI.
 
-FrSky D4R-II and X8R supported.
+Поддерживаются FrSky D4R-II и X8R.
 
-The feature can not be used when RX_PARALLEL_PWM is enabled.
+Функцию нельзя использовать при включённом RX_PARALLEL_PWM.
 
-## RSSI_SCALE setup method
+## Метод настройки RSSI_SCALE {#rssi_scale-setup-method-1}
 
-To calculate the rssi offset and scale, check the rc value at full signal (`rssi_fullsig`) and at almost no signal strength (`rssi_nosig`).
-Then, calculate the offset and scale values using the following formula:
+Чтобы рассчитать смещение и масштаб rssi, посмотрите значение rc при полном сигнале (`rssi_fullsig`) и почти при нулевом уровне сигнала (`rssi_nosig`).
+Затем рассчитайте смещение и масштаб по следующей формуле:
 
 ```
 rssi_offset = (1000-rssi_nosig) / 10
 rssi_scale = 100 * 1000 / (rssi_fullsig - rssi_nosig)
 ```
 
-Examples are:
+Примеры:
 
-| RC System | RC value at full strength | RC value at no strength | `rssi_offset` | `rssi_scale` |
-| :-------- | :------------------------ | :---------------------- | :------------ | :----------- |
-| Graupner  | `1900`                    | `1100`                  | `-10`         | `125`        |
+| Система RC | Значение RC при полном сигнале | Значение RC без сигнала | `rssi_offset` | `rssi_scale` |
+| :--------- | :----------------------------- | :---------------------- | :------------ | :----------- |
+| Graupner   | `1900`                         | `1100`                  | `-10`         | `125`        |
 
-Then set these values via CLI:
+Затем задайте эти значения через CLI:
 
 ```
 set rssi_offset = -10
 set rssi_scale = 125
 ```
 
-## Crossfire (CRSF) LQ and RSSI
+## LQ и RSSI в Crossfire (CRSF) {#crossfire-crsf-lq-and-rssi}
 
-Betaflight can display Crossfire LQ (Link Quality) on the OSD. LQ is a ratio of successful packets transmitted and received, and is the recommended signal indicator for Crossfire hardware over RSSI due to its overall high signal strength.
+Betaflight может показывать LQ (Link Quality, качество линка) Crossfire в OSD. LQ — это отношение успешно переданных и принятых пакетов, и для оборудования Crossfire это рекомендуемый индикатор сигнала вместо RSSI из-за общего высокого уровня сигнала.
 
-### Betaflight 4.1 and Later (Native CRSF LQ and RSSI dBm Support)
+### Betaflight 4.1 и новее (нативная поддержка CRSF LQ и RSSI dBm) {#betaflight-41-and-later-native-crsf-lq-and-rssi-dbm-support}
 
-1. Configure your flight controller to use the CRSF protocol.
-2. On the Configuration tab, select Serial-based receiver and the CRSF protocol; ensure RSSI_ADC is disabled.
-3. On the Receiver tab, ensure RSSI Channel is disabled.
-4. Enable and place the LQ element in the OSD menu.
+1. Настройте полётный контроллер на использование протокола CRSF.
+2. На вкладке Configuration выберите Serial-based приёмник и протокол CRSF; убедитесь, что RSSI_ADC отключён.
+3. На вкладке Receiver убедитесь, что RSSI Channel отключён.
+4. Включите и разместите элемент LQ в меню OSD.
 
-### Betaflight 4.0 and Earlier
+### Betaflight 4.0 и раньше {#betaflight-40-and-earlier}
 
-1. Configure your Crossfire RX to transmit LQ on an unused RC channel via the Crossfire OLED menu or Lua script.
-2. On the Configuration tab, select Serial-based receiver and the CRSF protocol; ensure RSSI_ADC is disabled.
-3. On the Receiver tab, set RSSI Channel to the correct AUX (channel number − 4).
-4. Enable and place the RSSI element in the OSD.
+1. Настройте приёмник Crossfire на передачу LQ по неиспользуемому каналу RC через меню OLED Crossfire или Lua-скрипт.
+2. На вкладке Configuration выберите Serial-based приёмник и протокол CRSF; убедитесь, что RSSI_ADC отключён.
+3. На вкладке Receiver задайте RSSI Channel равным нужному AUX (номер канала − 4).
+4. Включите и разместите элемент RSSI в OSD.
