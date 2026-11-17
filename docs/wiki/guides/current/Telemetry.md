@@ -1,90 +1,90 @@
-# Telemetry
+# Телеметрия {#telemetry}
 
-_Last updated: 2026-07-01_
+_Последнее обновление: 2026-07-01_
 
-Telemetry is information sent back to your RC transmitter via the RC data link. For example, telemetry allows for your RC transmitter to read out your main battery voltage or RSSI. For telemetry to work your RC receiver and transmitter must support it. The specific data that Betaflight will send via telemetry depends on the telemetry protocol being used.
+Телеметрия — это информация, отправляемая обратно на вашу аппаратуру RC через канал передачи данных RC. Например, телеметрия позволяет аппаратуре RC считывать напряжение основной батареи или RSSI. Чтобы телеметрия работала, ваш приёмник и аппаратура RC должны её поддерживать. Конкретные данные, которые Betaflight отправляет по телеметрии, зависят от используемого протокола телеметрии.
 
-Telemetry can be either always on, or enabled when armed. If a serial port for telemetry is shared with other functionality then telemetry will only be enabled when armed on that port.
+Телеметрия может быть всегда включена или включаться при армировании. Если последовательный порт для телеметрии используется совместно с другими функциями, то телеметрия на этом порту будет включаться только при армировании.
 
-## Crossfire (CRSF)
+## Crossfire (CRSF) {#crossfire-crsf}
 
-Here is the set of telemetry fields sent via the Crossfire protocol.
+Вот набор полей телеметрии, отправляемых по протоколу Crossfire.
 
-| Datapoint | Description                                           | Data unit                     | Data Source Id | SubId |
-| --------- | ----------------------------------------------------- | ----------------------------- | -------------- | ----- |
-| 1RSS      | Uplink - received signal strength antenna 1 (RSSI)    | db                            | LINK ID        | 0     |
-| 2RSS      | Uplink - received signal strength antenna 2 (RSSI)    | db                            | LINK ID        | 1     |
-| RQLY      | Uplink - link quality (valid packets)                 | %                             | LINK ID        | 2     |
-| RSNR      | Uplink - signal-to-noise ratio                        | db                            | LINK ID        | 3     |
-| ANT       | Antenna                                               | raw                           | LINK ID        | 4     |
-| RFMD      | Uplink - update rate; 0 = 4Hz; 1 = 50Hz; 2 = 150Hz    | raw                           | LINK ID        | 5     |
-| TPWR      | Uplink - transmitting power                           | mW                            | LINK ID        | 6     |
-| TRSS      | Downlink - signal strength antenna (radio controller) | db                            | LINK ID        | 7     |
-| TQLY      | Downlink - link quality (valid packets)               | %                             | LINK ID        | 8     |
-| TSNR      | Downlink - signal-to-noise ratio                      | db                            | LINK ID        | 9     |
-| GPS       | GPS Coordinates                                       | lat + lon                     | GPS_ID         | 0     |
-| GSpd      | GPS ground speed                                      | kmh                           | GPS_ID         | 2     |
-| Hdg       | Magnetic orientation / heading                        | deg                           | GPS_ID         | 3     |
-| Alt       | GPS Altitudes                                         | m                             | GPS_ID         | 4     |
-| Sats      | GPS Satellites acquired                               | raw                           | GPS_ID         | 5     |
-| RxBt      | Battery voltage (or average cell voltage, see below)  | V                             | BATTERY_ID     | 0     |
-| Curr      | Current draw                                          | A                             | BATTERY_ID     | 1     |
-| Capa      | Current consumption                                   | mAh                           | BATTERY_ID     | 2     |
-| Bat%      | Battery remaining                                     | %                             | BATTERY_ID     | 3     |
-| Ptch      | FC pitch angle                                        | radians                       | ATTITUDE_ID    | 0     |
-| Roll      | FC roll angle                                         | radians                       | ATTITUDE_ID    | 1     |
-| Yaw       | FC yaw angle                                          | radians                       | ATTITUDE_ID    | 2     |
-| FM        | Flight mode                                           | [See below](#crsf-flightmode) | FLIGHT_MODE_ID | 0     |
+| Точка данных | Описание                                                               | Единица данных               | ID источника данных | SubId |
+| ------------ | ---------------------------------------------------------------------- | ---------------------------- | ------------------- | ----- |
+| 1RSS         | Восходящий канал — уровень принятого сигнала антенны 1 (RSSI)          | дБ                           | LINK ID             | 0     |
+| 2RSS         | Восходящий канал — уровень принятого сигнала антенны 2 (RSSI)          | дБ                           | LINK ID             | 1     |
+| RQLY         | Восходящий канал — качество связи (достоверные пакеты)                 | %                            | LINK ID             | 2     |
+| RSNR         | Восходящий канал — отношение сигнал/шум                                | дБ                           | LINK ID             | 3     |
+| ANT          | Антенна                                                                | raw                          | LINK ID             | 4     |
+| RFMD         | Восходящий канал — частота обновления; 0 = 4 Гц; 1 = 50 Гц; 2 = 150 Гц | raw                          | LINK ID             | 5     |
+| TPWR         | Восходящий канал — мощность передачи                                   | мВт                          | LINK ID             | 6     |
+| TRSS         | Нисходящий канал — уровень сигнала антенны (аппаратура)                | дБ                           | LINK ID             | 7     |
+| TQLY         | Нисходящий канал — качество связи (достоверные пакеты)                 | %                            | LINK ID             | 8     |
+| TSNR         | Нисходящий канал — отношение сигнал/шум                                | дБ                           | LINK ID             | 9     |
+| GPS          | Координаты GPS                                                         | широта + долгота             | GPS_ID              | 0     |
+| GSpd         | Путевая скорость GPS                                                   | км/ч                         | GPS_ID              | 2     |
+| Hdg          | Магнитная ориентация / курс                                            | град                         | GPS_ID              | 3     |
+| Alt          | Высоты GPS                                                             | м                            | GPS_ID              | 4     |
+| Sats         | Количество обнаруженных спутников GPS                                  | raw                          | GPS_ID              | 5     |
+| RxBt         | Напряжение батареи (или среднее напряжение ячейки, см. ниже)           | В                            | BATTERY_ID          | 0     |
+| Curr         | Потребляемый ток                                                       | А                            | BATTERY_ID          | 1     |
+| Capa         | Потреблённая ёмкость                                                   | мАч                          | BATTERY_ID          | 2     |
+| Bat%         | Остаток батареи                                                        | %                            | BATTERY_ID          | 3     |
+| Ptch         | Угол тангажа FC                                                        | радианы                      | ATTITUDE_ID         | 0     |
+| Roll         | Угол крена FC                                                          | радианы                      | ATTITUDE_ID         | 1     |
+| Yaw          | Угол рыскания FC                                                       | радианы                      | ATTITUDE_ID         | 2     |
+| FM           | Режим полёта                                                           | [См. ниже](#crsf-flightmode) | FLIGHT_MODE_ID      | 0     |
 
-RxBt normally reports total pack voltage, but if the `report_cell_voltage` CLI setting is enabled it instead reports the average per-cell voltage.
+RxBt обычно сообщает общее напряжение пакета, но если включена настройка CLI `report_cell_voltage`, вместо этого сообщается среднее напряжение на ячейку.
 
-In addition to the datapoints above, Betaflight sends a **Vario Sensor** frame (vertical speed) when vario telemetry is enabled with a barometer or GPS fitted, and a **Baro Altitude** frame (barometric altitude + vertical speed) when a barometer is fitted and altitude telemetry is enabled. Both are part of the original CRSF sensor set and, like the datapoints above, are decoded and displayed by CRSF-capable radios.
+Помимо перечисленных точек данных, Betaflight отправляет кадр **Vario Sensor** (вертикальная скорость), когда включена телеметрия вариометра и установлен барометр или GPS, и кадр **Baro Altitude** (барометрическая высота + вертикальная скорость), когда установлен барометр и включена телеметрия высоты. Оба входят в исходный набор датчиков CRSF и, как и точки данных выше, декодируются и отображаются аппаратурой с поддержкой CRSF.
 
-### CRSF flightmode
+### Режим полёта CRSF {#crsf-flightmode}
 
-| Flight Mode | Meaning                          |
-| ----------- | -------------------------------- |
-| !FS!        | Failsafe mode                    |
-| RTH         | GPS Rescue (Return To Home) mode |
-| PASS        | Passthru mode                    |
-| ANGL        | Angle mode                       |
-| POSH        | Position Hold mode               |
-| ALTH        | Altitude Hold mode               |
-| HOR         | Horizon mode                     |
-| CHIR        | Chirp mode                       |
-| AIR         | Air mode                         |
-| ACRO        | Acro mode (default)              |
+| Режим полёта | Значение                         |
+| ------------ | -------------------------------- |
+| !FS!         | Режим failsafe                   |
+| RTH          | Режим GPS Rescue (возврат домой) |
+| PASS         | Режим Passthru                   |
+| ANGL         | Режим Angle                      |
+| POSH         | Режим Position Hold              |
+| ALTH         | Режим Altitude Hold              |
+| HOR          | Режим Horizon                    |
+| CHIR         | Режим Chirp                      |
+| AIR          | Режим Air                        |
+| ACRO         | Режим Acro (по умолчанию)        |
 
-While disarmed (and not in failsafe), one of the following characters is appended to the flight mode string:
+В дизарме (и не в failsafe) к строке режима полёта добавляется один из следующих символов:
 
-| Suffix | Meaning                                             |
-| ------ | --------------------------------------------------- |
-| \*     | Ready to arm                                        |
-| !      | Arming disabled                                     |
-| ?      | GPS Rescue configured but not enough satellites/fix |
+| Суффикс | Значение                                             |
+| ------- | ---------------------------------------------------- |
+| \*      | Готов к армированию                                  |
+| !       | Армирование запрещено                                |
+| ?       | GPS Rescue настроен, но недостаточно спутников/фикса |
 
-### AHRS / companion-computer telemetry frames
+### Кадры телеметрии AHRS / для сопутствующего компьютера {#ahrs--companion-computer-telemetry-frames}
 
-Betaflight can also send the following [CRSF spec](https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md) frames, see [`crsf.c`](https://github.com/betaflight/betaflight/blob/master/src/main/telemetry/crsf.c) for the exact payloads. These were added to feed full-resolution flight data to companion computers and AHRS consumers (e.g. an ArduPilot bridge) rather than for the pilot to read directly, and as newer additions to the CRSF spec are not currently decoded into named sensors by most radios.
+Betaflight также может отправлять следующие кадры по [спецификации CRSF](https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md), точные полезные нагрузки см. в [`crsf.c`](https://github.com/betaflight/betaflight/blob/master/src/main/telemetry/crsf.c). Они были добавлены, чтобы передавать полётные данные с полным разрешением сопутствующим компьютерам и потребителям AHRS (например, мосту ArduPilot), а не для непосредственного чтения пилотом; и поскольку это более новые дополнения к спецификации CRSF, большинство аппаратур сейчас не декодирует их в именованные датчики.
 
-| Frame        | Description                                         | Sent when                                                                    |
-| ------------ | --------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Baro         | Raw barometer pressure and temperature              | Barometer fitted (CRSF v3 sends this on its own timed schedule)              |
-| Mag          | Raw compass field strength on the X/Y/Z axes        | Compass fitted                                                               |
-| GPS Time     | UTC date/time from the GPS receiver                 | GPS fitted and disarmed (CRSF v3 only, resent every 30s)                     |
-| GPS Extended | GPS fix type, NED velocity, and accuracy/DOP data   | GPS fitted (CRSF v3 only)                                                    |
-| AccGyro      | Raw gyro/accelerometer samples and gyro temperature | `crsf_tlm_accgyro` enabled, CRSF v3 running, and a gyro/accelerometer fitted |
+| Кадр         | Описание                                                      | Когда отправляется                                                              |
+| ------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Baro         | Сырое давление и температура барометра                        | Установлен барометр (CRSF v3 отправляет его по собственному расписанию)         |
+| Mag          | Сырая напряжённость магнитного поля по осям X/Y/Z             | Установлен компас                                                               |
+| GPS Time     | Дата/время UTC от GPS-приёмника                               | Установлен GPS и аппарат дизармлен (только CRSF v3, повтор каждые 30 с)         |
+| GPS Extended | Тип фикса GPS, скорость в NED и данные точности/DOP           | Установлен GPS (только CRSF v3)                                                 |
+| AccGyro      | Сырые выборки гироскопа/акселерометра и температура гироскопа | Включён `crsf_tlm_accgyro`, работает CRSF v3 и установлен гироскоп/акселерометр |
 
-## Using MAVLink telemetry to connect Betaflight to Mission Planner ground control station
+## Использование телеметрии MAVLink для подключения Betaflight к наземной станции Mission Planner {#using-mavlink-telemetry-to-connect-betaflight-to-mission-planner-ground-control-station}
 
-[MAVLink-ELRS mode](/docs/wiki/guides/current/MAVLinkELRS)
+[Режим MAVLink-ELRS](/docs/wiki/guides/current/MAVLinkELRS)
 
-### Other protocols
+### Другие протоколы {#other-protocols}
 
-## Smartport protocol
+## Протокол Smartport {#smartport-protocol}
 
-SmartPort is a telemetry system used by FrSky transmitters and receivers such as the Taranis/XJR and X8R, X6R, X4R(SB).
+SmartPort — это система телеметрии, используемая аппаратурами и приёмниками FrSky, такими как Taranis/XJR и X8R, X6R, X4R(SB).
 
-For the full set of SmartPort sensor IDs transmitted by Betaflight, see the [firmware source](https://github.com/betaflight/betaflight/blob/master/src/main/telemetry/smartport.c).
+Полный набор ID датчиков SmartPort, передаваемых Betaflight, см. в [исходном коде прошивки](https://github.com/betaflight/betaflight/blob/master/src/main/telemetry/smartport.c).
 
-All telemetry protocols can be inspected here : https://github.com/betaflight/betaflight/tree/master/src/main/telemetry
+Все протоколы телеметрии можно посмотреть здесь: https://github.com/betaflight/betaflight/tree/master/src/main/telemetry

@@ -1,44 +1,44 @@
-# FrSky FPORT Protocol
+# Протокол FrSky FPORT {#frsky-fport-protocol}
 
-## Motivation
+## Мотивация {#motivation}
 
-FPort is a new RC protocol that was developed by FrSky in collaboration with Betaflight. It has a number of improvements over existing protocols used by FrSky hardware:
+FPort — это новый протокол RC, разработанный FrSky в сотрудничестве с Betaflight. У него есть ряд улучшений по сравнению с существующими протоколами, используемыми аппаратурой FrSky:
 
-- only one serial connection is required, RC control information, telemetry (including MSP tunneling), and RSSI are all sent over this connection;
-- the serial connection uses 115200, N81, making it easier to implement on hardware that has limited support for 'exotic' modes;
-- it is inverted (not possible with the test firmware for existing RX).
+- требуется только одно последовательное соединение; информация управления RC, телеметрия (включая туннелирование MSP) и RSSI передаются по этому соединению;
+- последовательное соединение использует 115200, N81, что упрощает реализацию на аппаратуре с ограниченной поддержкой «экзотических» режимов;
+- он инвертирован (невозможно с тестовой прошивкой для существующих RX).
 
-A driver for FPort has been added to Betaflight. It is available since Betaflight 3.3.
+Драйвер для FPort добавлен в Betaflight. Он доступен начиная с Betaflight 3.3.
 
-The detailed specification for FPort is available here: [F.Port.protocol.betaFlight.V2.1.2017.11.21.pdf][1]
+Подробная спецификация FPort доступна здесь: [F.Port.protocol.betaFlight.V2.1.2017.11.21.pdf][1]
 
-FrSky announcement: [here][9]
+Анонс FrSky: [здесь][9]
 
-# Compatibility
+# Совместимость {#compatibility}
 
-| Receiver        | Compatible ? | Firmware download page |
-| --------------- | ------------ | ---------------------- |
-| FrSky R-XSR     | Yes          | [here][8]              |
-| FrSky X4R       | Yes          | [here][10]             |
-| FrSky X4R-SB    | Yes          | [here][11]             |
-| FrSky XSR       | Yes          | [here][2]              |
-| FrSky XSR-M     | Yes          | [here][12]             |
-| FrSky R9M Slim  | Yes          | [here][13]             |
-| FrSky R9M Slim+ | Yes          | [here][14]             |
+| Приёмник        | Совместим? | Страница загрузки прошивки |
+| --------------- | ---------- | -------------------------- |
+| FrSky R-XSR     | Да         | [здесь][8]                 |
+| FrSky X4R       | Да         | [здесь][10]                |
+| FrSky X4R-SB    | Да         | [здесь][11]                |
+| FrSky XSR       | Да         | [здесь][2]                 |
+| FrSky XSR-M     | Да         | [здесь][12]                |
+| FrSky R9M Slim  | Да         | [здесь][13]                |
+| FrSky R9M Slim+ | Да         | [здесь][14]                |
 
-# Using FPort
+# Использование FPort {#using-fport}
 
-## Requirements:
+## Требования: {#requirements}
 
-- a FrSky XSR or X4R(SB) or XSR-m or r-XSR receiver (see the list above);
-- a free hardware port on the flight controller (F3 or better) that is capable of running SmartPort with your receiver (i.e. must be able to run inverted bidirectional, or your receiver needs to have the 'uninverted SmartPort' hack applied).
+- приёмник FrSky XSR, X4R(SB), XSR-m или r-XSR (см. список выше);
+- свободный аппаратный порт на полётном контроллере (F3 или лучше), способный работать со SmartPort с вашим приёмником (то есть должен уметь работать в инвертированном двунаправленном режиме, или к вашему приёмнику должен быть применён хак «uninverted SmartPort»).
 
-## Installation
+## Установка {#installation}
 
-1. Download and install the receiver firmware (see the list above); Instructions for the firmware installation can be found [here][3] and [here][4].
-2. Install latest Betaflight version onto your flight controller.
-3. Connect the SmartPort port on your receiver to the inverted bidirectional port on your flight controller. On F3 / F4 with a 'uninverted SmartPort' hacked receiver / F7, the receiver is connected to the TX pin of the serial port, on F4 with a non-hacked receiver the connection will be dependent on how the bidirectional inverter is designed - consult your flight controller manual; (Effectively, this connection uses the same pins on both sides that would be used to connect SmartPort if a non-FPort firmware was used.)
-4. Configure your flight controller. Enable 'serial RX' for the port the receiver is connected to, choose 'Serial Rx' as receiver type, and 'FPort' as protocol. For F3 / F4 with a 'uninverted SmartPort' hacked receiver / F7, set `serialrx_halfduplex = on` in CLI. If **not** using a receiver with 'uninverted SmartPort' hack, set `serialrx_inverted = on`. After all is done, the relevant bits of a `dump` should look like this (assuming we're using UART3):
+1. Скачайте и установите прошивку приёмника (см. список выше); инструкции по установке прошивки можно найти [здесь][3] и [здесь][4].
+2. Установите последнюю версию Betaflight на ваш полётный контроллер.
+3. Подключите порт SmartPort на приёмнике к инвертированному двунаправленному порту на полётном контроллере. На F3 / F4 с приёмником, переделанным под «uninverted SmartPort» / F7 приёмник подключается к пину TX последовательного порта; на F4 с непеределанным приёмником подключение будет зависеть от того, как спроектирован двунаправленный инвертор — сверьтесь с руководством к полётному контроллеру; (Фактически это подключение использует те же пины с обеих сторон, которые использовались бы для подключения SmartPort, если бы применялась не-FPort прошивка.)
+4. Настройте полётный контроллер. Включите 'serial RX' для порта, к которому подключён приёмник, выберите 'Serial Rx' как тип приёмника и 'FPort' как протокол. Для F3 / F4 с приёмником, переделанным под «uninverted SmartPort» / F7 задайте в CLI `serialrx_halfduplex = on`. Если вы **не** используете приёмник с хаком «uninverted SmartPort», задайте `serialrx_inverted = on`. После всего этого соответствующие части `dump` должны выглядеть так (предполагая, что используется UART3):
 
 F3 / F7:
 
@@ -49,7 +49,7 @@ set serialrx_halfduplex = ON
 set serialrx_inverted = ON
 ```
 
-F4 with non-hacked receiver (needs bi-directional inverter on the flight controller):
+F4 с непеределанным приёмником (нужен двунаправленный инвертор на полётном контроллере):
 
 ```
 serial 2 64 115200 57600 0 115200
@@ -58,7 +58,7 @@ set serialrx_halfduplex = OFF
 set serialrx_inverted = ON
 ```
 
-F4 with 'uninverted SmartPort' hacked receiver:
+F4 с приёмником, переделанным под «uninverted SmartPort»:
 
 ```
 serial 2 64 115200 57600 0 115200
@@ -67,13 +67,13 @@ set serialrx_halfduplex = ON
 set serialrx_inverted = OFF
 ```
 
-5. Bind your receiver to your transmitter;
-6. Test RC control: With the transmitter on and the flight controller connected to the configurator, make sure the bars in the 'Receiver' tab move when you move the sticks on the transmitter;
-7. Test telemetry: (In OpenTx, a rescan of the sensors is required, since the sensor ids are different between SmartPort and FPort.) Check that the telemetry screen shows the values from your flight controller. (caveat: With FPort it is possible that RC commands work, but telemetry doesn't. If this happens, it means that the serial connection that you are using is not bidirectional, and the receiver => flight controller data flow works, but flight controller => receiver doesn't. Id this happens, check your port settings, and (for F4) make sure that the port you are using can support inverted bidirectional.)
-8. If you want to use the Betaflight lua telemetry scripts on Taranis / Horus, download and install the latest release (1.0 or newer) from [here][6].
-9. Happy flying. ;-)
+5. Привяжите приёмник к аппаратуре;
+6. Проверьте управление RC: при включённой аппаратуре и подключённом к конфигуратору полётном контроллере убедитесь, что полосы на вкладке 'Receiver' двигаются при движении стиков на аппаратуре;
+7. Проверьте телеметрию: (в OpenTx требуется повторное сканирование датчиков, так как ID датчиков различаются между SmartPort и FPort.) Проверьте, что экран телеметрии показывает значения с вашего полётного контроллера. (Оговорка: с FPort возможно, что команды RC работают, а телеметрия — нет. Если это так, значит используемое последовательное соединение не двунаправленное, и поток данных от приёмника => к полётному контроллеру работает, а от полётного контроллера => к приёмнику — нет. Если это так, проверьте настройки порта и (для F4) убедитесь, что используемый порт поддерживает инвертированный двунаправленный режим.)
+8. Если вы хотите использовать lua-скрипты телеметрии Betaflight на Taranis / Horus, скачайте и установите последний релиз (1.0 или новее) [здесь][6].
+9. Удачных полётов. ;-)
 
-(As always, any sort of feedback and bug reports are appreciated, please drop them [here][7].)
+(Как всегда, любая обратная связь и сообщения об ошибках приветствуются, оставляйте их [здесь][7].)
 
 [1]: https://github.com/betaflight/betaflight/files/1491056/F.Port.protocol.betaFlight.V2.1.2017.11.21.pdf
 [2]: https://www.frsky-rc.com/xsr/

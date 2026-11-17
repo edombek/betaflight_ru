@@ -1,25 +1,25 @@
-# Serial Passthrough
+# Последовательный проброс (Serial Passthrough) {#serial-passthrough}
 
-## Update FrSky XSR RX Firmware
+## Обновление прошивки приёмника FrSky XSR {#update-frsky-xsr-rx-firmware}
 
-I was unable to replicate due to issues with the FrSky tool not loading COM ports. If you are familiar with this procedure, please update if necessary.
+Я не смог воспроизвести это из-за проблем с инструментом FrSky, который не загружал COM-порты. Если вы знакомы с этой процедурой, обновите её при необходимости.
 
-UPDATE: Joshua Bardwell has posted a video on this process. See
+ОБНОВЛЕНИЕ: Joshua Bardwell опубликовал видео об этом процессе. См.
 [https://www.youtube.com/watch?v=Hzf-EuQZYsE](https://www.youtube.com/watch?v=Hzf-EuQZYsE)
 
-### FrSky Tool
+### Инструмент FrSky {#frsky-tool}
 
 [https://www.frsky-rc.com/stk/](https://www.frsky-rc.com/stk/)
 
-- Expand **Tool-FrSky update sport**
-- Click the **Download** button
-- Extract the contents (it's a .zip) and remember the location
+- Разверните **Tool-FrSky update sport**
+- Нажмите кнопку **Download**
+- Распакуйте содержимое (это .zip) и запомните расположение
 
-### FrSky Rx Firmware
+### Прошивка приёмника FrSky {#frsky-rx-firmware}
 
 [https://www.frsky-rc.com/download/](https://www.frsky-rc.com/download/)
 
-Download the firmware for your Rx (if you don't see your Rx, below, go to the download page (above) and find the correct firmware for your model Rx). Extract and remember the location:
+Скачайте прошивку для вашего Rx (если вы не видите свой Rx ниже, перейдите на страницу загрузки (выше) и найдите правильную прошивку для модели вашего Rx). Распакуйте и запомните расположение:
 
 - [https://www.frsky-rc.com/xsr/](https://www.frsky-rc.com/xsr/)
 - [https://www.frsky-rc.com/r-xsr/](https://www.frsky-rc.com/r-xsr/)
@@ -28,50 +28,50 @@ Download the firmware for your Rx (if you don't see your Rx, below, go to the do
 - [https://www.frsky-rc.com/r9-mini/](https://www.frsky-rc.com/r9-mini/)
 - https://www.frsky-rc.com/r9-slim-plus/
 
-### The Process
+### Процесс {#the-process}
 
-NOTE: This might not work in every case. To increase success rate, it's important to power the Rx from a 5 volt source other than a dedicated Rx power pad, _as you do not want the Rx to be powered by USB_. On some flight controllers, there is a set of dedicated pads for Rx, i.e., Ground, 5V, and Signal. The 5V pad is sometimes powered when connecting USB. You want to _avoid_ this 5V source and tap into any other 5V source on the FC.
+ПРИМЕЧАНИЕ: это может работать не во всех случаях. Чтобы повысить вероятность успеха, важно питать Rx от источника 5 вольт, отличного от выделенной площадки питания Rx, _так как вы не хотите, чтобы Rx питался от USB_. На некоторых полётных контроллерах есть набор выделенных площадок для Rx, то есть земля, 5 В и сигнал. Площадка 5 В иногда питается при подключении USB. Нужно _избегать_ этого источника 5 В и взять питание от любого другого источника 5 В на FC.
 
-ALSO, this works best if you know SmartPort is working, as you will use this UART. It's much easier to deal with an F4 flight controller that has a dedicated SmartPort pad. If no dedicated pad, then you'll need to understand inversion, which is beyond this scope. F3's and F7's natively support UART inversion, so almost any UART Tx pad will do, so it's a non-issue on those.
+ТАКЖЕ это лучше всего работает, если вы знаете, что SmartPort работает, так как вы будете использовать этот UART. Гораздо проще иметь дело с полётным контроллером F4, у которого есть выделенная площадка SmartPort. Если выделенной площадки нет, придётся разбираться с инверсией, что выходит за рамки этого документа. F3 и F7 изначально поддерживают инверсию UART, так что подойдёт почти любая площадка Tx UART, и на них это не проблема.
 
-**IMPORTANT!** Don't disconnect power while flashing/upgrading your Rx!
+**ВАЖНО!** Не отключайте питание во время прошивки/обновления вашего Rx!
 
-- Connect the copter to your computer via USB (if the Rx powers up, might as well stop - it should not power up), and note the COM port
-- Go to **Ports** tab and note the UART SmartPort is on, and subtract 1 (e.g., if SmartPort is on UART 3, then 2 is the number you want)
-- Open the Betaflight App, connect your copter, access CLI
-- Enter and send command `serialpassthrough 2 57600` (where '2' is the UART ID; remember, UART 3 is actually ID 2, UART 2 would be 1, and UART 1 would be 0), then press **ENTER**.
+- Подключите коптер к компьютеру через USB (если Rx включится, можно остановиться — он не должен включаться) и запомните COM-порт
+- Перейдите на вкладку **Ports** и запомните, на каком UART находится SmartPort, и вычтите 1 (например, если SmartPort на UART 3, то нужное вам число — 2)
+- Откройте Betaflight App, подключите коптер, войдите в CLI
+- Введите и отправьте команду `serialpassthrough 2 57600` (где '2' — ID UART; помните, UART 3 на самом деле имеет ID 2, UART 2 — 1, а UART 1 — 0), затем нажмите **ENTER**.
 
-If all went well, you should see:
+Если всё прошло хорошо, вы должны увидеть:
 
 `Port 2 opened, baud = 57600`
 
 `Forwarding, power cycle to exit`
 
-- Close the Betaflight App (but do not power cycle the FC)
-- Start the **FrSky_Update_sport_rev**... tool (this will be found in the folder where the contents of _Tool-FrSky update sport_ were extracted to)
-- Select the COM port (whatever the Betaflight App was using).
-- Then click the **File** button and navigate to where you extracted the firmware update for your Rx. The tool is now waiting to find a device; the bottom of the tool window will show "_Finding device..."_
-- Apply power to the copter (LiPo), which will power the Rx.
+- Закройте Betaflight App (но не перезапускайте питание FC)
+- Запустите инструмент **FrSky_Update_sport_rev**... (он находится в папке, куда было распаковано содержимое _Tool-FrSky update sport_)
+- Выберите COM-порт (тот, который использовал Betaflight App).
+- Затем нажмите кнопку **File** и перейдите туда, куда вы распаковали обновление прошивки для вашего Rx. Теперь инструмент ждёт обнаружения устройства; внизу окна инструмента будет показано "_Finding device..._"
+- Подайте питание на коптер (LiPo), что включит Rx.
 
-If that went well, you should see the firmware version at the bottom of the tool window, instead of "Finding device". If this is not the case, then it didn't work.
+Если всё прошло хорошо, внизу окна инструмента вы увидите версию прошивки вместо "Finding device". Если это не так, значит, не получилось.
 
-- If okay up to this point, click the **Download** button...the status message at the bottom should now read "Please wait, in progressing" (their typo, not mine)
+- Если до этого момента всё в порядке, нажмите кнопку **Download**... сообщение о состоянии внизу теперь должно гласить "Please wait, in progressing" (это их опечатка, не моя)
 
-## If the Rx is powered up by USB
+## Если Rx включается от USB {#if-the-rx-is-powered-up-by-usb}
 
-It happens in some cases. If you have such a setup, you will need some way to disconnect the receiver, i.e. use a plug. Reconnect it once the tool window shows "_Finding device..."_ and flashing will commence. Try at own risk.
+Иногда так бывает. Если у вас такая конфигурация, вам нужен какой-то способ отключить приёмник, например разъём. Подключите его снова, когда в окне инструмента появится "_Finding device..._", и прошивка начнётся. Пробуйте на свой страх и риск.
 
-## NOTES
+## ПРИМЕЧАНИЯ {#notes}
 
-From BryceJ:
-On my Spracingf3 board with a CP210x it would only work if I had my MSP changed to 57600 as well. Not sure what is the issue there. (If you change the MSP speed make sure you reconnect to the configurator at 57600 as well)
+От BryceJ:
+На моей плате Spracingf3 с CP210x это работало, только если я также менял MSP на 57600. Не уверен, в чём там проблема. (Если вы меняете скорость MSP, не забудьте также переподключиться к конфигуратору на 57600)
 
-If you use the PID/VTx adjustment on the taranis, make sure that still works. There was a couple versions that it didn't.
+Если вы используете регулировку PID/VTx на taranis, убедитесь, что она по-прежнему работает. Было несколько версий, где она не работала.
 
-For disconnecting the XSR, if you have the plug still on there you can plug and unplug that. On a x4r it would be a little more annoying if you direct soldered it.
+Для отключения XSR, если у вас ещё есть разъём, его можно подключить и отключить. На x4r это было бы немного более неудобно, если вы припаяли его напрямую.
 
-## minimOSD Serial Pass-through
+## Последовательный проброс для minimOSD {#minimosd-serial-pass-through}
 
-Allows use of the MW OSD Configurator to adjust settings and load fonts.
+Позволяет использовать MW OSD Configurator для изменения настроек и загрузки шрифтов.
 
-[Video](https://www.youtube.com/watch?v=5ABd0gz3ckI)
+[Видео](https://www.youtube.com/watch?v=5ABd0gz3ckI)

@@ -1,67 +1,67 @@
-# Blackbox Explorer Power Spectral Density Charts
+# Графики спектральной плотности мощности в Blackbox Explorer {#blackbox-explorer-power-spectral-density-charts}
 
-The Blackbox Explorers spectrum analyser can show power spectral density (PSD) charts
+Анализатор спектра Blackbox Explorer может показывать графики спектральной плотности мощности (PSD)
 ![image](/img/blackbox/psd_1.jpg)
 
-The power spectral density charts show the noises level in standard dBm/Hz units.
-For example:
+Графики спектральной плотности мощности показывают уровень шума в стандартных единицах дБм/Гц.
+Например:
 
-- every 10dBm values difference mean the noise power relation as 10, 20dBm as 100, 30dBm as 1000
-- every 20dBm values difference mean the noise amplitude relation as 10, 40dBm as 100, 80dBm as 1000
+- каждые 10 дБм разницы значений означают отношение мощности шума: 10, 20 дБм — 100, 30 дБм — 1000
+- каждые 20 дБм разницы значений означают отношение амплитуды шума: 10, 40 дБм — 100, 80 дБм — 1000
 
-## The "Power spectral density" spectrum chart
+## График спектра «Спектральная плотность мощности» {#the-power-spectral-density-spectrum-chart}
 
-It shows the noises power spectral density by frequency.
+Он показывает спектральную плотность мощности шума по частоте.
 ![image](/img/blackbox/psd_2.jpg)
-The vertical slider can change curves smooth. The less smooth curve has more frequency resolution.
+Вертикальный ползунок может менять сглаживание кривых. Чем меньше сглаживание, тем выше частотное разрешение.
 ![image](/img/blackbox/psd_3.jpg)
-The mouse cursor shows current power values by pressing Shift key
+Курсор мыши показывает текущие значения мощности при нажатой клавише Shift
 ![image](/img/blackbox/psd_4.jpg)
 
-## The power spectral density by RPM heat map diagram ("PSD vs RPM")
+## Тепловая карта спектральной плотности мощности по оборотам («PSD vs RPM») {#the-power-spectral-density-by-rpm-heat-map-diagram-psd-vs-rpm}
 
-It shows the noise power spectral density by frequency and RPM.
+Она показывает спектральную плотность мощности шума по частоте и оборотам.
 ![image](/img/blackbox/psd_5.jpg)
-It has the next settings by using the three number input fields in the right-up charts corner:
+У неё есть следующие настройки через три поля числового ввода в правом верхнем углу графика:
 
-- "Max dBm" - to set maximum power level what is showed as white color at the chart
-- "Min dBm" - to set minimum power level what is showed as black color at the chart
-- "Limit dBm" - the power values what are less this limit are showed as black
+- "Max dBm" — задаёт максимальный уровень мощности, который отображается на графике белым цветом
+- "Min dBm" — задаёт минимальный уровень мощности, который отображается на графике чёрным цветом
+- "Limit dBm" — значения мощности ниже этого предела отображаются чёрным
 
-The mouse cursor shows current power values by pressing Shift key
+Курсор мыши показывает текущие значения мощности при нажатой клавише Shift
 ![image](/img/blackbox/psd_6.jpg)
 
-## The power spectral density by throttle heat map diagram ("PSD vs Throttle")
+## Тепловая карта спектральной плотности мощности по газу («PSD vs Throttle») {#the-power-spectral-density-by-throttle-heat-map-diagram-psd-vs-throttle}
 
-It shows the noises power spectral density by frequency and throttle.
-It looks like power spectral density by RPM.
-But the power spectral density by RPM is more helpfull, when the RPM filter works.
+Она показывает спектральную плотность мощности шума по частоте и газу.
+Выглядит как спектральная плотность мощности по оборотам.
+Но спектральная плотность мощности по оборотам полезнее, когда работает фильтр RPM.
 ![image](/img/blackbox/psd_7.jpg)
 
-## Blackbox Explorer Power spectral density curves comparison
+## Сравнение кривых спектральной плотности мощности в Blackbox Explorer {#blackbox-explorer-power-spectral-density-curves-comparison}
 
-It possible to compare several spectrums by using of power spectral density spectrum chart.
-It possible to compare up to 6 spectrums.
+Можно сравнивать несколько спектров с помощью графика спектральной плотности мощности.
+Можно сравнивать до 6 спектров.
 
-To compare PSD spectrums for one log file curves:
+Чтобы сравнить спектры PSD для кривых одного лог-файла:
 
-- to show "Power spectral density" chart for curve
-- to select several curves by Ctrl + Mouse click at the curves legend
-- to analyse spectrums difference
-- to press "Clr" button to remove the all compared curves
-- to repeate Ctr + Mouse click at some curve to remove it from comparison
+- показать график «Спектральная плотность мощности» для кривой
+- выбрать несколько кривых с помощью Ctrl + щелчка мыши по легенде кривых
+- проанализировать разницу спектров
+- нажать кнопку "Clr", чтобы убрать все сравниваемые кривые
+- повторить Ctrl + щелчок по какой-либо кривой, чтобы убрать её из сравнения
   ![image](/img/blackbox/psd_8.jpg)
 
-To compare PSD spectrums for different log file curves:
+Чтобы сравнить спектры PSD для кривых разных лог-файлов:
 
-- to show "Power spectral density" for the first log file curve
-- to press "Exp" (Export) button. The spectrum data will exported to .CSV file
-- to export spectrums from some log files what you need for comparison
-- to show "Power spectral density" to compare some curve with other
-- to press "Imp" (Import) button. To select several exported curves log files for comparison by using Open file dialog
-- the sepctrums will showed at one chart for analyses
+- показать «Спектральную плотность мощности» для кривой первого лог-файла
+- нажать кнопку "Exp" (Export). Данные спектра будут экспортированы в файл .CSV
+- экспортировать спектры из нужных для сравнения лог-файлов
+- показать «Спектральную плотность мощности», чтобы сравнить какую-либо кривую с другими
+- нажать кнопку "Imp" (Import). Выбрать несколько экспортированных лог-файлов кривых для сравнения в диалоге открытия файла
+- спектры будут показаны на одном графике для анализа
   ![image](/img/blackbox/psd_9.jpg)
   ![image](/img/blackbox/psd_10.jpg)
 
-The legends width and position can set in User settings dialog box
+Ширину и положение легенды можно задать в диалоговом окне пользовательских настроек
 ![image](/img/blackbox/psd_11.jpg)

@@ -1,89 +1,89 @@
-# Feed Forward 2.0
+# Feed Forward 2.0 {#feed-forward-20}
 
-Betaflight 4.1 brings us `Feed Forward 2.0` - a comprehensive set of updates to FeedForward.
+Betaflight 4.1 приносит нам `Feed Forward 2.0` — комплексный набор обновлений FeedForward.
 
-Note that `ff_spread` from the development versions has been changed to `set ff_interpolate_sp = AVERAGED`. The time interval to spread is no longer required.
+Учтите, что `ff_spread` из разрабатываемых версий изменён на `set ff_interpolate_sp = AVERAGED`. Интервал времени для распределения больше не требуется.
 
-## What is FeedForward?
+## Что такое FeedForward? {#what-is-feedforward}
 
-FeedForward (FF) is a drive factor that increases stick responsiveness. It is proportional to the instantaneous derivative, or 'rate of change' of stick movement. The faster the sticks are moving, the more FeedForward we get. FeedForward helps P drive the quad into turns. Unlike P, FeedForward cannot cause oscillation, no matter how much FF is added.
+FeedForward (FF) — это фактор привода, который повышает отзывчивость на стики. Он пропорционален мгновенной производной, или «скорости изменения» движения стиков. Чем быстрее движутся стики, тем больше FeedForward мы получаем. FeedForward помогает P-составляющей вводить квадрокоптер в повороты. В отличие от P, FeedForward не может вызвать колебания, сколько бы FF ни было добавлено.
 
-With FeedForward, we get better stick responsiveness without pushing P so high as to cause wobbles. It also reduces the delay time between input and response. Less delay means less error and less I windup/overshoot. It is great for racing, LOS and radical freestyle flying. It isn't great for cinematic HD.
+С FeedForward мы получаем лучшую отзывчивость на стики, не поднимая P настолько высоко, чтобы вызвать качания. Он также уменьшает задержку между вводом и откликом. Меньшая задержка означает меньшую ошибку и меньшее накопление/перерегулирование I. Это отлично подходит для гонок, полётов по прямой видимости и радикального фристайла. Это не очень хорошо для кинематографичного HD.
 
-Too much FeedForward can cause:
+Слишком большой FeedForward может вызвать:
 
-- overshoot at the start of a flip, particularly when the sticks hit 100% travel
-- exaggerated responsiveness to RC steps
-- amplification of shaking when the pilot is cold or nervous
-- spikes in the motor traces and brief shakes with big RC steps
-- gyro getting ahead of setpoint
+- перерегулирование в начале флипа, особенно когда стики доходят до 100 % хода
+- преувеличенную отзывчивость на ступеньки RC
+- усиление дрожания, когда пилот замёрз или нервничает
+- всплески в записях моторов и короткие качания при больших ступеньках RC
+- опережение гироскопом задания
 
-Since RC data comes into the flight controller in 'packets', we actually get a series of sudden steps coming in. The derivative of an instant step is an infinitely high spike, which is basically useless. Back in 3.4.0 we introduced 'filter' mode RC smoothing, where an 'input' lowpass filter rounded off those steps; the derivative now became a wider spike that we could use. We then applied a 'derivative' lowpass over that spike, which smoothed it out into a kind of 'lump' of FF for each incoming step. AUTO RC filtering adapts the smoothing filters dynamically to the apparent incoming RC step rate; manual setups can be fine-tuned to any desired degree of smoothness, at the cost of input delay.
+Поскольку данные RC приходят в полётный контроллер «пакетами», мы фактически получаем серию внезапных ступенек. Производная мгновенной ступеньки — бесконечно высокий всплеск, который практически бесполезен. Ещё в 3.4.0 мы ввели сглаживание RC в режиме «filter», где входной фильтр нижних частот скруглял эти ступеньки; производная теперь становилась более широким всплеском, который можно использовать. Затем мы применили фильтр нижних частот к производной поверх этого всплеска, который сглаживал его в своего рода «горб» FF для каждой входящей ступеньки. Фильтрация RC в режиме AUTO динамически адаптирует сглаживающие фильтры к кажущейся частоте входящих ступенек RC; ручные настройки можно тонко подстроить до любой желаемой степени гладкости ценой задержки ввода.
 
-Currently erratic RC steps are a major problem. OpenTx 2.3 improves on this a bit for FrSky users. TBS are introducing a 'locked 150hz mode' that may be better.
+Сейчас нерегулярные ступеньки RC — серьёзная проблема. OpenTx 2.3 немного улучшает это для пользователей FrSky. TBS вводит «режим фиксированных 150 Гц», который может быть лучше.
 
-4.1 introduces several novel `ff_2.0` technologies that improve on these limitations.
+4.1 вводит несколько новых технологий `ff_2.0`, которые улучшают эти ограничения.
 
-## ff_boost
+## ff_boost {#ff_boost}
 
-This is a fantastic new feature that markedly reduces delay in fast setpoint changes.
+Это фантастическая новая функция, которая заметно снижает задержку при быстрых изменениях задания.
 
-Most motors take time to spin up / slow down. They need to be pushed harder at the very start of a move than in the middle. FF and P both ramp up slowly at the start of a move because initially our fingers move slowly and most pilots use Expo in their Rates setup. So until now, the motors haven't got that immediate push needed unless really high FF gains were used (250+). But with FF gains of that magnitude, overshoot is hard to control, especially because of SuperRate being applied at the end of the stick travel, really causing FF to boost the move right when we need the quad to start to slow down to not overshoot.
+Большинству моторов нужно время, чтобы раскрутиться / замедлиться. В самом начале манёвра их нужно толкать сильнее, чем в середине. FF и P нарастают медленно в начале манёвра, потому что сначала наши пальцы движутся медленно, а большинство пилотов используют Expo в настройке рейтов. Поэтому до сих пор моторы не получали нужного немедленного толчка, если не использовались действительно высокие усиления FF (250+). Но с усилениями FF такого порядка перерегулирование трудно контролировать, особенно потому что SuperRate применяется в конце хода стика, что действительно заставляет FF усиливать манёвр именно тогда, когда квадрокоптер должен начать замедляться, чтобы не перерегулировать.
 
-'ff_boost' is a PID parameter that is proportional to the stick acceleration. Technically it is the second derivative of Setpoint.
+'ff_boost' — это параметр ПИД, пропорциональный ускорению стика. Технически это вторая производная задания.
 
-Being the second derivative, `ff_boost` peaks really early in a move, the instant the sticks start moving. It then eases away to zero when the sticks are at mid-travel, because at constant stick velocity we have lots of FF, but no acceleration. ff_boost finally goes negative as the sticks slow down.
+Будучи второй производной, `ff_boost` достигает пика очень рано в манёвре, в момент, когда стики только начинают двигаться. Затем он спадает до нуля, когда стики находятся в середине хода, потому что при постоянной скорости стика у нас много FF, но нет ускорения. Наконец, ff_boost становится отрицательным, когда стики замедляются.
 
-The acceleration component does exactly what we need to help overcome motor delay - pushes early, eases off mid-move, and actively slows down the motors at the end. With the right amount of FF and ff_boost, a responsive quad can have nearly completely lag-free tracking of inputs and not get overshoot.
+Компонент ускорения делает именно то, что нужно, чтобы помочь преодолеть задержку моторов — толкает рано, ослабевает в середине манёвра и активно замедляет моторы в конце. При правильном количестве FF и ff_boost отзывчивый квадрокоптер может отслеживать вводы почти совсем без запаздывания и не получать перерегулирования.
 
-Typically `set ff_boost = 15`, the default, is about right for most quads. Larger values may be used on low-authority quads or quads with motors that are slow to spool up. More than 40 would be unusual.
+Обычно `set ff_boost = 15` (значение по умолчанию) подходит большинству квадрокоптеров. Большие значения можно использовать на квадрокоптерах с малой authority или с моторами, которые медленно раскручиваются. Значения больше 40 были бы необычными.
 
-The strength of the boost is directly linked to the amount of FF set in the PIDs. Think of ff_boost as a 'factor' that modulates the timing of how your FF gets applied to the motors. More boost brings the FF on earlier.
+Сила усиления напрямую связана с количеством FF, заданным в ПИД. Думайте о ff_boost как о «факторе», который модулирует момент применения вашего FF к моторам. Больший boost включает FF раньше.
 
-Advanced users who can log should do a test flight with fast twitchy inputs, quick left/right stabs, and look for the timing and amount of their FF signal. Ideally P should have little work left to do when the boost/FF components are correct.
+Продвинутые пользователи, умеющие писать логи, должны выполнить тестовый полёт с быстрыми резкими вводами, быстрыми рывками влево/вправо, и посмотреть на момент и величину своего сигнала FF. В идеале у P должно остаться мало работы, когда компоненты boost/FF настроены правильно.
 
-ff_boost can work without any other of the ff_2.0 features being active.
+ff_boost может работать без каких-либо других функций ff_2.0.
 
-## ff_interpolate_sp
+## ff_interpolate_sp {#ff_interpolate_sp}
 
-This is a 'digital' way of calculating FF from each new RC 'step'. It gives a cleaner feedforward trace than with the old 'filter' method, with less delay.
+Это «цифровой» способ вычисления FF из каждой новой «ступеньки» RC. Он даёт более чистую запись feedforward, чем старый метод «filter», с меньшей задержкой.
 
-`set ff_interpolate_sp = ON` analyzes each new incoming RC data packet, and the calculated change in setpoint is converted to an immediate step up in FF. Each step up is held constant until the next RC data step arrives.
+`set ff_interpolate_sp = ON` анализирует каждый новый входящий пакет данных RC, и вычисленное изменение задания преобразуется в немедленную ступеньку вверх в FF. Каждая ступенька удерживается постоянной до прихода следующей ступеньки данных RC.
 
-The sharp corner of the FF step can be smoothed according to the rc_smoothing_derivative lowpass filter frequency. This is set dynamically by default in AUTO mode, but can be manually overridden if desired. 120hz is a good smoothing value for a clean feed-forward trace. 20hz smooths out traces with a fair bit of up and down; 10hz may be needed for very long range and cinematic quads where the large steps from 50hz mode and poor quality links can make the quad jerky in turns.
+Резкий угол ступеньки FF можно сгладить в соответствии с частотой фильтра нижних частот rc_smoothing_derivative. Она задаётся динамически по умолчанию в режиме AUTO, но при желании её можно переопределить вручную. 120 Гц — хорошее значение сглаживания для чистой записи feed-forward. 20 Гц сглаживает записи с заметными подъёмами и спадами; 10 Гц может понадобиться для очень дальних полётов и кинематографичных квадрокоптеров, где большие ступеньки в режиме 50 Гц и связь низкого качества могут делать квадрокоптер дёрганым в поворотах.
 
-Dropped RC packets will normally cause sudden FF drops to zero. `set ff_interpolate_sp = AVERAGE` is intended to help manage this specific issue. Alternatively, a low rc_smoothing_derivative filtering value can smooth the drops out a bit, at the cost of incoming RC delay.
+Потерянные пакеты RC обычно вызывают внезапные падения FF до нуля. `set ff_interpolate_sp = AVERAGE` предназначен для помощи в этой конкретной проблеме. В качестве альтернативы низкое значение фильтрации rc_smoothing_derivative может немного сгладить эти падения ценой задержки входящего RC.
 
-## ff_max_rate_limit
+## ff_max_rate_limit {#ff_max_rate_limit}
 
-ff_max_rate_limit attenuates / prevents FF induced overshoot at the start of a flip.
+ff_max_rate_limit ослабляет / предотвращает вызванное FF перерегулирование в начале флипа.
 
-When performing quick flips or rolls, the sticks typically stop suddenly when they hit the physical limit of their travel. With Expo and SuperRate applied to your Rates, the rate of increase in Setpoint is greatest just before the sticks stop. At this point in time, the quad itself is turning really fast and has a ton of rotational momentum. The Expo\SuperRate effect means FF is absolutely massive too. All this, just before the sticks suddenly come to a grinding halt.
+При выполнении быстрых флипов или бочек стики обычно внезапно останавливаются, когда достигают физического предела своего хода. Благодаря Expo и SuperRate в ваших рейтах скорость роста задания наибольшая непосредственно перед остановкой стиков. В этот момент квадрокоптер сам вращается очень быстро и имеет огромный вращательный момент. Эффект Expo\SuperRate означает, что FF тоже абсолютно огромен. И всё это прямо перед тем, как стики внезапно резко останавливаются.
 
-Significant overshoot, even with a lot of D, is basically inevitable. In previous versions, you could use D_min to boost your D-gains high enough to compensate, but it was difficult to find the balance. Additionally, the transition would be sudden and the opposing pair of motors have to spin up and go full throttle, which in turn causes wobbles on the other axes and makes the quad climb. Using a ton of D to control this has its own problems, eg noise and dumbing down responsiveness at other times.
+Значительное перерегулирование, даже при большом D, практически неизбежно. В предыдущих версиях можно было использовать D_min, чтобы поднять усиления D достаточно высоко для компенсации, но найти баланс было трудно. Кроме того, переход был бы внезапным, и противоположной паре моторов пришлось бы раскрутиться и выйти на полный газ, что, в свою очередь, вызывает качания на других осях и заставляет квадрокоптер взмывать. Использование огромного D для контроля этого имеет свои проблемы, например шум и снижение отзывчивости в другое время.
 
-ff_max_rate_limit predictively identifies situations in which the sticks are likely to hit their limit, and cuts FF in anticipation of that happening. It kind of 'looks ahead' and pre-emptively reduces FF just at the right time, typically totally eliminating the overshoot that would otherwise happen.
+ff_max_rate_limit прогнозирующе определяет ситуации, в которых стики, вероятно, достигнут своего предела, и уменьшает FF в преддверии этого. Он своего рода «смотрит вперёд» и упреждающе уменьшает FF как раз в нужный момент, обычно полностью устраняя перерегулирование, которое иначе произошло бы.
 
-A major benefit is that it markedly reduces the need for the opposing motors to spin up. Flips become cleaner and more accurate than before, and climb on flipping under LOS conditions is much less.
+Большое преимущество в том, что он заметно снижает потребность в раскрутке противоположных моторов. Флипы становятся чище и точнее, чем раньше, а подъём при флипах в полётах по прямой видимости гораздо меньше.
 
-The default value of 100 works well, and attempts to reach FF outputs of 0 as gyro values reach setpoint.
-Lower values result in feedforward influence tapering to 0 at a percentage of those values (e.g. at a value of 50, in a sustained flip, once gyro reaches half the setpoint value the feedforward term will taper to zero). Higher values allow for feedforward to continue influencing the PID controller. For higher authority craft this will cause overshoot, but for authority-limited craft these higher values can be very beneficial.
-ff_max_rate_limit is not active as the sticks return to center.
+Значение по умолчанию 100 работает хорошо и стремится привести выходы FF к 0 по мере того, как значения гироскопа достигают задания.
+Меньшие значения приводят к тому, что влияние feedforward спадает до 0 при определённом проценте этих значений (например, при значении 50 в затяжном флипе, как только гироскоп достигает половины значения задания, член feedforward спадает до нуля). Большие значения позволяют feedforward продолжать влиять на регулятор ПИД. Для аппарата с высокой authority это вызовет перерегулирование, но для аппарата с ограниченной authority эти большие значения могут быть очень полезны.
+ff_max_rate_limit не активен, когда стики возвращаются в центр.
 
-To determine ff_max_rate_limit and ff_boost works best, look at the start of a hard flip in BlackBox Explorer and see if there is any overshoot. If with ff_max_rate_limit = 100 there is still too much overshoot, first evaluate if Feedforward or P-term is driving overshoot at the time of interest. If so, try ff_max_rate_limit = 95. If the overshoot is too well controlled, try 105 to 110. The range of adjustment is quite tight.
+Чтобы определить, как лучше всего работают ff_max_rate_limit и ff_boost, посмотрите на начало жёсткого флипа в BlackBox Explorer и проверьте, есть ли перерегулирование. Если при ff_max_rate_limit = 100 перерегулирование всё ещё слишком велико, сначала оцените, вызывает ли перерегулирование в интересующий момент Feedforward или P-составляющая. Если да, попробуйте ff_max_rate_limit = 95. Если перерегулирование контролируется слишком хорошо, попробуйте 105–110. Диапазон регулировки довольно узкий.
 
-## ff_interpolate_sp = AVERAGED
+## ff_interpolate_sp = AVERAGED {#ff_interpolate_sp--averaged}
 
-Since FF is calculated for each incoming RC step, we have a problem when a new step doesn't arrive as it should.
+Поскольку FF вычисляется для каждой входящей ступеньки RC, у нас есть проблема, когда новая ступенька не приходит должным образом.
 
-Usually this is caused by 'dropped packets', or when a TBS or R9 Rx switches out of 150hz mode to the slower 50hz mode. Anytime this happens, FF would normally drop suddenly to zero; when the next valid data value comes in, a double-height step up occurs. These zero/double-height pairs in the FF trace are very messy.
+Обычно это вызвано «потерянными пакетами» или когда Rx TBS или R9 переключается из режима 150 Гц в более медленный режим 50 Гц. Всякий раз, когда это происходит, FF обычно внезапно падает до нуля; когда приходит следующее достоверное значение данных, происходит ступенька двойной высоты. Такие пары нуль/двойная высота в записи FF очень грязные.
 
-In `AVERAGED` mode, the interpolation algorithm averages each two successive feed forward values. In the case of a sudden drop to zero with a large subsequent step up, this is changed to a smaller drop, a middle value, and a jump up. Overall the steps are smaller.
+В режиме `AVERAGED` алгоритм интерполяции усредняет каждые два последовательных значения feed forward. В случае внезапного падения до нуля с последующей большой ступенькой вверх это превращается в меньшее падение, среднее значение и прыжок вверх. В целом ступеньки меньше.
 
-There is a downside to using `AVERAGED`. If the pilot makes a fast input, then suddenly holds the sticks perfectly still, ff_spread will hold FF at the previous, high, value for the set time, rather than dropping to zero immediately as it should. This can cause an overshoot for the duration set by the extend value. It is most easily seen at the start of a flip when the sticks hit their physical limit, but can happen at other times.
+У использования `AVERAGED` есть недостаток. Если пилот делает быстрый ввод, а затем внезапно держит стики совершенно неподвижно, ff_spread будет удерживать FF на предыдущем высоком значении в течение заданного времени, вместо того чтобы немедленно упасть до нуля, как должно быть. Это может вызвать перерегулирование на время, заданное значением extend. Легче всего это заметить в начале флипа, когда стики достигают физического предела, но это может случиться и в другое время.
 
-`AVERAGED` is most useful for long-range / cinematic quads with substantial RC smoothing.
+`AVERAGED` наиболее полезен для дальних / кинематографичных квадрокоптеров со значительным сглаживанием RC.
 
-For racers and general use the quality of the RC link depends mostly on how good your antennas are and how far you plan to fly. Close-in racing with good antennas, especially with Futaba and some Spectrum radios that have very consistent RC steps, can work best without averaging.
+Для гонщиков и общего использования качество связи RC в основном зависит от того, насколько хороши ваши антенны и как далеко вы собираетесь летать. Гонки вблизи с хорошими антеннами, особенно с радио Futaba и некоторыми аппаратурами Spectrum, которые имеют очень стабильные ступеньки RC, могут лучше всего работать без усреднения.
 
-For technical details and more info,check the [original pull request #8623](https://github.com/betaflight/betaflight/pull/8623)
+Технические подробности и дополнительную информацию см. в [исходном pull request #8623](https://github.com/betaflight/betaflight/pull/8623)

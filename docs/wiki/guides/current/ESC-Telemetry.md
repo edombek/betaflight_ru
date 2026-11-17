@@ -1,67 +1,67 @@
-# ESC Telemetry
+# Телеметрия ESC {#esc-telemetry}
 
-There are two ways to get ESC data to the flight controller:
+Есть два способа получить данные ESC в полётный контроллер:
 
-- DShot Telemetry, which means sending data back from the ESC over the same single DShot signal wire that is being used to control the motors
-- Serial ESC Telemetry, where one or more ESCs are connected to the flight controller by a serial port.
+- телеметрия DShot, то есть отправка данных обратно с ESC по тому же единственному сигнальному проводу DShot, который используется для управления моторами
+- последовательная телеметрия ESC, когда один или несколько ESC подключены к полётному контроллеру через последовательный порт.
 
 :::note
-This document explains the process of getting RPM and related data from the ESC to the Flight Controller. It does not discuss how to get that data from the Flight Controller back to the radio receiver.
+Этот документ описывает процесс получения оборотов и связанных данных от ESC к полётному контроллеру. Он не описывает, как получить эти данные с полётного контроллера обратно в радиоприёмник.
 :::
 
-## DShot Telemetry
+## Телеметрия DShot {#dshot-telemetry}
 
-### DShot RPM Telemetry
+### Телеметрия оборотов DShot {#dshot-rpm-telemetry}
 
-JoeLucid, in March 2019, developed the bidirectional DShot code to send RPM data back to the Flight Controller via the singe DShot communication wire. RPM telemetry over DShot was a significant improvement over serial ESC telemetry because it updated the data much faster, and required no additional wiring. It is now supported by nearly all DShot ESC firmware.
+JoeLucid в марте 2019 года разработал код двунаправленного DShot для отправки данных об оборотах обратно в полётный контроллер по единственному проводу связи DShot. Телеметрия оборотов через DShot стала значительным улучшением по сравнению с последовательной телеметрией ESC, потому что данные обновлялись гораздо быстрее и не требовали дополнительной проводки. Сейчас она поддерживается почти всеми прошивками ESC с DShot.
 
-DShot RPM Telemetry provided the following user benefits:
+Телеметрия оборотов DShot дала пользователям следующие преимущества:
 
-- [RPM filtering](/docs/wiki/guides/current/DSHOT-RPM-Filtering), where dynamic notch filters tracked each motor's center frequency - 12 dynamic RPM filters for a quadcopter - greatly improving RPM based noise rejection
-- [Dynamic Idle](/docs/wiki/guides/current/Dynamic-Idle), where the drive to the motors can be rapidly changed, under PID control, so that a motor's RPM does not fall below a defined minimum RPM value. Compared to a simple minimum idle throttle value, this reduces the likelihood of a desync and allows the PIDs to use the full range of motor drive values.
-- [RPM Limiting](/docs/wiki/release/Betaflight-4-5-Release-Notes#162-rpm-limiter-build-option), which allows the user to limit maximum average RPM, for spec class racing.
-- RPM logging for testing and debugging. Since Debug values can be shown in the OSD, we can display 'live' RPM values in the OSD.
+- [фильтрация по оборотам](/docs/wiki/guides/current/DSHOT-RPM-Filtering), когда динамические режекторные фильтры отслеживают центральную частоту каждого мотора — 12 динамических фильтров оборотов для квадрокоптера — значительно улучшая подавление шума, связанного с оборотами
+- [Dynamic Idle](/docs/wiki/guides/current/Dynamic-Idle), когда привод моторов может быстро меняться под управлением ПИД, чтобы обороты мотора не падали ниже заданного минимального значения. По сравнению с простым минимальным значением газа холостого хода это снижает вероятность десинка и позволяет ПИД использовать весь диапазон значений привода моторов.
+- [ограничение оборотов](/docs/wiki/release/Betaflight-4-5-Release-Notes#162-rpm-limiter-build-option), которое позволяет пользователю ограничивать максимальные средние обороты для гонок в классе spec.
+- запись оборотов для тестирования и отладки. Поскольку значения отладки можно показывать в OSD, мы можем отображать «живые» значения оборотов в OSD.
 
-### Extended DShot Telemetry
+### Расширенная телеметрия DShot {#extended-dshot-telemetry}
 
-This sends additional parameters such as ESC Temperature, Voltage, Current and others to the FC. It is not yet supported on all ESC firmwares, with Daniel Mosquera's [Bluejay](https://github.com/bird-sanctuary/bluejay) being most up-to-date.
+Она отправляет в FC дополнительные параметры, такие как температура ESC, напряжение, ток и другие. Пока она поддерживается не всеми прошивками ESC; наиболее актуальна [Bluejay](https://github.com/bird-sanctuary/bluejay) от Daniel Mosquera.
 
-We don't have a wiki article about EDT, but it is described in these [Betaflight Github EDT PR's](https://github.com/betaflight/betaflight/pulls?q=is%3Apr+EDT) and on this [bird-sanctuary's GitHub page](https://github.com/bird-sanctuary/extended-dshot-telemetry).
+У нас нет статьи в вики про EDT, но она описана в этих [PR Betaflight на Github по EDT](https://github.com/betaflight/betaflight/pulls?q=is%3Apr+EDT) и на [странице bird-sanctuary на GitHub](https://github.com/bird-sanctuary/extended-dshot-telemetry).
 
-## Serial ESC Telemetry
+## Последовательная телеметрия ESC {#serial-esc-telemetry}
 
-The following information is quite old and may not be accurate.
+Следующая информация довольно старая и может быть неточной.
 
-### Requirements:
+### Требования: {#requirements}
 
-- Supported flight controller with Betaflight version 3.1.0 RC1 or later.
-- Betaflight App version 1.8.5 or later.
-- ESC with Serial Telemetry enabled (usually requires AM32 or BLHeli32)
-- A spare hardware UART on the flight controller.
-- (Optional) Telemetry from flight controller to RC receiver.
+- поддерживаемый полётный контроллер с Betaflight версии 3.1.0 RC1 или новее.
+- Betaflight App версии 1.8.5 или новее.
+- ESC с включённой последовательной телеметрией (обычно требуется AM32 или BLHeli32)
+- свободный аппаратный UART на полётном контроллере.
+- (необязательно) телеметрия от полётного контроллера к приёмнику RC.
 
-### Procedure:
+### Порядок действий: {#procedure}
 
-**Install the ESCs** to the quad and connect the ESC's Tx pin, and ground, to the RX pin of the spare hardware UART on the flight controller. With individual ESCs, a loom to split the single wire from the RX pin of the UART into four wires (one for each ESC) will be required.
+**Установите ESC** на квадрокоптер и подключите пин Tx ESC и землю к пину RX свободного аппаратного UART на полётном контроллере. При отдельных ESC потребуется жгут, разделяющий единственный провод от пина RX UART на четыре провода (по одному на каждый ESC).
 
-**Open the Betaflight App (V 1.8.5 or later) and go to the Ports tab.**
+**Откройте Betaflight App (версии 1.8.5 или новее) и перейдите на вкладку Ports.**
 
-Find the UART that the ESC telemetry is connected to and in the column marked "Sensor Input", select ESC in the left box and leave AUTO in the right box. Don't forget to hit the "save and reboot" button.
+Найдите UART, к которому подключена телеметрия ESC, и в столбце «Sensor Input» выберите ESC в левом поле, а в правом оставьте AUTO. Не забудьте нажать кнопку «save and reboot».
 
-**Still in Betaflight App, switch to the Configuration tab.**
+**Не выходя из Betaflight App, перейдите на вкладку Configuration.**
 
-_**Make sure you are using the DShot protocol for ESC communication!**_
+_**Убедитесь, что для связи с ESC используется протокол DShot!**_
 
-Under "Other Features", make sure that "ESC_SENSOR" is enabled.
+В разделе «Other Features» убедитесь, что включён «ESC_SENSOR».
 
-On the Battery Voltage section enable "VBAT" and select ESC Sensor from the drop down menu below. Configure the cell voltages as required. (Defaults should be fine)
+В разделе Battery Voltage включите «VBAT» и выберите ESC Sensor в раскрывающемся меню ниже. Настройте напряжения ячеек по необходимости. (Значения по умолчанию должны подойти)
 
-On the Current Sensor section enable "CURRENT_METER" and select ESC Sensor from the drop down menu below. Configure the scale and offset as required. (Defaults should be fine)
+В разделе Current Sensor включите «CURRENT_METER» и выберите ESC Sensor в раскрывающемся меню ниже. Настройте масштаб и смещение по необходимости. (Значения по умолчанию должны подойти)
 
-_To test, set it all up then plug in the flight controller as well as the battery, open the configurator to the configuration tab and arm via the tx within a few seconds of powering on the flight controller. PROPS OFF ON THE BENCH!_
+_Для проверки всё настройте, затем подключите полётный контроллер и батарею, откройте вкладку конфигурации в конфигураторе и армируйте с аппаратуры в течение нескольких секунд после включения полётного контроллера. ПРОПЕЛЛЕРЫ ДОЛЖНЫ БЫТЬ СНЯТЫ НА СТЕНДЕ!_
 
-**Confirm that telemetry is being received by the transmitter.**
+**Убедитесь, что телеметрия принимается аппаратурой.**
 
-If using a Taranis, don't forget to arm the quad when you "Discover Sensors" or the ESC telemetry won't be discovered.
+Если используется Taranis, не забудьте армировать квадрокоптер при «Discover Sensors», иначе телеметрия ESC не будет обнаружена.
 
-Taranis users may want to change the "FUEL" sensor from % to mAh for an accurate reading.
+Пользователям Taranis, возможно, стоит изменить датчик «FUEL» с % на мАч для точных показаний.

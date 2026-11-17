@@ -1,74 +1,74 @@
-# Launch Control
+# Launch Control {#launch-control}
 
-## Description
+## Описание {#description}
 
-Adds a race start assistance system that allows the pilot to pitch forward and then release the sticks with the quad holding position for the race start. Available starting with Betaflight 4.0.
+Добавляет систему помощи при старте гонки, которая позволяет пилоту наклонить аппарат вперёд, а затем отпустить стики, и квадрокоптер удерживает положение для старта гонки. Доступно начиная с Betaflight 4.0.
 
-## Safety
+## Безопасность {#safety}
 
-While the quad is actively in Launch Control it may appear to be docile and safe. In reality it's anything but. You should treat it as if it's a powerful beast ready to leap ferociously at any point. Never take your hands off the controls and be prepared to disarm. Never stand close or allow others to. Follow all normal safety considerations.
+Пока квадрокоптер активно находится в режиме Launch Control, он может казаться послушным и безопасным. На самом деле это совсем не так. Относитесь к нему как к мощному зверю, готовому в любой момент яростно прыгнуть. Никогда не убирайте руки с управления и будьте готовы дизармиться. Никогда не стойте близко и не позволяйте это другим. Соблюдайте все обычные меры безопасности.
 
-## Launch procedure:
+## Порядок запуска: {#launch-procedure}
 
-- Launch Control mode switch is enabled
-- Arm
-- Leave throttle at minimum
-- Pitch quad forward to desired angle
-- Recenter sticks
-- Advance throttle to launch
+- тумблер режима Launch Control включён
+- армирование
+- газ оставлен на минимуме
+- наклонить квадрокоптер вперёд на нужный угол
+- вернуть стики в центр
+- поднять газ для запуска
 
-Example video: https://youtu.be/_S0rn3zcN0Q
+Пример видео: https://youtu.be/_S0rn3zcN0Q
 
-## Mode switch configuration:
+## Настройка тумблера режима: {#mode-switch-configuration}
 
-For Launch Control to be enabled the mode must be configured. The state of the mode is captured at arming so the pilot has multiple options on how he wishes to set it up. Options include a dedicated switch, a momentary toggle held when arming, tied directly to the arming switch, or even always active.
+Чтобы Launch Control был включён, режим должен быть настроен. Состояние режима фиксируется при армировании, поэтому у пилота есть несколько вариантов, как его настроить. Варианты включают отдельный тумблер, моментный тумблер, удерживаемый при армировании, привязку напрямую к тумблеру армирования или даже постоянную активность.
 
-## Parameters:
+## Параметры: {#parameters}
 
-**`launch_control_mode`**: Allows `NORMAL` (default), `PITCHONLY`, and `FULL`.
+**`launch_control_mode`**: допускает `NORMAL` (по умолчанию), `PITCHONLY` и `FULL`.
 
-- `NORMAL`: designed for launching off the ground balanced on a bottom-mount battery. Roll and pitch will hold position. Yaw control is available but the PID controller will not attempt to hold yaw position.
-- `PITCHONLY`: for use with race launch stands or possibly off the ground with top-mount batteries. Disables roll and yaw completely. Also the front motors are kept at idle to minimize chances of falling off the stand. Do not use this mode if trying to balance off a battery as the quad will fall forward since the front motors will not react.
-- `FULL`: Like `NORMAL` but adds position holding for yaw as well. Use care with this option as yaw tends to windup if left too long.
+- `NORMAL`: предназначен для запуска с земли с балансировкой на нижней батарее. Крен и тангаж удерживают положение. Управление рысканием доступно, но регулятор ПИД не будет пытаться удерживать положение по рысканию.
+- `PITCHONLY`: для использования со стартовыми стойками для гонок или, возможно, для запуска с земли с верхней батареей. Полностью отключает крен и рыскание. Кроме того, передние моторы держатся на холостом ходу, чтобы минимизировать вероятность падения со стойки. Не используйте этот режим при балансировке на батарее, так как квадрокоптер упадёт вперёд, поскольку передние моторы не будут реагировать.
+- `FULL`: как `NORMAL`, но дополнительно удерживает положение по рысканию. Будьте осторожны с этим вариантом, так как при слишком долгом удержании рыскание склонно накапливаться.
 
-**`launch_trigger_allow_reset`**: Allows `OFF` and `ON` (default).
+**`launch_trigger_allow_reset`**: допускает `OFF` и `ON` (по умолчанию).
 
-Determines the launch triggering reset behavior. After a launch is triggered we want to disable the feature so that if the pilot crashes and then re-arms Launch Control will not be active.
+Определяет поведение сброса срабатывания запуска. После срабатывания запуска мы хотим отключить функцию, чтобы, если пилот разбился и затем снова армировался, Launch Control не был активен.
 
-- `ON`: Allows the pilot to reset the Launch Control trigger by turning the mode switch off and back on again while disarmed. Use this method if you've configured your mode switch in such a way that you can optionally enable it.
-- `OFF`: Launch Control cannot be reset and will be disabled until a power cycle or flight controller reboot. This method should be used if you can't independently disable the mode like if it's enabled all the time or tied to the arming switch.
+- `ON`: позволяет пилоту сбросить срабатывание Launch Control, выключив и снова включив тумблер режима в дизарме. Используйте этот метод, если тумблер режима настроен так, что его можно включать по желанию.
+- `OFF`: Launch Control нельзя сбросить, и он будет отключён до перезапуска питания или перезагрузки полётного контроллера. Этот метод следует использовать, если вы не можете независимо отключить режим — например, если он включён постоянно или привязан к тумблеру армирования.
 
-As long as the launch has not been triggered the pilot can arm/disarm multiple times and the feature will still be available. So if the quad was to fall off the blocks for example the pilot can reposition and simply re-arm.
+Пока запуск не сработал, пилот может армироваться и дизармиться несколько раз, и функция будет по-прежнему доступна. Так что если квадрокоптер, например, упал со стойки, пилот может переставить его и просто снова армироваться.
 
-**`launch_trigger_throttle_percent`**: Allows 0 - 90 (default 20).
+**`launch_trigger_throttle_percent`**: допускает 0 - 90 (по умолчанию 20).
 
-Adds a throttle deadband below which Launch Control will be active. The launch will be triggered once throttle exceeds the configured percent. Higher values provide a more aggressive launch as the throttle will "jump" to the configured percentage. Setting to 0 will cause the trigger to be `min_check`. The default value of 20 provides a good initial deadband to prevent accidental triggering while still providing a good "jump" off the blocks. Be careful with higher values as the quad can be quite aggressive when launching.
+Добавляет мёртвую зону газа, ниже которой Launch Control активен. Запуск сработает, как только газ превысит заданный процент. Большие значения дают более агрессивный запуск, так как газ «прыгает» до заданного процента. Значение 0 сделает порогом `min_check`. Значение по умолчанию 20 даёт хорошую начальную мёртвую зону, предотвращая случайное срабатывание, но при этом обеспечивая хороший «прыжок» со стойки. Будьте осторожны с большими значениями, так как при запуске квадрокоптер может быть довольно агрессивным.
 
-**`launch_control_gain`**: Allows 0 - 200 (default 40).
+**`launch_control_gain`**: допускает 0 - 200 (по умолчанию 40).
 
-Determines the Iterm gain used to hold position. If the quad has difficulty holding position then increase this value. Be careful with high values as windup can occur. If you hear the motors continuing to speed up while position is being held then the gain is likely too high. Basically you want to use the lowest value that works acceptably. While raised up in the launch position it's normal for the quad to move around a little. In this position it's very susceptible to wind in particular. Normally a little motion won't be a problem and it's not necessary to try to tune this with increased gain.
+Определяет усиление I-составляющей, используемое для удержания положения. Если квадрокоптеру трудно удерживать положение, увеличьте это значение. Будьте осторожны с высокими значениями, так как может возникнуть накопление. Если вы слышите, что моторы продолжают раскручиваться во время удержания положения, то усиление, вероятно, слишком велико. В общем, нужно использовать наименьшее значение, которое приемлемо работает. Пока квадрокоптер поднят в положение запуска, нормально, что он немного двигается. В этом положении он особенно подвержен ветру. Обычно небольшое движение не проблема, и нет необходимости пытаться настроить это увеличением усиления.
 
-## Accelerometer Integration
+## Интеграция с акселерометром {#accelerometer-integration}
 
-If the accelerometer is enabled then additional feedback will be presented in the OSD that indicates the current pitch angle. The pilot can use this to fine tune their launch angle for consistency.
+Если акселерометр включён, в OSD будет показана дополнительная информация, указывающая текущий угол тангажа. Пилот может использовать её для точной настройки угла запуска для стабильности.
 
-**`launch_angle_limit`**: Allows 0 - 80 (default 0)
+**`launch_angle_limit`**: допускает 0 - 80 (по умолчанию 0)
 
-Allows the pilot to optionally set an angle limit that will limit the forward pitch. Provides an assist to help the pilot attain a consistent launch angle. It is simply a limit that prevents any more forward pitch when reached. The quad will not actively or automatically go to this angle. Pilot can still adjust the angle lower if desired. Setting to 0 disables the limit.
+Позволяет пилоту дополнительно задать ограничение угла, которое ограничит наклон вперёд. Даёт помощь пилоту в достижении стабильного угла запуска. Это просто ограничение, которое не даёт наклониться ещё сильнее при достижении. Квадрокоптер не будет активно или автоматически переходить к этому углу. Пилот по-прежнему может уменьшить угол, если захочет. Значение 0 отключает ограничение.
 
-## OSD Integration
+## Интеграция с OSD {#osd-integration}
 
-If the warnings element is enabled then when Launch Control is active a `LAUNCH` indicator will be displayed. Also make sure that the Launch Control warning option is enabled (`osd_warn_launch_control = ON`). Additionally if the accelerometer is enabled the current pitch angle will be appended like `LAUNCH 25`.
+Если включён элемент предупреждений, то при активном Launch Control будет отображаться индикатор `LAUNCH`. Также убедитесь, что включена опция предупреждения Launch Control (`osd_warn_launch_control = ON`). Кроме того, если акселерометр включён, текущий угол тангажа будет добавлен, например `LAUNCH 25`.
 
-**Added in 4.2:** The OSD warning will start to blink when the throttle gets within 10% of the trigger percentage. Provides a visual indication that the throttle is close to triggering a launch.
+**Добавлено в 4.2:** предупреждение OSD начнёт мигать, когда газ окажется в пределах 10 % от процента срабатывания. Это визуально показывает, что газ близок к запуску.
 
-All of the Launch Control parameters can be adjusted in the OSD menus. They're under PROFILE -> MISC PP -> LAUNCH CONTROL.
+Все параметры Launch Control можно настроить в меню OSD. Они находятся в PROFILE -> MISC PP -> LAUNCH CONTROL.
 
-## NOTES
+## ПРИМЕЧАНИЯ {#notes}
 
-Launch Control will not activate if any of the following are true:
+Launch Control не активируется, если верно любое из следующего:
 
-- Arming while in a flight mode other than acro
-- MOTOR_STOP is enabled and the motors are not spinning when armed (airmode is off)
-- 3D feature is enabled
-- Using stick arming
+- армирование в режиме полёта, отличном от acro
+- включён MOTOR_STOP и моторы не вращаются при армировании (airmode выключен)
+- включена функция 3D
+- используется армирование стиками

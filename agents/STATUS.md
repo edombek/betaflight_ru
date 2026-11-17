@@ -6,11 +6,11 @@
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 114 / 383 md-файлов (30%), 13 780 / 62 936 строк (22%)
+- **Переведено:** 126 / 383 md-файлов (33%), 14 750 / 62 936 строк (23%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** батч 10 `docs/wiki/guides/current` (12 файлов 67–91 строка)
+- **Следующий шаг:** батч 11 `docs/wiki/guides/current` (крупные: Serial 482, GPS-Rescue 531, Magnetometer 614)
 
 ## Прогресс по фазам
 
@@ -19,7 +19,7 @@
 | 0    | Импорт upstream, сборка, dev-сервер                      |     — |      — | готово   |
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
-| 3    | `wiki/guides/current`                                    |    94 |     73 | в работе |
+| 3    | `wiki/guides/current`                                    |    94 |     85 | в работе |
 | 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |      0 | ожидает  |
 | 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
@@ -47,3 +47,4 @@
 - 2026-11-17 — седьмой батч `docs/wiki/guides/current` (7 файлов 265–308 строк: GPS, управление FPV-камерой, самолёт, Pinio, SmartAudio, принципы фристайла, регулировки в полёте); verify и build OK.
 - 2026-11-17 — восьмой батч `docs/wiki/guides/current` (3 файла 329–379 строк: сервоприводы, Failsafe, фильтрация RPM DShot); verify и build OK.
 - 2026-11-17 — девятый батч `docs/wiki/guides/current` (4 файла 398–448 строк: приёмники, микшер, VTX, режимы отладки); verify и build OK.
+- 2026-11-17 — десятый батч `docs/wiki/guides/current` (12 файлов 67–91 строка: PSD-графики, дисплей, телеметрия ESC, Launch Control, IRC Tramp, serial passthrough, армирование, MSP-управление, SPI RX, Feed Forward 2.0, телеметрия, FPort); verify и build OK.

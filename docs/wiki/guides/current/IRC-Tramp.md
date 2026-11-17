@@ -1,76 +1,76 @@
-# IRC Tramp
+# IRC Tramp {#irc-tramp}
 
-## Prerequisite
+## Предварительные условия {#prerequisite}
 
-You own a IRC Tramp HV which has at least firmware version 1.26. Units distributed during summer 2016 at several FPV events do not have support yet for the serial interface. Units produced and shipped directly from china after the official launch should have version 1.26. For the serial interface to work on firmware 1.26, the TNR tag should be disconnected, otherwise, the tag is actively preventing the serial interface to work. This limitation will be discarded in the next batch starting mid february and including firmware version 1.27.
+У вас есть IRC Tramp HV с прошивкой как минимум версии 1.26. Устройства, распространённые летом 2016 года на нескольких FPV-мероприятиях, ещё не поддерживают последовательный интерфейс. Устройства, произведённые и отгруженные напрямую из Китая после официального запуска, должны иметь версию 1.26. Чтобы последовательный интерфейс работал на прошивке 1.26, метка TNR должна быть отключена, иначе она активно мешает работе последовательного интерфейса. Это ограничение будет снято в следующей партии, начиная с середины февраля и включая прошивку версии 1.27.
 
-So basically, here is the checklist:
+Так что в основном вот контрольный список:
 
-- firmware >= 1.26
-- disconnect TNR tag on firmware == 1.26
+- прошивка >= 1.26
+- отключить метку TNR на прошивке == 1.26
 
-**_Please note:_** the firmware version included is not necessarily the one on the label. Mine reads "Batch 01" and "1.22". However, after reading the firmware version (through the serial interface), it turns out to be "1.26".
+**_Обратите внимание:_** версия прошивки на наклейке не обязательно совпадает с фактической. У меня написано "Batch 01" и "1.22". Однако после чтения версии прошивки (через последовательный интерфейс) выясняется, что это "1.26".
 
-## Setup
+## Настройка {#setup}
 
-- Wiring
-  Just wire the Tramp T (telemetry) wire to a free hardware UART (TX) port.
+- Подключение
+  Просто подключите провод T (телеметрии) Tramp к свободному аппаратному порту UART (TX).
 
-- Configuration
-  The up to date configurator supports easy configuration of the SmartAudio on the selected port.
+- Конфигурация
+  Актуальный конфигуратор поддерживает простую настройку SmartAudio на выбранном порту.
 
-1. Goto Ports tab
-2. Select IRC Tramp from Peripherals drop down menu
-3. Speed can be left at AUTO.
+1. Перейдите на вкладку Ports
+2. Выберите IRC Tramp в раскрывающемся меню Peripherals
+3. Скорость можно оставить AUTO.
 
-![Select IRC Tramp from peripherals](https://cloud.githubusercontent.com/assets/14850998/22005847/ddc6641a-dca9-11e6-8de3-64dc39ecb5cf.png)
+![Выбор IRC Tramp в peripherals](https://cloud.githubusercontent.com/assets/14850998/22005847/ddc6641a-dca9-11e6-8de3-64dc39ecb5cf.png)
 
-## IRC Tramp CMS guide
+## Руководство по CMS для IRC Tramp {#irc-tramp-cms-guide}
 
-The top menu for IRC Tramp VTX looks like this.
-![IRC Tramp CMS menu](https://cloud.githubusercontent.com/assets/14850998/21991074/8bd7c464-dc54-11e6-822c-53defecdc915.jpg)
-While most of the entries are intuitive, there are several things that need additional explanation.
+Верхнее меню для VTX IRC Tramp выглядит так.
+![Меню CMS IRC Tramp](https://cloud.githubusercontent.com/assets/14850998/21991074/8bd7c464-dc54-11e6-822c-53defecdc915.jpg)
+Хотя большинство пунктов интуитивно понятны, несколько вещей требуют дополнительных пояснений.
 
-### Status Line
+### Строка состояния {#status-line}
 
-The status line on the top menu page of Tramp VTX menu indicates current status of the vtx in the following format:
+Строка состояния на главной странице меню VTX Tramp показывает текущее состояние VTX в следующем формате:
 
 ```
 * bc ffff tppp
 ```
 
-where
+где
 
-`b` : Current transmitting band, `A` (BOSCAM A), `B` (BOSCAM B), `E` (BOSCAM E), `F` (FatShark/NexWave) or 'R' (Raceband).
+`b` : текущий передающий диапазон, `A` (BOSCAM A), `B` (BOSCAM B), `E` (BOSCAM E), `F` (FatShark/NexWave) или 'R' (Raceband).
 
-`c` : Current transmitting channel, `1` through `8`.
+`c` : текущий передающий канал, с `1` по `8`.
 
-`ffff`: Current transmitting frequency.
+`ffff`: текущая передающая частота.
 
-`t`: Current thermal protection status. If thermal protection is in effect, this field is '`*`', otherwise space ('` `').
+`t`: текущее состояние тепловой защиты. Если тепловая защита действует, в этом поле '`*`', иначе пробел ('` `').
 
-`ppp`: Current transmitting RF power, numeric value in mW (milli-Watt).
+`ppp`: текущая передающая RF-мощность, числовое значение в мВт (милливаттах).
 
-Note that the status line indicates "running" status of the VTX device, and values may be different from band, channel and power setting entries below the status line.
+Учтите, что строка состояния показывает состояние «работы» устройства VTX, и значения могут отличаться от указанных ниже строки состояния настроек диапазона, канала и мощности.
 
-### Thermal Protection
+### Тепловая защита {#thermal-protection}
 
-When the thermal protection is in effect, the device will automatically regulate the RF power. Therefore, value set by `POWER` entry will not be displayed on the status line.
+Когда действует тепловая защита, устройство автоматически регулирует RF-мощность. Поэтому значение, заданное пунктом `POWER`, не будет отображаться в строке состояния.
 
-## Modify VTX Settings (TBS Unify / TrampHV) using FrSky TARANIS Betaflight LUA script
+## Изменение настроек VTX (TBS Unify / TrampHV) с помощью LUA-скрипта Betaflight для FrSky TARANIS {#modify-vtx-settings-tbs-unify--tramphv-using-frsky-taranis-betaflight-lua-script}
 
 https://github.com/betaflight/betaflight-tx-lua-scripts/releases
 
-## Modify VTX Settings (TBS Unify / Tramp HV / RTC6705 ) using Spektrum VTX Setup Menu
+## Изменение настроек VTX (TBS Unify / Tramp HV / RTC6705) с помощью меню настройки VTX Spektrum {#modify-vtx-settings-tbs-unify--tramp-hv--rtc6705--using-spektrum-vtx-setup-menu}
 
-Any VTX that is configurable from CMS and CLI can also be controlled using a Spektrum TX with VTX Setup menus, introduced in betaflight 3.3.0.
+Любым VTX, который настраивается из CMS и CLI, также можно управлять с аппаратуры Spektrum с меню VTX Setup, появившимися в betaflight 3.3.0.
 
-![Spektrum VTX Setup menu](/img/Spektrum_VTX_Control_menu.jpg)
+![Меню настройки VTX Spektrum](/img/Spektrum_VTX_Control_menu.jpg)
 
-If you are using telemetry and a SPM4649T receiver, you can also see the current VTX status on the same VTX Setup screen. This can be very useful if VTX settings are changed in some other way than from the Transmitter VTX Setup menu.
+Если вы используете телеметрию и приёмник SPM4649T, вы также можете увидеть текущее состояние VTX на том же экране VTX Setup. Это может быть очень полезно, если настройки VTX изменены каким-то другим способом, а не из меню VTX Setup аппаратуры.
 
-![Spektrum VTX Status and Setup menu](/img/Spektrum_VTX_Control_status_menu_1.21exp.jpg)
+![Меню состояния и настройки VTX Spektrum](/img/Spektrum_VTX_Control_status_menu_1.21exp.jpg)
 
-## Modify VTX Configuration (TBS Unify / TrampHV) using CLI Settings
+## Изменение конфигурации VTX (TBS Unify / TrampHV) настройками CLI {#modify-vtx-configuration-tbs-unify--tramphv-using-cli-settings}
 
-As of Betaflight version 3.3.0, CLI settings to modify the VTX configuration are supported. See the [VTX CLI Settings](/docs/wiki/guides/current/VTX#vtx-cli-settings) page for more information.
+Начиная с Betaflight версии 3.3.0 поддерживаются настройки CLI для изменения конфигурации VTX. Дополнительную информацию см. на странице [настройки VTX в CLI](/docs/wiki/guides/current/VTX#vtx-cli-settings).

@@ -1,67 +1,67 @@
-# Display
+# Дисплей {#display}
 
-Betaflight supports displays to provide information to you about your aircraft and Betaflight state.
+Betaflight поддерживает дисплеи, показывающие информацию об аппарате и состоянии Betaflight.
 
-When the aircraft is armed the display does not update so flight is not affected. When disarmed the display cycles between various pages.
+Когда аппарат армирован, дисплей не обновляется, чтобы полёт не затрагивался. В дизарме дисплей переключается между разными страницами.
 
-There is currently no way to change the information on the pages, the list of pages or the time between pages - Code submissions via pull-requests are welcomed!
+Сейчас нет способа изменить информацию на страницах, список страниц или время между страницами — предложения кода через pull-request приветствуются!
 
-## Supported Hardware
+## Поддерживаемая аппаратура {#supported-hardware}
 
-At this time no other displays are supported other than the SSD1306 / UG-2864HSWEG01.
+На данный момент поддерживаются только дисплеи SSD1306 / UG-2864HSWEG01.
 
-## Configuration
+## Настройка {#configuration}
 
-From the CLI enable the `DISPLAY` feature
+В CLI включите функцию `DISPLAY`
 
 ```
 feature DISPLAY
 ```
 
-### SSD1306 OLED displays
+### OLED-дисплеи SSD1306 {#ssd1306-oled-displays}
 
-The SSD1306 display is a 128x64 OLED display that is visible in full sunlight, small and consumes very little current.  
-This makes it ideal for aircraft use.
+Дисплей SSD1306 — это OLED-дисплей 128x64, который виден при ярком солнечном свете, мал и потребляет очень мало тока.
+Это делает его идеальным для использования на аппарате.
 
-There are various models of SSD1306 boards out there, they are not all equal and some require additional modifications
-before they work. Choose wisely!
+Существуют разные модели плат SSD1306, они не все одинаковы, и некоторые требуют дополнительных доработок,
+прежде чем заработают. Выбирайте с умом!
 
-Links to displays:
+Ссылки на дисплеи:
 
 - [banggood.com](http://www.banggood.com/0_96-Inch-4Pin-White-IIC-I2C-OLED-Display-Module-12864-LED-For-Arduino-p-958196.html) 0.96 Inch 4Pin White IIC I2C OLED Display Module 12864 LED For Arduino
 - [banggood.com](http://www.banggood.com/0_96-Inch-4Pin-IIC-I2C-Blue-OLED-Display-Module-For-Arduino-p-969147.html) 0.96 Inch 4Pin IIC I2C Blue OLED Display Module For Arduino
 - [wide.hk](http://www.wide.hk/products.php?product=I2C-0.96%22-OLED-display-module-%28-compatible-Arduino-%29) I2C 0.96" OLED display module
 
-The banggood.com display is the cheapest at the time fo writing and will correctly send I2C ACK signals.
+На момент написания дисплей banggood.com самый дешёвый и корректно отправляет сигналы подтверждения I2C (ACK).
 
-#### Crius CO-16
+#### Crius CO-16 {#crius-co-16}
 
-This display is best avoided but will work if you modify it.
+Этот дисплей лучше избегать, но он будет работать, если его доработать.
 
-Step 1
+Шаг 1
 
-As supplied the I2C ack signal is not sent because the manufacturer did not bridge D1 and D2 together. To fix this solder
-the two pins together as they enter the screen. Failure to do this will result is a screen that doesn't display anything.
+В поставляемом виде сигнал подтверждения I2C не отправляется, потому что производитель не соединил D1 и D2. Чтобы это исправить, припаяйте
+два пина вместе в месте их входа в экран. Если этого не сделать, экран ничего не покажет.
 
-Step 2
+Шаг 2
 
-Pin 14 must be disconnected from the main board using a scalpel. Then connect a 10nF or 100nF capacitor between pins 30 and the
-lifted pin 14.
+Пин 14 нужно отрезать от основной платы скальпелем. Затем подключите конденсатор 10 нФ или 100 нФ между пином 30 и
+отогнутым пином 14.
 
-Step 3
+Шаг 3
 
-Connect a 100K resistor between Pin 9 and the lifted Pin 14.
+Подключите резистор 100 КОм между пином 9 и отогнутым пином 14.
 
-Failure to perform steps 2 and 3 will result in a display that only works on power up some of the time any may display random dots
-or other display corruption.
+Если не выполнить шаги 2 и 3, дисплей будет иногда работать только при включении питания и может показывать случайные точки
+или другие артефакты.
 
-More can be read about this procedure here: http://www.multiwii.com/forum/viewtopic.php?f=6&t=2705&start=10
+Подробнее об этой процедуре можно прочитать здесь: http://www.multiwii.com/forum/viewtopic.php?f=6&t=2705&start=10
 
-![Crius CO-16 Diagram](Wiring/Crius%20CO-16%20OLED%20diagram.png)
-![Crius CO-16 Modification](Wiring/Crius%20CO-16%20OLED%20modifications.jpg)
+![Схема Crius CO-16](Wiring/Crius%20CO-16%20OLED%20diagram.png)
+![Доработка Crius CO-16](Wiring/Crius%20CO-16%20OLED%20modifications.jpg)
 
-## Connections
+## Подключение {#connections}
 
-Connect +5v, Ground, I2C SDA and I2C SCL from the flight controller to the display.
+Подключите +5 В, землю, I2C SDA и I2C SCL от полётного контроллера к дисплею.
 
-On Naze32 rev 5 boards the SDA and SCL pads are underneath the board.
+На платах Naze32 rev 5 площадки SDA и SCL находятся под платой.
