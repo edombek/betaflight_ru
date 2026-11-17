@@ -1,159 +1,159 @@
-# Position Hold 2025.12
+# Position Hold 2025.12 {#position-hold-202512}
 
-Betaflight 2025.12 introduces Altitude Hold and Position Hold.
+Betaflight 2025.12 добавляет удержание высоты (Altitude Hold) и удержание позиции (Position Hold).
 
-When used together, these features allow the pilot to hit a switch and the aircraft will hover at a fixed location and constant altitude, in Angle Mode. The sticks can then be used to ajust altitude and location. A GPS is essential, and a Magnetometer is strongly recommended.
+При совместном использовании эти функции позволяют пилоту нажать тумблер, и аппарат будет висеть в фиксированной точке на постоянной высоте в режиме Angle. Стиками затем можно корректировать высоту и положение. GPS обязателен, магнитометр настоятельно рекомендуется.
 
-## Quick-Start
+## Быстрый старт {#quick-start}
 
-- Include `ALTITUDE_HOLD` and `POSITION_HOLD` in your firmware build.
-- Ensure your GPS is working properly.
-- Ideally, include a Magnetometer and verify that it is working properly.
-- Set the hover throttle value accurately.
-- Enable both Altitude Hold and Position Hold on the same Mode switch.
-- Check that the aircraft hovers without drift in Angle Mode (ie, that the accelerometer is calibrated correctly. Field adjustments to Acc Cal can be made using the sticks.
-- Hover the quad and test carefully
-- Note that the aircraft will be in Angle mode - stick responses will be very different from usual.
+- Включите `ALTITUDE_HOLD` и `POSITION_HOLD` в сборку прошивки.
+- Убедитесь, что GPS работает правильно.
+- В идеале добавьте магнитометр и проверьте, что он работает правильно.
+- Точно задайте значение газа для висения.
+- Включите и Altitude Hold, и Position Hold на одном тумблере режимов.
+- Проверьте, что аппарат висит без сноса в режиме Angle (то есть что акселерометр откалиброван правильно. Подстройку Acc Cal в поле можно делать стиками.
+- Поднимите квад в висение и аккуратно проверьте
+- Учтите, что аппарат будет в режиме Angle — реакция на стики будет сильно отличаться от обычной.
 
-## Altitude Hold
+## Altitude Hold {#altitude-hold}
 
-Altitude Hold can be installed and tested independently of Position Hold.
+Altitude Hold можно установить и проверить независимо от Position Hold.
 
-Altitude Hold is intended to keep the quad at a constant altitude, automatically adjusting the throttle as required. The throttle must either be set to zero, or put somewhere within a deadband either side of the normal hover point, for the altitude to be kept stable. The target altitude can be adjusted up or down by putting the throttle above, or below, the deadband.
+Altitude Hold предназначен для удержания квада на постоянной высоте с автоматической корректировкой газа по мере необходимости. Чтобы высота оставалась стабильной, газ нужно либо обнулить, либо держать где-то в мёртвой зоне по обе стороны от обычной точки висения. Целевую высоту можно увеличивать или уменьшать, поднимая газ выше мёртвой зоны или опуская ниже неё.
 
-The accuracy of the altitude hold depends on a number of factors - the accuracy and stability of the altitude data, whether the PID values are optimal particular build, and how strong and gusty the wind is. In good conditions, with decent PIDs, altitude stability within half to one meter can be expected.
+Точность удержания высоты зависит от ряда факторов: точности и стабильности данных о высоте, оптимальности значений ПИД для конкретной сборки и силы и порывистости ветра. В хороших условиях с приличными ПИД можно ожидать стабильности высоты в пределах от половины до одного метра.
 
-If used 'alone' - i.e. without Position Hold, the aircraft's altitude should be stable, but there will be NO position stability; roll, pitch and yaw controls will work as they 'normally' do, and the craft will always be in Angle mode.
+Если использовать функцию «отдельно», то есть без Position Hold, высота аппарата должна быть стабильной, но стабильности позиции НЕ будет: управление креном, тангажом и рысканием будет работать «как обычно», и аппарат всегда будет в режиме Angle.
 
-Reliable altitude hold requires a good altitude source. A GPS alone is sufficient, but needs lot of satellites, and some of them must be low to the horizon. Sometimes enabling a Barometer will improve altitude estimation, particularly while hovering, but it may also cause altitude errors in gusty or windy conditions, when close to ground, if temperature changes, and when the speed of the aircraft changes. The accuracy and stability of the Altitude estimate can be checked in the Congfigurator Sensors tab. The default PIDs are intended for GPS only configurations, and may be a bit aggressive if a fast Barometer is added.
+Надёжное удержание высоты требует хорошего источника высоты. Одного GPS достаточно, но нужно много спутников, и некоторые из них должны быть низко над горизонтом. Иногда включение барометра улучшает оценку высоты, особенно в висении, но он также может давать ошибки высоты при порывистом или сильном ветре, вблизи земли, при изменении температуры и при изменении скорости аппарата. Точность и стабильность оценки высоты можно проверить на вкладке Sensors конфигуратора. ПИД по умолчанию рассчитаны на конфигурации только с GPS и могут оказаться слишком агрессивными, если добавить быстрый барометр.
 
-The pilot must configure a mode switch to enable Altitude Hold in Configurator's Modes tab.
+Пилот должен настроить тумблер режима для включения Altitude Hold на вкладке Modes конфигуратора.
 
-When active, if the throttle is kept within a deadband around the normal hover throttle stick position, the aircraft should maintain constant altitude.
+Когда функция активна, если газ держать в мёртвой зоне вокруг обычного положения стика газа для висения, аппарат должен сохранять постоянную высоту.
 
-To adjust the altitude to a higher value, the pilot should raise throttle above the deadband zone; the aircraft should climb at a velocity proportional to stick position. At full throttle, the aircraft will climb at the `alt_hold_adjust_rate` of 5m/s by default. If throttle is below the deadband, the aircraft will descend at a steady rate. However, if throttle is put all the way down, to zero, the aircraft will hover, and neither ascend nor descend. Putting throttle hard to zero is a kind of 'short-cut' to a 'fixed altitude hover'.
+Чтобы подняться выше, пилот должен поднять газ выше мёртвой зоны; аппарат должен набирать высоту со скоростью, пропорциональной положению стика. На полном газе аппарат будет набирать высоту со скоростью `alt_hold_adjust_rate`, по умолчанию 5 м/с. Если газ ниже мёртвой зоны, аппарат будет снижаться с постоянной скоростью. Однако если газ убрать полностью, до нуля, аппарат будет висеть и не будет ни подниматься, ни опускаться. Полное обнуление газа — это своего рода «быстрый путь» к «висению на фиксированной высоте».
 
-When Altitude Hold is initiated, throttle is initially set to the CLI `hover_throttle` value. A PID controller then adjusts the throttle, either side of the hover value, to maintain altitude. If the `hover_throttle` value is too low, the quad will immediately drop every time Altitude Hold starts, and if it is too high, the quad will immediately climb at the start. The response at the start should be used to fine-tune the correct value. When set correctly, there will be no sudden altitude change at the start. At the field, the hover throttle value can be adjusted via the GPS Rescue OSD sub-menu.
+При включении Altitude Hold газ изначально задаётся равным значению CLI `hover_throttle`. Затем ПИД-регулятор корректирует газ по обе стороны от значения висения, чтобы поддерживать высоту. Если значение `hover_throttle` слишком мало, квад сразу просядет каждый раз при включении Altitude Hold, а если слишком велико — сразу начнёт набирать высоту. По реакции в начале и следует точно подбирать правильное значение. При правильной настройке резкого изменения высоты в начале не будет. В поле значение газа для висения можно подстроить через подменю GPS Rescue в OSD.
 
-To keep the aircraft at constant height, throttle must be set either to:
+Чтобы удерживать аппарат на постоянной высоте, газ нужно задать либо:
 
-- a position within the deadband zone either side of the hover throttle value, or
-- zero (throttle all the way down)
+- в положение внутри мёртвой зоны по обе стороны от значения газа для висения, либо
+- в ноль (газ полностью вниз)
 
-If Altitude Hold is enabled as an emergency response to a rapid drop, or if the quad is climbing really fast, there will be overshoot, and often a bounce-back. The code cannot stop the quad instantly, but it should return to the initiation point within a few seconds. It's wise to check behaviour in situations like these, before relying on it.
+Если Altitude Hold включают как аварийную реакцию на быстрое падение или если квад набирает высоту очень быстро, будет перерегулирование и часто отскок. Код не может остановить квад мгновенно, но должен вернуть его к точке включения за несколько секунд. Разумно проверить поведение в таких ситуациях, прежде чем полагаться на функцию.
 
-Altitude Hold can be enabled while inverted, the quad just flips over, and should stay at that height.
+Altitude Hold можно включить и в перевёрнутом положении: квад просто перевернётся и должен остаться на этой высоте.
 
-While in Altitude Hold mode, the aircraft will enter Angle Mode. If Position Hold is not simultaneously enabled, Roll, Pitch and Yaw work normally - only the altitude is controlled.
+В режиме Altitude Hold аппарат перейдёт в режим Angle. Если Position Hold одновременно не включён, крен, тангаж и рыскание работают как обычно — управляется только высота.
 
-** CLI OPTIONS **
+** ОПЦИИ CLI **
 
-- `hover_throttle` : the initial value sent to throttle at the start of altitude hold. Too low and the quad drops every time you initiated altitude hold.
-- `alt_hold_adjust_rate` : Altitude responsiveness to throttle. This is intentionally a bit weak. Default is +5m/s at full throttle, and -5m/s on zero throttle.
-- `alt_hold_deadband` : the deadband either side of hover throttle in which altitude will automatically be held constant. Default is 20, or 20%. If, for example, hover throttle was 1400, a 20% deadband means hover with throttle anyhere in the range from 1320 to 1520
+- `hover_throttle` : исходное значение газа в начале удержания высоты. Слишком мало — и квад проседает каждый раз при включении удержания высоты.
+- `alt_hold_adjust_rate` : отзывчивость высоты на газ. Намеренно немного слабая. По умолчанию +5 м/с на полном газу и -5 м/с при нулевом газе.
+- `alt_hold_deadband` : мёртвая зона по обе стороны от газа висения, внутри которой высота автоматически удерживается постоянной. По умолчанию 20, то есть 20 %. Например, если газ висения был 1400, мёртвая зона 20 % означает висение при газе в диапазоне от 1320 до 1520.
 
-## Position Hold
+## Position Hold {#position-hold}
 
-Position Hold should be enabled at the same time as Altitude Hold, by configuring both to the same Mode Switch.
+Position Hold следует включать одновременно с Altitude Hold, назначив обе функции на один тумблер режимов.
 
-When enabled together, both the altitude, and the position of the quad, should be held constant. The aircraft will enter Angle Mode, and should quickly stop, then hover at the location it stops at.
+При совместном включении должна удерживаться постоянной и высота, и позиция квада. Аппарат перейдёт в режим Angle и должен быстро остановиться, а затем висеть в точке остановки.
 
-After stopping, the aircraft should stay within 1-2m of the target location, depending on the accuracy of the GPS signal, how windy it is, and how the PIDs are optimised. More aggressive PIDs will hold position better, but will result in lots of rapid small responses. Less aggressive PIDs will be smoother, but slower in response.
+После остановки аппарат должен оставаться в пределах 1–2 м от целевой точки — в зависимости от точности сигнала GPS, силы ветра и оптимизации ПИД. Более агрессивные ПИД лучше удерживают позицию, но дают много быстрых мелких реакций. Менее агрессивные ПИД плавнее, но медленнее реагируют.
 
-Position Hold requires a good GPS signal, and works best when an accurately calibrated and fully working Magnetometer is enabled.
+Position Hold требует хорошего сигнала GPS и лучше всего работает при включённом точно откалиброванном и полностью рабочем магнитометре.
 
-With a Magnetometer, accurate Position Hold is available immediately after takeoff.
+С магнитометром точное удержание позиции доступно сразу после взлёта.
 
-In contrast, when there is no Magnetometer, Position Hold **will not work** until the aircraft has been flown in a straight line, pitched forward, at a decent speed, for at least several seconds. The warning message `POSHOLD FAIL` will appear in the OSD in this case.
+Напротив, без магнитометра Position Hold **не будет работать**, пока аппарат не пролетит по прямой с наклоном вперёд на приличной скорости хотя бы несколько секунд. В этом случае в OSD появится предупреждение `POSHOLD FAIL`.
 
 :::caution
-If the Magnetometer returns false heading information, or if the GPS heading has become messed up, enabling Position Hold may cause the aircraft to tilt a lot, circle around, or even fly away at speed!
+Если магнитометр выдаёт неверную информацию о курсе или если курс по GPS испорчен, включение Position Hold может заставить аппарат сильно наклониться, кружить или даже улететь на скорости!
 :::
 
 :::note
-For information on setting up a Magnetometer, see the [Betaflght.com wiki](https://betaflight.com/docs/wiki/guides/current/magnetometer).
+Информацию о настройке магнитометра см. в [вики Betaflght.com](https://betaflight.com/docs/wiki/guides/current/magnetometer).
 :::
 
-While in Position Hold, the target position can be adjusted using Roll and Pitch inputs that exceed `pos_hold_deadband`. The quad can then be moved around, and even flown, using the sticks, a bit like normal Angle Mode, especially if the deadband is set to a low value. The deadband can be adjusted in the CLI with the `pos_hold_deadband` value, in percent stick distance out from centre, to suite your requirements. If `pos_hold_deadband` is set to zero, pitch and roll inputs will be completely ignored; the quad's location will be locked until the switch is reverted.
+В режиме Position Hold целевую позицию можно корректировать вводами крена и тангажа, превышающими `pos_hold_deadband`. Тогда квад можно перемещать и даже летать на нём стиками, примерно как в обычном режиме Angle, особенно если мёртвая зона задана малой. Мёртвую зону можно настроить в CLI значением `pos_hold_deadband` — в процентах отклонения стика от центра — под свои требования. Если `pos_hold_deadband` задан равным нулю, вводы тангажа и крена будут полностью игнорироваться; позиция квада будет заблокирована, пока тумблер не будет выключен.
 
-Stick responsiveness will be significantly less than in normal angle mode. The maximum angle that the pilot can command is half the `autopilot_max_angle` value, which itself defaults to 50 degrees.
+Отзывчивость на стики будет значительно меньше, чем в обычном режиме Angle. Максимальный угол, который может задать пилот, — половина значения `autopilot_max_angle`, которое само по умолчанию равно 50 градусам.
 
-The aircraft will stop quite hard when the sticks are re-centered, especially if it is moving at speed. For example, if the quad is moving at 10-15m/s forwards, the aircraft may apply the maximum default 50 degrees of pitch back to arrest forward speed. To get a smoother stop from speed, slow the aircraft down using the sticks before recentering them.
+Аппарат остановится довольно резко, когда стики возвращаются в центр, особенно если движется на скорости. Например, если квад летит вперёд на 10–15 м/с, аппарат может применить максимальные 50 градусов тангажа назад по умолчанию, чтобы погасить скорость. Чтобы остановиться плавнее, замедлите аппарат стиками перед возвратом их в центр.
 
-The `autopilot_max_angle` value may be increased to 70 degrees if more aggressive flight behaviours are needed.
+Значение `autopilot_max_angle` можно увеличить до 70 градусов, если нужны более агрессивные модели полёта.
 
-If both Position Hold and Altitude Hold are working, and failsafe is set to `landing mode`, the quad will enter a controlled descent phase at the current position, without drifting or falling. This is much nicer than the old method. GPS Rescue mode is still preferred over `landing mode`, for failsafe, and will take precedence over Position Hold.
+Если и Position Hold, и Altitude Hold работают, а failsafe настроен на `landing mode`, квад перейдёт в фазу контролируемого снижения в текущей позиции, без сноса и падения. Это гораздо приятнее старого метода. Для failsafe режим GPS Rescue по-прежнему предпочтительнее `landing mode` и имеет приоритет над Position Hold.
 
-### User CLI options\*\*
+### Параметры CLI для пользователя\*\* {#user-cli-options}
 
-- `pos_hold_without_mag = on` : permits Position Hold without a Magnetometer
-- `pos_hold_deadband` : the deadband around center stick position, default is 5%. If set to zero, sticks will be ignored. Smaller deadbands are nicer for adjusting position or flying around.
-- `autopilot_max_angle` : the maximum angle that the autopilot code can apply to the aircraft during a hard stop. Default is 50 degrees, max is 70. The maximum angle the pilot can command is half this value.
-- `autopilot_position_P` : the P value for position hold. There are also values for pid D, I and A values, where A is 'Acceleration'. Defaults are all 30. When too high, the quad will oscillate. When too low, control is loose. Take care when adjusting these, adjust them one at a time to learn what they do.
-- `autopilot_position_cutoff` : a smoothing filter applied to the PID D and A values. Default is 80, or 0.8Hz. There is still some jittering around like this. 50 is a lot smoother, but leads to vagueness in position control. 200 is very jittery. You choose.
-- `gyro_filter_debug_axis` : selects whether Pitch or Roll distances and PIDs are logged to the `autopilot_position` debug.
+- `pos_hold_without_mag = on` : разрешает Position Hold без магнитометра
+- `pos_hold_deadband` : мёртвая зона вокруг центрального положения стиков, по умолчанию 5 %. Если задать ноль, стики будут игнорироваться. Меньшие мёртвые зоны удобнее для корректировки позиции или полёта.
+- `autopilot_max_angle` : максимальный угол, который автопилот может применить к аппарату при жёсткой остановке. По умолчанию 50 градусов, максимум 70. Максимальный угол, который может задать пилот, — половина этого значения.
+- `autopilot_position_P` : значение P для удержания позиции. Есть также значения pid D, I и A, где A — «Acceleration» (ускорение). По умолчанию все 30. При слишком высоких значениях квад будет колебаться. При слишком низких управление будет рыхлым. Будьте осторожны при настройке: меняйте их по одному, чтобы понять, что они делают.
+- `autopilot_position_cutoff` : сглаживающий фильтр, применяемый к значениям PID D и A. По умолчанию 80, то есть 0,8 Гц. При этом всё ещё есть некоторое дрожание. 50 — гораздо плавнее, но управление позицией становится размытым. 200 — очень дёргано. Выбор за вами.
+- `gyro_filter_debug_axis` : выбирает, будут ли расстояния и ПИД по тангажу или крену записываться в отладку `autopilot_position`.
 
-### Pre-flight checks
+### Проверки перед полётом {#pre-flight-checks}
 
-- If using a Magnetometer, validate the heading carefully with Configurator's home screen. Check by comparing the heading value against the compass on a mobile phone. The Mag should reads close to zero when the aircraft points North, near 90 when East, 180 when South, etc.It doesn't have to be perfect, but should have an error of less than 20 degrees. Check it remains accurate at pitch angles +/- 60 degrees.
-- Hover in Angle mode and confirm that the Acc is calibrated and the hover is stable. Sticks can be used to fine-tune to a perfect hover.
-- Test Altitude Hold first, alone, and check that there is no immediate drop, or climb in height, the moment you engage Altitude Hold. Adjust `hover_throttle` until altitude doesn't abruptly change when Altitude Hold is engaged. Practice adjusting altitude up or down using throttle.
-- Then enable Position Hold on the same Mode switch. Make sure you have lots of GPS sats.
-- If the aircraft does not have a Mag, it must be flown straight ahead, at some decent speed, with zero roll or yaw input, for at least 50-100m, sometimes more, until the home arrow points straight up when you are flying directly towards home. This 'calibrates' the heading of the craft to the GPS heading information. Unless this is done, Position Hold will not be available, and will not work.
-- If the aircraft has a Mag, there is no need to worry about flying forward; Position Hold can be used from the moment you take off.
-- When you're ready to test Position Hold, hover a couple of meters in the air, LOS and engage both Altitude Hold and Position Hold at the same time. Be ready to undo the Position Hold switch or disarm immediately. The aircraft should just stay where it is. It may drift around within about a 1m radius.
-- If it immediately flys off at a bad angle, or circles around vaguely, then the heading information from either Mag or GPS is bad. If you have no Mag, try flying straight again for 50-100m at a decent speed, with no roll or yaw input.
-- If it shakes a lot or oscillates, the PIDs are too high.
-- Confirm that you can adjust the position using the Roll and Pitch sticks. Do this cautiously and gently. It will not feel 'normal'. When you want to slow down, do so 'gently', or manually wash the speed off by reversing your pitch input before entering the sticks. Otherwise, sudden stops at high speed will cause abrupt pitch changes, because the quad will try to stop as quickly as possible.
-- Get a good feel for the 'control' over position hold with LOS flying before using it FPV.
+- При использовании магнитометра тщательно проверьте курс на главном экране конфигуратора. Сравните значение курса с компасом на мобильном телефоне. Магнитометр должен показывать близко к нулю, когда аппарат смотрит на север, около 90 на восток, 180 на юг и т. д. Идеальность не требуется, но ошибка должна быть меньше 20 градусов. Проверьте, что точность сохраняется при углах тангажа +/- 60 градусов.
+- Проверьте висение в режиме Angle и убедитесь, что Acc откалиброван и висение стабильно. Стиками можно точно подстроить до идеального висения.
+- Сначала проверьте Altitude Hold отдельно и убедитесь, что в момент включения Altitude Hold нет мгновенного проседания или набора высоты. Подстраивайте `hover_throttle`, пока высота не перестанет резко меняться при включении Altitude Hold. Потренируйтесь менять высоту вверх и вниз газом.
+- Затем включите Position Hold на том же тумблере режимов. Убедитесь, что у вас много спутников GPS.
+- Если у аппарата нет магнитометра, нужно пролететь прямо вперёд на приличной скорости без ввода крена или рыскания хотя бы 50–100 м, иногда больше, пока стрелка дома не будет смотреть прямо вверх, когда вы летите прямо к дому. Это «калибрует» курс аппарата по информации о курсе от GPS. Без этого Position Hold будет недоступен и не заработает.
+- Если у аппарата есть магнитометр, беспокоиться о полёте вперёд не нужно; Position Hold можно использовать с момента взлёта.
+- Когда будете готовы проверить Position Hold, поднимитесь на пару метров, в прямой видимости, и включите одновременно Altitude Hold и Position Hold. Будьте готовы выключить тумблер Position Hold или сразу дизармиться. Аппарат должен просто остаться на месте. Он может дрейфовать в радиусе около 1 м.
+- Если он сразу улетает под плохим углом или невнятно кружит, значит информация о курсе от магнитометра или GPS плохая. Если магнитометра нет, попробуйте снова пролететь прямо 50–100 м на приличной скорости без ввода крена или рыскания.
+- Если он сильно трясётся или колеблется, ПИД слишком высокие.
+- Убедитесь, что можете корректировать позицию стиками крена и тангажа. Делайте это осторожно и мягко. Ощущения не будут «обычными». Когда захотите замедлиться, делайте это «мягко» или вручную гасите скорость обратным вводом тангажа перед возвратом стиков в центр. Иначе резкие остановки на скорости вызовут резкие изменения тангажа, потому что квад будет стараться остановиться как можно быстрее.
+- Хорошо прочувствуйте «управление» позицией в Position Hold в полётах по прямой видимости, прежде чем использовать её в FPV.
 
-### Safety functions
+### Функции безопасности {#safety-functions}
 
-- The aircraft cannot be armed in Position Hold or Altitude Hold.
-- Position Hold will not work:
-  - if there is no GPS 3D fix.
-  - if there is no Mag, and the GPS has not yet provided a workable heading because the aircraft has not been flown cleanly pitched forward for long enough, or not fast enough
-  - when there is a Mag, and it is needed because the GPS Heading is not available as a fallback (see above), or the Mag is 'not healthy', ie broken, or has never been calibrated.
-- The `POS HOLD FAIL` message appears in the OSD if Position Hold is attempted and any of the above checks fail, or if the sanity check fails.
-- By default, Mag is required. The pilot can permit Pos Hold without Mag only with `set pos_hold_without_mag = on`
-- If `pos_hold_without_mag` is set to on, and there is no Mag, Position Hold will not be available immediately after takeoff, and will not be permitted until the GPS has provided a useful heading. The user must fly in a straight line with a solid pitch forward angle, and no roll or yaw input, for several seconds at least, to orient the IMU to the GPS. Until that orientation takes place, Position Hold will not initiate, and will show the failure warning in the OSD.
-- If the craft is armed, and then Position Hold is enabled, the OSD flight mode will show `POSH`, the quad will start Angle Mode and wait for throttle to be raised. Once the throttle is raised, the aircraft should lift off, and once it is about 1m up in the air, Position Hold will engage.
-- There is a simple sanity check that will terminate Position Hold if it cannot stay within 10m of the start point. The distance is increased if the quad is moving fast when initiated.
-- GPS Rescue will override Position Hold and should work normally.
+- Аппарат нельзя армировать в Position Hold или Altitude Hold.
+- Position Hold не будет работать:
+  - если нет 3D-фикса GPS.
+  - если нет магнитометра, а GPS ещё не дал рабочего курса, потому что аппарат недостаточно долго или недостаточно быстро летел ровно с наклоном вперёд
+  - если есть магнитометр, и он нужен, потому что курс от GPS недоступен как запасной вариант (см. выше), либо магнитометр «не здоров», то есть сломан или никогда не калибровался.
+- Сообщение `POS HOLD FAIL` появляется в OSD, если Position Hold пытаются включить, а какая-либо из проверок выше не пройдена, или если проверка разумности не пройдена.
+- По умолчанию магнитометр обязателен. Пилот может разрешить Pos Hold без магнитометра только командой `set pos_hold_without_mag = on`
+- Если `pos_hold_without_mag` включён, а магнитометра нет, Position Hold не будет доступен сразу после взлёта и не будет разрешён, пока GPS не даст полезный курс. Пользователь должен пролететь по прямой с уверенным наклоном вперёд и без ввода крена или рыскания хотя бы несколько секунд, чтобы сориентировать IMU по GPS. До этой ориентации Position Hold не включится и покажет предупреждение о сбое в OSD.
+- Если аппарат армирован, а затем включён Position Hold, в OSD режим полёта покажет `POSH`, квад перейдёт в режим Angle и будет ждать поднятия газа. Как только газ поднят, аппарат должен взлететь, а когда он окажется примерно в 1 м над землёй, включится Position Hold.
+- Есть простая проверка разумности, которая завершит Position Hold, если он не может оставаться в пределах 10 м от точки старта. Расстояние увеличивается, если квад движется быстро в момент включения.
+- GPS Rescue имеет приоритет над Position Hold и должен работать нормально.
 
 :::caution
-If Position Hold is enabled quickly after power up, when the GPS fix is poor, both altitude and position control can be erratic. A good GPS position fix, with stable altitude and position values, is essential for Position Hold.
+Если Position Hold включить быстро после подачи питания, когда фикс GPS плохой, и управление высотой, и управление позицией могут быть нестабильными. Хороший фикс GPS со стабильными значениями высоты и позиции обязателен для Position Hold.
 :::
 
-### Debugging - checking PIDs etc
+### Отладка — проверка ПИД и т. п. {#debugging---checking-pids-etc}
 
-In CLI, go `set debug_mode = autopilot_position` to log position hold target, distance and PIDs.
+В CLI введите `set debug_mode = autopilot_position`, чтобы записывать в лог цель удержания позиции, расстояние и ПИД.
 
-Basic testing is easiest by flying the aircraft directly Northwards, making only Pitch adjustments, and logging pitch values with `set gyro_debug_axis = pitch`. If set to Pitch, the log will contain North-South (latitude) PIDs. When set to Roll, East-West (longitude) earth frame axis values will be logged.
+Проще всего проверять, летая прямо на север, делая только вводы тангажа и записывая значения тангажа с `set gyro_debug_axis = pitch`. Если задан Pitch, в логе будут ПИД по оси север-юг (широта). Если задан Roll, будут записываться значения оси восток-запад (долгота) в земной системе координат.
 
-| Channel | Notes                                                     |
-| ------- | --------------------------------------------------------- |
-| 0       | absolute distance from target, cm                         |
-| 1       | distance from target in selected earth frame axis         |
-| 2       | pidSum in selected earth frame axis, units in degrees\*10 |
-| 3       | Pitch or Roll Angle requested in degrees \* 10            |
-| 4       | P for selected earth frame axis in degrees\*10            |
-| 5       | I for selected earth frame axis in degrees\*10            |
-| 6       | D for selected earth frame axis in degrees\*10            |
-| 7       | A for selected earth frame axis in degrees\*10            |
+| Канал | Примечания                                                              |
+| ----- | ----------------------------------------------------------------------- |
+| 0     | абсолютное расстояние до цели, см                                       |
+| 1     | расстояние до цели по выбранной оси земной системы координат            |
+| 2     | pidSum по выбранной оси земной системы координат, единицы — градусы\*10 |
+| 3     | запрошенный угол тангажа или крена в градусах \* 10                     |
+| 4     | P для выбранной оси земной системы координат в градусах\*10             |
+| 5     | I для выбранной оси земной системы координат в градусах\*10             |
+| 6     | D для выбранной оси земной системы координат в градусах\*10             |
+| 7     | A для выбранной оси земной системы координат в градусах\*10             |
 
-Notes:
+Примечания:
 
-- There are separate PID controllers for North-South and East-West movements of the quad.
-- A means 'Acceleration', or change in velocity of the quad
-- the raw GPS information will also be in the log, as usual, eg GPS Speed, Sat count, etc.
+- Для движений квада север-юг и восток-запад есть отдельные ПИД-регуляторы.
+- A означает «Acceleration» (ускорение), то есть изменение скорости квада
+- сырая информация GPS тоже будет в логе, как обычно, например GPS Speed, число спутников и т. п.
 
-### How does Position Hold work?
+### Как работает Position Hold? {#how-does-position-hold-work}
 
-When initiated, the target location is set to the current GPS location. Each time the GPS updates the position of the quad, the 'error' distance from the target is calculated in both North-South (latitude) and East-West (longitude) directions, accurate to the nearest cm. We apply a PIDA controller independently to the error in each direction. For each of the two earth frame axes, the P factor responds to the magnitude of that error, the D and A factors oppose velocity and velocity change, and the I factor responds to an accumulated error over time, such as an offset from steady wind; from these we get a latitude and a longitude pidSum value.
+При включении целевой позицией становится текущая позиция GPS. Каждый раз, когда GPS обновляет позицию квада, по направлениям север-юг (широта) и восток-запад (долгота) вычисляется «ошибка» — расстояние до цели — с точностью до сантиметра. К ошибке в каждом направлении независимо применяется регулятор PIDA. Для каждой из двух осей земной системы координат фактор P реагирует на величину этой ошибки, факторы D и A противодействуют скорости и изменению скорости, а фактор I реагирует на накопленную за время ошибку, например смещение из-за постоянного ветра; из этого получаем значения pidSum по широте и долготе.
 
-These pidSums are converted to a single vector pointing in the direction needed to return the quad to the target point. The quad needs to tilt in that direction to correct the current deviation from the target. To figure out how to tilt the craft, the code gets the heading angle of nose of the quad in degrees from North, and compares that angle to the required correction angle, also from North, in the Earth Frame of reference. Appropriate Pitch and Roll corrections can then be made. If the pilot yaws the quad, we update the pitch and roll axes as required. If, for example, a quad is pitching forward hard into a headwind, then when yawed 90 degrees, all the pitch angle is transferred seamlessly to roll.
+Эти pidSum преобразуются в единый вектор, указывающий направление, в котором нужно вернуть квад к целевой точке. Чтобы скорректировать текущее отклонение от цели, квад должен наклониться в этом направлении. Чтобы понять, как наклонить аппарат, код получает угол курса носа квада в градусах от севера и сравнивает его с требуемым углом коррекции, тоже от севера, в земной системе координат. Затем вносятся соответствующие коррекции тангажа и крена. Если пилот поворачивает квад по рысканию, оси тангажа и крена обновляются по необходимости. Например, если квад сильно наклоняется вперёд против встречного ветра, то после поворота по рысканию на 90 градусов весь угол тангажа бесшовно переходит в крен.
 
-When the sticks are outside deadband, control is passed to the normal Angle Mode controller, and the pilot flies completely in Angle Mode, which feels pretty good. The location, velocity and acceleration values are checked while you fly around. When the sticks return inside deadband, Position Hold is restored with a temporary target at that point, in a special 'stopping' phase, with greater D than normal. The PIDs then actively stop the movement. When the quad finally comes to a stop, we re-set the location at the stop point for that axis, and the quad stays there.
+Когда стики выходят за мёртвую зону, управление передаётся обычному регулятору режима Angle, и пилот летит полностью в режиме Angle, что ощущается довольно хорошо. Пока вы летаете, проверяются значения позиции, скорости и ускорения. Когда стики возвращаются в мёртвую зону, Position Hold восстанавливается с временной целью в этой точке, в специальной фазе «остановки» с увеличенным D. Затем ПИД активно останавливают движение. Когда квад наконец остановится, мы заново задаём позицию в точке остановки для этой оси, и квад остаётся там.
 
 draft v1.1

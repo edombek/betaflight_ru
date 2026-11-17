@@ -1,157 +1,157 @@
-# Deep Dive
+# Глубокое погружение {#deep-dive}
 
-## Introduction
+## Введение {#introduction}
 
-The purpose of this page is to provide the reader with detailed information about the inner workings of the BetaFlight firmware. This information has been collected from sources such as:
+Цель этой страницы — подробно рассказать читателю о внутреннем устройстве прошивки BetaFlight. Информация собрана из таких источников, как:
 
-- The BetaFlight RC Groups Forum (credit will be given where possible).
-- YouTube Channels that have provided relevant content.
+- форум BetaFlight на RC Groups (по возможности указываю авторов);
+- YouTube-каналы с релевантным материалом.
 
-Grab a snack and make yourself comfortable ! ![Popcorn](http://static.rcgroups.com/forums/images/smilies/popcorn.gif)
+Возьмите чего-нибудь вкусного и устройтесь поудобнее! ![Попкорн](http://static.rcgroups.com/forums/images/smilies/popcorn.gif)
 
-## Contents
+## Содержание {#contents}
 
-1. [How Opensource Software Development Works](#how-opensource-software-development-works)
-1. [Gyro based loop implementation](#gyro-based-loop-implementation)
-1. [The delta_from_gyro setting and all about the PID Controller D values](#the-delta_from_gyro-setting-and-all-about-the-pid-controller-d-values)
-1. [Filtering, Aliasing and Gyro Sync explained](#filtering-aliasing-and-gyro-sync-explained)
-1. [Rates / rc rate translations into deg/sec Tables](#rates-rc-rate-translations-into-deg-sec-tables)
-1. [Motor update](#motor-update)
+1. [Как работает разработка открытого ПО](#how-opensource-software-development-works)
+1. [Реализация цикла на основе гироскопа](#gyro-based-loop-implementation)
+1. [Настройка delta_from_gyro и всё о значениях D ПИД-регулятора](#the-delta_from_gyro-setting-and-all-about-the-pid-controller-d-values)
+1. [Фильтрация, алиасинг и Gyro Sync](#filtering-aliasing-and-gyro-sync-explained)
+1. [Таблицы перевода Rates / rc rate в град/с](#rates-rc-rate-translations-into-deg-sec-tables)
+1. [Обновление моторов](#motor-update)
 
-## How Opensource Software Development Works
+## Как работает разработка открытого ПО {#how-opensource-software-development-works}
 
-This video covers how multiple versions of the same software in the hobby exist (CleanFlight/BetaFlight/RaceFlight etc) and how developers exchange ideas and promote code between the projects.
+В этом видео рассказывается, как в хобби сосуществуют несколько версий одного и того же ПО (CleanFlight/BetaFlight/RaceFlight и т. п.) и как разработчики обмениваются идеями и переносят код между проектами.
 
 http://www.youtube.com/watch?v=kZvoei1dzNQ
 
-## Gyro based loop implementation
+## Реализация цикла на основе гироскопа {#gyro-based-loop-implementation}
 
-Gyro update is leading the loop. The loop will start after interrupt is triggered for new gyro sample. The PID controller will always be doing the calculation of the most fresh gyro value. The sampling gyro rate of 1khz will be used and that will automatically run looptimes of 1000us or 500us depending of configuration and target capabilities. This also makes the looptime setting unnecessary. There is no need for this parameter as our gyro decides when loop will run. There is no drift between gyro and control loop and your PID tune will be consistent. No aliasing should be experienced. This also helps filters to do better job in giving clean gyro traces.
+Обновление гироскопа задаёт такт цикла. Цикл начинается после прерывания по новому отсчёту гироскопа. ПИД-регулятор всегда считает по самому свежему значению гироскопа. Используется частота выборки гироскопа 1 кГц, что автоматически даёт время цикла 1000 мкс или 500 мкс в зависимости от конфигурации и возможностей target. Это также делает настройку looptime ненужной. В этом параметре нет необходимости, потому что такт цикла задаёт гироскоп. Между гироскопом и контуром управления нет дрейфа, и настройка ПИД остаётся согласованной. Алиасинга быть не должно. Это ещё и помогает фильтрам лучше очищать графики гироскопа.
 
 ![GYRO_SYNC](https://cloud.githubusercontent.com/assets/10757508/9105588/6714334c-3c19-11e5-922c-1f70d46d29ac.png)
 
-## The delta_from_gyro setting and all about the PID Controller D values
+## Настройка delta_from_gyro и всё о значениях D ПИД-регулятора {#the-delta_from_gyro-setting-and-all-about-the-pid-controller-d-values}
 
-**Boris B wrote:**
+**Boris B писал:**
 
-On = delta from measurement / gyro
+On = дельта от измерения / гироскопа
 
-Off = delta from error
+Off = дельта от ошибки
 
-It is really hard to explain without reading a lot about pid controllers and how they really work.
+Это действительно трудно объяснить, не прочитав много про ПИД-регуляторы и то, как они на самом деле работают.
 
-But here's my attempt for a quick and "easy" to understand explanation:
+Но вот моя попытка быстрого и «простого» для понимания объяснения:
 
-Before explaining I will first tell you what determines the Dterm part of PIDsum. It is the derivative or, in other words, rate of change. It is basically the speed of something.
+Перед объяснением сначала скажу, что определяет часть Dterm в PIDsum. Это производная, иными словами — скорость изменения. По сути это скорость чего-либо.
 
-Lets say you're driving at a constant speed of 50km/h, then your speed derivative is 0. But when you push the pedal and keep accelerating and start speeding up with 5km/h per second then the derivative of your speed is 5. When you start slowing down, your speed derivative goes negative.
+Допустим, вы едете с постоянной скоростью 50 км/ч, тогда производная вашей скорости равна 0. Но когда вы нажимаете на педаль и продолжаете ускоряться, начиная набирать скорость на 5 км/ч в секунду, производная вашей скорости равна 5. Когда вы начинаете замедляться, производная скорости становится отрицательной.
 
-Delta from error:
-This is the classical Derivative approach. It reflects the speed of error. Error is derived from stick input. Once you move the stick you introduce an error and PID controller has to correct the error. The faster the error grows the bigger derivative gets. It helps PID loop to reach target faster. It is accelerating it more what creates the dampening effect.
+Дельта от ошибки:
+Это классический подход к производной. Она отражает скорость изменения ошибки. Ошибка получается из ввода стиков. Как только вы двигаете стик, появляется ошибка, и ПИД-регулятор должен её исправить. Чем быстрее растёт ошибка, тем больше становится производная. Это помогает контуру ПИД быстрее достичь цели. Он сильнее ускоряется, что и создаёт эффект демпфирования.
 
-Delta from measurement/gyro:
-This is mathematically simplified formula for Derivative from error assuming that error is 0.
-When you leave out error out of the formula as it is 0 anyway that there is just -(measurement delta) left. And this is the speed of change from gyro. The faster the gyro grows in positive direction the higher Dterm part will be in opposite direction.
-This has a direct dampening effect to P.
+Дельта от измерения/гироскопа:
+Это математически упрощённая формула производной от ошибки при допущении, что ошибка равна 0.
+Когда ошибку из формулы убирают, так как она всё равно равна 0, остаётся только -(дельта измерения). А это скорость изменения гироскопа. Чем быстрее гироскоп растёт в положительном направлении, тем больше будет часть Dterm в противоположном направлении.
+Это оказывает прямое демпфирующее действие на P.
 
-The main difference is that Delta from error kind of accelerates your stick input, but also creates derivative kick because it follows the stick which is slower refresh rate and delta from gyro doesn't accelerate your stick input at all and doesn't create derivative kick.
-
----
-
-**ctzsnooze wrote:**
-
-Actually, Dterm in gyro mode is inversely proportional to the rate of change of the gyro signal. It always opposes changes to the gyro signal. Frame inertia delays the response of the gyros to P changes, but since Dterm always opposed gyro changes, it typically is opposite in sign to Pterm (definitely opposite in sign to Dterm.
-
-When Pterm increases due to positive stick inputs, inertia of the quad initially results in a big Pterm error signal. Initially, the quad isn't moving, due to inertial mass. With no movement, Dterm is zero, while Pterm is quite large. Very quickly the motors spool up and start to rotate the quad, reducing Pterm as the rotation rate reaches target (i.e. as error falls). Dterm slows down the onset of the rotation, smoothing out both the start of the rotation and the end of the roll. But Pterm is always stronger, so the quad eventually gets the desired rotation rate. Because the rate of rotation is now constant, both Pterm and Dterm head to zero. Momentum may cause the frame to keep rotating a bit past the point at which it was supposed to stop. P weakly opposes this since typically the actual magnitude of the offset due to momentum errors is small, but Dterm is very sensitive to the high velocity of Pterm overshoots and damps them away much more quickly than Pterm can.
-
-In the absence of stick movement, Pterm opposes an external force on the frame. The magnitude of the Pterm response is always in proportion to the error between the intended rotation rate and the measured rotation rate (e.g. unwanted rotation from flying into a gust of wind).
-
-When there is a positive stick movement, the positive rcCommand will result in a sudden negative error because the frame won't be rotating as fast as the new value for rcCommand requests - at least immediately it won't. That causes a small spike up in Pterm that can be seen with every positive rcCommand step. This is what it means to say that P term is error based . As a result, PTerm changes in the same direction as rcCommand with stick inputs. Once the frame starts to rotate at the desired rotation rate, the Pterm error falls, and reaches zero when it is rotating at the desired speed.
-
-When Dterm is gyro based, it is proportional to the rate of change of the gyro signal, and opposite in sign. A non-error based Dterm doesn't care about stick inputs. It just opposes the rate of change of gyro - smoothing out sudden changes in rate, however they arise. While mathematically a derivative, it acts as a damping mechanism for oscillations, like the shock absorber in a car's suspension.
-
-While a gyro based Dterm will be delayed a little behind Pterm due to frame inertia, it will typically be of opposite sign to Pterm during stick inputs.
+Главное отличие в том, что «дельта от ошибки» как бы ускоряет ввод стиков, но также создаёт рывок производной, потому что следит за стиком с более низкой частотой обновления, а «дельта от гироскопа» вовсе не ускоряет ввод стиков и не создаёт рывка производной.
 
 ---
 
-**ctzsnooze wrote:**
+**ctzsnooze писал:**
 
-Dterm can be calculated on rate of change of gyro signal alone, or the error from rcCommand to gyros.
+На самом деле Dterm в режиме гироскопа обратно пропорционален скорости изменения сигнала гироскопа. Он всегда противодействует изменениям сигнала гироскопа. Инерция рамы задерживает реакцию гироскопов на изменения P, но поскольку Dterm всегда противодействует изменениям гироскопа, он обычно противоположен по знаку Pterm (и уж точно противоположен по знаку Dterm.
 
-The former approach was first used in Lux, whereas multiwii and Rewrite Dterm were historically error based.
+Когда Pterm растёт из-за положительных вводов стиков, инерция квада сначала даёт большой сигнал ошибки Pterm. Поначалу квад не движется из-за инерционной массы. Без движения Dterm равен нулю, а Pterm довольно велик. Очень быстро моторы раскручиваются и начинают поворачивать квад, уменьшая Pterm по мере того, как скорость вращения достигает целевой (то есть по мере падения ошибки). Dterm замедляет начало вращения, сглаживая и начало вращения, и конец бочки. Но Pterm всегда сильнее, поэтому квад в итоге достигает нужной скорости вращения. Поскольку скорость вращения теперь постоянна, и Pterm, и Dterm стремятся к нулю. Импульс может заставить раму вращаться немного дальше точки, в которой она должна была остановиться. P слабо этому противодействует, так как обычно фактическая величина смещения из-за ошибок импульса мала, но Dterm очень чувствителен к высокой скорости перерегулирования Pterm и гасит его гораздо быстрее, чем может Pterm.
 
-Until recently, BetaFlight used error based Dterm calculations, but as of 2.3.4 Boris has gone back to the original Lux approach where Dterm is derived only from rate of change of the gyro signal.
+В отсутствие движения стиков Pterm противодействует внешней силе, действующей на раму. Величина реакции Pterm всегда пропорциональна ошибке между заданной скоростью вращения и измеренной (например, нежелательному вращению от попадания в порыв ветра).
 
-Dterm fundamentally opposes changes in gyros, and opposes fast changes more than slow changes. If you hand hold your quad in acro mode and, without stick input, suddenly tilt it a tiny bit, but very, very quickly, the immediate opposition to that sudden small change is coming almost entirely from Dterm.
+При положительном движении стика положительный rcCommand вызовет внезапную отрицательную ошибку, потому что рама не будет вращаться так быстро, как требует новое значение rcCommand — по крайней мере сразу. Это вызывает небольшой всплеск Pterm, который виден при каждом положительном шаге rcCommand. Именно это значит, что P-составляющая основана на ошибке. В результате PTerm меняется в ту же сторону, что и rcCommand, при вводах стиков. Как только рама начинает вращаться с нужной скоростью, ошибка Pterm падает и достигает нуля, когда вращение идёт с нужной скоростью.
 
-The two methods behave exactly the same in the absence of stick inputs, but differ markedly when a control input results in a sudden 'error' between current roll rate and the new intended roll rate.
+Когда Dterm основан на гироскопе, он пропорционален скорости изменения сигнала гироскопа и противоположен по знаку. Dterm, не основанный на ошибке, не зависит от вводов стиков. Он просто противодействует скорости изменения гироскопа — сглаживая внезапные изменения скорости, как бы они ни возникали. Математически это производная, но действует он как механизм демпфирования колебаний, подобно амортизатору в подвеске автомобиля.
 
-When D is based on error, a strong 'dterm kick' happens when rcCommand suddenly changes the error value. The kick is usually in phase with the desired outcome, and speeds up the response to stick inputs, because the kick typically overrides the usual Dterm response of opposing movement. However the kick effect causes 'spikes' on the Dterm trace, smaller with Sbus but big on PPM. Dealing with those spikes was the main reason why rcSmoothing was implemented - it removes the spikes, but retains the 'kick' effect.
+Хотя Dterm на основе гироскопа будет немного запаздывать относительно Pterm из-за инерции рамы, при вводах стиков он обычно противоположен Pterm по знаку.
 
-During a sudden stick input, the quad will respond a bit quicker if Dterm is error seeking because D will not oppose the movement resulting from your stick inputs. Whether this is noticeable is unclear, but theoretically it should be a bit more responsive.
+---
 
-There is a possible downside, however, in that wobble after sudden stick inputs (e.g. at the end of a roll) may be less of a problem when Dterm is not error seeking. Additionally if the 'kicks' aren't smoothed they can cause noise in motors during stick inputs, reducing efficiency, and since RC smoothing to smooth them out may cause delays or otherwise be problematic, I think Boris is keen to revisit which approach is best.
+**ctzsnooze писал:**
 
-It might be useful, purely for testing purposes, if we could select the Dterm calculation mode via a switch, so we could change the functionality in flight to really see if it makes much of a difference. Or change it via a CLI parameter. Otherwise its a bit difficult to really know which approach is best, you have to reflash with a custom version and then it's not so easy to compare one to the other.
+Dterm можно вычислять только по скорости изменения сигнала гироскопа либо по ошибке между rcCommand и гироскопами.
 
-But yeah, with big stick inputs, the new Dterm approach will be smoother on BlackBox during the input, and will always be out of phase with gyros so may delay responsiveness a little to Pterm during stick inputs. It could be that a small increase in P will override the loss of Dterm kick. If so it is tempting to no longer use the error seeking Dterm calculation.
+Первый подход впервые применили в Lux, тогда как multiwii и Rewrite Dterm исторически основывались на ошибке.
 
-### Additional information
+До недавнего времени BetaFlight использовал Dterm на основе ошибки, но начиная с 2.3.4 Boris вернулся к исходному подходу Lux, где Dterm выводится только из скорости изменения сигнала гироскопа.
 
-Effect of D term on P/D controller: http://www.youtube.com/watch?v=xMygUvegC80
+Dterm принципиально противодействует изменениям гироскопов, причём быстрым изменениям сильнее, чем медленным. Если взять квад в руки в режиме acro и без ввода стиков внезапно наклонить его совсем немного, но очень-очень быстро, немедленное противодействие этому внезапному малому изменению почти полностью придёт от Dterm.
 
-General explanation of D term: http://en.wikipedia.org/wiki/Derivative
+Оба метода ведут себя одинаково при отсутствии вводов стиков, но заметно различаются, когда управляющий ввод создаёт внезапную «ошибку» между текущей скоростью крена и новой заданной скоростью крена.
 
-## Filtering, Aliasing and Gyro Sync explained
+Когда D основан на ошибке, при резком изменении значения ошибки rcCommand происходит сильный «рывок Dterm». Рывок обычно совпадает по фазе с желаемым результатом и ускоряет реакцию на вводы стиков, потому что обычно перекрывает обычную реакцию Dterm, противодействующую движению. Однако эффект рывка вызывает «всплески» на графике Dterm — меньше со Sbus, но большие на PPM. Борьба с этими всплесками была основной причиной внедрения rcSmoothing: он убирает всплески, но сохраняет эффект «рывка».
 
-The following videos have been produced with BetaFlight in mind, and provide a great resource for in-depth learning of these complex subjects.
+При внезапном вводе стика квад отреагирует немного быстрее, если Dterm «ищет ошибку», потому что D не будет противодействовать движению от вводов стиков. Заметно ли это — неясно, но теоретически реакция должна быть немного быстрее.
 
-Filtering Basics: http://www.youtube.com/watch?v=CpW8_fOJ7_M
+Однако есть возможный минус: колебания после внезапных вводов стиков (например, в конце бочки) могут быть меньшей проблемой, когда Dterm не ищет ошибку. Кроме того, если «рывки» не сглаживать, они могут вызывать шум в моторах при вводах стиков, снижая эффективность, а поскольку сглаживание RC для их устранения может давать задержки или другие проблемы, думаю, Boris хочет вернуться к вопросу, какой подход лучше.
 
-Nuhertz Spectra for analyzing copter gyro data: http://www.youtube.com/watch?v=fZm9N-WFkQk
+Было бы полезно — чисто для тестирования — иметь возможность выбирать режим расчёта Dterm переключателем, чтобы менять поведение в полёте и действительно видеть, есть ли большая разница. Или менять его параметром CLI. Иначе довольно трудно понять, какой подход лучше: нужно перепрошивать кастомную версию, и тогда сравнивать одно с другим уже не так просто.
 
-Analyzing FFT graphs for multirotor tuning: http://www.youtube.com/watch?v=nxHK-V7GCYY
+Но да: при больших вводах стиков новый подход к Dterm будет ровнее на BlackBox во время ввода и всегда будет в противофазе с гироскопами, поэтому может немного задерживать отзывчивость на Pterm при вводах стиков. Возможно, небольшое увеличение P перекроет потерю рывка Dterm. Если так, возникает соблазн больше не использовать расчёт Dterm с поиском ошибки.
 
-Aliasing and Gyro Sync Explained: http://www.youtube.com/watch?v=-lmoKal_e4s
+### Дополнительная информация {#additional-information}
 
-New Biquad filter in BetaFlight V2.3.x: http://www.youtube.com/watch?v=Q2tSWU1MsVk
+Влияние D-составляющей на P/D-регулятор: http://www.youtube.com/watch?v=xMygUvegC80
 
-## Rates rc rate translations into deg sec Tables
+Общее объяснение D-составляющей: http://en.wikipedia.org/wiki/Derivative
 
-Boris posted Tables in:
+## Фильтрация, алиасинг и Gyro Sync {#filtering-aliasing-and-gyro-sync-explained}
 
-Effect of rate combined with static rc rate of 100. (rc rate doesn't affect yaw). Full Stick input
+Следующие видео сняты с расчётом на BetaFlight и служат отличным ресурсом для углублённого изучения этих сложных тем.
+
+Основы фильтрации: http://www.youtube.com/watch?v=CpW8_fOJ7_M
+
+Nuhertz Spectra для анализа данных гироскопа коптера: http://www.youtube.com/watch?v=fZm9N-WFkQk
+
+Анализ графиков FFT для настройки мультиротора: http://www.youtube.com/watch?v=nxHK-V7GCYY
+
+Алиасинг и Gyro Sync: http://www.youtube.com/watch?v=-lmoKal_e4s
+
+Новый фильтр Biquad в BetaFlight V2.3.x: http://www.youtube.com/watch?v=Q2tSWU1MsVk
+
+## Таблицы перевода Rates rc rate в град/с {#rates-rc-rate-translations-into-deg-sec-tables}
+
+Boris опубликовал таблицы в:
+
+Влияние rate вместе со статическим rc rate 100. (rc rate не влияет на рыскание). Полный ввод стика
 http://www.rcgroups.com/forums/showpost.php?p=34028934&postcount=18514
 
-Effect of rc rate with static rate of 0. Full stick input
+Влияние rc rate при статическом rate 0. Полный ввод стика
 http://www.rcgroups.com/forums/showpost.php?p=34028937&postcount=18515
 
-and to make it complete. Only effect of yaw rate
+и для полноты — только влияние yaw rate
 http://www.rcgroups.com/forums/showpost.php?p=34028986&postcount=18516
 
-## Motor update
+## Обновление моторов {#motor-update}
 
-I am also coming from the world of VOIP what is completely different than control laws, but there jitter is even much more of an issue in realtime audio/video processing. There are several ways to deal with it. Another option would be dropping motor output signals when they come to soon....before the old signal finished. That would be the only other option.
+Я тоже пришёл из мира VOIP, который совершенно не похож на законы управления, но там джиттер является ещё большей проблемой в обработке аудио/видео в реальном времени. С ним есть несколько способов справиться. Ещё один вариант — отбрасывать сигналы выхода моторов, когда они приходят слишком рано... до того, как закончился старый сигнал. Это был бы единственный другой вариант.
 
-Another example: The new way runs cycletime of 125us and PID loop of 375us
-The motor update happens at begin of the new cycletime and not the begin of new PID looptime!
+Ещё пример: новый способ даёт время цикла 125 мкс и контур ПИД 375 мкс
+Обновление моторов происходит в начале нового времени цикла, а не в начале нового времени цикла ПИД!
 
-Start GYRO/PID loop------>+125us GYRO/MOTOR----->+125us GYRO----> +125 PID/GYRO------->+125 GYRO/MOTOR (375us)
+Старт цикла GYRO/PID------>+125us GYRO/MOTOR----->+125us GYRO----> +125 PID/GYRO------->+125 GYRO/MOTOR (375us)
 
-Having faster motor rate than loop rate is complete nonsense as the value will still be overwritten and cause jittering.
-That's why i am reworking the tasking at the moment.
-The ideal motor handling would be to only write motors when there are new mixer calculations available and with the time interval between the motor updates never lower than the desired period. Longer motor updates are even not bad just as long as next motor update doesn't fall into previous one.
+Иметь частоту моторов выше частоты цикла — полная бессмыслица, так как значение всё равно будет перезаписано и вызовет джиттер.
+Поэтому сейчас я переделываю планирование задач.
+Идеальная обработка моторов — записывать моторы только когда есть новые расчёты миксера и чтобы интервал между обновлениями моторов никогда не был меньше желаемого периода. Более редкие обновления моторов даже не плохи, лишь бы следующее обновление не попадало в предыдущее.
 
-Lets say the pid controller / mixer requests full motor power on oneshot125 which is about 250us PWM interval.....if we were updating motors at 2k interval than there is in total 250us free interval where it doesn't matter when you update it. so allowed jitter period is a bit less than 250us.
+Допустим, ПИД-регулятор/миксер запрашивает полную мощность моторов на oneshot125, что соответствует интервалу ШИМ около 250 мкс... если обновлять моторы с интервалом 2k, то в сумме есть свободный интервал 250 мкс, и неважно, когда именно обновлять. Значит, допустимый период джиттера чуть меньше 250 мкс.
 
-On 4k speed the motor update period is totally not allowed to jitter to make full throttle possible.
+На скорости 4k период обновления моторов вообще не должен джиттерить, чтобы был возможен полный газ.
 
-It doesn't matter if the motor gets updated too late but should never be updated too soon.
+Неважно, если мотор обновится слишком поздно, но он никогда не должен обновляться слишком рано.
 
-With low looptimes like now we are reaching the point where motor updates happen near the end of cycletime. So there is no such thing as delay there. It doesn't matter if you do something at the end or beginning.
-Imagine like running circles you can't tell what is begin or end. The order doesn't matter anymore.
+При таких малых looptime, как сейчас, мы подходим к точке, когда обновления моторов происходят ближе к концу времени цикла. Так что задержки там как таковой нет. Неважно, делаете вы что-то в конце или в начале.
+Представьте, что бежите по кругу: невозможно сказать, где начало, а где конец. Порядок больше не имеет значения.
 
-It's near the end of the cycletime where there is the most jitter. The time variations there are between 0 and 100us. Especially on low looptimes with scheduled tasking mechanism to get the maximum efficiency the end of loop cycle is really jittery.
-So when moving the motor update to the beginning of the loop you always have the constant timing. The variable delay you would have when writing the motors at the end of the loop now becomes a constant delay.
+Именно ближе к концу времени цикла джиттер наибольший. Разброс времени там от 0 до 100 мкс. Особенно при малых looptime с механизмом планирования задач для максимальной эффективности конец цикла очень джиттерный.
+Поэтому если перенести обновление моторов в начало цикла, у вас всегда будет постоянный тайминг. Переменная задержка, которая была бы при записи моторов в конце цикла, теперь становится постоянной задержкой.
 
-Jitter is quite crucial on oneshot signals as period of 60us is almost a half oneshot signal.
+Джиттер довольно критичен для сигналов oneshot, так как период 60 мкс — это почти половина сигнала oneshot.

@@ -1,154 +1,154 @@
-# RunCam Device Protocol
+# Протокол RunCam Device {#runcam-device-protocol}
 
-## Description
+## Описание {#description}
 
-RunCam Device Protocol is the serial communication protocol initially developed for the RunCam Split and analog cameras.
+RunCam Device Protocol — протокол последовательной связи, изначально разработанный для RunCam Split и аналоговых камер.
 
-The protocol itself supports not only full camera osd menu navigation but also triggering recording on split style cameras as well as communicating the available sd-card space, syncing the current date, writing to the osd and turning the camera or wifi function (if available) on and off.
+Сам протокол поддерживает не только полную навигацию по OSD-меню камеры, но и запуск записи на камерах типа split, а также передачу доступного места на SD-карте, синхронизацию текущей даты, запись в OSD и включение/выключение камеры или функции wifi (если она есть).
 
-Not all features of the protocol are currently supported in betaflight but both betaflights support and the protocol itself are in continued development.
+Не все возможности протокола сейчас поддерживаются в Betaflight, но и поддержка в Betaflight, и сам протокол продолжают развиваться.
 
-Lately similar to TBS SmartAudio and IRC Tramp other companies (for instance Caddx) started to adopt support for the protocol in their cameras.
+В последнее время, подобно TBS SmartAudio и IRC Tramp, другие компании (например, Caddx) начали добавлять поддержку протокола в свои камеры.
 
-## Currently supported features in betaflight
+## Сейчас поддерживаемые в Betaflight функции {#currently-supported-features-in-betaflight}
 
-- Full camera OSD control
-- Starting/Stopping recording on split style cameras
-- Triggering photo snapshots on runcam split cameras
-- Wifi and power toggling on runcam split cameras
+- Полное управление OSD камеры
+- Запуск/остановка записи на камерах типа split
+- Съёмка фото на камерах RunCam Split
+- Включение/выключение Wi-Fi и питания на камерах RunCam Split
 
-## Protocol specification
+## Спецификация протокола {#protocol-specification}
 
-The current protocol specification can be found here:
+Текущую спецификацию протокола можно найти здесь:
 
 [!http://note.youdao.com/groupshare/?token=9AD3F89F0B92488E8241F58CAEDF7939&gid=29699666](http://note.youdao.com/groupshare/?token=9AD3F89F0B92488E8241F58CAEDF7939&gid=29699666)
 
 ---
 
-## Setup
+## Настройка {#setup}
 
-- One free non-inverted UART on the FC is required (TX and RX)
-- Select Runcam Device in the Ports Tab in the Betaflight App for the used UART.
-- Soft serial may work for some devices and some functions (Softserial has been reported to work with the Runcam Split 2/Mini at least for the record button function).
+- На FC нужен один свободный неинвертированный UART (TX и RX)
+- Выберите Runcam Device на вкладке Ports в Betaflight App для используемого UART.
+- SoftSerial может работать с некоторыми устройствами и для некоторых функций (сообщалось, что SoftSerial работает с RunCam Split 2/Mini как минимум для функции кнопки записи).
 
-## Supported cameras/devices and functions
+## Поддерживаемые камеры/устройства и функции {#supported-camerasdevices-and-functions}
 
-### Analog/classic fpv cameras
+### Аналоговые/классические FPV-камеры {#analogclassic-fpv-cameras}
 
-Any RunCam Camera that supports UART camera controls should work.
+Подойдёт любая камера RunCam с поддержкой управления по UART.
 
-Micro Swift 3, Runcam Racer 2, etc.
+Micro Swift 3, Runcam Racer 2 и т. п.
 
-#### Supported Features
+#### Поддерживаемые функции {#supported-features}
 
-- OSD Menu Control
-- Shortcuts like scene switching
+- Управление меню OSD
+- Ярлыки вроде переключения сцен
 
-### RunCam Split
+### RunCam Split {#runcam-split}
 
-RunCam Split cameras (1,2,mini and mini 2 etc.) also work however may require a firmware update. The first runcam split shipped with a different protocol - make sure to upgrade it either way as newer firmwares improved various things.
+Камеры RunCam Split (1, 2, mini и mini 2 и т. п.) тоже работают, но может потребоваться обновление прошивки. Первый RunCam Split поставлялся с другим протоколом — в любом случае обновите его, так как новые прошивки улучшают разные вещи.
 
-#### Supported Features:
+#### Поддерживаемые функции: {#supported-features-1}
 
-##### OSD Menu Control
+##### Управление меню OSD {#osd-menu-control}
 
-Entering the osd menu to change settings should work with the same stick commands as [FPV Camera Control](FPV-Camera-Control-Joystick-Emulation)
+Вход в меню OSD для смены настроек должен работать теми же стик-командами, что и [управление FPV-камерой](FPV-Camera-Control-Joystick-Emulation)
 
-![Camera Control Stick Commands](/img/camera-control-stick-commands.png)
+![Стик-команды управления камерой](/img/camera-control-stick-commands.png)
 
-##### Camera Button Simulation (Record/Photo/Wifi/Power Button)
+##### Имитация кнопок камеры (запись/фото/Wi-Fi/питание) {#camera-button-simulation-recordphotowifipower-button}
 
-Video demonstration: [https://goo.gl/tm8CPS](https://goo.gl/tm8CPS)
+Демонстрация на видео: [https://goo.gl/tm8CPS](https://goo.gl/tm8CPS)
 
-###### Preparation
+###### Подготовка {#preparation}
 
-Firmware: BetaFlight Firmware (≥3.2.0)
-Configurator software: Betaflight Configurator (≥3.2.0)
+Прошивка: BetaFlight Firmware (≥3.2.0)
+Программа конфигуратора: Betaflight Configurator (≥3.2.0)
 
-Any available UART interface on the BetaFlight
+Любой доступный интерфейс UART на BetaFlight
 
-###### 1.Connect the RunCam Split with the UART interface of the Flight Controller
+###### 1. Подключите RunCam Split к интерфейсу UART полётного контроллера {#1connect-the-runcam-split-with-the-uart-interface-of-the-flight-controller}
 
 ![split2_fc-01](https://s3-us-west-2.amazonaws.com/runcamfcfiles/split2_fc-01.jpg)
 
-###### 2.Make the Flight Controller recognize the Split
+###### 2. Заставьте полётный контроллер распознать Split {#2make-the-flight-controller-recognize-the-split}
 
-For example, we connect the Split to the UART 3 interface on the BetaFlight: connect the flight controller to the computer, then open the Betaflight App.
-In the Peripherals column of the line UART3 (on the Ports tab), select RunCam Device and click Save And Reboot.
+Например, подключим Split к интерфейсу UART 3 на BetaFlight: подключите полётный контроллер к компьютеру, затем откройте Betaflight App.
+В столбце Peripherals строки UART3 (на вкладке Ports) выберите RunCam Device и нажмите Save And Reboot.
 ![bf-ports-setup-for-rcsplit](https://s3-us-west-2.amazonaws.com/runcamfcfiles/bf-ports-setup-for-rcsplit.png)
 
-###### 3.Instructions of the functions of the camera and assigning transmitter channels to them
+###### 3. Описание функций камеры и назначение им каналов аппаратуры {#3instructions-of-the-functions-of-the-camera-and-assigning-transmitter-channels-to-them}
 
-In the Betaflight App, navigate to the Modes tab. There are new CAMERA WI-FI, CAMERA POWER and CAMERA CHANGE modes.
+В Betaflight App перейдите на вкладку Modes. Там есть новые режимы CAMERA WI-FI, CAMERA POWER и CAMERA CHANGE.
 
-CAMERA WI-FI: turn on/off the WIFI of the camera. When in the OSD of the camera, this is used to confirm your selection.
-CAMERA POWER: start/stop the video. When in the OSD of the camera, this is used to move to the next menu item.
-CAMERA CHANGE MODE: switch among the three modes, video, photo and OSD setting mode. When in the OSD of the camera, this will exit the menu.
-Assign any available channel to the function you need, for example:
+CAMERA WI-FI: включает/выключает WIFI камеры. В OSD камеры используется для подтверждения выбора.
+CAMERA POWER: запускает/останавливает видео. В OSD камеры используется для перехода к следующему пункту меню.
+CAMERA CHANGE MODE: переключает между тремя режимами — видео, фото и режимом настройки OSD. В OSD камеры выполняет выход из меню.
+Назначьте нужной функции любой свободный канал, например:
 
-Assign the AUX1 to the CAMERA WI-FI, range 1900-2100
-Assign the AUX2 to the CAMERA POWER, range 1900-2100
-Assign the AUX3 to the CAMERA CHANGE MODE, range 1900-2100
+Назначьте AUX1 на CAMERA WI-FI, диапазон 1900-2100
+Назначьте AUX2 на CAMERA POWER, диапазон 1900-2100
+Назначьте AUX3 на CAMERA CHANGE MODE, диапазон 1900-2100
 ![bf-modes-setup-for-rcsplit](https://s3-us-west-2.amazonaws.com/runcamfcfiles/bf-modes-setup-for-rcsplit.png)
 
-###### 4.Assign the channel to the switch of the controller
+###### 4. Назначьте канал на тумблер аппаратуры {#4assign-the-channel-to-the-switch-of-the-controller}
 
-Please choose your Model on the controller, then access to the Mixer interface and assign the channel to the switch of the controller. Take opentx 2.2.0 for example, assign the channels CH5, CH6, and CH7 to SA, SB, SD respectively.
+Выберите свою модель на аппаратуре, затем перейдите в интерфейс Mixer и назначьте канал на тумблер аппаратуры. Например, для OpenTX 2.2.0 назначьте каналы CH5, CH6 и CH7 на SA, SB и SD соответственно.
 ![IMG_0371-1](https://s3-us-west-2.amazonaws.com/runcamfcfiles/IMG_0371-1.jpg)
 
-###### 5.Test
+###### 5. Проверка {#5test}
 
-Power the Flight Controller and the RunCam Split
+Подайте питание на полётный контроллер и RunCam Split
 
-Set the SA to the bottom, the camera turns on/off the WIFI
-Set the SB to the bottom, the camera starts/stops the video
-Set the SD to the bottom, the camera switches among the three modes: video, photo and OSD setting mode
+Переведите SA вниз — камера включает/выключает WIFI
+Переведите SB вниз — камера запускает/останавливает видео
+Переведите SD вниз — камера переключается между тремя режимами: видео, фото и режим настройки OSD
 
-### Caddx Turtle v2
+### Caddx Turtle v2 {#caddx-turtle-v2}
 
-Caddx also implemented support for the RunCam Device protocol via their last firmware update.
-Please note however that only the turtle v2 correctly supports UART controls as the v1 had some incompatible connections on the board despite having UART pads.
+Caddx тоже добавила поддержку протокола RunCam Device в последнем обновлении прошивки.
+Однако учтите, что только Turtle v2 корректно поддерживает управление по UART, так как у v1 на плате были несовместимые подключения, несмотря на наличие площадок UART.
 
-For the v1 you can still use [FPV Camera Control](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation) to enter the OSD and control the camera via your transmitter.
+Для v1 всё ещё можно использовать [управление FPV-камерой](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation), чтобы входить в OSD и управлять камерой с аппаратуры.
 
-Beware that OSD control is disabled during recording.
+Учтите, что управление OSD отключается во время записи.
 
-CADDX support: Turtle V2 can support RUNCAM protocol without flashing firmware.
+Поддержка CADDX: Turtle V2 поддерживает протокол RUNCAM без перепрошивки.
 
-Turtle V2 has two different versions of hardware. Flashing the firmware may cause the yellow screen to not work. If you need technical support, please go to CADDXFPV official Facebook
+У Turtle V2 есть две разные аппаратные версии. Перепрошивка может привести к тому, что жёлтый экран перестанет работать. Если нужна техническая поддержка, обратитесь в официальный Facebook CADDXFPV.
 
-#### Supported Features:
+#### Поддерживаемые функции: {#supported-features-2}
 
-##### OSD Menu Control
+##### Управление меню OSD {#osd-menu-control-1}
 
-Entering the osd menu to change settings should work with the same stick commands as [FPV Camera Control](FPV-Camera-Control-Joystick-Emulation)
+Вход в меню OSD для смены настроек должен работать теми же стик-командами, что и [управление FPV-камерой](FPV-Camera-Control-Joystick-Emulation)
 
-![Camera Control Stick Commands](/img/camera-control-stick-commands.png)
+![Стик-команды управления камерой](/img/camera-control-stick-commands.png)
 
-##### Camera Button Simulation (Recording)
+##### Имитация кнопок камеры (запись) {#camera-button-simulation-recording}
 
-Just as with the RunCam Split starting/stopping recording on a switch is supported. Follow the instructions outlined above to set it up.
+Как и с RunCam Split, поддерживаются запуск/остановка записи по тумблеру. Чтобы настроить это, следуйте инструкциям выше.
 
-## Other supported devices
+## Другие поддерживаемые устройства {#other-supported-devices}
 
-### RunCam Control Adapter (OSD Cable Simulation)
+### RunCam Control Adapter (имитация кабеля OSD) {#runcam-control-adapter-osd-cable-simulation}
 
-The RunCam Control Adapter, which connects between the OSD pin and an UART on the FC, allows navigation of the OSD menu via the transmitter.
-Unlike the [FPV Camera Control](FPV-Camera-Control-Joystick-Emulation) however no additional resistors or capacitors are required.
+RunCam Control Adapter, который подключается между пином OSD и UART на FC, позволяет перемещаться по меню OSD с аппаратуры.
+Однако в отличие от [управления FPV-камерой](FPV-Camera-Control-Joystick-Emulation) дополнительные резисторы или конденсаторы не требуются.
 
-Depending on the device some shortcut keys are also supported. For example keeping roll pressed to to the right will switch the currently selected scene when using a Micro Swift2.
+В зависимости от устройства поддерживаются и некоторые быстрые клавиши. Например, удержание крена вправо переключает выбранную сцену при использовании Micro Swift2.
 
-#### Setup Guide
+#### Руководство по настройке {#setup-guide}
 
 ![RC-CA_viki-manua](https://s3-us-west-2.amazonaws.com/runcamfcfiles/RC-CA_viki-manual_v3.jpg)
 
-#### List of confirmed compatible cameras
+#### Список подтверждённо совместимых камер {#list-of-confirmed-compatible-cameras}
 
-| Swift series       | Compatible |     | Eagle series  | Compatible |     | Sparrow series | Compatible |     | Owl series | Compatible |     | Sky series | Compatible |     | Nano | Compatible |
-| ------------------ | ---------- | --- | ------------- | ---------- | --- | -------------- | ---------- | --- | ---------- | ---------- | --- | ---------- | ---------- | --- | ---- | ---------- |
-| Swift 2            | Yes        |     | Micro Eagle   | Yes        |     | Sparrow        | Yes        |     | Owl 2      | Yes        |     | SKYPLUS    | Yes        |     | Nano | No         |
-| Micro Swift 2      | Yes        |     | Eagle 2 Pro   | Yes        |     | Micro Sparrow  | Yes        |     | Owl        | No         |     | SKY        | Yes        |     |      |            |
-| Swift 2 Rotor Riot | Yes        |     | Night Eagle 2 | Yes        |     |                |            |     |            |            |     |
-| Micro Swift        | Yes        |     | Eagle 2       | Yes        |     |                |            |     |            |            |     |
-| Swift Mini 2       | Yes        |     | Eagle         | No         |     |                |            |     |            |            |
-| Swift Mini         | Yes        |     |               |            |     |                |            |     |
+| Серия Swift        | Совместим |     | Серия Eagle   | Совместим |     | Серия Sparrow | Совместим |     | Серия Owl | Совместим |     | Серия Sky | Совместим |     | Nano | Совместим |
+| ------------------ | --------- | --- | ------------- | --------- | --- | ------------- | --------- | --- | --------- | --------- | --- | --------- | --------- | --- | ---- | --------- |
+| Swift 2            | Да        |     | Micro Eagle   | Да        |     | Sparrow       | Да        |     | Owl 2     | Да        |     | SKYPLUS   | Да        |     | Nano | Нет       |
+| Micro Swift 2      | Да        |     | Eagle 2 Pro   | Да        |     | Micro Sparrow | Да        |     | Owl       | Нет       |     | SKY       | Да        |     |      |           |
+| Swift 2 Rotor Riot | Да        |     | Night Eagle 2 | Да        |     |               |           |     |           |           |     |           |           |     |      |           |
+| Micro Swift        | Да        |     | Eagle 2       | Да        |     |               |           |     |           |           |     |           |           |     |      |           |
+| Swift Mini 2       | Да        |     | Eagle         | Нет       |     |               |           |     |           |           |     |           |           |     |      |           |
+| Swift Mini         | Да        |     |               |           |     |               |           |     |           |           |     |           |           |     |      |           |

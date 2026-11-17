@@ -1,160 +1,160 @@
-# Dynamic Idle
+# Dynamic Idle {#dynamic-idle}
 
-## Introduction
+## Введение {#introduction}
 
-Dynamic Idle improves how Betaflight controls the motors at the low end of the rpm range.
+Dynamic Idle улучшает управление моторами в Betaflight в нижней части диапазона оборотов.
 
-It requires an ESC that supports Bidirectional DShot telemetry - ie, a DShot ESC that can send RPM data to the flight controller.
+Для него нужен ESC с поддержкой телеметрии двунаправленного DShot, то есть DShot-ESC, умеющий отправлять данные об оборотах (RPM) на полётный контроллер.
 
-Using this RPM data, the flight controller can dynamically alter motor drive to prevent any motor falling below a set minimum RPM. This improves handling and reduces the risk of desyncs. It also allows lower fixed idle settings, which improves straight line braking and hang time. Additionally, dynamic idle improves PID controller performance at zero throttle by permitting stronger braking of motors that are in positive airflow conditions.
+Используя эти данные об оборотах, полётный контроллер может динамически менять привод моторов, не давая ни одному мотору опуститься ниже заданного минимального RPM. Это улучшает управление и снижает риск рассинхронизации. Это также позволяет задавать меньшее фиксированное значение холостого хода, что улучшает торможение по прямой и время зависания. Кроме того, dynamic idle улучшает работу ПИД-регулятора при нулевом газе, позволяя сильнее тормозить моторы в условиях положительного потока воздуха.
 
-NOTE 1: Dynamic Idle requires [fully functional BiDirectional DShot telemetry](/docs/wiki/guides/current/DSHOT-RPM-Filtering).
+ПРИМЕЧАНИЕ 1: Dynamic Idle требует [полностью рабочей телеметрии двунаправленного DShot](/docs/wiki/guides/current/DSHOT-RPM-Filtering).
 
-NOTE 2: **Dynamic Idle is off by default**. To enable it, enable DShot Telemetry, and set `dyn_idle_min_rpm` to a suitable value in the CLI. For typical 5" quadcopters 30-40 (3000-4000 RPM) is a suitable starting point. Please read the tuning section, below.
+ПРИМЕЧАНИЕ 2: **Dynamic Idle по умолчанию выключен**. Чтобы включить его, включите телеметрию DShot и задайте `dyn_idle_min_rpm` подходящее значение в CLI. Для типичных 5-дюймовых квадрокоптеров 30–40 (3000–4000 RPM) — подходящая отправная точка. Прочитайте раздел о настройке ниже.
 
-NOTE 3: Dynamic Idle must not be used with 3D mode.
+ПРИМЕЧАНИЕ 3: Dynamic Idle нельзя использовать с режимом 3D.
 
-### How does Dynamic Idle work?
+### Как работает Dynamic Idle? {#how-does-dynamic-idle-work}
 
-#### Let's first explain how idle is managed without dynamic idle.
+#### Сначала объясним, как управляется холостой ход без dynamic idle. {#lets-first-explain-how-idle-is-managed-without-dynamic-idle}
 
-Without dynamic idle, the lower limit of motor drive, under all conditions, is set by the `dshot_idle_value`. This defaults to 5.5%. When throttle stick is at zero, the motors always get 5.5% motor drive. The PIDs cannot reduce motor drive below 5.5%, either.
+Без dynamic idle нижний предел привода моторов во всех условиях задаётся значением `dshot_idle_value`. По умолчанию это 5,5 %. Когда стик газа в нуле, моторы всегда получают 5,5 % привода. ПИД тоже не могут опустить привод моторов ниже 5,5 %.
 
-Imagine we are in a flat drop, or have done a quick 180 degree reversal from high forward speed. In both these situations, airflow is pushing into the props from below the quad (negative inflow). This can slow them down a lot. They may either turn so slowly that they can't start quickly when needed, or stop spinning completely, or even spin backwards. This can lead to poor handling or total loss of control (motor desync), often most obvious at the end of fast flips or rolls. To avoid these issues, we usually need to set the `dshot_idle_value` relatively high.
+Представьте, что мы в плоском падении или только что сделали быстрый разворот на 180 градусов с высокой скорости вперёд. В обеих ситуациях поток воздуха идёт в пропеллеры снизу квада (отрицательный приток). Это может сильно замедлить их. Они могут либо вращаться так медленно, что не смогут быстро раскрутиться, когда понадобится, либо полностью остановиться или даже закрутиться в обратную сторону. Это может привести к плохому управлению или полной потере контроля (рассинхронизации моторов), что чаще всего заметно в конце быстрых переворотов или бочек. Чтобы избежать этих проблем, обычно приходится задавать `dshot_idle_value` относительно высоким.
 
-Also, because the motors are always getting a relatively high drive signal, even when it isn't really needed, we get a limit on our inverted hang time, the quad can be floaty, and we don't get such strong motor braking as we need when stopping flips and making quick moves, or when chopping throttle.
+Кроме того, поскольку моторы всегда получают относительно высокий сигнал привода, даже когда он не очень нужен, мы получаем ограничение времени зависания в перевёрнутом положении, квад становится «плавучим», и мы не получаем такого сильного торможения моторами, какое нужно при остановке переворотов и быстрых манёврах или при сбросе газа.
 
-If we want to quickly stop a fast roll move, we need to slow down the driving motors. When we tell them to stop, they are moving quickly forward in the air. They have strongly positive airflow which keeps them spinning faster than they need to be. The PIDs would really like to send zero motor drive to them - maximal braking - but cannot send less than 5.5%, even though they are in no danger of stopping. Because they can't be slowed down as much as they could, our ability to stop the turn is not as good as it could be.
+Если мы хотим быстро остановить быстрое вращение по крену, нужно замедлить ведущие моторы. Когда мы велим им остановиться, они быстро движутся вперёд в воздухе. У них сильно положительный поток, который заставляет их вращаться быстрее, чем нужно. ПИД очень хотели бы отправить им нулевой привод — максимальное торможение, — но не могут отправить меньше 5,5 %, хотя им ничто не угрожает. Поскольку их нельзя замедлить настолько, насколько могли бы, наша способность остановить вращение не так хороша, как могла бы быть.
 
-Finally, lets consider an inverted drop, with a yaw while inverted. While dropping cleanly, the motors will be at 5.5% motor drive, pushing downwards. Air is flowing into the props as we drop, and likely they are spinning faster than is needed. We would like them to spin more slowly, or resist spinning harder, to improve 'hang time' - but we can't, because DShot idle is a high enough number to prevent desyncs. Additionally, if we try to yaw while inverted, the PIDs can only make the motors go faster than idle, and speeding up the motors while inverted really limits hang time.
+Наконец, рассмотрим падение в перевёрнутом положении с рысканием в перевёрнутом положении. При чистом падении моторы будут на 5,5 % привода, толкая вниз. Воздух входит в пропеллеры, пока мы падаем, и, вероятно, они вращаются быстрее, чем нужно. Мы хотели бы, чтобы они вращались медленнее или сильнее сопротивлялись вращению, чтобы улучшить «время зависания», но не можем, потому что холостой ход DShot достаточно высок, чтобы предотвращать рассинхронизацию. Кроме того, если мы пытаемся рыскать в перевёрнутом положении, ПИД могут только ускорить моторы выше холостого хода, а ускорение моторов в перевёрнутом положении действительно ограничивает время зависания.
 
-#### How does dynamic idle change things?
+#### Как dynamic idle всё меняет? {#how-does-dynamic-idle-change-things}
 
-With dynamic idle enabled, the PIDs are allowed to send zero drive to the motors, so long as they don't spin too slowly. The actual RPM is continually monitored using Bidirectional DShot telemetry. Idle motor drive is dynamically adjusted to keep the slowest motor above the configured minimum RPM - even if its drive signal is zero.
+Когда dynamic idle включён, ПИД разрешено отправлять моторам нулевой привод, если они не вращаются слишком медленно. Фактические обороты постоянно контролируются по телеметрии двунаправленного DShot. Привод моторов на холостом ходу динамически корректируется, чтобы самый медленный мотор оставался выше настроенного минимального RPM — даже если его сигнал привода равен нулю.
 
-Hence dynamic idle will greatly reduce the chance of a desync, and allow lower overall idle settings.
+Таким образом, dynamic idle сильно снижает вероятность рассинхронизации и позволяет задавать меньшие общие настройки холостого хода.
 
-Because the motors won't slow down as much under strong reverse airflow conditions, they can start up quickly. This provides improved zero throttle turn responsiveness, greater stability against cross-axis wobble when stopping a flip quickly, and improved zero throttle stability in flat drops.
+Поскольку при сильном обратном потоке моторы не замедляются так сильно, они могут быстро раскрутиться. Это даёт лучшую отзывчивость на поворот при нулевом газе, большую стабильность против межосевого качания при быстрой остановке переворота и лучшую стабильность при нулевом газе в плоских падениях.
 
-Under strongly positive inflow conditions, where the motors will be spinning faster than expected, they can now be braked much harder, since the PIDs can send as little as zero drive to slow them down, instead of the mandatory 5.5%. This is beneficial when quickly stopping a fast flip or roll, or when performing tricks during inverted drops.
+В условиях сильного положительного притока, когда моторы будут вращаться быстрее ожидаемого, их теперь можно тормозить гораздо сильнее, так как ПИД могут отправить всего нулевой привод, чтобы замедлить их, вместо обязательных 5,5 %. Это полезно при быстрой остановке быстрого переворота или бочки или при выполнении трюков во время падений в перевёрнутом положении.
 
-These are the three key elements to dynamic idle for 4.2, but only the first two are relevant in 4.3:
+Вот три ключевых элемента dynamic idle для 4.2, но в 4.3 актуальны только первые два:
 
-1.  We get the actual motor RPM via bidirectional DShot telemetry, and use this to prevent any motor falling below the set `dyn_idle_min_rpm` value.
+1.  Мы получаем фактические обороты моторов по телеметрии двунаправленного DShot и используем их, чтобы ни один мотор не опускался ниже заданного значения `dyn_idle_min_rpm`.
 
-2.  We allow the PIDs to send motor drive to zero, provided that RPM is OK
+2.  Мы разрешаем ПИД отправлять нулевой привод моторов при условии, что RPM в порядке
 
-3.  In 4.2, the `dshot_idle_value` becomes our minimum throttle value. In 4.3, the `dshot_idle_value` is ignored.
+3.  В 4.2 `dshot_idle_value` становится нашим минимальным значением газа. В 4.3 `dshot_idle_value` игнорируется.
 
-## Setup - enabling dynamic idle
+## Настройка — включение dynamic idle {#setup---enabling-dynamic-idle}
 
-- Enable DShot Telemetry
-- set `dyn_idle_min_rpm` above zero, eg between 30 and 40, to enable Dynamic Idle.
+- Включите телеметрию DShot
+- задайте `dyn_idle_min_rpm` больше нуля, например от 30 до 40, чтобы включить Dynamic Idle.
 
-In Betaflight 4.3, that's all you need to do.
-4.3 users should follow the instructions in the 4.3 tuning guide, and not the instructions below.
+В Betaflight 4.3 это всё, что нужно сделать.
+Пользователям 4.3 следует следовать инструкциям из руководства по настройке 4.3, а не инструкциям ниже.
 
-In 4.2, the Dynamic Idle control code was not so effective, and the following (complicated) setup procedure was recommended:
+В 4.2 код управления Dynamic Idle был не таким эффективным, и рекомендовалась следующая (сложная) процедура настройки:
 
-- Take props off !!
-- Set your normal DShot Idle value in the configuration page of the configurator
-- Go to the motors tab
-- Re-check that you really did take props off !! :-)
-- Connect a Lipo at around 3.8 - 3.9V
-- Enable the motors
-- Use the master slider to adjust motor drive; for example, if your DShot Idle value is 5%, set the motor drive to 1050
-- read the RPM you get at this idle.
-- set your dynamic idle minimum RPM value to something a bit below the idle RPM. Note that 20 means 2000 RPM.
+- Снимите пропеллеры !!
+- Задайте обычное значение DShot Idle на странице configuration конфигуратора
+- Перейдите на вкладку motors
+- Ещё раз проверьте, что вы действительно сняли пропеллеры !! :-)
+- Подключите LiPo примерно на 3,8–3,9 В
+- Включите моторы
+- Общим слайдером отрегулируйте привод моторов; например, если значение DShot Idle 5 %, задайте привод 1050
+- считайте обороты, которые получаются на этом холостом ходу.
+- задайте минимальные обороты dynamic idle чуть ниже оборотов холостого хода. Учтите, что 20 означает 2000 RPM.
 
-For example, if the idle RPM at 1050 was say 2,000, take two zeros off to get 20, then take off 20% to get 16; set your dynamic idle minimum (`dyn_idle_min_rpm` in CLI) to 16.
+Например, если обороты холостого хода на 1050 были, скажем, 2 000, уберите два нуля, чтобы получить 20, затем вычтите 20 %, чтобы получить 16; задайте минимум dynamic idle (`dyn_idle_min_rpm` в CLI) равным 16.
 
-This setting method puts a kind of throttle up value of 5.5% above a minimum rpm which acts as a lower 'back-stop'.
+Этот способ настройки задаёт своего рода добавку к газу 5,5 % выше минимального RPM, которая служит нижним «упором».
 
-If you already are running a known good DShot idle value, start off with that, and set the `dyn_idle_min_rpm` value set 20% lower as described above.
+Если у вас уже есть проверенное хорошее значение DShot idle, начните с него и задайте `dyn_idle_min_rpm` на 20 % ниже, как описано выше.
 
-## Tuning
+## Настройка {#tuning}
 
-Most of the benefits of dynamic idle happen 'out of the box' as soon as dynamic idle is enabled at the correct rpm value. Turn responsiveness, drop stability, and desync reduction should improve immediately.
+Большая часть преимуществ dynamic idle проявляется «из коробки», как только dynamic idle включён с правильным значением оборотов. Отзывчивость на поворот, стабильность в падении и снижение рассинхронизации должны улучшиться сразу.
 
-Higher minimum RPM values - 30-40 - with lower DShot Idle percent values will keep the motors spinning more quickly when the throttle is cut, or in strongly positive inflow states. This will lead to more rapid spool up when needed, better zero throttle stability, and crisper flips - at the cost of less effective braking and a more 'floaty' feel, and reduced inverted hang time.
+Более высокие минимальные обороты — 30–40 — при меньших значениях DShot Idle percent будут держать моторы вращающимися быстрее при сбросе газа или в состояниях сильного положительного притока. Это приведёт к более быстрой раскрутке, когда нужно, лучшей стабильности при нулевом газе и более чётким переворотам — ценой менее эффективного торможения, более «плавучего» ощущения и уменьшенного времени зависания в перевёрнутом положении.
 
-Lower idle values (both reduced together) will lead to improved inverted hang time, at the cost of greater risk of de-sync, reduced stability when chopping throttle hard after a punch, when blipping up from idle, and any time you are at idle, eg mid-flip, flat drops, etc. Because the motors will idle more slowly, they may have difficulty re-starting after being commanded to idle, eg at the end of a flip, causing instability and bounce back.
+Меньшие значения холостого хода (оба уменьшаются вместе) дадут лучшее время зависания в перевёрнутом положении ценой большего риска рассинхронизации, меньшей стабильности при резком сбросе газа после импульса, при кратком добавлении газа с холостого хода и в любой момент на холостом ходу, например в середине переворота, в плоских падениях и т. п. Поскольку моторы будут вращаться медленнее, им может быть трудно снова запуститься после команды на холостой ход, например в конце переворота, что вызывает нестабильность и отскок.
 
-Every quad is different, and the purpose we put them to varies a great deal. Unless your requirements or build are unusual, the default idle value is usually quite good.
+Каждый квад разный, и задачи, которые мы на них ставим, сильно различаются. Если ваши требования или сборка не необычны, значение холостого хода по умолчанию обычно вполне хорошее.
 
-Low authority quads (larger props, weaker motors, ducted cine quads, endurance quads) will typically do better with higher idle values.
+Квады с низкой управляемостью (большие пропеллеры, слабые моторы, кинематографичные квады в каналах, квады для дальних полётов) обычно лучше работают с более высокими значениями холостого хода.
 
-High authority quads often fly best with idle values around 4-4.5%.
+Квады с высокой управляемостью часто лучше всего летают со значениями холостого хода около 4–4,5 %.
 
-#### I'm after lots of inverted hang time in 4.2
+#### Мне нужно много времени зависания в перевёрнутом положении в 4.2 {#im-after-lots-of-inverted-hang-time-in-42}
 
-To get longer inverted hang time, go for the lowest possible values of both DShot idle percentage and `dyn_idle_min_rpm`. Keep `dyn_idle_min_rpm` adjusted relative to DShot as described above (20% lower than the idle rpm).
+Чтобы получить больше времени зависания в перевёрнутом положении, стремитесь к минимально возможным значениям и процента DShot idle, и `dyn_idle_min_rpm`. Держите `dyn_idle_min_rpm` скорректированным относительно DShot, как описано выше (на 20 % ниже оборотов холостого хода).
 
-REMEMBER: both values must be reduced!
+ПОМНИТЕ: нужно уменьшать оба значения!
 
-You can go as low as you like, eventually you will get annoying instability with throttle chops, or desyncs.
+Можно опускаться как угодно низко, но в конце концов появятся раздражающая нестабильность при сбросе газа или рассинхронизации.
 
-If you were running DShot idle of 5% and `dyn_idle_min_rpm` of 20 was 20% below rpm at 5%, you could try DShot idle of 4% and `dyn_idle_min_rpm` of 16. If that was OK, then 3.5% and 14, even 3% and 12.
+Если вы использовали DShot idle 5 % и `dyn_idle_min_rpm` 20, что было на 20 % ниже оборотов при 5 %, можно попробовать DShot idle 4 % и `dyn_idle_min_rpm` 16. Если это нормально, то 3,5 % и 14, даже 3 % и 12.
 
-When hard flip stops or throttle chops get ragged, or you start tumbling out of the sky under reverse airflow due to a desync, that's too low. You can typically get well below the default DShot idle value.
+Когда жёсткие остановки переворотов или сбросы газа становятся рваными, либо вы начинаете кувыркаться с неба из-за обратного потока и рассинхронизации, это слишком низко. Обычно можно уйти заметно ниже значения DShot idle по умолчанию.
 
-Really low idle settings may maximise inverted time but will adversely affect stability as described above.
+Действительно низкие настройки холостого хода могут максимизировать время в перевёрнутом положении, но, как описано выше, негативно повлияют на стабильность.
 
-#### Is this useful for whoops?
+#### Полезно ли это для whoop? {#is-this-useful-for-whoops}
 
-Yes, for sure. 4.3 is better. Whoops have low authority at idle that is often improved significantly with the combination of Thrust Linear and Dynamic Idle.
+Да, конечно. В 4.3 лучше. У whoop низкая управляемость на холостом ходу, которая часто значительно улучшается сочетанием Thrust Linear и Dynamic Idle.
 
-Whoops may require higher than default idle values to keep their motors spinning reliably.
+Whoop могут требовать более высоких, чем по умолчанию, значений холостого хода, чтобы моторы надёжно продолжали вращаться.
 
-#### I'm a very high turn rate Acro LOS pilot
+#### Я LOS-пилот acro с очень высокой скоростью поворота {#im-a-very-high-turn-rate-acro-los-pilot}
 
-When targeting very high maximum turn rates - 1800 deg/s for example - desyncs can be more of a problem than for quads with lower target rates.
+При очень высоких целевых максимальных скоростях поворота — например, 1800 град/с — рассинхронизация может быть большей проблемой, чем у квадов с меньшими целевыми рейтами.
 
-For maximum acrobatic and hang performance in a high power to weight LOS quad, the goal would be the lowest idle values that didn't cause desyncs or other adverse effects like excessively slow startup after flips.
+Для максимальной акробатики и времени зависания на LOS-кваде с высокой энерговооружённостью цель — самые низкие значения холостого хода, которые не вызывают рассинхронизации или других негативных эффектов вроде чрезмерно медленного запуска после переворотов.
 
-Note that if the rpm from `dyn_idle_min_rpm` is higher than that of DShot idle, hovers may not be smooth, since the dynamic idle controller may hunt around a little, but desyncs are less likely.
+Учтите, что если обороты по `dyn_idle_min_rpm` выше, чем у DShot idle, висение может быть неровным, так как регулятор dynamic idle может немного «рыскать», но рассинхронизация менее вероятна.
 
-#### I'm a race pilot
+#### Я гонщик {#im-a-race-pilot}
 
-Mostly a high minimum RPM of 3500 - 4000 works best. The DSHot Idle value can be set low, eg 2-3%
+В основном лучше всего работает высокий минимум оборотов 3500–4000. Значение DSHot Idle можно задать низким, например 2–3 %
 
-Racers typically use low throttle very little of the time, so you might wonder why you'd bother with something that only influences idle behavior.
+Гонщики обычно очень редко используют малый газ, так что можно задаться вопросом, зачем возиться с тем, что влияет только на поведение на холостом ходу.
 
-There are two reasons.
+Причин две.
 
-First, braking. Sure we want to go fast, but we also want to slow down. If we can set idle lower than usual, we can brake harder. Dynamic idle lets us do that. We can go full throttle, and when we cut throttle, we will bleed off speed more quickly, making the next turn easier. We will also be able to drop into dive gates more aggressively on cutting throttle.
+Во-первых, торможение. Конечно, мы хотим ехать быстро, но мы также хотим замедляться. Если можно задать холостой ход ниже обычного, мы можем тормозить сильнее. Dynamic idle позволяет это. Можно идти на полном газу, и при сбросе газа мы быстрее потеряем скорость, что облегчит следующий поворот. Также можно агрессивнее входить в дайв-ворота при сбросе газа.
 
-Second, turn performance high speed. Typically at high speed we have strong positive inflow. We can turn faster with dynamic idle active because under positive inflow conditions it can brake motors down to zero drive, helping turn in more quickly.
+Во-вторых, прохождение поворотов на высокой скорости. Обычно на высокой скорости у нас сильный положительный приток. С dynamic idle можно поворачивать быстрее, потому что в условиях положительного притока он может затормозить моторы до нулевого привода, помогая быстрее войти в поворот.
 
-When flying race courses that involve high speed entries to maneuvers such as split-S or tight hairpins, dynamic idle may allow more consistent 'reverse throw' and improved control/propwash management, allowing more accurate rhythm-based turn entry and vertical maneuvers (e.g. repetitive dive/antigravity gates or inverted dive entries).
+На трассах с высокоскоростными входами в манёвры, такие как split-S или плотные шпильки, dynamic idle может обеспечить более стабильный «обратный бросок» и лучшее управление/контроль propwash, позволяя точнее входить в повороты по ритму и выполнять вертикальные манёвры (например, повторяющиеся дайв-ворота с антигравитацией или входы в перевёрнутые дайвы).
 
-Optimal dynamic idle for experienced racers, who keep throttle on most of the time, may be with slightly reduced idle values. Something like your DShot idle reduced to say 4 - 4.5%, and `dyn_idle_min_rpm` 20% below that, maybe. The downside of lower idle values is that if you do make a mistake and do a zero throttle reversal, it may be uglier.
+Оптимальный dynamic idle для опытных гонщиков, которые держат газ почти всё время, может быть при немного уменьшенных значениях холостого хода. Что-то вроде DShot idle, уменьшенного, скажем, до 4–4,5 %, и `dyn_idle_min_rpm` на 20 % ниже, возможно. Минус меньших значений холостого хода в том, что если вы всё же ошибётесь и сделаете разворот на нулевом газе, это может быть уродливее.
 
-### The technical stuff
+### Технические подробности {#the-technical-stuff}
 
-When we first arm, until Airmode is activated, Dynamic Idle is constrained to a fixed 4% maximum increase in motor drive, for safety reasons. If we have set DShot idle to a very low value, like 1%, we may see a slightly lower, and very stable, RPM before Airmode activates - a value which may be less than our configured minimum RPM. Once Airmode is active, Dynamic Idle becomes fully effective, that is removed, and the RPM should not fall below the target RPM while in flight.
+Когда мы впервые армируемся, до активации Airmode Dynamic Idle ограничен фиксированным максимумом увеличения привода моторов в 4 % из соображений безопасности. Если задать DShot idle очень низким, например 1 %, мы можем увидеть немного более низкие и очень стабильные обороты до активации Airmode — значение, которое может быть меньше настроенного минимального RPM. Как только Airmode активен, Dynamic Idle начинает работать полностью, это ограничение снимается, и обороты в полёте не должны опускаться ниже целевых.
 
-Dynamic idle adjustments are not instantaneous. The correction factor uses a special PID controller where the adjustment is proportional to the difference between the needed and actual motor accelerations. Feedback delays have some potential for instability when extreme values are used.
+Корректировки dynamic idle не мгновенны. Коэффициент коррекции использует специальный ПИД-регулятор, где коррекция пропорциональна разнице между нужными и фактическими ускорениями моторов. Задержки обратной связи могут вызвать нестабильность при использовании экстремальных значений.
 
-The stability of the dynamic idle controller can be tested by hovering with very low dynamic idle. The quad will rely entirely on dynamic idle to maintain stable hover RPM. On unusual builds, it might be unstable so take care. You would do this kind of testing only to check that the dynamic idle system was working well. Usually it is not needed.
+Стабильность регулятора dynamic idle можно проверить, вися с очень низким dynamic idle. Квад будет полностью полагаться на dynamic idle для поддержания стабильных оборотов висения. На необычных сборках это может быть нестабильно, так что будьте осторожны. Такое тестирование нужно только чтобы проверить, что система dynamic idle хорошо работает. Обычно в этом нет необходимости.
 
-The secondary settings are best left at defaults.
+Вторичные настройки лучше оставить по умолчанию.
 
-`idle_adjustment_speed` is a gain multiplier on the crude difference between actual and target rpm. Default is 50.
+`idle_adjustment_speed` — множитель усиления по грубой разнице между фактическими и целевыми оборотами. По умолчанию 50.
 
-`idle_p` sets the gain of the controller. Higher values will cause corrections to be more aggressive.
+`idle_p` задаёт усиление регулятора. Большие значения делают коррекции более агрессивными.
 
-These two parameters should not need adjusting in most cases. To confirm that they are appropriate for your quad, enable the RPM debug, fly straight vertically up at speed, cut throttle quickly to zero, and drop straight flat down under zero throttle. If the motor traces and rpm traces are smooth, all is good. If they are wobbling, the values may need to be tweaked a bit. My race quads work very well with `idle_p` a bit higher, at 80, but increasing `idle_adjustment_speed` as well made the rpm traces a bit sawtoothed.
+Эти два параметра в большинстве случаев не должны требовать настройки. Чтобы убедиться, что они подходят вашему кваду, включите отладку RPM, пролетите прямо вертикально вверх на скорости, быстро сбросьте газ в ноль и уроните его прямо плоско вниз на нулевом газе. Если графики моторов и оборотов ровные, всё хорошо. Если они колеблются, значения, возможно, нужно немного подстроить. Мои гоночные квады очень хорошо работают с `idle_p` немного выше, на 80, но увеличение `idle_adjustment_speed` вместе с ним сделало графики оборотов немного пилообразными.
 
-`idle_pid_limit` constrains the maximum allowed error correction. If set too low, reverse airflow may still cause a desync because the amount of correction may be inadequate.
+`idle_pid_limit` ограничивает максимально допустимую коррекцию ошибки. Если задать слишком низко, обратный поток всё ещё может вызвать рассинхронизацию, потому что величины коррекции может не хватить.
 
-`idle_max_increase` is a limit on the maximum allowed percentage increase in idle above zero, expressed as percent \*10. Default of 150 means 15% motor drive is the maximum increase that can be applied to prevent a desync. Higher values run the risk of driving the other motors very hard in the event of a prolonged desync.
+`idle_max_increase` — предел максимально допустимого процентного увеличения холостого хода выше нуля, выраженный в процентах \*10. Значение по умолчанию 150 означает, что максимальное увеличение для предотвращения рассинхронизации — 15 % привода моторов. Более высокие значения рискуют очень сильно нагрузить другие моторы в случае затянувшейся рассинхронизации.
 
-The Dynamic Idle debug returns:
+Отладка Dynamic Idle возвращает:
 
 0 : motorRangeMinIncrease _ 1000
-1 : targetRpsChangeRate (simple RPM error _ idle_adjustment_speed)
-2 : error (amount of error to fix)
-3 : minRps (lowest current motor rpm, in revolutions per second \* 10)
+1 : targetRpsChangeRate (простая ошибка оборотов _ idle_adjustment_speed)
+2 : error (величина ошибки, которую нужно исправить)
+3 : minRps (самые низкие текущие обороты мотора, в оборотах в секунду \* 10)
 
-So, for example, a minRps value of 500 corresponds to 50.0 \* 60 = 3000rpm
+Так, например, значение minRps 500 соответствует 50,0 \* 60 = 3000rpm

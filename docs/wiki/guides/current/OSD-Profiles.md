@@ -1,53 +1,53 @@
-# OSD Profiles
+# Профили OSD {#osd-profiles}
 
-An OSD Profile is a screen or page of OSD elements. Three OSD Profiles are supported, i.e. you can configure 3 different OSD Profiles or pages each with their own OSD elements. Elements may also be on all 3 profiles. The OSD can still be turned on or off as before via an AUX channel. Hence users who don't want this feature are not affected by its availability. With no profiles are configured for elements, all elements are visible, i.e. OSD Profile 1 is the default profile. Keep in mind that if an element is used, it must be in the same position on all OSD Profiles in which it is visible. It is not possible to configure an element to be in a different location on a different profile.
+Профиль OSD — это экран или страница с элементами OSD. Поддерживаются три профиля OSD, то есть можно настроить 3 разных профиля или страницы OSD, каждый со своими элементами OSD. Элементы также могут быть на всех 3 профилях. OSD по-прежнему можно включать и выключать через AUX-канал, как раньше. Поэтому пользователей, которым эта функция не нужна, её наличие не затрагивает. Если ни для каких элементов профили не настроены, видны все элементы, то есть профиль OSD 1 — профиль по умолчанию. Учтите: если элемент используется, он должен находиться в одном и том же положении на всех профилях OSD, где он виден. Настроить элемент в другом месте на другом профиле невозможно.
 
-## Configuration
+## Настройка {#configuration}
 
-Currently (Configurator 10.4.0) OSD Profiles can only be configured via the CLI. Layout your OSD using the configurator and save. Elements in the same position but on different profiles will overlap in the configurator at this stage. OSD Profiles can either be selected via an adjustment range (Adjustments tab, after enabling Expert Mode) or by setting the osd_profile parameter with the set command in the CLI. The selected OSD Profile can either be controlled from a switch on your radio or you can configure different profiles and select the one you want by using the `set osd_profile=2` command in the CLI and saving.
+Сейчас (Configurator 10.4.0) профили OSD можно настраивать только через CLI. Разметьте OSD в конфигураторе и сохраните. Элементы в одном и том же положении, но на разных профилях на этом этапе будут перекрываться в конфигураторе. Профили OSD можно выбирать либо диапазоном регулировки (вкладка Adjustments после включения Expert Mode), либо заданием параметра osd_profile командой set в CLI. Выбранным профилем OSD можно управлять с тумблера аппаратуры, либо можно настроить разные профили и выбирать нужный командой `set osd_profile=2` в CLI с сохранением.
 
-###### OSD Configuration
+###### Настройка OSD {#osd-configuration}
 
-1. Configure your OSD via the OSD tab in the configurator, i.e. element layout, font etc. as before.
+1. Настройте OSD на вкладке OSD в конфигураторе, то есть раскладку элементов, шрифт и т. п., как раньше.
 
-###### OPTION 1: Configure an adjustment range to change OSD Profile from your radio
+###### ВАРИАНТ 1: настроить диапазон регулировки для смены профиля OSD с аппаратуры {#option-1-configure-an-adjustment-range-to-change-osd-profile-from-your-radio}
 
-1. Turn on Expert mode - see top right of configurator screen "Enable Expert Mode".
-2. The OSD Profile selection is performed using an adjustment configured via the Adjustments tab.
-   - Enable an adjustment. ("If enabled")
-   - Select the AUX channel to be used to change OSD Profile. ("when channel")
-   - Set the range to cover the entire range of the selected AUX channel. ("is in ranges")
-   - For the action select "RC Rate Adjustment". ("then apply") This will be configured in the CLI since OSD Profiles is not supported by Configurator 10.4.0 and earlier. "RC Rate Adjustment" is only selected to make the configuration in the CLI a little easier below.
-   - Select the "via channel" to match the selected AUX channel of above. ("when channel").
-   - Save
-3. Open the CLI and type `adjrange` followed by enter.
-4. Copy the adjrange configured in step 2. above and paste it in the command window. Change the '1' following the range of the channel to '29' and press enter. Type `save` and press enter. The configured adjrange will now be saved and the FC will reboot.
-5. Configure the AUX channel on your radio. When this channel is changed the selected OSD Profile will change displaying all the elements configured for the selected profile. Note that elements are assigned to profile 1 by default. To revert back to not using OSD Profiles, go to the CLI and select and type `set osd_profile=1` press enter, followed by `save` and enter. Keep in mind that elements configured to be only visible on profile 2 and 3 will need to reconfigured and will not be visible on profile 1.
+1. Включите Expert mode — см. в правом верхнем углу экрана конфигуратора «Enable Expert Mode».
+2. Выбор профиля OSD выполняется регулировкой, настроенной на вкладке Adjustments.
+   - Включите регулировку. («If enabled»)
+   - Выберите AUX-канал, который будет использоваться для смены профиля OSD. («when channel»)
+   - Задайте диапазон, покрывающий весь диапазон выбранного AUX-канала. («is in ranges»)
+   - В качестве действия выберите «RC Rate Adjustment». («then apply») Он будет настроен в CLI, так как профили OSD не поддерживаются Configurator 10.4.0 и более ранними. «RC Rate Adjustment» выбран только чтобы немного упростить настройку в CLI ниже.
+   - Выберите «via channel» в соответствии с выбранным выше AUX-каналом. («when channel»).
+   - Сохраните
+3. Откройте CLI и введите `adjrange`, затем нажмите Enter.
+4. Скопируйте adjrange, настроенный на шаге 2 выше, и вставьте его в окно команд. Измените '1', идущую после диапазона канала, на '29' и нажмите Enter. Введите `save` и нажмите Enter. Настроенный adjrange теперь сохранится, и FC перезагрузится.
+5. Настройте AUX-канал на аппаратуре. При изменении этого канала выбранный профиль OSD изменится, отображая все элементы, настроенные для выбранного профиля. Учтите, что элементы по умолчанию назначены профилю 1. Чтобы вернуться к варианту без профилей OSD, перейдите в CLI, введите `set osd_profile=1`, нажмите Enter, затем `save` и Enter. Учтите, что элементы, настроенные видимыми только на профилях 2 и 3, придётся настроить заново, и на профиле 1 они видны не будут.
 
-###### OPTION 2: Use the CLI to select an OSD Profile (i.e. not selecting the OSD Profile with your radio)
+###### ВАРИАНТ 2: выбрать профиль OSD через CLI (то есть не выбирать профиль OSD с аппаратуры) {#option-2-use-the-cli-to-select-an-osd-profile-ie-not-selecting-the-osd-profile-with-your-radio}
 
-1. Open the CLI.
-2. Type `get osd_profile` followed by enter to display the currently selected profile.
-3. Type `set osd_profile=x` where x is the profile number 1,2 or 3 and press enter.
-4. Type `save` followed by enter to save the selected profile.
+1. Откройте CLI.
+2. Введите `get osd_profile` и нажмите Enter, чтобы показать текущий выбранный профиль.
+3. Введите `set osd_profile=x`, где x — номер профиля 1, 2 или 3, и нажмите Enter.
+4. Введите `save` и нажмите Enter, чтобы сохранить выбранный профиль.
 
-###### CONFIGURE OSD PROFILES
+###### НАСТРОЙКА ПРОФИЛЕЙ OSD {#configure-osd-profiles}
 
-The steps below are only required if using The Configurator 10.4.0 or earlier.
+Шаги ниже нужны только при использовании Configurator 10.4.0 или более раннего.
 
-1. Open the CLI.
-2. Find the name of the element to be configured, all elements can be displayed using the `dump` command or `get osd` command. Element names end in \_pos.
-3. Take the current value of the element, apply the OSD Profile config and set its new value using the `set` command. The OSD Profile config value is described below.
+1. Откройте CLI.
+2. Найдите имя элемента, который нужно настроить; все элементы можно показать командой `dump` или `get osd`. Имена элементов заканчиваются на \_pos.
+3. Возьмите текущее значение элемента, примените конфигурацию профиля OSD и задайте новое значение командой `set`. Значение конфигурации профиля OSD описано ниже.
 
-   eg. osd_vbat_pos = 6560
+   например, osd_vbat_pos = 6560
    `set osd_vbat_pos = 31136`
    `save`
 
-4. Repeat steps 2 & 3 for every element to be configured.
+4. Повторите шаги 2 и 3 для каждого элемента, который нужно настроить.
 
-###### OSD PROFILE CONFIG VALUES
+###### ЗНАЧЕНИЯ КОНФИГУРАЦИИ ПРОФИЛЯ OSD {#osd-profile-config-values}
 
-The OSD Profile config is stored in the higher order bits, bits 11, 12 & 13 of an OSD element, eg. osd_vbat_pos. This means the initial value, after being configured in the OSD tab needs to be adjusted to add the OSD Profile configuration of the element. To calculate the new value, take the current (initially configured value) of the OSD element and convert it to HEX. Determine which OSD Profiles this element should be visible on and select the corresponding HEX value from the table below. Perform an OR operation between the initial OSD element value (in HEX) and the HEX value from the table. Convert the result to decimal and set the OSD element to this value using the `set` command in the CLI.
+Конфигурация профиля OSD хранится в старших битах — битах 11, 12 и 13 элемента OSD, например osd_vbat_pos. Это значит, что исходное значение после настройки на вкладке OSD нужно скорректировать, добавив к нему конфигурацию профиля OSD для элемента. Чтобы вычислить новое значение, возьмите текущее (изначально настроенное) значение элемента OSD и переведите его в HEX. Определите, на каких профилях OSD элемент должен быть виден, и выберите соответствующее значение HEX из таблицы ниже. Выполните операцию OR между исходным значением элемента OSD (в HEX) и значением HEX из таблицы. Переведите результат в десятичное значение и задайте элементу OSD это значение командой `set` в CLI.
 
 ```
 Binary Value    HEX Value    Profile Configuration   Description
@@ -61,93 +61,93 @@ Binary Value    HEX Value    Profile Configuration   Description
 	1  1  1        0x3800   -   1, 2 and 3              Visible in all OSD Profiles
 ```
 
-Example:
+Пример:
 
 1. osd_vbat_pos = 6560
-2. Convert 6560 to HEX results in 19A0 (HEX) (All these operations can be done with the windows calculator in programmer mode)
-3. We want this element to be visible on OSD Profile 2 & 3 and hence select the HEX value 0x3000 from the table above.
-4. OR the two HEX values together 19A0 OR 3000 = 39A0
-5. Convert 39A0 (HEX) to decimal results in 14752.
-6. In the CLI, `set osd_vbat_pos = 14752` enter and `save` enter.
+2. Перевод 6560 в HEX даёт 19A0 (HEX) (все эти операции можно выполнять в калькуляторе Windows в режиме programmer)
+3. Мы хотим, чтобы этот элемент был виден на профилях OSD 2 и 3, поэтому выбираем значение HEX 0x3000 из таблицы выше.
+4. Выполняем OR двух значений HEX: 19A0 OR 3000 = 39A0
+5. Перевод 39A0 (HEX) в десятичное значение даёт 14752.
+6. В CLI: `set osd_vbat_pos = 14752`, Enter и `save`, Enter.
 
-## Note:
+## Примечание: {#note}
 
-1. If using Configurator 10.4.0 or earlier, when changing an adjustment on the Adjustments tab, the "then apply" item (29) for OSD Profile will also be cleared, i.e. set to 0 and would have to be re-configured via the CLI, e.g. `adjrange 0 0 8 900 2100 29 8 0 0`
-2. OSD Profile selection is not active if the CLI is open, in other words if you change the value of osd_profile while the CLI is open, nothing will change, the selected OSD Profile will remain as is.
+1. При использовании Configurator 10.4.0 или более раннего при изменении регулировки на вкладке Adjustments пункт «then apply» (29) для профиля OSD тоже сбросится, то есть станет 0, и его придётся настраивать заново через CLI, например `adjrange 0 0 8 900 2100 29 8 0 0`
+2. Выбор профиля OSD не работает, если открыт CLI: иными словами, если менять значение osd_profile при открытом CLI, ничего не изменится, выбранный профиль OSD останется прежним.
 
-## Use
+## Использование {#use}
 
-After completing the above configuration, you should be able to select the active OSD Profile from your radio or via the CLI. The profile can be selected/changed at any time while on the ground or in mid flight.
+После завершения описанной выше настройки вы сможете выбирать активный профиль OSD с аппаратуры или через CLI. Профиль можно выбирать/менять в любой момент — на земле или в полёте.
 
-## Useful OSD Profile CLI commands
+## Полезные команды CLI профилей OSD {#useful-osd-profile-cli-commands}
 
-`get osd_profile {enter}` >> displays the currently selected OSD Profile in the CLI.
+`get osd_profile {enter}` >> показывает текущий выбранный профиль OSD в CLI.
 
-`set osd_profile= {number, 1-3}` selects the OSD Profile.
+`set osd_profile= {number, 1-3}` выбирает профиль OSD.
 
-## Screen and Display Adjustment
+## Регулировка экрана и дисплея {#screen-and-display-adjustment}
 
-Different display devices have different characteristics, so you may experience inconvenience such as displayed items truncated at the right edge, the top-most line only partially visible, and similar issues.
+У разных устройств отображения разные характеристики, поэтому вы можете столкнуться с неудобствами: отображаемые элементы обрезаны справа, самая верхняя строка видна лишь частично и т. п.
 
-There are CLI variables that you can tweak to fit the content inside your screen.
+Есть переменные CLI, которыми можно подстроить содержимое под свой экран.
 
-### MAX7456 / AB7456 FC-Integrated OSD (SPI)
+### Встроенный в FC OSD MAX7456 / AB7456 (SPI) {#max7456--ab7456-fc-integrated-osd-spi}
 
 `vcd_v_offset`
-Adjust the vertical position of the first row.
+Регулирует вертикальное положение первой строки.
 
 `vcd_h_offset`
-Adjust the horizontal position of the left edge.
+Регулирует горизонтальное положение левого края.
 
 `displayport_max7456_col_adjust`
-Adjust number of characters in a line.
+Регулирует число символов в строке.
 
 `displayport_max7456_row_adjust`
-Adjust number of rows on the screen.
+Регулирует число строк на экране.
 
-### External OSD (DisplayPort-Capable MWOSD and Others)
+### Внешний OSD (MWOSD с поддержкой DisplayPort и другие) {#external-osd-displayport-capable-mwosd-and-others}
 
 `displayport_msp_col_adjust`
-Adjust number of characters in a line.
+Регулирует число символов в строке.
 
 `displayport_msp_row_adjust`
-Adjust number of rows on the screen.
+Регулирует число строк на экране.
 
-### Example
+### Пример {#example}
 
 ![MAX7456 Before](https://cloud.githubusercontent.com/assets/14850998/21984495/9068762e-dc39-11e6-94e5-fde94f0a47d2.jpg)
-Original screen.
+Исходный экран.
 
 ![Adjusted Screen](https://cloud.githubusercontent.com/assets/14850998/21984498/9237de54-dc39-11e6-9ee5-94fa6bab2d07.jpg)
-Screen with `displayport_max7456_col_adjust = -2`.
+Экран с `displayport_max7456_col_adjust = -2`.
 
-## OSD Font Upload Problem
+## Проблема загрузки шрифта OSD {#osd-font-upload-problem}
 
-### Description
+### Описание {#description}
 
-Betaflight Configurator's font upload function via USB doesn't work on some flight controllers. No matter how many times you upload the font, the OSD still displays the default font.
+Функция загрузки шрифта через USB в Betaflight Configurator не работает на некоторых полётных контроллерах. Сколько бы раз вы ни загружали шрифт, OSD всё равно показывает шрифт по умолчанию.
 
 ![OSD Font Manager](https://oscarliang.com/ctt/uploads/2017/07/betaflight-osd-font-manager.jpg)
 
-### Resolution
+### Решение {#resolution}
 
-You need the battery to be **plugged in** so the function works properly (**PROPS REMOVED!**). Plug the battery in **first**, then connect to USB.
+Нужно **подключить аккумулятор**, чтобы функция работала правильно (**ПРОПЕЛЛЕРЫ СНЯТЫ!**). Сначала подключите аккумулятор, затем подключитесь по USB.
 
-### Most Probable Cause
+### Наиболее вероятная причина {#most-probable-cause}
 
-Some flight controller designs don't power the OSD chip properly (or at all) when connected only to USB. The OSD font is stored inside the OSD chip, so it must be powered and communicating with the rest of the flight controller for the font to be updated.
+В некоторых конструкциях полётных контроллеров чип OSD не получает нормального питания (или не получает его вовсе) при подключении только по USB. Шрифт OSD хранится внутри чипа OSD, поэтому для обновления шрифта он должен быть запитано и обмениваться данными с остальным полётным контроллером.
 
-### Concerned Boards
+### Затронутые платы {#concerned-boards}
 
-The following boards/FCs are known to have the font upload problem:
+Известно, что следующие платы/FC имеют проблему с загрузкой шрифта:
 
-| Board Name                 | Target        | OSD Chip | LiPo-In Fix Works? | Product URL                                                                                                                                       |
-| -------------------------- | ------------- | -------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DAL RC F405 AIO            | DALRCF405     | N/A      | Yes                | N/A                                                                                                                                               |
-| DAL RC F722Dual            | DALRCF722DUAL | N/A      | Yes                |                                                                                                                                                   |
-| Speedy Bee F7 AIO          | SPEEDYBEEF7   | N/A      | Yes                | [Speedy Bee F7](https://www.speedybee.com/f7-aio-flight-controller/)                                                                              |
-| Diatone Mamba F405 Mini FC | FURYF4OSD     | N/A      | Yes                | [diatone](https://www.diatoneusa.com/store/p574/MAMBA_F405_Mini_Betaflight_Flight_Controller_F25_25A_2_4S_DSHOT600_FPV_Racing_Brushless_ESC.html) |
+| Название платы             | Target        | Чип OSD | Помогает подключение LiPo? | Ссылка на продукт                                                                                                                                 |
+| -------------------------- | ------------- | ------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DAL RC F405 AIO            | DALRCF405     | Н/Д     | Да                         | Н/Д                                                                                                                                               |
+| DAL RC F722Dual            | DALRCF722DUAL | Н/Д     | Да                         |                                                                                                                                                   |
+| Speedy Bee F7 AIO          | SPEEDYBEEF7   | Н/Д     | Да                         | [Speedy Bee F7](https://www.speedybee.com/f7-aio-flight-controller/)                                                                              |
+| Diatone Mamba F405 Mini FC | FURYF4OSD     | Н/Д     | Да                         | [diatone](https://www.diatoneusa.com/store/p574/MAMBA_F405_Mini_Betaflight_Flight_Controller_F25_25A_2_4S_DSHOT600_FPV_Racing_Brushless_ESC.html) |
 
-### Source
+### Источник {#source}
 
 [GitHub Issue #1301](https://github.com/betaflight/betaflight-configurator/issues/1301)
