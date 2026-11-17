@@ -1,36 +1,36 @@
-# VTX
+# VTX {#vtx}
 
-Betaflight supports control of VTX modules.
+Betaflight поддерживает управление модулями VTX.
 
-## VTX Systems
+## Системы VTX {#vtx-systems}
 
-Current support includes:
+Текущая поддержка включает:
 
-1. RTC6705 directly connected to the CPU (maybe via a PCB board interconnect, e.g. SPRACINGF3NEO)
+1. RTC6705, подключённый напрямую к процессору (возможно, через межплатный разъём, например SPRACINGF3NEO)
 2. IRC Tramp
 3. TBS SmartAudio
 
-## VTX Button
+## Кнопка VTX {#vtx-button}
 
-If your FC has a button, excluding a BOOT button, then it can be used for VTX control.
+Если на вашем FC есть кнопка (не считая кнопки BOOT), её можно использовать для управления VTX.
 
-Some boards like the SPRacingF3NEO have both a VTX module and a button.
-Other boards like the SPRacingF3MINI have multiple buttons.
+На некоторых платах, например SPRacingF3NEO, есть и модуль VTX, и кнопка.
+На других платах, например SPRacingF3MINI, есть несколько кнопок.
 
-### VTX Button Usage
+### Использование кнопки VTX {#vtx-button-usage}
 
-While the VTX button is held the STATUS 2 LED will flash N times per second indicating the action that will be taken when
-the button is released. The flashing starts as soon as the button is held. e.g. You press the button, count flashes and
-then release as appropriate.
+Пока кнопка VTX удерживается, светодиод STATUS 2 мигает N раз в секунду, показывая действие, которое будет выполнено
+при отпускании кнопки. Мигание начинается сразу после нажатия. Например, вы нажимаете кнопку, считаете вспышки
+и отпускаете её в нужный момент.
 
-| Duration   | Function                 | Flashes |
-| ---------- | ------------------------ | ------- |
-| 25ms to 1s | Cycle Channel            | 4       |
-| 1s to 3s   | Cycle Band               | 3       |
-| 3s to 5s   | Cycle Power and RF Power | 2       |
-| 5s or more | Save FC settings         | 1       |
+| Длительность | Функция                             | Вспышек |
+| ------------ | ----------------------------------- | ------- |
+| 25 мс – 1 с  | Переключение канала                 | 4       |
+| 1 с – 3 с    | Переключение диапазона              | 3       |
+| 3 с – 5 с    | Переключение мощности и RF-мощности | 2       |
+| 5 с и дольше | Сохранение настроек FC              | 1       |
 
-Example to cycle VTX power:
+Пример переключения мощности VTX:
 
 ```text
 | 0 seconds      | 1 second      | 2 seconds    | 3 seconds     | 4 seconds     | 5 seconds     | 6 seconds or more |
@@ -38,41 +38,41 @@ Example to cycle VTX power:
 | 4 Flashes      | 3 flashes     | 3 flashes    | 2 flashes     | 2 flashes     | 1 flash       | 1 flash           |
 ```
 
-The VTX button works with ALL VTX systems including onboard RTC6705, Tramp and SmartAudio.
+Кнопка VTX работает со ВСЕМИ системами VTX, включая встроенный RTC6705, Tramp и SmartAudio.
 
-If the VTX can be turned off then POWER 0 will turn off the VTX and POWER 1 will set the VTX into its lowest power output.
-If the VTX cannot be turned off then POWER 0 will set the VTX into its lowest power output.
+Если VTX можно выключить, то POWER 0 выключит VTX, а POWER 1 переведёт VTX в минимальную выходную мощность.
+Если VTX нельзя выключить, то POWER 0 переведёт VTX в минимальную выходную мощность.
 
-## VTX Tables
+## Таблицы VTX {#vtx-tables}
 
-### Download VTX Tables for Configurator
+### Загрузка таблиц VTX для конфигуратора {#download-vtx-tables-for-configurator}
 
-Pre-built VTX table files are available for download and direct use in the Betaflight Configurator:
+Готовые файлы таблиц VTX доступны для загрузки и непосредственного использования в Betaflight Configurator:
 
-- Right-click on the file link and choose **Save link as**.
-- In Configurator, go to the **Video Transmitter** tab and use **Load from file** to load the saved file.
-- Click **Save** to write the VTX table to the flight controller.
+- Щёлкните ссылку на файл правой кнопкой и выберите **Сохранить ссылку как**.
+- В конфигураторе перейдите на вкладку **Video Transmitter** и используйте **Load from file**, чтобы загрузить сохранённый файл.
+- Нажмите **Save**, чтобы записать таблицу VTX в полётный контроллер.
 
-For a quick video on how to determine your SmartAudio version: https://youtu.be/eaSmoOPk9KY?t=65
+Короткое видео о том, как определить версию SmartAudio: https://youtu.be/eaSmoOPk9KY?t=65
 
-SmartAudio `Debug[0]` key:
+Ключ `Debug[0]` SmartAudio:
 
-| Value | Meaning         |
-| ----- | --------------- |
-| 100   | SA 1.0          |
-| 116   | SA 1.0 unlocked |
-| 200   | SA 2.0          |
-| 216   | SA 2.0 unlocked |
-| 300   | SA 2.1          |
-| 316   | SA 2.1 unlocked |
+| Значение | Смысл           |
+| -------- | --------------- |
+| 100      | SA 1.0          |
+| 116      | SA 1.0 unlocked |
+| 200      | SA 2.0          |
+| 216      | SA 2.0 unlocked |
+| 300      | SA 2.1          |
+| 316      | SA 2.1 unlocked |
 
 :::note
-The SmartAudio tables for the EU were updated on 30 Oct 2019 to fix incorrect frequencies for the F and R bands. Re-install the tables if you are using an older version.
+Таблицы SmartAudio для ЕС были обновлены 30 октября 2019 года, чтобы исправить неверные частоты для диапазонов F и R. Если вы используете более старую версию, переустановите таблицы.
 :::
 
-| Manufacturers / Models to Use this File with                                                                         | File                                                                                                                                      |
+| Производители / модели, для которых используется этот файл                                                           | Файл                                                                                                                                      |
 | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **IRC Tramp Protocol:**                                                                                              |                                                                                                                                           |
+| **Протокол IRC Tramp:**                                                                                              |                                                                                                                                           |
 | IRC Tramp                                                                                                            | [IRC Tramp (USA)](/resources/vtx_tables/vtx_table_irc_tramp_us.json)                                                                      |
 |                                                                                                                      | [IRC Tramp (EU)](/resources/vtx_tables/vtx_table_irc_tramp_eu.json)                                                                       |
 | [MATEKSYS VTX-MINI](http://www.mateksys.com/?portfolio=vtx-mini#tab-id-6)                                            | [VTX-MINI (INT)](http://www.mateksys.com//Downloads/VTX/MATEK_VTX-mini.json)                                                              |
@@ -85,27 +85,27 @@ The SmartAudio tables for the EU were updated on 30 Oct 2019 to fix incorrect fr
 |                                                                                                                      | [IRC Tramp (EU)](<https://speedybee.s3.amazonaws.com/vtxtable/betaflight/TX800/SpeedyBee-TX800(EU).json>)                                 |
 | [Speedy Bee TX500](https://www.speedybee.com/tx500/)                                                                 | [IRC Tramp (USA)](https://speedybee.s3.amazonaws.com/vtxtable/betaflight/TX500/speedybee_tx500_vtx_table_irc_tramp_us.json)               |
 |                                                                                                                      | [IRC Tramp (EU)](https://speedybee.s3.amazonaws.com/vtxtable/betaflight/TX500/speedybee_tx500_vtx_table_irc_tramp_eu.json)                |
-| **TBS SmartAudio Protocol:**                                                                                         |                                                                                                                                           |
-| TBS (SA 1.0 was only used on first-generation TBS devices)                                                           | [SmartAudio 1.0 (USA)](/resources/vtx_tables/vtx_table_smart_audio_1_0_us.json)                                                           |
+| **Протокол TBS SmartAudio:**                                                                                         |                                                                                                                                           |
+| TBS (SA 1.0 использовалась только на устройствах TBS первого поколения)                                              | [SmartAudio 1.0 (USA)](/resources/vtx_tables/vtx_table_smart_audio_1_0_us.json)                                                           |
 |                                                                                                                      | [SmartAudio 1.0 (EU)](/resources/vtx_tables/vtx_table_smart_audio_1_0_eu.json)                                                            |
-| TBS (used on most VTX that support SmartAudio)                                                                       | [SmartAudio 2.0 (USA)](/resources/vtx_tables/vtx_table_smart_audio_2_0_us.json)                                                           |
+| TBS (используется на большинстве VTX с поддержкой SmartAudio)                                                        | [SmartAudio 2.0 (USA)](/resources/vtx_tables/vtx_table_smart_audio_2_0_us.json)                                                           |
 |                                                                                                                      | [SmartAudio 2.0 (EU)](/resources/vtx_tables/vtx_table_smart_audio_2_0_eu.json)                                                            |
-| TBS (currently only applicable to latest TBS models like EVO or Pro32)                                               | [SmartAudio 2.1 (USA)](/resources/vtx_tables/vtx_table_smart_audio_2_1_us.json)                                                           |
+| TBS (сейчас применимо только к последним моделям TBS, например EVO или Pro32)                                        | [SmartAudio 2.1 (USA)](/resources/vtx_tables/vtx_table_smart_audio_2_1_us.json)                                                           |
 |                                                                                                                      | [SmartAudio 2.1 (EU)](/resources/vtx_tables/vtx_table_smart_audio_2_1_eu.json)                                                            |
-| **On-Board VTX:**                                                                                                    |                                                                                                                                           |
-| Flight controllers with on-board VTX                                                                                 | [RTC6705 (USA)](/resources/vtx_tables/vtx_table_rtc6705_us.json)                                                                          |
+| **Встроенный VTX:**                                                                                                  |                                                                                                                                           |
+| Полётные контроллеры со встроенным VTX                                                                               | [RTC6705 (USA)](/resources/vtx_tables/vtx_table_rtc6705_us.json)                                                                          |
 |                                                                                                                      | [RTC6705 (EU)](/resources/vtx_tables/vtx_table_rtc6705_eu.json)                                                                           |
 
-### Setting Up VTX Tables via CLI
+### Настройка таблиц VTX через CLI {#setting-up-vtx-tables-via-cli}
 
-As of Betaflight 4.1.0, band/channel and power level information needed to control video transmitters is no longer hardcoded,
-but stored in a new facility called `vtxTable`.
+Начиная с Betaflight 4.1.0 информация о диапазонах/каналах и уровнях мощности, необходимая для управления видеопередатчиками, больше не зашита в код,
+а хранится в новой структуре под названием `vtxTable`.
 
-The contents of the `vtxTable` need to be set up manually. They need to match the hardware, local laws and regulations, as
-well as user preferences.
+Содержимое `vtxTable` нужно задавать вручную. Оно должно соответствовать аппаратуре, местным законам и правилам,
+а также предпочтениям пользователя.
 
-The contents of the table can be examined by typing the command `vtxtable` into the CLI.
-Example:
+Содержимое таблицы можно посмотреть, введя в CLI команду `vtxtable`.
+Пример:
 
 ```text
 # vtxtable
@@ -121,27 +121,27 @@ vtxtable powervalues  14 20 26
 vtxtable powerlabels 25 100 400
 ```
 
-#### Bands and Channels
+#### Диапазоны и каналы {#bands-and-channels}
 
-The example above contains 5 bands, **each with a name, a single-letter abbreviation, a factory flag and eight frequencies.**
+В примере выше 5 диапазонов, **у каждого есть название, односимвольное сокращение, флаг factory и восемь частот.**
 
-The factory flag controls how Betaflight communicates with the VTX.
+Флаг factory определяет, как Betaflight общается с VTX.
 
-**When the flag is set to `FACTORY`, Betaflight sends the VTX a band and channel number.**
-The VTX will then use its built-in frequency table.
-In this mode, the actual contents of the vtxtable are **not** sent to the VTX. They are only used for display in the OSD and similar places.
-As such, bands with the flag set to `FACTORY` should be set to match the built-in frequency table of the VTX.
+**Когда флаг установлен в `FACTORY`, Betaflight отправляет VTX номер диапазона и канала.**
+Затем VTX использует свою встроенную таблицу частот.
+В этом режиме фактическое содержимое vtxtable **не** отправляется на VTX. Оно используется только для отображения в OSD и подобных местах.
+Поэтому диапазоны с флагом `FACTORY` следует задавать в соответствии со встроенной таблицей частот VTX.
 
-**When the flag is set to `CUSTOM`, Betaflight sends the VTX the frequency it should use.**
-This mode utilizes the contents of the table and allows the user to create custom bands with whatever frequencies they like.
-**Video transmitters without a built-in table, such as IRC Tramp or rtc6705, only support `CUSTOM`.**
+**Когда флаг установлен в `CUSTOM`, Betaflight отправляет VTX частоту, которую тот должен использовать.**
+Этот режим использует содержимое таблицы и позволяет пользователю создавать собственные диапазоны с любыми частотами.
+**Видеопередатчики без встроенной таблицы, например IRC Tramp или rtc6705, поддерживают только `CUSTOM`.**
 
-Entries of the vtxtable can be blocked by setting their frequency to 0. This is especially useful for bands set to `FACTORY`: the slots of
-unwanted entries of the video transmitter's built-in table can be set to 0, effectively disabling them.
-In the example above this was used to only allow frequencies between 5725 and 5875 MHz, as a German pilot would want to comply with
-German laws. Additionally, the Fatshark band was replaced with a new custom one.
+Записи vtxtable можно заблокировать, задав их частоту равной 0. Это особенно полезно для диапазонов, установленных в `FACTORY`: слоты
+нежелательных записей встроенной таблицы видеопередатчика можно обнулить, фактически отключив их.
+В примере выше так было сделано, чтобы разрешить только частоты от 5725 до 5875 МГц, как поступил бы немецкий пилот, соблюдая
+немецкие законы. Кроме того, диапазон Fatshark был заменён новым пользовательским.
 
-As a starting point, the following table contains the commonly used frequencies:
+В качестве отправной точки следующая таблица содержит часто используемые частоты:
 
 ```text
 # This table should not be used as-is, but trimmed down according to local laws and regulations.
@@ -152,15 +152,15 @@ vtxtable band 4 FATSHARK F FACTORY 5740 5760 5780 5800 5820 5840 5860 5880
 vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
 ```
 
-#### Power Levels
+#### Уровни мощности {#power-levels}
 
-In addition to the frequency, video transmitters also need to know how much power they should use for transmission.
-The example shown previously contains three power levels, **each with a value and a label.** The label is shown to the user in the OSD,
-while the value is sent to the VTX.
+Помимо частоты, видеопередатчикам также нужно знать, какую мощность использовать для передачи.
+Показанный ранее пример содержит три уровня мощности, **у каждого есть значение и метка.** Метка показывается пользователю в OSD,
+а значение отправляется на VTX.
 
-Power levels should be set up to match the hardware in use.
+Уровни мощности следует задавать в соответствии с используемой аппаратурой.
 
-##### IRC Tramp devices should use:
+##### Для устройств IRC Tramp следует использовать: {#irc-tramp-devices-should-use}
 
 ```text
 vtxtable powerlevels 5
@@ -168,7 +168,7 @@ vtxtable powervalues 25 100 200 400 600
 vtxtable powerlabels 25 100 200 400 600
 ```
 
-##### rtc6705 should use:
+##### Для rtc6705 следует использовать: {#rtc6705-should-use}
 
 ```text
 vtxtable powerlevels 2
@@ -176,9 +176,9 @@ vtxtable powervalues 1 2
 vtxtable powerlabels MIN MAX
 ```
 
-Please note that turning off rtc6705 devices is not possible using powervalues. Use pitmode instead.
+Учтите, что выключить устройства rtc6705 с помощью powervalues невозможно. Используйте вместо этого pitmode.
 
-##### SmartAudio V1.0 devices should use:
+##### Для устройств SmartAudio V1.0 следует использовать: {#smartaudio-v10-devices-should-use}
 
 ```text
 vtxtable powerlevels 4
@@ -186,7 +186,7 @@ vtxtable powervalues 7 16 25 40
 vtxtable powerlabels 25 200 500 800
 ```
 
-##### SmartAudio V2.0 devices should use:
+##### Для устройств SmartAudio V2.0 следует использовать: {#smartaudio-v20-devices-should-use}
 
 ```text
 vtxtable powerlevels 4
@@ -194,11 +194,11 @@ vtxtable powervalues 0 1 2 3
 vtxtable powerlabels 25 200 500 800
 ```
 
-##### SmartAudio V2.1 devices vary depending on their model. Check the manufacturer's website.
+##### Устройства SmartAudio V2.1 различаются в зависимости от модели. Проверьте сайт производителя. {#smartaudio-v21-devices-vary-depending-on-their-model-check-the-manufacturers-website}
 
-For these devices the `powervalues` are the output power in dBm.
+Для этих устройств `powervalues` — это выходная мощность в дБм.
 
-To query the available power levels from a SmartAudio 2.1 VTX enter the `vtx_info` command with no parameters. This will report the available power settings:
+Чтобы узнать доступные уровни мощности у VTX SmartAudio 2.1, введите команду `vtx_info` без параметров. Она сообщит доступные настройки мощности:
 
 ```text
 # vtx_info
@@ -207,7 +207,7 @@ level 20 dBm, power 100 mW
 level 26 dBm, power 400 mW
 ```
 
-For example:
+Например:
 
 [TBS Unify Pro32 Nano 5G8](https://www.team-blacksheep.com/products/prod:unifypro32_nano):
 
@@ -241,9 +241,9 @@ vtxtable powervalues 14 20 26 29
 vtxtable powerlabels 25 100 400 800
 ```
 
-Power levels may be omitted. This is useful for compliance with local laws and regulations.
-Additionally, powerlabels (but not values!) can be set to anything three characters long.
-For example a TBS Unify EVO will also work with this config:
+Уровни мощности можно не указывать. Это полезно для соблюдения местных законов и правил.
+Кроме того, метки мощности (но не значения!) могут быть любой строкой из трёх символов.
+Например, TBS Unify EVO будет работать и с такой конфигурацией:
 
 ```text
 vtxtable powerlevels 2
@@ -251,9 +251,9 @@ vtxtable powervalues 20 26
 vtxtable powerlabels .1W .4W
 ```
 
-#### Complete Examples
+#### Полные примеры {#complete-examples}
 
-##### IRC Tramp device
+##### Устройство IRC Tramp {#irc-tramp-device}
 
 ```text
 # This example enables a lot of power levels and channels.
@@ -271,7 +271,7 @@ vtxtable powervalues 25 100 200 400 600
 vtxtable powerlabels 25 100 200 400 600
 ```
 
-##### SmartAudio 1.0 device
+##### Устройство SmartAudio 1.0 {#smartaudio-10-device}
 
 ```text
 # This example enables a lot of power levels and channels.
@@ -289,7 +289,7 @@ vtxtable powervalues 7 16 25 40
 vtxtable powerlabels 25 200 500 800
 ```
 
-##### SmartAudio 2.0 device
+##### Устройство SmartAudio 2.0 {#smartaudio-20-device}
 
 ```text
 # This example enables a lot of power levels and channels.
@@ -307,7 +307,7 @@ vtxtable powervalues 0 1 2 3
 vtxtable powerlabels 25 200 500 800
 ```
 
-##### SmartAudio 2.1 device
+##### Устройство SmartAudio 2.1 {#smartaudio-21-device}
 
 ```text
 # This example enables a lot of power levels and channels.
@@ -325,7 +325,7 @@ vtxtable powervalues 14 20 26 30
 vtxtable powerlabels 25 100 400 1W
 ```
 
-##### rtc6705
+##### rtc6705 {#rtc6705}
 
 ```text
 # This example enables a lot of power levels and channels.
@@ -343,62 +343,62 @@ vtxtable powervalues 1 2
 vtxtable powerlabels MIN MAX
 ```
 
-#### Pitmode
+#### Pitmode {#pitmode}
 
-Pitmode is separate from vtxTable. No power level should be created for pitmode.
-Pitmode can be controlled in a variety of ways including OSD, AUX switches and lua scripts.
+Pitmode отделён от vtxTable. Для pitmode не нужно создавать уровень мощности.
+Pitmode можно управлять разными способами, включая OSD, AUX-тумблеры и lua-скрипты.
 
-Some video transmitters have restrictions on its usage. For example, SmartAudio V1.0 and V2.0 devices can only enter pitmode on power-up.
-Betaflight can make these devices leave pitmode, but not enter it.
+У некоторых видеопередатчиков есть ограничения на его использование. Например, устройства SmartAudio V1.0 и V2.0 могут войти в pitmode только при включении.
+Betaflight может вывести эти устройства из pitmode, но не может ввести их в него.
 
-rtc6705 devices do not support a proper ultra-low power pitmode. Instead, if the board supports it, pitmode turns off rtc6705 devices completely.
+Устройства rtc6705 не поддерживают настоящий сверхмаломощный pitmode. Вместо этого, если плата это поддерживает, pitmode полностью выключает устройства rtc6705.
 
-## VTX CLI Settings
+## Настройки VTX в CLI {#vtx-cli-settings}
 
-As of Betaflight 3.3.0, the CLI settings below can be used to configure addressable video transmitters (such as
-[TBS SmartAudio](/docs/wiki/guides/current/SmartAudio) and [IRC Tramp](/docs/wiki/guides/current/IRC-Tramp))
-connected to the flight controller.
+Начиная с Betaflight 3.3.0 приведённые ниже настройки CLI можно использовать для конфигурирования адресуемых видеопередатчиков (например,
+[TBS SmartAudio](/docs/wiki/guides/current/SmartAudio) и [IRC Tramp](/docs/wiki/guides/current/IRC-Tramp)),
+подключённых к полётному контроллеру.
 
-At startup the settings are applied to the transmitter. If the video configuration is modified via the
-[CMS OSD menu](/docs/wiki/guides/current/SmartAudio) or via MSP (Taranis/OpenTX smartport
-[lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts)), the settings are updated.
+При запуске настройки применяются к передатчику. Если видеоконфигурация изменена через
+[CMS-меню OSD](/docs/wiki/guides/current/SmartAudio) или через MSP (lua-скрипты smartport для Taranis/OpenTX
+[lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts)), настройки обновляются.
 
-One useful application of these settings is configuring a frequency via USB/CLI while the video transmitter is not powered up.
-After a save and power cycle, the system will start up at the new frequency.
+Одно из полезных применений этих настроек — задание частоты через USB/CLI, когда видеопередатчик не включён.
+После сохранения и перезапуска питания система запустится на новой частоте.
 
-There is a `vtx_freq` setting that operates as follows: if `vtx_band=0` and `vtx_freq!=0` then the `vtx_freq` value (in MHz) will be
-configured on the transmitter at startup. If both are zero, the settings will be ignored. If `vtx_band!=0` and a video transmitter is
-connected, `vtx_freq` will be set to the current frequency value (in MHz) at startup.
+Есть настройка `vtx_freq`, которая работает так: если `vtx_band=0` и `vtx_freq!=0`, то значение `vtx_freq` (в МГц) будет
+задано на передатчике при запуске. Если оба равны нулю, настройки игнорируются. Если `vtx_band!=0` и видеопередатчик
+подключён, `vtx_freq` будет установлен в текущее значение частоты (в МГц) при запуске.
 
 :::note
-Settings like `vtx_band`, `vtx_channel`, and `vtx_power` are relevant for Betaflight versions prior to 4.1, which had these default values built in. In Betaflight 4.1 and newer, you must configure a [VTX Table](#vtx-tables) to control your VTX, defining your own bands, channels, and power settings based on local regulations.
+Такие настройки, как `vtx_band`, `vtx_channel` и `vtx_power`, актуальны для версий Betaflight до 4.1, в которых эти значения по умолчанию были зашиты. В Betaflight 4.1 и новее нужно настроить [таблицу VTX](#vtx-tables), чтобы управлять VTX, задав собственные диапазоны, каналы и настройки мощности в соответствии с местными правилами.
 :::
 
 **`vtx_band = #`**
-Allowed range: 0 - 5
-0=user, 1=A, 2=B, 3=E, 4=F(Airwaves/Fatshark), 5=Raceband
+Допустимый диапазон: 0 - 5
+0=пользовательский, 1=A, 2=B, 3=E, 4=F(Airwaves/Fatshark), 5=Raceband
 
 **`vtx_channel = #`**
-Allowed range: 1 - 8
+Допустимый диапазон: 1 - 8
 
 **`vtx_power = #`**
-Allowed range: 0 - 5
-for SmartAudio: 0=25mW, 1=25mW, 2=200mW, 3=500mW, 4=800mW
-for TBS Unify Nano: 0=25mW, 1=25mW, 2=50mW
-for IRC-Tramp: 0=25mW, 1=25mW, 2=100mW, 3=200mW, 4=400mW, 5=600mW
+Допустимый диапазон: 0 - 5
+для SmartAudio: 0=25мВт, 1=25мВт, 2=200мВт, 3=500мВт, 4=800мВт
+для TBS Unify Nano: 0=25мВт, 1=25мВт, 2=50мВт
+для IRC-Tramp: 0=25мВт, 1=25мВт, 2=100мВт, 3=200мВт, 4=400мВт, 5=600мВт
 
 **`vtx_low_power_disarm = ON|OFF`**
-If ON and the flight controller is disarmed, the video transmitter output power will be set to its lowest value (`vtx_power=1`).
-Otherwise, the video transmitter output power will be set to the configured `vtx_power` value.
-Note: if a receiver failsafe has occurred, the output power will not be lowered.
+Если ON и полётный контроллер дизармлен, выходная мощность видеопередатчика будет установлена в минимальное значение (`vtx_power=1`).
+Иначе выходная мощность видеопередатчика будет установлена в заданное значение `vtx_power`.
+Примечание: если сработал failsafe приёмника, выходная мощность не будет снижена.
 
 **`vtx_freq = ####`**
-Allowed range: 0 - 5999
-if `vtx_band!=0` and VTX connected, shows current frequency in MHz
-if `vtx_band==0`, sets frequency in MHz
-if `vtx_band==0` and `vtx_freq==0`, the settings will not be sent to the VTX
+Допустимый диапазон: 0 - 5999
+если `vtx_band!=0` и VTX подключён, показывает текущую частоту в МГц
+если `vtx_band==0`, задаёт частоту в МГц
+если `vtx_band==0` и `vtx_freq==0`, настройки не будут отправлены на VTX
 
-For example, to configure the VTX to use band F and channel 6 (5840 MHz), enter the CLI and input:
+Например, чтобы настроить VTX на диапазон F и канал 6 (5840 МГц), введите в CLI:
 
 ```text
 set vtx_band = 4
@@ -406,29 +406,29 @@ set vtx_channel = 6
 save
 ```
 
-The VTX configuration will not be changed until after the `save` and restart. If successful, entering `get vtx_freq` will show the current frequency in MHz.
+Конфигурация VTX не изменится до выполнения `save` и перезапуска. Если всё прошло успешно, ввод `get vtx_freq` покажет текущую частоту в МГц.
 
-**Frequency table:**
+**Таблица частот:**
 
-| Band                               | Ch 1 | Ch 2 | Ch 3 | Ch 4 | Ch 5 | Ch 6 | Ch 7 | Ch 8 |
-| ---------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-| Band 1 (A: Boscam A / TBS / RC305) | 5865 | 5845 | 5825 | 5805 | 5785 | 5765 | 5745 | 5725 |
-| Band 2 (B: Boscam B)               | 5733 | 5752 | 5771 | 5790 | 5809 | 5828 | 5847 | 5866 |
-| Band 3 (E: Boscam E / DJI)         | 5705 | 5685 | 5665 | 5645 | 5885 | 5905 | 5925 | 5945 |
-| Band 4 (F: IRC NexWave / Fatshark) | 5740 | 5760 | 5780 | 5800 | 5820 | 5840 | 5860 | 5880 |
-| Band 5 (R: Raceband)               | 5658 | 5695 | 5732 | 5769 | 5806 | 5843 | 5880 | 5917 |
+| Диапазон                               | Кан. 1 | Кан. 2 | Кан. 3 | Кан. 4 | Кан. 5 | Кан. 6 | Кан. 7 | Кан. 8 |
+| -------------------------------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| Диапазон 1 (A: Boscam A / TBS / RC305) | 5865   | 5845   | 5825   | 5805   | 5785   | 5765   | 5745   | 5725   |
+| Диапазон 2 (B: Boscam B)               | 5733   | 5752   | 5771   | 5790   | 5809   | 5828   | 5847   | 5866   |
+| Диапазон 3 (E: Boscam E / DJI)         | 5705   | 5685   | 5665   | 5645   | 5885   | 5905   | 5925   | 5945   |
+| Диапазон 4 (F: IRC NexWave / Fatshark) | 5740   | 5760   | 5780   | 5800   | 5820   | 5840   | 5860   | 5880   |
+| Диапазон 5 (R: Raceband)               | 5658   | 5695   | 5732   | 5769   | 5806   | 5843   | 5880   | 5917   |
 
-### Changing VTX Power with an AUX Channel
+### Смена мощности VTX с помощью AUX-канала {#changing-vtx-power-with-an-aux-channel}
 
-The `vtx` CLI command maps AUX channels to VTX band, channel, and power settings:
+Команда CLI `vtx` сопоставляет AUX-каналы с диапазоном, каналом и настройками мощности VTX:
 
 ```text
 vtx <index> <aux_channel> <vtx_band> <vtx_channel> <vtx_power> <start_range> <end_range>
 ```
 
-The `aux_channel` value is zero-based (0 = Aux1, 1 = Aux2, etc.).
+Значение `aux_channel` считается с нуля (0 = Aux1, 1 = Aux2 и т. д.).
 
-For example, the following configures a 3-position switch on Aux3 to switch between power levels 1, 2, and 3:
+Например, следующая конфигурация назначает трёхпозиционный тумблер на Aux3 для переключения между уровнями мощности 1, 2 и 3:
 
 ```text
 vtx 0 2 0 0 1 900 1200
@@ -436,8 +436,8 @@ vtx 1 2 0 0 2 1300 1700
 vtx 2 2 0 0 3 1800 2100
 ```
 
-When `vtx_band`, `vtx_channel`, or `vtx_power` are set to 0, the current setting is left unchanged — in the example above only power changes, not band or channel.
+Когда `vtx_band`, `vtx_channel` или `vtx_power` установлены в 0, текущая настройка остаётся без изменений — в примере выше меняется только мощность, но не диапазон и не канал.
 
-If Low Power Disarm is enabled, it will override changes made by the `vtx` command.
+Если включён Low Power Disarm, он переопределит изменения, сделанные командой `vtx`.
 
-Enable the **VTX Channel** OSD element on the OSD tab to display the current VTX channel and power level.
+Включите элемент OSD **VTX Channel** на вкладке OSD, чтобы отображать текущий канал и уровень мощности VTX.

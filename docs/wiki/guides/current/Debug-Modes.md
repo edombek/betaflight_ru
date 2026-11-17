@@ -1,379 +1,379 @@
-# Debug Modes
+# Режимы отладки {#debug-modes}
 
-### CLI INFORMATION COMMANDS
+### ИНФОРМАЦИОННЫЕ КОМАНДЫ CLI {#cli-information-commands}
 
-- "VERSION" - Shows the current firmware loaded and the last github code commit [ie: "(9f67a584b)"] for the specific build of the firmware.
+- "VERSION" — показывает текущую загруженную прошивку и последний коммит кода на github [например: "(9f67a584b)"] для конкретной сборки прошивки.
 
-- "STATUS" - Shows various information about the quad setup such as ROM space available for firmware, gyro type, detected voltage, etc...
+- "STATUS" — показывает разную информацию о настройке квадрокоптера: доступное для прошивки место в ROM, тип гироскопа, обнаруженное напряжение и т. п.
 
-- "TASKS" - Shows the active tasks running and their CPU utilization. Make sure the "gyro/PID tasks rate/hz is running at the specified rate.
+- "TASKS" — показывает активные задачи и их загрузку CPU. Убедитесь, что частота задач "gyro/PID tasks rate/hz" соответствует заданной.
 
-- "DSHOT_TELEMETRY_INFO" - Shows the DShot RPM bi-directional telemetry packet success for each ESC. (4.1+)
+- "DSHOT_TELEMETRY_INFO" — показывает успешность приёма пакетов двунаправленной телеметрии оборотов DShot для каждого ESC. (4.1+)
 
-- "RC_SMOOTHING_INFO" - Shows the detected RX frame rate. This only works if the "Filter" RC signal smoothing type is selected in the Receiver tab, and both "Input Cutoff Type" and "Derivative Cutoff Type" are set to "auto". The radio and RX need to be connected and powered up for the detected frame rate data to be valid.
+- "RC_SMOOTHING_INFO" — показывает обнаруженную частоту кадров RX. Работает, только если на вкладке Receiver выбран тип сглаживания сигнала RC "Filter", а "Input Cutoff Type" и "Derivative Cutoff Type" установлены в "auto". Чтобы данные об обнаруженной частоте кадров были достоверными, аппаратура и RX должны быть подключены и включены.
 
-- "get DEBUG_MODE" - Shows the current debug mode and all available debug modes.
+- "get DEBUG_MODE" — показывает текущий режим отладки и все доступные режимы отладки.
 
 ---
 
-### DEBUG MODES
+### РЕЖИМЫ ОТЛАДКИ {#debug-modes-1}
 
-## GYRO SIGNAL (https://youtu.be/A09sprstYqI)
+## СИГНАЛ ГИРОСКОПА (https://youtu.be/A09sprstYqI) {#gyro-signal-httpsyoutubea09sprstyqi}
 
-GYRO_RAW: (Raw gyro data without scaling or filtering)
-For use in seeing the unscaled gyro signal into the firmware for use in stack overflow detection (ICM gyros).
+GYRO_RAW: (сырые данные гироскопа без масштабирования и фильтрации)
+Используется для просмотра немасштабированного сигнала гироскопа, поступающего в прошивку, для обнаружения переполнения стека (гироскопы ICM).
 
-- [0] = roll: gyro signal input to firmware **UN**scaled
-- [1] = pitch: gyro signal input to firmware **UN**scaled
-- [2] = yaw: gyro signal input to firmware **UN**scaled
-- [3] = [empty]
+- [0] = roll: сигнал гироскопа, поступающий в прошивку, **НЕ** масштабированный
+- [1] = pitch: сигнал гироскопа, поступающий в прошивку, **НЕ** масштабированный
+- [2] = yaw: сигнал гироскопа, поступающий в прошивку, **НЕ** масштабированный
+- [3] = [пусто]
 
-GYRO_SCALED: (Gyro data converted to deg/s, before any flight controller filtering)
+GYRO_SCALED: (данные гироскопа, преобразованные в град/с, до какой-либо фильтрации полётного контроллера)
 
-- [0] = roll: gyro signal input to firmware **scaled** into deg/sec
-- [1] = pitch: gyro signal input to firmware **scaled** into deg/sec
-- [2] = yaw: gyro signal input to firmware **scaled** into deg/sec
-- [3] = [empty]
+- [0] = roll: сигнал гироскопа, поступающий в прошивку, **масштабированный** в град/с
+- [1] = pitch: сигнал гироскопа, поступающий в прошивку, **масштабированный** в град/с
+- [2] = yaw: сигнал гироскопа, поступающий в прошивку, **масштабированный** в град/с
+- [3] = [пусто]
 
-GYRO_FILTERED: (SAME AS GYRO TRACES RECORDED BY DEFAULT)
+GYRO_FILTERED: (ТО ЖЕ, ЧТО И ЗАПИСИ ГИРОСКОПА, ЗАПИСЫВАЕМЫЕ ПО УМОЛЧАНИЮ)
 
-- [0] = roll: filtered gyro trace
-- [1] = pitch: filtered gyro trace
-- [2] = yaw: filtered gyro trace
-- [3] = [empty]
+- [0] = roll: отфильтрованная запись гироскопа
+- [1] = pitch: отфильтрованная запись гироскопа
+- [2] = yaw: отфильтрованная запись гироскопа
+- [3] = [пусто]
 
 GYRO_SAMPLE: (
 
-- [0] = Gyro data before down-sampling to PID loop rate
-- [1] = Gyro data at PID loop rate
-- [2] = Gyro data at PID loop rate after RPM filtering
-- [3] = Gyro data at PID loop rate, after RPM and all static filters, but before Dynamic Notch filters
+- [0] = данные гироскопа до понижения частоты до частоты контура ПИД
+- [1] = данные гироскопа на частоте контура ПИД
+- [2] = данные гироскопа на частоте контура ПИД после фильтрации по оборотам
+- [3] = данные гироскопа на частоте контура ПИД после фильтрации по оборотам и всех статических фильтров, но до фильтров Dynamic Notch
 
-### FILTERS (https://youtu.be/__vyp60cU_8)
+### ФИЛЬТРЫ (https://youtu.be/__vyp60cU_8) {#filters-httpsyoutubevyp60cu_8}
 
 D_LPF:
 
-- [0] = roll: unfiltered D
-- [1] = pitch: unfiltered D
-- [2] = roll: filtered, after DMin/Dmax modification, pre application of TPA
-- [3] = pitch: filtered, after DMin/Dmax modification, pre application of TPA
+- [0] = roll: неотфильтрованный D
+- [1] = pitch: неотфильтрованный D
+- [2] = roll: отфильтрованный, после изменения DMin/Dmax, до применения TPA
+- [3] = pitch: отфильтрованный, после изменения DMin/Dmax, до применения TPA
 
 DYN_LPF:
 
-- [0] = roll: raw gyro data (scaled)
-- [1] = roll: notch center frequency
-- [2] = roll: lowpass filter cutoff frequency
-- [3] = roll: pre-dyn notch (post lowpass filters)gyro data
+- [0] = roll: сырые данные гироскопа (масштабированные)
+- [1] = roll: центральная частота режекторного фильтра
+- [2] = roll: частота среза фильтра нижних частот
+- [3] = roll: данные гироскопа до динамического режектора (после фильтров нижних частот)
 
 FFT_FREQ:
 
-- [0] = gyroDebugAxis: notch 1 center frequency
-- [1] = gyroDebugAxis: notch 2 center frequency
-- [2] = gyroDebugAxis: notch 3 center frequency
-- [3] = gyroDebugAxis: pre-dyn notch gyro data (post lowpass and RPM filter)
+- [0] = gyroDebugAxis: центральная частота режектора 1
+- [1] = gyroDebugAxis: центральная частота режектора 2
+- [2] = gyroDebugAxis: центральная частота режектора 3
+- [3] = gyroDebugAxis: данные гироскопа до динамического режектора (после фильтра нижних частот и фильтра RPM)
 
 FFT:
 
-- [0] = gyroDebugAxis: pre-dyn notch gyro data (post lowpass and RPM filter)
-- [1] = gyroDebugAxis: post-dyn notch gyro data
-- [2] = gyroDebugAxis: downsampled data used for FFT
-- [3] = [empty]
+- [0] = gyroDebugAxis: данные гироскопа до динамического режектора (после фильтра нижних частот и фильтра RPM)
+- [1] = gyroDebugAxis: данные гироскопа после динамического режектора
+- [2] = gyroDebugAxis: данные с пониженной частотой, используемые для FFT
+- [3] = [пусто]
 
 FFT_TIME:
 
-- [0] = currently active calculation step
-- [1] = duration of this step
-- [2] = [empty]
-- [3] = [empty]
+- [0] = текущий активный шаг вычисления
+- [1] = длительность этого шага
+- [2] = [пусто]
+- [3] = [пусто]
 
 RPM_FILTER:
 
-- [0] = motor #1 RPM Notch center frequency (where peak motor noise is anticipated)
-- [1] = motor #2 RPM Notch center frequency
-- [2] = motor #3 RPM Notch center frequency
-- [3] = motor #4 RPM Notch center frequency
+- [0] = мотор #1: центральная частота режектора оборотов (где ожидается пик шума мотора)
+- [1] = мотор #2: центральная частота режектора оборотов
+- [2] = мотор #3: центральная частота режектора оборотов
+- [3] = мотор #4: центральная частота режектора оборотов
 
-## PIDs
+## ПИД {#pids}
 
 D_MAX:
 
-- [0] = gyro factor (percent, scaled by `d_max_gain`)
-- [1] = setpoint factor (percent, scaled by `d_max_advance`). The larger of _gyro_ and _setpoint_ factors takes effect.
-- [2] = roll: active D-term gain
-- [3] = pitch: active D-term gain
+- [0] = коэффициент гироскопа (в процентах, масштабируется `d_max_gain`)
+- [1] = коэффициент задания (в процентах, масштабируется `d_max_advance`). Действует больший из коэффициентов _gyro_ и _setpoint_.
+- [2] = roll: активный коэффициент D-составляющей
+- [3] = pitch: активный коэффициент D-составляющей
 
 ITERM_RELAX: (https://youtu.be/QfiGTG5LfCk)
 
-- [0] = highpass filter to detect large setpoint changes
-- [1] = relax factor (percent, only used in `SETPOINT` mode)
-- [2] = relaxed I-term Error
-- [3] = absolute control axis error [roll]
+- [0] = фильтр верхних частот для обнаружения крупных изменений задания
+- [1] = коэффициент ослабления (в процентах, используется только в режиме `SETPOINT`)
+- [2] = ошибка I-составляющей с ослаблением
+- [3] = абсолютная ошибка оси управления [roll]
 
-ANTI_GRAVITY: I and P boost during rapid throttle changes
+ANTI_GRAVITY: усиление I и P при быстрых изменениях газа
 
-- [0] = simple I gain factor from high-pass throttle (\* 1000)
-- [1] = final I gain factor (includes a delayed smoothed lowpass element (\* 1000)
-- [2] = P gain factor (\* 1000) [roll]
-- [3] = P gain factor (\* 1000) [pitch]
+- [0] = простой коэффициент усиления I по фильтру верхних частот газа (\* 1000)
+- [1] = итоговый коэффициент усиления I (включает задержанный сглаженный элемент фильтра нижних частот (\* 1000)
+- [2] = коэффициент усиления P (\* 1000) [roll]
+- [3] = коэффициент усиления P (\* 1000) [pitch]
 
-FEEDFORWARD_LIMIT (FF_LIMIT): Cuts back on Feedforward when sticks rapidly approach max rate
+FEEDFORWARD_LIMIT (FF_LIMIT): Уменьшает Feedforward, когда стики быстро приближаются к максимальному рейту
 
-- [0] = Limit factor [roll]
-- [1] = Limit factor [pitch]
-- [2] = Limited feedforward [roll]
-- [3] = Not used
+- [0] = коэффициент ограничения [roll]
+- [1] = коэффициент ограничения [pitch]
+- [2] = ограниченный feedforward [roll]
+- [3] = не используется
 
 FEEDFORWARD (4.3):
 
-- [0] = Interpolated Setpoint [roll]
-- [1] = Setpoint delta, smoothed [roll]
-- [2] = Boost factor, smoothed [roll]
-- [3] = RC Command delta [roll] (us)
+- [0] = интерполированное задание [roll]
+- [1] = дельта задания, сглаженная [roll]
+- [2] = коэффициент усиления, сглаженный [roll]
+- [3] = дельта команды RC [roll] (мкс)
 
 FF_INTERPOLATED (4.2):
 
-- [0] = Setpoint Delta [roll]
-- [1] = Setpoint Acceleration [roll]
-- [2] = Setpoint Acceleration, clipped [roll]
-- [3] = Duplicate Counter
+- [0] = дельта задания [roll]
+- [1] = ускорение задания [roll]
+- [2] = ускорение задания, ограниченное [roll]
+- [3] = счётчик дубликатов
 
 FF_INTERPOLATED (4.0):
 
-- [0] = Setpoint Delta Impl[roll]
-- [1] = Boost Amount [roll]
-- [2] = Boost Amount, clipped [roll]
-- [3] = Clip Amount
+- [0] = дельта задания Impl[roll]
+- [1] = величина усиления [roll]
+- [2] = величина усиления, ограниченная [roll]
+- [3] = величина ограничения
 
-## ESC and MOTORS
+## ESC И МОТОРЫ {#esc-and-motors}
 
-DSHOT_RPM_TELEMETRY: RPM in Configurator 10.8, eRPM for \<10.8 (where RPM = eRPM \* motor_magnet_count)
+DSHOT_RPM_TELEMETRY: RPM в конфигураторе 10.8, eRPM для версий &lt;10.8 (где RPM = eRPM \* motor_magnet_count)
 
-- [0] = motor #1 RPM
-- [1] = motor #2 RPM
-- [2] = motor #3 RPM
-- [3] = motor #4 RPM
+- [0] = мотор #1: RPM
+- [1] = мотор #2: RPM
+- [2] = мотор #3: RPM
+- [3] = мотор #4: RPM
 
 DSHOT_RPM_ERRORS:
 
-- [0] = Motor #1: the per-motor invalid packet percentages in hundredths of a percent (so 123 is 1.23%)
-- [1] = Motor #2: "
-- [2] = Motor #3: "
-- [3] = Motor #4: "
+- [0] = мотор #1: процент недопустимых пакетов для мотора в сотых долях процента (то есть 123 означает 1,23 %)
+- [1] = мотор #2: "
+- [2] = мотор #3: "
+- [3] = мотор #4: "
 
 DYN_IDLE (4.3):
 
 - [0] = Dyn Idle P [roll]
 - [1] = Dyn Idle I [roll]
 - [2] = Dyn Idle D [roll]
-- [3] = min RPM (lowest current motor rpm)
+- [3] = минимальные обороты (наименьшие текущие обороты мотора)
 
-DYN_IDLE (\<4.3):
+DYN_IDLE (&lt;4.3):
 
 - [0] = motorRangeMinIncrease \* 1000
-- [1] = targetRpsChangeRate (simple RPM error \* idle_adjustment_speed)
-- [2] = error (amount of error to fix)
-- [3] = minRps (lowest current motor rpm, in revolutions per second _ 10)
-  So, for example, a minRps value of 500 corresponds to 50.0 _ 60 = 3000rpm
+- [1] = targetRpsChangeRate (простая ошибка оборотов \* idle_adjustment_speed)
+- [2] = ошибка (величина ошибки, которую нужно исправить)
+- [3] = minRps (наименьшие текущие обороты мотора, в оборотах в секунду _ 10)
+  Так, например, значение minRps 500 соответствует 50,0 _ 60 = 3000 об/мин
 
-## LOOPTIME STABILITY
+## СТАБИЛЬНОСТЬ ВРЕМЕНИ КОНТУРА {#looptime-stability}
 
 CYCLETIME:
 
-- [0] = The time in microseconds since the PID task last ran
-- [1] = The current CPU load in percent
-- [2] = The time since the previous motor update (uS)
-- [3] = The variance in the motor update interval vs. the target PID loop time (uS)
-  note: with 4.2.x restructuring of the gyro/PID loops [2] & [3] are pointless since the motor updates are part of the PID task now.
+- [0] = время в микросекундах с момента последнего выполнения задачи ПИД
+- [1] = текущая загрузка CPU в процентах
+- [2] = время с момента предыдущего обновления моторов (мкс)
+- [3] = разброс интервала обновления моторов относительно целевого времени контура ПИД (мкс)
+  примечание: после перестройки контуров гироскопа/ПИД в 4.2.x пункты [2] и [3] бессмысленны, так как обновление моторов теперь является частью задачи ПИД.
 
 PIDLOOP:
 
-- [0] The time the Gyro Task ran (Useless post BF 4.2.x)
-- [1] Time microseconds the PID calculations
-- [2] Time in microseconds for mixer, servos, motor update, dshot telemetry stats
-- [3] Time in microseconds the mag hold and blackbox processing logic
+- [0] время выполнения задачи гироскопа (бесполезно после BF 4.2.x)
+- [1] время вычислений ПИД в микросекундах
+- [2] время в микросекундах на микшер, сервоприводы, обновление моторов, статистику телеметрии dshot
+- [3] время в микросекундах на логику удержания магнитометра и обработки blackbox
 
 SCHEDULER_DETERMINISM:
 
-- [0] - Gyro task start cycle time in 10th of a us
-- [1] - ID of late task
-- [2] - Amount task is late in 10th of a us
-- [3] - Gyro lock skew in clock cycles
+- [0] — время цикла запуска задачи гироскопа в десятых долях мкс
+- [1] — ID опоздавшей задачи
+- [2] — величина опоздания задачи в десятых долях мкс
+- [3] — перекос захвата гироскопа в тактах
 
 TIMING_ACCURACY:
 
-- [0] - % CPU busy
-- [1] - Tasks late in last second
-- [2] - Total lateness in last second in 10ths us
-- [3] - Total tasks run in last second
+- [0] — % занятости CPU
+- [1] — количество опоздавших задач за последнюю секунду
+- [2] — общее опоздание за последнюю секунду в десятых долях мкс
+- [3] — общее количество выполненных задач за последнюю секунду
 
-### RC SMOOTHING (https://youtu.be/M50fKpvFjT8)
+### СГЛАЖИВАНИЕ RC (https://youtu.be/M50fKpvFjT8) {#rc-smoothing-httpsyoutubem50fkpvfjt8}
 
 RC_INTERPOLATION:
 
-- [0] = raw un-smoothed rc channel data [roll]
-- [1] = current RX frame rate
-- [2] = interpolation step count
-- [3] = rc setpoint [roll]
+- [0] = сырые несглаженные данные канала RC [roll]
+- [1] = текущая частота кадров RX
+- [2] = количество шагов интерполяции
+- [3] = задание RC [roll]
 
 RC_SMOOTHING:
 
-- [0] = raw un-smoothed rc channel data
-- [1] = raw un-smoothed setpoint derivative
-- [2] = filtered setpoint derivative before applied to setpoint weight
-- [3] = the current calculated average (shows the current "locked" rate used to set the filters)
+- [0] = сырые несглаженные данные канала RC
+- [1] = сырая несглаженная производная задания
+- [2] = отфильтрованная производная задания до применения к весу задания
+- [3] = текущее вычисленное среднее (показывает текущий «зафиксированный» рейт, используемый для настройки фильтров)
 
 RC_SMOOTHING_RATE:
 
-- [0] = log each RX frame interval (shows the delay from the previous frame in microsecond)
-- [1] = log the training step count
-- [2] = the current calculated average (shows the current "locked" rate used to set the filters)
-- [3] = indicates whether guard time is active
+- [0] = запись интервала каждого кадра RX (показывает задержку от предыдущего кадра в микросекундах)
+- [1] = запись количества шагов обучения
+- [2] = текущее вычисленное среднее (показывает текущий «зафиксированный» рейт, используемый для настройки фильтров)
+- [3] = показывает, активен ли период защиты
 
-### FLIGHT DYNAMICS
+### ДИНАМИКА ПОЛЁТА {#flight-dynamics}
 
 AC_ERROR (Absolute Control Error):
 
-- [0] = roll: axis error \* 10
-- [1] = pitch: axis error \* 10
-- [2] = yaw: axis error \* 10
-- [3] = [none]
+- [0] = roll: ошибка оси \* 10
+- [1] = pitch: ошибка оси \* 10
+- [2] = yaw: ошибка оси \* 10
+- [3] = [нет]
 
 AC_CORRECTION (AC = Absolute Control):
 
-- [0] = roll: axis AC correction \* 10
-- [1] = pitch: axis AC correction \* 10
-- [2] = yaw: axis AC correction \* 10
-- [3] = [none]
+- [0] = roll: коррекция AC оси \* 10
+- [1] = pitch: коррекция AC оси \* 10
+- [2] = yaw: коррекция AC оси \* 10
+- [3] = [нет]
 
 FF_THUMB (Absolute Control Correction):
 
-- [0] = roll normal FF
-- [1] = roll FF after stick limit
-- [2] = FF after max deflection
-- [3] = projected max rate due to stick extrapolation
+- [0] = roll: обычный FF
+- [1] = roll: FF после ограничения стика
+- [2] = FF после максимального отклонения
+- [3] = прогнозируемый максимальный рейт из-за экстраполяции стика
 
-## SENSOR FUSION GYRO BOARDS:
+## ПЛАТЫ С ОБЪЕДИНЕНИЕМ ДАТЧИКОВ ГИРОСКОПОВ: {#sensor-fusion-gyro-boards}
 
 DUAL_GYRO_RAW:
 
-- [0] = roll: RAW gyro #1 data (NOT scaled to Deg/sec)
-- [1] = pitch: RAW gyro #1 data (NOT scaled to Deg/sec)
-- [2] = roll: RAW gyro #2 data (NOT scaled to Deg/sec)
-- [3] = pitch: RAW gyro #2 data (NOT scaled to Deg/sec)
+- [0] = roll: СЫРЫЕ данные гироскопа #1 (НЕ масштабированные в град/с)
+- [1] = pitch: СЫРЫЕ данные гироскопа #1 (НЕ масштабированные в град/с)
+- [2] = roll: СЫРЫЕ данные гироскопа #2 (НЕ масштабированные в град/с)
+- [3] = pitch: СЫРЫЕ данные гироскопа #2 (НЕ масштабированные в град/с)
 
 DUAL_GYRO_SCALED:
 
-- [0] = roll: RAW SCALED gyro #1 data (scaled to Deg/sec)
-- [1] = pitch: RAW SCALED gyro #1 data (scaled to Deg/sec)
-- [2] = roll: RAW SCALED gyro #2 data (scaled to Deg/sec)
-- [3] = pitch: RAW SCALED gyro #2 data (scaled to Deg/sec)
+- [0] = roll: СЫРЫЕ МАСШТАБИРОВАННЫЕ данные гироскопа #1 (масштабированные в град/с)
+- [1] = pitch: СЫРЫЕ МАСШТАБИРОВАННЫЕ данные гироскопа #1 (масштабированные в град/с)
+- [2] = roll: СЫРЫЕ МАСШТАБИРОВАННЫЕ данные гироскопа #2 (масштабированные в град/с)
+- [3] = pitch: СЫРЫЕ МАСШТАБИРОВАННЫЕ данные гироскопа #2 (масштабированные в град/с)
 
 DUAL_GYRO_DIFF:
 
-- [0] = roll: gyro #1 filter – gyro #2 filtered
-- [1] = pitch: gyro #1 filter – gyro #2 filtered
-- [2] = yaw: gyro #1 filter – gyro #2 filtered
-- [3] = [empty]
+- [0] = roll: фильтр гироскопа #1 – фильтр гироскопа #2
+- [1] = pitch: фильтр гироскопа #1 – фильтр гироскопа #2
+- [2] = yaw: фильтр гироскопа #1 – фильтр гироскопа #2
+- [3] = [пусто]
 
-DUAL_GYRO_COMBINED: (programmer useful only)
+DUAL_GYRO_COMBINED: (полезно только разработчикам)
 
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
+- [0] = [пусто]
+- [1] = roll: отфильтрованный гироскоп (то же, что запись «gyro»)
+- [2] = pitch: отфильтрованный гироскоп (то же, что запись «gyro»)
+- [3] = [пусто]
 
-DUAL_GYRO_COMBINED: (programmer useful only)
+DUAL_GYRO_COMBINED: (полезно только разработчикам)
 
-- [0] = [empty]
-- [1] = roll: filtered gyro (same as “gyro” trace)
-- [2] = pitch: filtered gyro (same as “gyro” trace)
-- [3] = [empty]
+- [0] = [пусто]
+- [1] = roll: отфильтрованный гироскоп (то же, что запись «gyro»)
+- [2] = pitch: отфильтрованный гироскоп (то же, что запись «gyro»)
+- [3] = [пусто]
 
-## VTX
+## VTX {#vtx}
 
 SMARTAUDIO:
 
-- [0] = SmartAudio Version \* 100 + Device Mode
-- [1] = Device Channel
-- [2] = Device Frequency
-- [3] = Device Power
+- [0] = версия SmartAudio \* 100 + режим устройства
+- [1] = канал устройства
+- [2] = частота устройства
+- [3] = мощность устройства
 
 TRAMP
 
-- [0] = Status
-- [1] = Reply Code
-- [2] = Pit Mode
-- [3] = Retry Count
+- [0] = статус
+- [1] = код ответа
+- [2] = pit mode
+- [3] = счётчик повторов
 
-## RX
+## RX {#rx}
 
 SBUS (FrSky SBUS)
 
-- [0] = Frame flags
-- [1] = State Flags
-- [2] = Frame Time
-- [3] = not used
+- [0] = флаги кадра
+- [1] = флаги состояния
+- [2] = время кадра
+- [3] = не используется
 
 FPORT (FrSky FPORT)
 
-- [0] = Frame Interval
-- [1] = Frame Errors
-- [2] = Last Error
-- [3] = Telemetry Interval
+- [0] = интервал кадров
+- [1] = ошибки кадров
+- [2] = последняя ошибка
+- [3] = интервал телеметрии
 
 GHST (Ghost)
 
-- [0] = CRC Error Count
+- [0] = счётчик ошибок CRC
 - [1] = RSSI
-- [2] = Link Quality
-- [3] = Unknown Frame count
+- [2] = качество связи
+- [3] = количество неизвестных кадров
 
 CRSF_LINK_STATISTICS_UPLINK
 
-- [0] = Uplink RSSI 1
-- [1] = Uplink RSSI 2
-- [2] = Uplink Link Quality
-- [3] = RF Mode
+- [0] = RSSI восходящего канала 1
+- [1] = RSSI восходящего канала 2
+- [2] = качество восходящего канала
+- [3] = режим RF
 
 CRSF_LINK_STATISTICS_PWR
 
-- [0] = Antenna
+- [0] = антенна
 - [1] = SNR
-- [2] = Tx Power
-- [3] = not used
+- [2] = мощность передачи
+- [3] = не используется
 
 CRSF_LINK_STATISTICS_DOWN
 
-- [0] = Downlink RSSI
-- [1] = Downlink LQ
-- [2] = Downlink SNR
-- [3] = not used
+- [0] = RSSI нисходящего канала
+- [1] = LQ нисходящего канала
+- [2] = SNR нисходящего канала
+- [3] = не используется
 
-RX_SFHSS_SPI (FrSky SPI software based Rx)
+RX_SFHSS_SPI (программный SPI-приёмник FrSky)
 
-- [0] = Data State
-- [1] = Missing Frame
-- [2] = Offset Max
-- [3] = Offset Min
+- [0] = состояние данных
+- [1] = количество потерянных кадров
+- [2] = максимальное смещение
+- [3] = минимальное смещение
 
-RX_EXPRESSLRS_PHASELOCK (ExpressLRS software based PPL)
+RX_EXPRESSLRS_PHASELOCK (программный PPL ExpressLRS)
 
-- [0] = rawOffsetUs: instantaneous phase offset measured by last timer tick
-- [1] = offsetUs: filtered offset value used in software PLL
-- [2] = frequencyOffsetTicks: frequency offset (in timer ticks) between ELRS transmitter and RX
-- [3] = phaseShiftUs: current instantaneous phase shift value that will applied next timer tick
+- [0] = rawOffsetUs: мгновенное фазовое смещение, измеренное на последнем тике таймера
+- [1] = offsetUs: отфильтрованное значение смещения, используемое в программном PLL
+- [2] = frequencyOffsetTicks: частотное смещение (в тиках таймера) между передатчиком ELRS и RX
+- [3] = phaseShiftUs: текущее мгновенное значение фазового сдвига, которое будет применено на следующем тике таймера
 
-RX_EXPRESSLRS_SPI (ExpressLRS SPI RX)
+RX_EXPRESSLRS_SPI (SPI-приёмник ExpressLRS)
 
-- [0] = lostConnectionCounter: counts the number of times the connection has been lost since startup
-- [1] = rssiFiltered: current low-pass filtered RSSI value reported from sx1280/sx127x
-- [2] = snr: current SNR reported by sx1280/sx127s
-- [3] = uplinkLQ: uplink link quality percentage
+- [0] = lostConnectionCounter: считает, сколько раз соединение терялось с момента запуска
+- [1] = rssiFiltered: текущее значение RSSI после фильтра нижних частот, сообщаемое sx1280/sx127x
+- [2] = snr: текущий SNR, сообщаемый sx1280/sx127s
+- [3] = uplinkLQ: процент качества восходящего канала
 
-### Debug List
+### Список отладки {#debug-list}
 
-Not all debug options are available in some firmware builds.
-| DEBUG TYPE |
+Не все параметры отладки доступны в некоторых сборках прошивки.
+| ТИП ОТЛАДКИ |
 | :--- |
 | DEBUG_CYCLETIME |
 | DEBUG_BATTERY |

@@ -1,57 +1,57 @@
-# Receivers (RX)
+# Приёмники (RX) {#receivers-rx}
 
-A receiver is used to receive radio control signals from your transmitter and convert them into signals that the flight controller can understand.
+Приёмник используется для приёма сигналов радиоуправления от аппаратуры и их преобразования в сигналы, которые понимает полётный контроллер.
 
-There are 3 basic types of receivers:
+Есть 3 основных типа приёмников:
 
-1. Parallel PWM Receivers
-2. PPM Receivers
-3. Serial Receivers
+1. Приёмники параллельного ШИМ
+2. PPM-приёмники
+3. Последовательные приёмники
 
-As of 2016 the recommendation for new purchases is a Serial or PPM based receiver. Avoid Parallel PWM receivers (1 wire per channel). This is due to the amount of IO pins parallel PWM based receivers use. Some new FC's do not support parallel PWM.
+С 2016 года при новой покупке рекомендуется последовательный приёмник или приёмник на PPM. Избегайте приёмников параллельного ШИМ (1 провод на канал). Это связано с количеством пинов ввода-вывода, которые используют приёмники параллельного ШИМ. Некоторые новые FC не поддерживают параллельный ШИМ.
 
-## Parallel PWM Receivers
+## Приёмники параллельного ШИМ {#parallel-pwm-receivers}
 
-8 channel support, 1 channel per input pin. On some platforms using parallel input will disable the use of serial ports
-and SoftSerial making it hard to use telemetry or GPS features.
+Поддержка 8 каналов, 1 канал на входной пин. На некоторых платформах использование параллельного входа отключает использование последовательных портов
+и SoftSerial, что затрудняет использование телеметрии или функций GPS.
 
-## PPM Receivers
+## PPM-приёмники {#ppm-receivers}
 
-PPM is sometimes known as PPM SUM or CPPM.
+PPM иногда называют PPM SUM или CPPM.
 
-12 channels via a single input pin, not as accurate or jitter free as methods that use serial communications, but readily available.
+12 каналов через один входной пин; это не так точно и не так свободно от дрожания, как методы с последовательной связью, но зато широко доступно.
 
-These receivers are reported working:
+Эти приёмники по сообщениям работают:
 
 - [FrSky D4R-II](http://www.frsky-rc.com/product/pro.php?pro_id=24)
 - [Graupner GR24](http://www.graupner.de/en/products/33512/product.aspx)
 - [R615X Spektrum/JR DSM2/DSMX Compatible 6Ch 2.4GHz Receiver w/CPPM](http://www.hobbyking.com/hobbyking/store/__46632__OrangeRx_R615X_DSM2_DSMX_Compatible_6Ch_2_4GHz_Receiver_w_CPPM.html)
 - [FrSky D8R-XP 8ch telemetry receiver, or CPPM and RSSI enabled receiver](http://www.frsky-rc.com/product/pro.php?pro_id=21)
-- [FrSky X4R and FrSky X4RSB](http://www.frsky-rc.com/download/view.php?sort=&down=158&file=X4R-X4RSB) when flashed with CPPM firmware and bound with jumper between signal pins 2 and 3
-- All FrSky S.Bus enabled devices when connected with [S.Bus CPPM converter cable](http://www.frsky-rc.com/product/pro.php?pro_id=112). Without jumper this converter cable uses 21ms frame size (Channels 1-8). When jumper is in place, it uses 28ms frame and channels 1-12 are available
-- FlySky/Turnigy FS-iA4B, FS-iA6B, FS-iA10 receivers all provide 8channels if the tx is sending them. (FS-i6 and FS-i10 transmitters). Use setting rx-setup/ppm to enable.
+- [FrSky X4R и FrSky X4RSB](http://www.frsky-rc.com/download/view.php?sort=&down=158&file=X4R-X4RSB) при прошивке прошивкой CPPM и биндинге с перемычкой между сигнальными пинами 2 и 3
+- Все устройства FrSky с поддержкой S.Bus при подключении через [кабель-преобразователь S.Bus CPPM](http://www.frsky-rc.com/product/pro.php?pro_id=112). Без перемычки этот кабель использует размер кадра 21 мс (каналы 1–8). С перемычкой используется кадр 28 мс и доступны каналы 1–12
+- Приёмники FlySky/Turnigy FS-iA4B, FS-iA6B, FS-iA10 дают 8 каналов, если аппаратура их передаёт. (Аппаратуры FS-i6 и FS-i10). Включите настройкой rx-setup/ppm.
 
-## Serial Receivers
+## Последовательные приёмники {#serial-receivers}
 
-### Spektrum
+### Spektrum {#spektrum}
 
-8 channels via serial currently supported.
+Сейчас поддерживается 8 каналов по последовательной линии.
 
-These receivers are reported working:
+Эти приёмники по сообщениям работают:
 
 Lemon Rx DSMX Compatible PPM 8-Channel Receiver + Lemon DSMX Compatible Satellite with Failsafe
 http://www.lemon-rx.com/index.php?route=product/product&product_id=118
 
-### S.BUS
+### S.BUS {#sbus}
 
-16 channels via serial currently supported. See below how to set up your transmitter.
+Сейчас поддерживается 16 каналов по последовательной линии. Как настроить аппаратуру, см. ниже.
 
-- You probably need an inverter between the receiver output and the flight controller. However, some flight controllers have this built in (the main port on CC3D, for example), and doesn't need one.
-- Some OpenLRS receivers produce a non-inverted SBUS signal. It is possible to switch SBUS inversion off using CLI command `set sbus_inversion = OFF` when using an F3 based flight controller.
-- Softserial ports cannot be used with SBUS because it runs at too high of a bitrate (1Mbps). Refer to the chapter specific to your board to determine which port(s) may be used.
-- You will need to configure the channel mapping in the Betaflight App (Receiver tab) or CLI (`map` command). Note that channels above 8 are mapped "straight", with no remapping.
+- Скорее всего, между выходом приёмника и полётным контроллером нужен инвертор. Однако на некоторых полётных контроллерах он встроен (например, основной порт на CC3D), и тогда он не нужен.
+- Некоторые приёмники OpenLRS выдают неинвертированный сигнал SBUS. На полётном контроллере на базе F3 инверсию SBUS можно отключить командой CLI `set sbus_inversion = OFF`.
+- Порты Softserial нельзя использовать с SBUS, потому что он работает на слишком высокой скорости передачи (1 Мбит/с). Обратитесь к главе о вашей плате, чтобы определить, какие порты можно использовать.
+- Нужно настроить сопоставление каналов в приложении Betaflight (вкладка Receiver) или в CLI (команда `map`). Учтите, что каналы выше 8 сопоставляются «напрямую», без переназначения.
 
-These receivers are reported working:
+Эти приёмники по сообщениям работают:
 
 FrSky X4RSB 3/16ch Telemetry Receiver
 http://www.frsky-rc.com/product/pro.php?pro_id=135
@@ -62,63 +62,64 @@ http://www.frsky-rc.com/product/pro.php?pro_id=105
 Futaba R2008SB 2.4GHz S-FHSS
 http://www.futaba-rc.com/systems/futk8100-8j/
 
-#### OpenTX S.BUS configuration
+#### Настройка S.BUS в OpenTX {#opentx-sbus-configuration}
 
-If using OpenTX set the transmitter module to D16 mode and ALSO select CH1-16 on the transmitter before binding to allow reception
-of all 16 channels.
+Если используете OpenTX, задайте модуль аппаратуры в режиме D16 и ТАКЖЕ выберите CH1-16 на аппаратуре перед биндингом, чтобы принимать
+все 16 каналов.
 
-OpenTX 2.09, which is shipped on some Taranis X9D Plus transmitters, has a bug - [issue:1701](https://github.com/opentx/opentx/issues/1701).
-The bug prevents use of all 16 channels. Upgrade to the latest OpenTX version to allow correct reception of all 16 channels,
-without the fix you are limited to 8 channels regardless of the CH1-16/D16 settings.
+В OpenTX 2.09, который поставляется с некоторыми аппаратурами Taranis X9D Plus, есть ошибка — [issue:1701](https://github.com/opentx/opentx/issues/1701).
+Эта ошибка не даёт использовать все 16 каналов. Обновитесь до последней версии OpenTX, чтобы правильно принимать все 16 каналов;
+без исправления вы ограничены 8 каналами независимо от настроек CH1-16/D16.
 
-### SRXL (formerly XBUS)
+### SRXL (бывший XBUS) {#srxl-formerly-xbus}
 
 (Serial Receiver Link Protocol)
-SRXL is an open data transfer protocol which allows to transport control data from a rc receiver to another device like a flybarless system
-by only using one single line. This protocol has been established by SRXL.org based on the idea to create a freely available and unified protocol
-that manufacturers can easily implement to their receivers and devices that process receiver data. The protocol does not describe an exact definition of
-how the data must be processed. It only describes a framework in which receiver data can be packed. Each manufacturer can have his own ID, which must be
-attached to the beginning of each data set, so that the device using this data can correctly identify and process the payload of the dataset.
+SRXL — открытый протокол передачи данных, который позволяет передавать данные управления от RC-приёмника в другое устройство, например в систему без микшера,
+используя только одну линию. Этот протокол был создан SRXL.org на основе идеи свободно доступного и унифицированного протокола,
+который производители могут легко реализовать в своих приёмниках и устройствах, обрабатывающих данные приёмника. Протокол не описывает точное определение того,
+как должны обрабатываться данные. Он описывает лишь рамки, в которые можно упаковать данные приёмника. У каждого производителя может быть свой ID, который нужно
+прикрепить в начало каждого набора данных, чтобы устройство, использующее эти данные, могло правильно определить и обработать полезную нагрузку набора данных.
 
-Supported receivers:
+Поддерживаемые приёмники:
 
-#### Multiplex:
+#### Multiplex: {#multiplex}
 
-All receivers with SRXL (also FLEXX receivers)
+Все приёмники с SRXL (в том числе приёмники FLEXX)
 
 ####Gaupner / SJ HOTT:
-All receiver with SUMD support
 
-#### Spektrum:
+Все приёмники с поддержкой SUMD
 
-AR7700 / AR9020 receiver
+#### Spektrum: {#spektrum-1}
 
-#### JR:
+Приёмники AR7700 / AR9020
+
+#### JR: {#jr}
 
 JR X-BUS
-Make sure to set your TX to use "MODE B" for XBUS in the TX menus!
-See here for info on JR's XBUS protocol: http://www.jrpropo.com/english/propo/XBus/
-These receivers are reported working:
+Обязательно задайте в меню аппаратуры режим «MODE B» для XBUS!
+Сведения о протоколе XBUS от JR см. здесь: http://www.jrpropo.com/english/propo/XBus/
+Эти приёмники по сообщениям работают:
 
 XG14 14ch DMSS System w/RG731BX XBus Receiver
 http://www.jramericas.com/233794/JRP00631/
 
-#### Jeti:
+#### Jeti: {#jeti}
 
-Receivers with UDI output
+Приёмники с выходом UDI
 
-### XBUS MODE B RJ01
+### XBUS MODE B RJ01 {#xbus-mode-b-rj01}
 
-There is a remote receiver made for small BNF-models like the Align T-Rex 150 helicopter. The code also supports using the Align DMSS RJ01 receiver directly with the Betaflight software.
-To use this receiver you must power it with 3V from the hardware, and then connect the serial line as other serial RX receivers.
-In order for this receiver to work, you need to specify the XBUS_MODE_B_RJ01 for serialrx_provider. Note that you need to set your radio mode for XBUS "MODE B" also for this receiver to work.
-Receiver name: Align DMSS RJ01 (HER15001)
+Есть выносной приёмник для небольших BNF-моделей, таких как вертолёт Align T-Rex 150. Код также поддерживает прямое использование приёмника Align DMSS RJ01 с программой Betaflight.
+Чтобы использовать этот приёмник, нужно подать на него питание 3 В от оборудования, а затем подключить последовательную линию, как у других последовательных RX-приёмников.
+Чтобы этот приёмник работал, нужно указать XBUS_MODE_B_RJ01 для serialrx_provider. Учтите, что и для этого приёмника нужно задать в радио режим XBUS «MODE B», иначе он не заработает.
+Название приёмника: Align DMSS RJ01 (HER15001)
 
-### SUMD
+### SUMD {#sumd}
 
-16 channels via serial currently supported.
+Сейчас поддерживается 16 каналов по последовательной линии.
 
-These receivers are reported working:
+Эти приёмники по сообщениям работают:
 
 GR-24 receiver HoTT
 http://www.graupner.de/en/products/33512/product.aspx
@@ -126,33 +127,33 @@ http://www.graupner.de/en/products/33512/product.aspx
 Graupner receiver GR-12SH+ HoTT
 http://www.graupner.de/en/products/870ade17-ace8-427f-943b-657040579906/33565/product.aspx
 
-### SUMH
+### SUMH {#sumh}
 
-8 channels via serial currently supported.
+Сейчас поддерживается 8 каналов по последовательной линии.
 
-SUMH is a legacy Graupner protocol. Graupner have issued a firmware updates for many recivers that lets them use SUMD instead.
+SUMH — устаревший протокол Graupner. Graupner выпустила обновления прошивки для многих приёмников, которые позволяют им использовать SUMD вместо него.
 
-### IBUS
+### IBUS {#ibus}
 
-10 channels via serial currently supported.
+Сейчас поддерживается 10 каналов по последовательной линии.
 
-IBUS is the FlySky digital serial protocol and is available with the FS-IA4B, FS-IA6B and
-FS-IA10 receivers. The Turnigy TGY-IA6B and TGY-IA10 are the same
-devices with a different label, therefore they also work.
+IBUS — цифровой последовательный протокол FlySky, он доступен с приёмниками FS-IA4B, FS-IA6B и
+FS-IA10. Turnigy TGY-IA6B и TGY-IA10 — те же
+устройства с другой маркировкой, поэтому они тоже работают.
 
-If you are using a 6ch tx such as the FS-I6 or TGY-I6 then you must flash a 10ch
-firmware on the tx to make use of these extra channels.
+Если вы используете 6-канальную аппаратуру, например FS-I6 или TGY-I6, то для использования этих дополнительных каналов нужно прошить
+10-канальную прошивку.
 
-These receivers are reported working (all gives 10 channels serial):
+Эти приёмники по сообщениям работают (все дают 10 каналов по последовательной линии):
 
 - FlySky/Turnigy FS-iA4B 4-Channel Receiver (http://www.flysky-cn.com/products_detail/productId=46.html)
 - FlySky/Turnigy FS-iA6B 6-Channel Receiver (http://www.flysky-cn.com/products_detail/&productId=51.html)
 - FlySky/Turnigy FS-iA10 10-Channel Receiver (http://www.flysky-cn.com/products_detail/productId=53.html)
 - FlySky/Turnigy FS-iA10B 10-Channel Receiver (http://www.flysky-cn.com/products_detail/productId=52.html)
 
-#### Combine flysky ibus telemetry and serial rx on the same FC serial port
+#### Совмещение телеметрии flysky ibus и последовательного rx на одном последовательном порту FC {#combine-flysky-ibus-telemetry-and-serial-rx-on-the-same-fc-serial-port}
 
-Connect Flysky FS-iA6B receiver like this:
+Подключите приёмник Flysky FS-iA6B так:
 
 ```
     +---------+
@@ -164,13 +165,13 @@ Connect Flysky FS-iA6B receiver like this:
     +---------+                +------------+
 ```
 
-Use a diode with cathode to receiver serial rx output (for example 1N4148),
-the anode is connected to the FC serial _TX_ pin, and also via a
-resistor (10KOhm) to the receiver ibus sensor port.
+Используйте диод катодом к выходу serial rx приёмника (например, 1N4148),
+анод подключается к пину _TX_ последовательного порта FC, а также через
+резистор (10 КОм) к порту датчика ibus приёмника.
 
-Note (2018-07-27): In some cases, the value of the series resistor may be too large, and going down to 1K[ohm] may provide a good result.
+Примечание (2018-07-27): в некоторых случаях сопротивление последовательного резистора может быть слишком большим — возможно, хороший результат даст снижение до 1 КОм.
 
-Enable with cli:
+Включите в cli:
 
 ```
     serial 1 1088 115200 57600 115200 115200
@@ -179,21 +180,21 @@ Enable with cli:
     save
 ```
 
-### Jeti EX Bus
+### Jeti EX Bus {#jeti-ex-bus}
 
-It supports 16 channels with a transfer rate of 100Hz. The HS option (High Speed) is currently not supported.
-The receiver must be configured in the device manager to EX Bus and connected to a free FC serial _TX_ pin.
-For more information on the wiring and setup see [this document](/resources/Jeti-Ex-Bus-Setup.pdf).
+Поддерживает 16 каналов со скоростью передачи 100 Гц. Опция HS (High Speed) сейчас не поддерживается.
+Приёмник нужно настроить в менеджере устройств на EX Bus и подключить к свободному пину _TX_ последовательного порта FC.
+Подробнее о подключении и настройке см. [этот документ](/resources/Jeti-Ex-Bus-Setup.pdf).
 
-## MultiWii serial protocol (MSP)
+## Последовательный протокол MultiWii (MSP) {#multiwii-serial-protocol-msp}
 
-Allows you to use MSP commands as the RC input, either as the sole receiver (`feature RX_MSP`) or as an override on selected channels while a real receiver supplies the rest. Up to 18 channels are accepted.
+Позволяет использовать команды MSP как вход RC — либо как единственный приёмник (`feature RX_MSP`), либо как переопределение на выбранных каналах, пока настоящий приёмник даёт остальные. Принимается до 18 каналов.
 
-This is the usual way to drive Betaflight from a companion computer such as a Raspberry Pi or Jetson. The two configurations have very different safety properties, so see [Controlling Betaflight From a Companion Computer Over MSP](/docs/wiki/guides/current/MSP-Companion-Computer-Control) before flying either.
+Это обычный способ управлять Betaflight с сопутствующего компьютера, например Raspberry Pi или Jetson. У двух конфигураций очень разные свойства безопасности, поэтому перед полётами в любом из вариантов прочитайте [Управление Betaflight с сопутствующего компьютера через MSP](/docs/wiki/guides/current/MSP-Companion-Computer-Control).
 
-## Configuration
+## Настройка {#configuration}
 
-There are 3 features that control receiver mode:
+Режим приёмника задают 3 функции:
 
 ```
 RX_PPM
@@ -202,197 +203,197 @@ RX_PARALLEL_PWM
 RX_MSP
 ```
 
-Only one receiver feature can be enabled at a time.
+Одновременно можно включить только одну функцию приёмника.
 
-### RX signal-loss detection
+### Обнаружение потери сигнала RX {#rx-signal-loss-detection}
 
-The software has signal loss detection which is always enabled. Signal loss detection is used for safety and failsafe reasons.
+В программе всегда включено обнаружение потери сигнала. Оно используется для безопасности и failsafe.
 
-The `rx_min_usec` and `rx_max_usec` settings helps detect when your RX stops sending any data, enters failsafe mode or when the RX looses signal.
+Настройки `rx_min_usec` и `rx_max_usec` помогают обнаружить, когда ваш RX перестаёт отправлять данные, входит в режим failsafe или теряет сигнал.
 
-By default, when the signal loss is detected the FC will set pitch/roll/yaw to the value configured for `mid_rc`. The throttle will be set to the value configured for `rx_min_usec` or `mid_rc` if using 3D feature.
+По умолчанию при обнаружении потери сигнала FC задаёт тангаж/крен/рыскание в значение, настроенное для `mid_rc`. Газ будет задан в значение, настроенное для `rx_min_usec`, или `mid_rc`, если используется функция 3D.
 
-Signal loss can be detected when:
+Потеря сигнала может быть обнаружена, когда:
 
-1. no RX data is received (due to radio reception, receiver configuration or cabling issues).
-2. using Serial RX and receiver indicates failsafe condition.
-3. using any of the first 4 stick channels do not have a value in the range specified by `rx_min_usec` and `rx_max_usec`.
+1. не получено никаких данных RX (из-за радиоприёма, настройки приёмника или проблем с проводкой).
+2. при использовании последовательного RX приёмник сообщает о состоянии failsafe.
+3. при использовании любого из первых 4 каналов стиков значения не находятся в диапазоне, заданном `rx_min_usec` и `rx_max_usec`.
 
-### RX loss configuration
+### Настройка потери RX {#rx-loss-configuration}
 
-The `rxfail` cli command is used to configure per-channel rx-loss behavior.
-You can use the `rxfail` command to change this behavior.
-A flight channel can either be AUTOMATIC or HOLD, an AUX channel can either be SET or HOLD.
+Команда CLI `rxfail` используется для настройки поведения при потере rx по каждому каналу.
+Этой командой `rxfail` можно изменить это поведение.
+Полётный канал может быть AUTOMATIC или HOLD, AUX-канал может быть SET или HOLD.
 
-- AUTOMATIC - Flight channels are set to safe values (low throttle, mid position for yaw/pitch/roll).
-- HOLD - Channel holds the last value.
-- SET - Channel is set to a specific configured value.
+- AUTOMATIC — полётные каналы задаются в безопасные значения (низкий газ, центральное положение для рыскания/тангажа/крена).
+- HOLD — канал удерживает последнее значение.
+- SET — канал задаётся в определённое настроенное значение.
 
-The default mode is AUTOMATIC for flight channels and HOLD for AUX channels.
+Режим по умолчанию — AUTOMATIC для полётных каналов и HOLD для AUX-каналов.
 
-The rxfail command can be used in conjunction with mode ranges to trigger various actions.
+Команду rxfail можно использовать вместе с диапазонами режимов, чтобы запускать разные действия.
 
-The `rxfail` command takes 2 or 3 arguments.
+Команда `rxfail` принимает 2 или 3 аргумента.
 
-- Index of channel (See below)
-- Mode ('a' = AUTOMATIC, 'h' = HOLD, 's' = SET)
-- A value to use when in SET mode.
+- Индекс канала (см. ниже)
+- Режим ('a' = AUTOMATIC, 'h' = HOLD, 's' = SET)
+- Значение, используемое в режиме SET.
 
-Channels are always specified in the same order, regardless of your channel mapping.
+Каналы всегда указываются в одном и том же порядке, независимо от сопоставления каналов.
 
-- Roll is 0
-- Pitch is 1
-- Yaw is 2
-- Throttle is 3.
-- Aux channels are 4 onwards.
+- Крен — 0
+- Тангаж — 1
+- Рыскание — 2
+- Газ — 3.
+- AUX-каналы — с 4 и далее.
 
-Examples:
+Примеры:
 
-To make Throttle channel have an automatic value when RX loss is detected:
+Чтобы канал газа имел автоматическое значение при обнаружении потери RX:
 
 `rxfail 3 a`
 
-To make AUX4 have a value of 2000 when RX loss is detected:
+Чтобы AUX4 имел значение 2000 при обнаружении потери RX:
 
 `rxfail 7 s 2000`
 
-To make AUX8 hold it's value when RX loss is detected:
+Чтобы AUX8 удерживал своё значение при обнаружении потери RX:
 
 `rxfail 11 h`
 
-WARNING: Always make sure you test the behavior is as expected after configuring rxfail settings!
+ВНИМАНИЕ: всегда проверяйте, что после настройки rxfail поведение соответствует ожидаемому!
 
-#### `rx_min_usec`
+#### `rx_min_usec` {#rx_min_usec}
 
-The lowest channel value considered valid. e.g. PWM/PPM pulse length
+Наименьшее значение канала, считающееся достоверным. Например, длина импульса PWM/PPM
 
-#### `rx_max_usec`
+#### `rx_max_usec` {#rx_max_usec}
 
-The highest channel value considered valid. e.g. PWM/PPM pulse length
+Наибольшее значение канала, считающееся достоверным. Например, длина импульса PWM/PPM
 
-### Serial RX
+### Последовательный RX {#serial-rx}
 
-See the Serial chapter for some some RX configuration examples.
+Некоторые примеры настройки RX см. в главе о последовательных портах.
 
-To setup spectrum in the Betaflight App:
+Чтобы настроить spectrum в приложении Betaflight:
 
-1. Start on the "Ports" tab make sure that a UART has serial RX. If not set the checkbox, save and reboot.
-2. Move to the "Configuration" page and in the upper lefthand corner choose Serial RX as the receiver type.
-3. Below that choose the type of serial receiver that you are using. Save and reboot.
+1. Начните на вкладке «Ports» и убедитесь, что у UART включён serial RX. Если нет, поставьте галочку, сохраните и перезагрузитесь.
+2. Перейдите на страницу «Configuration» и в верхнем левом углу выберите Serial RX как тип приёмника.
+3. Ниже выберите тип последовательного приёмника, который вы используете. Сохраните и перезагрузитесь.
 
-Using CLI:
-For Serial RX enable `RX_SERIAL` and set the `serialrx_provider` CLI setting as follows.
+Использование CLI:
+Для Serial RX включите `RX_SERIAL` и задайте настройку CLI `serialrx_provider` так.
 
-| Serial RX Provider | Value |
-| ------------------ | ----- |
-| SPEKTRUM1024       | 0     |
-| SPEKTRUM2048       | 1     |
-| SBUS               | 2     |
-| SUMD               | 3     |
-| SUMH               | 4     |
-| XBUS_MODE_B        | 5     |
-| XBUS_MODE_B_RJ01   | 6     |
-| IBUS               | 7     |
-| JETIEXBUS          | 8     |
+| Провайдер Serial RX | Значение |
+| ------------------- | -------- |
+| SPEKTRUM1024        | 0        |
+| SPEKTRUM2048        | 1        |
+| SBUS                | 2        |
+| SUMD                | 3        |
+| SUMH                | 4        |
+| XBUS_MODE_B         | 5        |
+| XBUS_MODE_B_RJ01    | 6        |
+| IBUS                | 7        |
+| JETIEXBUS           | 8        |
 
-### PPM/PWM input filtering.
+### Фильтрация входа PPM/PWM. {#ppmpwm-input-filtering}
 
-Hardware input filtering can be enabled if you are experiencing interference on the signal sent via your PWM/PPM RX.
+Аппаратную фильтрацию входа можно включить, если вы испытываете помехи в сигнале, приходящем через ваш PWM/PPM RX.
 
-Use the `input_filtering_mode` CLI setting to select a mode.
+Используйте настройку CLI `input_filtering_mode`, чтобы выбрать режим.
 
-| Value | Meaning  |
-| ----- | -------- |
-| OFF   | Disabled |
-| ON    | Enabled  |
+| Значение | Смысл     |
+| -------- | --------- |
+| OFF      | Отключено |
+| ON       | Включено  |
 
-## Receiver configuration.
+## Настройка приёмника. {#receiver-configuration}
 
-### FrSky D4R-II
+### FrSky D4R-II {#frsky-d4r-ii}
 
-Set the RX for 'No Pulses'. Turn OFF TX and RX, Turn ON RX. Press and release F/S button on RX. Turn off RX.
+Настройте RX на «No Pulses». Выключите TX и RX, включите RX. Нажмите и отпустите кнопку F/S на RX. Выключите RX.
 
-### Graupner GR-24 PWM
+### Graupner GR-24 PWM {#graupner-gr-24-pwm}
 
-Set failsafe on the throttle channel in the receiver settings (via transmitter menu) to a value below `rx_min_usec` using channel mode FAILSAFE.
-This is the preferred way, since this is _much faster_ detected by the FC then a channel that sends no pulses (OFF).
+Настройте failsafe на канале газа в настройках приёмника (через меню аппаратуры) на значение ниже `rx_min_usec`, используя режим канала FAILSAFE.
+Это предпочтительный способ, так как FC обнаруживает его _гораздо быстрее_, чем канал, который не отправляет импульсы (OFF).
 
-**NOTE:**
-One or more control channels may be set to OFF to signal a failsafe condition to the FC, all other channels _must_ be set to either HOLD or OFF.
-Do **NOT USE** the mode indicated with FAILSAFE instead, as this combination is NOT handled correctly by the FC.
+**ПРИМЕЧАНИЕ:**
+Один или несколько каналов управления можно задать как OFF, чтобы сигнализировать FC о состоянии failsafe; все остальные каналы _должны_ быть заданы либо как HOLD, либо как OFF.
+**НЕ ИСПОЛЬЗУЙТЕ** вместо этого режим, обозначенный как FAILSAFE, так как FC обрабатывает эту комбинацию НЕПРАВИЛЬНО.
 
-## Receiver Channel Range Configuration.
+## Настройка диапазона каналов приёмника. {#receiver-channel-range-configuration}
 
-The channels defined in CleanFlight are as follows:
+Каналы, определённые в CleanFlight, таковы:
 
-| Channel number | Channel name |
-| -------------- | ------------ |
-| 0              | Roll         |
-| 1              | Pitch        |
-| 2              | Yaw          |
-| 3              | Throttle     |
+| Номер канала | Название канала |
+| ------------ | --------------- |
+| 0            | Крен            |
+| 1            | Тангаж          |
+| 2            | Рыскание        |
+| 3            | Газ             |
 
-If you have a transmitter/receiver, that output a non-standard pulse range (i.e. 1070-1930 as some Spektrum receivers)
-you could use rx channel range configuration to map actual range of your transmitter to 1000-2000 as expected by Betaflight.
+Если у вашей аппаратуры/приёмника нестандартный диапазон импульсов (например, 1070–1930, как у некоторых приёмников Spektrum),
+можно использовать настройку диапазона каналов rx, чтобы сопоставить фактический диапазон вашей аппаратуры с 1000–2000, как ожидает Betaflight.
 
-The low and high value of a channel range are often referred to as 'End-points'. e.g. 'End-point adjustments / EPA'.
+Низкое и высокое значения диапазона канала часто называют «конечными точками». Например, «настройка конечных точек / EPA».
 
-All attempts should be made to configure your transmitter/receiver to use the range 1000-2000 _before_ using this feature
-as you will have less precise control if it is used.
+Следует приложить все усилия, чтобы настроить аппаратуру/приёмник на диапазон 1000–2000 _до_ использования этой функции,
+иначе управление будет менее точным.
 
-To do this you should figure out what range your transmitter outputs and use these values for rx range configuration.
-You can do this in a few simple steps:
+Для этого нужно выяснить, какой диапазон выдаёт ваша аппаратура, и использовать эти значения для настройки диапазона rx.
+Это можно сделать за несколько простых шагов:
 
-If you have used rc range configuration previously you should reset it to prevent it from altering rc input. Do so
-by entering the following command in CLI:
+Если вы раньше использовали настройку диапазона rc, её следует сбросить, чтобы она не изменяла вход rc. Сделайте это,
+введя в CLI следующую команду:
 
 ```
 rxrange reset
 save
 ```
 
-Now reboot your FC, connect the configurator, go to the `Receiver` tab move sticks on your transmitter and note min and
-max values of first 4 channels. Take caution as you can accidentally arm your craft. Best way is to move one channel at
-a time.
+Теперь перезагрузите FC, подключите конфигуратор, перейдите на вкладку `Receiver`, подвигайте стики аппаратуры и запишите минимальные и
+максимальные значения первых 4 каналов. Будьте осторожны: можно случайно армировать аппарат. Лучше всего двигать по одному каналу
+за раз.
 
-Go to CLI and set the min and max values with the following command:
+Перейдите в CLI и задайте минимальные и максимальные значения следующей командой:
 
 ```
 rxrange <channel_number> <min> <max>
 ```
 
-For example, if you have the range 1070-1930 for the first channel you should use `rxrange 0 1070 1930` in
-the CLI. Be sure to enter the `save` command to save the settings.
+Например, если у вас диапазон 1070–1930 для первого канала, используйте `rxrange 0 1070 1930` в
+CLI. Не забудьте ввести команду `save`, чтобы сохранить настройки.
 
-After configuring channel ranges use the sub-trim on your transmitter to set the middle point of pitch, roll, yaw and throttle.
+После настройки диапазонов каналов используйте субтриммер на аппаратуре, чтобы задать среднюю точку тангажа, крена, рыскания и газа.
 
-You can also use rxrange to reverse the direction of an input channel, e.g. `rxrange 0 2000 1000`.
+С помощью rxrange можно также реверсировать направление входного канала, например `rxrange 0 2000 1000`.
 
-## Disabling the OpenTx/EdgeTx ADC Filter
+## Отключение фильтра ADC в OpenTx/EdgeTx {#disabling-the-opentxedgetx-adc-filter}
 
-OpenTx and EdgeTx both enable an `ADC filter` by default. Betaflight users should turn this off.
+И OpenTx, и EdgeTx по умолчанию включают `ADC filter`. Пользователям Betaflight следует его отключать.
 
-The `ADC filter` converts what would otherwise be smooth changes in channel values into a series of steps, where each step is about 1% of the full stick travel. It is intended to reduce 'chatter' when the Rx is connected to a \*servo, so that the servo only changes position when a meaningful change has occurred. It is not intended for use with flight controllers.
+`ADC filter` превращает то, что иначе было бы плавными изменениями значений каналов, в серию ступенек, каждая из которых составляет около 1 % полного хода стика. Он предназначен для уменьшения «дребезга», когда Rx подключён к \*сервоприводу, чтобы сервопривод менял положение только при значимом изменении. Он не предназначен для использования с полётными контроллерами.
 
-When the `ADC Filter` is active, Betaflight does not receive the most recent position of the gimbal with each new RC packet. Instead, the Rx repeatedly provides the same data, until a moving-averaged smoothed estimate of gimbal position has increased by about 1% of full stick resolution.
+Когда `ADC Filter` активен, Betaflight не получает самое свежее положение стика с каждым новым пакетом RC. Вместо этого Rx снова и снова передаёт одни и те же данные, пока скользящая сглаженная оценка положения стика не увеличится примерно на 1 % полного разрешения стика.
 
-Betaflight needs a non-delayed, smooth and continuous representation of the stick travel to give the PID system a smooth target setpoint value. Our RC Smoothing is based on the assumption that every packet is unique and that each is a new representation of the most recent position of the gimbal. Feedforward is calculated from the packet-to-packet position difference, and absolutely relies on smooth and regular updates in measured gimbal position.
+Betaflight нужно неотложенное, плавное и непрерывное представление хода стика, чтобы давать системе ПИД плавное значение целевого задания. Наше сглаживание RC основано на предположении, что каждый пакет уникален и является новым отражением самого свежего положения стика. Feedforward вычисляется по разнице положений от пакета к пакету и абсолютно полагается на плавные и регулярные обновления измеренного положения стика.
 
-When active with Betaflight firmware, the `ADC filter` causes:
+При использовании с прошивкой Betaflight `ADC filter` вызывает:
 
-- delay (from the moving averaging)
-- sustained transient impacts
-- steps in setpoint
-- spikes and noise in feedforward, with reduced feedforward precision
-- spikes in motor control signals that may cause noticeable jerking in HD video
+- задержку (из-за скользящего усреднения)
+- затяжные переходные процессы
+- ступеньки в задании
+- всплески и шум в feedforward, снижая точность feedforward
+- всплески в сигналах управления моторами, которые могут вызывать заметные рывки в HD-видео
 
-This is why, whenever an OpenTx or EdgeTx user is using Betaflight, the OpenTx/EdgeTx `ADC Filter` **MUST** be disabled, for accurate smooth flight control.
+Именно поэтому, когда пользователь OpenTx или EdgeTx использует Betaflight, `ADC Filter` OpenTx/EdgeTx **ОБЯЗАТЕЛЬНО** нужно отключать для точного и плавного управления полётом.
 
-The user only has to find the `ADC Filter` checkbox in the Hardware tab of the Global Settings for their radio, and ensure it is un-checked. For example, with the FrSky Taranis X9D+ pre 2019 model:
+Пользователю достаточно найти галочку `ADC Filter` на вкладке Hardware глобальных настроек своей аппаратуры и убедиться, что она снята. Например, на аппаратуре FrSky Taranis X9D+ модели до 2019 года:
 
-- Turn on your radio.
-- Hold Menu to access Global Settings.
-- Click the Page button 5 times to go to page 6 (HARDWARE).
-- Scroll down and select ADC filter.
-- Click Enter to disable the ADC filter as it's enabled by default.
-- Click Exit (twice) to return to the startup screen.
+- Включите аппаратуру.
+- Удерживайте Menu, чтобы войти в глобальные настройки.
+- Нажмите кнопку Page 5 раз, чтобы перейти на страницу 6 (HARDWARE).
+- Прокрутите вниз и выберите ADC filter.
+- Нажмите Enter, чтобы отключить ADC filter, так как он включён по умолчанию.
+- Нажмите Exit (дважды), чтобы вернуться на стартовый экран.
