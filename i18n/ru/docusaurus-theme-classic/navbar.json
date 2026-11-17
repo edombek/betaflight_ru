@@ -1,0 +1,70 @@
+{
+  "title": {
+    "message": "Betaflight",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Логотип Betaflight",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Вики": {
+    "message": "Вики",
+    "description": "Navbar item with label Вики"
+  },
+  "item.label.Разработка": {
+    "message": "Разработка",
+    "description": "Navbar item with label Разработка"
+  },
+  "item.label.Скачать": {
+    "message": "Скачать",
+    "description": "Navbar item with label Скачать"
+  },
+  "item.label.Статистика": {
+    "message": "Статистика",
+    "description": "Navbar item with label Статистика"
+  },
+  "item.label.Спонсоры": {
+    "message": "Спонсоры",
+    "description": "Navbar item with label Спонсоры"
+  },
+  "item.label.Блог": {
+    "message": "Блог",
+    "description": "Navbar item with label Блог"
+  },
+  "item.label.Приложения": {
+    "message": "Приложения",
+    "description": "Navbar item with label Приложения"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  },
+  "item.label.Blackbox Explorer": {
+    "message": "Blackbox Explorer",
+    "description": "Navbar item with label Blackbox Explorer"
+  },
+  "item.label.Betaflight App": {
+    "message": "Betaflight App",
+    "description": "Navbar item with label Betaflight App"
+  },
+  "item.label.Прошивка": {
+    "message": "Прошивка",
+    "description": "Navbar item with label Прошивка"
+  },
+  "item.label.Приложение": {
+    "message": "Приложение",
+    "description": "Navbar item with label Приложение"
+  },
+  "item.label.Сайт": {
+    "message": "Сайт",
+    "description": "Navbar item with label Сайт"
+  },
+  "item.label.Support Explorer": {
+    "message": "Support Explorer",
+    "description": "Navbar item with label Support Explorer"
+  },
+  "item.label.Targets": {
+    "message": "Targets",
+    "description": "Navbar item with label Targets"
+  }
+}

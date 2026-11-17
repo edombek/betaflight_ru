@@ -3,6 +3,7 @@
   "position": 2,
   "link": {
     "type": "generated-index",
-    "description": "API Documentation"
+    "slug": "/category/api",
+    "description": "Документация по API"
   }
 }

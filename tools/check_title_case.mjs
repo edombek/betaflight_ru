@@ -4,16 +4,21 @@ import { titleCase } from 'title-case';
 import chalk from 'chalk';
 
 function reportHeaderError(headerText, filePath, lineNumber, hasError) {
-  if (titleCase(headerText) === headerText) {
+  // Русские заголовки не подчиняются английскому Title Case; якоря {#id} не учитываем.
+  const text = headerText.replace(/\s*\{#[^}]+\}\s*$/, '');
+  if (!text || /[А-Яа-яЁё]/.test(text)) {
+    return hasError;
+  }
+  if (titleCase(text) === text) {
     return hasError;
   }
   if (!hasError) {
     console.log("This commit would fail because some headings were not properly capitalized following the title case format. Use the proposed changes or make your own, and then try again. Or, commit with the --no-verify flag to bypass this check entirely:\n");
   }
   console.log(
-    `${chalk.red(headerText)
+    `${chalk.red(text)
     } -> ${
-      chalk.green(titleCase(headerText))
+      chalk.green(titleCase(text))
     }\n${
       chalk.white(`${filePath}:${lineNumber}`)}\n`,
   );

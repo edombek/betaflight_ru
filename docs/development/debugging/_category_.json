@@ -1,8 +1,9 @@
 {
-  "label": "Debugging",
+  "label": "Отладка",
   "position": 4,
   "link": {
     "type": "generated-index",
-    "description": "Guides to debugging on various platforms"
+    "slug": "/category/debugging",
+    "description": "Руководства по отладке на различных платформах"
   }
 }

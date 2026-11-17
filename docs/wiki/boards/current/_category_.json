@@ -1,8 +1,10 @@
 {
-  "label": "Current",
+  "key": "wiki-boards-current",
+  "label": "Актуальные",
   "position": 1,
   "link": {
     "type": "generated-index",
-    "description": "Up-to-date board documentation following the current format."
+    "slug": "/category/current-1",
+    "description": "Актуальная документация по платам в текущем формате."
   }
 }

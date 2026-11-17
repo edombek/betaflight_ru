@@ -1,7 +1,8 @@
 {
-  "label": "Tuning Notes",
+  "label": "Заметки по настройке",
   "position": 3,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/tuning-notes"
   }
 }

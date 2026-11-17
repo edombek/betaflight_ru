@@ -1,7 +1,9 @@
 {
-  "label": "Current",
+  "key": "wiki-guides-current",
+  "label": "Актуальные",
   "position": 1,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/current"
   }
 }

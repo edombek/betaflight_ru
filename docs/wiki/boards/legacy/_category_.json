@@ -1,8 +1,9 @@
 {
-  "label": "Legacy",
+  "label": "Устаревшие",
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Archive of board documentation pages that are further completely unsupported"
+    "slug": "/category/legacy",
+    "description": "Архив документации по платам, которые полностью вышли из поддержки"
   }
 }

@@ -1,7 +1,9 @@
 {
-  "label": "Older",
+  "key": "wiki-release-older",
+  "label": "Старые",
   "position": 20,
    "link": {
     "type": "generated-index",
+    "slug": "/category/older",
   }
 }

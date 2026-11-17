@@ -1,8 +1,9 @@
 {
-  "label": "Building",
+  "label": "Сборка",
   "position": 3,
   "link": {
     "type": "generated-index",
-    "description": "Guides to building on various platforms"
+    "slug": "/category/building",
+    "description": "Руководства по сборке на различных платформах"
   }
 }

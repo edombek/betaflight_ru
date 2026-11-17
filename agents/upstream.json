@@ -1,0 +1,11 @@
+{
+  "repository": "gitea@10.62.2.245:edombek/betaflight.com.git",
+  "branch": "master",
+  "translated_from": "afec200fb015fd817b2388016ad4d2286a8cb240",
+  "translated_from_subject": "docs: firmware flasher tab - app connects to 4.3 and newer (#826)",
+  "imported_at": "2026-11-17",
+  "last_sync_check": "2026-11-17",
+  "target_repository": "gitea@10.62.2.245:edombek/betaflight_ru.git",
+  "target_branch": "main",
+  "notes": "main содержит полную историю upstream. Английские оригиналы доступны через git show <translated_from>:<path>. Мержить upstream в main нельзя — синхронизация выполняется переносом изменений по diff (см. SYNC.md)."
+}

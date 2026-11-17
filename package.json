@@ -23,7 +23,11 @@
     "check:title-case": "node tools/check_title_case.mjs",
     "check:file-names": "node tools/check_file_names.mjs",
     "check:links": "node tools/check_links.mjs",
-    "check:signal-flow": "node tools/signal-flow/check.mjs && node tools/signal-flow/fresh.mjs"
+    "check:signal-flow": "node tools/signal-flow/check.mjs && node tools/signal-flow/fresh.mjs",
+    "translate:inventory": "node tools/translate/inventory.mjs",
+    "translate:next": "node tools/translate/next-batch.mjs",
+    "translate:anchors": "node tools/translate/anchors.mjs",
+    "translate:verify": "node tools/translate/verify.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

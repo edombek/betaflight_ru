@@ -1,8 +1,10 @@
 {
-  "label": "Archive",
+  "key": "wiki-boards-archive",
+  "label": "Архив",
   "position": 2,
   "link": {
     "type": "generated-index",
-    "description": "Archive of board documentation pages that don't follow the current format, aren't up to date, or are no longer supported."
+    "slug": "/category/archive-1",
+    "description": "Архив документации по платам, которая не соответствует текущему формату, устарела или больше не поддерживается."
   }
 }

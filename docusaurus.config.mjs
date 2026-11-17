@@ -22,11 +22,12 @@ const sortDescending = new Set(['release']);
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Betaflight',
-  tagline: 'Pushing the limits of UAV performance',
+  tagline: 'Расширяя пределы возможностей БПЛА',
   url: process.env.URL ?? 'http://localhost:3000',
   baseUrl: process.env.BASE_PATH ?? '/',
   trailingSlash: false,
-  onBrokenLinks: 'warn',
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   favicon: '/img/betaflight/icon_light.svg',
 
   // GitHub pages deployment config.
@@ -39,8 +40,8 @@ const config = {
   // metadata like html lang. For example, if your site is Chinese, you may want
   // to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
+    defaultLocale: 'ru',
+    locales: ['ru'],
   },
 
   markdown: {
@@ -72,14 +73,14 @@ const config = {
         rehypePlugins: [rehypeKatex],
         feedOptions: {
           type: 'all',
-          title: 'Betaflight News',
-          language: 'en',
-          copyright: `Copyright © ${new Date().getFullYear()} All rights reserved BetaFlight Team`,
+          title: 'Новости Betaflight',
+          language: 'ru',
+          copyright: `Copyright © ${new Date().getFullYear()} Betaflight. Все права защищены`,
         },
       }),
     ],
     'docusaurus-plugin-sass',
-    require.resolve('docusaurus-lunr-search'),
+    [require.resolve('docusaurus-lunr-search'), { languages: ['ru'] }],
     async function tailwind() {
       return {
         name: 'docusaurus-tailwindcss',
@@ -163,37 +164,37 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'wiki',
             position: 'left',
-            label: 'Wiki',
+            label: 'Вики',
           },
           {
             type: 'docSidebar',
             sidebarId: 'development',
             position: 'left',
-            label: 'Development',
+            label: 'Разработка',
           },
           {
             to: '/download',
-            label: 'Download',
+            label: 'Скачать',
             position: 'left',
           },
           {
             to: '/stats',
-            label: 'Stats',
+            label: 'Статистика',
             position: 'left',
           },
           {
             type: 'docSidebar',
             sidebarId: 'sponsors',
             position: 'left',
-            label: 'Sponsors',
+            label: 'Спонсоры',
           },
           {
             to: '/blog',
-            label: 'Blog',
+            label: 'Блог',
             position: 'right',
           },
           {
-            label: 'Apps',
+            label: 'Приложения',
             position: 'right',
             items: [
               {
@@ -211,11 +212,11 @@ const config = {
             position: 'right',
             items: [
               {
-                label: 'Firmware',
+                label: 'Прошивка',
                 href: 'https://github.com/betaflight/betaflight',
               },
               {
-                label: 'App',
+                label: 'Приложение',
                 href: 'https://github.com/betaflight/betaflight-configurator',
               },
               {
@@ -223,7 +224,7 @@ const config = {
                 href: 'https://github.com/betaflight/blackbox-log-viewer',
               },
               {
-                label: 'Website',
+                label: 'Сайт',
                 href: 'https://github.com/betaflight/betaflight.com',
               },
               {
@@ -245,7 +246,7 @@ const config = {
         },
         links: [
           {
-            title: 'Youtube',
+            title: 'YouTube',
             items: [
               {
                 label: 'Joshua Bardwell',
@@ -260,7 +261,7 @@ const config = {
             ],
           },
           {
-            title: 'Links',
+            title: 'Ссылки',
             items: [
               {
                 label: 'Oscar Liang',
@@ -275,7 +276,7 @@ const config = {
             ],
           },
           {
-            title: 'Community',
+            title: 'Сообщество',
             items: [
               {
                 label: 'Discord',
@@ -290,7 +291,7 @@ const config = {
             ],
           },
           {
-            title: 'Feeds',
+            title: 'Ленты',
             items: [
               {
                 label: 'RSS',
@@ -313,7 +314,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} All rights reserved Team Betaflight`,
+        copyright: `Copyright © ${new Date().getFullYear()} Betaflight. Все права защищены`,
       },
       prism: {
         theme: lightCodeTheme,
