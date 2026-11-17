@@ -1,236 +1,236 @@
-# Blackbox Flight Data Recorder
+# Полётный регистратор Blackbox {#blackbox-flight-data-recorder}
 
-![Rendered flight log frame](Screenshots/blackbox-screenshot-1.jpg)
+![Кадр полётного лога](Screenshots/blackbox-screenshot-1.jpg)
 
-## Introduction
+## Введение {#introduction}
 
-This feature transmits your flight data information on every control loop iteration over a serial port to an external logging device like an OpenLog to be recorded, to an onboard dataflash chip which is present on some flight controllers, or to an onboard SD card socket.
+Эта функция передаёт данные о полёте на каждой итерации контура управления через последовательный порт на внешнее устройство записи вроде OpenLog, на встроенный чип dataflash (он есть на некоторых полётных контроллерах) или в гнездо SD-карты на плате.
 
-After your flight, you can view the resulting logs using the interactive log viewer:
+После полёта полученные логи можно просмотреть в интерактивном просмотрщике логов:
 
 https://github.com/betaflight/blackbox-log-viewer
 
-You can also use the `blackbox_decode` tool to turn the logs into CSV files for analysis, or render your flight log as a video using the `blackbox_render` tool. Those tools can be found in this repository:
+Также можно использовать инструмент `blackbox_decode`, чтобы превратить логи в CSV-файлы для анализа, или отрендерить полётный лог в видео инструментом `blackbox_render`. Эти инструменты находятся в репозитории:
 
 https://github.com/betaflight/blackbox-tools
 
-## Logged data
+## Записываемые данные {#logged-data}
 
-The blackbox records flight data on every iteration of the flight control loop. It records the current time in microseconds, P, I and D corrections for each axis, your RC command stick positions (after applying expo curves), gyroscope data, accelerometer data (after your configured low-pass filtering), barometer and sonar readings, 3-axis magnetometer readings, raw VBAT and current measurements, RSSI, and the command being sent to each motor speed controller. This is all stored without any approximation or loss of precision, so even quite subtle problems should be detectable from the flight data log.
+Blackbox записывает данные о полёте на каждой итерации контура управления полётом. Он записывает текущее время в микросекундах, коррекции P, I и D по каждой оси, положения стиков RC (после применения кривых expo), данные гироскопа, данные акселерометра (после настроенной вами фильтрации нижних частот), показания барометра и сонара, показания 3-осевого магнитометра, сырые измерения VBAT и тока, RSSI и команду, отправляемую каждому регулятору оборотов. Всё это хранится без приближений и потери точности, так что даже довольно тонкие проблемы должны быть обнаружимы по логу полётных данных.
 
-GPS data is logged whenever new GPS data is available. Although the CSV decoder will decode this data, the video renderer does not yet show any of the GPS information (this will be added later).
+Данные GPS записываются всякий раз, когда доступны новые данные GPS. Хотя декодер CSV расшифрует эти данные, видеорендерер пока не показывает информацию GPS (это будет добавлено позже).
 
-## Supported configurations
+## Поддерживаемые конфигурации {#supported-configurations}
 
-The maximum data rate that can be recorded to the flight log is fairly restricted, so anything that increases the load can cause the flight log to drop frames and contain errors.
+Максимальная скорость записи в полётный лог довольно ограничена, поэтому всё, что увеличивает нагрузку, может приводить к пропуску кадров и ошибкам в логе.
 
-The Blackbox is typically used on tricopters and quadcopters. Although it will work on hexacopters and octocopters, because these craft have more motors to record, they must transmit more data to the flight log. This can increase the number of dropped frames. Although the browser-based log viewer supports hexacopters and octocopters, the command-line `blackbox_render` tool currently only supports tri- and quadcopters.
+Blackbox обычно используют на трикоптерах и квадрокоптерах. Хотя он будет работать на гексакоптерах и октокоптерах, у этих аппаратов больше моторов для записи, поэтому им нужно передавать в лог больше данных. Это может увеличить число пропущенных кадров. Хотя просмотрщик логов в браузере поддерживает гексакоптеры и октокоптеры, консольный инструмент `blackbox_render` сейчас поддерживает только три- и квадрокоптеры.
 
-The PID loop frequency determines how frequently flight data can be captured. Modern Betaflight runs an 8 kHz PID loop (125 µs per iteration) by default. Rather than logging every loop iteration, Blackbox records at a fraction of the PID loop rate — for example, 1/4 gives approximately 2 kHz logging and 1/8 gives approximately 1 kHz. A rate of 2 kHz is recommended for detailed tuning analysis; 1 kHz is sufficient for general use and reduces storage requirements. If you are logging at high rates over a serial port you may need to increase the logger's baudrate to 250000 to reduce dropped frames. See the later section on configuring the Blackbox feature for details.
+Частота контура PID определяет, как часто можно захватывать полётные данные. Современный Betaflight по умолчанию работает с контуром PID 8 кГц (125 мкс на итерацию). Blackbox записывает не каждую итерацию контура, а долю от частоты контура PID — например, 1/4 даёт примерно 2 кГц записи, а 1/8 — примерно 1 кГц. Для подробного анализа настройки рекомендуется 2 кГц; 1 кГц достаточно для общего использования и снижает требования к памяти. Если вы пишете на высокой частоте через последовательный порт, возможно, придётся поднять скорость порта логгера до 250000, чтобы уменьшить пропуск кадров. Подробности см. в разделе о настройке функции Blackbox ниже.
 
-## Setting up logging
+## Настройка записи {#setting-up-logging}
 
-First, you must enable the Blackbox feature. In the [Betaflight App](https://app.betaflight.com) enter the Configuration tab, tick the "BLACKBOX" feature at the bottom of the page, and click "Save and reboot"
+Сначала нужно включить функцию Blackbox. В [приложении Betaflight](https://app.betaflight.com) откройте вкладку Configuration, поставьте галочку «BLACKBOX» внизу страницы и нажмите «Save and reboot».
 
-Now you must decide which device to store your flight logs on. You can transmit the log data over a serial port to an external logging device like the [OpenLog serial data logger][] to be recorded to a microSDHC card, store the logs on the onboard dataflash chip which is present on some flight controllers, or save the logs to an onboard SD card (SD/microSD) socket if your flight controller has one.
+Теперь нужно выбрать устройство для хранения полётных логов. Можно передавать данные лога через последовательный порт на внешнее устройство записи вроде [последовательного логгера OpenLog][openlog serial data logger] для записи на microSDHC-карту, хранить логи во встроенном чипе dataflash (он есть на некоторых полётных контроллерах) или сохранять их в гнездо SD-карты (SD/microSD) на плате, если оно есть.
 
-### OpenLog serial data logger
+### Последовательный логгер OpenLog {#openlog-serial-data-logger}
 
-The OpenLog is a small logging device which attaches to your flight controller using a serial port and logs your flights to a MicroSD card.
+OpenLog — небольшое устройство записи, которое подключается к полётному контроллеру через последовательный порт и записывает полёты на карту MicroSD.
 
-The OpenLog ships from SparkFun with standard "OpenLog 3" firmware installed. Although this original OpenLog firmware will work with the Blackbox, in order to reduce the number of dropped frames it should be reflashed with the higher performance [OpenLog Blackbox firmware][]. The special Blackbox variant of the OpenLog firmware also ensures that the OpenLog is using Betaflight compatible settings, and defaults to 115200 baud.
+OpenLog поставляется от SparkFun со стандартной прошивкой «OpenLog 3». Хотя эта оригинальная прошивка OpenLog работает с Blackbox, чтобы уменьшить число пропущенных кадров, её стоит перепрошить более производительной [прошивкой OpenLog Blackbox][openlog blackbox firmware]. Специальный вариант прошивки OpenLog для Blackbox также гарантирует, что OpenLog использует настройки, совместимые с Betaflight, и по умолчанию работает на 115200 бод.
 
-You can find the Blackbox version of the OpenLog firmware, along with installation instructions, at the [Blackbox firmware on GitHub](https://github.com/betaflight/blackbox-firmware).
+Версию прошивки OpenLog для Blackbox вместе с инструкциями по установке можно найти в [прошивке Blackbox на GitHub](https://github.com/betaflight/blackbox-firmware).
 
 [openlog serial data logger]: https://www.sparkfun.com/products/9530
 [openlog blackbox firmware]: https://github.com/betaflight/blackbox-firmware
 
-#### microSDHC
+#### microSDHC {#microsdhc}
 
-Your choice of microSDHC card is very important to the performance of the system. The OpenLog relies on being able to make many small writes to the card with minimal delay, which not every card is good at. A faster SD-card speed rating is not a guarantee of better performance.
+Выбор карты microSDHC очень важен для производительности системы. OpenLog рассчитывает на возможность делать много мелких записей на карту с минимальной задержкой, и не каждая карта это хорошо умеет. Более высокий класс скорости SD-карты не гарантирует лучшую производительность.
 
-##### microSDHC cards known to have poor performance
+##### Карты microSDHC с известной плохой производительностью {#microsdhc-cards-known-to-have-poor-performance}
 
-- Generic 4GB Class 4 microSDHC card - the rate of missing frames is about 1%, and is concentrated around the most interesting parts of the log!
-- Sandisk Ultra 32GB (unlike the smaller 16GB version, this version has poor write latency)
+- Обычная карта microSDHC 4 ГБ Class 4 — доля пропущенных кадров около 1 %, и они сосредоточены вокруг самых интересных частей лога!
+- Sandisk Ultra 32 ГБ (в отличие от меньшей версии на 16 ГБ у этой версии плохая задержка записи)
 
-##### microSDHC cards known to have good performance
+##### Карты microSDHC с известной хорошей производительностью {#microsdhc-cards-known-to-have-good-performance}
 
-- Transcend 16GB Class 10 UHS-I microSDHC (typical error rate < 0.1%)
-- Sandisk Extreme 16GB Class 10 UHS-I microSDHC (typical error rate < 0.1%)
-- Sandisk Ultra 16GB (it performs only half as well as the Extreme in theory, but still very good)
+- Transcend 16 ГБ Class 10 UHS-I microSDHC (типичная доля ошибок &lt; 0,1 %)
+- Sandisk Extreme 16 ГБ Class 10 UHS-I microSDHC (типичная доля ошибок &lt; 0,1 %)
+- Sandisk Ultra 16 ГБ (теоретически работает вдвое хуже Extreme, но всё равно очень хорошо)
 
-You should format any card you use with the [SD Association's special formatting tool][] , as it will give the OpenLog the best chance of writing at high speed. You must format it with either FAT, or with FAT32 (recommended).
+Любую используемую карту стоит отформатировать [специальным инструментом SD Association][sd association's special formatting tool], так у OpenLog будет лучший шанс писать на высокой скорости. Форматировать нужно в FAT или в FAT32 (рекомендуется).
 
 [sd association's special formatting tool]: https://www.sdcard.org/downloads/formatter_4/
 
-### Choosing a serial port for the OpenLog
+### Выбор последовательного порта для OpenLog {#choosing-a-serial-port-for-the-openlog}
 
-First, tell the Blackbox to log using a serial port (rather than to an onboard dataflash chip). Go to the App's CLI tab, enter `set blackbox_device=SERIAL` to switch logging to serial, and save.
+Сначала скажите Blackbox писать через последовательный порт (а не во встроенный чип dataflash). Перейдите на вкладку CLI приложения, введите `set blackbox_device=SERIAL`, чтобы переключить запись на последовательный порт, и сохраните.
 
-You need to let Betaflight know which of your serial ports you connect your OpenLog to (i.e. the Blackbox port), which you can do on the App's Ports tab.
+Нужно сообщить Betaflight, к какому из последовательных портов подключён OpenLog (то есть порт Blackbox); это делается на вкладке Ports приложения.
 
-You should use a hardware serial port (such as UART1 on the Naze32, the two-pin Tx/Rx header in the center of the board). SoftSerial ports can be used for the Blackbox. However, because they are limited to 19200 baud, your logging rate will need to be severely reduced to compensate. Therefore the use of SoftSerial is not recommended.
+Стоит использовать аппаратный последовательный порт (например, UART1 на Naze32 — двухконтактный разъём Tx/Rx в центре платы). Для Blackbox можно использовать порты SoftSerial. Однако, поскольку они ограничены 19200 бод, скорость записи придётся сильно снизить для компенсации. Поэтому использование SoftSerial не рекомендуется.
 
-When using a hardware serial port, Blackbox should be set to at least 115200 baud on that port. On modern hardware running at 3.2 kHz or 8 kHz loop rates, a baud rate of 250000 is recommended to reduce dropped frames.
+При использовании аппаратного последовательного порта Blackbox должен быть настроен как минимум на 115200 бод на этом порту. На современном оборудовании с частотой контура 3,2 кГц или 8 кГц для уменьшения пропуска кадров рекомендуется скорость 250000 бод.
 
-The serial port used for Blackbox cannot be shared with any other function (e.g. GPS, telemetry) except the MSP protocol. If MSP is used on the same port as Blackbox, then MSP will be active when the board is disarmed, and Blackbox will be active when the board is armed. This will mean that you can't use the App or any other function that requires MSP, such as an OSD or a Bluetooth wireless configuration app, while the board is armed.
+Последовательный порт, используемый для Blackbox, нельзя совместно использовать с любой другой функцией (например, GPS, телеметрией), кроме протокола MSP. Если MSP используется на том же порту, что и Blackbox, MSP будет активен, когда плата дизармлена, а Blackbox — когда плата армирована. Это значит, что нельзя использовать приложение или любую другую функцию, требующую MSP, например OSD или приложение беспроводной настройки по Bluetooth, пока плата армирована.
 
-Connect the "TX" pin of the serial port you've chosen to the OpenLog's "RXI" pin. Don't connect the serial port's RX pin to the OpenLog, as this will cause the OpenLog to interfere with any shared functions on the serial port while disarmed.
+Подключите пин «TX» выбранного последовательного порта к пину «RXI» OpenLog. Не подключайте RX-пин последовательного порта к OpenLog, иначе OpenLog будет мешать любым общим функциям на этом порту, пока плата дизармлена.
 
-#### Naze32 Serial Port Choices (Legacy Hardware)
+#### Выбор последовательных портов Naze32 (устаревшее оборудование) {#naze32-serial-port-choices-legacy-hardware}
 
-:::caution Legacy Hardware
+:::caution Устаревшее оборудование
 
-The Naze32 and CC3D are deprecated flight controllers. The guidance in this section applies to those boards only and is not relevant to current hardware.
+Naze32 и CC3D — устаревшие полётные контроллеры. Рекомендации в этом разделе относятся только к этим платам и не актуальны для современного оборудования.
 
 :::
 
-#### Naze32 serial port choices
+#### Выбор последовательных портов Naze32 {#naze32-serial-port-choices}
 
-On the Naze32, the TX/RX pins on top of the board are connected to UART1, and are shared with the USB connector. Therefore, MSP must be enabled on UART1 in order to use the App over USB. If Blackbox is connected to the pins on top of the Naze32, the App will stop working once the board is armed. This configuration is usually a good choice if you don't already have an OSD installed which is using those pins while armed, and aren't using the FrSky telemetry pins.
+На Naze32 пины TX/RX на верхней стороне платы подключены к UART1 и общие с разъёмом USB. Поэтому MSP должен быть включён на UART1, чтобы использовать приложение по USB. Если Blackbox подключён к пинам на верхней стороне Naze32, приложение перестанет работать, как только плата будет армирована. Обычно это хороший выбор, если у вас ещё нет установленного OSD, использующего эти пины при армировании, и вы не используете пины телеметрии FrSky.
 
-Pin RC3 on the side of the board is UART2's Tx pin. If Blackbox is configured on UART2, MSP can still be used on UART1 when the board is armed, which means that the App will continue to work simultaneously with Blackbox logging. Note that in `PARALLEL_PWM` mode this leaves the board with 6 input channels as RC3 and RC4 pins are used by UART2 as Tx and Rx. Betaflight automatically shifts logical channel mapping for you when UART2 is enabled in `Ports` tab so you'll have to shift receiver pins that are connected to Naze32 pins 3 to 6 by two.
+Пин RC3 сбоку платы — это Tx-пин UART2. Если Blackbox настроен на UART2, MSP всё ещё можно использовать на UART1, когда плата армирована, то есть приложение продолжит работать одновременно с записью Blackbox. Учтите, что в режиме `PARALLEL_PWM` у платы остаётся 6 входных каналов, так как пины RC3 и RC4 заняты UART2 как Tx и Rx. Betaflight автоматически сдвигает логическую карту каналов, когда UART2 включён на вкладке `Ports`, так что пины приёмника, подключённые к пинам 3–6 Naze32, придётся сдвинуть на два.
 
-The OpenLog tolerates a power supply of between 3.3V and 12V. If you are powering your Naze32 with a standard 5V BEC, then you can use a spare motor header's +5V and GND pins to power the OpenLog with.
+OpenLog допускает питание от 3,3 В до 12 В. Если вы питаете Naze32 стандартным BEC на 5 В, можно запитать OpenLog от свободных пинов +5V и GND любого разъёма мотора.
 
-#### Other flight controller hardware
+#### Другое оборудование полётного контроллера {#other-flight-controller-hardware}
 
-Boards other than the Naze32 may have more accessible hardware serial devices, in which case refer to their documentation to decide how to wire up the logger. The key criteria are:
+У плат, отличных от Naze32, может быть больше доступных аппаратных последовательных устройств; в этом случае обратитесь к их документации, чтобы решить, как подключить логгер. Ключевые критерии:
 
-- Should be a hardware serial port rather than SoftSerial.
-- Cannot be shared with any other function (GPS, telemetry) except MSP.
-- If MSP is used on the same UART, MSP will stop working when the board is armed.
+- Должен быть аппаратный последовательный порт, а не SoftSerial.
+- Нельзя совместно использовать с любой другой функцией (GPS, телеметрией), кроме MSP.
+- Если MSP используется на том же UART, MSP перестанет работать, когда плата армирована.
 
-#### OpenLog configuration
+#### Настройка OpenLog {#openlog-configuration}
 
-Power up the OpenLog with a microSD card inside, wait 10 seconds or so, then power it down and plug the microSD card into your computer. You should find a "CONFIG.TXT" file on the card, open it up in a text editor. You should see the baud rate that the OpenLog has been configured for (usually 115200 or 9600 from the factory). Set the baud rate to match the rate you entered for the Blackbox in the App's Port tab (typically 115200 or 250000).
+Подайте питание на OpenLog с картой microSD внутри, подождите секунд 10, затем выключите его и вставьте карту microSD в компьютер. На карте должен быть файл «CONFIG.TXT»; откройте его в текстовом редакторе. Вы должны увидеть скорость порта, на которую настроен OpenLog (обычно 115200 или 9600 с завода). Задайте скорость, совпадающую с той, что вы указали для Blackbox на вкладке Port приложения (обычно 115200 или 250000).
 
-Save the file and put the card back into your OpenLog, it will use those settings from now on.
+Сохраните файл и вставьте карту обратно в OpenLog; с этого момента он будет использовать эти настройки.
 
-If your OpenLog didn't write a CONFIG.TXT file, create a CONFIG.TXT file with these contents and store it in the root of the MicroSD card:
+Если OpenLog не создал файл CONFIG.TXT, создайте его с таким содержимым и положите в корень карты MicroSD:
 
 ```text
 115200
 baud
 ```
 
-If you are using the original OpenLog firmware, use this configuration instead:
+Если вы используете оригинальную прошивку OpenLog, используйте вместо этого такую конфигурацию:
 
 ```text
 115200,26,0,0,1,0,1
 baud,escape,esc#,mode,verb,echo,ignoreRX
 ```
 
-#### OpenLog protection
+#### Защита OpenLog {#openlog-protection}
 
-The OpenLog can be wrapped in black electrical tape or heat-shrink in order to insulate it from conductive frames (like carbon fiber), but this makes its status LEDs impossible to see. I recommend wrapping it with some clear heatshrink tubing instead.
+OpenLog можно обернуть чёрной изолентой или термоусадкой, чтобы изолировать его от проводящих рам (например, из углеволокна), но тогда его светодиоды состояния не будет видно. Я рекомендую вместо этого обернуть его прозрачной термоусадочной трубкой.
 
-![OpenLog installed](Wiring/blackbox-installation-1.jpg 'OpenLog installed with double-sided tape, SDCard slot pointing outward')
+![OpenLog установлен](Wiring/blackbox-installation-1.jpg 'OpenLog установлен на двусторонний скотч, слот SDCard направлен наружу')
 
-### Onboard dataflash storage
+### Встроенное хранилище dataflash {#onboard-dataflash-storage}
 
-Some flight controllers have an onboard SPI NOR dataflash chip which can be used to store flight logs instead of using an OpenLog.
+На некоторых полётных контроллерах есть встроенный чип SPI NOR dataflash, который можно использовать для хранения полётных логов вместо OpenLog.
 
-The full version of the Naze32 and the CC3D have an onboard "m25p16" 2 megabyte dataflash storage chip. This is a small chip with 8 fat legs, which can be found at the base of the Naze32's direction arrow. This chip is not present on the "Acro" version of the Naze32.
+Полная версия Naze32 и CC3D имеют встроенный чип dataflash «m25p16» на 2 мегабайта. Это небольшой чип с 8 толстыми ножками, который находится у основания стрелки направления Naze32. На версии «Acro» Naze32 этого чипа нет.
 
-The SPRacingF3 has a larger 8 megabyte dataflash chip onboard which allows for longer recording times.
+У SPRacingF3 на плате более крупный чип dataflash на 8 мегабайт, что позволяет дольше вести запись.
 
-These chips are also supported:
+Эти чипы тоже поддерживаются:
 
-- Micron/ST M25P16 - 16 Mbit / 2 MByte ([datasheet](http://www.micron.com/~/media/Documents/Products/Data%20Sheet/NOR%20Flash/Serial%20NOR/M25P/M25P16.pdf))
-- Micron/ST N25Q064 - 64 Mbit / 8 MByte ([datasheet](http://www.micron.com/~/media/documents/products/data-sheet/nor-flash/serial-nor/n25q/n25q_64a_3v_65nm.pdf))
-- Winbond W25Q64 - 64 Mbit / 8 MByte ([datasheet](http://www.winbond.com/resource-files/w25q64fv_revl1_100713.pdf))
-- Macronix MX25L64 - 64 Mbit / 8 MByte ([datasheet](http://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L6406E.pdf))
-- Micron/ST N25Q128 - 128 Mbit / 16 MByte ([datasheet](http://www.micron.com/~/media/Documents/Products/Data%20Sheet/NOR%20Flash/Serial%20NOR/N25Q/n25q_128mb_3v_65nm.pdf))
-- Winbond W25Q128 - 128 Mbit / 16 MByte ([datasheet](http://www.winbond.com/resource-files/w25q128fv_revhh1_100913_website1.pdf))
+- Micron/ST M25P16 — 16 Мбит / 2 МБ ([даташит](http://www.micron.com/~/media/Documents/Products/Data%20Sheet/NOR%20Flash/Serial%20NOR/M25P/M25P16.pdf))
+- Micron/ST N25Q064 — 64 Мбит / 8 МБ ([даташит](http://www.micron.com/~/media/documents/products/data-sheet/nor-flash/serial-nor/n25q/n25q_64a_3v_65nm.pdf))
+- Winbond W25Q64 — 64 Мбит / 8 МБ ([даташит](http://www.winbond.com/resource-files/w25q64fv_revl1_100713.pdf))
+- Macronix MX25L64 — 64 Мбит / 8 МБ ([даташит](http://media.digikey.com/pdf/Data%20Sheets/Macronix/MX25L6406E.pdf))
+- Micron/ST N25Q128 — 128 Мбит / 16 МБ ([даташит](http://www.micron.com/~/media/Documents/Products/Data%20Sheet/NOR%20Flash/Serial%20NOR/N25Q/n25q_128mb_3v_65nm.pdf))
+- Winbond W25Q128 — 128 Мбит / 16 МБ ([даташит](http://www.winbond.com/resource-files/w25q128fv_revhh1_100913_website1.pdf))
 
-#### Enable recording to dataflash
+#### Включение записи в dataflash {#enable-recording-to-dataflash}
 
-On the App's CLI tab, you must enter `set blackbox_device=SPIFLASH` to switch to logging to an onboard dataflash chip, then save.
+На вкладке CLI приложения нужно ввести `set blackbox_device=SPIFLASH`, чтобы переключить запись на встроенный чип dataflash, затем сохранить.
 
-### Onboard SD card socket
+### Встроенное гнездо SD-карты {#onboard-sd-card-socket}
 
-Some flight controllers have an SD or Micro SD card socket on their circuit boards. This allows for very high speed logging (1kHz or faster, which is a looptime of 1000 or lower) on suitable cards.
+На некоторых полётных контроллерах есть гнездо SD или Micro SD на плате. Это позволяет вести очень быструю запись (1 кГц и выше, то есть looptime 1000 или меньше) на подходящие карты.
 
-The card can be either Standard (SDSC) or High capacity (SDHC), and must be formatted with the FAT16 or FAT32 filesystems. This covers a range of card capacities from 1 to 32GB. Extended capacity cards (SDXC) are not supported.
+Карта может быть Standard (SDSC) или High capacity (SDHC) и должна быть отформатирована в файловой системе FAT16 или FAT32. Это охватывает карты ёмкостью от 1 до 32 ГБ. Карты Extended capacity (SDXC) не поддерживаются.
 
-The first time you power up Betaflight with a new card inserted, the flight controller will spend a few seconds scanning the disk for free space and collecting this space together into a file called "FREESPAC.E". During flight, Betaflight will carve chunks from this file to create new log files. You must not edit this file on your computer (i.e. open it in a program and save changes) because this may cause it to become fragmented. Don't run any defragmentation tools on the card either.
+При первом включении Betaflight с новой вставленной картой полётный контроллер потратит несколько секунд на сканирование диска в поисках свободного места и соберёт его в файл «FREESPAC.E». Во время полёта Betaflight будет отрезать куски от этого файла для создания новых файлов логов. Нельзя редактировать этот файл на компьютере (то есть открывать его в программе и сохранять изменения), потому что это может его фрагментировать. Не запускайте на карте и инструменты дефрагментации.
 
-You can delete the FREESPAC.E file if you want to free up space on the card to fit non-Blackbox files (Betaflight will recreate the FREESPAC.E file next time it starts, using whatever free space was left over).
+Файл FREESPAC.E можно удалить, если нужно освободить место на карте под файлы, не связанные с Blackbox (Betaflight пересоздаст файл FREESPAC.E при следующем запуске из оставшегося свободного места).
 
-The maximum size of the FREESPAC.E file is currently 4GB. Once 4GB worth of logs have been recorded, the FREESPAC.E file will be nearly empty and no more logs will be able to be recorded. At this point you should either delete the FREESPAC.E file (and any logs left on the card to free up space), or just reformat the card. A new FREESPAC.E file will be created by Betaflight on its next boot.
+Максимальный размер файла FREESPAC.E сейчас 4 ГБ. Как только будет записано 4 ГБ логов, файл FREESPAC.E станет почти пустым и больше записывать логи будет невозможно. В этот момент нужно либо удалить файл FREESPAC.E (и оставшиеся на карте логи, чтобы освободить место), либо просто отформатировать карту заново. Новый файл FREESPAC.E будет создан Betaflight при следующей загрузке.
 
-#### Enable recording to SD card
+#### Включение записи на SD-карту {#enable-recording-to-sd-card}
 
-On the App's CLI tab, you must enter `set blackbox_device=SDCARD` to switch to logging to an onboard SD card, then save.
+На вкладке CLI приложения нужно ввести `set blackbox_device=SDCARD`, чтобы переключить запись на встроенную SD-карту, затем сохранить.
 
-## Configuring the Blackbox
+## Настройка Blackbox {#configuring-the-blackbox}
 
-The Blackbox sample rate is controlled by the `blackbox_sample_rate` setting, which defines what fraction of PID loop iterations are logged. Valid values are `1/1`, `1/2`, `1/4`, `1/8`, and `1/16`. The default is `1/4`.
+Частота выборки Blackbox задаётся настройкой `blackbox_sample_rate`, которая определяет, какая доля итераций контура PID записывается. Допустимые значения: `1/1`, `1/2`, `1/4`, `1/8` и `1/16`. По умолчанию `1/4`.
 
-The default `1/4` rate is a good starting point for most craft. If you're using a slower MicroSD card, decrease the logging rate to `1/8` or `1/16` to reduce the number of corrupted logged frames that `blackbox_decode` complains about.
+Значение по умолчанию `1/4` — хорошая отправная точка для большинства аппаратов. Если вы используете более медленную карту MicroSD, уменьшите частоту записи до `1/8` или `1/16`, чтобы уменьшить число повреждённых записанных кадров, на которые жалуется `blackbox_decode`.
 
-You can change the logging rate by entering the CLI tab in the [Betaflight App](https://app.betaflight.com) and using the `set` command, like so:
+Изменить частоту записи можно на вкладке CLI в [приложении Betaflight](https://app.betaflight.com) командой `set`, например так:
 
 ```text
 set blackbox_sample_rate = 1/8
 ```
 
-If you are logging using SoftSerial, you will almost certainly need to use a low sample rate such as `1/16`. Even at the lowest logging rate, SoftSerial's limited baud rate makes it unsuitable for fast loop times, and it is not recommended for Blackbox logging.
+Если вы пишете через SoftSerial, почти наверняка понадобится низкая частота выборки, например `1/16`. Даже на минимальной частоте записи ограниченная скорость SoftSerial делает его непригодным для быстрых looptime, и для записи Blackbox он не рекомендуется.
 
-If you're logging to an onboard dataflash chip instead of an OpenLog, be aware that storage space is limited. At the default `1/4` logging rate this is typically enough for a few minutes of flight. Reducing the rate to `1/8` or `1/16` (the lowest available rate) extends recording time at the cost of log detail — at `1/16` you can detect gross problems but not subtle issues like vibration or PID tuning artifacts.
+Если вы пишете во встроенный чип dataflash, а не в OpenLog, учтите, что место ограничено. При частоте записи по умолчанию `1/4` его обычно хватает на несколько минут полёта. Уменьшение до `1/8` или `1/16` (минимально доступной) продлевает время записи ценой детализации лога — на `1/16` можно обнаружить грубые проблемы, но не тонкие вроде вибрации или артефактов настройки ПИД.
 
-## Usage
+## Использование {#usage}
 
-The Blackbox starts recording data as soon as you arm your craft, and stops when you disarm.
+Blackbox начинает записывать данные, как только вы армируете аппарат, и останавливается при дизарме.
 
-If your craft has a buzzer attached, you can use Betaflight's arming beep to synchronize your Blackbox log with your flight video. Betaflight's arming beep is a "long, short" pattern. The beginning of the first long beep will be shown as a blue line in the flight data log, which you can sync against your recorded audio track.
+Если к аппарату подключён бипер, можно использовать армирующий бип Betaflight, чтобы синхронизировать лог Blackbox с видео полёта. Армирующий бип Betaflight — это шаблон «длинный, короткий». Начало первого длинного бипа будет показано синей линией в логе полётных данных, и по ней можно синхронизироваться с записанной звуковой дорожкой.
 
-You should wait a few seconds after disarming your craft to allow the Blackbox to finish saving its data.
+После дизарма стоит подождать несколько секунд, чтобы Blackbox успел дописать данные.
 
-### Usage - OpenLog
+### Использование — OpenLog {#usage---openlog}
 
-Each time the OpenLog is power-cycled, it begins a fresh new log file. If you arm and disarm several times without cycling the power (recording several flights), those logs will be combined together into one file. The command line tools will ask you to pick which one of these flights you want to display/decode.
+Каждый раз при перезапуске питания OpenLog начинает новый файл лога. Если вы армируетесь и дизармитесь несколько раз без перезапуска питания (записывая несколько полётов), эти логи объединятся в один файл. Консольные инструменты попросят вас выбрать, какой из этих полётов отображать/декодировать.
 
-Don't insert or remove the SD card while the OpenLog is powered up.
+Не вставляйте и не вынимайте SD-карту, пока OpenLog включён.
 
-### Usage - Dataflash chip
+### Использование — чип dataflash {#usage---dataflash-chip}
 
-After your flights, you can use the [Betaflight App](https://app.betaflight.com) to download the contents of the dataflash to your computer. Go to the "dataflash" tab and click the "save flash to file..." button. Saving the log can take 2 or 3 minutes.
+После полётов можно с помощью [приложения Betaflight](https://app.betaflight.com) скачать содержимое dataflash на компьютер. Перейдите на вкладку «dataflash» и нажмите кнопку «save flash to file...». Сохранение лога может занять 2–3 минуты.
 
-![Dataflash tab in App](Screenshots/blackbox-dataflash.png)
+![Вкладка Dataflash в приложении](Screenshots/blackbox-dataflash.png)
 
-After downloading the log, be sure to erase the chip to make it ready for reuse by clicking the "erase flash" button.
+После скачивания лога обязательно сотрите чип, чтобы он снова был готов к использованию, нажав кнопку «erase flash».
 
-If you try to start recording a new flight when the dataflash is already full, Blackbox logging will be disabled and nothing will be recorded.
+Если попытаться начать запись нового полёта, когда dataflash уже заполнен, запись Blackbox будет отключена и ничего не запишется.
 
-### Usage - Onboard SD card socket
+### Использование — встроенное гнездо SD-карты {#usage---onboard-sd-card-socket}
 
-You must insert your SD card before powering on your flight controller. You can remove the SD card while the board is powered up, but you must wait 5 seconds after disarming before you do so in order to give Betaflight a chance to finish saving your log (otherwise the filesystem may become corrupted).
+SD-карту нужно вставить до включения полётного контроллера. Вынимать SD-карту можно, пока плата включена, но нужно подождать 5 секунд после дизарма, чтобы дать Betaflight шанс дописать лог (иначе файловая система может повредиться).
 
-Betaflight will create a new log file in the "LOG" directory each time the craft is armed. If you are using a Blackbox logging switch and you keep it paused for the entire flight, the resulting empty log file will be deleted after disarming.
+Betaflight создаёт новый файл лога в каталоге «LOG» каждый раз при армировании аппарата. Если вы используете тумблер записи Blackbox и держите запись на паузе весь полёт, получившийся пустой файл лога будет удалён после дизарма.
 
-To read your logs, you must remove the SD card and insert it into a card reader on your computer (Betaflight doesn't support reading these logs directly through the App).
+Чтобы прочитать логи, нужно вынуть SD-карту и вставить её в кардридер на компьютере (Betaflight не поддерживает чтение этих логов напрямую через приложение).
 
-### Usage - Logging switch
+### Использование — тумблер записи {#usage---logging-switch}
 
-If you're recording to an onboard flash chip, you probably want to disable Blackbox recording when not required in order to save storage space. To do this, you can add a Blackbox flight mode to one of your AUX channels on the App's modes tab. Once you've added a mode, Blackbox will only log flight data when the mode is active.
+Если вы пишете во встроенный чип флеш-памяти, вероятно, стоит отключать запись Blackbox, когда она не нужна, чтобы экономить место. Для этого можно добавить режим полёта Blackbox на один из AUX-каналов на вкладке modes приложения. После добавления режима Blackbox будет записывать полётные данные только когда режим активен.
 
-A log header will always be recorded at arming time, even if logging is paused. You can freely pause and resume logging while in flight.
+Заголовок лога всегда записывается при армировании, даже если запись на паузе. Можно свободно ставить запись на паузу и возобновлять её в полёте.
 
-## Viewing recorded logs
+## Просмотр записанных логов {#viewing-recorded-logs}
 
-After your flights, you'll have a series of flight log files with a .TXT extension.
+После полётов у вас будет набор файлов полётных логов с расширением .TXT.
 
-You can view these .TXT flight log files interactively using your web browser with the Betaflight Blackbox Explorer:
+Эти файлы .TXT можно интерактивно просматривать в веб-браузере с помощью Betaflight Blackbox Explorer:
 
 https://github.com/betaflight/blackbox-log-viewer
 
-This allows you to scroll around a graphed version of your log and examine your log in detail. You can also export a video of your log to share it with others!
+Это позволяет прокручивать график лога и подробно его изучать. Можно также экспортировать видео из лога, чтобы поделиться им с другими!
 
-You can decode your logs with the `blackbox_decode` tool to create CSV (comma-separated values) files for analysis, or render them into a series of PNG frames with `blackbox_render` tool, which you could then convert into a video using another software package.
+Логи можно декодировать инструментом `blackbox_decode` в файлы CSV (значения через запятую) для анализа или отрендерить в набор PNG-кадров инструментом `blackbox_render`, которые затем можно превратить в видео другой программой.
 
-You'll find those tools along with instructions for using them in this repository:
+Эти инструменты вместе с инструкциями по использованию находятся в репозитории:
 
 https://github.com/betaflight/blackbox-tools

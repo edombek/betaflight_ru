@@ -1,81 +1,81 @@
-# Profiles (Aka PID Profiles)
+# Профили (они же профили ПИД) {#profiles-aka-pid-profiles}
 
-A Profile is a set of performance-related configuration settings. PID values, Filter settings, Anti Gravity, Crash Recovery, and more. Currently, 3 Profiles are supported. The default Profile is profile 1 (`profile 0` in CLI).
+Профиль — это набор настроек, связанных с производительностью: значений ПИД, настроек фильтров, Anti Gravity, Crash Recovery и т. д. Сейчас поддерживаются 3 профиля. Профиль по умолчанию — профиль 1 (`profile 0` в CLI).
 
-Profiles offer another way to perform PID or Filter tuning (currently only Dterm filters). Say that Profile 1 can have default settings you can trust to get in the air and not damage your motors. But you want to try Dterm Bi-quad over PT1, increase P or decrease D values without sacrificing your day of flying. Profiles are perfect for this, edit any Profile when you're at the bench and select the profile when you're in the field. Quad not flying perfectly, merely change your profile back and continue flying.
+Профили дают ещё один способ настройки ПИД или фильтров (сейчас только фильтров Dterm). Допустим, в профиле 1 могут быть настройки по умолчанию, на которые можно положиться, чтобы подняться в воздух и не повредить моторы. Но хочется попробовать Dterm Bi-quad вместо PT1, увеличить P или уменьшить D, не жертвуя днём полётов. Профили идеально подходят для этого: редактируйте любой профиль за столом и выбирайте профиль в поле. Квадрокоптер летает не идеально — просто верните свой профиль и продолжайте летать.
 
-## Changing profiles
+## Смена профилей {#changing-profiles}
 
-Profiles can be selected using the Betaflight App, CLI, OSD or stick combinations. Once selected, changes to settings can be made and saved to the active Profile. Also worth mentioning when selecting a Profile, that Profile will remain the active Profile even over power cycles.
+Профили можно выбирать в приложении Betaflight, через CLI, OSD или комбинациями стиков. После выбора изменения настроек можно вносить и сохранять в активный профиль. Стоит также упомянуть: выбранный профиль остаётся активным даже после перезапуска питания.
 
-Betaflight App (GUI): In the PID Tuning Tab > Select a Profile using the drop-down menu. Once a profile is chosen, that profile is activated for current use. Any modifications made are saved when pressing Save button.
+Приложение Betaflight (GUI): на вкладке PID Tuning > выберите профиль в выпадающем меню. После выбора профиль активируется для текущего использования. Все изменения сохраняются при нажатии кнопки Save.
 
-OSD: Access CMS (Left Yaw + Pitch up) > Select `Profiles` > Change `PID Prof`.
+OSD: откройте CMS (рыскание влево + тангаж вверх) > выберите `Profiles` > измените `PID Prof`.
 
-Stick combinations: When disarmed use the following stick commands to select a Profile. The status LED on your FC will flicker when changing the Profile.
+Комбинации стиков: в дизарме используйте следующие стик-команды для выбора профиля. Светодиод статуса на FC мигнёт при смене профиля.
 
-| Profile | Throttle | Yaw  | Pitch  | Roll   |
-| ------- | -------- | ---- | ------ | ------ |
-| 0       | Down     | Left | Middle | Left   |
-| 1       | Down     | Left | Up     | Middle |
-| 2       | Down     | Left | Middle | Right  |
+| Профиль | Газ  | Рыскание | Тангаж | Крен   |
+| ------- | ---- | -------- | ------ | ------ |
+| 0       | Вниз | Влево    | Центр  | Влево  |
+| 1       | Вниз | Влево    | Вверх  | Центр  |
+| 2       | Вниз | Влево    | Центр  | Вправо |
 
-CLI: the `profile` command can be used to change the profile:
+CLI: команда `profile` меняет профиль:
 
 ```
 profile <index>
 ```
 
-To save configuration changes:
+Чтобы сохранить изменения конфигурации:
 
 ```
 save
 ```
 
-## Rate Profiles
+## Профили рейтов {#rate-profiles}
 
-A Rate Profile is a set of Rate related settings. These profiles store the settings for Rate Type, RC Rate, Super Rate, Expo for Pitch, Roll, & Yaw. Along with Throttle Expo and TPA settings.
+Профиль рейтов — это набор настроек, связанных с рейтами. Эти профили хранят настройки типа рейтов, RC Rate, Super Rate, Expo для тангажа, крена и рыскания, а также настройки Throttle Expo и TPA.
 
-Pre-BetaFlight 3.2 Profiles and Rate Profiles are coupled together. Each Profile had its own set of 3 Rate Profiles. Allowing up to 9 Rate Profiles all together.
-Betaflight 3.2 broke this link, giving us independent Profiles and Rate Profiles. Selecting Rate Profiles are independent of Profiles now. Allowing only 3 Rate Profiles.
-BetaFlight 3.3 > the number of Rate Profiles increased from 3 to 6 Rate Profiles.
+До BetaFlight 3.2 профили и профили рейтов были связаны. У каждого профиля был свой набор из 3 профилей рейтов. Всего получалось до 9 профилей рейтов.
+Betaflight 3.2 разорвал эту связь, дав нам независимые профили и профили рейтов. Теперь выбор профилей рейтов не зависит от профилей. При этом было только 3 профиля рейтов.
+BetaFlight 3.3 > число профилей рейтов выросло с 3 до 6.
 
-### Changing Rate Profiles
+### Смена профилей рейтов {#changing-rate-profiles}
 
-Rate Profiles can be selected using a GUI, CLI, OSD, or AUX channel. Once selected (just like Profiles), changes to settings can be made and saved to the active Rate Profile. Also, when changing our Rate Profile that profile will remain the active Profile even over power cycles, except when using the AUX channel option. When BetaFlight boots the active profile is selected by the position of the AUX channel.
+Профили рейтов можно выбирать через GUI, CLI, OSD или AUX-канал. После выбора (как и с профилями) изменения настроек можно вносить и сохранять в активный профиль рейтов. Кроме того, при смене профиля рейтов он останется активным даже после перезапуска питания, кроме случая с AUX-каналом. При загрузке BetaFlight активный профиль выбирается по положению AUX-канала.
 
-Betaflight App (GUI): Click PID Tuning Tab > Select a Rate Profile using the drop-down menu. Once selected, any changes you make to your settings and click Save will be store to the selected Rate Profile. The action of selecting a Rate Profile also activates that rate profile for current use.
+Приложение Betaflight (GUI): нажмите вкладку PID Tuning > выберите профиль рейтов в выпадающем меню. После выбора любые изменения настроек и нажатие Save сохранятся в выбранный профиль рейтов. Выбор профиля рейтов также активирует его для текущего использования.
 
-OSD: Access CMS (Left Yaw + Pitch up) > Select `Profiles` > Change `Rate Prof`. Make sure to Save + Exit or Save + Reboot to save settings.
+OSD: откройте CMS (рыскание влево + тангаж вверх) > выберите `Profiles` > измените `Rate Prof`. Не забудьте Save + Exit или Save + Reboot, чтобы сохранить настройки.
 
-Aux Channel (In-flight Adjustments): Adjustments need to be configured first using the Betaflight App. You must have an available AUX channel configured on your radio.  
-Enable Expert Mode in the App > Click Adjustments
-Click the slider for If enable. Select the AUX # channel to use.
-For the Range, Select the whole Range from 900 to 2100. Select Rate Profile Selection from the drop-down menu. Via Channel is the same as the AUX channel used.
+AUX-канал (регулировки в полёте): сначала нужно настроить регулировки в приложении Betaflight. На аппаратуре должен быть свободный AUX-канал.  
+Включите Expert Mode в приложении > нажмите Adjustments
+Нажмите ползунок в строке If enable. Выберите номер AUX-канала.
+В качестве Range выберите весь диапазон от 900 до 2100. В выпадающем меню выберите Rate Profile Selection. Via Channel — тот же AUX-канал.
 
-CLI: the `rateprofile` command can be used to change the profile:
+CLI: команда `rateprofile` меняет профиль:
 
 ```
 rateprofile <index>
 ```
 
-To save configuration changes:
+Чтобы сохранить изменения конфигурации:
 
 ```
 save
 ```
 
-## Backing up Profiles and Rate Profiles
+## Резервное копирование профилей и профилей рейтов {#backing-up-profiles-and-rate-profiles}
 
-Currently creating a backup from the Betaflight App only backs up the active Profile and Rate Profile. So the best way to see and backup all Profiles is to use CLI.
+Сейчас создание резервной копии в приложении Betaflight сохраняет только активный профиль и профиль рейтов. Поэтому лучший способ увидеть и сохранить все профили — использовать CLI.
 
-### Using Diff and Dump to output only Profiles
+### Использование diff и dump для вывода только профилей {#using-diff-and-dump-to-output-only-profiles}
 
-Use these commands to view and back up the complete active profiles (including default settings): `dump profile`, & `dump rates`
-In order to see all Profiles configured add the `all` variable: `dump all`, & `diff all`
-Use these commands to view and back up the changes the active profiles -defaults settings: `diff profile`, & `diff rates`
+Используйте эти команды, чтобы просмотреть и сохранить полные активные профили (включая настройки по умолчанию): `dump profile` и `dump rates`
+Чтобы увидеть все настроенные профили, добавьте переменную `all`: `dump all` и `diff all`
+Используйте эти команды, чтобы просмотреть и сохранить отличия активных профилей от настроек по умолчанию: `diff profile` и `diff rates`
 
-Examples:
+Примеры:
 
 ```
 # diff rates

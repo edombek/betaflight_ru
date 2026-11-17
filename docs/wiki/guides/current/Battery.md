@@ -1,71 +1,71 @@
-# Battery Monitoring
+# Контроль батареи {#battery-monitoring}
 
-Betaflight has a battery monitoring feature. The voltage of the main battery can be measured by the system and used to trigger a low-battery warning [buzzer](Buzzer), on-board status LED flashing and LED strip patterns.
+В Betaflight есть функция контроля батареи. Система может измерять напряжение основной батареи и использовать его для срабатывания предупреждения о низком заряде через [бипер](Buzzer), мигание встроенного светодиода статуса и узоры LED-ленты.
 
-Low battery warnings can:
+Предупреждения о низком заряде могут:
 
-- Help ensure you have time to safely land the aircraft
-- Help maintain the life and safety of your LiPo/LiFe batteries, which should not be discharged below manufacturer recommendations
+- помочь убедиться, что у вас есть время безопасно посадить аппарат
+- помочь сохранить срок службы и безопасность ваших аккумуляторов LiPo/LiFe, которые не следует разряжать ниже рекомендаций производителя
 
-Minimum and maximum cell voltages can be set, and these voltages are used to auto-detect the number of cells in the battery when it is first connected.
+Можно задать минимальное и максимальное напряжение на ячейку; эти напряжения используются для автоопределения числа ячеек в батарее при первом подключении.
 
-Per-cell monitoring is not supported, as we only use one ADC to read the battery voltage.
+Покомпонентный контроль ячеек не поддерживается, так как для измерения напряжения батареи используется только один ADC.
 
-## Supported targets
+## Поддерживаемые target {#supported-targets}
 
-All targets support battery voltage monitoring unless status.
+Все target поддерживают контроль напряжения батареи, если не указано иное.
 
-## Connections
+## Подключения {#connections}
 
-When dealing with batteries **ALWAYS CHECK POLARITY!**
+При работе с батареями **ВСЕГДА ПРОВЕРЯЙТЕ ПОЛЯРНОСТЬ!**
 
-Measure expected voltages **first** and then connect to the flight controller. Powering the flight controller with
-incorrect voltage or reversed polarity will likely fry your flight controller. Ensure your flight controller
-has a voltage divider capable of measuring your particular battery voltage.
+**Сначала** измерьте ожидаемые напряжения, и только затем подключайте к полётному контроллеру. Питание полётного контроллера
+неверным напряжением или с обратной полярностью, скорее всего, сожжёт его. Убедитесь, что у вашего полётного контроллера
+есть делитель напряжения, способный измерять напряжение именно вашей батареи.
 
-### Naze32
+### Naze32 {#naze32}
 
-The Naze32 has an on-board battery divider circuit; just connect your main battery to the VBAT connector.
+У Naze32 есть встроенная схема делителя для батареи; просто подключите основную батарею к разъёму VBAT.
 
-**CAUTION:** When installing the connection from main battery to the VBAT connector, be sure to first disconnect the main battery from the frame/power distribution board. Check the wiring very carefully before connecting battery again. Incorrect connections can immediately and completely destroy the flight controller and connected peripherals (ESC, GPS, Receiver etc.).
+**ВНИМАНИЕ:** при подключении от основной батареи к разъёму VBAT обязательно сначала отключите основную батарею от рамы/платы распределения питания. Очень внимательно проверьте проводку, прежде чем снова подключать батарею. Неправильные подключения могут немедленно и полностью уничтожить полётный контроллер и подключённую периферию (ESC, GPS, приёмник и т. п.).
 
-### CC3D
+### CC3D {#cc3d}
 
-The CC3D has no battery divider. To use voltage monitoring, you must create a divider that gives a 3.3v
-MAXIMUM output when the main battery is fully charged. Connect the divider output to S5_IN/PA0/RC5.
+У CC3D нет делителя для батареи. Чтобы использовать контроль напряжения, нужно сделать делитель, который даёт МАКСИМУМ 3,3 В
+на выходе, когда основная батарея полностью заряжена. Подключите выход делителя к S5_IN/PA0/RC5.
 
-Notes:
+Примечания:
 
-- S5_IN/PA0/RC5 is Pin 7 on the 8 pin connector, second to last pin, on the opposite end from the
-  GND/+5/PPM signal input.
+- S5_IN/PA0/RC5 — это пин 7 на 8-контактном разъёме, предпоследний пин, с противоположного конца от
+  входа сигнала GND/+5/PPM.
 
-- When battery monitoring is enabled on the CC3D, RC5 can no-longer be used for PWM input.
+- Когда на CC3D включён контроль батареи, RC5 больше нельзя использовать для входа ШИМ.
 
-### Sparky
+### Sparky {#sparky}
 
-See the [Sparky board chapter](/docs/wiki/boards/legacy/SPARKY).
+См. [главу о плате Sparky](/docs/wiki/boards/legacy/SPARKY).
 
-## Configuration
+## Настройка {#configuration}
 
-Enable the `VBAT` feature.
+Включите функцию `VBAT`.
 
-Configure min/max cell voltages using the following CLI setting:
+Настройте минимальное и максимальное напряжение ячейки следующими настройками CLI:
 
-`vbat_scale` - Adjust this to match actual measured battery voltage to reported value (which may be displayed via the `status` command)
+`vbat_scale` — подстройте, чтобы соответствовать фактическому измеренному напряжению батареи (его можно посмотреть командой `status`)
 
-`vbat_max_cell_voltage` - Maximum voltage per cell, used for auto-detecting battery voltage in 0.01V units, i.e. 430 = 4.3V
+`vbat_max_cell_voltage` — максимальное напряжение на ячейку, используется для автоопределения напряжения батареи в единицах 0,01 В, то есть 430 = 4,3 В
 
-`vbat_min_cell_voltage` - Minimum voltage per cell; this triggers battery-critical alarms, in 0.01V units, i.e. 330 = 3.3V
+`vbat_min_cell_voltage` — минимальное напряжение на ячейку; вызывает критичные аварийные сигналы батареи, в единицах 0,01 В, то есть 330 = 3,3 В
 
-`vbat_warning_cell_voltage` - Warning voltage per cell; this triggers battery-warning alarms, in 0.01V units, i.e. 340 = 3.4V
+`vbat_warning_cell_voltage` — напряжение предупреждения на ячейку; вызывает предупреждающие аварийные сигналы батареи, в единицах 0,01 В, то есть 340 = 3,4 В
 
-`vbat_hysteresis` - Sets the hysteresis value for low-battery alarms, in 0.01V units, i.e. 10 = 0.10V
+`vbat_hysteresis` — задаёт значение гистерезиса для аварийных сигналов низкого заряда, в единицах 0,01 В, то есть 10 = 0,10 В
 
-`vbat_duration_for_warning` - Period voltage has to sustain before the battery state is set to battery-warning, in 0.1 s, i.e. 60 = 6.0 seconds
+`vbat_duration_for_warning` — время, которое напряжение должно продержаться, прежде чем состояние батареи станет «предупреждение», в 0,1 с, то есть 60 = 6,0 секунд
 
-`vbat_duration_for_critical` - Period voltage has to sustain before the battery state is set to battery-critical, in 0.1 s, i.e. 21 = 2.1 seconds
+`vbat_duration_for_critical` — время, которое напряжение должно продержаться, прежде чем состояние батареи станет «критичное», в 0,1 с, то есть 21 = 2,1 секунды
 
-e.g.
+например:
 
 ```
 set vbat_scale = 110
@@ -77,105 +77,105 @@ set vbat_duration_for_warning = 60
 set vbat_duration_for_critical = 20
 ```
 
-# Current Monitoring
+# Контроль тока {#current-monitoring}
 
-Current monitoring (amperage) is supported by connecting a current meter to the appropriate current meter ADC input (see the documentation for your particular board).
+Контроль тока (ампеража) поддерживается при подключении измерителя тока к соответствующему входу ADC измерителя тока (см. документацию к вашей плате).
 
-When enabled, the following values calculated and used by the telemetry and OLED display subsystems:
+Когда он включён, подсистемы телеметрии и OLED-дисплея рассчитывают и используют следующие значения:
 
-- Amps
-- mAh used
-- Capacity remaining
+- амперы
+- использованные мАч
+- оставшаяся ёмкость
 
-## Configuration
+## Настройка {#configuration-1}
 
-Enable current monitoring using the CLI command:
+Включите контроль тока командой CLI:
 
 ```
 feature CURRENT_METER
 ```
 
-Configure the current meter type using the `amperage_meter_type` settings here:
+Настройте тип измерителя тока настройкой `amperage_meter_type`:
 
-| Value   | Sensor Type         |
-| ------- | ------------------- |
-| NONE    | None                |
-| ADC     | ADC/hardware sensor |
-| VIRTUAL | Virtual sensor      |
+| Значение | Тип датчика           |
+| -------- | --------------------- |
+| NONE     | Нет                   |
+| ADC      | ADC/аппаратный датчик |
+| VIRTUAL  | Виртуальный датчик    |
 
-Configure capacity using the `bat_capacity` setting, in mAh units.
+Настройте ёмкость настройкой `bat_capacity` в единицах мАч.
 
-If you're using an OSD that expects the multiwii current meter output value, then set `multiwii_amperage_meter_output` to `ON` (this multiplies amperage sent to MSP by 10 and truncates negative values)).
+Если вы используете OSD, который ожидает выходное значение измерителя тока multiwii, задайте `multiwii_amperage_meter_output` в `ON` (это умножает ампераж, отправляемый в MSP, на 10 и отсекает отрицательные значения)).
 
-### ADC Sensor
+### Датчик ADC {#adc-sensor}
 
-The current meter needs to be configured so the value read at the Analog to Digital Converter (ADC) input matches actual current draw. Just like you need a voltmeter to correctly calibrate your voltage reading you also need an ammeter to calibrate the current sensor.
-Unlike voltage sensing which is usually quite good from the factory, current sensing varies significantly from board to board and should be calibrated.
+Измеритель тока нужно настроить так, чтобы значение, считанное на входе аналого-цифрового преобразователя (ADC), соответствовало фактическому потреблению тока. Как для правильной калибровки напряжения нужен вольтметр, так для калибровки датчика тока нужен амперметр.
+В отличие от измерения напряжения, которое обычно довольно точное с завода, измерение тока сильно различается от платы к плате и требует калибровки.
 
-It is recommended to set `multiwii_amperage_meter_output` to `OFF` when calibrating ADC current sensor.
+При калибровке датчика тока ADC рекомендуется задать `multiwii_amperage_meter_output` в `OFF`.
 
-To measure the current a linear response device is used that converts the current traveling through it to a voltage to be read by the ADC on your flight controller.
-The maximum voltage that the flight controller can read is 3.3V (3300 mV), this is usually the limiting factor on the maximum measurable current.
-Most sensors use a shunt resistor to measure current however there are a few that use hall effect sensors.
+Для измерения тока используется устройство с линейной характеристикой, которое преобразует протекающий через него ток в напряжение для считывания ADC на полётном контроллере.
+Максимальное напряжение, которое может прочитать полётный контроллер, — 3,3 В (3300 мВ); обычно это ограничивает максимально измеримый ток.
+Большинство датчиков измеряют ток шунтовым резистором, но есть несколько, использующих датчики Холла.
 
-The flight controller uses the following equation to convert the measured ADC voltage to a current.
+Полётный контроллер использует следующее уравнение для преобразования измеренного напряжения ADC в ток.
 
 ```
 Current(Amps) = ADC (mV) / amperage_meter_scale * 10 + amperage_meter_offset / 1000
 ```
 
-Where the calibrations are:
+Где калибровки:
 
-| Setting                 | Description                  |
-| ----------------------- | ---------------------------- |
-| `amperage_meter_scale`  | The scaling factor in mV/10A |
-| `amperage_meter_offset` | The offset in mA             |
+| Настройка               | Описание                      |
+| ----------------------- | ----------------------------- |
+| `amperage_meter_scale`  | Коэффициент масштаба в мВ/10А |
+| `amperage_meter_offset` | Смещение в мА                 |
 
-This is in the mathematical form of y = x/m + b and with a few measurements along this line you can calibrate any combination of sensor and flight controller to a high accuracy.
+Это математическая форма y = x/m + b, и по нескольким измерениям вдоль этой линии можно с высокой точностью откалибровать любую комбинацию датчика и полётного контроллера.
 
-#### Calibrate using an ammeter
+#### Калибровка с помощью амперметра {#calibrate-using-an-ammeter}
 
-**!!Important: Always take off your props before doing any testing!!**
+**!!Важно: всегда снимайте пропеллеры перед любыми тестами!!**
 
-To calibrate your flight controller with a current meter follow these steps.
+Чтобы откалибровать полётный контроллер с измерителем тока, выполните следующие шаги.
 
-1. Use a copy of [this google sheet](https://docs.google.com/spreadsheets/d/1lkL-X_FT9x2oqrwQEctDsEUhgdY19upNGc78M6FfJXY/copy). It will do all the math for you.
-2. Hook your ammeter up in series with your drone and a charged battery. I suggest an XT60 extender with one lead cut. Now your ammeter will be displaying the true current draw of your system.
-3. Connect to your flight controller through the configurator and check your current calibrations. Change them in the google sheet if needed.
-4. Use the motor tab to increase the throttle and change the current draw of the drone to around 1 A on the ammeter (it does not matter if it is not exact).
-5. Switch back to the power and battery tab and record current from the ammeter in the measured current column and the current reported by Betaflight in the flight controller current column (both in amps, to 2 decimal places).
-6. Repeat this measurement (steps 4 and 5) 3 or more times at various currents from 0 to 5 Amps (make sure not to go over your ammeter rated current).
-7. Once this is done make sure the results are linear on the graph and that the regression value is green. You can now update to the new calibration values and enjoy accurate battery usage information.
+1. Используйте копию [этой таблицы Google](https://docs.google.com/spreadsheets/d/1lkL-X_FT9x2oqrwQEctDsEUhgdY19upNGc78M6FfJXY/copy). Она сделает все вычисления за вас.
+2. Подключите амперметр последовательно с дроном и заряженной батареей. Я рекомендую удлинитель XT60 с одним обрезанным проводом. Теперь амперметр будет показывать фактическое потребление тока вашей системой.
+3. Подключитесь к полётному контроллеру через конфигуратор и проверьте текущие калибровки. При необходимости измените их в таблице Google.
+4. На вкладке motor увеличьте газ и доведите потребление тока дрона примерно до 1 А по амперметру (неважно, если не точно).
+5. Вернитесь на вкладку power and battery и запишите ток с амперметра в столбец измеренного тока, а ток, который показывает Betaflight, — в столбец тока полётного контроллера (оба в амперах, до 2 знаков после запятой).
+6. Повторите это измерение (шаги 4 и 5) 3 или более раз при разных токах от 0 до 5 А (не превышайте номинальный ток амперметра).
+7. Когда закончите, убедитесь, что результаты линейны на графике и значение регрессии зелёное. Теперь можно обновить калибровочные значения и наслаждаться точной информацией о расходе батареи.
 
-The same method can be applied to both hall effect sensors and shunt resistors. Shunt resistors will usually have an offset of less than +/- 1000 mA however hall effect sensors offsets will be much higher.
-Note that while your calibration may be correct there is still a maximum current measure that you may exceed at maximum throttle, this will cause the current recorded by the flight controller to ceiling at this value even if the actual current is higher.
-As a result the reported mAh used may be less than is actually used, always keep an eye on the battery voltage as well.
+Тот же метод применим и к датчикам Холла, и к шунтовым резисторам. У шунтовых резисторов обычно смещение менее +/- 1000 мА, однако у датчиков Холла смещение будет гораздо больше.
+Учтите: даже если калибровка верна, есть максимальный измеряемый ток, который можно превысить на полном газу — тогда ток, записываемый полётным контроллером, упрётся в это значение, даже если фактический ток выше.
+В результате сообщённые использованные мАч могут быть меньше фактических; всегда следите и за напряжением батареи.
 
-If you do not want to use google sheets then simply use some other tool that preforms a linear regression on the dataset. Multiply `amperage_meter_scale` used in testing by the slope and subtract the intercept in mA from `amperage_meter_offset` to get the corrected calibration values.
+Если не хотите использовать Google Sheets, просто возьмите другой инструмент, выполняющий линейную регрессию по набору данных. Умножьте `amperage_meter_scale`, использованный при тесте, на наклон и вычтите свободный член в мА из `amperage_meter_offset`, чтобы получить скорректированные калибровочные значения.
 
-### Virtual Sensor
+### Виртуальный датчик {#virtual-sensor}
 
-The virtual sensor uses the throttle position to calculate an estimated current value. This is useful when a real sensor is not available. The following settings adjust the virtual sensor calibration:
+Виртуальный датчик использует положение газа, чтобы рассчитать оценочное значение тока. Это полезно, когда реального датчика нет. Следующие настройки регулируют калибровку виртуального датчика:
 
-| Setting                 | Description                                                               |
-| ----------------------- | ------------------------------------------------------------------------- |
-| `amperage_meter_scale`  | The throttle scaling factor [centiamps, i.e. 1/100th A]                   |
-| `amperage_meter_offset` | The current at zero throttle (while disarmed) [centiamps, i.e. 1/100th A] |
+| Настройка               | Описание                                                        |
+| ----------------------- | --------------------------------------------------------------- |
+| `amperage_meter_scale`  | Коэффициент масштаба газа [сантиамперы, то есть 1/100 А]        |
+| `amperage_meter_offset` | Ток при нулевом газе (в дизарме) [сантиамперы, то есть 1/100 А] |
 
-There are two simple methods to tune these parameters: one uses a battery charger and another depends on actual current measurements.
+Есть два простых способа настроить эти параметры: один использует зарядное устройство, другой опирается на фактические измерения тока.
 
-#### Tuning Using Actual Current Measurements
+#### Настройка по фактическим измерениям тока {#tuning-using-actual-current-measurements}
 
-If you know your craft's current draw (in Amperes) while disarmed (Imin) and at maximum throttle while armed (Imax), calculate the scaling factors as follows:
+Если вы знаете потребление тока вашего аппарата (в амперах) в дизарме (Imin) и на полном газу в армировании (Imax), рассчитайте коэффициенты масштаба так:
 
 ```
 amperage_meter_scale = (Imax - Imin) * 100000 / (Tmax + (Tmax * Tmax / 50))
 amperage_meter_offset = Imin * 100
 ```
 
-Note: Tmax is maximum throttle offset (i.e. for `max_throttle` = 1850, Tmax = 1850 - 1000 = 850)
+Примечание: Tmax — смещение максимального газа (то есть для `max_throttle` = 1850, Tmax = 1850 - 1000 = 850)
 
-For example, assuming a maximum current of 34.2A, a minimum current of 2.8A, and a Tmax `max_throttle` = 1850:
+Например, при максимальном токе 34,2 А, минимальном токе 2,8 А и Tmax `max_throttle` = 1850:
 
 ```
 amperage_meter_scale = (Imax - Imin) * 100000 / (Tmax + (Tmax * Tmax / 50))
@@ -184,9 +184,9 @@ amperage_meter_scale = (Imax - Imin) * 100000 / (Tmax + (Tmax * Tmax / 50))
 amperage_meter_offset = Imin * 100 = 280
 ```
 
-Measuring Imax requires a battery and an ESC that can both deliver and support max current for the duration of the measurement, so it's prone to big inaccuracies. Alternatively, current can be measured at a much lower throttle position and be taken into account in the calculations.
+Измерение Imax требует батареи и ESC, которые оба могут отдать и выдержать максимальный ток в течение измерения, поэтому оно склонно к большим неточностям. Вместо этого ток можно измерить при гораздо меньшем газе и учесть это в расчётах.
 
-Following the previous example, if we measured an Ibench current of 6A at 30% of throttle (1255 in the motors tab because (0.3\*(max_throttle-1000))+1000))
+Продолжая предыдущий пример, если мы измерили стендовый ток Ibench 6 А при 30 % газа (1255 на вкладке motors, потому что (0,3\*(max_throttle-1000))+1000))
 
 ```
 Tbench = Tmax * bench_throttle = 850 * 0.3 = 255
@@ -196,40 +196,40 @@ amperage_meter_scale = (Ibench - Imin) * 100000 / (Tbench + (Tbench * Tbench / 5
 amperage_meter_offset = Imin * 100 = 280
 ```
 
-#### Tuning Using Battery Charger Measurement
+#### Настройка по измерению зарядного устройства {#tuning-using-battery-charger-measurement}
 
-If you cannot measure current draw directly, you can approximate it indirectly using your battery charger.  
-However, note it may be difficult to adjust `amperage_meter_offset` using this method unless you can
-measure the actual current draw with the craft disarmed.
+Если вы не можете измерить потребление тока напрямую, можно приблизительно оценить его косвенно с помощью зарядного устройства.  
+Однако учтите, что этим методом может быть трудно подстроить `amperage_meter_offset`, если вы не можете
+измерить фактическое потребление тока в дизарме.
 
-Note:
+Примечание:
 
-- This method depends on the accuracy of your battery charger; results may vary.
-- If you add or replace equipment that changes the in-flight current draw (e.g. video transmitter,
-  camera, gimbal, motors, prop pitch/sizes, ESCs, etc.), you should recalibrate.
+- Этот метод зависит от точности вашего зарядного устройства; результаты могут различаться.
+- Если вы добавите или замените оборудование, меняющее потребление тока в полёте (например, видеопередатчик,
+  камеру, подвес, моторы, шаг/размер пропеллеров, ESC и т. п.), калибровку нужно повторить.
 
-The general method is:
+Общий метод таков:
 
-1. Fully charge your flight battery
-2. Fly your craft, using >50% of your battery pack capacity (estimated)
-3. Note reported mAh drawn
-4. Fully charge your flight battery again, noting the amount of mAh recharged
-5. Adjust `amperage_meter_scale` to according to the formula given below
-6. Repeat and test
+1. Полностью зарядите полётную батарею
+2. Полетайте, израсходовав >50 % ёмкости аккумулятора (по оценке)
+3. Запишите сообщённые использованные мАч
+4. Снова полностью зарядите полётную батарею, записав количество заряженных мАч
+5. Подстройте `amperage_meter_scale` по формуле ниже
+6. Повторите и проверьте
 
-Given (a) the mAh recharged and (b) the reported mAh drawn, calculate a new `amperage_meter_scale` value as follows:
+Зная (a) заряженные мАч и (b) сообщённые использованные мАч, рассчитайте новое значение `amperage_meter_scale` так:
 
 ```
 amperage_meter_scale = old_amperage_meter_scale * (reported_mAh_drawn / mAh_recharged)
 ```
 
-For example, assuming:
+Например, при:
 
-- An amount recharged of 1500 mAh
-- A reported current drawn of 2000 mAh
-- An existing `amperage_meter_scale` value of 400 (the default)
+- заряженном количестве 1500 мАч
+- сообщённом потреблении 2000 мАч
+- текущем значении `amperage_meter_scale` 400 (по умолчанию)
 
-Then the updated `amperage_meter_scale` is:
+Обновлённое `amperage_meter_scale` будет:
 
 ```
 amperage_meter_scale = old_amperage_meter_scale * (reported_mAh_drawn / mAh_recharged)

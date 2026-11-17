@@ -6,11 +6,11 @@
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 93 / 383 md-файлов (24%), 7 520 / 62 935 строк (12%)
+- **Переведено:** 100 / 383 md-файлов (26%), 9 010 / 62 935 строк (14%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** батч 6 `docs/wiki/guides/current` (файлы 170–211 строк)
+- **Следующий шаг:** батч 7 `docs/wiki/guides/current` (файлы 265–400 строк)
 
 ## Прогресс по фазам
 
@@ -19,7 +19,7 @@
 | 0    | Импорт upstream, сборка, dev-сервер                      |     — |      — | готово   |
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
-| 3    | `wiki/guides/current`                                    |    94 |     52 | в работе |
+| 3    | `wiki/guides/current`                                    |    94 |     59 | в работе |
 | 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |      0 | ожидает  |
 | 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
@@ -42,4 +42,4 @@
 - 2026-11-17 — третий батч `docs/wiki/guides/current` (8 файлов 90–115 строк); verify и build OK.
 - 2026-11-17 — четвёртый батч `docs/wiki/guides/current` (6 файлов 119–133 строк); verify и build OK.
 - 2026-11-17 — `verify.mjs` научился понимать indented-код, HTML-блоки и CRLF в upstream; проверены все 97 переведённых файлов.
-- 2026-11-17 — пятый батч `docs/wiki/guides/current` (6 файлов 140–160 строк); verify и build OK.
+- 2026-11-17 — пятый батч `docs/wiki/guides/current` (6 файлов 140–160 строк); verify и build OK.\n- 2026-11-17 — шестой батч `docs/wiki/guides/current` (7 файлов 170–254 строки); verify и build OK.

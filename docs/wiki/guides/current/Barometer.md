@@ -1,170 +1,170 @@
-# Barometer
+# Барометр {#barometer}
 
-Barometers measure air pressure to determine altitude. They are highly sensitive, responding to a breath of air, and are very temperature sensitive. Typically they incorporate accurate temperature sensors to provide compensation.
+Барометры измеряют атмосферное давление, чтобы определять высоту. Они очень чувствительны — реагируют на дуновение воздуха — и сильно зависят от температуры. Обычно в них есть точные датчики температуры для компенсации.
 
-Betaflight uses Barometer data to help determine the altitude of the craft, relative to the take-off point, assist with altitude control in GPS Rescue.
+Betaflight использует данные барометра, чтобы помогать определять высоту аппарата относительно точки взлёта и поддерживать управление высотой в GPS Rescue.
 
-In most cases, Betaflight should detect the barometer automatically.
+В большинстве случаев Betaflight должен обнаружить барометр автоматически.
 
-Barometers are much more useful for relative altitude changes than for absolute altitude measurement. A modern barometer chip like the Infineon DPS368 can detect very small altitude changes (less than 10cm), with good noise suppression, and update those values at 40Hz.
+Барометры гораздо полезнее для измерения относительных изменений высоты, чем для абсолютной высоты. Современный чип барометра вроде Infineon DPS368 может обнаруживать очень малые изменения высоты (менее 10 см) с хорошим подавлением шума и обновлять эти значения на частоте 40 Гц.
 
-The DPS310 chip is much better than the older BMP280, and the DPS368 is better again. Clones of both the DPS310 and the BMP280 are widely used, and these are less reliable, or have poorer temperature compensation, than the originals.
+Чип DPS310 намного лучше старого BMP280, а DPS368 ещё лучше. Клоны и DPS310, и BMP280 широко используются, и они менее надёжны или имеют худшую температурную компенсацию, чем оригиналы.
 
-Betaflight zeroes the Barometer data soon after powering up, so that Barometer altitudes are relative to the power-up point. On arming, the zero value may be corrected to zero again.
+Betaflight обнуляет данные барометра вскоре после подачи питания, так что высоты по барометру отсчитываются от точки включения. При армировании нулевое значение может быть ещё раз скорректировано до нуля.
 
-Barometers that exposed to turbulent air, eg propwash, will return very noisy altitude values. The usual recommendation is that a baro should have soft foam over it to reduce this problem.
+Барометры, на которые попадает турбулентный воздух, например propwash, будут выдавать очень шумные значения высоты. Обычно рекомендуется закрывать барометр мягким поролоном, чтобы уменьшить эту проблему.
 
-When the motors are activated, and the quad is on the ground, the positive pressure between the props and the ground may be interpreted as a negative altitude by the Barometer. This resolves on take-off.
+Когда моторы включены, а квад стоит на земле, положительное давление между пропеллерами и землёй может восприниматься барометром как отрицательная высота. Это проходит при взлёте.
 
 :::note
 
-Do not paint conformal coating over Barometer chips!
-Doing so can cover over the port by which they measure air pressure, causing incorrect altitude readings that drift a lot with temperature change.
+Не наносите конформное покрытие на чипы барометра!
+Оно может закрыть порт, через который измеряется давление, вызывая неверные показания высоты, сильно уплывающие при изменении температуры.
 
 :::
 
-### Confirming that your Barometer is working properly
+### Проверка правильной работы барометра {#confirming-that-your-barometer-is-working-properly}
 
-First ensure that Barometer is enabled in the Configurator's Configuration page.
+Сначала убедитесь, что барометр включён на странице Configuration конфигуратора.
 
-The Barometer icon at the top should then light up. This means that the firmware included support for Baro, and a suitable driver was included.
+Значок барометра вверху должен загореться. Это значит, что в прошивку включена поддержка Baro и подходящий драйвер.
 
-Most barometers are powered up via USB, but some require LiPo power; if the icon does not light up, take props off and check to see what happens if you connect a battery or equivalent to the LiPo connector.
+Большинство барометров питаются по USB, но некоторым нужно питание от LiPo; если значок не загорается, снимите пропеллеры и проверьте, что произойдёт, если подключить аккумулятор или эквивалент к разъёму LiPo.
 
-If the Barometer lights up, go to the Sensors tab, and choose Barometer at the top. You should then see baro altitude readings. Lifting the quad or flight controller about 1m up and down should show a change in the altitude reading of about 1m also. There will be some noise, and lag, that's normal.
+Если значок барометра горит, перейдите на вкладку Sensors и выберите вверху Barometer. Вы должны увидеть показания высоты по барометру. Подъём квада или полётного контроллера примерно на 1 м вверх и вниз должен показать изменение показания высоты тоже примерно на 1 м. Будет немного шума и запаздывания, это нормально.
 
-### Advanced checking
+### Расширенная проверка {#advanced-checking}
 
-The debug mode `Baro` returns:
+Режим отладки `Baro` возвращает:
 
-| Debug | Data                                       |
-| ----- | ------------------------------------------ |
-| 0     | State (during initialization)              |
-| 1     | pressure in hPa absolute                   |
-| 2     | temperature reported by baro, deg C \* 100 |
-| 3     | altitude estimate from Baro alone in cm    |
+| Отладка | Данные                                   |
+| ------- | ---------------------------------------- |
+| 0       | Состояние (во время инициализации)       |
+| 1       | абсолютное давление в hPa                |
+| 2       | температура от барометра, град. C \* 100 |
+| 3       | оценка высоты только по барометру, в см  |
 
-These values can be logged, or displayed in the graphs in Configurator's Sensors Tab. Check that the temperature reads accurately; a value of 2145 means 21.45 deg C. If it is very wrong, the chip is probably a clone of the DPS310, and temperature compensation may be poor.
+Эти значения можно записывать в лог или отображать на графиках вкладки Sensors конфигуратора. Проверьте, что температура считывается точно; значение 2145 означает 21,45 град. C. Если оно сильно неверно, вероятно, чип — клон DPS310, и температурная компенсация может быть плохой.
 
-### Barometer vs GPS for Altitude estimation
+### Барометр против GPS для оценки высоты {#barometer-vs-gps-for-altitude-estimation}
 
-Both the barometer and the GPS module report altitude data.
+И барометр, и GPS-модуль сообщают данные о высоте.
 
-Barometers respond more quickly than GPS modules, but can be noisier. On the other hand, unless a GPS has a good hDOP indicator, the GPS altitude estimate can vary by several meters over a flight. Modern barometer chips, eg the DPS368, are typically faster and more accurate than most GPS modules.
+Барометры реагируют быстрее GPS-модулей, но могут быть шумнее. С другой стороны, если у GPS нет хорошего показателя hDOP, оценка высоты по GPS может меняться за полёт на несколько метров. Современные чипы барометров, например DPS368, обычно быстрее и точнее большинства GPS-модулей.
 
-The `altitude_source` `DEFAULT` method 'mixes' the two sources together, or, if there is only one source, uses whatever is available. The user can alternatively force `BARO_ONLY` or `GPS_ONLY`. With these the user can decide which provides better altitude control in a GPS Rescue.
+Метод `altitude_source` `DEFAULT` «смешивает» два источника или, если источник только один, использует то, что доступно. Пользователь может вместо этого принудительно выбрать `BARO_ONLY` или `GPS_ONLY`. Так он сам решает, какой источник лучше управляет высотой в GPS Rescue.
 
 :::tip
 
-If a GPS Rescue is initiated with a return altitude of say 10m over a flat field, and the return flight observed Line of Sight, the stability of the altitude control, and the smoothness of the descent, are easily visualized. Test with Baro only vs GPS only. If both seem OK, alone, test the `DEFAULT` method. Usually `DEFAULT` delivers the best result.
+Если запустить GPS Rescue с высотой возврата, скажем, 10 м над ровным полем и вести наблюдение за обратным полётом по прямой видимости, легко оценить стабильность управления высотой и плавность снижения. Проверьте только с Baro и только с GPS. Если оба варианта по отдельности выглядят нормально, проверьте метод `DEFAULT`. Обычно `DEFAULT` даёт лучший результат.
 
 :::
 
-When `altitude_source = DEFAULT`, the user can adjust the relative influence of Baro vs GPS on the final altitude reading.
+Когда `altitude_source = DEFAULT`, пользователь может подстроить относительное влияние Baro и GPS на итоговое показание высоты.
 
-When a GPS module is available, Betaflight gets the Horizontal Dilution of Precision (hDOP) value from the GPS. This estimates the precision of the GPS altitude estimate. We use hDOP to assign an internal `gpsTrust` value. The default value is 0.3, meaning that if Baro is available, GPS accounts for only 30% of the altitude, reading, but when the dDOP value indicates accurate GPS readings, the `gpsTrust` value can reach a maximum of 0.9.
+Когда доступен GPS-модуль, Betaflight получает от GPS значение Horizontal Dilution of Precision (hDOP). Оно оценивает точность определения высоты по GPS. По hDOP мы назначаем внутреннее значение `gpsTrust`. Значение по умолчанию 0,3: это значит, что при наличии Baro на GPS приходится только 30 % показания высоты, но когда значение dDOP говорит о точных показаниях GPS, `gpsTrust` может достигать максимума 0,9.
 
-The `altitude_prefer_baro` CLI setting further modifies the `gpsTrust` value when there is a large difference between the two readings. When `altitude_prefer_baro = 100`, the default, our trust in the GPS is unaffected if the difference between the two sensors is less than 1m, reduced by half if the difference is 2m, and reduced to 1/5th of normal when the difference is 5m. When set to 50, we need a difference of 4m before our trust in the GPS is reduced by half. When set to zero, our GPS trust estimate is not affected by the difference between the readings.
+Настройка CLI `altitude_prefer_baro` дополнительно меняет значение `gpsTrust`, когда между двумя показаниями большая разница. При `altitude_prefer_baro = 100` (по умолчанию) наше доверие к GPS не меняется, если разница между датчиками меньше 1 м, уменьшается вдвое при разнице 2 м и падает до 1/5 обычного при разнице 5 м. При значении 50 нужна разница 4 м, чтобы доверие к GPS уменьшилось вдвое. При значении ноль наша оценка доверия к GPS не зависит от разницы между показаниями.
 
-Hence, if e have both GPS and Baro, and if `altitude_source` is set to `DEFAULT`, the relative balance between Baro and GPS depends on the GPS's hDOP estimate of the accuracy of its altitude measurement, the magnitude of the difference between the two readings, and the user's `altitude_prefer_baro` setting. When `altitude_prefer_baro` is set to the default of 100, Baro readings will predominate, unless the error is low and the GPS hDOP suggests that GPS is accurate. At lower values of `altitude_prefer_baro`, GPS will have a greater relative influence.
+Таким образом, если у нас есть и GPS, и Baro, и `altitude_source` задан как `DEFAULT`, относительный баланс между Baro и GPS зависит от оценки точности измерения высоты по hDOP GPS, величины разницы между двумя показаниями и настройки пользователя `altitude_prefer_baro`. Когда `altitude_prefer_baro` равен значению по умолчанию 100, будут преобладать показания Baro, если только ошибка не мала, а hDOP GPS не говорит о точности GPS. При меньших значениях `altitude_prefer_baro` относительное влияние GPS будет больше.
 
-Basically, if you've got a good Baro, especially a real Infineon DPS310 or DPS368, and probably a BMP280, you should probably accept the default `altitude_prefer_baro` value of 100, and use the `DEFAULT` mixing method.
+В общем, если у вас хороший Baro, особенно настоящий Infineon DPS310 или DPS368, и, вероятно, BMP280, вам, скорее всего, стоит принять значение `altitude_prefer_baro` по умолчанию 100 и использовать метод смешивания `DEFAULT`.
 
 :::tip
 
-Use the Altitude debug for a detailed evaluation of GPS vs Baro readings
+Используйте отладку Altitude для подробной оценки показаний GPS и Baro
 
-| Debug | Data                              |
-| ----- | --------------------------------- |
-| 0     | gpsTrust value                    |
-| 1     | baroAltitude, cm                  |
-| 2     | gpsAltitude, cm, zeroed on arming |
-| 3     | Vario                             |
+| Отладка | Данные                                      |
+| ------- | ------------------------------------------- |
+| 0       | значение gpsTrust                           |
+| 1       | baroAltitude, см                            |
+| 2       | gpsAltitude, см, обнуляется при армировании |
+| 3       | Vario                                       |
 
 :::
 
-### Barometer Firmware Support
+### Поддержка барометров в прошивке {#barometer-firmware-support}
 
-In Betaflight 4.5 and higher, the Config file for the board automatically includes the base `BARO` code, and the drivers for whatever Baro chips the manufacturer uses on that board, the type of interface, pins used for the interface, etc.
+В Betaflight 4.5 и новее файл config платы автоматически включает базовый код `BARO` и драйверы для тех чипов Baro, которые производитель использует на этой плате, тип интерфейса, пины интерфейса и т. п.
 
-That's why, in most cases, the Baro should work 'out of the box'.
+Поэтому в большинстве случаев Baro должен работать «из коробки».
 
-If the board's config file has no Baro support, and you want to connect an external Barometer, in Betaflight 4.5 you must manually include the `BARO` code and the needed driver support into your firmware build.
+Если в файле config платы нет поддержки Baro, а вы хотите подключить внешний барометр, в Betaflight 4.5 нужно вручную включить код `BARO` и нужную поддержку драйвера в сборку прошивки.
 
-This is achieved, for say a DPS310 baro, by entering `BARO BARO_DPS310` in the `Custom Defines` part of Configurator's Firmware Flasher tab. The word `BARO` enables the base Barometer code, and the text `BARO_DPS310` includes the `DPS_310` driver code. For a BMP280, the string to use would be `BARO BARO_BMP280`.
+Это делается, скажем, для барометра DPS310 вводом `BARO BARO_DPS310` в части `Custom Defines` вкладки Firmware Flasher конфигуратора. Слово `BARO` включает базовый код барометра, а текст `BARO_DPS310` включает код драйвера `DPS_310`. Для BMP280 нужна строка `BARO BARO_BMP280`.
 
-In 4.4 and earlier, all Baro code and all drivers were included in all firmware builds.
+В 4.4 и раньше весь код Baro и все драйверы включались во все сборки прошивки.
 
-### Barometer Bus Connections
+### Подключение барометра по шине {#barometer-bus-connections}
 
-Barometers are nearly always connected with an i2c interface, though some use SPI. The board's config file should define the interface/bus details for Baro, and the pins used for the interface.
+Барометры почти всегда подключаются по интерфейсу i2c, хотя некоторые используют SPI. Файл config платы должен задавать детали интерфейса/шины для Baro и используемые пины интерфейса.
 
-A flight controller may have one or two i2c buses, or 'devices'. The config file sets the `baro_i2c_device` setting for Baro automatically.
+На полётном контроллере может быть одна или две шины i2c, или «устройства». Файл config автоматически задаёт настройку `baro_i2c_device` для Baro.
 
-Boards that have no defined `baro_i2c_device` will have that value set to 0. When an external Baro is manually connected on an i2c interface, the user must configure the `baro_i2c_device` setting, manually, to either bus 1 or 2, depending which bus the Baro is connected to.
+На платах без заданного `baro_i2c_device` это значение будет 0. Когда внешний Baro подключают вручную к интерфейсу i2c, пользователь должен вручную задать настройку `baro_i2c_device` равной 1 или 2 — в зависимости от того, к какой шине подключён Baro.
 
-### Barometer Hardware Support
+### Аппаратная поддержка барометров {#barometer-hardware-support}
 
-As mentioned above, in Betaflight 4.5 or higher, the drivers for the barometer chips used on the board are defined in the config file. Drivers for additional or different barometer chips must be manually added using the `Custom Defines` part of Configurator's Firmware Flasher tab, as above.
+Как сказано выше, в Betaflight 4.5 или новее драйверы для используемых на плате чипов барометров задаются в файле config. Драйверы для дополнительных или других чипов барометров нужно добавлять вручную через часть `Custom Defines` вкладки Firmware Flasher конфигуратора, как описано выше.
 
-Each barometer chip has a default i2c 'address'. Some Barometers can support alternate addresses, which sometimes confuses automatic detection.
+У каждого чипа барометра есть «адрес» i2c по умолчанию. Некоторые барометры поддерживают альтернативные адреса, что иногда путает автоматическое обнаружение.
 
-By default, Betaflight's `baro_i2c_address` setting is 0, and Betaflight will search for supported barometers by their default address, and connect to whatever baro is found. Note that in 4.5 and above, only the baro drivers that were built into the firmware will be supported.
+По умолчанию настройка Betaflight `baro_i2c_address` равна 0, и Betaflight ищет поддерживаемые барометры по их адресу по умолчанию, подключаясь к найденному барометру. Учтите, что в 4.5 и новее поддерживаются только те драйверы baro, которые были собраны в прошивку.
 
-| Barometer | default i2c address | notes                                                                 |
-| --------- | ------------------- | --------------------------------------------------------------------- |
-| BMP085    | 119                 | same address as BMP180                                                |
-| MS5611    | 119                 | uncommon                                                              |
-| BMP280    | 118                 | alternate is 119, which is the default address of the BMP180          |
-| QMP6988   | 112                 | uncommon                                                              |
-| DPS310    | 118                 | alternate is 119 (which is suggested as default in the spec sheet)    |
-| SPL06     | 118                 | clone of BMP280, alternate is 119 so that it can appear like a BMP180 |
-| BMP388    | 118                 | same address as BMP280 and SPL06                                      |
-| 2SMPB_02B | 112                 | uncommon                                                              |
-| LPS22DF   | 93                  | uncommon                                                              |
+| Барометр  | адрес i2c по умолчанию | примечания                                                    |
+| --------- | ---------------------- | ------------------------------------------------------------- |
+| BMP085    | 119                    | тот же адрес, что у BMP180                                    |
+| MS5611    | 119                    | редкий                                                        |
+| BMP280    | 118                    | альтернативный — 119, адрес BMP180 по умолчанию               |
+| QMP6988   | 112                    | редкий                                                        |
+| DPS310    | 118                    | альтернативный — 119 (указан как рекомендуемый в даташите)    |
+| SPL06     | 118                    | клон BMP280, альтернативный — 119, чтобы выглядеть как BMP180 |
+| BMP388    | 118                    | тот же адрес, что у BMP280 и SPL06                            |
+| 2SMPB_02B | 112                    | редкий                                                        |
+| LPS22DF   | 93                     | редкий                                                        |
 
-If the `baro_i2c_address` is set to custom value, Betaflight will only search for barometers which respond on the specified i2c address.
+Если `baro_i2c_address` задан нестандартным значением, Betaflight будет искать только барометры, отвечающие по указанному адресу i2c.
 
-The `baro_hardware` CLI command defaults to `AUTO`, meaning that Betaflight will attempt to automatically identify the correct Baro chip. Although many share the same i2c address, there should only be one baro present on any one i2c address at a time.
+Команда CLI `baro_hardware` по умолчанию равна `AUTO`, то есть Betaflight пытается автоматически определить правильный чип Baro. Хотя многие используют один и тот же адрес i2c, на одном адресе i2c одновременно должен быть только один барометр.
 
-In some cases, it can be necessary to force Betaflight to _only_ use the driver code for a specific chip, e.g. when you know for sure that a particular chip is being used. For example `set baro_hardware = DPS310` will force Betaflight to use the driver for the DPS310 (obviously that driver must be included in the firmware in 4.5).
+В некоторых случаях бывает нужно заставить Betaflight использовать _только_ код драйвера конкретного чипа, например когда вы точно знаете, какой чип используется. Так, `set baro_hardware = DPS310` заставит Betaflight использовать драйвер DPS310 (очевидно, в 4.5 этот драйвер должен быть включён в прошивку).
 
-Betaflight's Github lists [all supported barometers](https://github.com/betaflight/betaflight/tree/master/src/main/drivers/barometer) and their driver code, which includes the i2c address we search on, etc.
+В Github Betaflight перечислены [все поддерживаемые барометры](https://github.com/betaflight/betaflight/tree/master/src/main/drivers/barometer) и их код драйверов, включая адрес i2c, по которому выполняется поиск, и т. п.
 
-Note that nearly all barometer chips have the same i2c address. If it's not 118, the most common alternative option is (rarely) 119.
+Учтите, что почти у всех чипов барометров одинаковый адрес i2c. Если это не 118, самый распространённый альтернативный вариант — (редко) 119.
 
-### Barometer Not Identified
+### Барометр не определяется {#barometer-not-identified}
 
-If, with the default `baro_i2c_address = 0` setting, or automatic barometer detection, a supported Baro is not identified, the possible problems and solutions include:
+Если при настройке по умолчанию `baro_i2c_address = 0` или при автоматическом обнаружении поддерживаемый Baro не определяется, возможные проблемы и решения таковы:
 
-| Problem                                                                                              | Solution                                                                                          |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Baro was not enabled in Configuration tab                                                            | Check that the switch is 'on' for Baro                                                            |
-| baro chip is only powered from LiPo                                                                  | test with power on the LiPo input                                                                 |
-| The `baro_i2c_device` or bus value is incorrect                                                      | it should be 1 or 2, and must match the physical bus/pins to which the barometer chip is soldered |
-| Driver code for that barometer was not included in the firmware                                      | extra drivers can be added using the `Custom Defines` part of Configurator's Firmware Flasher tab |
-| the barometer chip address has been customised                                                       | try manually configuring the `baro_i2c_address` from the list above                               |
-| multiple barometer chip hardware drivers exist on the same i2c address and the wrong one is detected | if you know for sure which barometer is on your board, set `baro_hardware` to that barometer      |
-| the barometer chip is broken, or wired up incorrectly                                                | check the wiring / replace the chip                                                               |
+| Проблема                                                                             | Решение                                                                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| Baro не был включён на вкладке Configuration                                         | Проверьте, что переключатель Baro в положении «вкл»                                            |
+| чип baro питается только от LiPo                                                     | проверьте с питанием на входе LiPo                                                             |
+| значение `baro_i2c_device` или шины неверно                                          | оно должно быть 1 или 2 и совпадать с физической шиной/пинами, к которым припаян чип барометра |
+| код драйвера для этого барометра не включён в прошивку                               | дополнительные драйверы можно добавить через часть `Custom Defines` вкладки Firmware Flasher   |
+| адрес чипа барометра изменён                                                         | попробуйте вручную задать `baro_i2c_address` из таблицы выше                                   |
+| на одном адресе i2c есть драйверы нескольких чипов барометров, и определяется не тот | если вы точно знаете, какой барометр на плате, задайте `baro_hardware` нужным барометром       |
+| чип барометра сломан или подключён неверно                                           | проверьте подключение / замените чип                                                           |
 
-### CLI Command Summary
+### Сводка команд CLI {#cli-command-summary}
 
-- Barometer related CLI variables
+- Переменные CLI, связанные с барометром
 
-| Variable           | Range                                                                                              | Description                                                                                                                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `baro_bustype`     | `NONE`, `I2C`, `SPI`                                                                               | Specifies a type of bus a selected barometer device is connected.                                                                                                                       |
-| `baro_i2c_device`  | `0` ~ Max I2C bus ordinate for MCU type (1 origin, same as `x` in `I2Cx` expression in `target.h`) | Specifies a bus ordinate of the I2C bus the device is connected when `baro_bustype` is `I2C`. `0` means "none".                                                                         |
-| `baro_i2c_address` | `0` ~ `119` (0x77)                                                                                 | Specifies an I2C address of the device in 7-bit representation. `0` is a special value to specify "_driver default address_". Values `1`~`7` are invalid and behavior is unpredictable. |
-| `baro_spi_device`  | `0` ~ Max SPI bus ordinate for MCU type (1 origin, same as `x` in `SPIx` expression in `target.h`) | Specifies a bus ordinate of the SPI bus the device is connected when `baro_bustype` is `SPI`. `0` means "none".                                                                         |
-| `baro_hardware`    | `NONE`, `AUTO`, `BMP280`, `MS5611`, `BMP085`                                                       | `NONE` = Barometer support disabled. `AUTO` = Firmware will determine device to use under pre-defined rule. `BMP280`, `MS5611` and `BMP085` = Explicitly specifies device to use.       |
+| Переменная         | Диапазон                                                                               | Описание                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baro_bustype`     | `NONE`, `I2C`, `SPI`                                                                   | Задаёт тип шины, к которой подключён выбранный барометр.                                                                                                                        |
+| `baro_i2c_device`  | `0` ~ макс. номер шины I2C для типа MCU (с 1, как `x` в выражении `I2Cx` в `target.h`) | Задаёт номер шины I2C, к которой подключено устройство, когда `baro_bustype` равен `I2C`. `0` означает «нет».                                                                   |
+| `baro_i2c_address` | `0` ~ `119` (0x77)                                                                     | Задаёт адрес устройства I2C в 7-битном представлении. `0` — специальное значение «_адрес драйвера по умолчанию_». Значения `1`~`7` недопустимы, поведение непредсказуемо.       |
+| `baro_spi_device`  | `0` ~ макс. номер шины SPI для типа MCU (с 1, как `x` в выражении `SPIx` в `target.h`) | Задаёт номер шины SPI, к которой подключено устройство, когда `baro_bustype` равен `SPI`. `0` означает «нет».                                                                   |
+| `baro_hardware`    | `NONE`, `AUTO`, `BMP280`, `MS5611`, `BMP085`                                           | `NONE` = поддержка барометра отключена. `AUTO` = прошивка сама определяет устройство по заданному правилу. `BMP280`, `MS5611` и `BMP085` = явно задают используемое устройство. |
 
-- If the device is SPI connected, CS (Chip Select) pin can be specified with the `resource` CLI command
+- Если устройство подключено по SPI, пин CS (Chip Select) можно задать командой CLI `resource`
 
-| Resource name | Description                                                                  |
-| ------------- | ---------------------------------------------------------------------------- |
-| `BARO_CS`     | Specifies CS (Chip Select) pin to enable the SPI connected barometer device. |
+| Имя ресурса | Описание                                                                  |
+| ----------- | ------------------------------------------------------------------------- |
+| `BARO_CS`   | Задаёт пин CS (Chip Select) для включения подключённого по SPI барометра. |
 
-### Previous Documentation
+### Прежняя документация {#previous-documentation}
 
-See [/docs/wiki/guides/archive/barometer-configuration](/docs/wiki/guides/archive/Barometer-Configuration) for older documentation about the initial Baro code developments, which took place around 3.2.
+О старой документации по первым разработкам кода Baro, которые велись примерно в 3.2, см. [/docs/wiki/guides/archive/barometer-configuration](/docs/wiki/guides/archive/Barometer-Configuration).
