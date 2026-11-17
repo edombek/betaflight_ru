@@ -1,126 +1,126 @@
-# Modes
+# Режимы {#modes}
 
-There are various modes that can be toggled on or off. Modes can be enabled/disabled by stick positions, auxiliary receiver channels and other events such as failsafe detection.
+Есть разные режимы, которые можно включать и выключать. Режимы включаются и отключаются положениями стиков, вспомогательными каналами приёмника и другими событиями, например обнаружением failsafe.
 
-| ID  | Short Name               | Function                                                                             |
-| --- | ------------------------ | ------------------------------------------------------------------------------------ |
-| 0   | ARM                      | Enables motors and flight stabilisation                                              |
-| 1   | ANGLE                    | Legacy auto-level flight mode                                                        |
-| 2   | HORIZON                  | Auto-level flight mode                                                               |
-| 3   | ALTHOLD                  | Altitude hold mode (requires accelerometer)                                          |
-| 4   | ANTI GRAVITY             | Prevents dips and rolls on fast throttle changes                                     |
-| 5   | MAG                      | Heading lock                                                                         |
-| 6   | HEADFREE                 | Head Free - When enabled yaw has no effect on pitch/roll inputs                      |
-| 7   | HEADADJ                  | Heading Adjust - Sets a new yaw origin for HEADFREE mode                             |
-| 8   | CAMSTAB                  | Camera Stabilisation                                                                 |
-| 11  | POS HOLD                 | Position hold mode (requires accelerometer and GPS)                                  |
-| 12  | PASSTHRU                 | Pass roll, yaw, and pitch directly from rx to servos in airplane mix                 |
-| 13  | BEEPER ON                | Enable beeping - useful for locating a crashed aircraft                              |
-| 15  | LEDLOW                   | Switch off LED_STRIP output                                                          |
-| 17  | CALIB                    | Start in-flight calibration                                                          |
-| 19  | OSD                      | Enable/Disable On-Screen-Display (OSD)                                               |
-| 20  | TELEMETRY                | Enable telemetry via switch                                                          |
-| 23  | SERVO1                   | Servo 1                                                                              |
-| 24  | SERVO2                   | Servo 2                                                                              |
-| 25  | SERVO3                   | Servo 3                                                                              |
-| 26  | BLACKBOX                 | Enable BlackBox logging                                                              |
-| 27  | FAILSAFE                 | Enter failsafe stage 2 manually                                                      |
-| 28  | AIRMODE                  | Alternative mixer and additional PID logic for more stable copter                    |
-| 29  | 3D MODE                  | Enable 3D mode                                                                       |
-| 30  | FPV ANGLE MIX            | Apply yaw rotation relative to a FPV camera mounted at a preset angle                |
-| 31  | BLACKBOX ERASE           | Erase the contents of the onboard flash log chip (takes > 30 s)                      |
-| 32  | CAMERA CONTROL 1         | Control function 1 of the onboard camera (if supported)                              |
-| 33  | CAMERA CONTROL 2         | Control function 2 of the onboard camera (if supported)                              |
-| 34  | CAMERA CONTROL 3         | Control function 3 of the onboard camera (if supported)                              |
-| 35  | FLIP OVER AFTER CRASH    | Reverse the motors to flip over an upside down craft after a crash (DShot required)  |
-| 36  | PREARM                   | When arming, wait for this switch to be activated before actually arming             |
-| 37  | BEEP GPS SATELLITE COUNT | Use a number of beeps to indicate the number of GPS satellites found                 |
-| 39  | VTX PIT MODE             | Switch the VTX into pit mode (low output power, if supported)                        |
-| 40  | USER1                    | User defined switch 1. Intended to be used to control an arbitrary output with PINIO |
-| 41  | USER2                    | User defined switch 2. Intended to be used to control an arbitrary output with PINIO |
-| 42  | USER3                    | User defined switch 3. Intended to be used to control an arbitrary output with PINIO |
-| 43  | USER4                    | User defined switch 4. Intended to be used to control an arbitrary output with PINIO |
-| 44  | PID AUDIO                | Enable output of PID controller state as audio                                       |
-| 45  | PARALYZE                 | Permanently disable a crashed craft until it is power cycled                         |
-| 46  | GPS RESCUE               | Enable 'GPS Rescue' to return the craft to the location where it was last armed      |
-| 47  | ACRO TRAINER             | Enable 'acro trainer' angle limiting in acro mode                                    |
-| 48  | DISABLE VTX CONTROL      | Disable the control of VTX settings through the OSD                                  |
-| 49  | LAUNCH CONTROL           | Race start assistance system                                                         |
-| 50  | MSP OVERRIDE             | Enable MSP Override mode                                                             |
-| 51  | STICK COMMANDS DISABLE   | Disable/enable stick command                                                         |
-| 52  | BEEPER MUTE              | Disable/enable beeper including warning, status and BEEPER mode                      |
-| 53  | READY                    | Show 'READY' in the OSD using a switch                                               |
-| 54  | LAP TIMER RESET          | Reset lap timer                                                                      |
-| 55  | CHIRP                    | Enable chirp mode                                                                    |
-| 56  | AUTOPILOT                | Enable autopilot mode (requires GPS)                                                 |
+| ID  | Короткое имя             | Функция                                                                                |
+| --- | ------------------------ | -------------------------------------------------------------------------------------- |
+| 0   | ARM                      | Включает моторы и стабилизацию полёта                                                  |
+| 1   | ANGLE                    | Устаревший режим полёта с самовыравниванием                                            |
+| 2   | HORIZON                  | Режим полёта с самовыравниванием                                                       |
+| 3   | ALTHOLD                  | Режим удержания высоты (нужен акселерометр)                                            |
+| 4   | ANTI GRAVITY             | Предотвращает просадки и крены при резких изменениях газа                              |
+| 5   | MAG                      | Удержание курса                                                                        |
+| 6   | HEADFREE                 | Head Free — при включении рыскание не влияет на ввод по тангажу/крену                  |
+| 7   | HEADADJ                  | Heading Adjust — задаёт новое начало отсчёта рыскания для режима HEADFREE              |
+| 8   | CAMSTAB                  | Стабилизация камеры                                                                    |
+| 11  | POS HOLD                 | Режим удержания позиции (нужны акселерометр и GPS)                                     |
+| 12  | PASSTHRU                 | Передаёт крен, рыскание и тангаж напрямую с Rx на сервоприводы в микшере самолёта      |
+| 13  | BEEPER ON                | Включает писк — полезно для поиска упавшего аппарата                                   |
+| 15  | LEDLOW                   | Выключает выход LED_STRIP                                                              |
+| 17  | CALIB                    | Запускает калибровку в полёте                                                          |
+| 19  | OSD                      | Включает/выключает On-Screen-Display (OSD)                                             |
+| 20  | TELEMETRY                | Включает телеметрию тумблером                                                          |
+| 23  | SERVO1                   | Сервопривод 1                                                                          |
+| 24  | SERVO2                   | Сервопривод 2                                                                          |
+| 25  | SERVO3                   | Сервопривод 3                                                                          |
+| 26  | BLACKBOX                 | Включает логирование чёрного ящика                                                     |
+| 27  | FAILSAFE                 | Вручную включает вторую стадию failsafe                                                |
+| 28  | AIRMODE                  | Альтернативный миксер и дополнительная логика ПИД для более стабильного коптера        |
+| 29  | 3D MODE                  | Включает режим 3D                                                                      |
+| 30  | FPV ANGLE MIX            | Добавляет поворот по рысканию относительно FPV-камеры, закреплённой под заданным углом |
+| 31  | BLACKBOX ERASE           | Стирает содержимое встроенной микросхемы флеш-логов (занимает > 30 с)                  |
+| 32  | CAMERA CONTROL 1         | Функция управления 1 встроенной камеры (если поддерживается)                           |
+| 33  | CAMERA CONTROL 2         | Функция управления 2 встроенной камеры (если поддерживается)                           |
+| 34  | CAMERA CONTROL 3         | Функция управления 3 встроенной камеры (если поддерживается)                           |
+| 35  | FLIP OVER AFTER CRASH    | Реверсирует моторы, чтобы перевернуть аппарат после падения (требуется DShot)          |
+| 36  | PREARM                   | При армировании нужно дождаться активации этого тумблера, прежде чем армироваться      |
+| 37  | BEEP GPS SATELLITE COUNT | Числом писков сообщает количество найденных спутников GPS                              |
+| 39  | VTX PIT MODE             | Переводит VTX в pit mode (низкая выходная мощность, если поддерживается)               |
+| 40  | USER1                    | Пользовательский тумблер 1. Для управления произвольным выходом через PINIO            |
+| 41  | USER2                    | Пользовательский тумблер 2. Для управления произвольным выходом через PINIO            |
+| 42  | USER3                    | Пользовательский тумблер 3. Для управления произвольным выходом через PINIO            |
+| 43  | USER4                    | Пользовательский тумблер 4. Для управления произвольным выходом через PINIO            |
+| 44  | PID AUDIO                | Включает вывод состояния ПИД-регулятора в виде звука                                   |
+| 45  | PARALYZE                 | Навсегда блокирует упавший аппарат до перезапуска питания                              |
+| 46  | GPS RESCUE               | Включает «GPS Rescue»: возврат аппарата в место последнего армирования                 |
+| 47  | ACRO TRAINER             | Включает ограничение угла «acro trainer» в режиме acro                                 |
+| 48  | DISABLE VTX CONTROL      | Отключает управление настройками VTX через OSD                                         |
+| 49  | LAUNCH CONTROL           | Система помощи на старте гонки                                                         |
+| 50  | MSP OVERRIDE             | Включает режим MSP Override                                                            |
+| 51  | STICK COMMANDS DISABLE   | Отключает/включает стик-команды                                                        |
+| 52  | BEEPER MUTE              | Отключает/включает зуммер, включая предупреждения, статус и режим BEEPER               |
+| 53  | READY                    | Показывает «READY» в OSD по тумблеру                                                   |
+| 54  | LAP TIMER RESET          | Сбрасывает таймер кругов                                                               |
+| 55  | CHIRP                    | Включает режим chirp                                                                   |
+| 56  | AUTOPILOT                | Включает режим автопилота (требуется GPS)                                              |
 
-## Auto-leveled flight
+## Полёт с самовыравниванием {#auto-leveled-flight}
 
-The default flight mode does not stabilize the multicopter around the roll and the pitch axes. That is, the multicopter does not level on its own if you center the pitch and roll sticks on the radio. Rather, they work just like the yaw axis: the rate of rotation of each axis is controlled directly by the related stick on the radio, and by leaving them centered the flight controller will just try to keep the multicopter in whatever orientation it's in. This default mode is called "Rate" mode, also sometime called "Acro" (from "acrobatic") or "Manual" mode, and is active whenever no auto-leveled mode is enabled.
+Режим полёта по умолчанию не стабилизирует мультикоптер по осям крена и тангажа. То есть мультикоптер не выравнивается сам, если поставить стики тангажа и крена в центр на аппаратуре. Вместо этого они работают так же, как ось рыскания: скорость вращения каждой оси напрямую управляется соответствующим стиком, а если оставить их в центре, полётный контроллер просто постарается удерживать мультикоптер в том положении, в котором он находится. Этот режим по умолчанию называется «Rate», иногда также «Acro» (от «acrobatic») или «Manual», и он активен всякий раз, когда не включён ни один режим с самовыравниванием.
 
-If your flight controller is equipped with a 3 axis accelerometer (very likely), then you can enable one of the two available auto leveled flight modes.
+Если ваш полётный контроллер оснащён трёхосевым акселерометром (что очень вероятно), можно включить один из двух доступных режимов полёта с самовыравниванием.
 
-## Mode details
+## Подробности о режимах {#mode-details}
 
-### Angle
+### Angle {#angle}
 
-In this auto-leveled mode the roll and pitch channels control the angle between the relevant axis and the vertical, achieving leveled flight just by leaving the sticks centered.
+В этом режиме с самовыравниванием каналы крена и тангажа управляют углом между соответствующей осью и вертикалью: ровный полёт достигается просто тем, что стики остаются в центре.
 
-### Horizon
+### Horizon {#horizon}
 
-This hybrid mode works exactly like the previous ANGLE mode with centered roll and pitch sticks (thus enabling auto-leveled flight), then gradually behaves more and more like the default RATE mode as the sticks are moved away from the center position.
+Этот гибридный режим работает точно как предыдущий режим ANGLE при стиках крена и тангажа в центре (то есть обеспечивает полёт с самовыравниванием), а затем постепенно ведёт себя всё больше как режим RATE по умолчанию, по мере отклонения стиков от центрального положения.
 
-### Headfree
+### Headfree {#headfree}
 
-In this mode, the "head" of the multicopter is always pointing to the same direction as when the feature was activated. This means that when the multicopter rotates around the Z axis (yaw), the controls will always respond according the same "head" direction.
+В этом режиме «нос» мультикоптера всегда смотрит в том же направлении, что и при активации функции. Это значит, что при вращении мультикоптера вокруг оси Z (рыскание) управление всегда будет откликаться согласно одному и тому же направлению «носа».
 
-With this mode it is easier to control the multicopter, even fly it with the physical head towards you since the controls always respond the same. This is a friendly mode to new users of multicopters and can prevent losing the control when you don't know the head direction.
+С этим режимом мультикоптером проще управлять, можно даже летать, когда его «нос» физически смотрит на вас, потому что управление всегда откликается одинаково. Это дружелюбный режим для новичков в мультикоптерах, он помогает не терять контроль, когда не знаешь, куда смотрит нос.
 
-### Airmode
+### Airmode {#airmode}
 
-In the standard mixer / mode, when the roll, pitch and yaw gets calculated and saturates a motor, all motors will be reduced equally. When a motor goes below minimum it gets clipped off. Say you had your throttle just above minimum and tried to pull a quick roll - since two motors can't go any lower, you essentially get half the power (half of your PID gain). If your inputs would have asked for more than a 100% difference between the high and low motors, the low motors would get clipped, breaking the symmetry of the motor balance by unevenly reducing the gain.
+В стандартном миксере/режиме, когда крен, тангаж и рыскание рассчитаны и насыщают мотор, все моторы снижаются одинаково. Когда мотор опускается ниже минимума, он обрезается. Скажем, газ чуть выше минимума, и вы пытаетесь резко дать крен: поскольку два мотора не могут опуститься ниже, вы фактически получаете половину мощности (половину усиления ПИД). Если ввод требует более чем 100 % разницы между высокими и низкими моторами, низкие моторы обрежутся, нарушая симметрию баланса моторов неравномерным снижением усиления.
 
-Airmode will enable full PID correction during zero throttle and give you ability for nice zero throttle gliding and acrobatics. In addition, the cornering / turns will be much tighter now as there is always maximum possible correction performed.
+Airmode включает полную коррекцию ПИД при нулевом газе и даёт возможность красиво планировать и выполнять акробатику на нулевом газе. Кроме того, повороты теперь будут намного плотнее, так как всегда выполняется максимально возможная коррекция.
 
-Airmode can also be enabled to work at all times by always putting it on the same switch such as your arm switch, alternatively you can enable/disable it in air.
+Airmode также можно включить на постоянную работу, всегда ставя его на тот же тумблер, например на тумблер армирования, либо включать и выключать его в воздухе.
 
-Additional points and benefits:
+Дополнительные моменты и преимущества:
 
-- Airmode will additionally fully enable Iterm at zero throttle. Note that there is still some protection on the ground when throttle zeroed (below min\check) and roll/pitch sticks centered. This is a basic protection to limit motors spooling up on the ground.
-- Also the Iterm will be reset above 70% of stick input in acro mode to prevent quick Iterm windups during finishes of rolls and flips, which will provide much cleaner and more natural stops of flips and rolls what again opens the ability to have higher I gains for some. Note that AIRMODE will also overrule motor stop function! It will basically also act as an idle up switch.
+- Airmode дополнительно полностью включает Iterm при нулевом газе. Учтите, что защита на земле всё ещё есть, когда газ обнулён (ниже минимального) и стики крена/тангажа в центре. Это базовая защита, ограничивающая раскрутку моторов на земле.
+- Также Iterm сбрасывается при отклонении стиков выше 70 % в режиме acro, чтобы предотвратить быстрый «накрут» Iterm при завершении бочек и переворотов; это даёт гораздо более чистые и естественные остановки, что снова позволяет некоторым использовать более высокие усиления I. Учтите, что AIRMODE также отменяет функцию motor stop! По сути он действует и как тумблер повышения холостого хода.
 
-## Auxiliary Configuration
+## Настройка вспомогательных каналов {#auxiliary-configuration}
 
-Spare auxiliary receiver channels can be used to enable/disable modes. Some modes can only be enabled this way.
+Свободные вспомогательные каналы приёмника можно использовать для включения и выключения режимов. Некоторые режимы можно включить только так.
 
-Configure your transmitter so that switches or dials (potentiometers) send channel data on channels 5 and upwards (the first 4 channels are usually occupied by the throttle, aileron, rudder, and elevator channels).
+Настройте аппаратуру так, чтобы тумблеры или регуляторы (потенциометры) отправляли данные по каналам 5 и выше (первые 4 канала обычно заняты газом, элеронами, рулём направления и рулём высоты).
 
-_e.g. You can configure a 3 position switch to send 1000 when the switch is low, 1500 when the switch is in the middle and 2000 when the switch is high._
+_Например, можно настроить трёхпозиционный тумблер так, чтобы он отправлял 1000 в нижнем положении, 1500 в среднем и 2000 в верхнем._
 
-Configure your tx/rx channel limits to use values between 1000 and 2000. The range used by mode ranges is fixed to 900 to 2100.
+Настройте пределы каналов передатчика и приёмника так, чтобы использовать значения от 1000 до 2000. Диапазон, используемый диапазонами режимов, фиксирован от 900 до 2100.
 
-When a channel is within a specified range the corresponding mode is enabled.
+Когда канал находится в заданном диапазоне, соответствующий режим включается.
 
-Use the Betaflight App configuration tool to allow easy configuration when channel.
+Используйте конфигуратор Betaflight App, чтобы легко настраивать каналы.
 
-### CLI
+### CLI {#cli}
 
-There is a CLI command, `aux` that allows auxiliary configuration. It takes 5 arguments as follows:
+Есть команда CLI `aux`, позволяющая настраивать вспомогательные каналы. Она принимает 5 аргументов:
 
-- AUX range slot number (0 - 39)
-- mode id (see mode list above)
-- AUX channel index (AUX1 = 0, AUX2 = 1,... etc)
-- low position, from 900 to 2100. Should be a multiple of 25.
-- high position, from 900 to 2100. Should be a multiple of 25.
+- Номер слота диапазона AUX (0–39)
+- ID режима (см. список режимов выше)
+- Индекс канала AUX (AUX1 = 0, AUX2 = 1 и т. д.)
+- нижнее положение, от 900 до 2100. Должно быть кратно 25.
+- верхнее положение, от 900 до 2100. Должно быть кратно 25.
 
-If the low and high position are the same then the values are ignored.
+Если нижнее и верхнее положения совпадают, значения игнорируются.
 
-e.g.
+Например.
 
-Configure AUX range slot 0 to enable ARM when AUX1 is within 1700 and 2100.
+Настроить слот диапазона AUX 0 для включения ARM, когда AUX1 находится в пределах 1700–2100.
 
 ```
 aux 0 0 0 1700 2100
 ```
 
-You can display the AUX configuration by using the `aux` command with no arguments.
+Посмотреть конфигурацию AUX можно, вызвав команду `aux` без аргументов.

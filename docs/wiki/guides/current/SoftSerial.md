@@ -1,133 +1,133 @@
-# SoftSerial
+# SoftSerial {#softserial}
 
-Softserial provides a means to add another 'virtual' UART on MCU's with a limited number of pinned-out true UART ports, eg F411's.
+Softserial даёт способ добавить ещё один «виртуальный» UART на MCU с ограниченным числом реально выведенных портов UART, например на F411.
 
-Softserial is most useful for providing a single extra Tx pin on the FC for single-wire data streams, eg:
+Softserial особенно полезен, чтобы получить на FC один дополнительный пин Tx для однопроводных потоков данных, например:
 
-- Analog VTx control (SmartAudio, Tramp etc).
-- S.Port Telemetry (FrSky), a bi-directional single-wire interface.
-- Serial ESC Telemetry.
+- Управление аналоговым VTX (SmartAudio, Tramp и т. п.).
+- Телеметрия S.Port (FrSky), двунаправленный однопроводный интерфейс.
+- Последовательная телеметрия ESC.
 
-Softserial can also be used to assign one of a hardware UART's pins to a separate function.
+Softserial также можно использовать, чтобы назначить один из пинов аппаратного UART на отдельную функцию.
 
 :::note
 
-**Changes in Betaflight 4.5**
+**Изменения в Betaflight 4.5**
 
-- in the CLI, use `RESOURCE SOFTSERIAL_TX1 <pin>` to configure Softserial 1's Tx line.
-- Softserial can no longer be used for MSP connections.
-- Softerial now has a hard limit of 19200 baud.
+- в CLI используйте `RESOURCE SOFTSERIAL_TX1 <pin>`, чтобы настроить линию Tx первого Softserial.
+- Softserial больше нельзя использовать для подключений MSP.
+- У Softserial теперь жёсткое ограничение 19200 бод.
 
 :::
 
-When using Softserial, please note the following:
+При использовании Softserial учтите следующее:
 
-- Softserial should not be used above 19200 baud (not possible in Betaflight 4.5)
-- Softserial should not be used for MSP connections such as HD OSDs (not possible in Betaflight 4.5)
-- Softserial may not work with some serial devices.
-- Only two Softserial UARTs may be used at any one time.
-- The baud rate on all Softserial ports must be the same.
-- It is always better to use a hardware UART if one is available.
+- Softserial не следует использовать на скорости выше 19200 бод (в Betaflight 4.5 это невозможно)
+- Softserial не следует использовать для подключений MSP, например для HD OSD (в Betaflight 4.5 это невозможно)
+- Softserial может не работать с некоторыми последовательными устройствами.
+- Одновременно можно использовать только два UART Softserial.
+- Скорость на всех портах Softserial должна быть одинаковой.
+- Если есть аппаратный UART, всегда лучше использовать его.
 
 :::warning
 
-Softserial must not be used for serial Radio Control receivers.
+Softserial нельзя использовать для последовательных приёмников радиоуправления.
 
-Softserial typically requires a 4k PID loop even on high performance MCU's.
+Softserial обычно требует контура ПИД 4k даже на высокопроизводительных MCU.
 
 :::
 
-This table summarises possible usage situations:
+В таблице ниже сведены возможные варианты использования:
 
-| Purpose                                                   | Notes                                                                                  |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Serial Radio Control Receiver                             | Do not use Softserial, use a real UART                                                 |
-| MSP Configuration using Bluetooth                         | Do not use Softserial, use a real UART; not permitted in 4.5                           |
-| HD OSD over MSP (displayport)                             | Do not use Softserial, use a real UART; not permitted in 4.5                           |
-| GPS Rescue or GPS for position hold                       | Do not use Softserial, use a real UART                                                 |
-| GPS for position data at 1-2 Hz                           | See notes below                                                                        |
-| Blackbox over serial port                                 | Do not use Softserial, use a real UART                                                 |
-| Analog Vtx Control (SmartAudio, Tramp)                    | Assign a Softserial Tx pin; one-way data from FC to VTx                                |
-| HD Vtx Control/OSD over MSP                               | Assign a Softserial Tx pin, keep the OSD simple, use 4k PID loop; not permitted in 4.5 |
-| Single-wire communication protocols like S.Port telemetry | Assign a Softserial Tx pin, should be OK provided that the data rate is not excessive  |
-| ESC serial telemetry                                      | Assign a Softserial Rx pin, should be OK provided that the data rate is not excessive  |
-| Camera control                                            | Assign a Softserial Tx pin; may require hardware resistor to work                      |
+| Назначение                                                | Примечания                                                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Последовательный приёмник радиоуправления                 | Не используйте Softserial, используйте настоящий UART                                           |
+| Настройка через MSP по Bluetooth                          | Не используйте Softserial, используйте настоящий UART; в 4.5 запрещено                          |
+| HD OSD через MSP (displayport)                            | Не используйте Softserial, используйте настоящий UART; в 4.5 запрещено                          |
+| GPS Rescue или GPS для удержания позиции                  | Не используйте Softserial, используйте настоящий UART                                           |
+| GPS для данных о позиции на 1–2 Гц                        | См. примечания ниже                                                                             |
+| Чёрный ящик через последовательный порт                   | Не используйте Softserial, используйте настоящий UART                                           |
+| Управление аналоговым VTX (SmartAudio, Tramp)             | Назначьте пин Tx Softserial; односторонние данные от FC к VTX                                   |
+| Управление HD VTX / OSD через MSP                         | Назначьте пин Tx Softserial, держите OSD простым, используйте контур ПИД 4k; в 4.5 запрещено    |
+| Однопроводные протоколы связи, например телеметрия S.Port | Назначьте пин Tx Softserial, должно работать при условии, что скорость данных не слишком велика |
+| Последовательная телеметрия ESC                           | Назначьте пин Rx Softserial, должно работать при условии, что скорость данных не слишком велика |
+| Управление камерой                                        | Назначьте пин Tx Softserial; для работы может понадобиться аппаратный резистор                  |
 
 :::info
 
-Smartport does not work over Softserial on 19200 baudrate.
+Smartport не работает через Softserial на скорости 19200 бод.
 <br />
-With all limitation mentioned before we have provided a define to override the limitation using `OVERRIDE_SOFTSERIAL_BAUDRATE` custom define to be used when flashing firmware 4.5 or beyond. Note that the new `LOAD` flag arming disable flag would prevent arming when it surpasses the threshold.
+Со всеми упомянутыми ограничениями мы добавили define для их обхода — custom define `OVERRIDE_SOFTSERIAL_BAUDRATE`, который используется при прошивке версии 4.5 и новее. Учтите, что новый флаг блокировки армирования `LOAD` не даст армироваться при превышении порога.
 <br />
-**ANY ISSUES WHILE USING THIS DEFINE WILL NOT BE SUPPORTED.**
+**ЛЮБЫЕ ПРОБЛЕМЫ ПРИ ИСПОЛЬЗОВАНИИ ЭТОГО DEFINE НЕ ПОДДЕРЖИВАЮТСЯ.**
 
 :::
 
-### Softserial with GPS
+### Softserial с GPS {#softserial-with-gps}
 
-GPS modules can be used for two quite different purposes:
+Модули GPS можно использовать для двух совершенно разных задач:
 
-- to collect data such as latitude, longitude, altitude, speed etc, at low data rates, eg 1-2 Hz, to assist with finding the quad if it is lost, or to log flight paths.
-- for GPS Rescue and position hold purposes, where data is typically received at 10Hz.
+- сбор данных, таких как широта, долгота, высота, скорость и т. п., на низких скоростях данных, например 1–2 Гц, чтобы помочь найти квад, если он потерян, или записать траекторию полёта.
+- для GPS Rescue и удержания позиции, где данные обычно поступают на 10 Гц.
 
-For simple position data, if the GPS module has been pre-configured, in uCenter or pyGpsClient, to power up at a low baud rate, eg 19200 baud, or 9600 baud, and to send position data values alone at 1Hz, then Betaflight only needs a single Rx pin to receive that data. This can be a softserial pin. In the GPS tab, auto-configuration _must_ be disabled. The baud rate for the softserial port must be set to match the GPS's power up baud rate. Test first with a real Rx pin and be absolutely certain you are not sending unwanted data, eg satellite position information. You should not expect to see a satellite list in Configurator, only Latitude, Longitude, Altitude, etc. If this works on a real Rx pin, then test it on on a Softserial pin.
+Для простых данных о позиции, если модуль GPS предварительно настроен в uCenter или pyGpsClient так, чтобы включаться на низкой скорости, например 19200 или 9600 бод, и отправлять только значения позиции на 1 Гц, Betaflight нужен всего один пин Rx для приёма этих данных. Это может быть пин softserial. На вкладке GPS автоконфигурация _должна_ быть отключена. Скорость порта softserial должна соответствовать скорости, на которой GPS включается. Сначала проверьте на настоящем пине Rx и будьте абсолютно уверены, что не отправляете нежелательные данные, например информацию о положении спутников. Не ожидайте увидеть в конфигураторе список спутников — только широту, долготу, высоту и т. п. Если это работает на настоящем пине Rx, проверьте на пине Softserial.
 
-For GPS Rescue purposes, Softserial cannot successfully handle auto-configuration of the GPS Module. To auto-configure the GPS, Betaflight requires both an Rx and a Tx line to the GPS module.The default baud rate of many modern GPS modules is 57600, which is too high for Softserial. Hence auto-configuration is likely to fail.
+Для GPS Rescue Softserial не может успешно справиться с автоконфигурацией модуля GPS. Чтобы автоматически настроить GPS, Betaflight нужны и линия Rx, и линия Tx до модуля GPS. Скорость по умолчанию у многих современных модулей GPS — 57600, что слишком много для Softserial. Поэтому автоконфигурация, скорее всего, не удастся.
 
-If auto-configuration is disabled, the GPS must be manually configured to boot up with the following settings:
+Если автоконфигурация отключена, GPS нужно настроить вручную так, чтобы он включался со следующими настройками:
 
-- baud rate 19200
-- send Nav_PVT data, nothing else, at 2 Hz.
-  It can then be connected to a single Softserial Rx pin on the FC at 19200 baud. With only 2Hz data rates, rescues may be very jerky and unreliable. Don't take chances, use a real UART.
+- скорость 19200
+- отправлять данные Nav_PVT и ничего больше, на 2 Гц.
+  После этого его можно подключить к одному пину Rx Softserial на FC на скорости 19200. При скорости данных всего 2 Гц возвраты могут быть очень дёргаными и ненадёжными. Не рискуйте, используйте настоящий UART.
 
-### Softserial with HD OSD (displayport) over MSP
+### Softserial с HD OSD (displayport) через MSP {#softserial-with-hd-osd-displayport-over-msp}
 
-In 4.5, the use of softserial for MSP connections, including for HD OSD's is not permitted.
+В 4.5 использование softserial для подключений MSP, в том числе для HD OSD, не разрешено.
 
-It is possible, but not recommended, to use softserial for MSP ports in 4.4 and earlier. Both a Tx and an Rx pin must be defined. The data rate with anything but the simplest OSD would likely overwhelm the connection. Note that softserial is limited to 19200 baud so don't use rates above that.
+В 4.4 и раньше можно, хотя и не рекомендуется, использовать softserial для портов MSP. Нужно определить и пин Tx, и пин Rx. Скорость данных с любым, кроме самого простого OSD, вероятно, перегрузит соединение. Учтите, что softserial ограничен 19200 бод, поэтому не используйте скорость выше.
 
-### Enabling Softserial
+### Включение Softserial {#enabling-softserial}
 
-Softserial requires custom CLI commands. An unused pin with an associated timer must be found. The most common are PPM or LED_STRIP pins. Not all such pins will work on all boards, and you may need to do some research about using softserial on your board before you can make it work.
+Softserial требует пользовательских команд CLI. Нужно найти неиспользуемый пин со связанным таймером. Чаще всего это пины PPM или LED_STRIP. Не все такие пины работают на всех платах, и, возможно, придётся изучить вопрос использования softserial на вашей плате, прежде чем всё заработает.
 
-First go to the CLI and type `resource`, to get a list of the currently assigned pin numbers for each of the currently available pads on the device.
+Сначала перейдите в CLI и введите `resource`, чтобы получить список текущих назначенных номеров пинов для каждой доступной на устройстве площадки.
 
-If, for instance, a `LED_STRIP 1` pin is assigned to `A15`, and there is a LedStrip pad on the board, and you are not using it, you could de-assign that pin from `LED_STRIP 1` with the CLI command:
+Если, например, пин `LED_STRIP 1` назначен на `A15`, на плате есть площадка LedStrip и вы её не используете, можно снять с этого пина назначение `LED_STRIP 1` командой CLI:
 
 `resource led_strip 1 none`
 
-Then the pin can be assigned to the Softserial Port 1 Tx pin. The commands have changed:
+Затем пин можно назначить на линию Tx порта Softserial 1. Команды изменились:
 
-- in Betaflight 4.5 and higher: `RESOURCE SOFTSERIAL_TX 1 A15`
-- in Betaflight 4.4 and lower: `RESOURCE SERIAL_TX 11 A15`
+- в Betaflight 4.5 и новее: `RESOURCE SOFTSERIAL_TX 1 A15`
+- в Betaflight 4.4 и раньше: `RESOURCE SERIAL_TX 11 A15`
 
-If the resource reassignment is successful, a `diff` command in CLI for 4.5 will show:
+Если переназначение ресурса прошло успешно, команда `diff` в CLI для 4.5 покажет:
 
 ```
 resource LED_STRIP 1 NONE
 resource SOFTSERIAL_TX 1 A15
 ```
 
-Note:
+Примечание:
 
-- a `diff` command in CLI will show changes from the default resource configuration
-- `resource show all` in CLI will provide a full list of all serial ports, timers etc.
-- just because the resources are re-assigned, it does not mean that the Softserial port will work properly.
+- команда `diff` в CLI показывает отличия от ресурсной конфигурации по умолчанию
+- `resource show all` в CLI даёт полный список всех последовательных портов, таймеров и т. п.
+- то, что ресурсы переназначены, ещё не значит, что порт Softserial будет работать правильно.
 
-Oscar Liang provides a good summary of [how to set up softserial](https://oscarliang.com/betaflight-soft-serial/). Remember that the commands have changed in Betaflight 4.5.
+Oscar Liang даёт хорошее краткое руководство [по настройке softserial](https://oscarliang.com/betaflight-soft-serial/). Помните, что в Betaflight 4.5 команды изменились.
 
-### The CLI Serial command.
+### Команда serial в CLI. {#the-cli-serial-command}
 
-When Softserial is active, the `serial` CLI command will show all configured serial ports. A line starting with 30 refers to Softserial port 1, and one starting with 31 refers to Softserial port 2.
+Когда Softserial активен, команда CLI `serial` показывает все настроенные последовательные порты. Строка, начинающаяся с 30, относится к порту Softserial 1, а начинающаяся с 31 — к порту Softserial 2.
 
-For example, if Softserial is configured for SmartAudio on Softserial port 1 Tx pin, a line like this should appear when the `serial` command is sent:
+Например, если Softserial настроен для SmartAudio на линии Tx порта Softserial 1, при вводе команды `serial` должна появиться строка вроде этой:
 
 ```
 serial 30 2048 115200 57600 0 115200
 ```
 
-For more information, see the [Serial page](/docs/wiki/guides/current/Serial).
+Подробнее см. [страницу Serial](/docs/wiki/guides/current/Serial).
 
-### Historical notes:
+### Исторические заметки: {#historical-notes}
 
-For historical information about Softserial is available in the [Wiki Guides Archive](/docs/wiki/guides/archive/Single-Wire-Software-Serial).
+Историческую информацию о Softserial можно найти в [архиве руководств вики](/docs/wiki/guides/archive/Single-Wire-Software-Serial).

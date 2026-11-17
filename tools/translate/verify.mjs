@@ -36,7 +36,8 @@ function rel(p) {
 
 function gitShow(file) {
   try {
-    return execFileSync('git', ['show', `${BASE}:${file}`], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+    // upstream местами хранит файлы с CRLF — сравниваем в нормализованном виде
+    return execFileSync('git', ['show', `${BASE}:${file}`], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }).replace(/\r\n/g, '\n');
   } catch {
     return null;
   }
@@ -71,6 +72,24 @@ function scanFences(text) {
   return { fences, lines };
 }
 
+const INDENTED = /^(?: {4,}|\t)/;
+const HTML_START = /^ {0,3}<(?:[A-Za-z][\w-]*|!--|\?|!\[CDATA\[|\/)/;
+
+function isFenceOnly(line) {
+  return /^\s*(`{3,}|~{3,})\s*$/.test(line);
+}
+
+/**
+ * Indented-блок может начаться только после пустой строки, закрывающего
+ * фенса или в начале документа: иначе 4 пробела — это продолжение
+ * абзаца/пункта списка, а не код.
+ */
+function canStartIndented(lines, i) {
+  if (i === 0) return true;
+  const prev = lines[i - 1];
+  return !prev.trim() || isFenceOnly(prev);
+}
+
 function stripFences(text) {
   const { lines } = scanFences(text);
   const out = [];
@@ -87,6 +106,45 @@ function stripFences(text) {
       continue;
     }
     out.push(line);
+  }
+  return out.join('\n');
+}
+
+/**
+ * Дополнительно к фенсам убирает indented-код и HTML-блоки: внутри них
+ * сырой '<' безопасен и не ломает MDX.
+ */
+function stripCodeForMdx(text) {
+  const lines = stripFences(text).split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (INDENTED.test(line) && line.trim() && canStartIndented(lines, i)) {
+      while (i < lines.length) {
+        const l = lines[i];
+        if (INDENTED.test(l)) {
+          i++;
+          continue;
+        }
+        if (!l.trim()) {
+          let j = i;
+          while (j < lines.length && !lines[j].trim()) j++;
+          if (j < lines.length && INDENTED.test(lines[j])) {
+            i++;
+            continue;
+          }
+        }
+        break;
+      }
+      continue;
+    }
+    if (HTML_START.test(line)) {
+      while (i < lines.length && lines[i].trim()) i++;
+      continue;
+    }
+    out.push(line);
+    i++;
   }
   return out.join('\n');
 }
@@ -215,7 +273,7 @@ for (const file of args) {
     errors.push(`${target}: файл не существует`);
     continue;
   }
-  const translated = fs.readFileSync(file, 'utf8');
+  const translated = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   const original = gitShow(target);
   const src = sourceOf(original, translated);
 
@@ -283,7 +341,7 @@ for (const file of args) {
   }
 
   // MDX-безопасность: сырой '<' вне кода ломает сборку
-  const mdxSafe = stripFences(translated)
+  const mdxSafe = stripCodeForMdx(translated)
     .replace(/\$\$[\s\S]*?\$\$/g, ' ')
     .replace(/\$[^$\n]*\$/g, ' ')
     .split('\n');

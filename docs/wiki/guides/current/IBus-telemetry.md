@@ -1,8 +1,8 @@
-# Single Wire FlySky IBUS Telemetry
+# Однопроводная телеметрия FlySky IBUS {#single-wire-flysky-ibus-telemetry}
 
-It's now possible to combine the serial rx and ibus telemetry on the same fc uart on a single pin.
+Теперь можно объединить последовательный приёмник (serial rx) и телеметрию ibus на одном UART полётного контроллера на одном пине.
 
-I'm combining the ibus ports of the FS-iA6B receiver with a diode and a resistor.
+Я объединяю порты ibus приёмника FS-iA6B через диод и резистор.
 
 ```
 +---------+
@@ -14,37 +14,37 @@ I'm combining the ibus ports of the FS-iA6B receiver with a diode and a resistor
 +---------+                +------------+
 ```
 
-R = 10Kohm, Diode 1N4148 or similar.
+R = 10 кОм, диод 1N4148 или аналогичный.
 
-Note (2018-07-27): In some cases, the value of the series resistor may be too large, and going down to 1K[ohm] may provide a good result.
+Примечание (2018-07-27): в некоторых случаях номинал последовательного резистора может быть слишком большим, и хороший результат может дать уменьшение до 1K[Ом].
 
 ![image](https://cloud.githubusercontent.com/assets/6065378/23835685/0ed7bfc6-076c-11e7-9c27-dcf6b9686847.png)
 
-Both uart tx and rx channels are used so it's not possible to use the spare pin for rx of something else.
+Используются оба канала uart tx и rx, поэтому свободный пин нельзя использовать для rx чего-то другого.
 
-Configure the serial port like this to get both serial rx and ibus telemetry on the same port:
+Настройте последовательный порт так, чтобы получить и последовательный приёмник, и телеметрию ibus на одном порту:
 
 ```
 serial 1 4160 115200 57600 115200 115200
 ```
 
-It is still possible to run the serial rx and ibus telemetry on two uarts like before, an example:
+По-прежнему можно запускать последовательный приёмник и телеметрию ibus на двух UART, как раньше, пример:
 
 ```
 serial 1 64 115200 57600 0 115200
 serial 2 4096 115200 57600 115200 115200
 ```
 
-This is how the signals look:
+Вот как выглядят сигналы:
 ![image](https://cloud.githubusercontent.com/assets/6065378/23835770/5dd5c9f0-076d-11e7-84eb-486759996cd2.png)
 
-## Technical details:
+## Технические подробности: {#technical-details}
 
-Ibus Telemetry is a half-duplex serial protocol. It shares 1 line for
-both TX and RX. It runs at a fixed baud rate of 115200. Queries are sent
-every 7ms by the iBus receiver. Multiple sensors can be daisy chained with
-ibus but this is implemented but not tested because i don't have one of the
-sensors to test with
+Ibus Telemetry — полудуплексный последовательный протокол. Он использует одну линию
+и для TX, и для RX. Он работает на фиксированной скорости 115200 бод. Запросы отправляются
+каждые 7 мс приёмником iBus. Несколько датчиков можно соединить цепочкой в
+ibus, но это реализовано, однако не протестировано, так как у меня нет одного из
+датчиков для теста
 
      _______
     /       \                                             /---------\
@@ -52,9 +52,9 @@ sensors to test with
     |  uC   |--UART RX--x[not connected]                  \---------/
     \_______/
 
-The protocol is driven by the iBus receiver, currently either an IA6B or
-IA10. All iBus traffic is little endian. It begins with the iBus rx
-querying for a sensor on the iBus:
+Протоколом управляет приёмник iBus, сейчас это либо IA6B, либо
+IA10. Весь трафик iBus — little endian. Он начинается с того, что приёмник iBus
+запрашивает датчик в iBus:
 
     /---------\
     | IBUS RX | > Hello sensor at address 1, are you there?
@@ -65,12 +65,12 @@ querying for a sensor on the iBus:
                  bits 3-0 Address (0001 = address 1)
     0x7A, 0xFF - Checksum, 0xFFFF - (0x04 + 0x81)
 
-Due to the daisy-chaining, this hello also serves to inform the sensor
-of its address (position in the chain). There are 16 possible addresses
-in iBus, however address 0 is reserved for the rx's internally measured
-voltage leaving 0x1 to 0xF remaining.
+Из-за цепочного соединения это приветствие также сообщает датчику
+его адрес (позицию в цепочке). В iBus возможно 16 адресов,
+однако адрес 0 зарезервирован под внутренне измеряемое приёмником
+напряжение, остаются 0x1–0xF.
 
-Having learned it's address, the sensor simply echos the message back:
+Узнав свой адрес, датчик просто отсылает сообщение обратно:
 
                                                      /--------\
                              Yes, i'm here, hello! < | Sensor |
@@ -78,7 +78,7 @@ Having learned it's address, the sensor simply echos the message back:
 
     0x04, 0x81, 0x7A, 0xFF - Echo back received packet
 
-On receipt of a response, the iBus rx next requests the sensor's type:
+Получив ответ, приёмник iBus запрашивает тип датчика:
 
     /---------\
     | IBUS RX | > Sensor at address 1, what type are you?
@@ -89,7 +89,7 @@ On receipt of a response, the iBus rx next requests the sensor's type:
                  bits 3-0 Address (0001 = address 1)
     0x6A, 0xFF - Checksum, 0xFFFF - (0x04 + 0x91)
 
-To which the sensor responds with its details:
+На что датчик отвечает своими данными:
 
                                                      /--------\
                              Yes, i'm here, hello! < | Sensor |
@@ -102,11 +102,11 @@ To which the sensor responds with its details:
     0x02       - Unknown, always 0x02
     0x66, 0xFF - Checksum, 0xFFFF - (0x06 + 0x91 + 0x00 + 0x02)
 
-The iBus rx continues the discovery process by querying the next
-address. Discovery stops at the first address which does not respond.
+Приёмник iBus продолжает процесс обнаружения, опрашивая следующий
+адрес. Обнаружение останавливается на первом адресе, который не ответил.
 
-The iBus rx then begins a continual loop, requesting measurements from
-each sensor discovered:
+Затем приёмник iBus начинает непрерывный цикл, запрашивая измерения у
+каждого обнаруженного датчика:
 
     /---------\
     | IBUS RX | > Sensor at address 1, please send your measurement
@@ -127,6 +127,6 @@ each sensor discovered:
     0x00, 0x00 - The measurement
     0x58, 0xFF - Checksum, 0xFFFF - (0x06 + 0xA1 + 0x00 + 0x00)
 
-Due to the limited telemetry data types possible with ibus, we
-simply send everything which can be represented. Currently this
-is voltage and temperature and throttle value.
+Из-за ограниченного набора типов данных телеметрии, возможных в ibus, мы
+просто отправляем всё, что можно представить. Сейчас это
+напряжение, температура и значение газа.

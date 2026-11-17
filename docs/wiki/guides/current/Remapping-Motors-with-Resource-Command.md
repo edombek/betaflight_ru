@@ -1,21 +1,21 @@
-# Remapping Motors with Resource Command
+# Переназначение моторов командой resource {#remapping-motors-with-resource-command}
 
-Necessity for swapping/shifting/rotating motor positions rises from time to time. Before v3.1, we had to either use long wires between FC and ESC to retain the original mapping (which make the build messy) or use a custom mix to change how each motor contributes to attitude adjustment.
+Необходимость поменять, сдвинуть или повернуть расположение моторов возникает время от времени. До v3.1 приходилось либо тянуть длинные провода между FC и ESC, чтобы сохранить исходное назначение (что делает сборку неаккуратной), либо использовать собственный микс, чтобы изменить вклад каждого мотора в коррекцию ориентации.
 
-With 3.1, we can easily modify motor mappings with `resource` CLI command. See [Betaflight resource mapping](Resource-remapping) for descriptions of this command.
+С 3.1 можно легко менять назначение моторов командой CLI `resource`. Описание этой команды см. в разделе [Переназначение ресурсов Betaflight](Resource-remapping).
 
-####Videos:
-A Joshua Bardwell Video: [Resource Remapping- No more Custom Motor Mixer](https://www.youtube.com/watch?v=z5aO-3_n-Hs)
-Project Blue Falcon video: [Find Bad ESC output Pin and Remap Motors](https://www.youtube.com/watch?v=cEMfs_4X2VM)
+####Видео:
+Видео Джошуа Бардвелла: [Resource Remapping- No more Custom Motor Mixer](https://www.youtube.com/watch?v=z5aO-3_n-Hs)
+Видео Project Blue Falcon: [Find Bad ESC output Pin and Remap Motors](https://www.youtube.com/watch?v=cEMfs_4X2VM)
 
-A Blue Falcon video:
+Видео Blue Falcon:
 [Remap Motors In Betaflight (damaged pins fix) ](https://www.youtube.com/watch?v=cEMfs_4X2VM&feature=youtu.be&t=159)
 
-###Examples:
+###Примеры:
 
-Here, the most common case of "rotating FC or PDB" is taken as an example.
+Здесь в качестве примера взят самый частый случай — «поворот FC или PDB».
 
-Suppose you have a board with motor numbers labeled like this:
+Предположим, у вас есть плата с такой маркировкой номеров моторов:
 
 ```
      FRONT
@@ -25,7 +25,7 @@ Suppose you have a board with motor numbers labeled like this:
      BACK
 ```
 
-and for some reason, you want to rotate the board 90-degrees clock wise, ending up with
+и по какой-то причине вы хотите повернуть плату на 90 градусов по часовой стрелке, получив:
 
 ```
      FRONT
@@ -35,11 +35,11 @@ and for some reason, you want to rotate the board 90-degrees clock wise, ending 
      BACK
 ```
 
-Let's fix this.
+Давайте это исправим.
 
-1. Record the current motor mapping
+1. Запишите текущее назначение моторов
 
-Type `resource list` to find out the original mapping.
+Введите `resource list`, чтобы узнать исходное назначение.
 
 ```
 # resource list
@@ -51,7 +51,7 @@ A12: MOTOR 4
 ...
 ```
 
-2. Write a diagram with the original pin to motor mapping.
+2. Нарисуйте схему соответствия исходных пинов и моторов.
 
 ```
        FRONT
@@ -61,7 +61,7 @@ A12: MOTOR 4
        BACK
 ```
 
-3. Rotate the drawing clock wise 90-degrees.
+3. Поверните рисунок на 90 градусов по часовой стрелке.
 
 ```
        FRONT
@@ -71,7 +71,7 @@ A12: MOTOR 4
        BACK
 ```
 
-4. Remove the old motor position label.
+4. Уберите старые подписи положений моторов.
 
 ```
        FRONT
@@ -81,9 +81,9 @@ A6             A7
        BACK
 ```
 
-This is your actual MCU pin position.
+Это фактические положения пинов MCU.
 
-5. Assign new motor position label to the MCU pins.
+5. Назначьте пинам MCU новые подписи положений моторов.
 
 ```
        FRONT
@@ -93,9 +93,9 @@ This is your actual MCU pin position.
        BACK
 ```
 
-This is your new mapping.
+Это ваше новое назначение.
 
-6. The cli resource command for this mapping is:
+6. Команды CLI resource для этого назначения:
 
 ```
 resource motor 1 a7
@@ -105,7 +105,7 @@ resource motor 4 a11
 save
 ```
 
-As you enter these commands, you will be seeing error messages in the form `* ERROR * X also used by MOTOR Y`. The overlapping mapping is transitional, and you will be ending up with clean mapping at the end. If you don't like the error messages, you can clear the old mapping by following typing following commands prior to new mapping.
+По мере ввода этих команд вы будете видеть сообщения об ошибках вида `* ERROR * X also used by MOTOR Y`. Перекрывающееся назначение временное, в итоге вы получите чистое назначение. Если сообщения об ошибках мешают, можно сначала очистить старое назначение, введя перед новым назначением следующие команды.
 
 ```
 resource motor 1 none
@@ -114,6 +114,6 @@ resource motor 3 none
 resource motor 4 none
 ```
 
-This is just an example. Please work on your case on your own and verify the results before flying.
+Это лишь пример. Пожалуйста, разбирайтесь со своим случаем сами и проверяйте результат перед полётом.
 
-Have fun!!!
+Приятного полёта!
