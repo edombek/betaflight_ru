@@ -1,44 +1,44 @@
-# Community Presets
+# Пресеты сообщества {#community-presets}
 
-### The below presets are _**by the community, for the community**_. You will see the BF version the preset is targeted toward and the pilot's name who published their recommended preset(s). We encourage community members to provide their own presets on this page. To do so, you simply need a Github account. Enjoy!
+### Пресеты ниже — _**от сообщества и для сообщества**_. Вы увидите версию BF, для которой предназначен пресет, и имя пилота, опубликовавшего свои рекомендованные пресеты. Мы приглашаем участников сообщества делиться собственными пресетами на этой странице. Для этого достаточно аккаунта на Github. Приятного полёта! {#the-below-presets-are-_by-the-community-for-the-community_-you-will-see-the-bf-version-the-preset-is-targeted-toward-and-the-pilots-name-who-published-their-recommended-presets-we-encourage-community-members-to-provide-their-own-presets-on-this-page-to-do-so-you-simply-need-a-github-account-enjoy}
 
-### IMPORTANT: These settings are NOT provided or endorsed by the Betaflight project. They are examples that others have found helpful for their particular quad. THEY MAY NOT BE SUITABLE FOR YOUR QUAD! A better use might be to examine similar configurations to yours and get ideas on possible tuning directions rather than blindly copy/pasting someone else's settings. Always test carefully and safely.
+### ВАЖНО: Эти настройки НЕ предоставлены и НЕ одобрены проектом Betaflight. Это примеры, которые помогли другим для их конкретного квада. ОНИ МОГУТ НЕ ПОДОЙТИ ВАШЕМУ КВАДУ! Лучше изучить похожие на вашу конфигурации и почерпнуть идеи о возможных направлениях настройки, чем слепо копировать чужие настройки. Всегда тестируйте осторожно и безопасно. {#important-these-settings-are-not-provided-or-endorsed-by-the-betaflight-project-they-are-examples-that-others-have-found-helpful-for-their-particular-quad-they-may-not-be-suitable-for-your-quad-a-better-use-might-be-to-examine-similar-configurations-to-yours-and-get-ideas-on-possible-tuning-directions-rather-than-blindly-copypasting-someone-elses-settings-always-test-carefully-and-safely}
 
-To use, simply copy and paste the preset CLI commands into the CLI tab in the Betaflight App. After the paste, type "save" and hit [enter]. That will load the settings of the preset which you can see (mostly) through the Betaflight App tabs.
+Чтобы использовать пресет, просто скопируйте команды CLI пресета на вкладку CLI в Betaflight App. После вставки введите "save" и нажмите [enter]. Это загрузит настройки пресета, которые вы (в основном) сможете увидеть на вкладках Betaflight App.
 
-# BF 4.2
+# BF 4.2 {#bf-42}
 
-Betaflight 4.2 with configurator 10.7 introduces significant and helpful features for tuning, many of which are highly recommended.
+Betaflight 4.2 с configurator 10.7 вводит значительные и полезные функции для настройки, многие из которых настоятельно рекомендуются.
 
-These features include VBat Sag Compensation, Feed Forward Interpolation, fixed I-Term Relax operation on Setpoint, and looptime improvements that allow for more stable filtering calculations.
-Existing features can also be leveraged to produce better performing and more robust tunes, including DMin/Boost Gain & Advance, TPA, and Thrust Linearization
+К таким функциям относятся компенсация просадки VBat, интерполяция Feed Forward, исправленная работа I-Term Relax по уставке и улучшения времени цикла, позволяющие выполнять более стабильные расчёты фильтрации.
+Существующие функции также можно использовать для получения более производительных и надёжных настроек, включая DMin/Boost Gain & Advance, TPA и линеаризацию тяги.
 
-VBat Sag Compensation is a feature which aims to produce consistent motor response across the entire flyable voltage profile of a battery pack, and does this by slightly reducing peak motor outputs from the mixer at high voltage, and increases these values as battery sag comes into play. This is a highly recommended feature, although if you rely on 'feeling sag' as an indicator to land shortly, or are concerned about damaging batteries, particularly 6-Cell batteries on relatively efficient rigs, you can use values lower than 100 to receive most of the benefits, and also receive a small amount of extra initial 'punch' on fully charged batteries with values such as vbat_sag_comp = 70.
+Компенсация просадки VBat — функция, которая стремится обеспечить одинаковый отклик моторов во всём рабочем диапазоне напряжения батареи: она немного снижает пиковый выход моторов из микшера при высоком напряжении и повышает эти значения по мере просадки. Это настоятельно рекомендуемая функция, хотя если вы полагаетесь на «ощущение просадки» как признак скорой посадки или беспокоитесь о повреждении батарей, особенно 6S на относительно эффективных аппаратах, можно использовать значения ниже 100, чтобы получить большинство преимуществ и небольшой дополнительный начальный «рывок» на полностью заряженных батареях, например vbat_sag_comp = 70.
 
-Feed Forward (FF) Interpolation has been improved, which uses a trailing average of 2-4 radio control setpoint samples to set feed-forward input values (which are then multiplied by the FF Gains). For noisier or less consistent RC signals (e.g. FrSky R9), using ff_interpolate_sp = 4 is a significant improvement, while more consistent signals (CRSFShot, AFHDS2A-IBUS, Futaba FASSTer) produce smooth enough traces to use ff_interpolate_sp = 2 (default) values with lower automatic RC_Smoothness values (around 8 is still stable enough for long range capable 7" craft).
+Интерполяция Feed Forward (FF) улучшена: она использует скользящее среднее из 2–4 отсчётов уставки RC для задания входных значений feed-forward (которые затем умножаются на усиления FF). Для более шумных или менее стабильных сигналов RC (например, FrSky R9) использование ff_interpolate_sp = 4 даёт значительное улучшение, а для более стабильных сигналов (CRSFShot, AFHDS2A-IBUS, Futaba FASSTer) трассы достаточно гладкие, чтобы использовать значения ff_interpolate_sp = 2 (по умолчанию) с более низкими автоматическими значениями RC_Smoothness (около 8 всё ещё достаточно стабильно для дальнобойного аппарата 7").
 
-I Term Relax now works correctly on Setpoint mode at values below 20. Particularly for large craft, lower values result in reduction or complete elimination of I-Term driven bounceback on flips and rolls.
+I Term Relax теперь корректно работает в режиме Setpoint при значениях ниже 20. Особенно для крупных аппаратов меньшие значения приводят к уменьшению или полному устранению отскока от I-составляющей на флипах и роллах.
 
-DMin/Boost tools such as the DMin-Gain and DMin-Advance can be leveraged to increase effective D gains during stick movements (dMin Advance mostly) and propwash (dMin Gain mostly). Values of Gain = 44-55 and Advance values of 80-100 can result in much higher and more consistent D-Term response to damp P-term step responses, while still allowing for lower DMin values during normal flight that does not amplify higher frequency noise.
+Инструменты DMin/Boost, такие как DMin-Gain и DMin-Advance, можно использовать для повышения эффективного усиления D при движениях стиков (в основном dMin Advance) и propwash (в основном dMin Gain). Значения Gain = 44–55 и Advance = 80–100 могут дать гораздо более высокий и стабильный отклик D-составляющей для демпфирования ступенчатых реакций P-составляющей, при этом позволяя использовать более низкие значения DMin в обычном полёте, которые не усиливают высокочастотный шум.
 
-Thrust_Linear is intended to linearize aspects of thrust delivery (which is typically a quadratic response to throttle position) in order to produce more consistent PID response across the range of throttle inputs. In practical implementations, it is most frequently used as a way to increase PID gains at low throttle to compensate for lower authority craft (low voltage 65mm and 3" lightweight quadcopters, as well as 6-8" quadcopters on smaller motors can benefit from values of thrust_linear from 20-30 in order to remove low-RPM bobbles and instability. Quite often, best results are achieved by simultaneously increasing the TPA (Throttle PID Attenuation - most practically this is a throttle-DTerm-attenuation factor at default) value, and moving the breakpoint higher (e.g. TPA = 0.72-0.78, TPA_Breakpoint = 1270-1420). This combined effect allows for boosted PID response at low throttle values, but does not result in excessive motor heat from amplified D gains at high throttle.
+Thrust_Linear предназначен для линеаризации аспектов выдачи тяги (которая обычно квадратично зависит от положения газа), чтобы обеспечить более стабильный отклик PID во всём диапазоне газа. На практике его чаще всего используют как способ повысить усиления PID на малом газу для компенсации аппаратов с низким авторитетом (лёгкие квадрокоптеры 65 мм и 3" на низком напряжении, а также квадрокоптеры 6–8" на небольших моторах могут выиграть от thrust_linear в диапазоне 20–30, чтобы убрать качание и нестабильность на низких оборотах). Довольно часто лучший результат достигается одновременным повышением TPA (Throttle PID Attenuation — на практике по умолчанию это коэффициент ослабления D-составляющей по газу) и поднятием точки перелома (например, TPA = 0,72–0,78, TPA_Breakpoint = 1270–1420). Этот комбинированный эффект даёт усиленный отклик PID на малом газу, но не приводит к чрезмерному нагреву моторов из-за усиленных D на высоком газу.
 
-Preferred tuning methods can lean heavily on the Slider functionality in the 10.7 configurator, with many archetypes of copters being fairly quick to tune quickly with sliders based on quick information, following a standard procedure of determining the correct P:D gain ratio, incrementing the P&D Gains until oscillations or trilling sounds are observed (then reducing 1-2 clicks), then finally adjusting FeedForward through gain sliders and FeedForward Transition (which reduces effective feed forward gain from center point out to the specified value linearly) until desired stick feel is achieved.
+Предпочитаемые методы настройки могут в значительной степени опираться на функциональность ползунков в configurator 10.7: многие типы коптеров можно быстро настроить ползунками по краткой информации, следуя стандартной процедуре — определить правильное соотношение усилений P:D, увеличивать усиления P&D, пока не появятся колебания или дребезжащие звуки (затем уменьшить на 1–2 щелчка), и наконец настроить FeedForward ползунками усиления и FeedForward Transition (который линейно уменьшает эффективное усиление feed forward от центра к заданному значению), пока не будет достигнуто желаемое ощущение стиков.
 
-Note: The D Ratio tuning slider in the 10.7 Configurator is different from previous versions - moving the slider to the right increases D gains while leaving the P gains as-is. Values of 1.2 on the P:D Balance slider produce gains of P≈D, while 1.0 produces a P:D ratio where D gains are roughly 0.8x of P gains.
+Примечание: ползунок настройки D Ratio в Configurator 10.7 отличается от предыдущих версий — перемещение ползунка вправо увеличивает усиления D, оставляя P как есть. Значения 1.2 на ползунке P:D Balance дают усиления P≈D, а 1.0 — соотношение P:D, в котором усиления D примерно в 0.8 раза меньше P.
 
-Dynamic Notch Filter ranges are specified by minimum and maximum Hz - if you transport a tune from BF4.1.X to BF4.2, you will need to change the dyn_notch_max_hz value to an actual value in Hertz - recommend setting this value to dyn_notch_max_hz = 350 for most applications.
+Диапазоны динамического notch-фильтра задаются минимальной и максимальной частотой в Гц — если вы переносите настройку с BF4.1.X на BF4.2, нужно изменить значение dyn_notch_max_hz на фактическое значение в герцах — для большинства применений рекомендуется dyn_notch_max_hz = 350.
 
-## Pilot: Krunked
+## Пилот: Krunked {#pilot-krunked}
 
-About: This is my base tune that i give everyone to try. slight adjustments might be needed but this works GREAT for 99% of pilots. you must be using the below highlighted esc settings and RPM filtering!!
+О себе: это моя базовая настройка, которую я даю попробовать всем. Могут потребоваться небольшие корректировки, но это ОТЛИЧНО работает для 99% пилотов. Вы обязательно должны использовать указанные ниже настройки ESC и RPM-фильтрацию!!
 F7 = DShot600 8k8k, F4= DShot300 8k4k..  
-Lots of people complain about 4.2 'wobbles' -- THRUST_LINEAR = 25 is what solves this with the right PD gain... it BOOSTS the PIDs' at 0 throttle, giving low-end authority back, due to the loss of torque from 48khz. but 48khz markedly flies better all around in all of my quads and in all of the people ive had use these settings.
+Многие жалуются на «качание» в 4.2 — именно THRUST_LINEAR = 25 решает это при правильном усилении PD... он ПОВЫШАЕТ PID на нулевом газу, возвращая авторитет на малых оборотах из-за потери момента от 48 кГц. Но 48 кГц заметно лучше летит во всех моих квадах и у всех, кто использовал эти настройки.
 
-### 5inch quad base tune. 48khz, 23 timing, demag high, thrust_linear = 25
+### Базовая настройка квада 5 дюймов. 48 кГц, тайминг 23, demag high, thrust_linear = 25 {#5inch-quad-base-tune-48khz-23-timing-demag-high-thrust_linear--25}
 
 <details>
-    <summary>Krunked's Universal CLI Settings 5inch - Copy/Paste</summary>
+    <summary>Универсальные настройки CLI Krunked для 5 дюймов — копировать/вставить</summary>
 
 ```python
 # ESC SETTINGS
@@ -102,13 +102,13 @@ save
 
 </details>
 
-## Pilot: Tehllama
+## Пилот: Tehllama {#pilot-tehllama}
 
-About: Tehllama prefers a racing feel, set up for racing rates that achieves minimum step response latency and maximizes motor temperature overhead.
-While a sharper tune is possible, for racing setups these carry lots of margin for completing heats on damaged props.
+О себе: Tehllama предпочитает гоночное ощущение — настройка под гоночные rates, обеспечивающая минимальную задержку реакции на ступенчатое воздействие и максимальный запас по температуре моторов.
+Хотя возможна и более острая настройка, для гоночных конфигураций такие настройки дают большой запас для прохождения заездов на повреждённых пропеллерах.
 
 <details>
-    <summary>Tehllama's Universal CLI Settings - Copy/Paste</summary>
+    <summary>Универсальные настройки CLI Tehllama — копировать/вставить</summary>
 
 ```python
 # Settings for All Quadcopters
@@ -140,15 +140,15 @@ save
 
 </details>
 
-### Racing Configurations - RotorBuild Description Links and CLI Copy/Paste Tunes
+### Гоночные конфигурации — ссылки на описания RotorBuild и настройки CLI для копирования {#racing-configurations---rotorbuild-description-links-and-cli-copypaste-tunes}
 
 ---
 
-#### 3" 1105 5500KV 3S on Gemfan 3016-3 (Diatone GTB-339) [F411 on DShot300]
+#### 3" 1105 5500KV 3S на Gemfan 3016-3 (Diatone GTB-339) [F411 на DShot300] {#3-1105-5500kv-3s-on-gemfan-3016-3-diatone-gtb-339-f411-on-dshot300}
 
 <details>
 <summary>
-CLI Copy/Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -257,13 +257,13 @@ save
 
 ---
 
-#### 3" 1408 4100KV 4S on Gemfan 3052-3
+#### 3" 1408 4100KV 4S на Gemfan 3052-3 {#3-1408-4100kv-4s-on-gemfan-3052-3}
 
-Build Link: [https://rotorbuilds.com/build/18675]
+Ссылка на сборку: [https://rotorbuilds.com/build/18675]
 
 <details>
 <summary>
-CLI Copy/Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -372,15 +372,15 @@ save
 
 ---
 
-#### 5" Neutron-R Hybrid-SX :: 2150KV 6S // 2650KV 5S on Gemfan 51433/51466/51477
+#### 5" Neutron-R Hybrid-SX :: 2150KV 6S // 2650KV 5S на Gemfan 51433/51466/51477 {#5-neutron-r-hybrid-sx--2150kv-6s--2650kv-5s-on-gemfan-514335146651477}
 
-Build Link: [https://rotorbuilds.com/build/18676]
+Ссылка на сборку: [https://rotorbuilds.com/build/18676]
 
-Build Link: [https://rotorbuilds.com/build/21176]
+Ссылка на сборку: [https://rotorbuilds.com/build/21176]
 
 <details>
 <summary>
-CLI Copy/Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -519,15 +519,15 @@ save
 
 ---
 
-#### 7" 2408 1622KV 6S // 7" 2507 1500KV 6S // 7" 2408 1900KV 5S
+#### 7" 2408 1622KV 6S // 7" 2507 1500KV 6S // 7" 2408 1900KV 5S {#7-2408-1622kv-6s--7-2507-1500kv-6s--7-2408-1900kv-5s}
 
-Build Link: [https://rotorbuilds.com/build/21178]
+Ссылка на сборку: [https://rotorbuilds.com/build/21178]
 
-Build Link: [https://rotorbuilds.com/build/10199]
+Ссылка на сборку: [https://rotorbuilds.com/build/10199]
 
 <details>
 <summary>
-CLI Copy/Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -598,14 +598,14 @@ save
 
 </details>
 
-## Pilot: Furadi
+## Пилот: Furadi {#pilot-furadi}
 
 <details>
 <summary>
-Furadi 5" NBD Infinity CLI Settings - Copy/Paste
+Настройки CLI Furadi для 5" NBD Infinity — копировать/вставить
 </summary>
 
-Quad - (not affiliate links)
+Квад — (не партнёрские ссылки)
 
 - RR CL1 [https://tinyurl.com/trq8dat]
 - NBD Infinity 20x20 [https://tinyurl.com/wgatgat]
@@ -670,13 +670,13 @@ save
 
 <details>
 <summary>
-Furadi 7" FR-7 NBD Infinity CLI Settings - Copy/Paste
+Настройки CLI Furadi для 7" FR-7 NBD Infinity — копировать/вставить
 </summary>
 
 FR7 -
 
-Frame files - [https://www.thingiverse.com/thing:359...]
-Print Files - [https://www.thingiverse.com/thing:360...]
+Файлы рамы — [https://www.thingiverse.com/thing:359...]
+Файлы для печати — [https://www.thingiverse.com/thing:360...]
 
 Newbeedrone Infinity Stack - [https://tinyurl.com/ulqey7j]
 Hyperlite 2408.5 1922kv - [https://tinyurl.com/r7jkk3m]
@@ -745,15 +745,15 @@ save
 
 </details>
 
-## Pilot: JJang FPV
+## Пилот: JJang FPV {#pilot-jjang-fpv}
 
-About: 'Responsive but Smooth' feel, set up for 5" normal freestyle(cinematic, juicy and more) with Gopro 6/7/8, 4S battery. There is no propwash at all.
+О себе: ощущение «отзывчиво, но плавно», настройка под обычный фристайл 5" (кинематографичный, сочный и т. п.) с GoPro 6/7/8, батарея 4S. Propwash отсутствует полностью.
 
-Caution: You should activate 'Bidirectional DShot' for rpm filter and adjust 'idle_min_rpm' about 70% of dshot_idle_rpm or start with '21'.
+Внимание: следует включить «Bidirectional DShot» для RPM-фильтра и настроить «idle_min_rpm» примерно на 70% от dshot_idle_rpm или начать с «21».
 
 <details>
 <summary>
-JJang's PIDs: 5" 4S Normal Freestyle CLI Settings - Copy/Paste
+PID JJang: настройки CLI для обычного фристайла 5" 4S — копировать/вставить
 </summary>
 
 ```python
@@ -825,37 +825,37 @@ save
 
 </details>
 
-# BF 4.1.X
+# BF 4.1.X {#bf-41x}
 
-Betaflight 4.1.X with configurator 10.6
+Betaflight 4.1.X с configurator 10.6
 
-Note: the P:D Ratio slider in the 10.6 Configurator is reversed from the later releases - in 10.6 moving the slider to right increases P gains while decreasing D gains, which is not the behavior in the 10.7 Configurator. A value of 0.8 on the PD Balance slider produce gains of P≈D, while 1.0 produces a P:D ratio where D gains are roughly 0.8x of P gains.
+Примечание: ползунок P:D Ratio в Configurator 10.6 работает наоборот по сравнению с более поздними релизами — в 10.6 перемещение ползунка вправо увеличивает усиления P и уменьшает D, что не так в Configurator 10.7. Значение 0.8 на ползунке PD Balance даёт усиления P≈D, а 1.0 — соотношение P:D, в котором усиления D примерно в 0.8 раза меньше P.
 
-There are added features, and a couple of noteworthy bugs present in 4.1.X.
+В 4.1.X добавлены функции и есть пара заметных ошибок.
 
-Setup for enabling bidirectional DShot features (RPM filtering, dynamic idle) is simpler in BF4.1.X, as is configuring RC Smoothing using the configurator parameters. With utilizing RPM Notch filters for attenuation of motor noise bands, changes in lowpass filtering (particularly dynamic lowpass filtering) are typically required in order to achieve the substantial improvements possible with RPM filtering.
+Настройка двунаправленного DShot (RPM-фильтрация, динамический холостой ход) в BF4.1.X проще, как и настройка сглаживания RC через параметры configurator. При использовании RPM notch-фильтров для ослабления полос шума моторов обычно требуется изменить низкочастотную фильтрацию (особенно динамическую), чтобы получить существенные улучшения, которые даёт RPM-фильтрация.
 
-Feed Forward (FF) Interpolation has been introduced, which uses a trailing average of 2 radio control setpoint samples to set feed-forward input values (which are then multiplied by the FF Gains). For noisier or less consistent RC signals (e.g. FrSky R9), using ff_interpolate_sp = averaged is an improvement, though BF4.2 and later allows for higher numbers of samples to be required (up to 4).
+Введена интерполяция Feed Forward (FF), использующая скользящее среднее из 2 отсчётов уставки RC для задания входных значений feed-forward (которые затем умножаются на усиления FF). Для более шумных или менее стабильных сигналов RC (например, FrSky R9) использование ff_interpolate_sp = averaged даёт улучшение, хотя BF4.2 и более поздние позволяют требовать большее число отсчётов (до 4).
 
-The I-Term Relax mode in Setpoint does not achieve any effective values below 20 - for larger craft where lower iTermRelax values are needed or tuning strategies that rely on removing I term involvement to tune P/D Ratios and gain, shift this to Gyro (in 4.2 and later, you can use Setpoint again).
+Режим I-Term Relax по Setpoint не даёт эффективных значений ниже 20 — для крупных аппаратов, где нужны меньшие значения iTermRelax, или для стратегий настройки, основанных на исключении I-составляющей для подбора соотношений P/D и усилений, переключите его на Gyro (в 4.2 и более поздних снова можно использовать Setpoint).
 
-VBat PID Compensation is often helpful for tuning flights, and is a recommended setting when conducting blackbox logging, or if craft authority as battery voltage approaches sag points is important. This has been effectively replaced by VBAT Sag compensation in BF4.2 releases.
+Компенсация VBat PID часто полезна для полётов при настройке и рекомендуется при ведении логов blackbox, а также если важен авторитет аппарата при приближении напряжения батареи к точке просадки. В релизах BF4.2 её фактически заменила компенсация просадки VBAT.
 
-Preferred tuning methods can lean heavily on the Slider functionality in the 10.6 configurator, with many archetypes of copters being fairly quick to tune quickly with sliders based on quick information, following a standard procedure of determining the correct P:D gain ratio, incrementing the P&D Gains until oscillations or trilling sounds are observed (then reducing 1-2 clicks), then finally adjusting FeedForward through gain sliders and FeedForward Transition (which reduces effective feed forward gain from center point out to the specified value linearly) until desired stick feel is achieved.
+Предпочитаемые методы настройки могут в значительной степени опираться на функциональность ползунков в configurator 10.6: многие типы коптеров можно быстро настроить ползунками по краткой информации, следуя стандартной процедуре — определить правильное соотношение усилений P:D, увеличивать усиления P&D, пока не появятся колебания или дребезжащие звуки (затем уменьшить на 1–2 щелчка), и наконец настроить FeedForward ползунками усиления и FeedForward Transition (который линейно уменьшает эффективное усиление feed forward от центра к заданному значению), пока не будет достигнуто желаемое ощущение стиков.
 
-Running higher Yaw P gains is entirely possible, although sliders do not allow this behavior - the defaults in BF4.2 (using the same effective PID gains) allow for running Yaw P Gains equal to Roll P gains, and works very well for most craft, so do not be concerned if during the tuning process higher Yaw P gains are required, you should proceed to increase those gains until matching Roll P gains without concerns.
+Использование более высоких усилений P по рысканию вполне возможно, хотя ползунки этого не позволяют — значения по умолчанию в BF4.2 (с теми же эффективными усилениями PID) позволяют задать усиление P по рысканию равным усилению P по крену, и это очень хорошо работает для большинства аппаратов, поэтому не беспокойтесь, если в процессе настройки потребуются более высокие усиления P по рысканию: увеличивайте их вплоть до уровня P по крену без опасений.
 
-# BF 4.0.X
+# BF 4.0.X {#bf-40x}
 
 ---
 
-#### Back to 4.0.x Defaults
+#### Возврат к значениям по умолчанию 4.0.x {#back-to-40x-defaults}
 
-This will take your setup back to BF 4.0.x defaults
+Это вернёт вашу настройку к значениям по умолчанию BF 4.0.x
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -917,25 +917,25 @@ save
 
 ---
 
-## Pilot: UAV TECH
+## Пилот: UAV TECH {#pilot-uav-tech}
 
-**ALWAYS CHECK YOUR MOTOR TEMPS AFTER A SHORT 15 SECOND FORWARD FLIGHT**
+**ВСЕГДА ПРОВЕРЯЙТЕ ТЕМПЕРАТУРУ МОТОРОВ ПОСЛЕ КОРОТКОГО 15-СЕКУНДНОГО ПОЛЁТА ВПЕРЁД**
 
-**WARNING: If your mechanical/electrical issues are not addressed (most of the time those are the issues folks have), the below settings may require heavier filtering and lower PID gains (the BF default).** Heavier filtering and lower PID gains can provide for cooler motors, but also has worse flight performance.
+**ВНИМАНИЕ: Если ваши механические или электрические проблемы не устранены (в большинстве случаев именно они и бывают причиной), приведённым ниже настройкам может потребоваться более сильная фильтрация и более низкие усиления PID (значения BF по умолчанию).** Более сильная фильтрация и низкие усиления PID дают более холодные моторы, но и худшие лётные характеристики.
 
-A clean build is when a spectrograph of the RAW gyro noise trace (Debug_Mode=Gyro_Scaled) on a FULL & HARD flight looks like the below or better:
+Чистая сборка — это когда спектрограмма шума необработанного гироскопа (Debug_Mode=Gyro_Scaled) при ПОЛНОМ и РЕЗКОМ полёте выглядит как на рисунке ниже или лучше:
 
 ![https://github.com/spatzengr/UAVtech-Resources/blob/master/Gyro_Raw%20Noise%20Profiles/Clean/Nova%20on%20BF4.0.png]
 
-"Better" means the spektrograph lines are lower or have more well defined peaks. An important factor is the dip in raw motor vibrations ("noise") from 80 to 200hz.
+«Лучше» означает, что линии спектрограммы ниже или имеют более чётко выраженные пики. Важный фактор — провал в вибрациях моторов («шуме») от 80 до 200 Гц.
 
 ---
 
-#### Brushless Whoop Class (based on Mobula 7 w/ 2s)
+#### Класс бесколлекторных whoop (на основе Mobula 7 с 2S) {#brushless-whoop-class-based-on-mobula-7-w-2s}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -997,13 +997,13 @@ save
 
 ---
 
-#### 2" - 3" Quad - 11xx-12xx Motors
+#### Квад 2"–3" — моторы 11xx–12xx {#2---3-quad---11xx-12xx-motors}
 
 `(in coordination with George Hartmann)`
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1051,13 +1051,13 @@ save
 
 ---
 
-#### 3" Quad - 14xx-15xx Motors
+#### Квад 3" — моторы 14xx–15xx {#3-quad---14xx-15xx-motors}
 
 `(in coordination with George Hartmann)`
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1103,15 +1103,15 @@ save
 
 </details>
 
-#### 5" Quad - Setpoint Tracker - Lower Cutoffs Filters (more filtering)
+#### Квад 5" — Setpoint Tracker — низкие отсечки фильтров (больше фильтрации) {#5-quad---setpoint-tracker---lower-cutoffs-filters-more-filtering}
 
-For: 650g to 725g AUW Kwads | 1000 to 1100 deg/sec rates.
+Для: квады 650–725 г AUW | rates 1000–1100 град/с.
 
-Kwads with Noise between 50hz and 200hz
+Квады с шумом в диапазоне 50–200 Гц
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1176,17 +1176,17 @@ save
 
 ---
 
-#### 5" Quad - Setpoint Tracker - Higher Cutoffs Filters (less filtering)
+#### Квад 5" — Setpoint Tracker — высокие отсечки фильтров (меньше фильтрации) {#5-quad---setpoint-tracker---higher-cutoffs-filters-less-filtering}
 
-For: 650g to 725g AUW Kwads | 1000 to 1100 deg/sec rates.
+Для: квады 650–725 г AUW | rates 1000–1100 град/с.
 
-Kwads with NO Noise between 50hz and 200hz
+Квады БЕЗ шума в диапазоне 50–200 Гц
 
-**Requires a quad with NO noise issues from 50hz to 200hz! So, if you are not sure, use the above first and if that goes well try these settings next.**
+**Требуется квад без проблем с шумом от 50 до 200 Гц! Поэтому если не уверены, сначала используйте предыдущие настройки, а если всё пройдёт хорошо — попробуйте эти.**
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1251,11 +1251,11 @@ save
 
 ---
 
-#### 6"/7" Quads
+#### Квады 6"/7" {#67-quads}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1302,11 +1302,11 @@ save
 
 ---
 
-#### X-Class [IN PROGRESS!!!]
+#### X-Class [В РАБОТЕ!!!] {#x-class-in-progress}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1345,11 +1345,11 @@ save
 
 ---
 
-#### PID Tuning Preset
+#### Пресет настройки PID {#pid-tuning-preset}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1395,13 +1395,13 @@ save
 
 ---
 
-## Pilot: RipperDrone
+## Пилот: RipperDrone {#pilot-ripperdrone}
 
-#### 5" Quad (5s-6s)
+#### Квад 5" (5S–6S) {#5-quad-5s-6s}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1432,27 +1432,27 @@ set d_min_pitch = 0
 
 ---
 
-## Pilot: CUDA KEER
+## Пилот: CUDA KEER {#pilot-cuda-keer}
 
-#### [3" toothfairy with Emax RS1306b BF4.2](https://github.com/cudakeer808/betaflight/wiki/3%22-toothfairy-with-Emax-1306-4000kv-BF4.2)
+#### [3" toothfairy с Emax RS1306b BF4.2](https://github.com/cudakeer808/betaflight/wiki/3%22-toothfairy-with-Emax-1306-4000kv-BF4.2) {#3-toothfairy-with-emax-rs1306b-bf42}
 
-#### [Floss 2.1 hybrid with Hyperlite 2207 1922kv BF4.2 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-BF4.2)
+#### [Floss 2.1 hybrid с Hyperlite 2207 1922kv, гоночная сборка BF4.2](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-BF4.2) {#floss-21-hybrid-with-hyperlite-2207-1922kv-bf42-race-rig}
 
-#### [6" Floss 2.1 with Hyperlite 2207 1922kv BF4.0 race rig](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-rpm_filter)
+#### [6" Floss 2.1 с Hyperlite 2207 1922kv, гоночная сборка BF4.0](https://github.com/cudakeer808/betaflight/wiki/floss-2.1-2207-1922-rpm_filter) {#6-floss-21-with-hyperlite-2207-1922kv-bf40-race-rig}
 
-#### [5" Massive Droner with T-Motor F60pro II](https://github.com/cudakeer808/betaflight/wiki/Massive-Droner-2207-1750kv)
+#### [5" Massive Droner с T-Motor F60pro II](https://github.com/cudakeer808/betaflight/wiki/Massive-Droner-2207-1750kv) {#5-massive-droner-with-t-motor-f60pro-ii}
 
 ---
 
-## Pilot: TehLlama
+## Pilot: TehLlama {#pilot-tehllama-1}
 
-#### 6" Neutron-R with BrotherHobby R6 2207 Race Rig
+#### 6" Neutron-R с BrotherHobby R6 2207, гоночная сборка {#6-neutron-r-with-brotherhobby-r6-2207-race-rig}
 
-##### [Build Details](https://rotorbuilds.com/build/18676)
+##### [Детали сборки](https://rotorbuilds.com/build/18676) {#build-details}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1507,15 +1507,15 @@ set yaw_srate = 60
 
 ---
 
-## REVERT 4.0.x DEFAULTS TO AN OLDER VERSION OF BETAFLIGHT DEFAULTS
+## ВОЗВРАТ ЗНАЧЕНИЙ ПО УМОЛЧАНИЮ 4.0.x К БОЛЕЕ СТАРОЙ ВЕРСИИ BETAFLIGHT {#revert-40x-defaults-to-an-older-version-of-betaflight-defaults}
 
-These are presets to apply to BF 4.0.x to get the defaults of an older versions of Betaflight. This WILL give you the same flight experience as an older release if that is what you like, but want the new features of BF 4.0.x.
+Это пресеты для BF 4.0.x, возвращающие значения по умолчанию более старых версий Betaflight. Это ДАСТ вам тот же опыт полёта, что и старая версия, если он вам нравится, но с новыми функциями BF 4.0.x.
 
-#### Revert to BF 3.5.X
+#### Возврат к BF 3.5.X {#revert-to-bf-35x}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1579,11 +1579,11 @@ save
 
 ---
 
-#### Revert to BF 3.4.X
+#### Возврат к BF 3.4.X {#revert-to-bf-34x}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
@@ -1654,11 +1654,11 @@ save
 
 ---
 
-#### Revert to BF 3.2.x & 3.3.X (they were the same)
+#### Возврат к BF 3.2.x и 3.3.X (они были одинаковыми) {#revert-to-bf-32x--33x-they-were-the-same}
 
 <details>
 <summary>
-CLI Copy\Paste
+CLI: копировать/вставить
 </summary>
 
 ```python
