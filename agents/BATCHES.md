@@ -63,3 +63,4 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | 18   | `guides/current`, батч 15 (FAQ, 1729 строк)                 | 5d3734c | OK     | OK    |
 | 19   | `wiki/release` (8 release notes)                            | a1f1361 | OK     | OK    |
 | 20   | `wiki/release/older` (3.0, 3.1, 3.2, 3.4)                   | e36af5f | OK     | OK    |
+| 21   | `wiki/tuning` (3.4, 3.5, 4.0, 4.1, 4.2, 4.3)                | 45b6ef2 | OK     | OK    |
