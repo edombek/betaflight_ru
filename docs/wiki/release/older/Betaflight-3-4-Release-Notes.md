@@ -1,70 +1,70 @@
 ---
 sidebar_position: 10
-sidebar_label: 3.4 Release Notes
+sidebar_label: Заметки о выпуске 3.4
 ---
 
-# 3.4 Release Notes
+# Заметки о выпуске 3.4 {#34-release-notes}
 
-**Version 3.4.0: The best Betaflight ever!**
+**Версия 3.4.0: лучший Betaflight за всё время!**
 
-We recognise that most of our users just want to two things with new firmware: Install it, and then go fly it. That's why we have spent a lot of time on working out default settings that fly great on most quads. Just install it and try for yourself! To make your craft fly even better, we've added a brand-new, experimental mode to improve the response to stick input by filtering it instead of interpolating. For more info on setting up 3.4 to optimise flight performance, read [these notes](/docs/wiki/tuning/older/3-4-tuning-notes).
+Мы понимаем, что большинству наших пользователей от новой прошивки нужно всего две вещи: установить её и полететь. Поэтому мы потратили много времени на то, чтобы подобрать настройки по умолчанию, которые отлично летают на большинстве квадов. Просто установите и попробуйте сами! Чтобы ваш аппарат летал ещё лучше, мы добавили совершенно новый экспериментальный режим, улучшающий реакцию на отклонения стиков за счёт фильтрации, а не интерполяции. Подробнее о настройке 3.4 для оптимальной лётной производительности читайте в [этих заметках](/docs/wiki/tuning/older/3-4-tuning-notes).
 
-We've also put a lot of effort into optimising the performance of the firmware, especially for boards with an F7 MCU. Now you can go and buy that shiny new F7 board, while your friends still struggle with their boards with F3 and F4. :wink:
+Мы также много потрудились над оптимизацией производительности прошивки, особенно для плат с MCU F7. Теперь можно пойти и купить ту блестящую новую плату F7, пока друзья всё ещё мучаются со своими платами на F3 и F4. :wink:
 
-For pilots who are into long range flying, we have added the brand new ['GPS Rescue' mode](/docs/wiki/guides/archive/GPS-Rescue-Mode). It is a simplified version of the 'return to home' mode that exists in other, more navigation oriented firmware, and the great news is that all it needs to work is a GPS, no fiddling to make a compass work required!
+Для пилотов, увлечённых дальними полётами, мы добавили совершенно новый [режим «GPS Rescue»](/docs/wiki/guides/archive/GPS-Rescue-Mode). Это упрощённая версия режима «возврат домой», существующего в другой, более навигационно ориентированной прошивке, и замечательная новость в том, что для его работы нужен только GPS — никаких возни с компасом!
 
-Last but not least, we've also added a bunch of new features to improve the convenience of using Betaflight: You can now copy / paste your logs from an SD card or the on board flash chip by [mounting the flight controller as a storage device](/docs/wiki/guides/current/Mass-Storage-Device-Support), and you can use your flight controller / TX to [emulate a joystick](/docs/wiki/guides/current/HID-Joystick-Support) with no extra hardware needed, in order to fly on a simulator.
+И последнее, но не менее важное: мы добавили ряд новых функций для удобства работы с Betaflight. Теперь можно копировать логи с SD-карты или встроенной микросхемы flash, [подключив полётный контроллер как устройство хранения](/docs/wiki/guides/current/Mass-Storage-Device-Support), а также использовать полётный контроллер или передатчик, чтобы [эмулировать джойстик](/docs/wiki/guides/current/HID-Joystick-Support) без дополнительного оборудования — например, чтобы полетать на симуляторе.
 
-If you are upgrading from an earlier version of Betaflight, please read the following section containing a list of things that you might have to change in your configuration.
+Если вы обновляетесь с более ранней версии Betaflight, прочитайте следующий раздел со списком того, что, возможно, придётся изменить в конфигурации.
 
-We have tried to make this release as bug free as possible. If you still find a **bug**, please report it back to us by opening an **issue [here](https://github.com/betaflight/betaflight/issues)**.
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите нам, открыв **issue [здесь](https://github.com/betaflight/betaflight/issues)**.
 
-Happy Props!
-
-
-## Important information when upgrading
-
-- A number of changes and improvements in this release require changes to the Betaflight App. These changes have been added to Betaflight configurator 10.3.1 (installation instructions [here](https://github.com/betaflight/betaflight-configurator#installation)). Please update your Betaflight configurator to version 10.3.1. If you are using the Blackbox Log Viewer, there is an updated version 3.1.0 to go with Betaflight 3.4 (installation instructions [here](https://github.com/betaflight/blackbox-log-viewer#installation));
-- as part of the overhaul of the various filter stages, and improvements to the PID loop, the default settings have been re-evaluated and updated. The new default values are designed to make optimal use of the new filtering and improved PID loop, and be flyable with (almost) any hardware. Even if your current set up is working ok, it is probably worthwhile to try and only restore the non-filtering / PID loop settings, and have a go with the new default values (store your old `diff` in a safe place, just in case you don't like the new values :wink:). ([#6036](https://github.com/betaflight/betaflight/pull/6036));
-- also as part of the filtering overhaul, the names of the debug modes available to log filtering / tuning data have been improved `NOTCH` (gyro data after scaling, before filtering) is now `GYRO_SCALED`, `GYRO` (gyro data after all filtering has been applied) is now `GYRO_FILTERED` ([#6059](https://github.com/betaflight/betaflight/pull/6059));
-- the upper limit of `dterm_setpoint_weight` has been increased to 2000 (corresponding to a value of 20 for 'D Setpoint Weight' in Betaflight configurator). This means that pilots wanting a more 'locked in' stick feeling can increase this value beyond the previous maximum of 254. At the same time, an undocumented scaling change was reverted, and the scale is now again how it is described in the Betaflight App. If you are using a custom setting for `dterm_setpoint_weight`, divide your value by 1.27 to get the new value that will give you the same feeling as between 3.1.6 and 3.4.0 ([#5945](https://github.com/betaflight/betaflight/pull/5945), [#6052](https://github.com/betaflight/betaflight/pull/6052));
-- DShot beacon configuration has been changed. Now the `beacon` CLI command can be used analogous to how the `beeper` command is used. This allows for the DShot beacon to be disabled individually for the conditions that are supported by it (`RX_SET` and `RX_LOST` at the moment). The old way of disabling the DShot beacon by setting `beeper_dshot_beacon_tone` to `0` is no longer supported. The DShot beacon is disabled for all conditions by default, if you want to enable it, use `beacon <condition name|ALL>` in CLI ([#5891](https://github.com/betaflight/betaflight/pull/5891), [#6070](https://github.com/betaflight/betaflight/pull/6070));
-- in previous versions of the firmware, there was a race condition that could cause DShot commands (e.g. activation of crash flip) to be ignored by the ESC when the DShot beacon was active. To prevent this, a timeout has been added to the DShot beacon that prevents arming for 1.2 seconds after the DShot beacon was active ([#6079](https://github.com/betaflight/betaflight/pull/6079));
-- validation has been added for the RSSI configuration. Unlike in previous versions, it is no longer possible to have multiple sources for RSSI configured simultaneously, since only one can be active at any one time. If you have got more than one of the supported RSSI sources (frame error count / ADC / RX channel) configured, all but the first on this list will be disabled ([#5644](https://github.com/betaflight/betaflight/pull/5644));
-- scaling has been added to all RSSI sources. If the RSSI mechanism that you are using does not give you the output range that you want for RSSI, you can now use the `rssi_scale` / `rssi_offset` CLI variables to set the scale and offset for RSSI ([#6001](https://github.com/betaflight/betaflight/pull/6001), [#6032](https://github.com/betaflight/betaflight/pull/6032));
-- the functionality of the crash flip mode has been improved: In addition to the existing front / back / left / right spinning of 2 propellers, it now supports spinning only 1 propeller (by moving the roll / pitch stick diagonally), and spinning 2 props that are diagonally opposite (by moving yaw), in order to yaw the overturned craft. The largest stick deflection in any of these directions determines which properllers are spun ([#5163](https://github.com/betaflight/betaflight/pull/5163));
-- the setting `moron_threshold` for the acceptable noise limit during gyro calibration was renamed to `gyro_calib_noise_limit`. Additionally, a new setting `gyro_calib_duration` was added. This allows users to configure a longer minimum gyro calibration duration (in 1/10ths of seconds, default: 125). Using a larger setting here will result in reduced gyro drift, which is helpful when flying line of sight ([#5932](https://github.com/betaflight/betaflight/pull/5932));
-- unfortunately bugfixes and improvements in the flight controller core functionality have led to an increase of the firmware size, causing it to overflow the available space on a number of F3 based flight controllers. As a result, some features have had to be removed from a number of F3 based flight controllers in order to make the firmware fit into flash. The following targets are affected: BETAFLIGHTF3, COLIBRI\_RACE, FRSKYF3, FURYF3OSD, LUX\_RACE, MIDELICF3, OMNIBUS, RCEXPLORERF3, RG\_SSD\_F3, SPRACINGF3EVO, SPRACINGF3NEO;
-- the OSD elements `osd_crosshairs` (crosshairs) and `osd_ah_sbar` (artificial horizon sidebar) have been renamed in CLI to `osd_crosshairs_pos` and `osd_ah_sbar_pos` to make them consistent with the naming of OSD elements. If you are using these elements, please manually change the names in your backup before restoring ([#5534](https://github.com/betaflight/betaflight/pull/5534));
-- the range of the `vtx_band` parameter in CLI was extended to start at 0 instead of 1. Setting `vtx_band = 0` allows users of VTX using the SmartPort or Tramp protocols to set the desired frequency directly via the `vtx_freq` parameter. Since direct frequency setting is not supported by the RTC6705 (onboard) VTX driver `vtx_band = 0` does not work for these VTX, and should not be used ([#5465](https://github.com/betaflight/betaflight/pull/5465)).
+Хороших пропеллеров!
 
 
-## Major features:
+## Важная информация при обновлении {#important-information-when-upgrading}
 
-- Overhauled and improved filtering ([#5391](https://github.com/betaflight/betaflight/pull/5391), [#5458](https://github.com/betaflight/betaflight/pull/5458));
-- Optimised and massively improved the performance on F7 ([#5674](https://github.com/betaflight/betaflight/pull/5674));
-- Added GPS rescue mode ([#5753](https://github.com/betaflight/betaflight/pull/5753), [#5764](https://github.com/betaflight/betaflight/pull/5764));
-- Added support for accessing SD card / onboard flash as USB mass storage device (MSC) ([#5443](https://github.com/betaflight/betaflight/pull/5443), [#5629](https://github.com/betaflight/betaflight/pull/5629), [#5650](https://github.com/betaflight/betaflight/pull/5650));
-- Added support for reading RC input as USB joystick (HID) ([#5478](https://github.com/betaflight/betaflight/pull/5478), [#5596](https://github.com/betaflight/betaflight/pull/5596));
-- Added support for CMS configuration over CRSF ([#5743](https://github.com/betaflight/betaflight/pull/5743));
-- Added support for experimental filter based RC channel smoothing ([#6017](https://github.com/betaflight/betaflight/pull/6017)).
-
-
-## Minor features:
-
-- Added acro trainer mode ([#5970](https://github.com/betaflight/betaflight/pull/5970));
-- Added throttle boost mode ([#5508](https://github.com/betaflight/betaflight/pull/5508));
-- Added support for throttle limiting ([#5608](https://github.com/betaflight/betaflight/pull/5608));
-- Added PID loop improvements ([#5968](https://github.com/betaflight/betaflight/pull/5968), [#5963](https://github.com/betaflight/betaflight/pull/5963), [#5962](https://github.com/betaflight/betaflight/pull/5962));
-- Added support for accelerated [yaw spin recovery](/docs/wiki/guides/current/Yaw-Spin-Recovery-and-Gyro-Overflow-Detect) ([#5706](https://github.com/betaflight/betaflight/pull/5706));
-- Added support for direct adjustment of PID values through an RC channel ([#5584](https://github.com/betaflight/betaflight/pull/5584));
-- Added support for multiple overclocking speeds ([#5193](https://github.com/betaflight/betaflight/pull/5193));
-- Added MCU temperature monitoring ([#5322](https://github.com/betaflight/betaflight/pull/5322));
-- Added paralyse mode ([#5851](https://github.com/betaflight/betaflight/pull/5851));
-- Added support for QMC5883L compass ([#5309](https://github.com/betaflight/betaflight/pull/5309));
-- Added support for W25M flash chips ([#5722](https://github.com/betaflight/betaflight/pull/5722)).
+- Ряд изменений и улучшений в этом выпуске требует изменений в приложении Betaflight. Эти изменения добавлены в Betaflight configurator 10.3.1 (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)). Пожалуйста, обновите Betaflight configurator до версии 10.3.1. Если вы используете Blackbox Log Viewer, для Betaflight 3.4 есть обновлённая версия 3.1.0 (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation));
+- в рамках переработки различных каскадов фильтров и улучшений PID-цикла настройки по умолчанию пересмотрены и обновлены. Новые значения по умолчанию рассчитаны на оптимальное использование новой фильтрации и улучшенного PID-цикла и на полёты практически на любом оборудовании. Даже если ваша текущая конфигурация работает нормально, вероятно, стоит попробовать восстановить только настройки, не связанные с фильтрацией и PID-циклом, и попробовать новые значения по умолчанию (сохраните старый `diff` в надёжном месте на случай, если новые значения не понравятся :wink:). ([#6036](https://github.com/betaflight/betaflight/pull/6036));
+- также в рамках переработки фильтрации улучшены названия режимов отладки для записи данных фильтрации и настройки: `NOTCH` (данные гироскопа после масштабирования, до фильтрации) теперь `GYRO_SCALED`, `GYRO` (данные гироскопа после всей фильтрации) теперь `GYRO_FILTERED` ([#6059](https://github.com/betaflight/betaflight/pull/6059));
+- верхний предел `dterm_setpoint_weight` увеличен до 2000 (что соответствует значению 20 для «D Setpoint Weight» в Betaflight configurator). Это значит, что пилоты, желающие более «сбитого» ощущения стиков, могут увеличить это значение сверх прежнего максимума 254. Одновременно отменено недокументированное изменение масштабирования, и шкала снова соответствует описанной в приложении Betaflight. Если вы используете собственную настройку `dterm_setpoint_weight`, разделите своё значение на 1,27, чтобы получить новое значение с тем же ощущением, как между 3.1.6 и 3.4.0 ([#5945](https://github.com/betaflight/betaflight/pull/5945), [#6052](https://github.com/betaflight/betaflight/pull/6052));
+- изменена настройка DShot beacon. Теперь команду CLI `beacon` можно использовать аналогично команде `beeper`. Это позволяет отключать DShot beacon отдельно для поддерживаемых им условий (на данный момент `RX_SET` и `RX_LOST`). Старый способ отключения DShot beacon установкой `beeper_dshot_beacon_tone` в `0` больше не поддерживается. По умолчанию DShot beacon отключён для всех условий; чтобы включить его, используйте в CLI `beacon <condition name|ALL>` ([#5891](https://github.com/betaflight/betaflight/pull/5891), [#6070](https://github.com/betaflight/betaflight/pull/6070));
+- в предыдущих версиях прошивки была гонка, из-за которой команды DShot (например, включение crash flip) могли игнорироваться ESC, когда был активен DShot beacon. Чтобы это предотвратить, в DShot beacon добавлен тайм-аут, который не даёт армировать в течение 1,2 секунды после активности DShot beacon ([#6079](https://github.com/betaflight/betaflight/pull/6079));
+- добавлена проверка конфигурации RSSI. В отличие от предыдущих версий, больше нельзя одновременно настроить несколько источников RSSI, поскольку активным в любой момент может быть только один. Если у вас настроено больше одного поддерживаемого источника RSSI (счётчик ошибок кадров / ADC / канал RX), все, кроме первого в этом списке, будут отключены ([#5644](https://github.com/betaflight/betaflight/pull/5644));
+- масштабирование добавлено для всех источников RSSI. Если используемый механизм RSSI не даёт нужного диапазона вывода RSSI, теперь можно задать масштаб и смещение для RSSI переменными CLI `rssi_scale` / `rssi_offset` ([#6001](https://github.com/betaflight/betaflight/pull/6001), [#6032](https://github.com/betaflight/betaflight/pull/6032));
+- улучшена работа режима crash flip: помимо существующего вращения 2 пропеллеров вперёд / назад / влево / вправо, теперь поддерживается вращение только 1 пропеллера (при отклонении стика крена или тангажа по диагонали) и вращение 2 противоположных по диагонали пропеллеров (при отклонении рыскания), чтобы развернуть перевёрнутый аппарат по рысканию. Наибольшее отклонение стика в любом из этих направлений определяет, какие пропеллеры будут вращаться ([#5163](https://github.com/betaflight/betaflight/pull/5163));
+- настройка `moron_threshold`, задающая допустимый предел шума при калибровке гироскопа, переименована в `gyro_calib_noise_limit`. Кроме того, добавлена новая настройка `gyro_calib_duration`. Она позволяет задать более длительную минимальную продолжительность калибровки гироскопа (в десятых долях секунды, по умолчанию: 125). Большее значение уменьшает дрейф гироскопа, что полезно при полётах в прямой видимости ([#5932](https://github.com/betaflight/betaflight/pull/5932));
+- к сожалению, исправления ошибок и улучшения основной функциональности полётного контроллера привели к увеличению размера прошивки, из-за чего она перестала помещаться в доступное место на ряде полётных контроллеров на F3. В результате из некоторых полётных контроллеров на F3 пришлось убрать ряд функций, чтобы прошивка помещалась во flash. Затронуты следующие таргеты: BETAFLIGHTF3, COLIBRI\_RACE, FRSKYF3, FURYF3OSD, LUX\_RACE, MIDELICF3, OMNIBUS, RCEXPLORERF3, RG\_SSD\_F3, SPRACINGF3EVO, SPRACINGF3NEO;
+- элементы OSD `osd_crosshairs` (перекрестие) и `osd_ah_sbar` (боковая полоса искусственного горизонта) переименованы в CLI в `osd_crosshairs_pos` и `osd_ah_sbar_pos`, чтобы соответствовать именованию элементов OSD. Если вы используете эти элементы, вручную измените имена в резервной копии перед восстановлением ([#5534](https://github.com/betaflight/betaflight/pull/5534));
+- диапазон параметра `vtx_band` в CLI расширен, теперь он начинается с 0 вместо 1. Установка `vtx_band = 0` позволяет пользователям VTX с протоколами SmartPort или Tramp задавать нужную частоту напрямую через параметр `vtx_freq`. Поскольку драйвер VTX RTC6705 (встроенный) не поддерживает прямую установку частоты, `vtx_band = 0` для таких VTX не работает и использовать его не следует ([#5465](https://github.com/betaflight/betaflight/pull/5465)).
 
 
-## New targets:
+## Основные функции: {#major-features}
 
-- Added SPRACINGF7DUAL with dual gyro support ([#5264](https://github.com/betaflight/betaflight/pull/5264)).
+- Переработана и улучшена фильтрация ([#5391](https://github.com/betaflight/betaflight/pull/5391), [#5458](https://github.com/betaflight/betaflight/pull/5458));
+- Оптимизирована и значительно улучшена производительность на F7 ([#5674](https://github.com/betaflight/betaflight/pull/5674));
+- Добавлен режим GPS rescue ([#5753](https://github.com/betaflight/betaflight/pull/5753), [#5764](https://github.com/betaflight/betaflight/pull/5764));
+- Добавлена поддержка доступа к SD-карте и встроенному flash как к устройству USB mass storage (MSC) ([#5443](https://github.com/betaflight/betaflight/pull/5443), [#5629](https://github.com/betaflight/betaflight/pull/5629), [#5650](https://github.com/betaflight/betaflight/pull/5650));
+- Добавлена поддержка чтения входа RC как USB-джойстика (HID) ([#5478](https://github.com/betaflight/betaflight/pull/5478), [#5596](https://github.com/betaflight/betaflight/pull/5596));
+- Добавлена поддержка настройки CMS через CRSF ([#5743](https://github.com/betaflight/betaflight/pull/5743));
+- Добавлена поддержка экспериментального сглаживания каналов RC на основе фильтра ([#6017](https://github.com/betaflight/betaflight/pull/6017)).
+
+
+## Второстепенные функции: {#minor-features}
+
+- Добавлен режим acro trainer ([#5970](https://github.com/betaflight/betaflight/pull/5970));
+- Добавлен режим throttle boost ([#5508](https://github.com/betaflight/betaflight/pull/5508));
+- Добавлена поддержка ограничения газа ([#5608](https://github.com/betaflight/betaflight/pull/5608));
+- Добавлены улучшения PID-цикла ([#5968](https://github.com/betaflight/betaflight/pull/5968), [#5963](https://github.com/betaflight/betaflight/pull/5963), [#5962](https://github.com/betaflight/betaflight/pull/5962));
+- Добавлена поддержка ускоренного [восстановления после раскрутки по рысканию](/docs/wiki/guides/current/Yaw-Spin-Recovery-and-Gyro-Overflow-Detect) ([#5706](https://github.com/betaflight/betaflight/pull/5706));
+- Добавлена поддержка прямой корректировки значений PID через канал RC ([#5584](https://github.com/betaflight/betaflight/pull/5584));
+- Добавлена поддержка нескольких частот разгона ([#5193](https://github.com/betaflight/betaflight/pull/5193));
+- Добавлен мониторинг температуры MCU ([#5322](https://github.com/betaflight/betaflight/pull/5322));
+- Добавлен режим paralyse ([#5851](https://github.com/betaflight/betaflight/pull/5851));
+- Добавлена поддержка компаса QMC5883L ([#5309](https://github.com/betaflight/betaflight/pull/5309));
+- Добавлена поддержка микросхем flash W25M ([#5722](https://github.com/betaflight/betaflight/pull/5722)).
+
+
+## Новые таргеты: {#new-targets}
+
+- Добавлен SPRACINGF7DUAL с поддержкой двух гироскопов ([#5264](https://github.com/betaflight/betaflight/pull/5264)).

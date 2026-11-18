@@ -1,502 +1,502 @@
 ---
 sidebar_position: 13
-sidebar_label: 3.0 Release Notes
+sidebar_label: Заметки о выпуске 3.0
 ---
 
-# 3.0 Release Notes
+# Заметки о выпуске 3.0 {#30-release-notes}
 
-This is really a major release. The full detailed change list can be found in the commit history.
+Это действительно крупный выпуск. Полный подробный список изменений можно найти в истории коммитов.
 [https://github.com/betaflight/betaflight/commits/master]
 
-Here is a 3.0.0 Release overview video by joshuabardwell:
+Видеообзор выпуска 3.0.0 от joshuabardwell:
 [https://www.youtube.com/watch?v=Fz1IcxWpZfg]
 
-Betaflight is a genuine Open Source project with people all over the entire world contributing to the code. It is not just me!
-This 3.0 release had about 15-25 very talented developers involved working day and night for last 2 months.
-I really want to thank everyone who was involved and help me and others to learn more and to make this all happen.
-So many great ideas were born during last week that we can keep developing for upcoming months.
+Betaflight — настоящий проект с открытым исходным кодом, в код которого вносят вклад люди со всего мира. Это не только я!
+В выпуске 3.0 участвовало около 15–25 очень талантливых разработчиков, работавших день и ночь последние 2 месяца.
+Я очень хочу поблагодарить всех, кто участвовал и помог мне и другим узнать больше и всё это осуществить.
+За последнюю неделю родилось столько прекрасных идей, что нам хватит разработки на месяцы вперёд.
 Boris
 
-This version has many changes in the under laying code so has its own section.
+В этой версии много изменений в базовом коде, поэтому у неё есть отдельный раздел.
 
-Plan here to list and explain only the differences from the previous 2.x versions.
+Здесь планируется перечислить и объяснить только отличия от предыдущих версий 2.x.
 
-From Boris for those just trying 3.0:
-Just use things available in the configurator and leave the rest on default.
+От Boris для тех, кто только пробует 3.0:
+Просто используйте то, что доступно в configurator, а остальное оставьте по умолчанию.
 
-Betaflight has 2 different goals.
+У Betaflight две разные цели.
 
-1) have super stable firmware with solid defaults to just be able to fly when you want
+1) иметь суперстабильную прошивку с надёжными значениями по умолчанию, чтобы просто летать, когда захочется
 
-2) from scientific point of view it is good to keep improving and introduce new features where those who like to experiment can play with ans give valuable feedback. These are mostly burried in the cli
+2) с научной точки зрения полезно постоянно улучшать и вводить новые функции, с которыми любители экспериментов могут играть и давать ценные отзывы. Большинство из них спрятано в CLI
 
-### Betaflight 3.0.1 (3.0 patch 1)
+### Betaflight 3.0.1 (патч 3.0) {#betaflight-301-30-patch-1}
 
-- Finalized OSD Code. (More OSD configuration options)
-- Changed Relaxation Parameter to act as transition (Helps better against bounce backs on higher rates with high setpoint weight). Config's two sliders are now Dterm Setpoint and Dterm Transition. See addition to the 2DOF PIDC description.
-- Fixed non working Baro for some boards
-- Added second notch for gyro (set gyro_notch1_hz and set gyro_notch2_hz, also available in the new 1.8.3 configurator)
-- Added configurable pidSum limit
-- New filter defaults (notch filters enabled by default)
-- Added BEEBRAIN target
+- Завершён код OSD. (Больше вариантов настройки OSD)
+- Параметр Relaxation изменён так, чтобы работать как transition (лучше помогает против отскоков на высоких rates с большим setpoint weight). Два ползунка в конфигурации теперь Dterm Setpoint и Dterm Transition. См. дополнение к описанию 2DOF PIDC.
+- Исправлен неработающий барометр на некоторых платах
+- Добавлен второй notch для гироскопа (set gyro_notch1_hz и set gyro_notch2_hz, также доступны в новом configurator 1.8.3)
+- Добавлен настраиваемый лимит pidSum
+- Новые значения фильтров по умолчанию (notch-фильтры включены по умолчанию)
+- Добавлен таргет BEEBRAIN
 
-## Betaflight 3.0.0-RC14 (F4 Support)
+## Betaflight 3.0.0-RC14 (поддержка F4) {#betaflight-300-rc14-f4-support}
 
-#### Final Release
+#### Финальный выпуск {#final-release}
 
-This is really a major release. The full detailed change list can be found in the commit history.
+Это действительно крупный выпуск. Полный подробный список изменений можно найти в истории коммитов.
 [https://github.com/betaflight/betaflight/commits/master]
 
-Short Summary of changes:
+Краткая сводка изменений:
 
-- STM32 F4 support (working blheli passthrough)
-- Full IO rework
-- Major target separations. Easy implementation for new targets
-- PWM code rework
-- Added OSD integration
-- Major code cleanups and rewrites
-- More configurator integration
-- New Betaflight PID controller based on deg/sec. All of the future development will all happen in this single pid controller. There is still a Legacy PID controller, which is pretty much evolved rewrite. That one will stay the same.
-- The new Betaflight 2DOF PID controller has some additional extra parameters for configuring. Check out the config options in the configurator. This PID controller allowes less overshoot percentage and less Derivative needed to get the same affect.
-- RC Interpolation added back with multiple options. (Use Auto for automatic rx rate configuration)
-- Added "diff" cli command for easier backuping of config.
-- Removed Super expo as it is a part of Super Rates and enabled by default.
-- Increased linear rate range. rc_rate higher than 2.0 will become stronger and 255 will give full linear 2000deg/sec. Use configurator rate tool to see visual representation of rates.
-- Smoother RC EXPO curve (Use rate tool in configurator for optimal rate tuning)
+- Поддержка STM32 F4 (работает blheli passthrough)
+- Полная переработка ввода-вывода
+- Серьёзное разделение таргетов. Простая реализация новых таргетов
+- Переработка кода PWM
+- Добавлена интеграция OSD
+- Серьёзная чистка и переписывание кода
+- Больше интеграции с configurator
+- Новый PID-контроллер Betaflight на основе град/с. Всё будущее развитие будет происходить в этом единственном PID-контроллере. Остаётся также Legacy PID-контроллер, который по сути является развитым переписыванием. Он останется тем же.
+- У нового 2DOF PID-контроллера Betaflight есть несколько дополнительных параметров настройки. Посмотрите параметры конфигурации в configurator. Этот PID-контроллер позволяет получить меньший процент перерегулирования и требует меньшей D-составляющей для того же эффекта.
+- Возвращена интерполяция RC с несколькими вариантами. (Используйте Auto для автоматической настройки частоты rx)
+- Добавлена команда CLI «diff» для более удобного резервного копирования конфигурации.
+- Удалён Super expo, поскольку он является частью Super Rates и включён по умолчанию.
+- Расширен диапазон линейных rates. rc_rate выше 2.0 станет сильнее, а 255 даст полные линейные 2000 град/с. Используйте инструмент rates в configurator, чтобы увидеть наглядное представление rates.
+- Более плавная кривая RC EXPO (используйте инструмент rates в configurator для оптимальной настройки rates)
 
-RC2 - Changed defaults / cleanup ONESHOT125 feature
-RC3 - Defaults based on feedback // yaw_axis added to interpolation // add additional config parameters // FIX PPM on KISS
-RC4 - Defaults based on new public tests // Fixed some wrong denom defaults for SPI targets
-RC5 - Defaults based on new public tests // Fix for higher CPU due to filter reinitialisations // Add Sparky2 // Fixes for various targets
-RC6 - Defaults // rename zero throttle stabilisation to pid_at_min_throttle // CLI cleanups
-RC7 - Fix F4 diff/dump crashes // Fix for Sparky2 // Fix for d filter coefficients bug with higher pid denoms // Add new blackbox headers
-RC8 - Defaults (notch filter 260hz) // add "diff showdefaults" command // change some cli names // more MSP parameters // higher gpio speed for i2c gyro targets // added blackbox motor test // Improved FPV angle mix feature // Reduced PID loop busy wait // Added new Target ISHAPEDF3 // Fix PPM for Revo //
-RC9 - Support all targets (ignore int pin on pid loop)
-RC10 - Defaults // Cleanups // Drop betaflight PIDc from OPBL CC3D target (use hex for full support)
-RC11 - Fix for dterm setpoint range // sparky i2c fix
-RC12 - Removed Sonar for naze32 to free some flash space // Removed feature super expo. Super expo is active when srates are set // Increased linear rate range. `rc_rate` higher than 2.0 will become stronger and 255 will give full linear 2000deg/sec // Redefined EXPO like in 2.8.0 RC4 rc_expo is now power expo! // Improved efficiency in rate code // rate cleanup // BlHeli passthrough fixes for F4 // New target RCEXPLORER
-RC13 - Fix drastically rc expo curve around center // Fix anglemix mode in configurator // added forcing into DFU mode for F1 and F3 through cli command dfu // Fix faulty baro detection // Fix broken LEDSTRIP west indicator
-RC14 - disable yaw filter by default // repurpose pterm setpoint weight to apply only on super rates // improve gyro debugging // fix beeper for sparky2
+RC2 — изменены значения по умолчанию / чистка функции ONESHOT125
+RC3 — значения по умолчанию по отзывам // yaw_axis добавлен в интерполяцию // добавлены дополнительные параметры конфигурации // ИСПРАВЛЕН PPM на KISS
+RC4 — значения по умолчанию по новым публичным тестам // исправлены некоторые неверные значения делителей по умолчанию для таргетов SPI
+RC5 — значения по умолчанию по новым публичным тестам // исправление повышенной нагрузки CPU из-за переинициализации фильтров // добавлен Sparky2 // исправления для различных таргетов
+RC6 — значения по умолчанию // переименование zero throttle stabilisation в pid_at_min_throttle // чистка CLI
+RC7 — исправлены падения diff/dump на F4 // исправление для Sparky2 // исправлена ошибка коэффициентов d-фильтра при высоких делителях pid // добавлены новые заголовки blackbox
+RC8 — значения по умолчанию (notch-фильтр 260 Гц) // добавлена команда «diff showdefaults» // изменены некоторые имена в CLI // больше параметров MSP // выше скорость gpio для таргетов с i2c-гироскопом // добавлен тест моторов в blackbox // улучшена функция FPV angle mix // уменьшено ожидание в PID-цикле // добавлен новый таргет ISHAPEDF3 // исправлен PPM для Revo //
+RC9 — поддержка всех таргетов (игнорировать int-пин в PID-цикле)
+RC10 — значения по умолчанию // чистка // убран betaflight PIDc из таргета OPBL CC3D (используйте hex для полной поддержки)
+RC11 — исправление диапазона dterm setpoint // исправление i2c на sparky
+RC12 — убран Sonar для naze32, чтобы освободить место во flash // удалена функция super expo. Super expo активен, когда заданы srates // расширен диапазон линейных rates. `rc_rate` выше 2.0 станет сильнее, а 255 даст полные линейные 2000 град/с // EXPO переопределён как в 2.8.0 RC4, теперь rc_expo — это power expo! // повышена эффективность кода rates // чистка rates // исправления BlHeli passthrough для F4 // новый таргет RCEXPLORER
+RC13 — радикально исправлена кривая rc expo около центра // исправлен режим anglemix в configurator // добавлен принудительный переход в режим DFU для F1 и F3 через команду CLI dfu // исправлено ошибочное определение барометра // исправлен сломанный индикатор west на LED-ленте
+RC14 — yaw-фильтр отключён по умолчанию // pterm setpoint weight переназначен, чтобы применяться только к super rates // улучшена отладка гироскопа // исправлена пищалка для sparky2
 
-New 1.8.0 configurator (RC14) supports some additional tuning parameters. Don't forget to check tool tips for explanations!
-New blackbox 2.5.6 supports all new parameters
+Новый configurator 1.8.0 (RC14) поддерживает некоторые дополнительные параметры настройки. Не забудьте посмотреть подсказки с объяснениями!
+Новый blackbox 2.5.6 поддерживает все новые параметры
 
 1.7.8 configurator (RC12)
 1.7.7 configurator (RC11)
-1.7.6 configurator (RC10) supports some additional tuning parameters. Don't forget to check tooltips for explanations!
-1.7.5 configurator for RC 8 and up supports some additional tuning parameters. Don't forget to check tooltips for explanations!
-The ones who are trying a notch filter on pre RC7 releases and using separate gyro ans pid rate/denom you must upgrade to RC7 as there was a bug in coefficient calculation.
+Configurator 1.7.6 (RC10) поддерживает некоторые дополнительные параметры настройки. Не забудьте посмотреть подсказки с объяснениями!
+Configurator 1.7.5 для RC 8 и выше поддерживает некоторые дополнительные параметры настройки. Не забудьте посмотреть подсказки с объяснениями!
+Тем, кто пробует notch-фильтр на релизах до RC7 и использует отдельные частоты/делители гироскопа и pid, необходимо обновиться до RC7, поскольку была ошибка в расчёте коэффициентов.
 
-Use 1.7.2 configurator for up to RC 7.
+Используйте configurator 1.7.2 для версий до RC 7 включительно.
 
-1.7.1 configurator supports some additional tuning parameters. Don't forget to check tooltips for explanations!
+Configurator 1.7.1 поддерживает некоторые дополнительные параметры настройки. Не забудьте посмотреть подсказки с объяснениями!
 
-The PID from 2.x versions can transfer to 3.0 as the scaling is the same, but you may expect that it should be possible to get higher PID's despite the same PID scaling due to new PID controller functionalities.
+PID из версий 2.x можно перенести в 3.0, поскольку масштабирование то же, но стоит ожидать, что благодаря новым возможностям PID-контроллера можно получить более высокие PID при том же масштабировании.
 
-### New CLI commands
+### Новые команды CLI {#new-cli-commands}
 
-Note that most are better to set using the new BetaFlight Config GUI.
-If a CLI command is not listed here then it is most likely not changed so look in the 'CLI command' page.
-If in error, missing, etc then post a note about what is wrong in Boris' thread.
-Be sure you type 'help' in the CLI to see all commands.
+Учтите, что большинство из них лучше задавать через новый интерфейс BetaFlight Config.
+Если команда CLI здесь не указана, скорее всего она не изменилась — смотрите страницу «CLI command».
+Если что-то ошибочно, отсутствует и т. п., напишите о проблеме в теме Boris'.
+Обязательно введите «help» в CLI, чтобы увидеть все команды.
 
-#### diff
+#### diff {#diff}
 
-To see what differs from default. This is handy to learn what the config GUI does with CLI settings.
-This is also a better output for posting your CLI since then you post only setting that are different from the defaults instead of a 'dump' which outputs everything.
+Показывает, что отличается от значений по умолчанию. Удобно, чтобы понять, что интерфейс конфигурации делает с настройками CLI.
+Это также лучший вывод для публикации вашего CLI, поскольку вы публикуете только настройки, отличающиеся от значений по умолчанию, вместо «dump», который выводит всё.
 
-#### diff all
+#### diff all {#diff-all}
 
-shows differences in all profiles and rate profiles
+показывает различия во всех профилях и профилях rates
 
-#### diff all commented
+#### diff all commented {#diff-all-commented}
 
-to see defaults
+чтобы увидеть значения по умолчанию
 
-#### feature SUPEREXPO_RATES or feature -SUPEREXPO_RATES
+#### feature SUPEREXPO_RATES или feature -SUPEREXPO_RATES {#feature-superexpo_rates-or-feature--superexpo_rates}
 
-Enables or disables the SuperExpo. If disabled as a Feature it can still be enable from a AUX (Mode tab) switch.
+Включает или выключает SuperExpo. Если он отключён как функция, его всё равно можно включить переключателем AUX (вкладка Mode).
 
-RC12- Removed feature super expo. Super expo is active when srates are set
-This means that if you used rc expo you may need to readjust it. Just lower it.
-Super expo feature is removed. Needs some cleanups though in the cli, but it is actually not there anymore. Superexpo is automatically active when you use srates (old rate). When 0 it is disabled.
-The ones who like to have linear rates without super expo can now increase rc rate. All rc rates above 2.0 are now having much higher incremental. 2.18 is I believe already 1000deg/sec and 2.55 is 2000deg/sec.
-Than you can add some rc expo.
-This new solution offers more flexible rate behavior for everyone.
-Also when you don't use rc expo now cpu usage will be lower as it the calculation is not performed anymore. Same for srates. If you don't use them than super expo calculations are not performed.
+RC12 — удалена функция super expo. Super expo активен, когда заданы srates
+Это значит, что если вы использовали rc expo, возможно, придётся его подстроить. Просто уменьшите его.
+Функция super expo удалена. Правда, в CLI ещё нужна небольшая чистка, но фактически её больше нет. Superexpo автоматически активен, когда вы используете srates (старый rate). При 0 он отключён.
+Те, кто любит линейные rates без super expo, теперь могут увеличить rc rate. У всех rc rates выше 2.0 теперь гораздо больший прирост. 2.18, я думаю, это уже 1000 град/с, а 2.55 — 2000 град/с.
+Затем можно добавить немного rc expo.
+Это новое решение даёт более гибкое поведение rates для всех.
+Кроме того, если вы не используете rc expo, теперь нагрузка на CPU будет ниже, поскольку расчёт больше не выполняется. То же для srates. Если вы их не используете, расчёты super expo не выполняются.
 
-The current configurator doesn't display these rates properly, but that will happen soon when configurator gets an update. Probably next week.
+Текущий configurator отображает эти rates некорректно, но это скоро исправят с обновлением configurator. Вероятно, на следующей неделе.
 
-#### set rc_interpolation = AUTO
+#### set rc_interpolation = AUTO {#set-rc_interpolation--auto}
 
 *[OFF, PRESET, AUTO, MANUAL]*
 
-This feature can cause the CPU to work harder to be able to run higher d setpoint weights and get cleaner motor outputs. Set to OFF if CPU loading is too high.
-Note: Auto rc interpolation detects rx speed based on the reported speed by rx itself. But some receivers like also X4RS can report 9ms interval while it is actually 18ms on roll and pitch when using more channels than 8.
+Эта функция может заставить CPU работать интенсивнее, чтобы можно было использовать более высокие d setpoint weights и получать более чистый выход моторов. Установите OFF, если нагрузка на CPU слишком высока.
+Примечание: автоинтерполяция RC определяет скорость rx по скорости, сообщаемой самим rx. Но некоторые приёмники, например X4RS, могут сообщать интервал 9 мс, тогда как фактически он 18 мс по крену и тангажу при использовании более 8 каналов.
 
-#### set rc_interpolation_interval = 19
+#### set rc_interpolation_interval = 19 {#set-rc_interpolation_interval--19}
 
 *[1..50]*
 
-#### set motor_pwm_protocol = OFF
+#### set motor_pwm_protocol = OFF {#set-motor_pwm_protocol--off}
 
 *[OFF, ONESHOT125, ONESHOT42, MULTISHOT, BRUSHED]*
 
-#### set zero_throttle_stabilisation = OFF
+#### set zero_throttle_stabilisation = OFF {#set-zero_throttle_stabilisation--off}
 
 *[ON, OFF]*
 
-NOTE: this is only in versions up to RC5. In RC6 and up it is changed to:
+ПРИМЕЧАНИЕ: это только в версиях до RC5. В RC6 и выше это изменено на:
 
-#### pid_at_min_throttle = OFF
+#### pid_at_min_throttle = OFF {#pid_at_min_throttle--off}
 
 *[ON, OFF]*
 
-With this OFF the PIDC does NOT respond to Sticks when Throttle values in below min_check, just like in the original MultiWii, BaseFlight or CleanFlight.
+При значении OFF PIDC НЕ реагирует на стики, когда газ ниже min_check, как в оригинальных MultiWii, BaseFlight или CleanFlight.
 
-#### set airmode_activate_throttle = 1350
+#### set airmode_activate_throttle = 1350 {#set-airmode_activate_throttle--1350}
 
 *[1000..2000]*
 
-That is the THRESHOLD (ACTIVATION) at which Airmode gets turned on the FIRST time the throttle hits this value. Airmode is then ON until DisArmed. This is to keep AirMode OFF while still on the ground. Once throttle goes above this setting AirMode is enabled through the entire throttle range.
+Это ПОРОГ (АКТИВАЦИЯ), при котором Airmode включается ПЕРВЫЙ раз, когда газ достигает этого значения. Затем Airmode включён до разarmирования. Это нужно, чтобы AirMode оставался ВЫКЛЮЧЕННЫМ, пока аппарат на земле. Как только газ поднимается выше этой настройки, AirMode включён во всём диапазоне газа.
 
-#### set yaw_rate_acceleration_limit = 50?
+#### set yaw_rate_acceleration_limit = 50? {#set-yaw_rate_acceleration_limit--50}
 
 *[0..200?]*
- Changed to rate_accel_limit in RC12
+ Изменено на rate_accel_limit в RC12
 
-Yaw rate accel limit is the betaflight (2DOF) PIDC replacement for yaw jump prevention. It works differently and much better. It prevents quick accelerations and decelerations of yaw axis, what were actually causing jumps. For the Legacy PIDC use "d_yaw".
+Yaw rate accel limit — замена в betaflight (2DOF) PIDC для предотвращения прыжков по рысканию. Работает иначе и гораздо лучше. Он предотвращает быстрые ускорения и замедления оси рыскания, которые и вызывали прыжки. Для Legacy PIDC используйте «d_yaw».
 
-What we do with sticks is pushing the multirotors beyond their limits, but pid controller still wants to correct that and ramps up the motors what causes jerky behavior. With accel limits the pid controller has a protection to limit the acceleration and make it smoother what also helps against iterm windups we have seen getting worse on yaw axis.
-Same can also be done for roll and pitch axis what is disabled by default. It can give much smoother flight characteristics.
+Стиками мы выводим мультикоптеры за их пределы, но PID-контроллер всё равно хочет это исправить и раскручивает моторы, что даёт дёрганое поведение. С лимитами ускорения у PID-контроллера есть защита, ограничивающая ускорение и делающая его плавнее, что также помогает против накопления iterm, которое, как мы видели, ухудшается на оси рыскания.
+То же можно сделать для осей крена и тангажа, по умолчанию отключено. Это может дать гораздо более плавные лётные характеристики.
 
-#### set gyro_lowpass_level = HIGH
+#### set gyro_lowpass_level = HIGH {#set-gyro_lowpass_level--high}
 
 *[NORMAL, HIGH]*
 
- Sets how aggressive/steep the cutoff is. Steeper cutoff adds more delay compared to less steep one.
-Boris states: "The gyro doesn't need a very steep cut if you ask me on a descent setup, while dterm is the one what needs more filtering".
+ Задаёт, насколько агрессивным/крутым будет срез. Более крутой срез добавляет больше задержки по сравнению с менее крутым.
+Boris говорит: «Гироскопу, по-моему, не нужен очень крутой срез на приличной конфигурации, а вот dterm — это то, что нуждается в большей фильтрации».
 
-### The following CLI commands are Per PROFILE so can be different in each Profile.
+### Следующие команды CLI относятся к КАЖДОМУ ПРОФИЛЮ, поэтому могут различаться в разных профилях. {#the-following-cli-commands-are-per-profile-so-can-be-different-in-each-profile}
 
-#### set pid_tolerance_band = 0
+#### set pid_tolerance_band = 0 {#set-pid_tolerance_band--0}
 
 *[0..200]*
 
-#### set tolerance_band_min_reduction = 40
+#### set tolerance_band_min_reduction = 40 {#set-tolerance_band_min_reduction--40}
 
 *[0..100]*
 
-Reduces "hunting" effect from pid controller.
-What does the pid controller do? It hunts for error all the time. Its mainly P and D what are the quickest ones. The problem is that when error is very small like in forward flight or hover where not much error needs to be corrected the pid controller gets more "relaxed" to not keep looking for perfection. The amount of pid relaxation is determined in percentage in tolerance_band_min_reduction.
-You can for example remove yaw noise on this way till certain level, but you may need to retune.
+Уменьшает эффект «охоты» PID-контроллера.
+Что делает PID-контроллер? Он всё время ищет ошибку. В основном это P и D — самые быстрые. Проблема в том, что когда ошибка очень мала, как в прямом полёте или висении, где немногое нужно корректировать, PID-контроллер становится более «расслабленным» и не ищет идеала. Величина расслабления PID задаётся в процентах в tolerance_band_min_reduction.
+Так можно, например, убрать шум рыскания до определённого уровня, но может потребоваться перенастройка.
 
-#### set pid_controller = BETAFLIGHT
+#### set pid_controller = BETAFLIGHT {#set-pid_controller--betaflight}
 
 *[LEGACY, BETAFLIGHT]*
 
-#### set dterm_lowpass_level = HIGH
+#### set dterm_lowpass_level = HIGH {#set-dterm_lowpass_level--high}
 
 *[NORMAL, HIGH]*
 
- Sets how aggressive/steep the cutoff is. Steeper cutoff adds more delay compared to less steep one.
+ Задаёт, насколько агрессивным/крутым будет срез. Более крутой срез добавляет больше задержки по сравнению с менее крутым.
 
-#### set dterm_lowpass = 100
-
-*[0..500]*
-
-#### set dterm_notch_hz = 0
-
-Set to zero disables the filter.
+#### set dterm_lowpass = 100 {#set-dterm_lowpass--100}
 
 *[0..500]*
 
-#### set dterm_notch_cutoff = 150
+#### set dterm_notch_hz = 0 {#set-dterm_notch_hz--0}
+
+Установка в ноль отключает фильтр.
+
+*[0..500]*
+
+#### set dterm_notch_cutoff = 150 {#set-dterm_notch_cutoff--150}
 
 *[1..500]*
 
-#### set dterm_setpoint_weight = 120
+#### set dterm_setpoint_weight = 120 {#set-dterm_setpoint_weight--120}
 
 *[1..200]*
 
-### Changes in RC8 CLI
- New settings
+### Изменения в CLI RC8 {#changes-in-rc8-cli}
+ Новые настройки
 
-#### set blackbox_on_motor_test = OFF
+#### set blackbox_on_motor_test = OFF {#set-blackbox_on_motor_test--off}
 
 *[OFF,ON]*
 
-#### diff showdefaults
+#### diff showdefaults {#diff-showdefaults}
 
- New Defaults
-#### set dterm_notch_hz = 260
+ Новые значения по умолчанию
+#### set dterm_notch_hz = 260 {#set-dterm_notch_hz--260}
 
-#### set dterm_not
+#### set dterm_not {#set-dterm_not}
 off = 160
 
-#### set pid_at_min_throttle = ON
+#### set pid_at_min_throttle = ON {#set-pid_at_min_throttle--on}
 
-#### set failsafe_procedure = DROP
+#### set failsafe_procedure = DROP {#set-failsafe_procedure--drop}
 
 *[AUTO-LAND,DROP]*
 
-### Changes in RC12 CLI
+### Изменения в CLI RC12 {#changes-in-rc12-cli}
 
-Rc rate will be represented in deg/sec on the new configurator. That is your max stick reflection.
-Also expo and other stuff will eventually be showed correctly with proper naming.
+В новом configurator rc rate будет отображаться в град/с. Это ваше максимальное отклонение стика.
+Также expo и прочее со временем будут отображаться корректно и с правильными названиями.
 
-#### set rate_accel_limit = 0
-
-*[0..1000]*
-Increasing can help decrease Bounce back on low power copters.
-
-#### set yaw_rate_accel_limit = 220
+#### set rate_accel_limit = 0 {#set-rate_accel_limit--0}
 
 *[0..1000]*
-Name changed.  See "yaw_rate_acceleration_limit" above for description.
+Увеличение может помочь уменьшить отскок на маломощных коптерах.
 
-#### set accum_threshold = 130
+#### set yaw_rate_accel_limit = 220 {#set-yaw_rate_accel_limit--220}
+
+*[0..1000]*
+Имя изменено. Описание см. в «yaw_rate_acceleration_limit» выше.
+
+#### set accum_threshold = 130 {#set-accum_threshold--130}
 
 *[15..1000]*
-#### set yaw_accum_threshold = 32
+#### set yaw_accum_threshold = 32 {#set-yaw_accum_threshold--32}
 
 *[15..1000]*
 
-#### set iterm_throttle_gain = 0
+#### set iterm_throttle_gain = 0 {#set-iterm_throttle_gain--0}
 
 *[0..200]*
-Joshua Bardwell's comment:
-iterm_throttle_gain came from a suggestion I made to increase I gain roughly as the derivative of the throttle position. I noticed that I was having to increase I gain significantly higher--maybe 20 points or so--to keep pitch consistent on throttle punch and chops. So I proposed that the I term be artificially boosted when the throttle was moving quickly. iterm_throttle_gain controls the strength of this parameter.
+Комментарий Joshua Bardwell:
+iterm_throttle_gain появился из моего предложения увеличивать I gain примерно как производную положения газа. Я заметил, что мне приходится значительно повышать I gain — баллов на 20 — чтобы удерживать стабильный тангаж при резкой даче и сбросе газа. Поэтому я предложил искусственно усиливать I-составляющую, когда газ меняется быстро. iterm_throttle_gain управляет силой этого параметра.
 
-#### set zero_cross_allowance = 2
+#### set zero_cross_allowance = 2 {#set-zero_cross_allowance--2}
 
 *[0..50]*
 
-#### rc_rate, rc_rate_yaw
+#### rc_rate, rc_rate_yaw {#rc_rate-rc_rate_yaw}
 
-linear rate without curves. Configurable up to 2000deg/sec
-#### roll_srate, pitch_srate, yaw_srate
+линейный rate без кривых. Настраивается до 2000 град/с
+#### roll_srate, pitch_srate, yaw_srate {#roll_srate-pitch_srate-yaw_srate}
 
-super expo rate like it was already, but now doesnt need a feature for being activated. Set it to 0 and super expo is disabled. You can now even have super expo on one axis and not on another for example
-#### rc expo
+super expo rate как и раньше, но теперь для активации не нужна отдельная функция. Задайте 0, и super expo отключён. Теперь super expo может быть, например, на одной оси и отсутствовать на другой
+#### rc expo {#rc-expo}
 
-new expo what needs lower numbers with smoother curve and more center feel configurability. Useful particularly for linear rates.
+новый expo, требующий меньших чисел, с более плавной кривой и большей настраиваемостью ощущения в центре. Особенно полезен для линейных rates.
 
-Note: The Srates replace the old rates for Roll, Pitch & Yaw so still can be adjusted with Apps that use MSP like MWOSD.
+Примечание: Srates заменяют старые rates для крена, тангажа и рыскания, поэтому их по-прежнему можно настраивать приложениями, использующими MSP, например MWOSD.
 
-A tip of tuning super expo rates.
+Совет по настройке rates super expo.
 
-Configure rc rate for how you want your mid stick to feel and than just add more or less srates to change transition and max stick reflection.
-Good thing about srates is that it kind of tries to keep the same mid stick while the extremes do change. Its like inverted expo idea.
+Настройте rc rate так, как хотите ощущать середину стика, а затем просто добавьте больше или меньше srates, чтобы изменить переход и максимальное отклонение стика.
+Хорошее в srates то, что они вроде бы стараются сохранить ту же середину стика, хотя крайние значения меняются. Это как идея инвертированного expo.
 
-Post by ctzsnooze explaining these settings:
+Пост ctzsnooze с объяснением этих настроек:
 [http://www.rcgroups.com/forums/showpost.php?p=35602942&postcount=37292]
 
-Post by Boris showing Old verse New rates with and without using SRATE settings:
+Пост Boris, показывающий старые и новые rates с настройками SRATE и без них:
 [http://www.rcgroups.com/forums/showpost.php?p=35704903&postcount=38205]
 
-Note: See the FAQ "What is the story on the different Rates and Expos?" for an in depth explanation on the history of Rates and Expos.
+Примечание: подробное объяснение истории Rates и Expos см. в FAQ «What is the story on the different Rates and Expos?».
 
-### Changes & new in RC13 CLI
+### Изменения и новое в CLI RC13 {#changes--new-in-rc13-cli}
 
-command dfu
-forcing into DFU mode for F1 and F3
+команда dfu
+принудительный переход в режим DFU для F1 и F3
 
-### Changes & new in RC14 CLI
+### Изменения и новое в CLI RC14 {#changes--new-in-rc14-cli}
 
-repurpose pterm setpoint weight to apply only on super rates
+pterm setpoint weight переназначен, чтобы применяться только к super rates
 
-## Discussions on using the new features:
+## Обсуждения использования новых функций: {#discussions-on-using-the-new-features}
 
-### Legacy PID controller
+### Legacy PID-контроллер {#legacy-pid-controller}
 
-This is a rewritten MWREWRITE PID controller that uses integer math instead of Floating point math.
-Some may like this one better and it is also recommended to run faster PID loop rates on F1 processors.
+Это переписанный PID-контроллер MWREWRITE, использующий целочисленную математику вместо математики с плавающей точкой.
+Некоторым он может понравиться больше, и на процессорах F1 рекомендуется запускать более быстрые PID-циклы.
 
-### Betaflight 2DOF PID controller
+### 2DOF PID-контроллер Betaflight {#betaflight-2dof-pid-controller}
 
-This is a NEW PIDC controller.
-All components P, I and D work completely independent from each other. That means it is a parallel PID controller.
-On top of that also the setpoint weight from 2DOF architecture is used for Derivative component. So technically it is a Kp, Ki, Kd, c from pid2 in [here.](https://www.mathworks.com/help/control/ug/two-degree-of-freedom-2-dof-pid-controllers.html?s_tid=gn_loc_drop)
+Это НОВЫЙ контроллер PIDC.
+Все компоненты P, I и D работают полностью независимо друг от друга. То есть это параллельный PID-контроллер.
+Кроме того, setpoint weight из архитектуры 2DOF используется и для D-составляющей. Так что технически это Kp, Ki, Kd, c из pid2 [здесь.](https://www.mathworks.com/help/control/ug/two-degree-of-freedom-2-dof-pid-controllers.html?s_tid=gn_loc_drop)
 
-Post from Boris about this differences between the Legacy and 2DOF PIDC:
+Пост Boris об отличиях Legacy и 2DOF PIDC:
 [http://www.rcgroups.com/forums/showpost.php?p=35460572&postcount=35822]
 
-Post from Joshua explaining 2DOF PIDC and setpoint weight:
+Пост Joshua с объяснением 2DOF PIDC и setpoint weight:
 
-Betaflight 3.0's new 2 degree-of-freedom PID controller is one of its most exciting features. Let's learn what the new "setpoint weight" sliders do! I also discuss the new RC interpolation feature.
+Новый PID-контроллер с двумя степенями свободы в Betaflight 3.0 — одна из самых захватывающих функций. Давайте разберёмся, что делают новые ползунки «setpoint weight»! Ещё я рассказываю о новой функции интерполяции RC.
 
-Error in a PID controller can be separated into externally-induced error and error caused by moving the set-point. The 2DOF PID controller allows you to distinguish between these two types of error. In other words, it allows you to control how aggressively the PID controller responds to your stick movements.
+Ошибку в PID-контроллере можно разделить на ошибку, вызванную внешними факторами, и ошибку, вызванную перемещением уставки. 2DOF PID-контроллер позволяет различать эти два типа ошибки. Иными словами, он позволяет управлять тем, насколько агрессивно PID-контроллер реагирует на ваши движения стиков.
 
-P term setpoint weight basically controls overshoot. Higher P term setpoint weight results in sharper stick response, lower P gains, and more overshoot and oscillation. Lower P term setpoint weight results in softer stick response, higher P gains, and less overshoot and oscillation.
+P term setpoint weight по сути управляет перерегулированием. Больший P term setpoint weight даёт более резкую реакцию на стик, меньшие P gains и больше перерегулирования и колебаний. Меньший P term setpoint weight даёт более мягкую реакцию на стик, большие P gains и меньше перерегулирования и колебаний.
 
-D term setpoint weight is harder to describe. Higher D term setpoint weight results in an overall much sharper and more precise flight feel. But it also makes the copter fly less smoothly, since it is responding exactly to every little wiggle and jiggle of the stick. Lower D term setpoint weight results in a smoother, more "organic feeling" flight experience, but also a softer and less precise one.
+D term setpoint weight описать сложнее. Больший D term setpoint weight даёт в целом гораздо более резкое и точное ощущение полёта. Но он же делает полёт коптера менее плавным, поскольку тот точно реагирует на каждое мелкое шевеление стика. Меньший D term setpoint weight даёт более плавное, более «органичное» ощущение полёта, но и более мягкое и менее точное.
 
-A very critical point to understand is that these characteristics ONLY come into play when the PID controller is responding to your stick movements. When the sticks are not moving, or are moving slowly, the effect is less pronounced or nonexistent, and the PID controller works exactly like it used to. So you can think of P, I, and D as tuning the overall response of the copter to all inputs, including external ones like wind blowing on the copter, and the setpoint weight sliders as tuning the way the copter responds specifically to stick movements.
+Очень важно понять, что эти характеристики проявляются ТОЛЬКО когда PID-контроллер реагирует на движения ваших стиков. Когда стики не двигаются или двигаются медленно, эффект слабее или отсутствует, и PID-контроллер работает точно как раньше. Так что P, I и D можно рассматривать как настройку общей реакции коптера на все воздействия, включая внешние, например ветер, дующий на коптер, а ползунки setpoint weight — как настройку того, как коптер реагирует именно на движения стиков.
 
-A video by Joshua about this (note: for 3.0):
+Видео Joshua об этом (примечание: для 3.0):
 [https://www.youtube.com/watch?v=4zncyYdAZPU]
 
-### V3.0.1
+### V3.0.1 {#v301}
 
-Dterm setpoint: 0 = Measurement, 1 = error. Everything above 1 is more error / more stick derivative. 2 = 2 times error.
-Second slider used to be P setpoint as originally described in 2DOF pid controllers and in release candidates, but I didn't find it as useful as I would like so it has been repurposed to be transition for the first slider.
-When going into the roll its error and when returning from roll back to center stick it will be transitioned more into measurement to smooth it out.
-Here it means D setpoint transition of 1 means no transition at all. Its fully error from setpoint weight. When lower than 1 it will soften the transition on returning stick slowly to measurement.
+Dterm setpoint: 0 = Measurement, 1 = error. Всё выше 1 — больше error / больше производной стика. 2 = двукратный error.
+Второй ползунок раньше был P setpoint, как изначально описано в 2DOF PID-контроллерах и релиз-кандидатах, но я не нашёл его настолько полезным, как хотелось бы, поэтому он переназначен в transition для первого ползунка.
+При входе в крен это error, а при возврате крена к центру стика он будет больше переходить в measurement, чтобы сгладить это.
+Здесь это значит, что D setpoint transition, равный 1, означает отсутствие перехода вообще. Это полностью error от setpoint weight. При значении меньше 1 переход смягчается, и при медленном возврате стика он переходит в measurement.
 
-For example if you liked the smoothness of measurement on quick stick inputs etc, but you also like the responsitivity of error, which makes it more robotic than you can find a middle way now. Still high stick response, but without losing the smoothness on stick returns.
-I personally fly 2.0 setpoint with 0.3 transition. 0.3 is like exponential curve on stick returns. It will help slow down the rotational rate faster instead at the last moment to prevent bumpyness.
+Например, если вам нравилась плавность measurement при быстрых движениях стиков и при этом нравится отзывчивость error, которая делает поведение более «роботизированным», теперь можно найти середину. Реакция на стик по-прежнему высокая, но без потери плавности при возврате стика.
+Я лично летаю на 2.0 setpoint с transition 0.3. 0.3 — это как экспоненциальная кривая при возврате стика. Это помогает быстрее снижать скорость вращения в самом конце, предотвращая рывки.
 
-#### Not sure where new info on using the "setpoint weight" sliders and Tuning the newest BetaFlight PIDC (2DOF) should go but for now adding it here. These are Posts from people that have successfully used these to 'tune' out bad behavior.
+#### Не уверен, куда отнести новую информацию об использовании ползунков «setpoint weight» и настройке новейшего BetaFlight PIDC (2DOF), но пока добавлю здесь. Это посты людей, которые успешно применили их, чтобы «вылечить» плохое поведение. {#not-sure-where-new-info-on-using-the-setpoint-weight-sliders-and-tuning-the-newest-betaflight-pidc-2dof-should-go-but-for-now-adding-it-here-these-are-posts-from-people-that-have-successfully-used-these-to-tune-out-bad-behavior}
 
-Maybe this should go into a New FAQ. Post in Boris' thread suggestions.
+Возможно, это стоит вынести в новый FAQ. Пожелания пишите в теме Boris'.
 
-##### General explanation from ctzsnooze:
+##### Общее объяснение от ctzsnooze: {#general-explanation-from-ctzsnooze}
 
-When flying through turbulent air the quad gets lots of external inputs. If the buffeting effect results in errors between your set roll rate and what the gyros report, then the PID system has to make corrections. Most PID systems 'under-correct' external influences simply because 'over-correction' will cause oscillation. When tuning, we aim to get the magnitude of the under-correction to be as small as possible. A very highly tuned quad sits just under the point of self-oscillation all the time. Mostly we don't tune as high as that because it won't tolerate dodgy props and we might get hot motors - however with the new filtering options we can sometimes up-tune without such a problem.
+При полёте в турбулентном воздухе квад получает много внешних воздействий. Если из-за тряски возникают ошибки между заданным вами rate крена и тем, что сообщают гироскопы, системе PID приходится вносить коррекции. Большинство PID-систем «недокорректируют» внешние воздействия просто потому, что «перекоррекция» вызовет колебания. При настройке мы стремимся сделать величину недокоррекции как можно меньше. Очень хорошо настроенный квад постоянно находится чуть ниже точки самоколебания. Обычно мы не настраиваем так высоко, потому что он не потерпит плохих пропеллеров, а моторы могут греться, — однако с новыми вариантами фильтрации иногда можно поднять настройку без такой проблемы.
 
-I takes time to build up and let go. So when flying at medium speed through slightly bumpy air and noticing you have a 'wandering line', more I will usually help. But too much I may mean that once you leave one bank of moving air and enter the next, the accumulated iTerm correction will be going the opposite way and will take some time - about half a second - to 'let go'. So adding more iTerm won't always solve the problem. I certainly won't fix fast buffeting, it is too slow, and 'too much' I may not be helpful even for slow wandering lines.
+I требует времени, чтобы накопиться и «отпустить». Поэтому при полёте на средней скорости в слегка тряском воздухе и заметной «блуждающей линии» больше I обычно помогает. Но слишком большой I может означать, что при выходе из одного слоя движущегося воздуха и входе в следующий накопленная коррекция iTerm пойдёт в обратную сторону, и потребуется некоторое время — около половины секунды — чтобы её «отпустить». Так что увеличение iTerm не всегда решит проблему. Он точно не исправит быструю тряску, он слишком медленный, а «слишком много» I может не помочь даже при медленных блуждающих линиях.
 
-D on the other hand responds immediately to sudden changes, and responds faster as the buffeting becomes faster. It does very little or nothing for slow drifting behaviors (that's what I is for).
+D, напротив, сразу реагирует на резкие изменения и реагирует тем быстрее, чем быстрее тряска. Он почти ничего не делает для медленных дрейфов (для этого нужен I).
 
-P is good for any speed of buffeting but mostly when the angular deviations are larger, rather than small fast deviations for which D is more effective.
+P хорош для любой скорости тряски, но в основном когда угловые отклонения больше, а не для малых быстрых отклонений, где эффективнее D.
 
-If the quad is well tuned and has crisp roll stops, it should fly well in wind as well.
+Если квад хорошо настроен и у него чёткие остановки крена, он будет хорошо летать и на ветру.
 
-If your filtering is heavy, the props are relatively heavy for the motors, and the quad already has issues in prop wash or with wobble, then it probably won't handle wind buffeting very well either.
+Если у вас тяжёлая фильтрация, пропеллеры относительно тяжёлые для моторов и у квада уже есть проблемы в prop wash или с раскачкой, то он, вероятно, тоже будет плохо справляться с тряской от ветра.
 
-If you fly very fast through very turbulent air you need super responsive P and D and responsive lightweight props. The more 'aerodynamic' the quad the better. You may want to push P and D higher than 'normal', and maybe see if you can run with slightly higher filters - i.e. re-tune more aggressively. That tune might put you at risk of hotter motors or other oscillations and demand clean props, so it might not be your 'everyday' tune, but it should generally handle wind that little bit better than a less highly tuned machine.
+Если вы летаете очень быстро в очень турбулентном воздухе, нужны суперотзывчивые P и D и отзывчивые лёгкие пропеллеры. Чем «аэродинамичнее» квад, тем лучше. Возможно, стоит поднять P и D выше «нормы» и посмотреть, можно ли летать с чуть более открытыми фильтрами — то есть настроить агрессивнее. Такая настройка может грозить более горячими моторами или другими колебаниями и требовать чистых пропеллеров, так что это может быть не ваша «повседневная» настройка, но обычно она чуть лучше справляется с ветром, чем менее выжатая машина.
 
-##### Post from QuadMcFly:
+##### Пост от QuadMcFly: {#post-from-quadmcfly}
 
-Well I had an interesting experience trying to tune these silly 5x4.5x3HBN props on my primary acro quad. Mostly I just wanted to see if I could. The key ended up being kind of counter-intuitive.
+У меня был интересный опыт настройки этих дурацких пропеллеров 5x4.5x3HBN на моём основном acro-кваде. В основном мне просто было интересно, смогу ли я. Ключ в итоге оказался довольно контринтуитивным.
 
-Basically I had to screw with the set-point sliders in 3.0.1 to compensate for the slow transition speed of the props, but it was exactly backwards from what I thought. The D set-point slider had to get put almost all the way to the left, and the Transition set-point slider all the way to the right, so essentially that basically equals almost the old "measurement" D calculation method. Then I was able to get my P gains back up to make up for the smoothing of the measurement method and get some snap back. I had to jack D way up too, to get rid of prop wash and it's still not gone entirely, but it's looking pretty darn good! Oh, also my I gains are quite high on both roll and pitch.﻿ I'm pretty pleased with the results! Still a tiny bit of prop wash at high throttle, but I think I can get rid of it with a tiny bit of TPA without sacrificing too much stick feel. Right now my TPA is at 0.
+В общем, мне пришлось покрутить ползунки set-point в 3.0.1, чтобы компенсировать медленный переход пропеллеров, но получилось ровно наоборот от того, что я думал. Ползунок D set-point пришлось сдвинуть почти до упора влево, а ползунок Transition — до упора вправо, так что по сути это почти равно старому «measurement» методу расчёта D. Затем я смог вернуть P gains, чтобы компенсировать сглаживание метода measurement, и вернуть резкость. D тоже пришлось задрать сильно, чтобы убрать prop wash, и он всё ещё не исчез полностью, но выглядит чертовски хорошо! Ещё у меня I gains довольно высокие и по крену, и по тангажу. Результатами я весьма доволен! Остаётся крошечный prop wash на высоком газу, но думаю, что уберу его небольшим количеством TPA без большой потери ощущения стика. Сейчас мой TPA равен 0.
 
-#### Posts from the "BB log video response" thread by Woody_99:
+#### Посты из темы «BB log video response» от Woody_99: {#posts-from-the-bb-log-video-response-thread-by-woody_99}
 
-- problem: Need just a little help with fine tuning a couple of my X quads.
-(130 and 250 size. BF 3.01)
-On a hard, high throttle 180 turn, I get some shaking on both of them.
-Been raising D, and it seems to be helping, but is that the direction I should be going? Motors aren't hot.
-From what I've been able to comprehend, that seems to be right, but wanted to double check that I'm on the right track.
-- suggestion: Yes, raising 'D's should be correct to suppress prop wash as long as motors do not get hot.
-Do run a BB Log to check for oscillations and other bad things.
+- проблема: нужна небольшая помощь с тонкой настройкой пары моих X-квадов.
+(размеры 130 и 250. BF 3.01)
+На резком развороте на 180 на высоком газу у обоих появляется тряска.
+Поднимал D, и это, кажется, помогает, но туда ли я двигаюсь? Моторы не горячие.
+Насколько я понимаю, это правильно, но хотел убедиться, что я на верном пути.
+- совет: Да, поднимать D должно быть правильно для подавления prop wash, если моторы не греются.
+Обязательно запишите BB-лог, чтобы проверить колебания и другое плохое.
 
-ßF 3.0.x is still quite new but in Boris' thread there is discussion on the two sliders in the PID Tab. Seems adjusting these can really help eliminate prop wash and help a copter fly the best. Not many people have posted about these so not much is known on how to adjust them.
+ßF 3.0.x всё ещё довольно новая, но в теме Boris' обсуждают два ползунка на вкладке PID. Похоже, их настройка действительно помогает убрать prop wash и летать как можно лучше. Немногие писали о них, так что об их настройке известно не много.
 
-- Result: Raised D just a couple more points on both quads. Propwash was better, but still there.
-Instead or raising D any further, I thought I would give the top slider (Setpoint Weight) a try. 1st adjustment on the 130 and the propwash is totally gone at a Setpoint Weight of 2.36.
-250 quad, I made the same 1st adjustment. Better still, but still slightly present. Made a second adjustment, and now the shakes are gone from the 2nd quad too. Setpoint Weight at 2.46.
-Both have the Setpoint transition at 0.3.
+- Результат: поднял D ещё на пару пунктов на обоих квадах. Propwash стал лучше, но всё ещё есть.
+Вместо дальнейшего повышения D я решил попробовать верхний ползунок (Setpoint Weight). Первая корректировка на 130 — и propwash полностью исчез при Setpoint Weight 2.36.
+На кваде 250 сделал ту же первую корректировку. Ещё лучше, но всё ещё слегка есть. Сделал вторую корректировку, и теперь тряска ушла и у второго квада. Setpoint Weight 2.46.
+У обоих Setpoint transition 0.3.
 
-Could be just a placebo effect, because I have no clue what the slider does, but both quads are better than ever.
-Motors are slightly above ambient temp, so I think I'm set.
-Wish I could say the same for my batteries. Flies so nice I was really pushing them today.
+Может быть, это просто эффект плацебо, потому что я понятия не имею, что делает ползунок, но оба квада лучше, чем когда-либо.
+Моторы чуть выше температуры окружающей среды, так что, думаю, всё в порядке.
+Хотел бы сказать то же о батареях. Летает так приятно, что сегодня я их изрядно нагрузил.
 
-##### Boris' comment of the Dterm Sliders:
+##### Комментарий Boris о ползунках Dterm: {#boris-comment-of-the-dterm-sliders}
 
 
-The sliders are pretty easy. Just use extremes and feel difference.
-Upper slider determines the stick sharpness (acceleration of stick input).
-The lower slider determines how smooth it acts on stick returns.
+С ползунками довольно просто. Просто поставьте крайние значения и почувствуйте разницу.
+Верхний ползунок определяет резкость стика (ускорение входного воздействия стика).
+Нижний ползунок определяет, насколько плавно всё работает при возврате стика.
 
-Upper slider high: Sharpest response
-Lower slider high: sharpest response on stick returns, but also chance to most jerkiness. So smooth this out by higher transition deacceleration.
+Верхний ползунок высоко: самая резкая реакция
+Нижний ползунок высоко: самая резкая реакция при возврате стика, но и больше шансов на дёрганость. Сгладьте это большим замедлением transition.
 
-##### Slider Tuning Tip from Tesseract1984:
-My freestyle setting was top slider down to 1.7 and bottom slider adjusted until bounceback is eliminated. I ended up with 0.8 (correction)
+##### Совет по настройке ползунков от Tesseract1984: {#slider-tuning-tip-from-tesseract1984}
+Моя настройка для фристайла была: верхний ползунок вниз до 1.7, а нижний подстраивал, пока не исчез отскок. В итоге получилось 0.8 (коррекция)
 
-Note: for my method, you quad needs to be well tuned already. No noise issues, minimal propwash (i have virtually zero since moving to dshot). If you don't sort your tune out first, you'll be chasing these sliders around trying to make sense of what it's actually doing to your tune.
+Примечание: для моего метода квад уже должен быть хорошо настроен. Без проблем с шумом, минимальный propwash (у меня его практически нет с переходом на dshot). Если сначала не разобраться с настройкой, вы будете гоняться за этими ползунками, пытаясь понять, что они на самом деле делают с вашей настройкой.
 
-Tune first. Sliders last. This may be me speaking for myself and there might be a better method but this is what works for me. Oh, also, when you're tuning, don't be so afraid of using D. Keep jacking it up while maintaining motor temps until your prop wash is under control. My numbers ended up a lot higher in 3.1 over any other release.
-And Boris' reply:
-Yeah that's a valid statement. The sliders can even differ per prop. On bullnose props which seem a bit more bouncy in general I tend to run lower setpoint transition. On that way I don't have to sacrifice much sharpness on my tune.
+Сначала настройка. Ползунки в конце. Может, это я говорю за себя и есть метод лучше, но мне подходит так. Ещё: при настройке не бойтесь использовать D. Повышайте его, следя за температурой моторов, пока prop wash не будет под контролем. Мои значения в 3.1 оказались намного выше, чем в любом другом выпуске.
+И ответ Boris:
+Да, это верное утверждение. Ползунки могут даже отличаться для разных пропеллеров. На bullnose-пропеллерах, которые в целом кажутся более прыгучими, я обычно использую меньший setpoint transition. Так мне не приходится жертвовать большой резкостью настройки.
 
-A Joshua Bardwell video on [Betaflight 3.0 Setpoint Weight (2DOF PID Controller)](https://www.youtube.com/watch?v=4zncyYdAZPU)
+Видео Joshua Bardwell о [Betaflight 3.0 Setpoint Weight (2DOF PID Controller)](https://www.youtube.com/watch?v=4zncyYdAZPU)
 
-##### MoreTuning Tip from Tesseract1984:
+##### Ещё совет по настройке от Tesseract1984: {#moretuning-tip-from-tesseract1984}
 
-Ya...I almost feel like there needs to be a blurb somewhere that post 3.0.1 you should rethink your paradigms around what are acceptable value ranges.
+Да...мне кажется, где-то нужна заметка о том, что после 3.0.1 стоит пересмотреть свои представления о допустимых диапазонах значений.
 
-I remember in 2.9.1 if i had D over 26 i had screwed up and usually meant starting from scratch. My D in 3.1 is now at 46 and 50 for R and P respectively and motors still come down cold. My P is also a lot higher than other releases on this same powertrain. I basically stopped pushing D up with my propwash handling was good.
+Помню, в 2.9.1 если D был выше 26, значит я что-то испортил, и обычно это означало начать с нуля. Сейчас мой D в 3.1 равен 46 и 50 для крена и тангажа соответственно, и моторы после полёта всё равно холодные. Мой P тоже намного выше, чем в других выпусках на той же силовой установке. Я в основном перестал поднимать D, когда propwash стал под контролем.
 
-Yes lower the transition slider also helps with this if you are getting bounceback on move completion.
+Да, понижение ползунка transition тоже помогает, если у вас отскок при завершении манёвра.
 
-So scenario 1: Propwash
+Итак, сценарий 1: Propwash
 
-- Crank the D, keeping an eye on motor temps
-- Motor temps high and still have propwash? Back off on P and try working D up again
+- Задирайте D, следя за температурой моторов
+- Моторы горячие, а propwash всё ещё есть? Уменьшите P и попробуйте снова поднять D
 
-Scenario 2: Behavior on stick return
+Сценарий 2: Поведение при возврате стика
 
-- Play with sliders
-- Transition slider specifically introduces some deceleration on stick return so that stops are not as abrupt.
+- Играйте с ползунками
+- Ползунок Transition специально вносит немного замедления при возврате стика, чтобы остановки не были такими резкими.
 
-### PID control at Zero Throttle
+### Управление PID на нулевом газу {#pid-control-at-zero-throttle}
 
-Originally Posted by MasterZap View Post
-Let me try to explain this in a clear way:
+Опубликовано MasterZap, смотреть пост
+Попробую объяснить это понятно:
 
-As boris say, you have three things:
+Как говорит Boris, у вас есть три вещи:
 
-Motor Stop (nobody should use that in 2016, so forget it)
-Air mode (everyone should use that )
+Motor Stop (в 2016-м этим уже никто не должен пользоваться, так что забудьте)
+Air mode (этим должны пользоваться все)
 Pid_at_zero_throttle
 
-!! BORIS - CORRECT ME IF I AM WRONG !!
+!! BORIS — ПОПРАВЬ МЕНЯ, ЕСЛИ Я ОШИБАЮСЬ !!
 
-pid_at_zero throttle kills PID's COMPLETELY for after you just arm. The moment you spool the motors up above zero, PID's start working. Now I'm not sure if they continue to work until you disarm or not I don't know, but as you see below, that doesn't matter.
+pid_at_zero throttle ПОЛНОСТЬЮ убивает PID после того, как вы только что заarmировались. Как только вы раскрутите моторы выше нуля, PID начинают работать. Не уверен, продолжают ли они работать до разarmирования — не знаю, но, как видите ниже, это не важно.
 
-I think the motivation for this "feature" is to stop people whining about motors revving on the bench, or I dunno. For me, who run an underslung battery that barely lets the quad stand, I actually WANT pid at zero throttle, or it surely tips over when I arm it. Me, I *need* stabilization on the ground!!
+Думаю, мотивация этой «функции» — прекратить нытьё о раскрутке моторов на столе, или не знаю. Для меня, с батареей снизу, из-за которой квад едва стоит, я на самом деле ХОЧУ pid на нулевом газу, иначе он точно опрокинется при армировании. Мне *нужна* стабилизация на земле!!
 
-Airmode also has a threshold for starting, and again, the moment you come over this threshold, it is on until you disarm. Plus, airmode overrides "Pid_at_zero_throttle". So even if "pid_at_zero_throttle" isn't sticky, airmode IS sticky, and since it overrides.... it makes pid_at_zero_throttle "effectively sticky". So the moment you've revved up, you will have full authority until you disarm.
+У Airmode тоже есть порог включения, и снова: как только вы перешли этот порог, он включён до разarmирования. Кроме того, airmode переопределяет «Pid_at_zero_throttle». Так что даже если «pid_at_zero_throttle» не «липкий», airmode «липкий», и поскольку он переопределяет.... это делает pid_at_zero_throttle «фактически липким». То есть как только вы раскрутились, у вас полные права до разarmирования.
 
-Clear as mud?
+Всё понятно?
 
 /Z
 
-### Notch Filters
+### Notch-фильтры {#notch-filters}
 
-See: [Black-Box logging and usage](/docs/wiki/guides/current/Black-Box-logging-and-usage)
+См.: [Логирование Black-Box и его использование](/docs/wiki/guides/current/Black-Box-logging-and-usage)
 
-notch filter explanations
+объяснения notch-фильтра
 
-A Video from Joshua Bardwell on Notch filtering:
+Видео от Joshua Bardwell о notch-фильтрации:
 [https://www.youtube.com/watch?v=UQOqYOBSCc8]
 
-A short video demonstrating with and without Notch filter from Robogenisis
+Короткое видео с notch-фильтром и без него от Robogenisis
 [https://youtu.be/ic6Np86Jsrs]
 
-A discussion of how to and when to setup LPF & Notch filters:
-[What filters should we add when?](http://www.rcgroups.com/forums/showpost.php?p=35727622&postcount=38376)
-[... when trying to reduce dterm vibrations, how do you decide when to i) increasing dterm filtering, and ii) simply reducing dterm gains somewhat?](http://www.rcgroups.com/forums/showpost.php?p=35728426&postcount=38380)
+Обсуждение того, как и когда настраивать LPF и notch-фильтры:
+[Какие фильтры и когда добавлять?](http://www.rcgroups.com/forums/showpost.php?p=35727622&postcount=38376)
+[... при попытке уменьшить вибрации dterm, как решить, когда i) увеличивать фильтрацию dterm, а когда ii) просто немного уменьшить коэффициенты dterm?](http://www.rcgroups.com/forums/showpost.php?p=35728426&postcount=38380)
 
-Explained by R.A.V.
-Here's an explanation for the new notch filter in 3.0 with the new PR in mind. Maybe waltr knows best where to put something from it into the wiki.
+Объяснение от R.A.V.
+Вот объяснение нового notch-фильтра в 3.0 с учётом нового PR. Возможно, waltr лучше знает, что из этого стоит перенести в wiki.
 
-From wikipedia:
+Из википедии:
 
-Quote:
-In signal processing, a band-stop filter or band-rejection filter is a filter that passes most frequencies unaltered, but attenuates those in a specific range to very low levels. It is the opposite of a band-pass filter. A notch filter is a band-stop filter with a narrow stopband (high Q factor).
+Цитата:
+В обработке сигналов режекторный фильтр (band-stop или band-rejection filter) — это фильтр, который пропускает большинство частот без изменений, но ослабляет частоты в определённом диапазоне до очень низкого уровня. Это противоположность полосовому фильтру. Notch-фильтр — это режекторный фильтр с узкой полосой заграждения (высоким Q-фактором).
 
-The pid loop calculates an error from the current gyro rate and a set point and will command the motors to correct this error. There is a limit to how fast motors can react and it makes no sense to try to correct anything at high frequencies above 200Hz.
-This is why the lowpass filter was introduced. It will leave most frequencies below the cutoff value intact but it will already attenuate the cutoff frequency by -3dB. The attenuation will increase with higher frequency.
-Unfortunately some setups are so noisy that the attenuation will not be enough and the filter cutoff has to be set very low to 70Hz or 60Hz simply to get rid of the noise above 200Hz.
-This means that useful information between cutoff and 100Hz is lost. A lower cutoff also means a higher delay caused by the filter which is especially bad for dTerm and can cause more propwash.
+PID-цикл вычисляет ошибку между текущей угловой скоростью гироскопа и уставкой и даёт моторам команду исправить эту ошибку. Есть предел тому, насколько быстро могут реагировать моторы, и нет смысла пытаться что-то исправлять на высоких частотах выше 200 Гц.
+Именно поэтому был введён низкочастотный фильтр (lowpass). Он оставит большинство частот ниже значения среза без изменений, но уже ослабит частоту среза на -3 дБ. Ослабление будет расти с повышением частоты.
+К сожалению, некоторые конфигурации настолько шумные, что ослабления не хватает, и срез фильтра приходится ставить очень низко — 70 Гц или 60 Гц, — просто чтобы избавиться от шума выше 200 Гц.
+Это значит, что полезная информация между срезом и 100 Гц теряется. Более низкий срез также означает большую задержку из-за фильтра, что особенно плохо для dTerm и может вызвать больше propwash.
 
-The notch filter is an additional filter which can be enabled for gyro data and dTerm data and will remove a lot of noise from the signal before feeding it into the lowpass filter.
-This way the cutoff value of the lowpass filter does not need to be lowered too much.
-A notch filter with a low bandwidth in combination with a lowpass filter with high cutoff will have less delay and less noise than a lowpass filter alone with low cutoff.
+Notch-фильтр — это дополнительный фильтр, который можно включить для данных гироскопа и dTerm; он убирает много шума из сигнала до подачи в lowpass-фильтр.
+Так значение среза lowpass-фильтра не нужно снижать слишком сильно.
+Notch-фильтр с малой полосой в сочетании с lowpass-фильтром с высоким срезом даст меньше задержки и меньше шума, чем один lowpass-фильтр с низким срезом.
 
-By default the filter is disabled. It will be enabled when the center frequency is set.
-This can be adjusted with gyro_notch_hz while the cutoff frequency at the lower side can be adjusted with gyro_notch_cutoff
-For dTerm the settings are dterm_notch_hz and dterm_notch_cutoff.
+По умолчанию фильтр отключён. Он включается, когда задана центральная частота.
+Её можно настроить с помощью gyro_notch_hz, а частоту среза с нижней стороны — с помощью gyro_notch_cutoff.
+Для dTerm настройки — dterm_notch_hz и dterm_notch_cutoff.
 
-Center frequency should be the mean frequency of your motors, most likely somewhere between 200Hz and 300Hz.
-When setting the cutoff value you should avoid getting the filter's range below 100Hz. Keep in mind that the attenuation at this frequency is already -3dB.
+Центральная частота должна быть средней частотой ваших моторов, скорее всего где-то между 200 Гц и 300 Гц.
+При задании значения среза старайтесь не опускать диапазон фильтра ниже 100 Гц. Учтите, что ослабление на этой частоте уже -3 дБ.
 
-My very noisy copter with mean motor frequency at 250Hz runs very well with these settings:
+Мой очень шумный коптер со средней частотой моторов 250 Гц отлично работает с такими настройками:
 ```
 gyro_notch_hz = 250
 gyro_notch_cutoff = 130
@@ -508,48 +508,48 @@ gyro_lowpass = 110
 dterm_lowpass = 0
 yaw_lowpass = 0
 ```
-This means that the notch filter will remove noise from gyro before the lowpass filter will improve the signal further.
-Because there is still some noise left in dTerm, another filter is needed. The notch filter alone is enough to remove the remaining noise in my case. It causes less latency than a lowpass filter and keeps the dTerm more in phase with pTerm.
-No filtering is required for yaw for my copter with filtered gyro.
+Это значит, что notch-фильтр уберёт шум из гироскопа, а затем lowpass-фильтр ещё улучшит сигнал.
+Поскольку в dTerm остаётся немного шума, нужен ещё один фильтр. В моём случае одного notch-фильтра достаточно, чтобы убрать оставшийся шум. Он даёт меньшую задержку, чем lowpass-фильтр, и сохраняет dTerm больше в фазе с pTerm.
+Для рыскания на моём коптере с отфильтрованным гироскопом фильтрация не требуется.
 
-The notch filter requires some additional floating point math on each axis for gyro and dTerm so F1 targets might get slower with it enabled.
-In my opinion a properly setup notch filter can also help noise free copters, especially on dTerm.
+Notch-фильтр требует дополнительных вычислений с плавающей точкой по каждой оси для гироскопа и dTerm, поэтому таргеты F1 с ним могут работать медленнее.
+По моему мнению, правильно настроенный notch-фильтр может помочь и малошумным коптерам, особенно на dTerm.
 
-Without blackbox it will be very hard to determine the center motor frequency. I already looked into the current spectrum implementation of the viewer and will add an option to get the frequency easier. It does not need to be very precise though. I'd recommend to start with a center frequency of 200 - 250. Higher kv motors on 4s will create higher frequency noise than low kv on 3s.
+Без blackbox определить центральную частоту моторов будет очень трудно. Я уже смотрел текущую реализацию спектра в просмотрщике и добавлю вариант, чтобы получать частоту проще. Впрочем, она не должна быть очень точной. Рекомендую начать с центральной частоты 200–250. Моторы с более высоким kv на 4s создают шум более высокой частоты, чем с низким kv на 3s.
 
-Cutoff describes the lower end of the filter response and should not be too low in order to reduce latency. I don't think anyone would need it to be lower than ~130.
+Срез описывает нижнюю границу отклика фильтра, и он не должен быть слишком низким, чтобы уменьшить задержку. Не думаю, что кому-то понадобится ниже ~130.
 
-### roll/yaw cam mix
+### Микширование камеры по крену/рысканию {#rollyaw-cam-mix}
 
-from FieserKiller
-Note that its not active permanently in this version of BF any more. You have to configure it in modes tab. I've bound it to a switch so I can finally let my buddys fly my quad without crashing due to unfamiliar controls.
+от FieserKiller
+Учтите, что в этой версии BF оно больше не активно постоянно. Его нужно настроить на вкладке modes. Я привязал его к переключателю, чтобы наконец дать друзьям полетать на моём кваде без краша из-за непривычного управления.
 
-### Tuning Tips
+### Советы по настройке {#tuning-tips}
 
-#### How high can I go with D on pitch?
+#### Насколько высоко можно поднять D по тангажу? {#how-high-can-i-go-with-d-on-pitch}
 
- Got some HQ Durables today and found out that my 5x4x3 tune doesn't work out for them. Using KISS24 escs and the KISSFC running BF 3.0. I can lower my P on Pitch but than it doesn't lock as good as it does with a higher P gain. But with a high P gain I nearly have to set my Ds to like 40. Is this good? and btw also using lumenier rx2206s. Thanks Thomas.
-Boris' Answer:
-If its just the bounce:
-You could try lower p setpoint weight.
-But you could also try test dterm setpoint of 0.
-See if the above 2 can remove the need for more D.
-But high D is not an issue at all if the motors don't heat up and if it all still sounds smooth.
-Thomas' Reply:
-Set dterm setpoint to 0 and no bounce back at all. Gonna try to go higher on P on Pitch and lower the D on pitch to get the feel I want!
+ Сегодня получил HQ Durables и обнаружил, что моя настройка для 5x4x3 под них не подходит. Использую ESC KISS24 и KISSFC с BF 3.0. Могу снизить P по тангажу, но тогда он держит не так хорошо, как с более высоким P gain. А с высоким P gain мне приходится ставить D где-то на 40. Это нормально? и кстати тоже использую lumenier rx2206. Спасибо, Thomas.
+Ответ Boris:
+Если это просто отскок:
+Можно попробовать меньший p setpoint weight.
+Но также можно попробовать dterm setpoint 0.
+Посмотрите, уберут ли эти две вещи необходимость в большем D.
+Но высокий D вовсе не проблема, если моторы не греются и всё по-прежнему звучит плавно.
+Ответ Thomas:
+Поставил dterm setpoint 0 — и отскока совсем нет. Попробую поднять P по тангажу и снизить D по тангажу, чтобы получить нужное ощущение!
 
-## Discussions on using the New configurator
+## Обсуждения использования нового configurator {#discussions-on-using-the-new-configurator}
 
-#### There are ? marks next to many of the setting Fields. Mouse Over these for a short Explanation of what they do.
+#### Рядом со многими полями настроек есть знаки «?». Наведите на них мышь, чтобы увидеть краткое объяснение их работы. {#there-are--marks-next-to-many-of-the-setting-fields-mouse-over-these-for-a-short-explanation-of-what-they-do}
 
-- measurement and error is now the d term slider thingy.
-all the way to the right is error, all the way to the left is measurement. can vary.
-scroll down under your PIDS.
-BF PIDC does not use the dropdown for PID_DELTA_METHOD (or the CLI variable) but the slider instead.
-0 is like 2.9 measurement and 1 is like 2.9 Error.
-See the 2DOF PIDC details above.
+- measurement и error — теперь это ползунок d term.
+до упора вправо — error, до упора влево — measurement. может меняться.
+прокрутите вниз под вашими PIDS.
+BF PIDC не использует выпадающий список для PID_DELTA_METHOD (или переменную CLI), а использует ползунок.
+0 — это как measurement в 2.9, а 1 — как Error в 2.9.
+Подробности см. в описании 2DOF PIDC выше.
 
-- Also my blackbox logging rate is off may be a bug in running 4k/2k and on blackbox it's saying 1k is 50% when it's really 25%.
-Not a bug. BB Rate is a percentage of the PID loop speed, since that's where the important data comes from.
+- Ещё у меня неверная частота логирования blackbox — возможно, баг при работе 4k/2k, и blackbox говорит, что 1k — это 50 %, хотя на самом деле 25 %.
+Не баг. BB Rate — это процент от скорости PID-цикла, поскольку именно оттуда берутся важные данные.
 
-- The OSD Tab is ONLY for FC boards that have a integrated OSD chips. One such FC is the omnibus.
+- Вкладка OSD ТОЛЬКО для плат полётных контроллеров со встроенной микросхемой OSD. Один из таких полётных контроллеров — omnibus.

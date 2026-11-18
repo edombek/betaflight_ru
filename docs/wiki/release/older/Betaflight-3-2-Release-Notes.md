@@ -1,306 +1,306 @@
 ---
 sidebar_position: 11
-sidebar_label: 3.2 Release Notes
+sidebar_label: Заметки о выпуске 3.2
 ---
 
-# 3.2 Release Notes
+# Заметки о выпуске 3.2 {#32-release-notes}
 
-IMPORTANT ANNOUNCEMENT
+ВАЖНОЕ ОБЪЯВЛЕНИЕ
 
-## Betaflight v3.2 will be the last version to include STM32F1 based flight controllers. From v3.3 onwards support for those flight controllers will no longer be provided, this includes the NAZE, CC3D (original), ALIENFLIGHTF1 and MICROSCISKY and their clones.
+## Betaflight v3.2 — последняя версия с поддержкой полётных контроллеров на STM32F1. Начиная с v3.3 поддержка этих полётных контроллеров больше не предоставляется; это касается NAZE, CC3D (оригинальный), ALIENFLIGHTF1 и MICROSCISKY и их клонов. {#betaflight-v32-will-be-the-last-version-to-include-stm32f1-based-flight-controllers-from-v33-onwards-support-for-those-flight-controllers-will-no-longer-be-provided-this-includes-the-naze-cc3d-original-alienflightf1-and-microscisky-and-their-clones}
 
-If you have any questions or concerns please advise in [Boris' BetaFlight thread](http://www.rcgroups.com/forums/showthread.php?t=2464844). Providing notice here so that there is plenty of time to prepare. v3.2 will be released in October, whilst v3.3 won't be until next year.
+Если у вас есть вопросы или сомнения, напишите в [тему Boris' BetaFlight](http://www.rcgroups.com/forums/showthread.php?t=2464844). Объявляем заранее, чтобы было достаточно времени подготовиться. v3.2 выйдет в октябре, а v3.3 — только в следующем году.
 
-You can see some information here : https://github.com/betaflight/betaflight/projects/2 however it doesn't look complete.
+Кое-какую информацию можно посмотреть здесь: https://github.com/betaflight/betaflight/projects/2, но она выглядит неполной.
 
-From Boris (30 June 2017):
-Well release candidate is around the corner.
-Basically a lot of fundamental changes. Not much of those will affect the user, but there are also quite some new features as well.
-The major complaint about Betaflight was too frequent updates in the past. So we slowed that down. Not having the pressure for quick releases gives some time for thinking and researching new things.
+От Boris (30 июня 2017 г.):
+Итак, релиз-кандидат уже на подходе.
+В основном множество фундаментальных изменений. Немногие из них затронут пользователя, но есть и довольно много новых функций.
+Главной претензией к Betaflight были слишком частые обновления в прошлом. Поэтому мы это замедлили. Отсутствие давления из-за быстрых релизов даёт время подумать и исследовать новое.
 
-Current V3.2 files are here: https://ci.betaflight.tech/job/Betaflight/lastSuccessfulBuild/artifact/obj/
+Актуальные файлы V3.2 здесь: https://ci.betaflight.tech/job/Betaflight/lastSuccessfulBuild/artifact/obj/
 
-### Note: When discussing this Version in the Forums (Boris' BetaFlight thread)
-## Please State: Version and Build Number.
+### Примечание: обсуждая эту версию на форумах (тема Boris' BetaFlight) {#note-when-discussing-this-version-in-the-forums-boris-betaflight-thread}
+## Указывайте: версию и номер сборки. {#please-state-version-and-build-number}
 
-### If having a problem check [ISSUES](https://github.com/betaflight/betaflight/issues) to see if it have been reported and a possible work around.
+### При возникновении проблемы проверьте [ISSUES](https://github.com/betaflight/betaflight/issues): возможно, она уже описана и есть обходной путь. {#if-having-a-problem-check-issues-to-see-if-it-have-been-reported-and-a-possible-work-around}
 
-### From Boris:
-Hi Guys. I hope everyone is fine.
+### От Boris: {#from-boris}
+Привет, ребята. Надеюсь, у всех всё хорошо.
 
-We finally have a release candidate on schedule like promised!
+Наконец у нас есть релиз-кандидат по графику, как и обещали!
 https://github.com/betaflight/betaflight/releases
 
-## Betaflight 3.2.1
-### Maintenance Release
-Please read the Instructions for Upgrading.
+## Betaflight 3.2.1 {#betaflight-321}
+### Обслуживающий выпуск {#maintenance-release}
+Пожалуйста, прочитайте инструкции по обновлению.
 
-This release contains bugfixes and target changes only. For a full list of new features see 3.2.0.
-### Fixes:
+Этот выпуск содержит только исправления ошибок и изменения таргетов. Полный список новых функций см. в 3.2.0.
+### Исправления: {#fixes}
 
-- Configuration does not reset to defaults after an upgrade, and is corrupted instead (#4280);
-- MavLink port sharing with MSP does not work (#4287);
-- CRSF Telemetry gets stuck when ACC is turned off (#4279);
-- Wrong timer assignment for PA14 (#4297);
-- GD32F350x6 ESCs not supported by 4-way interface (#4329).
-- When a battery is connected, the ESCs are initialised twice in a row (#4322);
-- Camera control menu is overlaid with the OSD statistics page if camera control is invoked from the statistics page (#4293);
-- VTX band colours for LED_STRIP are wrong (#4362);
-- DShot beacon sounds when beeper is turning off (#4360);
-- DShot ESC info is inconsistent in CLI (#4308);
-- DShot1200 timing is wrong for F4 and F7 (#4367);
-- Stick commands for camera control do not repeat when holding stick (#4368);
-- DShot on F7 does not work (#4165);
-- Toggling WiFi on a RunCam Split will turn it off in flight (#4369);
-- Arming flag names are not used in CLI in some cases, even if compiled in (#4370).
+- Конфигурация не сбрасывается к значениям по умолчанию после обновления, а вместо этого повреждается (#4280);
+- Не работает совместное использование порта MavLink с MSP (#4287);
+- Телеметрия CRSF зависает при отключённом ACC (#4279);
+- Неверное назначение таймера для PA14 (#4297);
+- ESC GD32F350x6 не поддерживаются интерфейсом 4-way (#4329).
+- При подключении батареи ESC инициализируются дважды подряд (#4322);
+- Меню управления камерой перекрывается страницей статистики OSD, если управление камерой вызывается со страницы статистики (#4293);
+- Неверные цвета диапазонов VTX для LED_STRIP (#4362);
+- DShot beacon звучит, когда пищалка выключается (#4360);
+- Информация об ESC DShot в CLI несогласована (#4308);
+- Неверный тайминг DShot1200 на F4 и F7 (#4367);
+- Команды стиком для управления камерой не повторяются при удержании стика (#4368);
+- DShot на F7 не работает (#4165);
+- Переключение Wi-Fi на RunCam Split выключает его в полёте (#4369);
+- В некоторых случаях имена флагов армирования не используются в CLI, даже если они вкомпилированы (#4370).
 
-### Target updates:
+### Обновления таргетов: {#target-updates}
 
-- KIWIF4V2 / PLUMF4: Moved LED_STRIP pin back to VTX.DTA (#4285);
-- New target: XRACERF4 (#4255).
-- ALIENFLIGHT: Fixed instable hardware detection issue. (#4300).
-- BEEBRAIN_V2: Separated into V2D and V2F (#4318).
+- KIWIF4V2 / PLUMF4: пин LED_STRIP возвращён на VTX.DTA (#4285);
+- Новый таргет: XRACERF4 (#4255).
+- ALIENFLIGHT: исправлена проблема нестабильного определения оборудования (#4300).
+- BEEBRAIN_V2: разделён на V2D и V2F (#4318).
 
-## Betaflight 3.2.0 Release
+## Выпуск Betaflight 3.2.0 {#betaflight-320-release}
 
-### New:
+### Новое: {#new}
 
-- Full F7 support (@sambas @blckmn )
-- [SITL](http://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html) simulator support (@cs8425)
-- Added crosshairs to CMS (@lostcontrol)
-- Improved ITerm windup handling for tricopter (@martinbudden)
-- Added SP RACING F3 OSD/PDB support (@hydra)
-- Added horizon_tilt_effect command (@ethomas997)
-- Improved scheduler efficiency (@lilcw)
-- Increased motor output resolution (@borisbstyle)
-- Improved pwm timer precision (@blckmn)
-- Added new motor protocol Proshot1000 (@TonyBazz)
-- Improved configuration architecture (PG implementation @martinbudden , @ledvinap)
-- OSD improvements
-- New target support
-- Added Automatic Notch filter based on noise frequency (@rav-rav , @martinbudden)
-- Fix/enable disabling of rc smoothing in level modes
-- Flip inverted quad on ground (anti-turtle mode) (@brycedjohnson)
-- Improved blackbox storage to be more compact. Allows recording at higher rates and/or longer logs on flash storage (@martinbudden)
-- Camera control
-- TBS compatible LED frequency indicator
-- beeper / OSD / CLI indication of reason for not arming;
-- Added Iterm limit to prevent strong accumulations
+- Полная поддержка F7 (@sambas @blckmn )
+- Поддержка симулятора [SITL](http://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html) (@cs8425)
+- Перекрестие добавлено в CMS (@lostcontrol)
+- Улучшена обработка накопления ITerm для трикоптера (@martinbudden)
+- Добавлена поддержка SP RACING F3 OSD/PDB (@hydra)
+- Добавлена команда horizon_tilt_effect (@ethomas997)
+- Повышена эффективность планировщика (@lilcw)
+- Увеличено разрешение выхода моторов (@borisbstyle)
+- Повышена точность таймеров PWM (@blckmn)
+- Добавлен новый протокол моторов Proshot1000 (@TonyBazz)
+- Улучшена архитектура конфигурации (реализация PG @martinbudden , @ledvinap)
+- Улучшения OSD
+- Поддержка новых таргетов
+- Добавлен автоматический notch-фильтр на основе частоты шума (@rav-rav , @martinbudden)
+- Исправлено и включено отключение сглаживания RC в режимах выравнивания
+- Переворот лежащего вверх дном квада на земле (режим anti-turtle) (@brycedjohnson)
+- Хранение blackbox стало компактнее. Это позволяет записывать с более высокой частотой и/или более длинные логи во flash-память (@martinbudden)
+- Управление камерой
+- Индикатор частоты на LED, совместимый с TBS
+- индикация причины отказа в армировании через пищалку / OSD / CLI;
+- Добавлен лимит Iterm для предотвращения сильного накопления
 
-### Issues
-- F7 support is quite early and dshot is currently broken. The devs know and are looking into it.
-See https://github.com/betaflight/betaflight/issues/4129
+### Проблемы {#issues}
+- Поддержка F7 довольно ранняя, и dshot сейчас сломан. Разработчики знают об этом и разбираются.
+См. https://github.com/betaflight/betaflight/issues/4129
 
-- Many features disabled for NAZE and other F1 boards. BLHeli Pass-through is/was one disabled. A custom build has been done that removes Mag & Baro and enables Pass-through. Might be the way the final 3.2.0 code will be. See this post for NAZE code:
+- Многие функции отключены для NAZE и других плат F1. BLHeli Pass-through — одна из отключённых. Была сделана пользовательская сборка, где убраны магнитометр и барометр и включён Pass-through. Возможно, так и будет выглядеть финальный код 3.2.0. См. этот пост про код для NAZE:
 https://www.rcgroups.com/forums/showpost.php?p=38309374&postcount=51892
 
-### Experimental - use with caution
+### Экспериментальное — используйте с осторожностью {#experimental---use-with-caution}
 
-- Added experimental crash detection and recovery (@martinbudden)
-- Added experimental CPU overclock options for F4
+- Добавлены экспериментальные обнаружение и восстановление после краша (@martinbudden)
+- Добавлены экспериментальные варианты разгона CPU для F4
 
-### Fixes:
+### Исправления: {#fixes-1}
 
-- Fix GPS serial overflow (@mikeller)
-- Fixed destabilisation on full throttle when Airmode disabled
-- Less chance on yaw spins with Iterm limit
+- Исправлено переполнение последовательного GPS (@mikeller)
+- Исправлена дестабилизация на полном газу при отключённом Airmode
+- Меньше вероятность раскрутки по рысканию с лимитом Iterm
 
-### Known issues:
-- The configuration after an upgrade from a previous version of the firmware is not properly reset, and is likely to be corrupted. To fix this, always do a CLI backup, before the upgrade, then do a 'Reset to defaults' / CLI defaults after upgrading, and restore from the backup ([#4280](https://github.com/betaflight/betaflight/pull/4280));
-- MavLink port sharing with MSP does not work ([#4287](https://github.com/betaflight/betaflight/pull/4287));
-- Camera control menu is overlaid with the OSD statistics page if camera control is invoked from the statistics page ([#4293](https://github.com/betaflight/betaflight/pull/4293));
-- When a battery is connected, the ESCs are initialised twice in a row (i.e. the initialisation beeps sound twice) ([#4257](https://github.com/betaflight/betaflight/issues/4257)).
+### Известные проблемы: {#known-issues}
+- После обновления с предыдущей версии прошивки конфигурация сбрасывается некорректно и, вероятно, повреждается. Чтобы это исправить, всегда делайте резервную копию CLI перед обновлением, затем после обновления выполняйте «Reset to defaults» / сброс CLI к значениям по умолчанию и восстанавливайте из копии ([#4280](https://github.com/betaflight/betaflight/pull/4280));
+- Совместное использование порта MavLink с MSP не работает ([#4287](https://github.com/betaflight/betaflight/pull/4287));
+- Меню управления камерой перекрывается страницей статистики OSD, если управление камерой вызывается со страницы статистики ([#4293](https://github.com/betaflight/betaflight/pull/4293));
+- При подключении батареи ESC инициализируются дважды подряд (то есть звуки инициализации звучат дважды) ([#4257](https://github.com/betaflight/betaflight/issues/4257)).
 
-### RC2 Changes:
-- Fix for new blackbox denominators
-- Improved ACC scaling in some cases
+### Изменения RC2: {#rc2-changes}
+- Исправление новых делителей blackbox
+- Улучшено масштабирование ACC в некоторых случаях
 
-### RC3 Changes
-- MATEKF405 Enable follow me spektrum binding
-- Fix for blackbox p_denom
-- ROM savings
-- Add missing AHI sidebar in cli
-- Check for notch 0 in filter init
-- rework on pin timer mapping
-- Fix buzzer on alienwhoop v2.0
-- Spektrum Telemtry fix for FlightPack Capacity
-- Fix Acc reporting for some gyros in configurator
+### Изменения RC3 {#rc3-changes}
+- MATEKF405: включена привязка Spektrum follow me
+- Исправление p_denom blackbox
+- Экономия ROM
+- Добавлена отсутствовавшая боковая полоса AHI в CLI
+- Проверка notch 0 при инициализации фильтра
+- переработка сопоставления пинов и таймеров
+- Исправлена пищалка на alienwhoop v2.0
+- Исправление телеметрии Spektrum для ёмкости полётной батареи
+- Исправлено отображение Acc для некоторых гироскопов в configurator
 
-### RC4 Changes
-- Added Experimental Slew filter
-- Fixed lockup on MSP for dterm filter change
-- Improved gyro debug logging
-- Validate features when not supported
-- Experimental Yaw overflow handling
-- Added OSD warning for battery not full
-- Fix cli settings for OSD timers
-- Added Iterm limit to prevent strong accumulations
-- Reset iterm after crash for crash detection
+### Изменения RC4 {#rc4-changes}
+- Добавлен экспериментальный Slew-фильтр
+- Исправлено зависание MSP при смене фильтра D-составляющей
+- Улучшено логирование отладки гироскопа
+- Проверка функций, когда они не поддерживаются
+- Экспериментальная обработка переполнения рыскания
+- Добавлено предупреждение OSD о неполной батарее
+- Исправлены настройки CLI для таймеров OSD
+- Добавлен лимит Iterm для предотвращения сильного накопления
+- Сброс iterm после краша для обнаружения крашей
 
-### RC4 Bugs (see the Issues and Pull requests in Github for details)
-- gyro debug and notch debug doesn't work. No data is displaying in analyzer. Fixed in Build #179.
-- various [Issues](https://github.com/betaflight/betaflight/issues/4001) with DSHOT1200
-- NAZE target not able to log data to Black Box
-- Gyro Cal beeps [issue 4107](https://github.com/betaflight/betaflight/issues/4107)
-- effectively made the setpoint weight behave as if it was set to zero (no matter what you set it to) if the setpoint transition was at the default 1.0. Fixed in RC5.
+### Ошибки RC4 (подробности см. в Issues и Pull requests на GitHub) {#rc4-bugs-see-the-issues-and-pull-requests-in-github-for-details}
+- отладка гироскопа и notch не работает. В анализаторе не отображаются данные. Исправлено в сборке #179.
+- различные [проблемы](https://github.com/betaflight/betaflight/issues/4001) с DSHOT1200
+- Таргет NAZE не может писать данные в Black Box
+- Писки калибровки гироскопа [issue 4107](https://github.com/betaflight/betaflight/issues/4107)
+- фактически setpoint weight вёл себя так, будто он равен нулю (что бы вы ни задавали), если переход setpoint был на значении по умолчанию 1.0. Исправлено в RC5.
 
-### RC5 Changes
-- Default setpoint weight has been changed to 0. This should result in flight behavior identical to previous 3.2 RC's if the user left the relax ratio at the default of 1, because relax ratio of 1 was disabling setpoint weight in those RC's. This has been fixed in RC5, so that D weight is active even if relax is 1. Users wanting D weight behavior like 3.1 should set weight to 0.6.
-- Removed experimental Slew filter
-- Disabled beeping on gyro calibration during boot
-- Added gyro overflow protection for some newer gyros (ICMxxx gyro series is known to show inversion due to overflow above +/-2000deg/sec)
-- Added internal resistance adjustment for camera control
-- Show MSP version in cli
+### Изменения RC5 {#rc5-changes}
+- Значение setpoint weight по умолчанию изменено на 0. Это должно дать поведение в полёте, идентичное предыдущим RC 3.2, если пользователь оставлял relax ratio по умолчанию 1, поскольку relax ratio 1 в тех RC отключал setpoint weight. В RC5 это исправлено, так что D weight активен даже при relax = 1. Пользователям, желающим поведение D weight как в 3.1, следует задать weight 0.6.
+- Удалён экспериментальный Slew-фильтр
+- Отключены писки при калибровке гироскопа во время загрузки
+- Добавлена защита от переполнения для некоторых новых гироскопов (известно, что серия ICMxxx показывает инверсию из-за переполнения выше +/-2000 град/с)
+- Добавлена регулировка внутреннего сопротивления для управления камерой
+- Показ версии MSP в CLI
 
-### RC5 Bugs (see the Issues and Pull requests in Github for details)
-- running a Cl Racing f4 fc and upgraded to 3.2 rc5 today and lost ppm signal. That is a known problem, fixed with
+### Ошибки RC5 (подробности см. в Issues и Pull requests на GitHub) {#rc5-bugs-see-the-issues-and-pull-requests-in-github-for-details}
+- использую полётный контроллер Cl Racing f4, сегодня обновился до 3.2 rc5 и потерял сигнал ppm. Это известная проблема, исправленная в
 https://github.com/betaflight/betaflight/pull/4182
 
-### RC6 Changes
-- Disable small angle during crashflip
-- Fix mixer for dshot 3D
-- Improved Mixer for crashflip mode
-- CCD fix for parallel PWM
-- Remove pidsumlimit from crashflip mode
+### Изменения RC6 {#rc6-changes}
+- Отключение small angle во время crashflip
+- Исправление микшера для dshot 3D
+- Улучшен микшер для режима crashflip
+- Исправление CCD для параллельного PWM
+- Удалён pidsumlimit из режима crashflip
 
-### Other Features:
+### Другие функции: {#other-features}
 
-- Spektrum Satellite Bind for 3.2
+- Привязка Spektrum Satellite для 3.2
 Spektrum-Satellite-Bind-for-3.2
 
-- Reconfigurable Barometer for 3.2
+- Переконфигурируемый барометр для 3.2
 Barometer-Configuration-(3.2)
 
-## Black Box Viewer
+## Black Box Viewer {#black-box-viewer}
 https://github.com/betaflight/blackbox-log-viewer/commits/master
 
-## Instructions for Upgrading -
+## Инструкции по обновлению - {#instructions-for-upgrading--}
 
-DO NOT use Copy/Paste of CLI commands since many have changed- either names or new ones.
-Use the latest Configurator to setup then the CLI Tab and manually set.
+НЕ используйте копирование и вставку команд CLI, поскольку многие из них изменились — и имена, и появились новые.
+Используйте последний Configurator для настройки, затем вкладку CLI и задавайте значения вручную.
 
-Joshua Bardwell's [Betaflight 3.2 Ultimate Setup Guide](https://www.youtube.com/watch?v=JkggzZySIqs)
+[Betaflight 3.2 Ultimate Setup Guide](https://www.youtube.com/watch?v=JkggzZySIqs) от Joshua Bardwell
 
-## New features and changes of how old feature work
+## Новые функции и изменения в работе старых функций {#new-features-and-changes-of-how-old-feature-work}
 
-### Switching from 'tlm_inversion' to 'tlm_inverted'
+### Переход с 'tlm_inversion' на 'tlm_inverted' {#switching-from-tlm_inversion-to-tlm_inverted}
 
-With the change of the configuration parameter `tlm_inversion` to the parameter `tlm_inverted`, the scope and function of the parameter have changed:
+С заменой параметра конфигурации `tlm_inversion` на параметр `tlm_inverted` изменились область действия и функция параметра:
 
-- `tlm_inverted` applies to **all** telemetry protocols;
-- `tlm_inverted = on` means that telemetry is expected to be inverted **compared to what it is for the selected protocol** (i.e. when using SmartPort, `tlm_inverted = off` means that the flight controller expects the telemetry signal to be inverted serial, since this is the default for SmartPort).
+- `tlm_inverted` применяется **ко всем** протоколам телеметрии;
+- `tlm_inverted = on` означает, что телеметрия ожидается инвертированной **по сравнению с тем, как это принято для выбранного протокола** (то есть при использовании SmartPort `tlm_inverted = off` означает, что полётный контроллер ожидает инвертированный последовательный сигнал телеметрии, поскольку это стандарт для SmartPort).
 
-This means that for all protocols, if unmodified hardware is used `tlm_inverted = off` is most likely the correct setting.
+Это значит, что для всех протоколов при использовании немодифицированного оборудования `tlm_inverted = off` скорее всего будет правильной настройкой.
 
-(Also, note that this only works for F3 / F7 based boards, or for F4 boards on ports with switchable external inverters.)
+(Учтите также, что это работает только на платах на F3 / F7 или на платах F4 на портах с переключаемыми внешними инверторами.)
 
-### Dynamic Filters
+### Динамические фильтры {#dynamic-filters}
 
-TO DO - fill in CLI commands and what they do.
+TO DO — вписать команды CLI и что они делают.
 
-NOTE: F1 boards can't handle dynamic filters.. no space, no power for it.
+ПРИМЕЧАНИЕ: платы F1 не тянут динамические фильтры.. нет места, нет мощности для этого.
 
-This is the current signal path in ascii art:
+Текущий путь сигнала в виде ascii-схемы:
 
 gyro -> dynamicNotch -> notch1 -> notch2 -> lpf -> P term
 -> motors -> D term -> notchD -> lpfD -> setpointRelax&Weight
 
-Dynamic filter runs in the gyro loop, so PID loop freq doesn't matter.
-Don't run 8k on F3 processors, use 4/4 on those. F4 / F7 should run fine on higher freq.
+Динамический фильтр работает в цикле гироскопа, поэтому частота PID-цикла не важна.
+Не запускайте 8k на процессорах F3, используйте на них 4/4. F4 / F7 должны нормально работать на более высокой частоте.
 
-mjbudden posted on Boris' thread regarding the gyro/PID loop speed and Dynamic Filtering:
-Official recommendation from myself and r.a.v. (who between us wrote the code) is _not to use above 4k/4k on F3 processors if using dynamic filtering_. When running 8k gyro you have 125 microseconds in each loop and it is simply not enough time to run the calculations. So the PID loop will run slower than 8k anyway. There may be no outward signs of problems, but there will be jitter in the PID loops and that can potentially cause problems.
+mjbudden написал в теме Boris' про скорость цикла гироскопа/PID и динамические фильтры:
+Официальная рекомендация от меня и r.a.v. (мы вдвоём написали этот код) — _не использовать выше 4k/4k на процессорах F3 при динамической фильтрации_. При работе гироскопа на 8k у вас 125 микросекунд в каждом цикле, и этого просто недостаточно для расчётов. Так что PID-цикл всё равно будет работать медленнее 8k. Внешних признаков проблем может и не быть, но в PID-циклах будет дрожание, которое потенциально может вызвать проблемы.
 
-### Crash Recovery
+### Восстановление после краша {#crash-recovery}
 
-TO DO - fill in CLI commands and what they do.
+TO DO — вписать команды CLI и что они делают.
 
-Briefly the mode works like this:
-1. A crash is detected if `crash_dthreshold` and `crash_gthreshold` are exceeded.
-2. Once a crash is detected, the craft tries to level itself, ignoring RC input on roll and pitch axes.
-3. Craft continues to try and level itself until either:
-1. `crash_time` milliseconds after the crash, or
-2. the craft angle is less than `crash_recovery_angle` degrees on both the roll and pitch axes and the craft gyro rate is less that `crash_recovery_rate` degrees/second on both roll and pitch axes.
-4. For testing purposes crash recovery can be enabled by turning the beeper on (this will be removed/changed if crash recovery proves successful).
+Кратко режим работает так:
+1. Краш обнаруживается при превышении `crash_dthreshold` и `crash_gthreshold`.
+2. Обнаружив краш, аппарат пытается выровняться, игнорируя вход RC по осям крена и тангажа.
+3. Аппарат продолжает пытаться выровняться, пока не истечёт одно из условий:
+1. прошло `crash_time` миллисекунд после краша, или
+2. угол аппарата меньше `crash_recovery_angle` градусов по обеим осям крена и тангажа, а угловая скорость гироскопа меньше `crash_recovery_rate` градусов в секунду по обеим осям крена и тангажа.
+4. Для тестирования восстановление после краша можно включить, включив пищалку (это будет убрано или изменено, если восстановление после краша окажется успешным).
 
-TCHTHSKY Posted in Boris' thread-
-[Here's the code for it. It has comments: ](https://github.com/kc10kevin/betaflight/blob/master/src/main/flight/pid.c)
-[And here is the feature request: ](https://github.com/betaflight/betaflight/issues/2731)
-[Here's another from earlier in this thread:](https://www.rcgroups.com/forums/showpost.php?p=37951070&postcount=49982)
+TCHTHSKY написал в теме Boris' —
+[Вот код для этого. В нём есть комментарии: ](https://github.com/kc10kevin/betaflight/blob/master/src/main/flight/pid.c)
+[А вот запрос на функцию: ](https://github.com/betaflight/betaflight/issues/2731)
+[Ещё один, из более раннего в этой теме:](https://www.rcgroups.com/forums/showpost.php?p=37951070&postcount=49982)
 
-#### Important note from mjbudden:
-The crash recovery routine does not currently attempt to limit yaw spin - it just tried to level the quad. I did not anticipate the "yaw spin to the moon" problem when I wrote the crash recovery routine. I'm now working on a solution. See PR github.com/betaflight/betaflight/pull/3909 in github for the current discussion on the subject. Feel free to contribute to the discussion. Also black box logs of "yaw spins to the moon" are very welcome and will help analyze and solve the problem.
-From Yamaford:
-Just to clear this up for others that may read this wrong, I don't think your crash recovery code is the culprit as the crazy "YSTTM" (Yaw spin to the moon) is happening with or without acc or crash recovery enabled right?
-From mjbudden:
-Correct. Yaw spin to the moon happens with or without crash recovery enabled and is not cause by crash recovery code.
-There is a new PR that tries to fix this, see [PR 3909](https://github.com/betaflight/betaflight/pull/3909). If you could test this and provide blackbox logs it would be most useful.
+#### Важное замечание от mjbudden: {#important-note-from-mjbudden}
+Сейчас процедура восстановления после краша не пытается ограничить раскрутку по рысканию — она просто пытается выровнять квад. Когда я писал её, я не предполагал проблемы «раскрутки по рысканию до луны». Сейчас работаю над решением. Текущее обсуждение вопроса см. в PR github.com/betaflight/betaflight/pull/3909 на GitHub. Присоединяйтесь к обсуждению. Также очень приветствуются логи black box «раскруток по рысканию до луны» — они помогут проанализировать и решить проблему.
+От Yamaford:
+Просто чтобы прояснить для тех, кто может прочитать это неправильно: я не думаю, что ваш код восстановления после краша виноват, поскольку безумная «YSTTM» (Yaw spin to the moon) случается и с включённым, и с отключённым acc или восстановлением после краша, верно?
+От mjbudden:
+Верно. Раскрутка по рысканию до луны случается и при включённом, и при отключённом восстановлении после краша, и её причина не в коде восстановления.
+Есть новый PR, который пытается это исправить, см. [PR 3909](https://github.com/betaflight/betaflight/pull/3909). Если сможете это протестировать и предоставить логи blackbox, это будет очень полезно.
 
-#### Crash Recovery while failsafe is active
+#### Восстановление после краша при активном failsafe {#crash-recovery-while-failsafe-is-active}
 
-In the event that a crash is detected while the vehicle is in failsafe mode, it will immediately disarm.  This is to prevent damage or injury should the vehicle strike an object or the ground during a failsafe event (i.e. loss of RX signal).  This should also disarm the vehicle after failsafe LANDING has put the vehicle on the ground.
+Если краш обнаружен, пока аппарат находится в режиме failsafe, он немедленно разarmируется. Это нужно, чтобы предотвратить повреждения или травмы, если аппарат ударится об объект или землю во время события failsafe (то есть потери сигнала RX). Это также должно разarmировать аппарат после того, как failsafe LANDING посадил его на землю.
 
-Once the failsafe condition has cleared (i.e. RX signal is restored for a minimum of 30 seconds), the vehicle will once again be ready to arm.
+Как только условие failsafe снимается (то есть сигнал RX восстановлен минимум на 30 секунд), аппарат снова готов к армированию.
 
-### "flip after crash mode" (was called Turtle Mode)
+### «Режим переворота после краша» (раньше назывался Turtle Mode) {#flip-after-crash-mode-was-called-turtle-mode}
 
-TO DO - Describe what this does, how to setup and which ESC firmware supports this.
+TO DO — описать, что это делает, как настроить и какая прошивка ESC это поддерживает.
 
-#### NOTE: Ensure the ESC Firmware supports DSHOT commands to Reverse the motors. NOT all latest ESC firmware has this support. Check with the ESC Firmware developers/Docs for the ESCs you are using.
+#### ПРИМЕЧАНИЕ: убедитесь, что прошивка ESC поддерживает команды DSHOT для реверса моторов. НЕ вся последняя прошивка ESC это поддерживает. Уточните у разработчиков прошивки ESC или в документации для ваших ESC. {#note-ensure-the-esc-firmware-supports-dshot-commands-to-reverse-the-motors-not-all-latest-esc-firmware-has-this-support-check-with-the-esc-firmware-developersdocs-for-the-escs-you-are-using}
 
-Description by brycej:
-In its current form (as of last week, 8aug17, or so). You need to flick the mode switch and then arm. Throttle and yaw sticks don't do anything. Pitch and roll will control which props are spinning based on stick deflection. With the pitch and roll centered no props are moving.
-Take a good guess on the side with free props and try and flip it over. If it isn't flipping, try a different pitch or roll. Don't just jam the stick over and leave it if it is stuck. I haven't burned up any escs in quite a bit of testing, but I'm just someone will manage it with some effort....
-Disarm after flipped. Undo flipaftercrash mode and rearm to fly away.
-Other tips: Has worked well to get me out of trees.
+Описание от brycej:
+В текущем виде (на прошлой неделе, примерно 8 августа 2017 г.). Нужно переключить тумблер режима, а затем заarmироваться. Стики газа и рыскания ничего не делают. Тангаж и крен управляют тем, какие пропеллеры вращаются, в зависимости от отклонения стика. При центрированных тангаже и крене пропеллеры не двигаются.
+Хорошенько прикиньте, с какой стороны пропеллеры свободны, и попробуйте перевернуть. Если не переворачивается, попробуйте другой тангаж или крен. Не зажимайте стик и не бросайте, если аппарат застрял. За довольно много тестов я не сжёг ни одного ESC, но кто-нибудь обязательно умудрится при некотором старании....
+Разarmируйтесь после переворота. Отключите режим flipaftercrash и заarmируйтесь заново, чтобы улететь.
+Другие советы: хорошо помогало вытаскивать меня с деревьев.
 
-Try it with props off on the bench first. 16.63 from official blheli hasn't some issues reversing all the motors because it is a little more stringent then 16.67 from the unofficial blheli fork. Newer betaflight versions have some fixes in to help that.
-Also, try it in short grass LOS so you can see how it works...
-Can't fix broken props or save you or if long grass, so doesn't always work.
+Сначала попробуйте на столе без пропеллеров. У 16.63 от официального blheli есть некоторые проблемы с реверсом всех моторов, потому что она чуть строже, чем 16.67 из неофициального форка blheli. В более новых версиях betaflight есть исправления, которые помогают.
+Также попробуйте на короткой траве в прямой видимости, чтобы видеть, как это работает...
+Сломанные пропеллеры не починит и вас не спасёт, а в высокой траве не сработает, так что помогает не всегда.
 
-RCs 4 or below inverted the mixer and had all 4 props reversed and spinning. That works too but it is a little more messy on the ground and requires some finesse.
+В RC 4 и ниже микшер был инвертирован, и все 4 пропеллера вращались в реверсе. Это тоже работает, но на земле получается грязнее и требует некоторой сноровки.
 
-### Yaw Jump tuning
-Post by ctzsnooze:
-The jump up when abruptly stopping / reversing a hard yaw spin is because two motors must go full on to generate maximum yaw torque. That's like applying 50% throttle.
-acc_limit_yaw delays the speed at which yaw can accumulate, but not the maximum amount, so as you say it kind of delays the onset of the jump, but if a big correction is needed it will still jump at the same speed. As you say, slowing the rate of onset of yaw moves using a lower acc_limit_yaw will reduce yaw responsiveness to stick inputs.
-pid_sum_yaw indirectly limits the maximum speed the motors will be requested to attain during a yaw move. That will limit the maximum possible yaw rate, and reduce the climb rate to the same extent. Basically jump and yaw are inextricably linked. But this should retain crisp yaw responsiveness for inputs that don't hit the limit.
-RC5 has a number of measures to reduce yaw spin to the moon problems. I haven't had a bad one since going to RC5.
+### Настройка прыжка по рысканию {#yaw-jump-tuning}
+Пост от ctzsnooze:
+Прыжок вверх при резкой остановке или реверсе сильной раскрутки по рысканию происходит потому, что два мотора должны включиться на полную, чтобы создать максимальный момент рыскания. Это как дать 50 % газа.
+acc_limit_yaw задерживает скорость, с которой может накапливаться рыскание, но не максимальную величину, так что, как вы и говорите, он вроде как задерживает начало прыжка, но если нужна большая коррекция, он всё равно прыгнет с той же скоростью. Как вы и говорите, замедление нарастания движений рыскания с помощью меньшего acc_limit_yaw снизит отзывчивость рыскания на отклонения стиков.
+pid_sum_yaw косвенно ограничивает максимальную скорость, которую моторы должны будут достичь во время движения рыскания. Это ограничит максимально возможную скорость рыскания и в той же степени снизит скорость набора высоты. В общем, прыжок и рыскание неразрывно связаны. Но при этом должна сохраняться чёткая отзывчивость рыскания на отклонения, не доходящие до предела.
+В RC5 есть ряд мер для уменьшения проблем раскрутки по рысканию до луны. С момента перехода на RC5 у меня не было ни одного плохого случая.
 
-Reversing the prop rotation also seems to me to reduce the amount of spin acquired when clipping a gate with the outside of a front prop. This reduces the chance of getting a big spin and a big climb after hitting a gate.
-Keep in mind that if you clip a gate and spin at high rotational rates, and if you run a lot of yaw P, two of your motors will go full on to oppose that spin, and may need to stay on for some time before regaining control.
-I configure my sticks so that equal yaw and roll stick deflections result in a properly banked turn with the quad at 45 degrees. Hence I set the same rates for yaw as for roll. However because yaw responsiveness is inherently weaker than roll, I do need to run quite a lot of yaw P, which does cause fast yaw climbs after clipping gates.
+Мне также кажется, что реверс вращения пропеллеров уменьшает раскрутку при задевании ворот внешней стороной переднего пропеллера. Это снижает шанс сильной раскрутки и сильного набора высоты после удара о ворота.
+Учтите, что если задеть ворота и раскрутиться с большой угловой скоростью, а у вас большой yaw P, два мотора включатся на полную, чтобы противодействовать этой раскрутке, и могут оставаться включёнными некоторое время, прежде чем вы восстановите контроль.
+Я настраиваю стики так, чтобы равные отклонения стиков рыскания и крена давали правильный разворот с креном 45 градусов. Поэтому я задаю одинаковые rates для рыскания и крена. Однако поскольку отзывчивость рыскания по своей природе слабее крена, мне приходится использовать довольно большой yaw P, что и вызывает быстрый набор высоты по рысканию после задевания ворот.
 
-### FPV Camera control via OSD
+### Управление FPV-камерой через OSD {#fpv-camera-control-via-osd}
 
-Consult support and RCG thread to see if your camera requires special handling.
-See: [Camera Control](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation)
+Посмотрите в теме поддержки и на RCG, требует ли ваша камера особого подхода.
+См.: [Управление камерой](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation)
 
-### Experimental Slew filter- Removed in RC5
+### Экспериментальный Slew-фильтр — удалён в RC5 {#experimental-slew-filter--removed-in-rc5}
 https://github.com/betaflight/betaflight/pull/3983
-More info here:
+Подробнее здесь:
 https://github.com/betaflight/betaflight/pull/3909
 https://github.com/betaflight/betaflight/issues/3959#issuecomment-326430286
 https://github.com/betaflight/betaflight/pull/3950
 https://github.com/betaflight/betaflight/issues/3893
 
-### Arming Flags
-Are now in the CLI STATUS. Example: `Arming disable flags: RX LOSS CLI`
-On F4/F7 STM32's the Arming status will print out names whereas on F1/F3 STM32's this is a simple Bit Field.
-See [Arming Sequence and Safety](/docs/wiki/guides/current/Arming-Sequence-And-Safety) for details.
+### Флаги армирования {#arming-flags}
+Теперь отображаются в CLI через STATUS. Пример: `Arming disable flags: RX LOSS CLI`
+На STM32 F4/F7 статус армирования выводится именами, тогда как на STM32 F1/F3 это простое битовое поле.
+Подробности см. в [Последовательность армирования и безопасность](/docs/wiki/guides/current/Arming-Sequence-And-Safety).
 
-### Rate Profile and Profiles
-From Woody_99's experience:
-I will share what I have learned, and also that 3.2 is different in a couple of ways from previous versions.
+### Профиль rates и профили {#rate-profile-and-profiles}
+Из опыта Woody_99:
+Поделюсь тем, что узнал, а также тем, что 3.2 в паре моментов отличается от предыдущих версий.
 
-- rate profiles are definitely separated from regular profiles in 3.2
-- in 3.2, if I enable rate profile select on a 3 way switch, BF will use all three rate profiles no matter where the slider is positioned in the adjustments screen. Previously, if I just wanted to have two rate profiles tied to a single profile, the slider would control whether the rate profile was selected by switch position. Not a bad thing, just a change to be aware of.
-- Need to use a different slot now as well. Previously I could use the same slot for various different adjustments using different aux channels, but now different adjustments need a different slot as well.
-[Post with a Adjustment Tab screen shot](https://www.rcgroups.com/forums/showpost.php?p=38456811&postcount=52308)
+- в 3.2 профили rates определённо отделены от обычных профилей
+- в 3.2, если я включаю выбор профиля rates на трёхпозиционном переключателе, BF будет использовать все три профиля rates независимо от положения ползунка на экране adjustments. Раньше, если я хотел привязать два профиля rates к одному профилю, ползунок управлял тем, выбирается ли профиль rates по положению переключателя. Не плохо, просто изменение, о котором стоит знать.
+- Теперь также нужно использовать другой слот. Раньше я мог использовать один слот для разных корректировок с разными вспомогательными каналами, но теперь для разных корректировок нужен и разный слот.
+[Пост со скриншотом вкладки Adjustment](https://www.rcgroups.com/forums/showpost.php?p=38456811&postcount=52308)
 
-## CLI command changes in 3.2
+## Изменения команд CLI в 3.2 {#cli-command-changes-in-32}
 
-### Removed CLI Commands
+### Удалённые команды CLI {#removed-cli-commands}
 
 feature -VBAT
 feature -FAILSAFE
@@ -318,97 +318,97 @@ set gyro_use_32khz
 set mwii_ibat_output
 set servo_lowpass
 
-### New CLI commands
+### Новые команды CLI {#new-cli-commands}
 
-TO DO - list all new CLI commands with a description of what they do and how to use them (links are good) and what the Default and optional values are.
+TO DO — перечислить все новые команды CLI с описанием того, что они делают и как их использовать (ссылки приветствуются), а также значения по умолчанию и допустимые значения.
 
-#### feature -DYNAMIC_FILTER
-#### beeper BLACKBOX_ERASE
+#### feature -DYNAMIC_FILTER {#feature--dynamic_filter}
+#### beeper BLACKBOX_ERASE {#beeper-blackbox_erase}
 
 GLOBAL SET
-#### set beeper_frequency = 0
+#### set beeper_frequency = 0 {#set-beeper_frequency--0}
 [0..16000]
 
-#### set blackbox_record_acc = ON
+#### set blackbox_record_acc = ON {#set-blackbox_record_acc--on}
 [OFF..ON]
 
-#### set camera_control_key_delay = 150
+#### set camera_control_key_delay = 150 {#set-camera_control_key_delay--150}
 [100..500]
 
-#### set camera_control_mode = HARDWARE_PWM
+#### set camera_control_mode = HARDWARE_PWM {#set-camera_control_mode--hardware_pwm}
 [HARDWARE_PWM, SOFTWARE_PWM, DAC]
 
-#### set camera_control_ref_voltage = 330
+#### set camera_control_ref_voltage = 330 {#set-camera_control_ref_voltage--330}
 [100..400]
 
-#### set dashboard_i2c_addr = 60
+#### set dashboard_i2c_addr = 60 {#set-dashboard_i2c_addr--60}
 [8..119]
-#### set dashboard_i2c_bus = 1
+#### set dashboard_i2c_bus = 1 {#set-dashboard_i2c_bus--1}
 [0..2]
-#### set esc_sensor_halfduplex = OFF
+#### set esc_sensor_halfduplex = OFF {#set-esc_sensor_halfduplex--off}
 [OFF, ON]
 
-#### set ibatv_offset = 0
+#### set ibatv_offset = 0 {#set-ibatv_offset--0}
 [-16000..16000]
-#### set ibatv_scale = 0
+#### set ibatv_scale = 0 {#set-ibatv_scale--0}
 [-16000..16000]
-#### set led_inversion = 0
+#### set led_inversion = 0 {#set-led_inversion--0}
 [0..7]
-#### set motor_pwm_inversion = OFF
+#### set motor_pwm_inversion = OFF {#set-motor_pwm_inversion--off}
 [OFF, ON]
-#### set report_cell_voltage = OFF
+#### set report_cell_voltage = OFF {#set-report_cell_voltage--off}
 [OFF, ON]
-#### set vbat_detect_cell_voltage = 30
+#### set vbat_detect_cell_voltage = 30 {#set-vbat_detect_cell_voltage--30}
 [10..50]
-#### set motor_pwm_protocol = ONESHOT125
+#### set motor_pwm_protocol = ONESHOT125 {#set-motor_pwm_protocol--oneshot125}
 [OFF, ONESHOT125, ONESHOT42, MULTISHOT, BRUSHED, DSHOT150, DSHOT300, DSHOT600, DSHOT1200, PROSHOT1000]
 
 Per PROFILE:
-#### set crash_delay = 0
+#### set crash_delay = 0 {#set-crash_delay--0}
 [0..500]
-#### set crash_dthreshold = 50 :degrees/second/second
+#### set crash_dthreshold = 50 :degrees/second/second {#set-crash_dthreshold--50-degreessecondsecond}
 [0..2000]
-dterm crash value, zero (off) by default, set to at least 1 to enable crash detection
-#### set crash_gthreshold = 400 :degrees/second
+значение краша по dterm, по умолчанию ноль (выключено), задайте не меньше 1, чтобы включить обнаружение крашей
+#### set crash_gthreshold = 400 :degrees/second {#set-crash_gthreshold--400-degreessecond}
 [0..2000]
-gyro crash value
-#### set crash_recovery = OFF
+значение краша по гироскопу
+#### set crash_recovery = OFF {#set-crash_recovery--off}
 [OFF, ON, BEEP]
-#### set crash_recovery_angle = 10 :degrees
+#### set crash_recovery_angle = 10 :degrees {#set-crash_recovery_angle--10-degrees}
 [0..30]
-#### set crash_recovery_rate = 100 :degrees/second
+#### set crash_recovery_rate = 100 :degrees/second {#set-crash_recovery_rate--100-degreessecond}
 [0..255]
-#### set crash_setpoint_threshold = 350 :degrees/second
+#### set crash_setpoint_threshold = 350 :degrees/second {#set-crash_setpoint_threshold--350-degreessecond}
 [0..2000]
-#### set crash_time = 500 :ms
+#### set crash_time = 500 :ms {#set-crash_time--500-ms}
 [0..500]
-#### set horizon_tilt_effect = 75
+#### set horizon_tilt_effect = 75 {#set-horizon_tilt_effect--75}
 [0..250]
-#### set horizon_tilt_expert_mode = OFF
+#### set horizon_tilt_expert_mode = OFF {#set-horizon_tilt_expert_mode--off}
 [OFF, ON]
 
-### Name changes
+### Изменения имён {#name-changes}
 
-#### yaw_motor_direction [1, -1] ==> yaw_motors_reversed [OFF, ON]
-#### sport_halfduplex ==> set tlm_halfduplex
-#### tlm_inversion' ==> tlm_inverted
-#### spektrum_sat_bind_autorst ==> spektrum_sat_bind_autoreset
-#### dfu ==> bl
-#### current_meter_type = ADC ==> current_meter = VIRTUAL
-#### d_lowpass ==> dterm_lowpass
-#### d_lowpass_type ==> dterm_lowpass_type
-#### d_notch_cut ==> dterm_notch_cutoff
-#### d_notch_hz ==> dterm_notch_hz
-#### digital_idle_percent [7.00] ==> dshot_idle_value [450]
-#### yaw_accel_limit ==> acc_limit_yaw
-#### yaw_control_direction [1] ==> yaw_control_reversed [OFF]
-#### anti_gravity_thresh ==> anti_gravity_threshold
-#### battery_meter_type ==> battery_meter
-#### blackbox_rate_denom [4] ==> blackbox_p_denom [32]
-#### ibat_offset [0] ==> ibata_offset [0]
-#### ibat_scale [400] ==> ibata_scale [400]
+#### yaw_motor_direction [1, -1] ==> yaw_motors_reversed [OFF, ON] {#yaw_motor_direction-1--1--yaw_motors_reversed-off-on}
+#### sport_halfduplex ==> set tlm_halfduplex {#sport_halfduplex--set-tlm_halfduplex}
+#### tlm_inversion' ==> tlm_inverted {#tlm_inversion--tlm_inverted}
+#### spektrum_sat_bind_autorst ==> spektrum_sat_bind_autoreset {#spektrum_sat_bind_autorst--spektrum_sat_bind_autoreset}
+#### dfu ==> bl {#dfu--bl}
+#### current_meter_type = ADC ==> current_meter = VIRTUAL {#current_meter_type--adc--current_meter--virtual}
+#### d_lowpass ==> dterm_lowpass {#d_lowpass--dterm_lowpass}
+#### d_lowpass_type ==> dterm_lowpass_type {#d_lowpass_type--dterm_lowpass_type}
+#### d_notch_cut ==> dterm_notch_cutoff {#d_notch_cut--dterm_notch_cutoff}
+#### d_notch_hz ==> dterm_notch_hz {#d_notch_hz--dterm_notch_hz}
+#### digital_idle_percent [7.00] ==> dshot_idle_value [450] {#digital_idle_percent-700--dshot_idle_value-450}
+#### yaw_accel_limit ==> acc_limit_yaw {#yaw_accel_limit--acc_limit_yaw}
+#### yaw_control_direction [1] ==> yaw_control_reversed [OFF] {#yaw_control_direction-1--yaw_control_reversed-off}
+#### anti_gravity_thresh ==> anti_gravity_threshold {#anti_gravity_thresh--anti_gravity_threshold}
+#### battery_meter_type ==> battery_meter {#battery_meter_type--battery_meter}
+#### blackbox_rate_denom [4] ==> blackbox_p_denom [32] {#blackbox_rate_denom-4--blackbox_p_denom-32}
+#### ibat_offset [0] ==> ibata_offset [0] {#ibat_offset-0--ibata_offset-0}
+#### ibat_scale [400] ==> ibata_scale [400] {#ibat_scale-400--ibata_scale-400}
 
-## Changes in the New Configurator GUI (V3.2.2)
+## Изменения в новом интерфейсе Configurator (V3.2.2) {#changes-in-the-new-configurator-gui-v322}
 
-### Receiver Tab
- Added "Stick Min", "Stick Center" & "Stick Max" ---these are simply MIN_CHECK, MID_RC, MAX_CHECK.
+### Вкладка Receiver {#receiver-tab}
+ Добавлены «Stick Min», «Stick Center» и «Stick Max» — это просто MIN_CHECK, MID_RC, MAX_CHECK.

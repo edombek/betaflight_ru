@@ -1,586 +1,586 @@
 ---
 sidebar_position: 12
-sidebar_label: 3.1 Release Notes
+sidebar_label: Заметки о выпуске 3.1
 ---
 
-# 3.1 Release Notes
+# Заметки о выпуске 3.1 {#31-release-notes}
 
-## Betaflight 3.1.7 Release Notes
+## Заметки о выпуске Betaflight 3.1.7 {#betaflight-317-release-notes}
 
-Maintenance Release 3.1.7
+Обслуживающий выпуск 3.1.7
 https://github.com/betaflight/betaflight/releases/tag/v3.1.7
 
-For full release info see 3.1:
+Полную информацию о выпуске см. в 3.1:
 https://github.com/betaflight/betaflight/releases/tag/v3.1.0
 
-Mixer Support: Mixer-Support-in-3.1.7-(and-later)
+Поддержка микшера: Mixer-Support-in-3.1.7-(and-later)
 
-### New:
-- Airmode is now fully disabled when feature or mode not engaged. Before airmode was always active and it was just the iterm not being active on low throttle.
-- Digital idle percent added to OSD
-- Anti Gravity can now be disabled via feature or mode switch
-- RSSI inversion added
-- Added KROOZX , CL_RACINGF4 and SPRACINGF4EVO target
-- Readjusted default config
-- Added transponder driver for F4
+### Новое: {#new}
+- Airmode теперь полностью отключён, когда функция или режим не задействованы. Раньше airmode был всегда активен, а на малом газу просто не работал iterm.
+- Процент цифрового холостого хода добавлен в OSD
+- Anti Gravity теперь можно отключить через функцию или переключатель режима
+- Добавлена инверсия RSSI
+- Добавлены таргеты KROOZX , CL_RACINGF4 и SPRACINGF4EVO
+- Скорректирована конфигурация по умолчанию
+- Добавлен драйвер транспондера для F4
 
-### Fixes:
-- Improved safety of DSHOT on very high loop speeds
-- Improve validation of dterm notch settings
-- Fix spektrum bind stuck bug
-- Fix AK8975 MAG detection
-- Fix broken Softserial SPRACINGF3EVO
-- Fix "deathswitch" bug with SD and onboard blackbox on the same board (BLUEJAYF4)
-- Fix angletrim bug
-- Fix "escprog" feature for some boards. KISS ESC passthrough should now work better
-- Fix wrong flash sector for F4
-- Fix some broken targets like COLIBRI_RACE
+### Исправления: {#fixes}
+- Повышена безопасность DSHOT на очень высоких частотах цикла
+- Улучшена проверка настроек notch для dterm
+- Исправлен баг с зависанием привязки Spektrum
+- Исправлено определение MAG AK8975
+- Исправлен сломанный Softserial на SPRACINGF3EVO
+- Исправлен баг «deathswitch» с SD и встроенным blackbox на одной плате (BLUEJAYF4)
+- Исправлен баг angletrim
+- Исправлена функция «escprog» на некоторых платах. Passthrough KISS ESC теперь должен работать лучше
+- Исправлен неверный сектор flash для F4
+- Исправлены некоторые сломанные таргеты, например COLIBRI_RACE
 
-### Known bugs:
--  with airmode disabled copter does not hold at Full Throttle  https://github.com/betaflight/betaflight/issues/3016
+### Известные баги: {#known-bugs}
+-  при отключённом airmode коптер не держится на полном газу  https://github.com/betaflight/betaflight/issues/3016
 
-#### What Defaults changed?
-Boris's answer:
-Basically people kept complaining that betaflight default D was too conservative and therefore changed.
-Setpoint transition has been disabled (1.0) to give more linearity over the entire stick.
-I still recommend that you slowly remove default filtering as well if your setup allows you for best results. Nowadays most do softmounting so removing of filters can easily improve performance. The defaults are optimized for hard mounted medium noisy environment for safety. The best tuning performance is achieved with as less Du.
+#### Какие значения по умолчанию изменились? {#what-defaults-changed}
+Ответ Boris:
+В основном люди постоянно жаловались, что D по умолчанию в betaflight слишком консервативен, поэтому он и был изменён.
+Setpoint transition отключён (1.0), чтобы дать больше линейности по всему ходу стика.
+Я всё же рекомендую постепенно убирать и фильтрацию по умолчанию, если ваша конфигурация позволяет, — для лучших результатов. Сейчас большинство делает softmounting, так что снятие фильтров легко может улучшить производительность. Значения по умолчанию оптимизированы для жёстко закреплённой, среднешумной среды ради безопасности. Лучшая настройка достигается с как можно меньшим Du.
 
-See the [Gyro & Filters](/docs/wiki/guides/archive/Gyro-And-Dterm-Filtering-Recommendations-3-1) for much more.
+Гораздо больше см. в [Гироскоп и фильтры](/docs/wiki/guides/archive/Gyro-And-Dterm-Filtering-Recommendations-3-1).
 
-#### Air mode feature and failsafe issue
+#### Функция Air mode и проблема failsafe {#air-mode-feature-and-failsafe-issue}
 
-This is with regards to the issue raised in RCGroups (https://www.rcgroups.com/forums/showpost.php?p=37535627&postcount=48369) and in issue #3108 (https://github.com/betaflight/betaflight/issues/3108).
+Это касается проблемы, поднятой на RCGroups (https://www.rcgroups.com/forums/showpost.php?p=37535627&postcount=48369) и в issue #3108 (https://github.com/betaflight/betaflight/issues/3108).
 
-The issue that was being faced was due to misconfiguration of the failsafe function, specifically failsafe stage 2 had been disabled. It is failsafe stage 2 that is responsible for putting the craft into a safe state after a failure, stage 1 is still regarded as a potentially recoverable state (if the RX link is recovered).
+Проблема возникала из-за неверной настройки функции failsafe, а именно из-за отключённой второй стадии failsafe. Именно вторая стадия failsafe отвечает за перевод аппарата в безопасное состояние после сбоя, а первая стадия всё ещё считается потенциально восстановимым состоянием (если связь RX восстановится).
 
-It is an issue that the firmware allows you to disable stage 2, therefore the ability to do so has been removed (https://github.com/betaflight/betaflight/pull/3562).
+То, что прошивка позволяет отключить вторую стадию, — проблема, поэтому такая возможность удалена (https://github.com/betaflight/betaflight/pull/3562).
 
-It is unlikely you'd face an issue with motors starting if you plug in the quad before powering on the radio (the exception being if the default AUX channel positions are close to the ARM or AIRMODE box ranges, which in itself is an unsafe configuration).
+Маловероятно, что вы столкнётесь с запуском моторов, если подключите квад до включения аппаратуры (исключение — если положения вспомогательных каналов по умолчанию близки к диапазонам ARM или AIRMODE, что само по себе небезопасная конфигурация).
 
-Even in the worst case given that throttle position is at minimum in failsafe the maximum motor speed is determined by min_command, the motors could not run at full throttle.
+Даже в худшем случае, учитывая, что при failsafe газ находится на минимуме, максимальная скорость моторов определяется min_command, и моторы не смогут работать на полном газу.
 
-There is no safety issue with airmode as a feature when failsafe is configured correctly.
+При правильно настроенном failsafe функция airmode не создаёт проблем с безопасностью.
 
-A few tips for minimizing the potential for injury when building, flying and testing:
-- Always perform tests with props removed
-- Always test your failsafe before ever putting props on
-- Always set the arm range slider to be activated well away from the default channel value (typically the high end of the channel is adequate, e.g. 1800-2000)
-- Try to keep your radio more than a foot away from your quad to ensure a good radio link at close range
-- Plug in the battery with a firm grip of the quad (all being well this is unnecessary but is a good belt and  braces approach)
+Несколько советов, как снизить риск травм при сборке, полётах и тестировании:
+- Всегда проводите тесты со снятыми пропеллерами
+- Всегда проверяйте failsafe, прежде чем вообще ставить пропеллеры
+- Всегда задавайте диапазон армирования далеко от значения канала по умолчанию (обычно достаточно верхнего края канала, например 1800–2000)
+- Старайтесь держать аппаратуру на расстоянии более фута от квада, чтобы обеспечить хорошую радиосвязь на близком расстоянии
+- Подключайте батарею, крепко удерживая квад (при нормальном ходе вещей это не нужно, но это хорошая перестраховка)
 
-## Betaflight 3.1.6 -
+## Betaflight 3.1.6 - {#betaflight-316--}
 https://github.com/betaflight/betaflight/releases
 
-New:
-- Thanks to @jflyper Dynamic bidirectional softserial. Assigned through resource command. (NAZE users dont have to short TX and RX now to get Smartport working)
-- Updated SDK to 6.2.1 2016q4
+Новое:
+- Спасибо @jflyper за динамический двунаправленный softserial. Назначается командой resource. (Пользователям NAZE теперь не нужно замыкать TX и RX, чтобы заработал Smartport)
+- SDK обновлён до 6.2.1 2016q4
 
-Fixes:
-- Fixed limited max_aux for F1 and F3 to 6
-- Added 6 motor DSHOT support to XRACER target
-- Added Led Strip for KISSFC
-- Added current sensor pin for KISSFC
-- Enabled softserial for all targets
-- Fixed activation for HEADFREE mode
-- Fixed Led strip orientation for indicators
-- Fix artificial Horizon for rolling wrong way
-- Fix for 3D DShot conversion in configurator
-- Fix led strip for KAKUTEF4
-- Fix targeted looptime
-- Fix inverted polarity DSHOT timers on F4
-- Disable DMA for SDcard for SPRACINGF3EVO
-- Softer dterm setpoint default
-- Fix filter bug for trying to filter over nyquist frequency (Not working 500hz mode)
-- Less restrictive on F1 looptime
-- Fix Spektrum bind for OmnibusF4
+Исправления:
+- Исправлено ограничение max_aux для F1 и F3 до 6
+- Добавлена поддержка 6 моторов DSHOT в таргет XRACER
+- Добавлена светодиодная лента для KISSFC
+- Добавлен пин датчика тока для KISSFC
+- Softserial включён для всех таргетов
+- Исправлена активация режима HEADFREE
+- Исправлена ориентация светодиодной ленты для индикаторов
+- Исправлено неверное вращение искусственного горизонта
+- Исправлена конвертация 3D DShot в configurator
+- Исправлена светодиодная лента для KAKUTEF4
+- Исправлен заданный looptime
+- Исправлена инвертированная полярность таймеров DSHOT на F4
+- DMA для SD-карты отключён на SPRACINGF3EVO
+- Более мягкое значение dterm setpoint по умолчанию
+- Исправлен баг фильтра при попытке фильтровать выше частоты Найквиста (неработающий режим 500 Гц)
+- Меньше ограничений на looptime F1
+- Исправлена привязка Spektrum для OmnibusF4
 
-Known issues/bugs:
-- There is no check for the D Term Notch Filter to ensure that the cutoff frequency ('D Term Notch Filter Cutoff') is not higher than the mid frequency ('D Term Notch Filter Frequency'). WARNING: If a cutoff frequency that is higher than the mid frequency is configured, this can result in a runaway motor acceleration. (Applies to versions prior to 3.1.6 too.)
+Известные проблемы/баги:
+- Нет проверки D Term Notch Filter на то, что частота среза («D Term Notch Filter Cutoff») не выше средней частоты («D Term Notch Filter Frequency»). ВНИМАНИЕ: если задана частота среза выше средней, это может привести к неконтролируемому разгону моторов. (Относится и к версиям до 3.1.6.)
 
-- If your board has SDCARD blackbox and onboard Flash both available and you want to use onboard flash without inserted SDCARD you need to disable feature SDCARD, which is available from Configurator 1.9.3. Only BluejayF4 has both blackbox options available as far as it is known. (This is not just in 3.1.6, but also in previous versions)
+- Если на вашей плате есть и blackbox на SDCARD, и встроенный Flash, и вы хотите использовать встроенный flash без вставленной SDCARD, нужно отключить функцию SDCARD; это доступно в Configurator 1.9.3. Насколько известно, оба варианта blackbox есть только у BluejayF4. (Это не только в 3.1.6, но и в предыдущих версиях)
 
-- Colibri Race target 3.1.6 on a Powercube V1 (always used that target, it's the one to use). Unfortunately after flashing no way I can connect. It doesn't boot up and the device is suddenly not being detected anymore.
-Boris: This will be addressed in 3.1.7
+- Таргет Colibri Race 3.1.6 на Powercube V1 (всегда использовал этот таргет, именно его и надо). К сожалению, после прошивки подключиться невозможно. Он не загружается, и устройство внезапно больше не определяется.
+Boris: это будет исправлено в 3.1.7
 
-- On a CC3D the receiver goes into bind mode every time. Fixed in 3.1.7 alpha.
+- На CC3D приёмник каждый раз переходит в режим привязки. Исправлено в 3.1.7 alpha.
 
-- Use Configurator 1.9.3
+- Используйте Configurator 1.9.3
 
-## Betaflight 3.1.5 - Maintenance Release
-Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.5
+## Betaflight 3.1.5 — обслуживающий выпуск {#betaflight-315---maintenance-release}
+Ссылка на выпуск: https://github.com/betaflight/betaflight/releases/tag/v3.1.5
 
-- Restore multiwii throttle expo
-- Fix Motor 6 for SIRINFPV
-- `VTX SmartAudio` Fix status string for user frequency mode
-- Fix broken standard PWM
-- Change default current meter scale for BFF3 // Enable Serial RX by default on UART2
-- Register SDCard DMA in resource list
-- Configurable starting AUX channel for CHANNEL_FOWARDING
-- Fixed for Tramp Power menu
-- Simplify anti gravity gain parameters (disabled by default)
-- Fix multiple changes through MSP for tramp
-- Fix Tramp display issue for Raceband Channel 7 (was showing F8)
-- Decouple min_throttle and max_throttle from altitude hold
+- Возвращён multiwii throttle expo
+- Исправлен мотор 6 для SIRINFPV
+- `VTX SmartAudio`: исправлена строка состояния для режима пользовательской частоты
+- Исправлен сломанный стандартный PWM
+- Изменён масштаб датчика тока по умолчанию для BFF3 // Serial RX включён по умолчанию на UART2
+- DMA SD-карты зарегистрирован в списке ресурсов
+- Настраиваемый начальный канал AUX для CHANNEL_FOWARDING
+- Исправлено меню мощности Tramp
+- Упрощены параметры усиления anti gravity (отключено по умолчанию)
+- Исправлены множественные изменения через MSP для tramp
+- Исправлена проблема отображения Tramp для канала Raceband 7 (показывался F8)
+- min_throttle и max_throttle отделены от удержания высоты
 
-#### Known Bugs/Issues::
- - limit of 6 aux channels. Scheduled to be fixed in next release on 1 March 2017.
- - 1 softserial is enough. But in 3.1.6 you will be able to assign it manually through resource command.
-Also it will not be required to short TX and RX anymore for smartport on softserial.
- - Configurator 1.9.2 has a Spek Sat setting bug which is fixed in 1.9.3
+#### Известные баги/проблемы:: {#known-bugsissues}
+ - ограничение в 6 вспомогательных каналов. Исправление запланировано в следующем выпуске 1 марта 2017 г.
+ - одного softserial достаточно. Но в 3.1.6 его можно будет назначить вручную командой resource.
+Кроме того, для smartport на softserial больше не потребуется замыкать TX и RX.
+ - В Configurator 1.9.2 есть баг настройки Spek Sat, исправленный в 1.9.3
 
-## Betaflight 3.1.4 - patch
-- No hex files, just source code: https://github.com/betaflight/betaflight/releases/tag/v3.1.4
-- Simplify anti gravity
-- with throttle expo fixes
+## Betaflight 3.1.4 — патч {#betaflight-314---patch}
+- Hex-файлов нет, только исходный код: https://github.com/betaflight/betaflight/releases/tag/v3.1.4
+- Упрощён anti gravity
+- с исправлениями throttle expo
 
-## Betaflight 3.1.3 - Maintenance Release
-Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.3
+## Betaflight 3.1.3 — обслуживающий выпуск {#betaflight-313---maintenance-release}
+Ссылка на выпуск: https://github.com/betaflight/betaflight/releases/tag/v3.1.3
 
-- Minor optimalisations to PID code
-- Fix for iterm anti_windup_gain axis coupling
+- Небольшие оптимизации кода PID
+- Исправлена связь осей в iterm anti_windup_gain
 
-Note from Boris:
-3.1.2 would have been latest, but as we find more things that are worth releasing we bring out the new patch.
-Update to patches keeps your settings btw. You don't have to erase it.
+Примечание от Boris:
+3.1.2 была бы последней, но поскольку мы находим ещё вещи, которые стоит выпустить, мы выпускаем новый патч.
+Кстати, обновление до патчей сохраняет ваши настройки. Стирать их не нужно.
 
-## Betaflight 3.1.2 - Maintenance Release
-Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.2
+## Betaflight 3.1.2 — обслуживающий выпуск {#betaflight-312---maintenance-release}
+Ссылка на выпуск: https://github.com/betaflight/betaflight/releases/tag/v3.1.2
 
-- Fixed scaling issue where `min_throttle` would affect rcCommand Throttle
-- Replaced old multiwii throttle expo by new floating point version
-- Simplified few CLI commands (see list below for CLI name changes)
-- Lowered strength for some default settings like the new anti_gravity_gain
+- Исправлена проблема масштабирования, когда `min_throttle` влиял на rcCommand газа
+- Старый multiwii throttle expo заменён новой версией с плавающей точкой
+- Упрощены некоторые команды CLI (изменения имён CLI см. в списке ниже)
+- Снижена сила некоторых настроек по умолчанию, например нового anti_gravity_gain
 
-Note from Boris:
-Ok here this one should be the last one. Lets move to 3.2 now!
+Примечание от Boris:
+Ок, это должна быть последняя. Переходим к 3.2!
 
-I know they still maybe be some target related issues, but there is not much to do about.
-Soon there will be a list of targets divided in 2 categories. There will be a list of FULLY supported FC's where devs spend time to make it all work and there will be the list of best effort supported targets there from those we don't own or where the manufacturers don't provide enough support for it. That doesn't mean that targets will get removed, just less guaranteed support of features ! So if someone reports dshot or blackbox not working on targets he or she will have to complain to the actual shop where they got it from.
+Знаю, что ещё могут быть проблемы, связанные с таргетами, но с этим мало что можно сделать.
+Скоро появится список таргетов, разделённый на 2 категории. Будет список ПОЛНОСТЬЮ поддерживаемых полётных контроллеров, с которыми разработчики возятся, чтобы всё работало, и будет список таргетов с поддержкой по мере возможности — тех, которые у нас не на руках или для которых производители не дают достаточно поддержки. Это не значит, что таргеты удалят, просто поддержка функций будет менее гарантированной! Так что если кто-то сообщает, что dshot или blackbox не работает на таргетах, ему или ей придётся жаловаться в магазин, где это было куплено.
 
-##### Note: Throttle expo works as regular expo now without even throttle mid involved.
-This is actually a temporary situation until custom throttle curve is finished (expected in 3.2).
-The reason for current temporary situation is because this part of code was mixing min_throttle into throttle value.
-Maybe its best to not use it for now.
+##### Примечание: Throttle expo теперь работает как обычный expo, даже без участия throttle mid. {#note-throttle-expo-works-as-regular-expo-now-without-even-throttle-mid-involved}
+На самом деле это временная ситуация, пока не завершена пользовательская кривая газа (ожидается в 3.2).
+Причина текущей временной ситуации в том, что эта часть кода подмешивала min_throttle в значение газа.
+Возможно, пока лучше её не использовать.
 
-## Betaflight 3.1.1 - Maintenance Release
-Link to Release: https://github.com/betaflight/betaflight/releases/tag/v3.1.1
+## Betaflight 3.1.1 — обслуживающий выпуск {#betaflight-311---maintenance-release}
+Ссылка на выпуск: https://github.com/betaflight/betaflight/releases/tag/v3.1.1
 
-#### New:
-- Resource remapping command doesn't require to set it to NONE first. (you can paste your diff output now) @blckmn
-- Added KISSCC target @borisbstyle @ronlix
-- Added more OSD configurable features and warnings @jflyper @DanNixon
-- Added IBUS Telemetry @mikeller
-- Added Blackbox to CMS @DanNixon
-- Added VTX config over MSP @raphaelcoeffic
+#### Новое: {#new-1}
+- Команде переназначения ресурсов больше не нужно сначала задавать NONE. (теперь можно вставлять вывод diff) @blckmn
+- Добавлен таргет KISSCC @borisbstyle @ronlix
+- Добавлено больше настраиваемых функций и предупреждений OSD @jflyper @DanNixon
+- Добавлена телеметрия IBUS @mikeller
+- Blackbox добавлен в CMS @DanNixon
+- Добавлена настройка VTX через MSP @raphaelcoeffic
 
-#### Fixed:
-- Improved Iterm windup handling @borisbstyle @martinbudden
-- Fixed "diff" output for few OSD parameters @DanNixon
-- Simplified cli on F1 and F3 targets for more flash space @mikeller
-- Fixed REVONANO target @blckmn
-- Minor Code optimalisations @borisbstyle
-- Improved default configuration (higher default idle offset and new anti windup parameters) @borisbstyle
-- Fixed OSD switch @DanNixon
-- Fixed motor mapping on RCExplorer target @blckmn
-- Improved boot issues on wrong resource mappings @blckmn
+#### Исправлено: {#fixed}
+- Улучшена обработка накопления Iterm @borisbstyle @martinbudden
+- Исправлен вывод «diff» для некоторых параметров OSD @DanNixon
+- Упрощён CLI на таргетах F1 и F3 ради большего места во flash @mikeller
+- Исправлен таргет REVONANO @blckmn
+- Небольшие оптимизации кода @borisbstyle
+- Улучшена конфигурация по умолчанию (большее смещение холостого хода по умолчанию и новые параметры anti windup) @borisbstyle
+- Исправлен переключатель OSD @DanNixon
+- Исправлено сопоставление моторов в таргете RCExplorer @blckmn
+- Улучшены проблемы загрузки при неверных сопоставлениях ресурсов @blckmn
 
-NOTE- For the features in this release you will need to use the following Versions or Higher:
+ПРИМЕЧАНИЕ — для функций этого выпуска нужны следующие версии или выше:
 - Configurator 1.9.1
 
-## Betaflight 3.1.0-Release
+## Выпуск Betaflight 3.1.0 {#betaflight-310-release}
 
-Link to Releases: https://github.com/betaflight/betaflight/releases
-Note: Embedded links to Videos are in the Github Release Notes.
+Ссылки на выпуски: https://github.com/betaflight/betaflight/releases
+Примечание: встроенные ссылки на видео есть в заметках о выпуске на GitHub.
 
-Read here to Learn exactly what firmware issues and features are being worked on:
+Здесь можно узнать, над какими проблемами и функциями прошивки идёт работа:
 https://github.com/betaflight/betaflight/issues?q=is%3Aissue+is%3Aclosed+sort%3Aupdated-desc
 
-### Betaflight 3.1.0 (Release)
+### Betaflight 3.1.0 (выпуск) {#betaflight-310-release-1}
 
-Betaflight firmware has undergone some major changes under the hood. Hardware drivers have been optimized to improve future maintainability, but also easier target and hardware support. The efficiency of the code has also been improved by a lot as Betaflight team reviewed each line of the code to squeeze every possible performance win out of it for flight performance purposes. The difference between the current release and previous one is over 1800 code commits by various developers. Only release notes highlights are represented. For full change history github commit history can be reviewed.
+Прошивка Betaflight претерпела серьёзные изменения внутри. Драйверы оборудования оптимизированы для лучшей поддерживаемости в будущем, а также для более простой поддержки таргетов и оборудования. Эффективность кода также сильно повышена: команда Betaflight просмотрела каждую строку кода, чтобы выжать все возможные улучшения производительности ради лётных качеств. Разница между текущим и предыдущим выпуском — более 1800 коммитов от разных разработчиков. Здесь представлены только основные моменты заметок о выпуске. Полную историю изменений можно посмотреть в истории коммитов GitHub.
 
-#### Release note highlights:
+#### Основные моменты заметок о выпуске: {#release-note-highlights}
 
-- Added F7 support with already few supported targets - @sambas
-- Dynamic IO / pin allocation - @blckmn
-- [DSHOT Support](/docs/wiki/guides/current/Dshot) for F3 and F4. DSHOT150, 300, 600, and 1200 supported (see board section in support for supported hardware) - @blckmn
-- Full Floating Point Logic for flight behavior - @borisbstyle
-- Many new dynamic configurations (filters, setpoint weights etc.) - @borisbstyle
-- Many code optimizations (faster pid speeds possible on F3 and F4) - @martinbudden and @borisbstyle
-- Support for KISS ESC telemetry (only with DSHOT) - @basdelfos
-- Added temperature and RPM to KISS ESC telemetry - @mikeller
-- Added [Serial ESC Pass-through](/docs/wiki/guides/archive/ESC-pass-through-3-1) for KISS24 and CASTLE esc's - @sambas
-- New target support (now 72 targets on 4 MCU types)
-- Added CMS display support - @jflyper
-- Added CRSF support for TBS receivers and associated telemetry - @martinbudden and @blckmn
-- Added additional OSD parameters like pids and power - @martinbudden and @rafl
-- Added [Unify SmartAudio](/docs/wiki/guides/current/SmartAudio) support - @jflyper
-- Added MSP over Smartport - @raphaelcoeffic
-- Auto Video Format support for OSD
-- Configurator enhancements - @mikeller
-- Speeded up build system, needed now there are so many targets - @AndersHoglund
-- Fixed JUMBO frame handling on VCP targets, so blackbox logs can be downloaded more quickly - @AndersHoglund
-- New "anti_gravity_threshold" parameter in CLI - @borisbstyle
-- Protection against too fast motor speeds (When ONESHOT125 selected for example, max allowed pid and motor speed will be 2khz) and many more..  - @borisbstyle
-- Added experimental 32khz support for gyros that support it - @martinbudden.
-- Blackbox enhancements (use 2.5.8 blackbox-viewer) @GaryKeeble
-- Added new level sensitivity and level limit parameters in degrees. level_limit is the maximum allowed angle. Level_sensitivity is the max deflection on full stick @borisbstyle
-- Added IRC Tramp VTX support. Changeable channel, band, power and pitmode @jflyper
-- and many more: https://github.com/betaflight/betaflight/commits/master
-- Only one PIDC the 2DOF or Betaflight now (see the 3.0.x release notes for details)
+- Добавлена поддержка F7 с уже несколькими поддерживаемыми таргетами — @sambas
+- Динамическое распределение ввода-вывода и пинов — @blckmn
+- [Поддержка DSHOT](/docs/wiki/guides/current/Dshot) на F3 и F4. Поддерживаются DSHOT150, 300, 600 и 1200 (поддерживаемое оборудование см. в разделе о платах) — @blckmn
+- Полная логика с плавающей точкой для поведения в полёте — @borisbstyle
+- Много новых динамических настроек (фильтры, setpoint weights и т. д.) — @borisbstyle
+- Много оптимизаций кода (на F3 и F4 возможны более быстрые скорости pid) — @martinbudden и @borisbstyle
+- Поддержка телеметрии KISS ESC (только с DSHOT) — @basdelfos
+- В телеметрию KISS ESC добавлены температура и RPM — @mikeller
+- Добавлен [последовательный passthrough ESC](/docs/wiki/guides/archive/ESC-pass-through-3-1) для ESC KISS24 и CASTLE — @sambas
+- Поддержка новых таргетов (теперь 72 таргета на 4 типах MCU)
+- Добавлена поддержка дисплея CMS — @jflyper
+- Добавлена поддержка CRSF для приёмников TBS и связанная телеметрия — @martinbudden и @blckmn
+- Добавлены дополнительные параметры OSD, например pids и мощность — @martinbudden и @rafl
+- Добавлена поддержка [Unify SmartAudio](/docs/wiki/guides/current/SmartAudio) — @jflyper
+- Добавлен MSP через Smartport — @raphaelcoeffic
+- Автоопределение формата видео для OSD
+- Улучшения Configurator — @mikeller
+- Ускорена система сборки, что теперь нужно из-за стольких таргетов — @AndersHoglund
+- Исправлена обработка JUMBO-кадров на таргетах с VCP, чтобы логи blackbox скачивались быстрее — @AndersHoglund
+- Новый параметр «anti_gravity_threshold» в CLI — @borisbstyle
+- Защита от слишком высоких скоростей моторов (например, при выбранном ONESHOT125 максимально допустимые частота pid и моторов будут 2 кГц) и многое другое..  — @borisbstyle
+- Добавлена экспериментальная поддержка 32 кГц для гироскопов, которые её поддерживают — @martinbudden.
+- Улучшения Blackbox (используйте blackbox-viewer 2.5.8) @GaryKeeble
+- Добавлены новые параметры чувствительности и предела уровня в градусах. level_limit — максимально допустимый угол. Level_sensitivity — максимальное отклонение при полном ходе стика @borisbstyle
+- Добавлена поддержка VTX IRC Tramp. Изменяемые канал, диапазон, мощность и pitmode @jflyper
+- и многое другое: https://github.com/betaflight/betaflight/commits/master
+- Теперь только один PIDC — 2DOF или Betaflight (подробности см. в заметках о выпуске 3.0.x)
 
-NOTE- For the features in this release you will need to use the following Versions or Higher:
+ПРИМЕЧАНИЕ — для функций этого выпуска нужны следующие версии или выше:
 - Configurator 1.9.0
 - BlackBox Viewer 2.5.9
 
-### Warning: It is NOT recommended to use any Save/Restore or even CLI Dump/Diff copy paste between firmware Versions.
-Always use the Config GUI to setup and manually type into the CLI after doing a "get 'name'" to be sure of new spelling and options.
+### Внимание: НЕ рекомендуется использовать сохранение/восстановление или даже копирование CLI Dump/Diff между версиями прошивки. {#warning-it-is-not-recommended-to-use-any-saverestore-or-even-cli-dumpdiff-copy-paste-between-firmware-versions}
+Всегда настраивайте через интерфейс конфигурации и вводите в CLI вручную после «get 'name'», чтобы убедиться в новом написании и вариантах.
 
-### Bugs and fixes:
-- RC2 - Fix in rc expo symmetry // fix missing baro on some targets
-- RC3 - Enable experimental 32khz support
-- RC4 - Fix non MPU INT supporting targets // Added MPU Int NAZE // Fix adjustment for setpoint // Some cleanups
-- RC5 - Fix more non MPU INT supporting targets // fixed RACEBASE and some SPRACINGF3 variants // Fix ledstrip on BETAFLIGHTF3 and IMPULSERCF3 // DSHOT900 and DSHOT1200 added for testing (only to be enable through cli for now)
-- RC6 - Fix ledstrip IMPULSERCF3 // Fix DSHOT for SIRINFPV // Add PODIUMF4 // Improved CPU usage // Optimised RC interpolation // Improve DSHOT speed // Add more safety in DSHOT limits (DSHOT150 is limited to 4khz)
-- RC7 - Fix gyro detection handling for 32k mode // Improved target limitation
-- RC8 - Fix FPV angle mix // Added RG_SSD_F3 target // SPRACINGF3NEO DSHOT optimizations // CC3D_OPBL fix // Remove MSP from UART1 by default // Added debug for gyro calibration noise // Minor optimizations
-- RC9 (Build #959 - 16Jan2017)- Fix servo mixer scaling for tricopters // Add softserial for NAZE // Add IRC Tramp VTX support // Fix FPV angle mix
-- RC10 (Build #965 - 19Jan2017)- Added anti_gravity_gain // KISSFC dshot support motor 5 and 6 // CC3D startup issue solved // new defaults for level and PID's
-- RC11 - Fix spectrum bind PIN on BFF3 // Fix connection to some targets // Restore missing blackbox log fields
-- RC12 ( -25Jan2017)- FPV angle mix applied to actual rates (also a fix) // Fix truncated blackbox logs // Redefined OSD defaults to not have PIDs by default on screen // Increased configurable filter range
-- RC13 - reported bug where blackbox would disable itself is now resolved
+### Баги и исправления: {#bugs-and-fixes}
+- RC2 — исправление симметрии rc expo // исправлен отсутствующий барометр на некоторых таргетах
+- RC3 — включена экспериментальная поддержка 32 кГц
+- RC4 — исправлены таргеты без поддержки прерываний MPU // добавлено прерывание MPU для NAZE // исправлена корректировка setpoint // немного чистки
+- RC5 — исправлено больше таргетов без поддержки прерываний MPU // исправлены RACEBASE и некоторые варианты SPRACINGF3 // исправлена ledstrip на BETAFLIGHTF3 и IMPULSERCF3 // DSHOT900 и DSHOT1200 добавлены для тестирования (пока включаются только через CLI)
+- RC6 — исправлена ledstrip на IMPULSERCF3 // исправлен DSHOT для SIRINFPV // добавлен PODIUMF4 // улучшено использование CPU // оптимизирована интерполяция RC // повышена скорость DSHOT // добавлено больше безопасности в лимиты DSHOT (DSHOT150 ограничен 4 кГц)
+- RC7 — исправлена обработка определения гироскопа для режима 32k // улучшено ограничение таргетов
+- RC8 — исправлен FPV angle mix // добавлен таргет RG_SSD_F3 // оптимизации DSHOT для SPRACINGF3NEO // исправление CC3D_OPBL // MSP убран с UART1 по умолчанию // добавлена отладка шума калибровки гироскопа // небольшие оптимизации
+- RC9 (сборка #959 — 16 января 2017 г.) — исправлено масштабирование микшера сервоприводов для трикоптеров // добавлен softserial для NAZE // добавлена поддержка VTX IRC Tramp // исправлен FPV angle mix
+- RC10 (сборка #965 — 19 января 2017 г.) — добавлен anti_gravity_gain // поддержка dshot моторов 5 и 6 на KISSFC // решена проблема запуска CC3D // новые значения по умолчанию для level и PID
+- RC11 — исправлен пин привязки spectrum на BFF3 // исправлено подключение к некоторым таргетам // восстановлены отсутствующие поля лога blackbox
+- RC12 ( — 25 января 2017 г.) — FPV angle mix применяется к фактическим rates (и это тоже исправление) // исправлены обрезанные логи blackbox // переопределены значения OSD по умолчанию, чтобы PID по умолчанию не было на экране // увеличен настраиваемый диапазон фильтра
+- RC13 — сообщённый баг с самопроизвольным отключением blackbox теперь решён
 
--  Save blackbox file from dataflash freezes mid-download in recent versions of configurator. Configurator Issue #411 - https://github.com/betaflight/betaflight-configurator/issues/411
-  Fixed in Configurator 1.9.3
+-  Сохранение файла blackbox из dataflash зависает посреди скачивания в последних версиях configurator. Проблема Configurator #411 — https://github.com/betaflight/betaflight-configurator/issues/411
+  Исправлено в Configurator 1.9.3
 
-- Configurator seems to have a Bug when setting Spektrum Sat RX protocol. Update the Config Version 1.9.3 to fix this.
+- В Configurator, похоже, есть баг при выборе протокола приёмника Spektrum Sat. Обновите версию конфигуратора до 1.9.3, чтобы это исправить.
 
-- Everyone having issues with weird freakouts,  make sure that this isn't the culprit. I have no idea if it would be the cause but just throwing this out there, as I know a lot of people don't read the changelog. Adamtfc
-There is no check for the D Term Notch Filter to ensure that the cutoff frequency ('D Term Notch Filter Cutoff') is not higher than the mid frequency ('D Term Notch Filter Frequency'). WARNING: If a cutoff frequency that is higher than the mid frequency is configured, this can result in a runaway motor acceleration. (Applies to versions prior to 3.1.6 too.)
+- У всех, у кого странные срывы, убедитесь, что причина не в этом. Не знаю, будет ли это причиной, но просто озвучиваю, поскольку знаю, что многие не читают changelog. Adamtfc
+Нет проверки D Term Notch Filter на то, что частота среза («D Term Notch Filter Cutoff») не выше средней частоты («D Term Notch Filter Frequency»). ВНИМАНИЕ: если задана частота среза выше средней, это может привести к неконтролируемому разгону моторов. (Относится и к версиям до 3.1.6.)
 
-- Some are reporting issue with copter shaking or oscillating with BB logging directly to and SD card. This is in [Github Issue #2631](https://github.com/betaflight/betaflight/issues/2631).
+- Некоторые сообщают о тряске или колебаниях коптера при записи BB-логов напрямую на SD-карту. Это описано в [Github Issue #2631](https://github.com/betaflight/betaflight/issues/2631).
 
-##### Note: With v3.1 and later, servos must be configured manually by resource cli command.Do NOT use  CHANNEL_FORWARDING. It does something really nasty.
-[See Teralift's post here](https://www.rcgroups.com/forums/showpost.php?p=36792606&postcount=44331)
-[Servo mapping on a Naze32 to use Servo_tilt by TeraLift](https://www.rcgroups.com/forums/showpost.php?p=36821753&postcount=44612)
+##### Примечание: начиная с v3.1 сервоприводы нужно настраивать вручную командой CLI resource. НЕ используйте CHANNEL_FORWARDING. Она делает кое-что очень нехорошее. {#note-with-v31-and-later-servos-must-be-configured-manually-by-resource-cli-commanddo-not-use--channel_forwarding-it-does-something-really-nasty}
+[См. пост Teralift здесь](https://www.rcgroups.com/forums/showpost.php?p=36792606&postcount=44331)
+[Сопоставление сервоприводов на Naze32 для использования Servo_tilt от TeraLift](https://www.rcgroups.com/forums/showpost.php?p=36821753&postcount=44612)
 
-##### Notes from Boris:
-DSHOT1200 does work now but only on kiss24 that I know.
-We decided to add a lot of new stuff available from cli for testing purposes and try to only add proven things in the configurator.
+##### Примечания от Boris: {#notes-from-boris}
+DSHOT1200 теперь работает, но, насколько я знаю, только на kiss24.
+Мы решили добавить много нового, доступного из CLI, для тестирования и стараться добавлять в configurator только проверенные вещи.
 
-### Questions and Answers about 3.1 from Boris' BetaFlight thread.
-#### question by Woody_99:
-I've been flying a Naze32 on BF (3.01) for a while, and seems to be working fine for me.
-With all the code optimizations, is the Naze still a viable option to continue with, or should I swap it out for a newer FC?
-Answer from Boris:
-No NAZE32 and other F1s actually got slower in 3.1. 3.1 is the first version where everything is floating point math. F1 lacks of floating point processor unit so it gets a lot of more to work.
-Besides that it only has 128k flash what prevents a lot of new optimizing we applied.
-All optimizations only affect f3, f4 and f7 boards.
-Instead of running new versions of betaflight or reforking it you can simply stick to the version you use now for example. There is no solution for F1 boards in the future unfortunately and every new feature will NOT be included to it. You are for example willing to give up acc, but 100 others may not. So that's not a solution.
-I see that Softserial does fit again since latest cleanups (RC9?). There is only like 1kb left on Naze now.
+### Вопросы и ответы о 3.1 из темы Boris' BetaFlight. {#questions-and-answers-about-31-from-boris-betaflight-thread}
+#### вопрос от Woody_99: {#question-by-woody_99}
+Я летаю на Naze32 с BF (3.01) уже какое-то время, и мне кажется, всё работает нормально.
+Со всеми оптимизациями кода Naze всё ещё жизнеспособный вариант, чтобы продолжать, или стоит поменять его на более новый полётный контроллер?
+Ответ Boris:
+Нет, NAZE32 и другие F1 на самом деле в 3.1 стали медленнее. 3.1 — первая версия, где всё считается в математике с плавающей точкой. У F1 нет блока вычислений с плавающей точкой, так что ему приходится работать гораздо больше.
+Кроме того, у него всего 128k flash, что мешает многим нашим новым оптимизациям.
+Все оптимизации касаются только плат f3, f4 и f7.
+Вместо запуска новых версий betaflight или его форка можно просто остаться на версии, которую используете сейчас, например. К сожалению, для плат F1 в будущем решения нет, и каждая новая функция в них НЕ войдёт. Вы, например, готовы отказаться от acc, а 100 других — нет. Так что это не решение.
+Вижу, что Softserial снова влезает после последних чисток (RC9?). На Naze сейчас осталось всего около 1 КБ.
 
-#### question by fftunes:
-If i run 8k/1k, will the PID loop be calculated from an average of the 8 gyro samples, or will it only use 1 sample out of 8?
-Answer from Boris:
-There is no averaging. There is IIR filtering, what works faster than averaging. Every sample it's information is taken to the next sample a bit. Btw you can enable simple averaging with choosing FIR filter style. Averaging gives a lot of delay typically.
-It seems that a lot of guys really missed the early betaflights where all this was discussed a lot. All i can say is to read about the way how filtering works and look up about aliasing. (Filtering is explained here)
+#### вопрос от fftunes: {#question-by-fftunes}
+Если я работаю на 8k/1k, PID-цикл будет считаться по среднему из 8 выборок гироскопа или будет использоваться только 1 выборка из 8?
+Ответ Boris:
+Усреднения нет. Есть IIR-фильтрация, которая работает быстрее усреднения. Информация каждой выборки немного переносится в следующую. Кстати, простое усреднение можно включить, выбрав стиль фильтра FIR. Усреднение обычно даёт большую задержку.
+Похоже, многие ребята действительно соскучились по ранним betaflight, где всё это много обсуждалось. Всё, что могу сказать, — почитайте о том, как работает фильтрация, и про алиасинг. (Фильтрация объясняется здесь)
 
-#### Question by spikerspike97:
-But why do my throttle and yaw rccommands have so much steps and the pitch and roll are super smooth as seen in the BB log?
-Answer from Boris:
-Because only roll and pitch have Derivative kick affect. Therefore only those are smoothed by default. You can enable the full smoothing in cli, but I suggest fly it like this.
-Only reason for smoothed rc inputs is Derivative kick symptom where PIDsum can get very jerky.
-Note: See the new "rc_interpolation_channels" CLI command below to smooth all channels.
+#### Вопрос от spikerspike97: {#question-by-spikerspike97}
+Но почему у моих rccommand газа и рыскания так много ступенек, а тангаж и крен суперплавные, как видно в BB-логе?
+Ответ Boris:
+Потому что эффект Derivative kick есть только у крена и тангажа. Поэтому по умолчанию сглаживаются только они. Полное сглаживание можно включить в CLI, но я советую летать так.
+Единственная причина сглаживания входов RC — симптом Derivative kick, когда PIDsum может становиться очень дёрганым.
+Примечание: чтобы сгладить все каналы, см. новую команду CLI «rc_interpolation_channels» ниже.
 
-#### question by Ede2016:
-Can you please say a word about average CPU load for BF3.1.
-Do you suggest less than 50% in the configurator disarmed or armed or what's the best way to analyze which frequency is the maximum recommended?
-Answer from Boris:
-Well 50% is a good guideline, but honestly as long as it arms without issues it is fine.
-As long as every feature works there is enough CPU power.
-Usually on high CPU usage more less prioritized things will stop working. For example telemetry, BlackBox, current sensor or VBAT would fail first before PID loop or RX code would not be executed.
-The only true danger with too high cpu before was that motor commands may overlap, but there is a lot of spacing in between all motor commands and it is protected as well with looptime limitations on different protocols.
-I personally fly everything enabled except accelerometer on my rigs.
+#### вопрос от Ede2016: {#question-by-ede2016}
+Можете сказать пару слов о средней нагрузке CPU для BF3.1.
+Вы советуете меньше 50 % в configurator в разarmированном или заarmированном состоянии, или как лучше понять, какая частота максимально рекомендуемая?
+Ответ Boris:
+50 % — хороший ориентир, но честно говоря, пока он армируется без проблем, всё в порядке.
+Пока каждая функция работает, мощности CPU достаточно.
+Обычно при высокой нагрузке CPU первыми перестают работать менее приоритетные вещи. Например, телеметрия, BlackBox, датчик тока или VBAT откажут раньше, чем перестанет выполняться PID-цикл или код RX.
+Единственная настоящая опасность при слишком высокой нагрузке CPU раньше была в том, что команды моторам могли перекрываться, но между всеми командами моторов большой интервал, и это также защищено ограничениями looptime для разных протоколов.
+Я лично летаю со всем включённым, кроме акселерометра, на своих аппаратах.
 
-#### Question by Jerm357:
-Can anyone suggest some settings for "Angle Limit" and "Sensitivity" in 3.1.3 to get Angle mode to feel like it did in 3.0.1?
-Answer from Boris:
+#### Вопрос от Jerm357: {#question-by-jerm357}
+Кто-нибудь может подсказать настройки «Angle Limit» и «Sensitivity» в 3.1.3, чтобы режим Angle ощущался как в 3.0.1?
+Ответ Boris:
 Sensitivity 100
 Limit 70
 
-#### Someone mentioning that 3.1 was a bit more "bumpy" than 3.0.1. Is this true and what to adjust?
-Boris' answer:
-3.1 is indeed more "from error" based. Reduce your setpoint weight to make it smoother. I think the current defaults are a bit to much for some setups. Especially on end of fast flips or rolls.
-In case some don't remember what the setpoint weight was doing. Just a quick explanation in easy language.
-More to the right (higher)-> More stick acceleration and more sharpy on stick. Your quad reaches faster its target and the rates feel faster, but the motors work harder and have to break faster.
-More to the left (lower)-> The accelerating and deaccelerating movements of your quad get more dampened. This results in really smoothed motion and pretty much never bouncebacks. Maybe better for freestyle.
-Weight transition is basically gradual transition of setpoint weight from center stick to full stick.
-But the effect of it is not really small at the moment.
-Comment from QuadMcFly:
-Also worth noting your set-point will likely shift depending on your specific setup, so you can't assume it will be the same on every quad. Heavy, slow transitioning props will need a lower set-point than light fast changing props. For instance I had to run quite low on 5x4.5x3HBN props, but on the Lumenier ButterCutter I'm running almost all the way to the right. Basically I just turn it down till I stop getting bounce-back or "slaps" on hard flips and rolls.
+#### Кто-то отметил, что 3.1 чуть более «тряская», чем 3.0.1. Это правда и что подстроить? {#someone-mentioning-that-31-was-a-bit-more-bumpy-than-301-is-this-true-and-what-to-adjust}
+Ответ Boris:
+3.1 действительно больше основана на «error». Уменьшите setpoint weight, чтобы стало плавнее. Думаю, текущие значения по умолчанию для некоторых конфигураций многоваты. Особенно в конце быстрых сальто или бочек.
+На случай, если кто-то не помнит, что делал setpoint weight. Просто быстрое объяснение простым языком.
+Больше вправо (выше) -> больше ускорения стика и резче по стику. Ваш квад быстрее достигает цели, и rates ощущаются быстрее, но моторы работают тяжелее и должны тормозить быстрее.
+Больше влево (ниже) -> ускоряющие и замедляющие движения квада сильнее гасятся. Это даёт действительно плавное движение и практически никогда отскоков. Может быть лучше для фристайла.
+Weight transition — это по сути постепенный переход setpoint weight от центра стика к полному ходу стика.
+Но эффект от него сейчас не такой уж маленький.
+Комментарий от QuadMcFly:
+Ещё стоит отметить, что ваш set-point, вероятно, будет сдвигаться в зависимости от конкретной конфигурации, так что нельзя считать, что он будет одинаковым на каждом кваде. Тяжёлым пропеллерам с медленным переходом нужен меньший set-point, чем лёгким быстро меняющимся. Например, на пропеллерах 5x4.5x3HBN мне пришлось ставить довольно низко, а на Lumenier ButterCutter я почти до упора вправо. По сути я просто снижаю, пока не перестают появляться отскоки или «шлепки» на резких сальто и бочках.
 
-#### More on SetPoint Posted by joshuabardwell
-For setpoint transition, this has a good explanation:
-[Reference PIDC and Setpoint discussion](Betaflight-3-0-Release-Notes)
-So:
-Delta from error (high D term setpoint weight) has very sharp, immediate stick response. But may have problems with bounceback at the end of flips and rolls, and may provide less smooth flight (especially bad for some freestyle flyers). With high D term setpoint weight, the quad feels very connected and immediate, but also every. tiny. little. finger. motion. is translated instantly to quadcopter motion, which is not necessarily what every pilot wants.
-Delta from measurement (low D term setpoint weight) has smoother and slower stick response. Quad feels less connected and immediate, but is smoother. Also, measurement is best at stopping bounceback/oscillation at the end of flips and rolls.
-Think of entering a flip or roll as "positive" stick input, and exiting a flip or roll as "negative" stick input. When the stick is moving away from center, that's positive. When it is moving towards center, that's negative. Delta from error (high D term setpoint weight) is just as likely to cause bounce on positive stick input, in theory, but in practice, we seldom make sharp stick movements when making positive stick input. When re-centering the stick (negative stick input), the crossbar helps the stick come to a sharp stop. When making positive stick input, even when our fingers make very sharp moves, the stick does not come to as abrupt a stop (for most pilots). For some pilots, this will not be true. If you experience ringing oscillation or bounce when doing positive stick inputs, such as if you are doing a four point roll, then you may be the exception to this rule.
-So then what is setpoint transition. Setpoint transition tries to give you the best of both worlds. When setpoint transition = 1, then NO SETPOINT TRANSITION OCCURS. The D term is calculated based on the setpoint weight, period. When setpoint transition is raised, what happens is that on positive stick input, the D term is calculated based on setpoint weight, and on negative stick input, the setpoint weight is relaxed (reduced) and the D term transitions from error to measurement. The goal here is to give you sharp, "error style" control on positive stick input, and soft, "measurement style" control on negative stick input. This means you get the advantage of error style control but without bounceback at the end of flips and rolls.
-Here is how I think of it:
- 1. Set the setpoint weight based on how much error vs measurement feel you want.
- 2. Lower setpoint transition to fix bounceback at the end of flips and rolls (remember, default is low, and basically nobody complained about stops, ever, in 3.0.1)
- 3. Raise setpoint transition to increase stability at center stick (especially when running low P and/or low setpoint weight)
+#### Подробнее о SetPoint от joshuabardwell {#more-on-setpoint-posted-by-joshuabardwell}
+Для setpoint transition есть хорошее объяснение:
+[Справочное обсуждение PIDC и Setpoint](Betaflight-3-0-Release-Notes)
+Итак:
+Delta from error (высокий D term setpoint weight) даёт очень резкую, мгновенную реакцию на стик. Но могут быть проблемы с отскоком в конце сальто и бочек, и полёт может быть менее плавным (особенно плохо для некоторых фристайл-пилотов). При высоком D term setpoint weight квад ощущается очень связанным и мгновенным, но также каждое. мельчайшее. движение. пальца. мгновенно передаётся в движение квадрокоптера, а это не обязательно то, чего хочет каждый пилот.
+Delta from measurement (низкий D term setpoint weight) даёт более плавную и медленную реакцию на стик. Квад ощущается менее связанным и мгновенным, но плавнее. Кроме того, measurement лучше всего останавливает отскок/колебания в конце сальто и бочек.
+Считайте вход в сальто или бочку «положительным» отклонением стика, а выход из сальто или бочки — «отрицательным». Когда стик движется от центра, это положительное. Когда к центру — отрицательное. Delta from error (высокий D term setpoint weight) теоретически так же может вызвать отскок при положительном отклонении стика, но на практике мы редко делаем резкие движения стиком при положительном отклонении. При возврате стика к центру (отрицательное отклонение) поперечина помогает стику резко остановиться. При положительном отклонении стика, даже когда наши пальцы двигаются очень резко, стик не останавливается так резко (для большинства пилотов). Для некоторых пилотов это будет не так. Если вы испытываете звенящие колебания или отскок при положительных отклонениях стика, например при четырёхточечной бочке, то вы можете быть исключением из этого правила.
+Итак, что такое setpoint transition. Setpoint transition пытается дать лучшее из двух миров. Когда setpoint transition = 1, ПЕРЕХОДА SETPOINT НЕ ПРОИСХОДИТ. D-составляющая рассчитывается на основе setpoint weight, и точка. Когда setpoint transition увеличивается, происходит следующее: при положительном отклонении стика D-составляющая рассчитывается на основе setpoint weight, а при отрицательном отклонении setpoint weight ослабляется (уменьшается), и D-составляющая переходит от error к measurement. Цель — дать вам резкое, «в стиле error» управление при положительном отклонении стика и мягкое, «в стиле measurement» управление при отрицательном. Это значит, что вы получаете преимущество управления в стиле error, но без отскока в конце сальто и бочек.
+Вот как я это представляю:
+ 1. Задайте setpoint weight, исходя из того, сколько ощущения error против measurement вы хотите.
+ 2. Понизьте setpoint transition, чтобы исправить отскок в конце сальто и бочек (помните, по умолчанию он низкий, и в 3.0.1 практически никто никогда не жаловался на остановки)
+ 3. Поднимите setpoint transition, чтобы повысить стабильность в центре стика (особенно при низком P и/или низком setpoint weight)
 
-If setpoint weight is low, then setpoint transition won't do anything because the setpoint can't really be reduced.
-Also, bear in mind that you should DEFINITELY be tuning P and D when playing with these numbers. P and D interact strongly, and setpoint weight interacts strongly with D, so these three parameters are all interlinked and tuning them is NOT for amateurs. What I would suggest is starting with the default values then tuning P and D as perfectly as possible. Then adjust setpoint weight to extreme values and feel the difference. If you like the softer or sharper feel of a higher/lower setpoint weight, try re-tuning P and D around that value. Finally, adjust setpointn transition to try to tune out bounce at the end of flips and rolls (or other negative stick input.
-#### AILERON8 comment:
-I've been raising the setpoint transition to reduce roll/flip bounceback in general. Even if your PIDs are at default this setting has a very pronounced effect on bounce back reduction. Before utilizing this feature I left bounce back removal at the tail-end of tuning. Where as now it's the first thing I do and is easily accomplished.
-#### Another use of SetPoint to get a better Tune from fftunes:
-The main issue was, it was too soft/unstable at midstick, but at the same time i could not really increase P much more or it would become excessively noisy. The result was i-term going all over the place to a degree where it caused very unreliable stick feel and even drifting.
-By increasing transition setpoint from 0.35 to 0.50 it became very solid and reliable around mid-stick and small quick moves, as well as in fast turns where i hold sticks with relatively small inputs.
-I think after I "fixed it" with transition setpoint, I could even back off with the P's a bit again.
+Если setpoint weight низкий, то setpoint transition ничего не сделает, поскольку setpoint толком не уменьшить.
+Кроме того, учтите, что при игре с этими числами вы ОБЯЗАТЕЛЬНО должны настраивать P и D. P и D сильно взаимодействуют, а setpoint weight сильно взаимодействует с D, так что эти три параметра связаны между собой, и их настройка — НЕ для любителей. Я бы посоветовал начать со значений по умолчанию, затем как можно лучше настроить P и D. После этого выставить setpoint weight на крайние значения и почувствовать разницу. Если вам нравится более мягкое или резкое ощущение от большего/меньшего setpoint weight, попробуйте перенастроить P и D вокруг этого значения. Наконец, подстройте setpointn transition, чтобы убрать отскок в конце сальто и бочек (или другого отрицательного отклонения стика.
+#### Комментарий AILERON8: {#aileron8-comment}
+Я поднимаю setpoint transition, чтобы в целом уменьшить отскок по крену и в сальто. Даже при PID по умолчанию эта настройка очень заметно снижает отскок. До использования этой функции я оставлял устранение отскока на самый конец настройки. А теперь это первое, что я делаю, и легко добиваюсь результата.
+#### Ещё одно применение SetPoint для лучшей настройки от fftunes: {#another-use-of-setpoint-to-get-a-better-tune-from-fftunes}
+Главная проблема была в том, что в середине стика всё было слишком мягким/нестабильным, но при этом я уже не мог особо поднять P, иначе становилось чрезмерно шумно. В результате i-term гулял повсюду до такой степени, что ощущение стика становилось очень ненадёжным и даже появлялся дрейф.
+Увеличив transition setpoint с 0.35 до 0.50, я получил очень устойчивое и надёжное поведение около середины стика и при небольших быстрых движениях, а также в быстрых разворотах, где я держу стики с относительно небольшими отклонениями.
+Думаю, после того как я «исправил это» transition setpoint, я смог даже немного откатить P.
 
-#### To check for DMA conflicts do the following (thanks teralift):
-(1) Disable DShot, enable LED_STRIP, save & reboot.
-(2) Goto CLI.
-(3) Type "resource list".
-(4) At the end of the list, there is DMA section. Record which DMA resource the LED_STRIP is using.
-(5) Type "exit".
-(6) Enable DShot, disable LED_STRIP, save & reboot.
-(7) Goto CLI.
-(8) Type "resource list".
-(9) Check if any of DMA resource assigned to motors is same as the one LED_STRIP is using.
+#### Чтобы проверить конфликты DMA, сделайте следующее (спасибо teralift): {#to-check-for-dma-conflicts-do-the-following-thanks-teralift}
+(1) Отключите DShot, включите LED_STRIP, сохраните и перезагрузитесь.
+(2) Перейдите в CLI.
+(3) Введите «resource list».
+(4) В конце списка есть раздел DMA. Запишите, какой ресурс DMA использует LED_STRIP.
+(5) Введите «exit».
+(6) Включите DShot, отключите LED_STRIP, сохраните и перезагрузитесь.
+(7) Перейдите в CLI.
+(8) Введите «resource list».
+(9) Проверьте, не совпадает ли какой-либо ресурс DMA, назначенный моторам, с тем, что использует LED_STRIP.
 
-### New CLI commands for 3.1:
+### Новые команды CLI для 3.1: {#new-cli-commands-for-31}
 
-Note: See the [3.0.Release Notes](Betaflight-3-0-Release-Notes) 
+Примечание: см. [Заметки о выпуске 3.0](Betaflight-3-0-Release-Notes) 
 
-for CLI commands plus other features that were new in 3.0.x
+о командах CLI и других функциях, новых в 3.0.x
 
-#### Resource Remapping
-From betaflight v3.1 there is a new command to map resources. No more custom motor mixes just to move a motor pin.
-[Resource Mapping](/docs/wiki/guides/current/Resource-remapping) goes into further details on how to use this new command.
+#### Переназначение ресурсов {#resource-remapping}
+Начиная с betaflight v3.1 есть новая команда для сопоставления ресурсов. Больше никаких пользовательских миксов моторов только ради переноса пина мотора.
+[Сопоставление ресурсов](/docs/wiki/guides/current/Resource-remapping) подробнее описывает, как использовать эту новую команду.
 
-#### set digital_idle_percent = 3.000
+#### set digital_idle_percent = 3.000 {#set-digital_idle_percent--3000}
 *[0..20]*
-Only used when a DSHOT ESC protocol is selected.
-See [Setting Min Throttle with DShot](/docs/wiki/guides/current/Dshot)
+Используется только при выбранном протоколе ESC DSHOT.
+См. [Настройка минимального газа с DShot](/docs/wiki/guides/current/Dshot)
 
-#### set anti_gravity_threshold = 350   - per Profile
+#### set anti_gravity_threshold = 350   - per Profile {#set-anti_gravity_threshold--350-----per-profile}
 *[20..1000]*
- To improve stability in fast changing G forces during flight. This applies to quick throttle jumps where multirotor can go through weightless transitions. In these cases the iterm can cause unwanted effects like pitching up or yawing due to strong changes in accumulation polarities.
-To disable anti_gravity set anti_gravity_threshold = 1000.
-See Discussion on Anti_gravity below.
+ Для повышения стабильности при быстро меняющихся перегрузках в полёте. Касается резких скачков газа, когда мультикоптер может проходить через переходы невесомости. В этих случаях iterm может вызвать нежелательные эффекты, такие как подъём носа или рыскание, из-за сильных изменений полярности накопления.
+Чтобы отключить anti_gravity, задайте anti_gravity_threshold = 1000.
+См. обсуждение Anti_gravity ниже.
 
-#### set yaw_accel_limit =  20.000 - per Profile
+#### set yaw_accel_limit =  20.000 - per Profile {#set-yaw_accel_limit---20000---per-profile}
 *[0..50]*
-Note from Boris: The old value was upscaled. This is the real value now in float representation.
-Its representing deg/sec/ms. A bit easier to swallow for human.
-posted by AILERON8:
-Yaw_accel_limit helps by limiting the rate of change of speed of your motors. The lower this value the less the rate of change of speed your quad is able to Yaw.  Yaw_accel_limit prevents your props from spooling-up too quickly. This feature can be used to reduce fast yaw jumps or other rapid increases in the yaw direction. However, this feature will not prevent i-term windup, so it may not prevent yaw jumping, but it will be less severe.
+Примечание от Boris: старое значение было отмасштабировано. Теперь это реальное значение в представлении с плавающей точкой.
+Оно выражается в град/с/мс. Немного легче воспринимается человеком.
+опубликовано AILERON8:
+Yaw_accel_limit помогает, ограничивая скорость изменения скорости ваших моторов. Чем ниже это значение, тем меньше скорость изменения скорости, с которой ваш квад может выполнять рыскание. Yaw_accel_limit не даёт пропеллерам раскручиваться слишком быстро. Эту функцию можно использовать для уменьшения быстрых прыжков по рысканию или других резких увеличений в направлении рыскания. Однако она не предотвратит накопление i-term, поэтому может не предотвратить прыжок по рысканию, но он будет менее сильным.
 
-### set yaw_p_limit
-This not longer has any effect since it is Not used with the 2DOF PIDC.
-This was only used in the Legacy PIDC (available in 3.0).
+### set yaw_p_limit {#set-yaw_p_limit}
+Это больше не имеет эффекта, поскольку не используется с 2DOF PIDC.
+Использовалось только в Legacy PIDC (доступно в 3.0).
 
-#### set gyro_isr_update = OFF
+#### set gyro_isr_update = OFF {#set-gyro_isr_update--off}
 *[OFF..ON]*
-From mjbudden:
-gyro_isr_update is an experimental feature I have added. When set on, the gyro is read and filtered in the ISR (interrupt service routine). This is "unconventional" programming practice (many would frown upon doing this), which is why the default is off.
-Theoretically setting it on should produce some small performance improvements, but that needs to be confirmed by flight testing. This setting should be used with caution.
-From Boris:
-Might be useful on slower i2c targets like NAZE etc. Its for testing purposes. Things not mentioned in release notes and manuals are not meant to be changed generally unless you really want to be a "tester".
+От mjbudden:
+gyro_isr_update — экспериментальная функция, которую я добавил. При включении гироскоп читается и фильтруется в ISR (процедуре обработки прерываний). Это «нестандартная» практика программирования (многие бы нахмурились), поэтому по умолчанию она выключена.
+Теоретически включение должно дать небольшое улучшение производительности, но это нужно подтвердить лётными испытаниями. Использовать эту настройку следует с осторожностью.
+От Boris:
+Может быть полезно на более медленных i2c-таргетах вроде NAZE и т. п. Это для тестирования. Вещи, не упомянутые в заметках о выпуске и руководствах, обычно не предназначены для изменения, если только вы действительно не хотите быть «тестером».
 
-### New RC3 CLI commands:
+### Новые команды CLI RC3: {#new-rc3-cli-commands}
 
-#### set gyro_use_32khz = OFF
+#### set gyro_use_32khz = OFF {#set-gyro_use_32khz--off}
 *[OFF..ON]*
-Only available on F4 & F7 targets.
-Usually F4 board will run fine on 32kHz gyro and 16kHz pid loop. 32/32 is slightly too much for CPU. F7 target is now the only one able to run 32kHz/32kHz flawlessly with even accelerometer enabled. To enable 32kHz mode use CLI setting gyro_use_32khz = ON. (Configurator will not display correct speed until the next configurator update, but you will see the real cycletime). NOTE - only flight controllers with MPU6500, MPU9250, and ICM-series (eg ICM20689) gyro support 32kHz mode.
-32khz is added just because it can, but no new harder filtering will be defaulted to that. If you want to fly 32khz you will have to try to optimise your filters by yourself.
-Default filtering is good enough for 8k gyro sampling, but 32khz requires more filtering depending of setup.
-I did find out that old blheli esc's for example perform well under 32khz as those are less responsive, while blheli_s and other responsive esc's with better braking really suffer from micros on 32khz.
-##### Note from Ksyrium:
-I have two BlueJay F4 rev 3. Initially they flew really wonky, until I learned how to properly soft mount the FC, a fully soft stack did not help to put it mildly.
-Then one of them refused to arm on 32khz and had 50% CPU instead of 40% on the other. The fix was to set moron threshold to 100.
-##### Note from arcaine25:
-I want to run 32k/32k on that revolt V2, but the CPU is at 50%ish.. I know Boris said that would be fine, but I am a little OCD about things, and just don't feel like risking it. 32k/16k flies great as it is, so I couldn't imagine TOO much difference between now and 32/32.
-While I didn't have to modify moron_threshold at all on the Revolt V2, I absolutely do have to on a Flip32 F4 with an MPU 9250. I have to set it to around 110 - 120 (i'd have to check) in order for it to work, otherwise the Gyro never cal's and it won't arm. Once I set the moron threshold, it works like a charm now that I soft mounted it correctly (previous post about it, as well as in the wiki :-) ). those M3 bobbins from RMRC are absolutely wonderful, and I ordered a bunch of them to keep on hand! Default in 3.1.5 is 48 for moron_threshold.
+Доступно только на таргетах F4 и F7.
+Обычно плата F4 нормально работает с гироскопом 32 кГц и PID-циклом 16 кГц. 32/32 для CPU чуть многовато. Таргет F7 теперь единственный, кто может безупречно работать на 32 кГц/32 кГц даже с включённым акселерометром. Чтобы включить режим 32 кГц, используйте настройку CLI gyro_use_32khz = ON. (Configurator не будет показывать правильную скорость до следующего обновления configurator, но вы увидите реальное время цикла). ПРИМЕЧАНИЕ — режим 32 кГц поддерживают только полётные контроллеры с гироскопами MPU6500, MPU9250 и серии ICM (например, ICM20689).
+32 кГц добавлены просто потому, что это возможно, но никакая новая более жёсткая фильтрация по умолчанию к ним не привязана. Если хотите летать на 32 кГц, придётся самому оптимизировать фильтры.
+Фильтрация по умолчанию достаточно хороша для дискретизации гироскопа 8k, но 32 кГц требует больше фильтрации в зависимости от конфигурации.
+Я выяснил, что старые ESC blheli, например, хорошо работают на 32 кГц, поскольку они менее отзывчивы, а blheli_s и другие отзывчивые ESC с лучшим торможением действительно страдают от микрошагов на 32 кГц.
+##### Примечание от Ksyrium: {#note-from-ksyrium}
+У меня две BlueJay F4 rev 3. Поначалу они летали совсем криво, пока я не научился правильно делать soft mount полётного контроллера; полностью мягкий стек, мягко говоря, не помог.
+Затем одна из них отказалась армироваться на 32 кГц и показывала 50 % CPU вместо 40 %, как у другой. Исправлением стало значение moron threshold 100.
+##### Примечание от arcaine25: {#note-from-arcaine25}
+Хочу запустить 32k/32k на том revolt V2, но CPU около 50 %.. Знаю, Boris говорил, что это нормально, но у меня лёгкий ОКР, и рисковать не хочется. 32k/16k и так летает отлично, так что не могу представить СЛИШКОМ большой разницы между текущим и 32/32.
+Хотя на Revolt V2 мне вообще не пришлось менять moron_threshold, на Flip32 F4 с MPU 9250 приходится обязательно. Мне нужно ставить около 110–120 (надо бы проверить), чтобы это работало, иначе гироскоп вообще не калибруется и контроллер не армируется. Как только я задал moron threshold, всё работает как часы, раз уж правильно сделал soft mount (предыдущий пост об этом, а также в wiki :-) ). Те самые втулки M3 от RMRC просто чудесны, и я заказал их целую кучу про запас! Значение moron_threshold по умолчанию в 3.1.5 — 48.
 
-##### Question from  fftunes:
-Did someone compare mpu6500 vs ICM20x at 32k? In Felix' tests the ICM20x did not look so well...
-Boris' answer:
-Yes I did. Zero difference.....absolutely zero difference.
-I fact ICM208601 seemed slightly more prone to motor frequencies hitting its resonant frequency.
+##### Вопрос от  fftunes: {#question-from--fftunes}
+Кто-нибудь сравнивал mpu6500 и ICM20x на 32k? В тестах Felix ICM20x выглядел не очень...
+Ответ Boris:
+Да, сравнивал. Ноль разницы.....абсолютно ноль разницы.
+Фактически ICM208601 казался чуть более склонным к тому, что частоты моторов попадают в его резонансную частоту.
 
-I also did some more investigation about the new vs old gyros and talked even to invenesense about it.
-This is the story:
-The old gyros like MPU60x0 had 3 separate internal gyros. Each axis had its own gyro. That had too high power consumption for mobile phones and there was a demand for more power efficient gyro. So what did they do? They removed 2 gyros from it and made one gyro for all 3 axis to reach this low power demand and succeeded in that! They are selling millions of gyros installed on pretty much every mobile phone. But they did remove some robustness and hardware, which seems crucial for drone applications! The new gyros are also cheaper than the old ones as well, because of that.
-What we need in drone industry is better gyros and not cheaper less power hungry ones as that's not relevant for us!
-If you ask me they could make a more expensive gyro with better quality targeted for drones.
+Я также провёл дополнительное исследование новых и старых гироскопов и даже говорил об этом с invenesense.
+Вот история:
+Старые гироскопы вроде MPU60x0 имели 3 отдельных внутренних гироскопа. У каждой оси был свой гироскоп. Это давало слишком высокое энергопотребление для мобильных телефонов, и был спрос на более экономичный гироскоп. И что они сделали? Они убрали 2 гироскопа и сделали один гироскоп на все 3 оси, чтобы достичь низкого энергопотребления, и в этом преуспели! Они продают миллионы гироскопов, установленных практически в каждый мобильный телефон. Но при этом они убрали некоторую надёжность и аппаратную часть, которая, похоже, критична для дронов! Новые гироскопы к тому же дешевле старых именно поэтому.
+Что нам нужно в индустрии дронов — это лучшие гироскопы, а не более дешёвые и менее прожорливые, поскольку для нас это не актуально!
+Если спросите меня, они могли бы делать более дорогой гироскоп лучшего качества, ориентированный на дроны.
 
-### New RC6 CLI commands:
+### Новые команды CLI RC6: {#new-rc6-cli-commands}
 
-Level mode has changed in 3.1 a bit. It got more parameters.
-In the Configurator pid tab you can find 2 new level parameters.
-It is level sensitivity and level limit.
-Both are in degrees.
-Level sensitivity is the max angle on full stick and level limit is the limited angle.
-So for example sensitivity of 100 means that full stick would give you tilt of 100 degrees, but if the limit is just 70 degrees last 30% of your stick will be thrown away.
-Lowering your sensitivity will give you smoother stick control. Maybe the defaults are a bit aggressive perhaps.
-Rc rate or any other rate or expo parameter doesn't do anything for level modes.
+Режим Level в 3.1 немного изменился. У него появилось больше параметров.
+На вкладке pid в Configurator можно найти 2 новых параметра level.
+Это level sensitivity и level limit.
+Оба в градусах.
+Level sensitivity — максимальный угол при полном ходе стика, а level limit — ограниченный угол.
+Так, например, sensitivity 100 означает, что полный ход стика даст наклон 100 градусов, но если предел всего 70 градусов, последние 30 % хода стика будут отброшены.
+Снижение sensitivity даст более плавное управление стиком. Возможно, значения по умолчанию немного агрессивны.
+Rc rate или любой другой параметр rate либо expo для режимов level ничего не делает.
 
-#### set level_limit = 70
+#### set level_limit = 70 {#set-level_limit--70}
 *[10..120]*
- the maximum allowed angle in degrees
+ максимально допустимый угол в градусах
 
-#### set Level_sensitivity = 100
+#### set Level_sensitivity = 100 {#set-level_sensitivity--100}
 *[10..200]*
-the max deflection on full stick in degrees
+максимальное отклонение при полном ходе стика в градусах
 
-### New RC10 CLI commands:
+### Новые команды CLI RC10: {#new-rc10-cli-commands}
 
-#### anti_gravity_gain = 4.000 - per Profile
+#### anti_gravity_gain = 4.000 - per Profile {#anti_gravity_gain--4000---per-profile}
 *[1..30]*
-Gain is the temporary iterm acceleration on rapid throttle moves.
-Boris: Well fly and see how it goes on defaults and post some logs if you can.
-To disable anti_gravity set anti_gravity_threshold = 1000.
-See Discussion on Anti_gravity below.
+Gain — это временное ускорение iterm при резких движениях газа.
+Boris: Ну, полетайте и посмотрите, как будет со значениями по умолчанию, и выложите логи, если сможете.
+Чтобы отключить anti_gravity, задайте anti_gravity_threshold = 1000.
+См. обсуждение Anti_gravity ниже.
 
-### Misc CLI commands that seem to be new in 3.1
-Note: Many have no information of how to use.
+### Прочие команды CLI, которые, похоже, новые в 3.1 {#misc-cli-commands-that-seem-to-be-new-in-31}
+Примечание: по многим нет информации, как их использовать.
 
-#### rc_interpolation_channels = RP
-Allowed values: RP, RPY, RPYT
-Smoothing of RX inputs for Roll, Pitch, Yaw, Throttle.
+#### rc_interpolation_channels = RP {#rc_interpolation_channels--rp}
+Допустимые значения: RP, RPY, RPYT
+Сглаживание входов RX для крена, тангажа, рыскания и газа.
 
-#### consumption_warning_percentage = 10
-Allowed range: 0 - 100
+#### consumption_warning_percentage = 10 {#consumption_warning_percentage--10}
+Допустимый диапазон: 0 - 100
 
-#### displayport_msp_col_adjust = 0
-Allowed range: -6 - 0
+#### displayport_msp_col_adjust = 0 {#displayport_msp_col_adjust--0}
+Допустимый диапазон: -6 - 0
 
-#### displayport_msp_row_adjust = 0
-Allowed range: -3 - 0
+#### displayport_msp_row_adjust = 0 {#displayport_msp_row_adjust--0}
+Допустимый диапазон: -3 - 0
 
-#### sdcard_dma = ON
-Allowed values: OFF, ON
-A report of setting this to OFF fix a BB logging issue on the BFF3 board. Boris has stated that this does not need to be done and an SDcard will work better with DMA on the BFF3.
+#### sdcard_dma = ON {#sdcard_dma--on}
+Допустимые значения: OFF, ON
+Сообщается, что установка OFF исправляет проблему записи BB-логов на плате BFF3. Boris заявил, что этого делать не нужно, и на BFF3 SD-карта будет лучше работать с включённым DMA.
 
-#### blackbox_on_motor_test = OFF
-Allowed values: OFF, ON
+#### blackbox_on_motor_test = OFF {#blackbox_on_motor_test--off}
+Допустимые значения: OFF, ON
 
-#### task_statistics = ON
-Allowed values: OFF, ON
+#### task_statistics = ON {#task_statistics--on}
+Допустимые значения: OFF, ON
 
-#### beeper_inversion = ON
-Allowed values: OFF, ON
+#### beeper_inversion = ON {#beeper_inversion--on}
+Допустимые значения: OFF, ON
 
-#### beeper_od = OFF
-Allowed values: OFF, ON
+#### beeper_od = OFF {#beeper_od--off}
+Допустимые значения: OFF, ON
 
-#### ledstrip_visual_beeper = OFF
-Allowed values: OFF, ON
+#### ledstrip_visual_beeper = OFF {#ledstrip_visual_beeper--off}
+Допустимые значения: OFF, ON
 
-#### debug_mode = NONE (added in 3.0)
-Allowed values: NONE, CYCLETIME, BATTERY, GYRO, ACCELEROMETER, MIXER, AIRMODE, PIDLOOP, NOTCH, RC_INTERPOLATION, VELOCITY, DFILTER, ANGLERATE, ESC_SENSOR, SCHEDULER, STACK
-Enable additional value to be sent to a BlackBox Log which is useful to measure frequency of noise before filters and other debugging. See [BB logging page](/docs/wiki/guides/current/Black-Box-logging-and-usage) for measuring noise and filter.
+#### debug_mode = NONE (added in 3.0) {#debug_mode--none-added-in-30}
+Допустимые значения: NONE, CYCLETIME, BATTERY, GYRO, ACCELEROMETER, MIXER, AIRMODE, PIDLOOP, NOTCH, RC_INTERPOLATION, VELOCITY, DFILTER, ANGLERATE, ESC_SENSOR, SCHEDULER, STACK
+Включает дополнительное значение, отправляемое в лог BlackBox, что полезно для измерения частоты шума до фильтров и другой отладки. См. [страницу логирования BB](/docs/wiki/guides/current/Black-Box-logging-and-usage) для измерения шума и фильтра.
 
-#### pidsum_limit = 0.500
-Allowed range: 0 - 1
-Mjbudden & Boris suggested reducing pidsum_limit to reduce impact spins and make for a softer yaw.
+#### pidsum_limit = 0.500 {#pidsum_limit--0500}
+Допустимый диапазон: 0 - 1
+Mjbudden и Boris предложили уменьшить pidsum_limit, чтобы ослабить раскрутку при ударе и сделать рыскание мягче.
 
-### CLI Changes between 3.1.2 & 3.1.3:
+### Изменения CLI между 3.1.2 и 3.1.3: {#cli-changes-between-312--313}
 
-#### dump
-no longer outputs section name.
+#### dump {#dump}
+больше не выводит имя раздела.
 
-#### CLI name changes:
-##### rc_interpolation  => rc_interp
-##### rc_interpolation_channels => rc_interp_ch
-##### rc_interpolation_interval => rc_interp_int
-##### roll_yaw_cam_mix_degrees => fpv_mix_degrees
-##### telemetry_switch => tlm_switch
-##### telemetry_inversion => tlm_inversion
-##### frsky_default_lattitude => frsky_default_lat
-##### frsky_default_longitude => frsky_default_long
-##### frsky_coordinates_format => frsky_gps_format
-##### hott_alarm_sound_interval => hott_alarm_int
-##### pid_values_as_telemetry => pid_in_tlm
-##### battery_capacity => bat_capacity
-##### current_meter_scale => ibat_scale
-##### current_meter_offset => ibat_offset
-##### multiwii_current_meter_output => mwii_ibat_output
-##### battery_notpresent_level => bat_detect_thresh
-##### use_consumption_alerts => use_cbat_alerts
-##### consumption_warning_percentage => cbat_alert_percent
-##### throttle_correction_value => thr_corr_value
-##### set throttle_correction_angle => thr_corr_angle
-##### servo_lowpass_freq => servo_lowpass_hz
-##### servo_lowpass_enable => servo_lowpass
-##### airmode_activate_throttle => airmode_start_throttle
-##### dterm_lowpass_type => d_lowpass_type
-##### dterm_lowpass => d_lowpass
-##### dterm_notch_hz => d_notch_hz
-##### dterm_notch_cutoff => d_notch_cut
-##### vbat_pid_compensation => vbat_pid_gain
-##### anti_gravity_threshold => anti_gravity_thresh
-##### dterm_setpoint_weight => d_setpoint_weight
-##### level_stick_sensitivity => level_sensitivity
-##### level_angle_limit => level_limit
+#### Изменения имён в CLI: {#cli-name-changes}
+##### rc_interpolation  => rc_interp {#rc_interpolation---rc_interp}
+##### rc_interpolation_channels => rc_interp_ch {#rc_interpolation_channels--rc_interp_ch}
+##### rc_interpolation_interval => rc_interp_int {#rc_interpolation_interval--rc_interp_int}
+##### roll_yaw_cam_mix_degrees => fpv_mix_degrees {#roll_yaw_cam_mix_degrees--fpv_mix_degrees}
+##### telemetry_switch => tlm_switch {#telemetry_switch--tlm_switch}
+##### telemetry_inversion => tlm_inversion {#telemetry_inversion--tlm_inversion}
+##### frsky_default_lattitude => frsky_default_lat {#frsky_default_lattitude--frsky_default_lat}
+##### frsky_default_longitude => frsky_default_long {#frsky_default_longitude--frsky_default_long}
+##### frsky_coordinates_format => frsky_gps_format {#frsky_coordinates_format--frsky_gps_format}
+##### hott_alarm_sound_interval => hott_alarm_int {#hott_alarm_sound_interval--hott_alarm_int}
+##### pid_values_as_telemetry => pid_in_tlm {#pid_values_as_telemetry--pid_in_tlm}
+##### battery_capacity => bat_capacity {#battery_capacity--bat_capacity}
+##### current_meter_scale => ibat_scale {#current_meter_scale--ibat_scale}
+##### current_meter_offset => ibat_offset {#current_meter_offset--ibat_offset}
+##### multiwii_current_meter_output => mwii_ibat_output {#multiwii_current_meter_output--mwii_ibat_output}
+##### battery_notpresent_level => bat_detect_thresh {#battery_notpresent_level--bat_detect_thresh}
+##### use_consumption_alerts => use_cbat_alerts {#use_consumption_alerts--use_cbat_alerts}
+##### consumption_warning_percentage => cbat_alert_percent {#consumption_warning_percentage--cbat_alert_percent}
+##### throttle_correction_value => thr_corr_value {#throttle_correction_value--thr_corr_value}
+##### set throttle_correction_angle => thr_corr_angle {#set-throttle_correction_angle--thr_corr_angle}
+##### servo_lowpass_freq => servo_lowpass_hz {#servo_lowpass_freq--servo_lowpass_hz}
+##### servo_lowpass_enable => servo_lowpass {#servo_lowpass_enable--servo_lowpass}
+##### airmode_activate_throttle => airmode_start_throttle {#airmode_activate_throttle--airmode_start_throttle}
+##### dterm_lowpass_type => d_lowpass_type {#dterm_lowpass_type--d_lowpass_type}
+##### dterm_lowpass => d_lowpass {#dterm_lowpass--d_lowpass}
+##### dterm_notch_hz => d_notch_hz {#dterm_notch_hz--d_notch_hz}
+##### dterm_notch_cutoff => d_notch_cut {#dterm_notch_cutoff--d_notch_cut}
+##### vbat_pid_compensation => vbat_pid_gain {#vbat_pid_compensation--vbat_pid_gain}
+##### anti_gravity_threshold => anti_gravity_thresh {#anti_gravity_threshold--anti_gravity_thresh}
+##### dterm_setpoint_weight => d_setpoint_weight {#dterm_setpoint_weight--d_setpoint_weight}
+##### level_stick_sensitivity => level_sensitivity {#level_stick_sensitivity--level_sensitivity}
+##### level_angle_limit => level_limit {#level_angle_limit--level_limit}
 
-### New in 3.1.3
+### Новое в 3.1.3 {#new-in-313}
 
-#### set anti_gravity_rate_max = 80
-Allowed range: 0 - 2000
-See Discussion on Anti_gravity below.
+#### set anti_gravity_rate_max = 80 {#set-anti_gravity_rate_max--80}
+Допустимый диапазон: 0 - 2000
+См. обсуждение Anti_gravity ниже.
 
-#### set iterm_windup = 50
-Allowed range: 30 - 100
-Boris' explanation:
-Just a limit for how high i-term can grow, its threshold to prevent iterm to go nuts on high dynamic cases for example like fast stick inputs or some other scenarios.
-I think the default value is pretty good from what I have seen from many setups I analyzed. I don't think you need to tune it unless you really suffer from high iterm windups.
+#### set iterm_windup = 50 {#set-iterm_windup--50}
+Допустимый диапазон: 30 - 100
+Объяснение Boris:
+Просто ограничение того, насколько может вырасти i-term; порог, не дающий iterm сходить с ума в сильно динамичных случаях, например при быстрых движениях стика или в некоторых других сценариях.
+Думаю, значение по умолчанию довольно хорошее — судя по многим проанализированным мной конфигурациям. Не думаю, что его нужно настраивать, если только вы действительно не страдаете от сильного накопления iterm.
 
-#### fpv_mix_degrees = 0
-Allowed range: 0 - 50
-Note: Same command as "set roll_yaw_cam_mix_degrees" in V2.x. See the 2.x CLI coommand page for more ino and video links.
+#### fpv_mix_degrees = 0 {#fpv_mix_degrees--0}
+Допустимый диапазон: 0 - 50
+Примечание: та же команда, что «set roll_yaw_cam_mix_degrees» в V2.x. Дополнительную информацию и ссылки на видео см. на странице команд CLI 2.x.
 
-Note that in newer BF versions, you need to enable a flight mode for 'FPV ANGLE MIX' on the modes tab to make the mixing work. You can either define a switch to switch FPV cam angle mixing on and off OR you can set the full range of any switch to keep it permanently on.
+Учтите, что в более новых версиях BF нужно включить полётный режим «FPV ANGLE MIX» на вкладке modes, чтобы микширование работало. Можно либо назначить переключатель для включения и выключения микширования угла FPV-камеры, либо задать полный диапазон любого переключателя, чтобы держать его включённым постоянно.
 
-### Removed from 3.1.3
-#### accum_threshold = 200
-#### set yaw_accum_threshold
+### Удалено в 3.1.3 {#removed-from-313}
+#### accum_threshold = 200 {#accum_threshold--200}
+#### set yaw_accum_threshold {#set-yaw_accum_threshold}
 
-## Discussions of new features:
+## Обсуждения новых функций: {#discussions-of-new-features}
 
-### Anti_gravity:
+### Anti_gravity: {#anti_gravity}
 
-#### Posted by Vaflius:
-I have played with anti_gravity values a bit, but it is still very confusing. There are 3 values:
+#### Опубликовано Vaflius: {#posted-by-vaflius}
+Я немного поигрался со значениями anti_gravity, но всё ещё очень запутанно. Есть 3 значения:
 set anti_gravity_thresh = 350
 set anti_gravity_gain = 3.000
 set anti_gravity_rate_max = 80
 
-thresh is simple - it's the sensitivity (when/if the antigravity should kick in, as maxing out thresh means to turn off the antigravity)
+thresh прост — это чувствительность (когда/если antigravity должна сработать, поскольку максимум thresh означает отключение antigravity)
 
-What's the difference between gain and rate_max?
+В чём разница между gain и rate_max?
 
-In my testing so far (I've had quite huge pitching on throttle blips), the biggest improvement was upping gain to 5. I could not see any difference between gain=5 and gain=6, other antigravity parameters defaulted. Lowering thresh to 200 did not seem to have positive impact, nor raising rate_max to 90.
+В моих тестах (у меня были довольно сильные подъёмы носа при импульсах газа) наибольшее улучшение дало повышение gain до 5. Разницы между gain=5 и gain=6 я не увидел, остальные параметры antigravity по умолчанию. Снижение thresh до 200, похоже, не дало положительного эффекта, как и повышение rate_max до 90.
 
-On my setup I now have:
+Теперь в моей конфигурации:
 set anti_gravity_thresh = 200
 set anti_gravity_gain = 6.000
 set anti_gravity_rate_max = 90
 
-It's much better, however, there is little pitching up on throttle and after lowering thresh to 200 it added something like propwash on throttle punchouts/blips.
-Has anyone tested these parameters on their quads?
+Стало намного лучше, однако при газе есть небольшой подъём носа, а после снижения thresh до 200 добавилось что-то вроде propwash при резкой даче газа.
+Кто-нибудь тестировал эти параметры на своих квадах?
 
-this from my notes, Boris B talking:
-Dont use that low threshold. I think 300 or 350 should be fine.
-What does the value mean?
-350 for example means 35% of throttle. Once the throttle has been increased or decreased with 35% within 100ms of time than it means that there might be a high gravitational change going on and iterm needs to be accelerated to go to its new value faster. The gain is Ki multiplier. So your igain gets a temporarily nitro boost to prevent pitch up / down behavior caused by too slow iterm. Default value of 2 is really mellow and is done for safety reasons as I found out a lot of folks were running pretty high igains and with this value iterm might just get pushed easier over the edge.
+вот из моих заметок, говорит Boris B:
+Не используйте такой низкий порог. Думаю, 300 или 350 подойдёт.
+Что означает это значение?
+350, например, означает 35 % газа. Как только газ увеличился или уменьшился на 35 % в течение 100 мс, это значит, что может происходить сильное изменение перегрузки, и iterm нужно ускорить, чтобы он быстрее перешёл к новому значению. Gain — это множитель Ki. То есть ваш igain получает временный «нитро-буст», чтобы предотвратить подъём или опускание носа из-за слишком медленного iterm. Значение по умолчанию 2 очень мягкое и сделано из соображений безопасности, поскольку, как я выяснил, многие использовали довольно высокие igain, и с этим значением iterm может легче перейти через край.
 
-Rate max is the rate where this feature completaly gets ignored.
+Rate max — это скорость, при которой эта функция полностью игнорируется.
 
-[Anit-gravity Video by Joshua Bardwell](https://www.youtube.com/watch?v=SmSWZFjXBGM)
+[Видео об Antigravity от Joshua Bardwell](https://www.youtube.com/watch?v=SmSWZFjXBGM)
