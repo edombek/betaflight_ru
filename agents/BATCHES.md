@@ -57,4 +57,5 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | 12   | `guides/current`, батч 9 (4 файла 398–448 строк)          | e3bd8d9 | OK     | OK    |
 | 13   | `guides/current`, батч 10 (12 файлов 67–91 строка)        | bb396a1 | OK     | OK    |
 | 14   | `guides/current`, батч 11 (3 крупных файла 482–614)       | 4dc16c6 | OK     | OK    |
-| 15   | `guides/current`, батч 12 (LED Strip 826, PID Tuning 996) | —       | OK     | OK    |
+| 15   | `guides/current`, батч 12 (LED Strip 826, PID Tuning 996) | 603b824 | OK     | OK    |
+| 16   | `guides/current`, батч 13 (Cli, 1204 строки)              | —       | OK     | OK    |
