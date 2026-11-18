@@ -1,24 +1,24 @@
-# Howto Setup Spektrum SPM4649T SRXL Telemetry
+# Как настроить телеметрию Spektrum SPM4649T SRXL {#howto-setup-spektrum-spm4649t-srxl-telemetry}
 
-It's easy:
+Это просто:
 
-1. Connect your SPM4649T to +5V, GND and a free UART TX pin on your FC. _**Yes a TX pin, not a RX pin.**_ For example UART3/TX3. On a Piko F4 OSD board, the pad you need is UART4/TX4. Do NOT connect the VBAT/GND input on this Rx, this input is only used if there are no telemetry from the FC.
-2. In the Betaflight App Ports page, enable 'Serial RX' on the UART you connected to above, and save.
-3. After the board has rebooted, Go to the Configuration page. In the Receiver box you select "Serial based Receiver" as Receiver Mode and Serial Receiver Provider: "SPEKTRUM2048/SRXL" (or "Spektrum Bidir SRXL" in Configurator 10.2.0 and older).
-   3.1 In later Betaflight versions, after 3.4, you need to open CLI and add `set serialrx_halfduplex = ON`, and `save`.
-4. Turn on the TELEMETRY feature. Press "Save and Reboot".
-5. Bind the SPM4649T to your RC Transmitter, for details see Spektrum-Satellite-Bind-for-3.2
-6. Select Channel map Spektrum/Graupner/JR (TAER1234) in the receiver tab.
+1. Подключите ваш SPM4649T к +5V, GND и свободному контакту TX какого-либо UART на вашем FC. _**Да, к контакту TX, а не RX.**_ Например UART3/TX3. На плате Piko F4 OSD нужный вам пад — UART4/TX4. НЕ подключайте вход VBAT/GND на этом Rx, этот вход используется только если от FC нет телеметрии.
+2. На странице Ports в приложении Betaflight включите «Serial RX» на UART, к которому вы подключились, и сохраните.
+3. После перезагрузки платы перейдите на страницу Configuration. В разделе Receiver выберите «Serial based Receiver» в качестве Receiver Mode и Serial Receiver Provider: «SPEKTRUM2048/SRXL» (или «Spektrum Bidir SRXL» в Configurator 10.2.0 и старше).
+   3.1 В более поздних версиях Betaflight, после 3.4, нужно открыть CLI и добавить `set serialrx_halfduplex = ON`, и `save`.
+4. Включите функцию TELEMETRY. Нажмите «Save and Reboot».
+5. Выполните биндинг SPM4649T с вашим передатчиком RC; подробности см. в Spektrum-Satellite-Bind-for-3.2
+6. Выберите карту каналов Spektrum/Graupner/JR (TAER1234) на вкладке receiver.
 
-Please also note that it does not have to be connected to UART3/TX3 as stated above, any free UART Tx pin will do fine, PROVIDED there is a direct connection to the processor IO-pin. I.e. no inverters or such in the way, blocking bidirectional data flow. UART3 is usually fine on most FCs. UART1 and 6 might be more troublesome on F4 based FCs, depending on FC brand and design.
+Также учтите, что подключаться именно к UART3/TX3, как указано выше, не обязательно: подойдёт любой свободный контакт Tx какого-либо UART ПРИ УСЛОВИИ, что есть прямое соединение с IO-контактом процессора. То есть на пути нет инверторов или чего-то подобного, блокирующих двунаправленный поток данных. UART3 обычно подходит на большинстве FC. UART1 и 6 могут быть более проблемными на FC на базе F4, в зависимости от бренда и дизайна FC.
 
-There is also a known problem using UART2 Tx pin on F3 based FCs. This pin can also be used as SWDCLK signal. At power on it is pulled low before BetaFlight firmware initializes it as a UART Tx pin. This will cause the SPM4649T to go into bind mode.
+Также есть известная проблема с использованием контакта Tx UART2 на FC на базе F3. Этот контакт также может использоваться как сигнал SWDCLK. При включении питания он притягивается к низкому уровню до того, как прошивка BetaFlight инициализирует его как контакт Tx UART. Это заставит SPM4649T войти в режим биндинга.
 
-You must also do a final step on your RC Transmitter.
+Вы также должны выполнить последний шаг на вашем передатчике RC.
 
-7. Run "Auto-Config" in the "Function List" "Telemetry" menu.
+7. Запустите «Auto-Config» в меню «Function List» → «Telemetry».
 
-If your SPM4649T for example are connected to TX3, you can also open CLI and copy & Paste this:
+Если ваш SPM4649T, например, подключён к TX3, вы также можете открыть CLI и скопировать и вставить это:
 
 `serial 2 64 115200 57600 0 115200`
 `feature RX_SERIAL`
@@ -28,38 +28,38 @@ If your SPM4649T for example are connected to TX3, you can also open CLI and cop
 `map TAER1234`
 `save`
 
-## The information you can get via Spektrum Telemetry.
+## Информация, которую можно получить через телеметрию Spektrum. {#the-information-you-can-get-via-spektrum-telemetry}
 
-- RSSI, Frame drops and Holds.
-- Battery Voltage. Min/Max and current value.
-- Battery Current and Capacity used.
-- Betaflight Configuration Menu System, CMS.
-- VTX Status (In a separate VTX Setup menu)
+- RSSI, пропуски кадров (Frame drops) и удержания (Holds).
+- Напряжение батареи. Min/Max и текущее значение.
+- Ток батареи и использованная ёмкость.
+- Меню конфигурации Betaflight, CMS.
+- Статус VTX (в отдельном меню VTX Setup)
 
-In BetaFlight 4.0 a few items have been added, you will be able view:
+В BetaFlight 4.0 добавлено несколько пунктов, вы сможете просматривать:
 
-- Battery average cell voltage or voltage of the full pack, depending on how you have set the cli parameter:
+- Среднее напряжение на элемент батареи или напряжение всего пакета, в зависимости от того, как вы задали параметр CLI:
 
 `report_cell_voltage = OFF`
 `Allowed values: OFF, ON`
 
-- Core temperature of the flight controller CPU.
-- Combined average RPM of all motors. Please note: RPM values below 1000 will be shown as 999, due to limitations in the Spektrum telemetry frame.
+- Температура ядра CPU полётного контроллера.
+- Комбинированные средние обороты всех моторов. Учтите: значения оборотов ниже 1000 будут показываться как 999 из-за ограничений кадра телеметрии Spektrum.
 
-Use the transmitter scroller to select the items you like to use.
+Используйте колёсико передатчика, чтобы выбрать нужные элементы.
 
-Note: When using CMS in this way, it will be given highest possible priority on the telemetry radio link for performance reasons. A few other telemetry reports will be disabled as long as you are using CMS. This makes it VERY IMPORTANT to leave CMS with a proper EXIT, otherwise you will loose some telemetry data. Like battery current and capacity used, VTX status etc.
+Примечание: при таком использовании CMS ему будет присвоен максимально возможный приоритет на радиолинке телеметрии из соображений производительности. Несколько других отчётов телеметрии будут отключены, пока вы используете CMS. Это делает ОЧЕНЬ ВАЖНЫМ выход из CMS правильным способом, иначе вы потеряете часть данных телеметрии. Например, ток батареи и использованную ёмкость, статус VTX и т. д.
 
-## Telemetry sample screen shots.
+## Примеры скриншотов телеметрии. {#telemetry-sample-screen-shots}
 
-![Spektrum Telemetry Overview](/img/Spektrum_TM_Overview.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_TM_Flightlog.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_TM_Voltage_MinMax.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_TM_Voltage.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_TM_FlightPackCapacity.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_TM_Text_CMS.jpg)
-![Spektrum Telemetry Overview](/img/Spektrum_VTX_Status.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_Overview.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_Flightlog.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_Voltage_MinMax.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_Voltage.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_FlightPackCapacity.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_TM_Text_CMS.jpg)
+![Обзор телеметрии Spektrum](/img/Spektrum_VTX_Status.jpg)
 
-### New items in BF4.0:
+### Новые элементы в BF4.0: {#new-items-in-bf40}
 
 ![Spektrum_tm_BF4_new_items](https://user-images.githubusercontent.com/15121917/54093433-18b33b00-4398-11e9-949c-007c84b51298.jpg)

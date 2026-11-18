@@ -1,53 +1,53 @@
-# ESC Pass-Through
+# Сквозной доступ к ESC (pass-through) {#esc-pass-through}
 
-## Betaflight BLHeli ESC pass-through
+## Сквозной доступ к ESC BLHeli в Betaflight {#betaflight-blheli-esc-pass-through}
 
-1- Connect FC to computer and note COMM port number.
-2- Open BLHeli Suite. Select Comm Port and click Connect.
-3- In 'Select ATEM/SILABS Interface' menu select 'SILABS BLHeli Bootloader (CleanFlight)'.
-4- Apply power the ESCs (through a Current Limiter).
-5- Click 'Read Setup'.
+1- Подключите FC к компьютеру и запомните номер COM-порта.
+2- Откройте BLHeli Suite. Выберите COM-порт и нажмите Connect.
+3- В меню «Select ATEM/SILABS Interface» выберите «SILABS BLHeli Bootloader (CleanFlight)».
+4- Подайте питание на ESC (через ограничитель тока).
+5- Нажмите «Read Setup».
 
-Now ready to change ESC settings or Flash new firmware.
+Теперь можно менять настройки ESC или прошивать новую прошивку.
 
-## Betaflight KISS ESC pass-through
+## Сквозной доступ к ESC KISS в Betaflight {#betaflight-kiss-esc-pass-through}
 
-New feature for 3.1 allows to flash kiss escs with a pass-through and KISS flash loader app.
-Note: it is apparently not yet active on all targets.
-The FLASH LOADER is a Chrome App and must be 'installed' in Extensions with 'Developer Mode' enabled.
+Новая функция 3.1 позволяет прошивать ESC KISS через pass-through и приложение KISS flash loader.
+Примечание: по-видимому, она пока активна не на всех таргетах.
+FLASH LOADER — это приложение Chrome, его нужно «установить» в Extensions при включённом «Developer Mode».
 
-For now you have to enable passthrough in the cli and than flash through flash loader app. Later it might be done from the app directly.
+Пока что вам нужно включить passthrough в CLI, а затем прошивать через приложение flash loader. Позже, возможно, это можно будет делать прямо из приложения.
 
-KISSESC_flashloader also attached to [First Post of DShot Thread](https://www.rcgroups.com/forums/showthread.php?2756129-DShot-testing-a-new-digital-parallel-ESC-throttle-signal) in the "Files" section.
+KISSESC_flashloader также приложен к [первому сообщению темы DShot](https://www.rcgroups.com/forums/showthread.php?2756129-DShot-testing-a-new-digital-parallel-ESC-throttle-signal) в разделе «Files».
 
-Command for esc #1:
+Команда для ESC #1:
 escprog ki 1
 
-Command for esc #2:
+Команда для ESC #2:
 escprog ki 2
 
-Command for all 4 escs at the same time:
+Команда для всех 4 ESC одновременно:
 escprog ki 255
 
-Procedure is easy:
+Процедура проста:
 
-- Enter above commands in the cli and disconnect from configurator by clicking disconnect button.
-- Go to kiss flash loader app and select com port to connect.
-- Select USB-uart
-- Select dshot hex file to flash
-- You can enable fast bootloader for faster flashing. Some report Fast not working so disable if fails.
-- Connect lipo (through a Current Limiter). Do not connect before this step.
-- Press flash and you will see LED blinking on the escs.
-- Disconnect lipo and usb cable and you are now able to use dshot
+- Введите приведённые выше команды в CLI и отключитесь от configurator, нажав кнопку отключения.
+- Перейдите в приложение kiss flash loader и выберите COM-порт для подключения.
+- Выберите USB-uart
+- Выберите hex-файл dshot для прошивки
+- Вы можете включить быстрый загрузчик для более быстрой прошивки. Некоторые сообщают, что Fast не работает, так что отключайте его при неудаче.
+- Подключите липо (через ограничитель тока). Не подключайте до этого шага.
+- Нажмите flash, и вы увидите мигание LED на ESC.
+- Отключите липо и USB-кабель, и теперь вы можете использовать dshot
 
-If the above command doesn't work escserial flash passthrough is not enabled yet.
-Btw also castle escs can be flashed on the same way.
+Если приведённая выше команда не работает, значит, сквозная прошивка escserial ещё не включена.
+Кстати, ESC Castle можно прошивать таким же образом.
 
-[KISS Flashing Tips](https://www.rcgroups.com/forums/showthread.php?2864933-Another-Kiss-24a-ESC-flashing-question%21%21-need-some-tips)
+[Советы по прошивке KISS](https://www.rcgroups.com/forums/showthread.php?2864933-Another-Kiss-24a-ESC-flashing-question%21%21-need-some-tips)
 
-## Current Limiter
+## Ограничитель тока {#current-limiter}
 
-### Always use a Current Limiter when ever a LiPo is connected on the Bench for Testing or ESC Flashing, Calibrating or any time the Configurator is open.
+### Всегда используйте ограничитель тока, когда липо подключена на стенде для тестирования, прошивки ESC, калибровки или в любое время, когда открыт Configurator. {#always-use-a-current-limiter-when-ever-a-lipo-is-connected-on-the-bench-for-testing-or-esc-flashing-calibrating-or-any-time-the-configurator-is-open}
 
-Light Bulb Current Limiter Build thread, ie: The Smoke Stopper:
+Тема о сборке ограничителя тока на лампочке, то есть Smoke Stopper:
 [https://www.rcgroups.com/forums/showthread.php?2327875-DIY-SAVE-YOUR-ELECTRONICS!-BUILD-A-SmokeStopper%C2%99-!]

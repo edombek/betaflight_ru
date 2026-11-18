@@ -1,60 +1,60 @@
-# Oneshot
+# Oneshot {#oneshot}
 
-:::caution Archived — Legacy Protocol
+:::caution Архивировано — устаревший протокол
 
-Oneshot125 is a legacy ESC communication protocol associated with Naze32, CC3D, and early BLHeli hardware. It has been superseded by **DShot**, which is the universal standard on all modern flight controllers and ESCs.
+Oneshot125 — устаревший протокол связи с ESC, связанный с Naze32, CC3D и ранним оборудованием BLHeli. Его заменил **DShot**, который является универсальным стандартом на всех современных полётных контроллерах и ESC.
 
-If you are setting up a current build, see [DShot](/docs/wiki/guides/current/Dshot) to learn about the DShot protocol.
+Если вы настраиваете современную сборку, см. [DShot](/docs/wiki/guides/current/Dshot), чтобы узнать о протоколе DShot.
 
 :::
 
-Oneshot allows faster communication between the Flight Controller and the ESCs that are present on your multirotor.
+Oneshot обеспечивает более быструю связь между полётным контроллером и ESC, установленными на вашем мультироторе.
 
-It does this in two ways:
+Он делает это двумя способами:
 
-1. Use a signal that varies between 125 µs and 250 µs (instead of the normal PWM timing of 1000µs to 2000µs)
-1. Only send a 'shot' once per flight controller loop, and do this as soon as the flight controller has calculated the required speed of the motors.
+1. Использует сигнал, изменяющийся от 125 мкс до 250 мкс (вместо обычного тайминга PWM от 1000 мкс до 2000 мкс)
+1. Отправляет «выстрел» (shot) только один раз за цикл полётного контроллера и делает это сразу, как только полётный контроллер рассчитает требуемую скорость моторов.
 
-## Supported ESCs
+## Поддерживаемые ESC {#supported-escs}
 
-FlyDuino KISS ESCs are able to use the Oneshot125 protocol out of the box. There is only one soldering needed.
-BLHeli rev13.0 also supports Oneshot125 and will be automatically selected by the ESC without additional work.
+ESC FlyDuino KISS способны использовать протокол Oneshot125 «из коробки». Требуется только одна пайка.
+BLHeli rev13.0 также поддерживает Oneshot125, и ESC выберет его автоматически без дополнительной работы.
 
-## Supported Boards
+## Поддерживаемые платы {#supported-boards}
 
-The Naze boards are supported, and have been flight tested in a number of configurations.
+Платы Naze поддерживаются и были испытаны в полёте в ряде конфигураций.
 
-CC3D boards have been tested with a PPM receiver, however parallel PWM receivers might not work properly with this board.
+Платы CC3D были протестированы с приёмником PPM, однако параллельные PWM-приёмники могут не работать должным образом с этой платой.
 
-## Enabling Oneshot
+## Включение Oneshot {#enabling-oneshot}
 
-To configure Oneshot, you must turn off any power to your ESCs.
+Чтобы настроить Oneshot, вы должны отключить питание ваших ESC.
 
-It is a good idea at this stage to configure your ESC for oneshot mode (by soldering JP1 in the case of the KISS ESC).
+На этом этапе хорошая идея — настроить ваш ESC на режим oneshot (спаяв JP1 в случае ESC KISS).
 
-Connect a USB cable to your board, and connect using the Chrome GUI app.
+Подключите USB-кабель к плате и подключитесь с помощью приложения Chrome GUI.
 
-Go to the CLI tab, and type the following:
+Перейдите на вкладку CLI и введите следующее:
 
 ```
 feature ONESHOT125
 save
 ```
 
-Then you can safely power up your ESCs again.
+После этого вы можете снова безопасно подать питание на ESC.
 
-## Configuration
+## Конфигурация {#configuration}
 
-The process for calibrating oneshot ESCs is the same as any other ESC.
+Процесс калибровки ESC oneshot такой же, как для любого другого ESC.
 
-1. Ensure that your ESCs are not powered up.
-1. Connect to the board using a USB cable, and change to the motor test page.
-1. Set the motor speed to maximum using the main slider.
-1. Connect power to your ESCs. They will beep.
-1. Click on the slider to bring the motor speed down to zero. The ESCs will beep again, usually a couple of times.
-1. Disconnect the power from your ESCs.
-1. Re-connect power to your ESCs, and verify that moving the motor slider makes your motors spin up normally.
+1. Убедитесь, что питание на ваши ESC не подано.
+1. Подключитесь к плате по USB-кабелю и перейдите на страницу теста моторов.
+1. Установите скорость моторов на максимум с помощью главного ползунка.
+1. Подключите питание к ESC. Они издадут звуковой сигнал.
+1. Щёлкните по ползунку, чтобы снизить скорость моторов до нуля. ESC снова издадут звуковой сигнал, обычно пару раз.
+1. Отключите питание от ESC.
+1. Снова подключите питание к ESC и проверьте, что перемещение ползунка моторов заставляет моторы нормально раскручиваться.
 
-## References
+## Ссылки {#references}
 
 - FlyDuino (http://flyduino.net/)

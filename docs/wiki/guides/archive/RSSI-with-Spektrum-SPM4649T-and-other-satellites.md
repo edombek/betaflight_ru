@@ -1,21 +1,21 @@
-# RSSI with Spektrum
+# RSSI в Spektrum {#rssi-with-spektrum}
 
-In Betaflight 3.3.0 there will be a possibility to get a Received Signal Strength Indicator (RSSI) in OSD in a couple of different ways.
+В Betaflight 3.3.0 появится возможность получать индикатор уровня принятого сигнала (RSSI) в OSD несколькими разными способами.
 
-- True RSSI as reported by SPM4649T receivers. Preconditions:
-  - Rx is connected and setup for Telemetry, as described here: [Spektrum-SPM4649T-SRXL-Telemetry-setup.](Spektrum-SPM4649T-SRXL-Telemetry-setup)
-  - Rx firmware is updated to at least version 1.1.9
-- Fake RSSI based on radio link fades reported by any Spektrum Satellite Rx. No preconditions.
+- Настоящий RSSI, как сообщают приёмники SPM4649T. Предусловия:
+  - Rx подключён и настроен для телеметрии, как описано здесь: [Spektrum-SPM4649T-SRXL-Telemetry-setup.](Spektrum-SPM4649T-SRXL-Telemetry-setup)
+  - Прошивка Rx обновлена как минимум до версии 1.1.9
+- Фиктивный RSSI на основе замираний радиолинка, о которых сообщает любой приёмник Spektrum Satellite. Никаких предусловий.
 
-All you have to do is to
+Всё, что нужно сделать:
 
-- Select any free RC channel for RSSI in the BFC Receiver Tab. AUX8 for example.
-- Enable RSSI in the OSD tab of BFC.
+- Выберите любой свободный канал RC для RSSI на вкладке Receiver в BFC. Например, AUX8.
+- Включите RSSI на вкладке OSD в BFC.
 
-Done.
+Готово.
 
-The Betaflight and Spektrum RSSI % values are not the same. Currently not user adjustable in Betaflight. In your Tx you should however be able to select three different units. "%", "dBm" or "%R". None of those scales in the same way as BetaFlight. Spektrum "%" and "dBm" drops too fast close up and "%R" to fast at range end. The scaling in Betaflight is a compromise between the two, the green line below.
+Значения RSSI % в Betaflight и Spektrum не совпадают. Сейчас они не настраиваются пользователем в Betaflight. Однако в вашей аппаратуре вы сможете выбрать три разные единицы: «%», «dBm» или «%R». Ни одна из этих шкал не масштабируется так же, как в Betaflight. Spektrum «%» и «dBm» падают слишком быстро вблизи, а «%R» — слишком быстро на пределе дальности. Масштабирование в Betaflight — компромисс между ними, зелёная линия ниже.
 
 ![RSSI vs Distancel menu](/img/ideal_rssi_to_range.jpg)
 
-The Betaflight fake RSSI values are not scaling too well to distance either, looks more like the red "%R" curve above. This is because it is based on fades and frame losses. And fades start to occur close to range limit. Currently the fake RSSI scaling is not configurable, 40 lost frames/s are regarded as 0% RSSI, and 0 lost frames/s is 100% .
+Фиктивные значения RSSI Betaflight тоже не очень хорошо масштабируются по расстоянию и больше похожи на красную кривую «%R» выше. Это потому, что они основаны на замираниях и потерях кадров. А замирания начинают происходить ближе к пределу дальности. Сейчас масштабирование фиктивного RSSI не настраивается: 40 потерянных кадров/с считаются как 0 % RSSI, а 0 потерянных кадров/с — как 100 %.

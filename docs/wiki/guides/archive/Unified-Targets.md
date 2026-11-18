@@ -1,12 +1,12 @@
-# Unified Targets for 4.2
+# Унифицированные таргеты для 4.2 {#unified-targets-for-42}
 
-## instructions
+## инструкции {#instructions}
 
-### 1. Determine the target to use.
+### 1. Определите таргет, который нужно использовать. {#1-determine-the-target-to-use}
 
-![Image that shows where to find the target name](/img/identify_target.png)
+![Изображение, показывающее, где найти имя таргета](/img/identify_target.png)
 
-The CLI is another method to get the target name.
+CLI — ещё один способ узнать имя таргета.
 
 ```
 # version
@@ -15,16 +15,16 @@ The CLI is another method to get the target name.
 # board: manufacturer_id: MTKS, board_name: MATEKF411
 ```
 
-The MCU target is `STM32F411` and unified target config is `MATEKF411` as the board_name describes the board type config.
-The manufacturer is required to maintain a unified target configuration file.
+Таргет MCU — `STM32F411`, а конфигурация унифицированного таргета — `MATEKF411`, поскольку board_name описывает конфигурацию типа платы.
+Производитель обязан поддерживать файл конфигурации унифицированного таргета.
 
-### 2. Choose your target
+### 2. Выберите свой таргет {#2-choose-your-target}
 
 ```
 MATEKF411 <-- Unified target
 ```
 
-- After you hit load firmware on the Firmware Flasher tab you will get the following release info:
+- После нажатия load firmware на вкладке Firmware Flasher вы получите следующую информацию о релизе:
 
 ```
 Target: MATEKF411
@@ -37,44 +37,44 @@ Date: 2020-01-15T19:44:32Z
 ```
 
 **FAQ**:
-What is Manufacturer ID: `MTKS`
-What do these four letters mean? They refer to the manufacturer of the board. The list is available in [Manufacturers.md](https://github.com/betaflight/unified-targets/blob/master/Manufacturers)
+Что такое Manufacturer ID: `MTKS`
+Что означают эти четыре буквы? Они обозначают производителя платы. Список доступен в [Manufacturers.md](https://github.com/betaflight/unified-targets/blob/master/Manufacturers)
 
-Tip: remember to save a backup of your config, like as a `diff`, _before_ you flash a new version of betaflight.
-**Please note** it is only save to import certain settings back. If unsure please start with a fresh configuration.
+Совет: не забудьте сохранить резервную копию вашей конфигурации, например как `diff`, _перед_ прошивкой новой версии betaflight.
+**Учтите**, что безопасно импортировать обратно можно только определённые настройки. Если не уверены, начните со свежей конфигурации.
 
-### 3. `Load Firmware [Online]` then `Flash Firmware`
+### 3. `Load Firmware [Online]`, затем `Flash Firmware` {#3-load-firmware-online-then-flash-firmware}
 
-### 4. Connect to configurator, click on `Apply Custom Defaults` when prompted:
+### 4. Подключитесь к configurator и нажмите `Apply Custom Defaults`, когда появится запрос: {#4-connect-to-configurator-click-on-apply-custom-defaults-when-prompted}
 
-![Picture of a notice that asks the user to apply custom defaults](/img/apply_custom_defaults_prompt.png)
+![Изображение уведомления с просьбой применить пользовательские значения по умолчанию](/img/apply_custom_defaults_prompt.png)
 
-If you are having an issue with the unified target, try the legacy target for now, and file an issue on the [Issue Tracker](https://github.com/betaflight/betaflight/issues) if the unified target is missing anything that it should have.
+Если у вас есть проблема с унифицированным таргетом, пока попробуйте устаревший таргет и создайте issue в [Issue Tracker](https://github.com/betaflight/betaflight/issues), если в унифицированном таргете отсутствует что-то, что должно быть.
 
-Todo: which target for example?, also needs some images.
+Todo: какой таргет, например? также нужны некоторые изображения.
 
-# Tips for Working with Unified Targets
+# Советы по работе с унифицированными таргетами {#tips-for-working-with-unified-targets}
 
-## Working on firmware
+## Работа с прошивкой {#working-on-firmware}
 
-Save a copy of the unified target to your computer from [the repository](https://github.com/betaflight/unified-targets/tree/master/configs/default), lets use `MTKS-MATEKF411.config` as an example.
+Сохраните копию унифицированного таргета на свой компьютер из [репозитория](https://github.com/betaflight/unified-targets/tree/master/configs/default), возьмём для примера `MTKS-MATEKF411.config`.
 
-Open up the file in a text editor and take a look at the first line.
+Откройте файл в текстовом редакторе и посмотрите на первую строку.
 
 > \# Betaflight / **STM32F411** (S411) 4.1.0 Jun 25 2019 / 10:27:57 (2a6e94d03) MSP API: 1.42
 
-In this case, `STM32F411` is the processor target used, so when you compile a target you'll want to use `make TARGET=STM32F411`
+В этом случае `STM32F411` — используемый таргет процессора, поэтому при компиляции таргета вам нужно использовать `make TARGET=STM32F411`
 
-### Combine and flash with the configurator
+### Объединение и прошивка через configurator {#combine-and-flash-with-the-configurator}
 
-In the configurator load the `.config` file first, and then load the `betaflight_4.x.x_STM32F411.hex`, now flash the firmware. On the first connect you will be prompted to `Apply Custom Defaults` just like the regular flashing procedure
+В configurator сначала загрузите файл `.config`, а затем загрузите `betaflight_4.x.x_STM32F411.hex`, теперь прошейте прошивку. При первом подключении вам будет предложено `Apply Custom Defaults`, как и при обычной процедуре прошивки
 
-### make_config_hex.sh
+### make_config_hex.sh {#make_config_hexsh}
 
-`make_config_hex.sh` is a script in `src/utils` that can be used to combine a unified target configuration with a firmware image. The combined .hex may be useful to share with other users of the same flight controller. Users of the combined .hex will be prompted to `Apply Custom Defaults`, just like the regular flashing procedure.
+`make_config_hex.sh` — это скрипт в `src/utils`, который можно использовать для объединения конфигурации унифицированного таргета с образом прошивки. Объединённый .hex может быть полезен для передачи другим пользователям того же полётного контроллера. Пользователям объединённого .hex будет предложено `Apply Custom Defaults`, как и при обычной процедуре прошивки.
 
-The `srec_cat` program is part of [srecord](http://srecord.sourceforge.net/), which is available in ubuntu under universe. `apt install srecord`
+Программа `srec_cat` входит в состав [srecord](http://srecord.sourceforge.net/), который доступен в ubuntu в репозитории universe. `apt install srecord`
 
-Windows binaries to not seem available, but they do have [instructions](http://srecord.sourceforge.net/windows.html)
+Бинарные файлы для Windows, похоже, недоступны, но у них есть [инструкции](http://srecord.sourceforge.net/windows.html)
 
-Take a look at [src/utils/make_config_hex.sh](https://github.com/betaflight/betaflight/blob/master/src/utils/make_config_hex.sh) for more information.
+Дополнительную информацию см. в [src/utils/make_config_hex.sh](https://github.com/betaflight/betaflight/blob/master/src/utils/make_config_hex.sh).

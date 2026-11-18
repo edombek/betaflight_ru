@@ -1,41 +1,41 @@
-# Spektrum and RC Smooting Filter
+# Spektrum и фильтр сглаживания RC {#spektrum-and-rc-smooting-filter}
 
-### A little background.
+### Немного предыстории. {#a-little-background}
 
-Spektrum has two basic RC protocols, but they can operate at different frame rates:
+У Spektrum есть два базовых протокола RC, но они могут работать с разными частотами кадров:
 
-- DSMX 22ms
-- DSMX 11ms (preferred)
-- DSM2 22ms
-- DSM2 11ms (uncommon)
+- DSMX 22 мс
+- DSMX 11 мс (предпочтительно)
+- DSM2 22 мс
+- DSM2 11 мс (редко)
 
-Most people will be using DSMX, and most of the Spektrum transmitters support DSMX 11ms. However a few do not.
+Большинство людей используют DSMX, и большинство передатчиков Spektrum поддерживают DSMX 11 мс. Однако некоторые — нет.
 
-When you bind, always bind in 11ms mode if it is available.
+При биндинге всегда выполняйте его в режиме 11 мс, если он доступен.
 
-### Transmitters that do not support 11ms:
+### Передатчики, не поддерживающие 11 мс: {#transmitters-that-do-not-support-11ms}
 
 - DX6i
 - DXe
 - DX6e
 
-If you own one of these transmitters and use DSMX protocol, you may need to manually set your Rc smoothing cutoffs to:
+Если у вас один из этих передатчиков и вы используете протокол DSMX, вам может понадобиться вручную задать срезы сглаживания RC:
 
 ```
 set rc_smoothing_input_hz = 21
 set rc_smoothing_derivative_hz = 21
 ```
 
-These are the default values for 22ms (if auto detect was able to detect it).
+Это значения по умолчанию для 22 мс (если автоопределение смогло его обнаружить).
 
-If you don't own one of those transmitters, you can probably stop reading now. Auto detect cutoffs (set to zero in cli) will most likely work. To double check (with transmitter and receiver powered and connected) type `rc_smoothing_info` in CLI and check the detected frame rate. It seems since 3.4.0 release that 22ms is at least sometimes auto detected, have yet to confirm if it is 100%.
+Если у вас нет ни одного из этих передатчиков, вероятно, дальше можно не читать. Срезы автоопределения (заданные нулём в CLI), скорее всего, будут работать. Чтобы перепроверить (с включёнными и подключёнными передатчиком и приёмником), введите `rc_smoothing_info` в CLI и проверьте обнаруженную частоту кадров. Похоже, начиная с релиза 3.4.0, 22 мс по крайней мере иногда автоопределяется; ещё предстоит подтвердить, всегда ли это так.
 
-Basically what happens is with DSMX (Spek2048), the receiver always outputs 11ms frames to the FC. So RC Smoothing Filter correctly detects 11ms frame interval and sets the Input and Derivative filters accordingly (41hz for both). But if the transmitter is sending frames at 22ms the cutoffs of 41hz are not low enough, and will cause large spikes in RC command, Dterm, and Motor outputs. The FC can't tell what frame interval the TX-RX link is using, only what the receiver is putting out.
+В сущности, с DSMX (Spek2048) приёмник всегда выдаёт кадры 11 мс в FC. Поэтому фильтр сглаживания RC правильно обнаруживает интервал кадров 11 мс и задаёт фильтры Input и Derivative соответствующим образом (41 Гц для обоих). Но если передатчик отправляет кадры с интервалом 22 мс, срезы 41 Гц недостаточно низкие и вызовут большие всплески в команде RC, Dterm и выходах моторов. FC не может определить, какой интервал кадров используется в линке TX-RX, — только то, что выдаёт приёмник.
 
-### DSM2 Protocol
+### Протокол DSM2 {#dsm2-protocol}
 
-For DSM2 (Spek1024), I don't have DSM2 hardware to verify. It could be a problem here too. The best way to know is look at a log, or post the log in Slack/Facebook/RCgroups for someone to look at.
+Для DSM2 (Spek1024) у меня нет оборудования DSM2 для проверки. Здесь тоже может быть проблема. Лучший способ узнать — посмотреть лог или выложить лог в Slack/Facebook/RCgroups, чтобы кто-нибудь посмотрел.
 
-### Charts from Spektrum showing what transmitters support DSMX 11ms and which do not:
+### Таблицы Spektrum, показывающие, какие передатчики поддерживают DSMX 11 мс, а какие нет: {#charts-from-spektrum-showing-what-transmitters-support-dsmx-11ms-and-which-do-not}
 
 https://www.dropbox.com/s/3nkaonks1uimvrb/Spektrum%20transmitter%20comparison%20charts.zip?dl=0

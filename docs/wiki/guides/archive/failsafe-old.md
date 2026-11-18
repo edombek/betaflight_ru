@@ -1,63 +1,63 @@
-# Failsafe Notes (Old)
+# Заметки о Failsafe (старые) {#failsafe-notes-old}
 
 :::warning
-**This document is deprecated, and is not being updated**
+**Этот документ устарел и не обновляется**
 
-It is kept for historical reasons only.
+Он сохранён только по историческим причинам.
 
-Do not rely on any information presented here.
+Не полагайтесь ни на какую информацию, представленную здесь.
 :::
 
-**Test failsafe without propellers.**
-Arm the Quadcopter and shut the radio off.
-Full range receiver and Satellite behave differently from brand to brand, read the operator's manual.
+**Тестируйте failsafe без пропеллеров.**
+Армируйте квадрокоптер и выключите радио.
+Приёмники полного диапазона и спутники ведут себя по-разному в зависимости от бренда, читайте руководство пользователя.
 
-What is a failsafe?
+Что такое failsafe?
 
-Failsafe is a safety feature, it can be triggered by a switch, the loss of radio link or an unexpected RCcommand pulse. The flight controller will behave as set in the failsafe tab of the configurator. (Betaflight's default = Drop). Once configured, specific Failsafe behavior can be changed before flight. See the Betaflight GPS Rescue Mode page.
-
----
-
-Why should I set my Failsafe?
-
-Failsafe places the flight controller in a "safer" state. Typically, a small quadcopter can fall without severe damage but with bigger quads, it might be better to land. The basic rule: it is better to drop from the sky unarmed than have a flyaway, randomly chasing people.
-
-You might want to set the RCcommand on failsafe for each channel. I usually set throttle to hold leaving pitch, roll and yaw to "auto". Auxiliary 1 switch to "unarmed", for me it is "set 1000" and AUX 2 "set 2000" ( I have a mini-Quad with a beeper which makes it easier to locate).
-
--Enable Expert Mode
-![Failsafe Tab](https://user-images.githubusercontent.com/25552059/44224354-2a14cb80-a158-11e8-884a-c9abeca80c3f.PNG)
-
-![Mode Tab](https://user-images.githubusercontent.com/25552059/44224487-8a0b7200-a158-11e8-9a97-ae17a388c297.PNG)
-
-I leave throttle to "hold" for 0.4 second in the configurator tab, I can live with that. After 0.4s, the FC will put the RCcommand to the rx failsafe set value. **This is why it is so important on binding process to have the correct stick position**. You might feel anxious about it and uses auto, in this case the RCcommand set will be the one stored on binding of the receiver with no delay.
+Failsafe — это функция безопасности, которую можно активировать переключателем, потерей радиолинка или неожиданным импульсом RCcommand. Полётный контроллер будет вести себя так, как задано на вкладке failsafe в configurator. (Значение по умолчанию в Betaflight = Drop). После настройки конкретное поведение Failsafe можно изменить перед полётом. См. страницу Betaflight GPS Rescue Mode.
 
 ---
 
-What can cause failsafes?
+Почему мне стоит настроить Failsafe?
 
-- RX Signal out of range
-- Broken, damaged or not the right length antenna on RX and or TX
-- shadowing, multipathing, antenna conductor touching carbon fiber or signal blocked by carbon fiber
-- Too close of the VTX
-- With satelite, 3.3v regulator problem on FC
-- Broken or loose wire
-- Cold solder joint
+Failsafe переводит полётный контроллер в «более безопасное» состояние. Обычно небольшой квадрокоптер может упасть без серьёзных повреждений, но с более крупными квадами, возможно, лучше приземлиться. Основное правило: лучше упасть с неба разармированным, чем допустить улёт, случайно летящий за людьми.
 
----
+Возможно, вы захотите задать RCcommand при failsafe для каждого канала. Я обычно задаю газ на «hold», оставляя тангаж, крен и рыскание на «auto». Переключатель Auxiliary 1 на «unarmed», для меня это «set 1000», а AUX 2 «set 2000» (у меня мини-квад с бипером, который облегчает его поиск).
 
-Stage 1 and Stage 2
+-Включите Expert Mode
+![Вкладка Failsafe](https://user-images.githubusercontent.com/25552059/44224354-2a14cb80-a158-11e8-884a-c9abeca80c3f.PNG)
 
----
+![Вкладка Mode](https://user-images.githubusercontent.com/25552059/44224487-8a0b7200-a158-11e8-9a97-ae17a388c297.PNG)
 
-Basic Setups and Knowledge + Different Failsafe behavior
+Я оставляю газ на «hold» на 0,4 секунды на вкладке configurator, с этим можно жить. Через 0,4 с FC установит RCcommand на значение, заданное в rx failsafe. **Именно поэтому так важно при биндинге иметь правильное положение стиков**. Вы можете беспокоиться об этом и использовать auto, в этом случае заданный RCcommand будет тем, который сохранён при биндинге приёмника, без задержки.
 
 ---
 
-Quick and dirty troubleshoot:
+Что может вызвать срабатывание failsafe?
+
+- Сигнал RX вне диапазона
+- Сломанная, повреждённая или неверной длины антенна на RX и/или TX
+- Затенение, многолучевое распространение, проводник антенны касается карбона или сигнал блокируется карбоном
+- Слишком близко VTX
+- Со спутником — проблема с регулятором 3,3 В на FC
+- Сломанный или ослабленный провод
+- Холодная пайка
 
 ---
 
-Notes:
+Стадия 1 и стадия 2
+
+---
+
+Базовые настройки и знания + разное поведение Failsafe
+
+---
+
+Быстрая и грязная диагностика:
+
+---
+
+Заметки:
 http://www.warms.com.au/news/2016/1/20/radio-failsafe
 
 https://oscarliang.com/setup-failsafe/

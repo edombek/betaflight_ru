@@ -1,53 +1,53 @@
-# Barometer Configuration
+# Настройка барометра {#barometer-configuration}
 
-With 3.2, barometer driver was converted to be fully configurable / reconfigurable.
+В версии 3.2 драйвер барометра был переведён на полностью настраиваемый/перенастраиваемый вариант.
 
-As a side effect, how related definitions in target.h are interpreted has been changed in large. Measures to keep backward compatibility has been taken, but there might be cases in which working setups with barometer fail to work with 3.2.
+Как побочный эффект, трактовка связанных определений в target.h во многом изменилась. Меры по сохранению обратной совместимости были приняты, но могут быть случаи, когда рабочие конфигурации с барометром перестают работать в 3.2.
 
-This page explains CLI variables/command to configure barometers at runtime to bring barometers back in the working state, as well as changes in default configuration determination for target maintainers.
+На этой странице объясняются переменные и команды CLI для настройки барометров во время работы, чтобы вернуть барометры в рабочее состояние, а также изменения в определении конфигурации по умолчанию для сопровождающих таргетов.
 
-### Barometer configuration with CLI
+### Настройка барометра через CLI {#barometer-configuration-with-cli}
 
-- Barometer related CLI variables
+- Переменные CLI, связанные с барометром
 
-| Variable           | Range                                                                                              | Description                                                                                                                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `baro_bustype`     | `NONE`, `I2C`, `SPI`                                                                               | Specifies a type of bus a selected barometer device is connected.                                                                                                                       |
-| `baro_i2c_device`  | `0` ~ Max I2C bus ordinate for MCU type (1 origin, same as `x` in `I2Cx` expression in `target.h`) | Specifies a bus ordinate of the I2C bus the device is connected when `baro_bustype` is `I2C`. `0` means "none".                                                                        |
-| `baro_i2c_address` | `0` ~ `119` (0x77)                                                                                 | Specifies an I2C address of the device in 7-bit representation. `0` is a special value to specify "_driver default address_". Values `1`~`7` are invalid and behavior is unpredictable. |
-| `baro_spi_device`  | `0` ~ Max SPI bus ordinate for MCU type (1 origin, same as `x` in `SPIx` expression in `target.h`) | Specifies a bus ordinate of the SPI bus the device is connected when `baro_bustype` is `SPI`. `0` means "none".                                                                         |
-| `baro_hardware`    | `NONE`, `AUTO`, `BMP280`, `MS5611`, `BMP085`                                                       | `NONE` = Barometer support disabled. `AUTO` = Firmware will determine device to use under pre-defined rule. `BMP280`, `MS5611` and `BMP085` = Explicitly specifies device to use.       |
+| Переменная         | Диапазон                                                                                                | Описание                                                                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baro_bustype`     | `NONE`, `I2C`, `SPI`                                                                                    | Указывает тип шины, к которой подключено выбранное устройство барометра.                                                                                                                          |
+| `baro_i2c_device`  | `0` ~ Максимальный номер шины I2C для типа MCU (нумерация с 1, как `x` в выражении `I2Cx` в `target.h`) | Указывает номер шины I2C, к которой подключено устройство, когда `baro_bustype` равен `I2C`. `0` означает «нет».                                                                                  |
+| `baro_i2c_address` | `0` ~ `119` (0x77)                                                                                      | Указывает I2C-адрес устройства в 7-битном представлении. `0` — специальное значение для «_адреса по умолчанию драйвера_». Значения `1`~`7` недопустимы, и поведение непредсказуемо.               |
+| `baro_spi_device`  | `0` ~ Максимальный номер шины SPI для типа MCU (нумерация с 1, как `x` в выражении `SPIx` в `target.h`) | Указывает номер шины SPI, к которой подключено устройство, когда `baro_bustype` равен `SPI`. `0` означает «нет».                                                                                  |
+| `baro_hardware`    | `NONE`, `AUTO`, `BMP280`, `MS5611`, `BMP085`                                                            | `NONE` = поддержка барометра отключена. `AUTO` = прошивка определит используемое устройство по заранее заданному правилу. `BMP280`, `MS5611` и `BMP085` = явно указывают используемое устройство. |
 
-- If the device is SPI connected, CS (Chip Select) pin can be specified with the `resource` CLI command
+- Если устройство подключено по SPI, контакт CS (Chip Select) можно указать командой CLI `resource`
 
-| Resource name | Description                                                                  |
-| ------------- | ---------------------------------------------------------------------------- |
-| `BARO_CS`     | Specifies CS (Chip Select) pin to enable the SPI connected barometer device. |
+| Имя ресурса | Описание                                                                          |
+| ----------- | --------------------------------------------------------------------------------- |
+| `BARO_CS`   | Указывает контакт CS (Chip Select) для включения барометра, подключённого по SPI. |
 
-- Note that not all combination of bus type and devices are built-in for a particular target.
+- Учтите, что не все комбинации типа шины и устройств встроены в конкретный таргет.
 
-- A combination of `baro_hardware = AUTO`, `baro_bustype = I2C` and `baro_i2c_address = 0` will cause all built-in I2C devices types to be scanned on the specified `baro_i2c_device`, in the order of `BMP280`, `MS5611` and `BMP085`.
+- Комбинация `baro_hardware = AUTO`, `baro_bustype = I2C` и `baro_i2c_address = 0` приведёт к сканированию всех встроенных типов устройств I2C на указанном `baro_i2c_device` в порядке `BMP280`, `MS5611` и `BMP085`.
 
-### Target definition changes
+### Изменения в определении таргета {#target-definition-changes}
 
-This section is intended for target maintainers and developers.
+Этот раздел предназначен для сопровождающих таргетов и разработчиков.
 
-#### `USE_BARO_xxx` and `USE_BARO_SPI_xxx` are now independent.
+#### `USE_BARO_xxx` и `USE_BARO_SPI_xxx` теперь независимы. {#use_baro_xxx-and-use_baro_spi_xxx-are-now-independent}
 
-Prior to 3.2, to configure a device `xxx` on SPI required both `USE_BARO_xxx` and `USE_BARO_SPI_xxx` defined (and this combination disabled I2C support for the device `xxx`). With 3.2, this dependency/relationship has been removed. `USE_BARO_xxx` configures an I2C variant of the `xxx` and `USE_BARO_SPI_xxx` configures an SPI variant of `xxx`. If both specified, both I2C and SPI variants are configured.
+До 3.2 для настройки устройства `xxx` на SPI требовалось определить и `USE_BARO_xxx`, и `USE_BARO_SPI_xxx` (и эта комбинация отключала поддержку I2C для устройства `xxx`). В 3.2 эта зависимость/связь удалена. `USE_BARO_xxx` настраивает вариант I2C для `xxx`, а `USE_BARO_SPI_xxx` настраивает вариант SPI для `xxx`. Если указаны оба, настраиваются оба варианта — I2C и SPI.
 
-Right now, as inherited from 3.1.7, targets that use SPI connected barometer defines both `USE_BARO_xxx` and `USE_BARO_SPI_xxx`, so they are configured for both I2C and SPI variants, in which case, a run time selection will be the SPI variant as explained next.
+Сейчас, как унаследовано из 3.1.7, таргеты, использующие барометр, подключённый по SPI, определяют и `USE_BARO_xxx`, и `USE_BARO_SPI_xxx`, поэтому они настроены на оба варианта — I2C и SPI; в этом случае выбор во время работы будет вариантом SPI, как объясняется далее.
 
-#### Default device determination (compile time)
+#### Определение устройства по умолчанию (во время компиляции) {#default-device-determination-compile-time}
 
-When a single barometer device is configured in the target definition, then the device will be the default device.
+Когда в определении таргета настроено одно устройство барометра, это устройство будет устройством по умолчанию.
 
-When multiple barometer devices are configured in the target definition, then the following rule are applied sequentially to determine the default device.
+Когда в определении таргета настроено несколько устройств барометра, для определения устройства по умолчанию последовательно применяются следующие правила.
 
-1. In an order of pre-defined precedence: BMP280, MS5611 then BMP085; the order was decided based on popularity.
-2. When both I2C and SPI variants are configured, then SPI is selected; it is assumed that the SPI variant is more likely to be onboard.
-3. Note that when `baro_bustype = I2C` and `baro_i2c_address = 0` and `baro_hardware = AUTO`, then I2C devices on specified I2C bus will be scanned in the order of precedence described in 1 (this is a run time behavior).
+1. В порядке заранее заданного приоритета: BMP280, MS5611, затем BMP085; порядок был выбран на основе популярности.
+2. Когда настроены оба варианта — I2C и SPI, выбирается SPI; предполагается, что вариант SPI более вероятно находится на плате.
+3. Учтите, что когда `baro_bustype = I2C`, `baro_i2c_address = 0` и `baro_hardware = AUTO`, устройства I2C на указанной шине I2C будут сканироваться в порядке приоритета, описанном в пункте 1 (это поведение во время работы).
 
-#### Overriding default configuration
+#### Переопределение конфигурации по умолчанию {#overriding-default-configuration}
 
-If above rule does not bring intended default configuration, macro names `DEFAULT_BARO_bbb_xxx` can be used to override the rule. See beginning of the `sensors/barometer.c` for specific macro names.
+Если приведённое выше правило не даёт нужную конфигурацию по умолчанию, для переопределения правила можно использовать имена макросов `DEFAULT_BARO_bbb_xxx`. Конкретные имена макросов см. в начале `sensors/barometer.c`.

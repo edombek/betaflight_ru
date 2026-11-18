@@ -1,186 +1,186 @@
-# GPS Rescue Before V4.1
+# GPS Rescue до версии 4.1 {#gps-rescue-before-v41}
 
-**WHAT THIS IS:**
+**ЧТО ЭТО ТАКОЕ:**
 
-GPS Rescue Mode is intended to bring your quad back autonomously in case of an emergency such as loss of video or radio link. **The only purpose is to bring the quad back into range so you can retake control as soon as possible.** It is not meant to be a reliable Return to Home mode. Keep this in mind, and (other than for initial testing) only activate it to avoid losing your quad. In order to increase the probability of GPS Rescue's successful operation, please read this document and configure your system as best as possible for your particular environment and flying style.
+Режим GPS Rescue предназначен для автономного возврата вашего квада в случае чрезвычайной ситуации, например потери видео или радиолинка. **Единственная цель — вернуть квад в зону действия, чтобы вы могли как можно скорее снова взять управление на себя.** Он не предназначен для того, чтобы быть надёжным режимом Return to Home. Держите это в виду и (помимо начального тестирования) активируйте его только для того, чтобы не потерять квад. Чтобы повысить вероятность успешной работы GPS Rescue, пожалуйста, прочитайте этот документ и настройте свою систему как можно лучше для вашей конкретной среды и стиля полёта.
 
-**WHAT THIS IS NOT:**
+**ЧЕМ ЭТО НЕ ЯВЛЯЕТСЯ:**
 
-GPS Rescue is not a full "Return To Home" (RTH) function. It is not meant to be a tool to autonomously fly your quad home and you should not try and use it this way. It has no ability to auto-land and will intentionally "soft-crash" when it approaches the home point. Its entire purpose is to return the quad closer to home **so the pilot can resume control** in the event of signal loss. The pilot should resume control as soon as possible and not rely on GPS Rescue to fly home.
+GPS Rescue — это не полноценная функция «Return To Home» (RTH). Он не предназначен быть инструментом для автономного полёта квада домой, и вам не следует пытаться использовать его так. У него нет возможности автоматической посадки, и он намеренно «мягко разобьётся», приблизившись к точке дома. Его единственная цель — вернуть квад ближе к дому, **чтобы пилот мог возобновить управление** в случае потери сигнала. Пилот должен как можно скорее возобновить управление и не полагаться на GPS Rescue для полёта домой.
 
-**REQUIREMENTS**
+**ТРЕБОВАНИЯ**
 
-- GPS is required. The recommended models are Ublox m8n variants. This has been tested with 18x18mm m8n units, the Beitian BN 880 and other similar models.
-- **Accelerometer must be enabled and properly calibrated**, Rescue Mode needs it to keep the quad leveled. Set up `ANGLE` mode, test fly, and confirm the hover is level and stable. GPS Rescue uses angle mode. If this is not working properly GPS Rescue will be unable to recover, and your quad may fly in the wrong direction.
-- Barometer is optional but recommended. We have tested with both on-board and external (i2c) units.
-- **This mode does not require a compass but will use one if available.**
-- **3D mode is not supported.** If you have the 3D feature enabled GPS Rescue will be disabled.
+- Требуется GPS. Рекомендуемые модели — варианты Ublox m8n. Это было протестировано с модулями m8n 18x18 мм, Beitian BN 880 и другими похожими моделями.
+- **Акселерометр должен быть включён и правильно откалиброван**, он нужен режиму Rescue для удержания квада в горизонте. Настройте режим `ANGLE`, выполните тестовый полёт и убедитесь, что висение ровное и стабильное. GPS Rescue использует режим angle. Если это не работает должным образом, GPS Rescue не сможет вернуть квад, и ваш квад может полететь в неправильном направлении.
+- Барометр опционален, но рекомендуется. Мы тестировали как с бортовыми, так и с внешними (i2c) модулями.
+- **Этому режиму не нужен компас, но он будет его использовать, если он доступен.**
+- **Режим 3D не поддерживается.** Если у вас включена функция 3D, GPS Rescue будет отключён.
 
-**DISCLAIMER**:
+**ОТКАЗ ОТ ОТВЕТСТВЕННОСТИ**:
 
-- This is an experimental feature.
-- Use with extreme caution.
-- This documentation WILL change so check this page often.
-- Unless stated otherwise, this documentation refers to the last stable release (currently BF4.0)
-- If you plan on using this as a failsafe method you should ABSOLUTELY enable sanity checks!
+- Это экспериментальная функция.
+- Используйте с чрезвычайной осторожностью.
+- Эта документация БУДЕТ меняться, поэтому часто проверяйте эту страницу.
+- Если не указано иное, эта документация относится к последнему стабильному релизу (сейчас BF4.0)
+- Если вы планируете использовать это как метод failsafe, вы ОБЯЗАТЕЛЬНО должны включить проверки достоверности (sanity checks)!
 
-## Setting up GPS Rescue
+## Настройка GPS Rescue {#setting-up-gps-rescue}
 
-In order to set up GPS Rescue on your quad, it is highly recommended that you follow the complete setup procedure from scratch. This procedure is meant for practicing in a controlled environment and fully understanding the behavior and limitations of GPS Rescue. Using GPS Rescue out of the box (copying someone else's configuration) will diminish the chances of success.
+Чтобы настроить GPS Rescue на вашем кваде, настоятельно рекомендуется пройти полную процедуру настройки с нуля. Эта процедура предназначена для отработки в контролируемой среде и полного понимания поведения и ограничений GPS Rescue. Использование GPS Rescue «из коробки» (копирование чьей-то конфигурации) уменьшит шансы на успех.
 
-### Go to the Betaflight Modes tab and add a switch for GPS Rescue Mode. Verify that the mode actually gets activated (of course no props).
+### Перейдите на вкладку Betaflight Modes и добавьте переключатель для режима GPS Rescue. Убедитесь, что режим действительно активируется (конечно, без пропеллеров). {#go-to-the-betaflight-modes-tab-and-add-a-switch-for-gps-rescue-mode-verify-that-the-mode-actually-gets-activated-of-course-no-props}
 
-Then configure the following parameters in the cli:
+Затем настройте следующие параметры в CLI:
 
 `set gps_rescue_initial_alt=[number] (default is 50)`
 
-This is the most important parameter. When Rescue Mode is activated, your quad will point home and try to climb to a safe altitude relative to your takeoff point. This altitude will either be this parameter, or the maximum altitude recorded during flight +15m, whichever is highest. I personally like to make it 70 or 80 meters.
+Это самый важный параметр. При активации режима Rescue ваш квад направится к дому и попытается набрать безопасную высоту относительно вашей точки взлёта. Эта высота будет либо этим параметром, либо максимальной высотой, записанной во время полёта, +15 м — в зависимости от того, что больше. Лично мне нравится задавать 70 или 80 метров.
 
 `set gps_rescue_ground_speed=[number] (default is 2000)`
 
-This is the speed at which your quad will try to come back, in centimeters per second. I like 1500 (about 35 mph), but this setting depends on how and where you fly.
+Это скорость, с которой ваш квад будет пытаться возвращаться, в сантиметрах в секунду. Мне нравится 1500 (около 35 миль/ч), но эта настройка зависит от того, как и где вы летаете.
 
 `set gps_rescue_angle=[number] (default is 32)`
 
-This is the maximum allowed tilt angle for your quad when coming home. This setting may prevent it to reaching full speed, so you may have to experiment with it if you change the defaults. Note that the higher the angle, the harder it will be for the altitude controller to keep a stable altitude. When there is a chance of returning into head winds I like to set this parameter to 45 degrees.
+Это максимально допустимый угол наклона вашего квада при возврате домой. Эта настройка может помешать ему достичь полной скорости, поэтому, если вы меняете значения по умолчанию, возможно, придётся с ней поэкспериментировать. Учтите, что чем больше угол, тем сложнее контроллеру высоты удерживать стабильную высоту. Когда есть вероятность возврата против ветра, мне нравится задавать этот параметр равным 45 градусам.
 
 `set gps_rescue_descent_dist =[number] (default is 200)`
 
-This is the distance, in meters, at which your quad will start descending towards home.
+Это расстояние в метрах, на котором ваш квад начнёт снижаться к дому.
 
-`set gps_rescue_ascend_rate = [number] (default is 500)` (added in betaflight 4.1)
+`set gps_rescue_ascend_rate = [number] (default is 500)` (добавлено в betaflight 4.1)
 
-This is the vertical speed at which your quad will climb, expressed in centimeters for second
+Это вертикальная скорость, с которой ваш квад будет набирать высоту, выраженная в сантиметрах в секунду
 
-`set gps_rescue_descend_rate = [number] (default is 150)` (added in betaflight 4.1)
+`set gps_rescue_descend_rate = [number] (default is 150)` (добавлено в betaflight 4.1)
 
-This is the vertical speed at which your quad will descend, expressed in centimeters for second
+Это вертикальная скорость, с которой ваш квад будет снижаться, выраженная в сантиметрах в секунду
 
-`gps_rescue_throttle_min` and `gps_rescue_throttle_max` in betaflight 4.1 only limit the excursion of the new pid controller(https://github.com/betaflight/betaflight/pull/8015)
+`gps_rescue_throttle_min` и `gps_rescue_throttle_max` в betaflight 4.1 только ограничивают отклонение нового PID-контроллера (https://github.com/betaflight/betaflight/pull/8015)
 
-`gps_rescue_alt_mode = [MAX_ALT, FIXED_ALT, CURRENT_ALT]` (added in betaflight 4.1)
+`gps_rescue_alt_mode = [MAX_ALT, FIXED_ALT, CURRENT_ALT]` (добавлено в betaflight 4.1)
 
-now we can set the altitude of gps rescue
+теперь мы можем задать высоту gps rescue
 
-**MAX_ALT** is the old setting, the altitude will be `gps_rescue_initial_alt`, or the maximum altitude recorded during flight +15m
+**MAX_ALT** — старая настройка, высота будет `gps_rescue_initial_alt` или максимальная высота, записанная во время полёта, +15 м
 
-**FIXED_ALT**, the quad will always try to return to the height set (`gps_rescue_initial_alt`)
+**FIXED_ALT** — квад всегда будет пытаться вернуться на заданную высоту (`gps_rescue_initial_alt`)
 
-**CURRENT_ALT**, the quad will return maintaining the altitude read during the rescue activation (not suggested)
+**CURRENT_ALT** — квад будет возвращаться, сохраняя высоту, считанную при активации rescue (не рекомендуется)
 
-### At this point you are ready to test Rescue Mode.
+### На этом этапе вы готовы тестировать режим Rescue. {#at-this-point-you-are-ready-to-test-rescue-mode}
 
-Wait for your gps to get a good fix.
-By default your quad will not arm if you have less than `gps_rescue_min_sats` (default is 8) satellites.
+Дождитесь, пока ваш GPS получит хороший фикс.
+По умолчанию ваш квад не армируется, если у вас меньше `gps_rescue_min_sats` (по умолчанию 8) спутников.
 
-## We suggest the following procedure:
+## Мы предлагаем следующую процедуру: {#we-suggest-the-following-procedure}
 
-Fly in a straight line for at least 100 meters past your descent distance. For example, if your descent distance setting is 150 meters, fly to 250 meters. As you keep flying in a straight line, the home arrow should adjust to point towards home.
+Летите по прямой не менее 100 метров дальше вашей дистанции снижения. Например, если ваша настройка дистанции снижения 150 метров, улетите на 250 метров. Продолжая лететь по прямой, стрелка «домой» должна скорректироваться и указывать в сторону дома.
 
-### VERY IMPORTANT: if your arrow does not point towards home, **DO NOT** activate GPS Rescue. Your quad will try to fly in the direction of the arrow if you do.
+### ОЧЕНЬ ВАЖНО: если ваша стрелка не указывает в сторону дома, **НЕ** активируйте GPS Rescue. Иначе ваш квад попытается лететь в направлении стрелки. {#very-important-if-your-arrow-does-not-point-towards-home-do-not-activate-gps-rescue-your-quad-will-try-to-fly-in-the-direction-of-the-arrow-if-you-do}
 
-Activate GPS Rescue.
+Активируйте GPS Rescue.
 
-### IMPORTANT: be ready to deactivate the mode and take back control if your quad does not point towards you and starts making its way home.
+### ВАЖНО: будьте готовы деактивировать режим и вернуть управление, если ваш квад не направится к вам и не начнёт возвращаться домой. {#important-be-ready-to-deactivate-the-mode-and-take-back-control-if-your-quad-does-not-point-towards-you-and-starts-making-its-way-home}
 
-If everything goes well, your quad will come back towards you and start descending. Do not let it get too close to the ground or to yourself because the landing functionality is not included in current builds. Your quad may just crash near you or overshoot you.
+Если всё идёт хорошо, ваш квад вернётся к вам и начнёт снижаться. Не позволяйте ему слишком приблизиться к земле или к вам, потому что функциональность посадки не включена в текущие сборки. Ваш квад может просто разбиться рядом с вами или проскочить мимо вас.
 
-You may have noticed that the quad had a hard time keeping a stable altitude. Sometimes this happens when the GPS altitude reading is unstable, so the controller is aiming for a moving target. If you had a very stable altitude reading and the quad still could not stabilize within ten meters of your desired target altitude, you may have to adjust the altitude throttle PID gains. These are the parameters:
+Вы могли заметить, что кваду было трудно удерживать стабильную высоту. Иногда это происходит, когда показания высоты GPS нестабильны, и контроллер нацеливается на движущуюся цель. Если у вас были очень стабильные показания высоты, а квад всё равно не мог стабилизироваться в пределах десяти метров от желаемой целевой высоты, возможно, вам придётся отрегулировать усиления PID газа по высоте. Вот эти параметры:
 
 `gps_rescue_throttle_P`
 `gps_rescue_throttle_I `
 `gps_rescue_throttle_D`
 
-We do not expect that most people will have to fine tune the navigation speed gains, but just in case the PID gains are:
+Мы не ожидаем, что большинству людей придётся тонко настраивать усиления скорости навигации, но на всякий случай: усиления PID —
 
 `gps_rescue_velocity_P = 80`
 `gps_rescue_velocity_I = 10`
 `gps_rescue_velocity_D = 20`
 
-After your quad reliably returns home once, you may want to test it at progressively larger distances and directions. When you have a reasonable level of trust in the feature, you may want to set your failsafe to GPS_RESCUE:
+После того как ваш квад надёжно вернётся домой хотя бы один раз, вы можете захотеть протестировать его на постепенно увеличивающихся расстояниях и в разных направлениях. Когда у вас будет разумный уровень доверия к функции, вы можете захотеть задать свой failsafe на GPS_RESCUE:
 
 `set failsafe_procedure = GPS-RESCUE`
 
-With this setting, GPS Rescue will activate in the event of a failsafe.
+С этой настройкой GPS Rescue будет активироваться в случае срабатывания failsafe.
 
-v4.0.x notes - However, it will return control to the user as soon as the radio link comes back. During this time the user should either activate Rescue Mode manually on the radio, just so that there cannot be an unexpected transition to manual control, or be ready to take over control at any moment. Our recommended approach is the first one, which requires having Rescue Mode on a switch if you want to use it for failsafe as well.
+Заметки для v4.0.x — однако он вернёт управление пользователю, как только восстановится радиолинк. В течение этого времени пользователю следует либо вручную активировать режим Rescue на аппаратуре, чтобы не могло произойти неожиданного перехода к ручному управлению, либо быть готовым взять управление в любой момент. Наш рекомендуемый подход — первый, который требует наличия режима Rescue на переключателе, если вы хотите использовать его и для failsafe.
 
-v4.1 and beyond - After the RC link is restored, Betaflight now requires that any combination of roll/pitch/yaw inputs be moved beyond the `failsafe_stick_threshold` percentage value before failsafe will be exited and control returned to the pilot. The default for this setting is 30 which means you need to move roll, pitch, or yaw at least 30% off center before it will cancel Failsafe and return control. You may choose to reduce that setting value if you need a less abrupt transition from failsafe to full control.
+v4.1 и новее — после восстановления радиолинка Betaflight теперь требует, чтобы любая комбинация вводов крена/тангажа/рыскания была отклонена за предельное процентное значение `failsafe_stick_threshold`, прежде чем failsafe будет отменён и управление вернётся пилоту. Значение по умолчанию для этой настройки — 30, что означает, что вам нужно отклонить крен, тангаж или рыскание как минимум на 30 % от центра, прежде чем это отменит Failsafe и вернёт управление. Вы можете уменьшить это значение, если вам нужен менее резкий переход от failsafe к полному управлению.
 
-Additionally the failsafe procedure can be activated in the Failsafe tab of the configurator, or by using the OSD menus (`FEATURES > FAILSAFE`). The OSD menus setting is also convenient to disable GPS Rescue on failsafe in the field if you are flying in restricted or limited airspace (like indoors or among trees). Be sure to re-enable when appropriate.
+Кроме того, процедуру failsafe можно активировать на вкладке Failsafe в configurator или через меню OSD (`FEATURES > FAILSAFE`). Настройка в меню OSD также удобна для отключения GPS Rescue при failsafe на поле, если вы летаете в ограниченном воздушном пространстве (например, в помещении или среди деревьев). Обязательно включите его снова, когда это уместно.
 
-## DEALING WITH FAILURES / SANITY CHECKS (VERY IMPORTANT):
+## РАБОТА С ОТКАЗАМИ / ПРОВЕРКИ ДОСТОВЕРНОСТИ (ОЧЕНЬ ВАЖНО): {#dealing-with-failures--sanity-checks-very-important}
 
-If you're using rescue mode in a supervised fashion (as a switch only with video), or in a place with no danger to surroundings (over water, etc), sanity checks are entirely optional. If you plan on setting this as a failsafe (and most of the time even if you do not) you should highly consider enabling these.
+Если вы используете режим rescue под наблюдением (только переключателем с видео) или в месте, где нет опасности для окружения (над водой и т. п.), проверки достоверности полностью опциональны. Если вы планируете настроить это как failsafe (а в большинстве случаев даже если нет), вам следует серьёзно рассмотреть их включение.
 
 `set gps_rescue_sanity_checks = RESCUE_SANITY_ON`
 
-You can also set this to `RESCUE_SANITY_FS_ONLY` if you want it to only matter in a failsafe (unsupervised) condition.
+Вы также можете задать это как `RESCUE_SANITY_FS_ONLY`, если хотите, чтобы это имело значение только в условиях failsafe (без присмотра).
 
-Sanity checks will ensure that:
+Проверки достоверности гарантируют, что:
 
-- GPS receiver is still connected to the FC
-- GPS receiver is sending a valid GPS Fix
-- Quad has not experienced a big shake (probably due to a crash)
-- Number of Sats is equal or above gps_min_sats
-- Quad gets closer to the home point after reaching initial altitude
+- GPS-приёмник всё ещё подключён к FC
+- GPS-приёмник отправляет допустимый фикс GPS
+- Квад не испытал сильной тряски (вероятно, из-за аварии)
+- Количество спутников равно или выше gps_min_sats
+- Квад приближается к точке дома после достижения начальной высоты
 
-If any of the conditions is not met, the Rescue operation will be aborted, meaning the quad will be dropped. However, the last two conditions have a few seconds of tolerance before getting triggered. Also, if the quad is not getting closer and a magnetometer is being used, Rescue will attempt to use GPS orientation as a second chance, but if a flyaway is still detected, the operation will be definitely aborted.
+Если какое-либо из условий не выполнено, операция Rescue будет прервана, то есть квад будет сброшен. Однако у последних двух условий есть несколько секунд допуска до срабатывания. Кроме того, если квад не приближается, а используется магнитометр, Rescue попытается использовать ориентацию GPS как второй шанс, но если улёт всё равно обнаружен, операция будет окончательно прервана.
 
-## Arm without a GPS Fix
+## Армирование без фикса GPS {#arm-without-a-gps-fix}
 
-By default, Betaflight will not let arm without a GPS Fix if you have GPS Rescue configured in a switch or as a failsafe procedure. Sometimes you might want to fly without a GPS Fix (maybe you're in a zone with poor coverage, or want to do a quick reconnaissance flight meanwhile sats are acquired) at the expense of GPS Rescue being deactivated. You can achieve this by setting:
+По умолчанию Betaflight не позволит армироваться без фикса GPS, если у вас GPS Rescue настроен на переключателе или как процедура failsafe. Иногда вы можете захотеть летать без фикса GPS (возможно, вы в зоне с плохим покрытием или хотите сделать быстрый разведочный полёт, пока спутники захватываются) ценой отключения GPS Rescue. Этого можно добиться, задав:
 
 `set gps_rescue_allow_arming_without_fix = ON`
 
-With this value, you can take off without a GPS Fix, but **the GPS Rescue will not be available during the flight**. A warning (RESCUE OFF) will appear in the OSD to make you aware of that.
-If a proper number of satellites are acquired while flying, to enable GPS Rescue you must land, disarm and arm again.
+С этим значением вы можете взлетать без фикса GPS, но **GPS Rescue не будет доступен во время полёта**. В OSD появится предупреждение (RESCUE OFF), чтобы вы знали об этом.
+Если во время полёта будет захвачено надлежащее количество спутников, чтобы включить GPS Rescue, вам нужно приземлиться, разармироваться и снова армироваться.
 
-## Rescue not available
+## Rescue недоступен {#rescue-not-available}
 
-If GPS Rescue is mapped to a switch and/or set as a failsafe procedure, a minimum set of conditions will be continuously checked (GPS receiver connected, valid GPS fix, min sats). In the event of any condition not being met, a warning (RESCUE N/A) will be shown on the OSD. This is only a warning, if Rescue is activated while the warning is on screen, a grace period will still be taken into account for the sanity checks. This warning is shown regardless of the sanity checks being enabled.
+Если GPS Rescue назначен на переключатель и/или задан как процедура failsafe, будет постоянно проверяться минимальный набор условий (GPS-приёмник подключён, допустимый фикс GPS, минимальное число спутников). В случае невыполнения любого условия в OSD будет показано предупреждение (RESCUE N/A). Это только предупреждение: если Rescue активируется, пока предупреждение на экране, для проверок достоверности всё равно будет учитываться льготный период. Это предупреждение показывается независимо от того, включены ли проверки достоверности.
 
-## Common pitfalls
+## Частые подводные камни {#common-pitfalls}
 
-- Ensure that you are flying further than the minimum distance to home (100m by default) before testing GPS Rescue. The minimum distance can be set in the CLI using `set gps_rescue_min_dth = <meters>`. At distances less than this, GPS rescue will cause the quad to drop.
-- In some particular setups, the accelerometer can drift over time and this can avoid GPS Rescue to work properly. This can be checked by flying for a long time and then activating angle mode, if the quad does not get to a nearly perfect stable orientation please do not use GPS Rescue on this quad.
-- some GPS units need configuration with U-Center to work. Use [this video](https://www.youtube.com/watch?v=8FIi_xuH4Vo) by Painless360 for setup.
-- GPS Rescue is still actively maintained/developed, so if you're not using the last stable Betaflight release, chances are you could hit a known issue. Please be sure to use the last stable release (currently 4.0).
-- GPS Rescue is not and will never be completely reliable, so it should never be used as the only recovery measure. Showing lat/lon GPS Coordinates on the OSD (and recording the flight with a DVR), logging the telemetry (including GPS coordinates) in the Radio TX or using an autonomous beeper are some measures that should be in place even before testing GPS Rescue.
+- Убедитесь, что вы улетели дальше минимального расстояния до дома (по умолчанию 100 м), прежде чем тестировать GPS Rescue. Минимальное расстояние можно задать в CLI с помощью `set gps_rescue_min_dth = <meters>`. На расстояниях меньше этого GPS rescue заставит квад упасть.
+- В некоторых конкретных конфигурациях акселерометр может со временем дрейфовать, и это может помешать GPS Rescue работать должным образом. Это можно проверить, полетав долго, а затем активировав режим angle: если квад не приходит к почти идеальной стабильной ориентации, пожалуйста, не используйте GPS Rescue на этом кваде.
+- некоторым GPS-модулям нужна настройка в U-Center, чтобы работать. Используйте [это видео](https://www.youtube.com/watch?v=8FIi_xuH4Vo) от Painless360 для настройки.
+- GPS Rescue всё ещё активно поддерживается/разрабатывается, поэтому, если вы не используете последний стабильный релиз Betaflight, есть вероятность, что вы можете столкнуться с известной проблемой. Пожалуйста, обязательно используйте последний стабильный релиз (сейчас 4.0).
+- GPS Rescue не является и никогда не будет полностью надёжным, поэтому его никогда не следует использовать как единственную меру восстановления. Показ GPS-координат (широта/долгота) в OSD (и запись полёта на DVR), логирование телеметрии (включая GPS-координаты) в передатчике радио или использование автономного бипера — это некоторые меры, которые должны быть приняты даже до тестирования GPS Rescue.
 
-### Common pitfalls for old versions
+### Частые подводные камни для старых версий {#common-pitfalls-for-old-versions}
 
-- For Betaflight versions prior to 4.0, it's highly encouraged to enable Air Mode, and optionally to fine tune failsafe Stage1 settings, as a workaround for the crash detection issue immediately after activating Rescue Mode. Basically, ensure your settings will avoid the quad to be free-falling when entering into Stage2.
-- When changing failsafe parameters with Betaflight Configurator 10.4 or lower, the failsafe procedure will be silently reset. Ensure that you set the failsafe procedure manually on CLI after saving modifications on the failsafe tab.
-- Every time the quad is armed, the home point is updated. Prior to BF 4.0, home point was updated on disarm but could be missed if switching rapidly. Best practice for launching in all versions is to arm, wait a few seconds until home point shows up in osd with 0 distance, and then start flying. Otherwise, disarm, wait a few seconds and repeat. Since Betaflight 4.0 you can use this cli command `set gps_set_home_point_once = ON` in this way only the first arm after the battery is connected will be used as home point.
-- If you're using Crossfire, make sure to configure the Failsafe parameter as "Cut" on your "CROSSFIRE RX" menu.
+- Для версий Betaflight до 4.0 настоятельно рекомендуется включить Air Mode и, опционально, тонко настроить настройки failsafe Стадии 1 как обходной путь для проблемы обнаружения аварии сразу после активации режима Rescue. По сути, убедитесь, что ваши настройки не позволят кваду свободно падать при входе в Стадию 2.
+- При изменении параметров failsafe в Betaflight Configurator 10.4 или ниже процедура failsafe будет молча сброшена. Обязательно задайте процедуру failsafe вручную в CLI после сохранения изменений на вкладке failsafe.
+- Каждый раз, когда квад армируется, точка дома обновляется. До BF 4.0 точка дома обновлялась при разармировании, но могла быть упущена при быстром переключении. Лучшая практика для взлёта во всех версиях — армироваться, подождать несколько секунд, пока точка дома не появится в OSD с расстоянием 0, и затем начинать полёт. Иначе разармируйтесь, подождите несколько секунд и повторите. Начиная с Betaflight 4.0 вы можете использовать эту команду CLI `set gps_set_home_point_once = ON`: так только первое армирование после подключения батареи будет использоваться как точка дома.
+- Если вы используете Crossfire, обязательно настройте параметр Failsafe как «Cut» в меню «CROSSFIRE RX».
 
-## Version History
+## История версий {#version-history}
 
 **Betaflight 4.1**
 
-- When GPS Rescue is engaged after a Failsafe, use sticks to recover control (https://github.com/betaflight/betaflight/pull/7936)
+- Когда GPS Rescue включается после Failsafe, используйте стики, чтобы вернуть управление (https://github.com/betaflight/betaflight/pull/7936)
 
 **Betaflight 4.0**
 
-- Prevent crash detection immediately after entering GPS Rescue mode (https://github.com/betaflight/betaflight/pull/7034)
-- Allow minimum distance to home to be configurable (https://github.com/betaflight/betaflight/pull/6404)
-- Fixed a problem with Sanity Check misreporting STALLED/FLYAWAY during the initial phase (https://github.com/betaflight/betaflight/pull/7254)
-- Added warning indication for GPS Rescue unreliable (https://github.com/betaflight/betaflight/pull/7256)
-- Added explicit parameter for arming without fix or low sats: gps_rescue_allow_arming_without_fix (https://github.com/betaflight/betaflight/pull/7320)
+- Предотвращено обнаружение аварии сразу после входа в режим GPS Rescue (https://github.com/betaflight/betaflight/pull/7034)
+- Минимальное расстояние до дома стало настраиваемым (https://github.com/betaflight/betaflight/pull/6404)
+- Исправлена проблема с ошибочным сообщением Sanity Check о STALLED/FLYAWAY в начальной фазе (https://github.com/betaflight/betaflight/pull/7254)
+- Добавлена индикация предупреждения о ненадёжности GPS Rescue (https://github.com/betaflight/betaflight/pull/7256)
+- Добавлен явный параметр для армирования без фикса или при малом числе спутников: gps_rescue_allow_arming_without_fix (https://github.com/betaflight/betaflight/pull/7320)
 
 **Betaflight 3.5.5**
 
-- Fixed a problem with Sanity Check misreporting STALLED during the initial phase (https://github.com/betaflight/betaflight/pull/7254)
+- Исправлена проблема с ошибочным сообщением Sanity Check о STALLED в начальной фазе (https://github.com/betaflight/betaflight/pull/7254)
 
 **Betaflight 3.5.3**
 
-- Fixed problem with MOTOR_STOP and auto-disarm activating when GPS Rescue is active (https://github.com/betaflight/betaflight/pull/6979);
+- Исправлена проблема с MOTOR_STOP и авто-разармированием, срабатывающими при активном GPS Rescue (https://github.com/betaflight/betaflight/pull/6979);
 
 **Betaflight 3.5**
 
-- GPS Rescue activated on failsafe will check the quad to be at least 100m away from home, regardless of the Sanity check setting. If it's closer, it will drop. Non-failsafe activated GPS Rescue works as in 3.4.
+- GPS Rescue, активированный при failsafe, будет проверять, что квад находится как минимум в 100 м от дома, независимо от настройки Sanity check. Если он ближе, он упадёт. GPS Rescue, активированный не при failsafe, работает как в 3.4.
 
 **Betaflight 3.4**
 
-- The Sanity check includes a test for the quad to be farther away than 100m from target home for the Rescue mode to be activated. When Sanity check is enabled, if GPS Rescue is activated (either manually or by failsafe) when the quad is closer than 100m from home, it will drop.
+- Sanity check включает проверку того, что квад находится дальше 100 м от целевой точки дома, чтобы режим Rescue мог быть активирован. Когда Sanity check включён, если GPS Rescue активируется (вручную или по failsafe), когда квад ближе 100 м от дома, он упадёт.

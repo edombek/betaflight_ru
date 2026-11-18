@@ -1,79 +1,79 @@
-# Spektrum Satellite Bind 3.2
+# Биндинг спутника Spektrum в 3.2 {#spektrum-satellite-bind-32}
 
-### General Description
+### Общее описание {#general-description}
 
-Prior to 3.2, Spektrum satellite bind pin was fixed to a pre-defined pin, usually a RX pin of fixed UART port.
+До 3.2 контакт биндинга спутника Spektrum был жёстко привязан к предопределённому контакту, обычно к контакту RX фиксированного UART-порта.
 
-With 3.2 and later, you have a freedom of moving the Spektrum satellite receiver around with bind facility following your choice of UART.
+В 3.2 и более поздних версиях у вас есть свобода перемещать приёмник-спутник Spektrum с функцией биндинга в соответствии с вашим выбором UART.
 
-- The bind pin automatically defaults to RX pin of the UART port the satellite receiver is configured; if you configure UARTx for serial RX and set serial RX protocol to one of SPEKTRUM kind, then UARTx_RX will be used for binding.
+- Контакт биндинга автоматически по умолчанию принимает значение контакта RX UART-порта, на котором настроен приёмник-спутник; если вы настраиваете UARTx для serial RX и задаёте протокол serial RX одним из видов SPEKTRUM, то для биндинга будет использоваться UARTx_RX.
 
-- If SRXL is selected as a serial RX protocol, then UARTx_TX will be used for binding.
+- Если в качестве протокола serial RX выбран SRXL, то для биндинга будет использоваться UARTx_TX.
 
-- With 3.3 and later, the automatic bind pin selection also works for DSM receivers connected in half-duplex mode (see note below).
+- Начиная с 3.3 автоматический выбор контакта биндинга также работает для приёмников DSM, подключённых в полудуплексном режиме (см. примечание ниже).
 
-**Note**
+**Примечание**
 
-- Binding will only work if there are a direct connection between the FC processor and the satellite, allowing for bi-directional data. On REVO, and all other F4 based FCs there are inverters on some UARTs that will block the binding signal. UART3 is usually OK on most F4s, UART1 and 6 might be more troublesome.
+- Биндинг будет работать, только если между процессором FC и спутником есть прямое соединение, допускающее двунаправленную передачу данных. На REVO и всех других FC на базе F4 на некоторых UART есть инверторы, которые блокируют сигнал биндинга. UART3 обычно работает на большинстве F4, UART1 и 6 могут быть более проблемными.
 
-- F4 boards with TX pin of an UART exposed directly to pads/THs can use the TX pin and CLI `serialrx_halfduplex` set to `ON`.
+- Платы F4, у которых контакт TX какого-либо UART выведен напрямую на пады/TH, могут использовать контакт TX и CLI `serialrx_halfduplex`, установленный в `ON`.
 
-### Overriding Bind Pin Default
+### Переопределение контакта биндинга по умолчанию {#overriding-bind-pin-default}
 
-The automatic bind pin selection can be overridden by specifying a pin to use by `RX_BIND` resource and `resource` cli command.
+Автоматический выбор контакта биндинга можно переопределить, указав контакт для использования с помощью ресурса `RX_BIND` и команды CLI `resource`.
 
 ```
 resource RX_BIND pin-id
 ```
 
-There are targets with `RX_BIND` by default, which disables the automatic port selection. In this case, you can remove this assignment by the following command.
+Есть таргеты, у которых `RX_BIND` задан по умолчанию, что отключает автоматический выбор порта. В этом случае вы можете удалить это назначение следующей командой.
 
 ```
 resource RX_BIND NONE
 ```
 
-### Bind Plug
+### Разъём биндинга (Bind Plug) {#bind-plug}
 
-The bind plug facility is also reconfigurable with 3.2.
+Функция bind plug также перенастраивается в 3.2.
 
-Use resource`RX_BIND_PLUG` to specify the bind plug pin.
+Используйте ресурс `RX_BIND_PLUG`, чтобы указать контакт bind plug.
 
 ```
 resource RX_BIND_PLUG pin-id
 ```
 
-Note that only the `Negative logic` plug (short to ground to make it work) type is supported (for now).
+Учтите, что поддерживается (пока) только тип разъёма с `Negative logic` (замыкание на землю для срабатывания).
 
-### Binding Sequence once all is setup. This is the Same as has been.
+### Последовательность биндинга после завершения настройки. Она такая же, как была. {#binding-sequence-once-all-is-setup-this-is-the-same-as-has-been}
 
-In the CLI:
+В CLI:
 `set spektrum_sat_bind = 9  `
 `save  `
 
-Unplug USB cable, plug it back in, when the LED in the receiver flashes, bind it to the RC transmitter.
-Normally you are now done with the bind process, unless you have also disabled automatic reset. Described below.
+Отключите USB-кабель, подключите его снова, когда LED на приёмнике замигает, выполните биндинг с передатчиком RC.
+Обычно на этом процесс биндинга завершён, если только вы не отключили автоматический сброс. Описано ниже.
 
-Automatic reset from bind mode is enabled by default, in some situations it may be needed to disable it at the same time binding is setup:
+Автоматический сброс из режима биндинга включён по умолчанию; в некоторых ситуациях может потребоваться отключить его одновременно с настройкой биндинга:
 
 `set spektrum_sat_bind = 9  `
 `set spektrum_sat_bind_autoreset = OFF   `
 `save  `
 
-If automatic reset from bind mode is disabled, you have to manually reset it after binding is complete
+Если автоматический сброс из режима биндинга отключён, вам нужно вручную сбросить его после завершения биндинга
 
 `set spektrum_sat_bind = 0   `
 `set spektrum_sat_bind_autoreset = ON   `
 `save  `
 
-Other bind options values:
-3 for dsm2 1024/22ms
-5 for dsm2 2048/11ms
-7 for dsmx 2048/22ms
-9 for dsmx 2048/11ms
+Другие значения опций биндинга:
+3 для dsm2 1024/22ms
+5 для dsm2 2048/11ms
+7 для dsmx 2048/22ms
+9 для dsmx 2048/11ms
 
-### Reverse range
+### Реверс диапазона {#reverse-range}
 
-It is usually necessary to reverse the ROLL and the YAW.
+Обычно необходимо реверсировать ROLL и YAW.
 
 ```
 rxrange 0 2000 1000
@@ -82,4 +82,4 @@ rxrange 2 2000 1000
 rxrange 3 1000 2000
 ```
 
-More details can be found here: https://github.com/SpektrumFPV/SpektrumDocumentation/blob/master/Telemetry/Remote%20Receiver%20Interfacing.pdf
+Более подробную информацию можно найти здесь: https://github.com/SpektrumFPV/SpektrumDocumentation/blob/master/Telemetry/Remote%20Receiver%20Interfacing.pdf

@@ -1,135 +1,135 @@
-# Wiki Welcome (Old)
+# Добро пожаловать в вики (старая версия) {#wiki-welcome-old}
 
 :::warning
-**This document is deprecated, and is not being updated**
+**Этот документ устарел и не обновляется**
 
-It is kept for historical reasons only.
+Он сохранён только по историческим причинам.
 
-Do not rely on any information presented here.
+Не полагайтесь ни на какую информацию, представленную здесь.
 :::
 
 ![BetaFlight](/img/bf_logo.png)
 
-**New to Betaflight and just want to get started? See the [Firmware Installation](/docs/wiki/getting-started/firmware-installation) section.**
+**Новичок в Betaflight и хотите просто начать? См. раздел [Установка прошивки](/docs/wiki/getting-started/firmware-installation).**
 
-This Wiki is available in other languages: [简体中文](https://pitronic.gitbook.io/betaflight/)
+Эта вики доступна на других языках: [简体中文](https://pitronic.gitbook.io/betaflight/)
 
-## Events
+## События {#events}
 
-| Date            | Event                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| 9 November 2021 | Latest [release](https://github.com/betaflight/betaflight/releases/latest) of Betaflight 4.2 |
+| Дата          | Событие                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| 9 ноября 2021 | Последний [релиз](https://github.com/betaflight/betaflight/releases/latest) Betaflight 4.2 |
 
-## News
+## Новости {#news}
 
-To get the latest update from us, you can now also visit our webpage at https://betaflight.com/.
+Чтобы получать от нас последние обновления, вы теперь также можете посещать нашу веб-страницу https://betaflight.com/.
 
-## Merchandise:
+## Сувениры: {#merchandise}
 
-**For a limited time only:** Buy a [Betaflight Shirt or Hoodie](Betaflight-Merchandise)!
+**Только ограниченное время:** купите [футболку или худи Betaflight](Betaflight-Merchandise)!
 
-## Wiki Tips:
+## Советы по вики: {#wiki-tips}
 
-- Searching the Wiki-
-  Type in URL bar of the Web Browser:
-  "site:github-wiki-see.page/m/betaflight/betaflight/wiki PT1" (wiki search for term 'PT1' with a third-party service as [GitHub does not permit native indexing of Wiki pages](https://github.com/github/feedback/discussions/4992))
-  or
-  "site:github.com/betaflight/betaflight PT1" (broader search for term 'PT1')
+- Поиск по вики:
+  Введите в адресной строке веб-браузера:
+  "site:github-wiki-see.page/m/betaflight/betaflight/wiki PT1" (поиск по вики термина 'PT1' с помощью стороннего сервиса, так как [GitHub не разрешает нативное индексирование страниц Wiki](https://github.com/github/feedback/discussions/4992))
+  или
+  "site:github.com/betaflight/betaflight PT1" (более широкий поиск термина 'PT1')
 
-- Note that Default settings as well as CLI commands may change from one Version to the next. We try to list these under the Version Release Notes but not always get them all. a method to use to keep track of changes and to check these yourself is:
-  After Flashing but before configuring do the CLI Dump then Copy/paste this into a Text file named with V#. Then on next update do this again to a new text file.
-  This allows you to check for differences by either manually compared the two text files or by using an Difference option in a text editor. NotePad++ is one such editor with a good difference feature.
+- Учтите, что настройки по умолчанию, а также команды CLI могут меняться от версии к версии. Мы стараемся перечислять их в заметках о выпуске версий, но не всегда получаем их все. Метод, который можно использовать для отслеживания изменений и самостоятельной проверки:
+  После прошивки, но перед настройкой, сделайте CLI Dump, затем скопируйте и вставьте его в текстовый файл с именем V#. Затем при следующем обновлении сделайте это снова в новый текстовый файл.
+  Это позволит вам проверить различия, либо вручную сравнив два текстовых файла, либо используя опцию Difference в текстовом редакторе. NotePad++ — один из таких редакторов с хорошей функцией сравнения.
 
-- If not in this Wiki please try the [docs](https://github.com/betaflight/betaflight/tree/master/docs) directory as another source for information. Note: includes some documentation from Cleanflight
+- Если чего-то нет в этой вики, попробуйте каталог [docs](https://github.com/betaflight/betaflight/tree/master/docs) как другой источник информации. Примечание: включает некоторую документацию из Cleanflight
 
-- All BASICs and alternate methods to config and flash are in the NAZE32 Manual here: http://www.abusemark.com/downloads/naze32_rev2.pdf
+- Все ОСНОВЫ и альтернативные методы настройки и прошивки есть в руководстве NAZE32 здесь: http://www.abusemark.com/downloads/naze32_rev2.pdf
 
-## Introduction
+## Введение {#introduction}
 
-Betaflight is software that is open source and is available free of charge without warranty to all users.
+Betaflight — это программное обеспечение, которое имеет открытый исходный код и доступно бесплатно без гарантий всем пользователям.
 
-Betaflight is a Cleanflight fork started by BorisB. It used to work as a beta test platform for Cleanflight and kept pushing the envelope in terms of performance, but it eventually evolved into a fully grown up, stable and well maintained firmware by various developers. In fact it looks like it is the number 1 open source multi-rotor firmware according to Google Trends analysis around January 2017.
+Betaflight — это форк Cleanflight, начатый BorisB. Он использовался как платформа бета-тестирования для Cleanflight и постоянно расширял границы возможностей в плане производительности, но в итоге вырос в полноценную, стабильную и хорошо поддерживаемую прошивку от разных разработчиков. Фактически, судя по анализу Google Trends примерно за январь 2017 года, он выглядит как прошивка для мультироторов с открытым исходным кодом номер один.
 
-The name "Beta" comes from the fact it started with a goal to keep trying new things out and have quick and easy test distributions available. The name "Beta" has stuck as the brand name was strong at the moment where it transitioned from beta to stable and there was already a lot of documentation around.
+Название «Beta» происходит от того, что он начинался с целью продолжать пробовать новое и иметь быстрые и простые тестовые сборки. Название «Beta» закрепилось, поскольку бренд был силён в момент, когда он перешёл из беты в стабильную версию, и вокруг уже было много документации.
 
-"This project also helps by contributing to other open source projects like iNav." - says Boris B ([lead developer](http://www.youtube.com/user/bozic1982/featured))
+«Этот проект также помогает, внося вклад в другие проекты с открытым исходным кодом, такие как iNav», — говорит Boris B ([ведущий разработчик](http://www.youtube.com/user/bozic1982/featured))
 
-Some interactive statistics on how Betaflight is used:
-[![Betaflight Statistics](/img/betaflight_statistics.jpg)](https://datastudio.google.com/s/kfHdPaVFYUU)
+Некоторая интерактивная статистика о том, как используется Betaflight:
+[![Статистика Betaflight](/img/betaflight_statistics.jpg)](https://datastudio.google.com/s/kfHdPaVFYUU)
 
-## Tools
+## Инструменты {#tools}
 
-Betaflight is also always being adjusted to support most current Cleanflight tools like Configurator and EzGui devices and many other MSP tools. There is no special tool needed just for Betaflight.
+Betaflight также постоянно адаптируется для поддержки большинства актуальных инструментов Cleanflight, таких как Configurator и устройства EzGui, и многих других инструментов MSP. Специальный инструмент только для Betaflight не нужен.
 
-## Firmware Releases
+## Релизы прошивки {#firmware-releases}
 
-Releases can be found here: https://github.com/betaflight/betaflight/releases or downloaded from configurator.
-Also check the Upgrading List to the Right for Release Notes and other Details on the various Versions.
+Релизы можно найти здесь: https://github.com/betaflight/betaflight/releases или скачать из configurator.
+Также смотрите список обновлений справа, чтобы узнать заметки о выпуске и другие детали по различным версиям.
 
-_BETA TESTING (WARNING)_
+_БЕТА-ТЕСТИРОВАНИЕ (ВНИМАНИЕ)_
 
-_If you want to contribute to better development you can download and test the latest nightly beta builds directly from:_ *https://ci.betaflight.tech/job/Betaflight/lastBuild/artifact/obj/*
+_Если вы хотите внести вклад в лучшее развитие, вы можете скачать и протестировать последние nightly бета-сборки напрямую с:_ *https://ci.betaflight.tech/job/Betaflight/lastBuild/artifact/obj/*
 
-## Pull Requests
+## Pull Requests {#pull-requests}
 
-When proposing a change to the code, whether a bug fix or an improvement, create a [pull request](https://github.com/betaflight/betaflight/pulls), or 'PR', using Github. PR's are carefully checked and tested before being merged. You can contribute greatly to the development by testing PR's and providing feedback on the PR.
+Когда вы предлагаете изменение кода, будь то исправление ошибки или улучшение, создайте [pull request](https://github.com/betaflight/betaflight/pulls), или «PR», используя Github. PR тщательно проверяются и тестируются перед слиянием. Вы можете внести большой вклад в развитие, тестируя PR и оставляя отзывы о PR.
 
-Pre-built hex files for every pull request are available for testing. The Betaflight download includes hex files for the four main unified targets; Configurator and BlackBox downloads include applications for Windows, Mac and Linux.
+Для каждого pull request доступны предварительно собранные hex-файлы для тестирования. Загрузка Betaflight включает hex-файлы для четырёх основных унифицированных таргетов; загрузки Configurator и BlackBox включают приложения для Windows, Mac и Linux.
 
-- scroll to the bottom of the PR.
-- at `All checks have passed` line, click `Show all checks` to the right,
-- in the `Release Release` line, click `Details`, to the right,
-- under `Release Release succeeded`, click `0 errors / 0 warnings`,
-- In the Stages / Build section, at the bottom, click on ’artifact’. For Betaflight PR's, click `1 artefact`, for Configurator PR's click ‘4 artefacts’.
-- A new window opens; hover over the download line. A three vertical dot dropdown appears at right, choose `Download artefacts`.
+- прокрутите вниз страницы PR.
+- в строке `All checks have passed` нажмите `Show all checks` справа,
+- в строке `Release Release` нажмите `Details` справа,
+- под `Release Release succeeded` нажмите `0 errors / 0 warnings`,
+- в разделе Stages / Build внизу нажмите на «artifact». Для PR Betaflight нажмите `1 artefact`, для PR Configurator нажмите «4 artefacts».
+- Откроется новое окно; наведите курсор на строку загрузки. Справа появится выпадающее меню из трёх вертикальных точек, выберите `Download artefacts`.
 
-This should download a zip file containing hex files of the PR.
+Это должно скачать zip-файл, содержащий hex-файлы PR.
 
-You can find release planning here:
+Планирование релизов можно найти здесь:
 https://github.com/betaflight/betaflight/milestones
 
-## Configuration Tool
+## Инструмент настройки {#configuration-tool}
 
-To configure Betaflight you should use the latest stable Betaflight-configurator Betaflight App (Windows/OSX/Linux) that can be found in the Betaflight App repository:
+Для настройки Betaflight вам следует использовать последнее стабильное приложение Betaflight-configurator Betaflight App (Windows/OSX/Linux), которое можно найти в репозитории Betaflight App:
 https://github.com/betaflight/betaflight-configurator/releases
 
-_BETA TESTING_
+_БЕТА-ТЕСТИРОВАНИЕ_
 
-_If you want to contribute to better development you can download the latest beta build from:_
+_Если вы хотите внести вклад в лучшее развитие, вы можете скачать последнюю бета-сборку с:_
 *https://github.com/betaflight/betaflight-configurator-nightlies/releases*
 
-We really appreciate testing of beta code, including pull requests. Make a Github account and give us your feedback!
+Мы очень ценим тестирование бета-кода, включая pull requests. Создайте аккаунт Github и оставьте нам свой отзыв!
 
-## BlackBox Viewer
+## Просмотрщик BlackBox {#blackbox-viewer}
 
-Viewer Releases are here:
+Релизы просмотрщика здесь:
 https://github.com/betaflight/blackbox-log-viewer/releases
 
-The Latest Viewer source is here:
+Последний исходный код просмотрщика здесь:
 https://github.com/betaflight/blackbox-log-viewer
-See [BB Logging and Usage](/docs/wiki/guides/current/Black-Box-logging-and-usage) Wiki page on using the BB logger.
+См. страницу вики [Логирование BB и его использование](/docs/wiki/guides/current/Black-Box-logging-and-usage) об использовании логгера BB.
 
-## BetaFlight Logos
+## Логотипы BetaFlight {#betaflight-logos}
 
-Links to logos (Note: The bee/wasp in the logo is different from the one that was finally adopted):
+Ссылки на логотипы (Примечание: пчела/оса в логотипе отличается от той, что была в итоге принята):
 https://www.rcgroups.com/forums/showpost.php?p=34909081&postcount=29679
 
-Here the original ones designed by skaman82:
+Здесь оригинальные, разработанные skaman82:
 https://www.dropbox.com/s/viczizbjz0fwod4/Betaflight.Logos.zip?dl=0
 
-Or The logo bf uses is at the top of this wiki page, just mouse right and save image as, cut the writing if you don't want it
+Или логотип, который использует bf, находится вверху этой страницы вики: просто нажмите правой кнопкой мыши и выберите «сохранить изображение как», обрежьте надпись, если она вам не нужна
 
-## Other Firmware that runs on same hardware as BF and has related source code:
+## Другие прошивки, работающие на том же оборудовании, что и BF, и имеющие связанный исходный код: {#other-firmware-that-runs-on-same-hardware-as-bf-and-has-related-source-code}
 
-Official CleanFlight documentation: http://github.com/cleanflight/cleanflight/wiki
+Официальная документация CleanFlight: http://github.com/cleanflight/cleanflight/wiki
 
-Check out the INAV project. It's focused on GPS/Alt Hold/Autonomous flight.
+Посмотрите проект INAV. Он ориентирован на GPS/удержание высоты/автономный полёт.
 http://inavflight.com
 
-## Providing feedback and contributing to this project
+## Обратная связь и вклад в этот проект {#providing-feedback-and-contributing-to-this-project}
 
-Visit this RC Groups Forum to join the discussion: http://www.rcgroups.com/forums/showthread.php?t=2464844
+Посетите этот форум RC Groups, чтобы присоединиться к обсуждению: http://www.rcgroups.com/forums/showthread.php?t=2464844
 
-Financial support to the Betaflight Team by PayPal donation:
+Финансовая поддержка команды Betaflight через пожертвование PayPal:
 
-[![Donate](https://www.paypalobjects.com/en_US/NL/i/btn/btn_donateCC_LG.gif)](https://paypal.me/betaflight)
+[![Пожертвовать](https://www.paypalobjects.com/en_US/NL/i/btn/btn_donateCC_LG.gif)](https://paypal.me/betaflight)

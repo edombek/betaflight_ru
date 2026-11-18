@@ -1,162 +1,162 @@
-# Failsafe Before 4.3
+# Failsafe до 4.3 {#failsafe-before-43}
 
-There are two types of failsafe:
+Существует два типа failsafe:
 
-1. Receiver based failsafe
-2. Flight controller based failsafe
+1. Failsafe на стороне приёмника
+2. Failsafe на стороне полётного контроллера
 
-Receiver based failsafe is where you, from your transmitter and receiver, configure channels to output desired signals if your receiver detects signal loss and goes to the **failsafe mode**. The idea is that you set throttle and other controls so the aircraft descends in a controlled manner. See your receiver's documentation for this method.
+Failsafe на стороне приёмника — это когда вы с помощью передатчика и приёмника настраиваете каналы на выдачу нужных сигналов, если приёмник обнаруживает потерю сигнала и переходит в **режим failsafe**. Идея в том, чтобы задать газ и другие каналы управления так, чтобы аппарат снижался контролируемым образом. О том, как это сделать, см. документацию вашего приёмника.
 
-Flight controller-based failsafe is where the flight controller attempts to detect signal loss and/or the **failsafe mode** of your receiver and upon detection goes to **failsafe stage 1**. The idea is that the flight controller starts using **fallback settings** for all controls, which are set by you, using the CLI command `rxfail` (see [rxfail](/docs/wiki/guides/current/Rx#rx-loss-configuration) section in rx documentation) or the Betaflight-configurator GUI.
+Failsafe на стороне полётного контроллера — это когда полётный контроллер пытается обнаружить потерю сигнала и/или **режим failsafe** вашего приёмника и при обнаружении переходит в **стадию failsafe 1**. Идея в том, что полётный контроллер начинает использовать **резервные настройки** для всех органов управления, которые задаёте вы с помощью команды CLI `rxfail` (см. раздел [rxfail](/docs/wiki/guides/current/Rx#rx-loss-configuration) в документации по rx) или графического интерфейса Betaflight-configurator.
 
-It is possible to use both types at the same time, which may be desirable. Flight controller failsafe can even help if your receiver signal wires come loose, get damaged or your receiver malfunctions in a way the receiver itself cannot detect.
+Можно использовать оба типа одновременно, что может быть желательно. Failsafe полётного контроллера может даже помочь, если провода сигнала приёмника ослабнут, повредятся или ваш приёмник выйдет из строя так, как сам приёмник обнаружить не может.
 
-Alternatively you may configure a transmitter switch to activate failsafe mode. This is useful for field testing the failsafe system and as a **_`PANIC`_** switch when you lose orientation.
+В качестве альтернативы вы можете настроить переключатель на передатчике для активации режима failsafe. Это полезно для тестирования системы failsafe на поле и как переключатель **_`PANIC`_** (паника), когда вы теряете ориентацию.
 
-## Flight controller failsafe system
+## Система failsafe полётного контроллера {#flight-controller-failsafe-system}
 
-This system has two stages.
+Эта система имеет две стадии.
 
-**Stage 1** is entered when **a flightchannel** has an **_invalid pulse length_**, the receiver reports **_failsafe mode_** or there is **_no signal_** from the receiver. Fallback settings are applied to **_all channels_** and a short amount of time is provided to allow for recovery.
+**Стадия 1** включается, когда **какой-либо канал управления** имеет **_недопустимую длину импульса_**, приёмник сообщает о **_режиме failsafe_** или от приёмника **_нет сигнала_**. Резервные настройки применяются к **_всем каналам_**, и предоставляется короткое время для восстановления.
 
-**Note:** Prior to entering **stage 1**, fallback settings are also applied to **_individual AUX channels_** that have invalid pulses.
+**Примечание:** до входа в **стадию 1** резервные настройки также применяются к **_отдельным каналам AUX_** с недопустимыми импульсами.
 
-**Stage 1** can also directly be activated when a transmitter switch that is configured to control the failsafe mode is switched ON and `failsafe_switch_mode` is set to `STAGE1`. Stage 1 will be aborted if the switch is moved to the OFF position before Stage 2 is engaged (see next).
+**Стадию 1** также можно активировать напрямую, когда переключатель передатчика, настроенный на управление режимом failsafe, включён и `failsafe_switch_mode` задан как `STAGE1`. Стадия 1 будет прервана, если переключатель перевести в положение OFF до того, как включится Стадия 2 (см. далее).
 
-**Stage 2** is entered when your craft is **armed** and **stage 1** persists longer then the configured guard time (`failsafe_delay`). All channels will remain at the applied fallback setting unless overruled by the chosen stage 2 procedure (`failsafe_procedure`).
+**Стадия 2** включается, когда ваш аппарат **армирован** и **стадия 1** длится дольше настроенного времени ожидания (`failsafe_delay`). Все каналы останутся на применённой резервной настройке, если только её не переопределит выбранная процедура стадии 2 (`failsafe_procedure`).
 
-**Stage 2** is not activated until 5 seconds after the flight controller boots up. This is to prevent unwanted activation, as in the case of TX/RX gear with long bind procedures, before the RX sends out valid data.
+**Стадия 2** не активируется, пока не пройдёт 5 секунд после загрузки полётного контроллера. Это сделано для предотвращения нежелательной активации, как в случае аппаратуры TX/RX с длительными процедурами биндинга, до того как RX начнёт выдавать допустимые данные.
 
-**Stage 2** can also directly be activated when a transmitter switch that is configured to control the failsafe mode is switched ON and `failsafe_switch_mode` is set to `STAGE2`.
+**Стадию 2** также можно активировать напрямую, когда переключатель передатчика, настроенный на управление режимом failsafe, включён и `failsafe_switch_mode` задан как `STAGE2`.
 
-**Stage 2** will be aborted when it was due to:
+**Стадия 2** будет прервана, когда она возникла из-за:
 
-- a lost RC signal and the RC signal has recovered.
-- a transmitter failsafe switch was set to ON position and the switch is set to OFF position (and `failsafe_switch_mode` is _not_ set to `KILL`).
+- потерянного сигнала RC, и сигнал RC восстановился.
+- переключатель failsafe передатчика был переведён в положение ON, а затем переключатель переведён в положение OFF (и `failsafe_switch_mode` _не_ задан как `KILL`).
 
-Note that:
+Учтите, что:
 
-- At the end of the stage 2 procedure, the flight controller will be disarmed and re-arming will be locked until the signal from the receiver is restored for specific amount of time depending on the procedure (see below) AND the arming switch is in the OFF position (when an arm switch is in use).
+- В конце процедуры стадии 2 полётный контроллер будет разармирован, а повторное армирование будет заблокировано, пока сигнал от приёмника не восстановится на определённое время в зависимости от процедуры (см. ниже) И переключатель армирования не будет в положении OFF (если используется переключатель армирования).
 
-- Prior to starting a stage 2 intervention it is checked if the throttle position was below `min_throttle` level for the last `failsafe_throttle_low_delay` seconds. If it was, the craft is assumed to be on the ground and is only disarmed. It may be re-armed without a power cycle.
+- Перед началом вмешательства стадии 2 проверяется, была ли позиция газа ниже уровня `min_throttle` в течение последних `failsafe_throttle_low_delay` секунд. Если была, считается, что аппарат на земле, и он только разармируется. Его можно повторно армировать без перезагрузки питания.
 
-Some notes about **SAFETY**:
+Несколько замечаний о **БЕЗОПАСНОСТИ**:
 
-- The failsafe system will be activated regardless of current throttle position. So when the failsafe intervention is aborted (RC signal restored/failsafe switch set to OFF) the current stick position will direct the craft !
-- The craft may already be on the ground with motors stopped and that motors and props could spin again - the software does not currently detect if the craft is on the ground. Take care when using `MOTOR_STOP` feature. **Props will spin up without warning**, when armed with `MOTOR_STOP` feature ON (props are not spinning) **_and_** failsafe is activated !
+- Система failsafe будет активирована независимо от текущей позиции газа. Так что когда вмешательство failsafe прекращается (сигнал RC восстановлен/переключатель failsafe переведён в OFF), текущее положение стиков будет управлять аппаратом !
+- Аппарат может уже находиться на земле с остановленными моторами, и моторы с пропеллерами могут снова раскрутиться — программное обеспечение сейчас не определяет, находится ли аппарат на земле. Будьте осторожны при использовании функции `MOTOR_STOP`. **Пропеллеры раскрутятся без предупреждения**, когда аппарат армирован при включённой функции `MOTOR_STOP` (пропеллеры не вращаются) **_и_** активирован failsafe !
 
-## Configuration
+## Конфигурация {#configuration}
 
-When configuring the flight controller failsafe, use the following steps:
+При настройке failsafe полётного контроллера выполните следующие шаги:
 
-1.  Configure your receiver to do one of the following:
+1.  Настройте ваш приёмник на одно из следующего:
 
-- Upon signal loss, send no signal/pulses over the channels
-- Send an invalid signal over the channels (for example, send values lower than `rx_min_usec`)
+- При потере сигнала не отправлять по каналам никакой сигнал/импульсы
+- Отправлять по каналам недопустимый сигнал (например, значения ниже `rx_min_usec`)
 
-and
+и
 
-- Ensure your receiver does not send out channel data that would cause a disarm by switch or sticks to be registered by the FC. This is especially important for those using a switch to arm.
+- Убедитесь, что ваш приёмник не отправляет данные каналов, которые заставили бы FC зарегистрировать разармирование переключателем или стиками. Это особенно важно для тех, кто использует переключатель для армирования.
 
-See your receiver's documentation for direction on how to accomplish one of these.
+О том, как добиться одного из этих вариантов, см. документацию вашего приёмника.
 
-- Configure one of the transmitter switches to activate the failsafe mode.
+- Настройте один из переключателей передатчика для активации режима failsafe.
 
-2.  Set `failsafe_off_delay` to an appropriate value based on how high you fly
+2.  Задайте `failsafe_off_delay` подходящим значением в зависимости от того, как высоко вы летаете
 
-3.  Set `failsafe_throttle` to a value that allows the aircraft to descend at approximately one meter per second (default is 1000 which should be throttle off).
+3.  Задайте `failsafe_throttle` значением, которое позволяет аппарату снижаться примерно на один метр в секунду (по умолчанию 1000, что должно соответствовать выключенному газу).
 
-These are the basic steps for flight controller failsafe configuration; see Failsafe Settings below for additional settings that may be changed.
+Это базовые шаги настройки failsafe полётного контроллера; дополнительные настройки, которые можно изменить, см. в разделе «Настройки failsafe» ниже.
 
-## Failsafe Settings
+## Настройки Failsafe {#failsafe-settings}
 
-Failsafe delays are configured in 0.1 second steps.
+Задержки failsafe настраиваются шагами по 0,1 секунды.
 
-1 step = 0.1sec
+1 шаг = 0,1 с
 
-1 second = 10 steps
+1 секунда = 10 шагов
 
-### `failsafe_delay`
+### `failsafe_delay` {#failsafe_delay}
 
-Guard time for failsafe activation after signal lost. This is the amount of time the flight controller waits to see if it begins receiving a valid signal again before activating failsafe.
+Время ожидания активации failsafe после потери сигнала. Это время, в течение которого полётный контроллер ждёт, не начнёт ли он снова получать допустимый сигнал, прежде чем активировать failsafe.
 
-### `failsafe_off_delay`
+### `failsafe_off_delay` {#failsafe_off_delay}
 
-Delay after failsafe activates before motors finally turn off. This is the amount of time 'failsafe_throttle' is active. If you fly at higher altitudes you may need more time to descend safely.
+Задержка после активации failsafe до окончательного выключения моторов. Это время, в течение которого активен «failsafe_throttle». Если вы летаете на больших высотах, вам может потребоваться больше времени для безопасного снижения.
 
-### `failsafe_throttle`
+### `failsafe_throttle` {#failsafe_throttle}
 
-Throttle level used for landing. Specify a value that causes the aircraft to descend at about 1M/sec. Default is set to 1000 which should correspond to throttle off.
+Уровень газа, используемый для посадки. Укажите значение, при котором аппарат снижается примерно на 1 м/с. По умолчанию задано 1000, что должно соответствовать выключенному газу.
 
-### `failsafe_switch_mode`
+### `failsafe_switch_mode` {#failsafe_switch_mode}
 
-Configure the RC switched failsafe action. It can be one of:
+Настраивает действие failsafe по переключателю RC. Это может быть одно из:
 
-- `STAGE1` - activates Stage 1 failsafe. RC controls are applied as configured for Stage 1 and the `failsafe_delay` guard time will have to elapse before Stage 2 is activated. This is useful if you want to simulate with a switch the exact signal loss failsafe behavior.
-- `STAGE2` - skips Stage 1 and activates the Stage 2 procedure immediately (see `failsafe_procedure`). Useful if you want to assign instant auto-landing to a switch.
-- `KILL` - disarms instantly (your craft will crash). Re-arming is locked for 1 second AND until the arming switch (if used) is moved to the OFF position. Similar effect can be achieved by:
-  - setting `failsafe_switch_mode` to `STAGE2` and `failsafe_procedure` to `DROP`. The difference is that `DROP` locks re-arming for 3 seconds instead of 1.
-  - setting `failsafe_switch_mode` to `STAGE2`, `failsafe_procedure` to `AUTO-LAND`, setting `failsafe_throttle` to 1000 and `failsafe_off_delay` to 0 (basically initiates an auto-landing but cuts it short immediately). This is not preferred method, since the reaction is slower and re-arming will be locked for 30 seconds.
-  - using arm switch. This does not introduce re-arming locking.
+- `STAGE1` — активирует failsafe стадии 1. Управление RC применяется так, как настроено для Стадии 1, и до активации Стадии 2 должно пройти время ожидания `failsafe_delay`. Это полезно, если вы хотите сымитировать переключателем точное поведение failsafe при потере сигнала.
+- `STAGE2` — пропускает Стадию 1 и немедленно активирует процедуру Стадии 2 (см. `failsafe_procedure`). Полезно, если вы хотите назначить переключателю мгновенную автопосадку.
+- `KILL` — мгновенно разармирует (ваш аппарат разобьётся). Повторное армирование заблокировано на 1 секунду И пока переключатель армирования (если используется) не будет переведён в положение OFF. Похожего эффекта можно достичь:
+  - задав `failsafe_switch_mode` как `STAGE2`, а `failsafe_procedure` как `DROP`. Разница в том, что `DROP` блокирует повторное армирование на 3 секунды, а не на 1.
+  - задав `failsafe_switch_mode` как `STAGE2`, `failsafe_procedure` как `AUTO-LAND`, `failsafe_throttle` равным 1000 и `failsafe_off_delay` равным 0 (по сути, запускает автопосадку, но сразу её прерывает). Это не предпочтительный метод, так как реакция медленнее, а повторное армирование будет заблокировано на 30 секунд.
+  - используя переключатель армирования. Это не вводит блокировку повторного армирования.
 
-### `failsafe_throttle_low_delay`
+### `failsafe_throttle_low_delay` {#failsafe_throttle_low_delay}
 
-Time throttle level must have been below 'min*throttle' to \_only disarm* instead of _full failsafe procedure_.
+Время, в течение которого уровень газа должен был быть ниже 'min*throttle', чтобы \_только разармировать* вместо _полной процедуры failsafe_.
 
-Use standard RX μs values. See [Rx documentation](/docs/wiki/guides/current/Rx).
+Используйте стандартные значения RX в мкс. См. [документацию по Rx](/docs/wiki/guides/current/Rx).
 
-### `failsafe_procedure`
+### `failsafe_procedure` {#failsafe_procedure}
 
-- `DROP`: Just kill the motors and disarm (crash the craft). Re-arming is locked until RC link is available for at least 3 seconds and the arm switch (if used) is in the OFF position.
-- `AUTO-LAND`: Enable an auto-level mode, center the flight sticks and set the throttle to a predefined value (`failsafe_throttle`) for a predefined time (`failsafe_off_delay`). This should allow the craft to come to a safer landing. Re-arming is locked until RC link is available for at least 30 seconds and the arm switch (if used) is in the OFF position.
+- `DROP`: просто выключить моторы и разармировать (разбить аппарат). Повторное армирование заблокировано, пока радиолинк не будет доступен как минимум 3 секунды и переключатель армирования (если используется) не будет в положении OFF.
+- `AUTO-LAND`: включить режим автоуровня, центрировать стики управления и задать газ на предопределённое значение (`failsafe_throttle`) на предопределённое время (`failsafe_off_delay`). Это должно позволить аппарату совершить более безопасную посадку. Повторное армирование заблокировано, пока радиолинк не будет доступен как минимум 30 секунд и переключатель армирования (если используется) не будет в положении OFF.
 
-### `rx_min_usec`
+### `rx_min_usec` {#rx_min_usec}
 
-The lowest channel value considered valid. e.g. PWM/PPM pulse length
+Самое низкое значение канала, считающееся допустимым. Например, длина импульса PWM/PPM
 
-### `rx_max_usec`
+### `rx_max_usec` {#rx_max_usec}
 
-The highest channel value considered valid. e.g. PWM/PPM pulse length
+Самое высокое значение канала, считающееся допустимым. Например, длина импульса PWM/PPM
 
-The `rx_min_usec` and `rx_max_usec` settings helps detect when your RX stops sending any data, enters failsafe mode or when the RX looses signal.
+Настройки `rx_min_usec` и `rx_max_usec` помогают обнаружить, когда ваш RX перестаёт отправлять любые данные, переходит в режим failsafe или когда RX теряет сигнал.
 
-With a Graupner GR-24 configured for PWM output with failsafe on channels 1-4 set to OFF in the receiver settings then this setting, at its default value, will allow failsafe to be activated.
+С Graupner GR-24, настроенным на выход PWM с failsafe на каналах 1–4, установленным в OFF в настройках приёмника, эта настройка на своём значении по умолчанию позволит активировать failsafe.
 
-## Testing
+## Тестирование {#testing}
 
-**Bench test the failsafe system before flying - _remove props while doing so_.**
+**Проверьте систему failsafe на стенде перед полётом — _при этом снимите пропеллеры_.**
 
-1. Arm the craft.
-1. Turn off transmitter or unplug RX.
-1. Observe motors spin at configured throttle setting for configured duration.
-1. Observe motors turn off after configured duration.
-1. Ensure that when you turn on your TX again or reconnect the RX that you cannot re-arm once the motors have stopped.
-1. Power cycle the FC.
-1. Arm the craft.
-1. Turn off transmitter or unplug RX.
-1. Observe motors spin at configured throttle setting for configured duration.
-1. Turn on TX or reconnect RX.
-1. Ensure that your switch positions don't now cause the craft to disarm (otherwise it would fall out of the sky on regained signal).
-1. Observe that normal flight behavior is resumed.
-1. Disarm.
+1. Армируйте аппарат.
+1. Выключите передатчик или отключите RX.
+1. Понаблюдайте, что моторы вращаются на настроенном уровне газа в течение настроенного времени.
+1. Понаблюдайте, что моторы выключаются по истечении настроенного времени.
+1. Убедитесь, что когда вы снова включите TX или переподключите RX, вы не сможете армироваться после остановки моторов.
+1. Перезагрузите питание FC.
+1. Армируйте аппарат.
+1. Выключите передатчик или отключите RX.
+1. Понаблюдайте, что моторы вращаются на настроенном уровне газа в течение настроенного времени.
+1. Включите TX или переподключите RX.
+1. Убедитесь, что ваши положения переключателей теперь не заставят аппарат разармироваться (иначе он упал бы с неба при восстановлении сигнала).
+1. Понаблюдайте, что нормальное поведение в полёте возобновляется.
+1. Разармируйте.
 
-**Field test the failsafe system.**
+**Проверьте систему failsafe на поле.**
 
-1. Perform bench testing first!
-1. On a calm day go to an unpopulated area away from buildings or test indoors in a safe controlled environment - e.g. inside a big net.
-1. Arm the craft.
-1. Hover over something soft (long grass, ferns, heather, foam, etc.).
-1. Descend the craft and observe throttle position and record throttle value from your TX channel monitor. Ideally 1500 should be hover. So your value should be less than 1500.
-1. Stop, disarm.
-1. Set failsafe throttle to the recorded value.
-1. Arm, hover over something soft again.
-1. Turn off TX (!)
-1. Observe craft descends and motors continue to spin for the configured duration.
-1. Observe FC disarms after the configured duration.
-1. Remove flight battery.
+1. Сначала выполните стендовое тестирование!
+1. В спокойный день отправляйтесь в безлюдное место вдали от зданий или тестируйте в помещении в безопасной контролируемой среде, например внутри большой сетки.
+1. Армируйте аппарат.
+1. Зависните над чем-нибудь мягким (высокая трава, папоротники, вереск, пена и т. п.).
+1. Снижайте аппарат и наблюдайте за положением газа, записывая значение газа с монитора каналов вашего TX. В идеале 1500 должно соответствовать висению. Так что ваше значение должно быть меньше 1500.
+1. Остановитесь, разармируйте.
+1. Задайте failsafe throttle записанное значение.
+1. Армируйте, снова зависните над чем-нибудь мягким.
+1. Выключите TX (!)
+1. Понаблюдайте, что аппарат снижается, а моторы продолжают вращаться в течение настроенного времени.
+1. Понаблюдайте, что FC разармируется по истечении настроенного времени.
+1. Снимите полётную батарею.
 
-If craft descends too quickly then increase failsafe throttle setting.
+Если аппарат снижается слишком быстро, увеличьте настройку failsafe throttle.
 
-Ensure that the duration is long enough for your craft to land at the altitudes you normally fly at.
+Убедитесь, что время достаточно велико, чтобы ваш аппарат приземлился на тех высотах, на которых вы обычно летаете.
 
-Using a configured transmitter switch to activate failsafe mode, instead of switching off your TX, is good primary testing method in addition to the above procedure.
+Использование настроенного переключателя передатчика для активации режима failsafe вместо выключения TX — хороший основной метод тестирования в дополнение к описанной выше процедуре.

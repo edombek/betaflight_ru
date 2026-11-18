@@ -1,190 +1,190 @@
-# DMin
+# DMin {#dmin}
 
-:::caution Archived — Betaflight 2025.12 and later
+:::caution Архивировано — Betaflight 2025.12 и новее
 
-The `d_min_*` CLI variables described in this document no longer exist in current firmware. The concept was renamed and restructured:
+Переменные CLI `d_min_*`, описанные в этом документе, больше не существуют в текущей прошивке. Концепция была переименована и переструктурирована:
 
-- **`d_min_roll` / `d_min_pitch` / `d_min_yaw`** → **`d_roll` / `d_pitch` / `d_yaw`** (base D, active in calm flight)
-- **`d_max_roll` / `d_max_pitch` / `d_max_yaw`** (peak D, active during fast moves and propwash)
+- **`d_min_roll` / `d_min_pitch` / `d_min_yaw`** → **`d_roll` / `d_pitch` / `d_yaw`** (базовое D, активно в спокойном полёте)
+- **`d_max_roll` / `d_max_pitch` / `d_max_yaw`** (пиковое D, активно при быстрых движениях и propwash)
 - **`d_min_boost_gain`** → **`d_max_gain`**
 - **`d_min_advance`** → **`d_max_advance`**
 
-For current tuning guidance, see the [Dynamic D](/docs/wiki/guides/current/Dynamic-D) guide (or the [PID Tuning Guide](/docs/wiki/guides/current/PID-Tuning-Guide) for broader tuning context).
+Актуальные рекомендации по настройке см. в руководстве [Dynamic D](/docs/wiki/guides/current/Dynamic-D) (или в [PID Tuning Guide](/docs/wiki/guides/current/PID-Tuning-Guide) для более широкого контекста настройки).
 
 :::
 
-Dmin allows us to have different amounts of D depending on what the quad is doing at the time.
+Dmin позволяет нам иметь разное количество D в зависимости от того, что квад делает в данный момент.
 
-When enabled, we can have a lower amount of D in normal flight - the Dmin value - and a higher amount - the Dmax value - during quick manoeuvres like flips or rolls, and during propwash type events.
+Когда он включён, мы можем иметь меньше D в обычном полёте — значение Dmin — и больше D — значение Dmax — во время быстрых манёвров, таких как сальто или бочки, и во время событий типа propwash.
 
-D_min is typically used to either:
+D_min обычно используется для того, чтобы либо:
 
-- reduce D in normal flight, to improve tolerance to bent props, keep motors cooler and to reduce response delay, the typical 'racer' scenario, or
+- уменьшить D в обычном полёте, чтобы улучшить терпимость к погнутым пропеллерам, держать моторы холоднее и уменьшить задержку реакции — типичный «гоночный» сценарий, либо
 
-- transiently boost D above normal to help control overshoot during flips and rolls and to improve propwash control.
+- кратковременно поднять D выше нормального, чтобы помочь контролировать перерегулирование во время сальто и бочек и улучшить контроль propwash.
 
-When D_min is enabled, via the switch in the configurator, the normal D value is renamed to the Dmax value, and a Dmin column appears. The Dmin value becomes the 'normal' value that is active in normal straight flight, and gentle turns. Dmax becomes a 'high' value that is only active transiently during quick moves or during propwash events.
+Когда D_min включён через переключатель в configurator, обычное значение D переименовывается в значение Dmax, и появляется столбец Dmin. Значение Dmin становится «обычным» значением, активным в обычном прямом полёте и плавных поворотах. Dmax становится «высоким» значением, которое активно только кратковременно во время быстрых движений или во время событий propwash.
 
-Dmin values are, like D/Dmax values, saved per-profile.
+Значения Dmin, как и значения D/Dmax, сохраняются отдельно для каждого профиля.
 
-In the OSD, they are in the PID tuning settings.
+В OSD они находятся в настройках PID tuning.
 
-The `d_min_boost_gain` CLI parameter controls the sensitivity of the boost effect. Higher values push the quad more quickly towards Dmax.
+Параметр CLI `d_min_boost_gain` управляет чувствительностью эффекта буста. Более высокие значения быстрее подталкивают квад к Dmax.
 
-## Application
+## Применение {#application}
 
-D_min allows the pilot to have low D most of the time, leading to reduced D delay, cooler motors, and faster stick responsiveness, while allowing more D when needed to provide stronger control overshoot during quick moves and propwash.
+D_min позволяет пилоту большую часть времени иметь низкое D, что даёт уменьшенную задержку D, более холодные моторы и более быструю отзывчивость на стик, при этом позволяя больше D, когда это нужно, для более сильного контроля перерегулирования во время быстрых движений и propwash.
 
-Freestylers would typically set Dmin to close to the 'normal' or default D value, and set Dmax some 20-30% higher, to help control propwash and overshoot.
+Фристайлеры обычно задают Dmin близким к «обычному» или значению D по умолчанию, а Dmax — на 20–30 % выше, чтобы помочь контролировать propwash и перерегулирование.
 
-Racers would typically leave the Dmin to Dmax proportion as per default.
+Гонщики обычно оставляют пропорцию Dmin к Dmax как по умолчанию.
 
-Cinematic HD pilots need high P and high D values all the time, so Dmin should to a high-normal value. 7" or larger cinematic quads will usually have least background cruising wobble with a relatively high D, typically Dmin about 10% higher than P. Dmax can then be higher again, but should be applied cautiously and only if required. When using high D, you should always use stronger overall D filtering to control D noise (D filter sliders hard left).
+Кинематографичным HD-пилотам нужны высокие значения P и высокое D всё время, поэтому Dmin следует задавать высоким-обычным значением. Кинематографичные квады 7" или больше обычно имеют наименьшее фоновое качание в крейсерском полёте при относительно высоком D, обычно Dmin примерно на 10 % выше P. После этого Dmax может быть ещё выше, но применять его следует осторожно и только при необходимости. При использовании высокого D всегда следует использовать более сильную общую фильтрацию D для контроля шума D (ползунки фильтра D до упора влево).
 
-Gyro movement itself is how the code knows to boost Dmin towards Dmax. Stronger gyro movements, including flips and rolls, propwash shaking, and shaking from bent props, will trigger an increased in the amount of D being applied to the quad.
+Движение самого гироскопа — это то, по чему код понимает, что нужно поднять Dmin к Dmax. Более сильные движения гироскопа, включая сальто и бочки, тряску от propwash и тряску от погнутых пропеллеров, вызовут увеличение количества D, применяемого к кваду.
 
-Dmin advance pushes D towards Dmax whenever setpoint changes quickly, and since setpoint changes happen earlier than gyro changes, this leads to an earlier lift in D towards Dmax. This is not usually needed, except in quads targeting very high maximum roll rates that need a lot of D and can tolerate some delay.
+Dmin advance подталкивает D к Dmax всякий раз, когда уставка меняется быстро, а поскольку изменения уставки происходят раньше изменений гироскопа, это приводит к более раннему подъёму D к Dmax. Обычно это не требуется, кроме квадов, нацеленных на очень высокие максимальные rates крена, которые нуждаются в большом D и могут выдержать некоторую задержку.
 
-The `dmin_gain
+Параметр `dmin_gain
 
-## Background
+## Предыстория {#background}
 
-Lower than usual amounts of D in normal flight gives the following advantages:
+Меньшее, чем обычно, количество D в обычном полёте даёт следующие преимущества:
 
-- less noise, cooler motors
-- cleaner motor traces at full throttle
-- faster gyro responses to quick inputs
-- D related oscillation or grinding on arming is less likely
+- меньше шума, холоднее моторы
+- более чистые трассы моторов на полном газу
+- более быстрые реакции гироскопа на быстрые вводы
+- связанные с D колебания или скрежет при армировании менее вероятны
 
-However, low D also has disadvantages:
+Однако низкое D имеет и недостатки:
 
-- greater prop wash
-- greater overshoot and bounce-back
-- P oscillations around fast moves, due to lack of damping when P is high
-- low level slow oscillations in smooth forward flight
+- больше propwash
+- больше перерегулирования и отскока
+- колебания P вокруг быстрых движений из-за недостаточного демпфирования при высоком P
+- низкоуровневые медленные колебания в плавном прямом полёте
 
-The intent of d_min is to get the best of both worlds, i.e. low D when flying smoothly and during low rate turns, higher D when needed to dampen overshoots or deal with prop wash.
+Смысл d_min — получить лучшее из обоих миров, то есть низкое D при плавном полёте и во время поворотов на низких rates и более высокое D, когда это нужно для демпфирования перерегулирования или борьбы с propwash.
 
-## My quad is already flying great, will d_min improve it?
+## Мой квад уже отлично летает, улучшит ли его d_min? {#my-quad-is-already-flying-great-will-d_min-improve-it}
 
-Maybe.
+Возможно.
 
-If the quad flies well, doesn't have overshoot, doesn't oscillate, doesn't have excessively warm motors, and doesn't have much propwash, there may not be much benefit from enabling d_min.
+Если квад летает хорошо, не имеет перерегулирования, не колеблется, моторы не слишком горячие и нет большого propwash, то от включения d_min может быть не так много пользы.
 
-If the quad has warm to hot motors, and you hit things and sometimes need to fly with bent props, or if you are a racer, Dmin at a value lower than 'normal' D is typically very helpful, improving turn-in responsiveness, bent prop tolerance, and reducing motor heat.
+Если моторы квада от тёплых до горячих, и вы во что-то врезаетесь и иногда вынуждены летать с погнутыми пропеллерами, или если вы гонщик, то Dmin со значением ниже «обычного» D обычно очень полезен: он улучшает отзывчивость при входе в поворот, терпимость к погнутым пропеллерам и уменьшает нагрев моторов.
 
-For freestyle purposes, if the quad is flying well and has cool motors, but has propwash, or some P wobble, setting Dmin to your 'normal' D value and using Dmax as a 'boost' for propwash, by setting Dmax 20-40% higher than Dmin, may help attenuate the propwash.
+Для фристайла, если квад летает хорошо и моторы холодные, но есть propwash или некоторое качание P, установка Dmin на ваше «обычное» значение D и использование Dmax как «буста» для propwash, задав Dmax на 20–40 % выше Dmin, может помочь ослабить propwash.
 
-Sometimes quads that have an 'on the edge' tune, with relatively high P, will get noticeable, audible P oscillation during tight power-on turns. Using Dmax as a D boost will give you more D at these times. This can help control those kinds of P oscillation better, allowing higher overall P values.
+Иногда квады с настройкой «на грани» и относительно высоким P получают заметные, слышимые колебания P во время тесных поворотов под тягой. Использование Dmax как буста D даст вам больше D в это время. Это может помочь лучше контролировать такие колебания P, позволяя использовать более высокие общие значения P.
 
-## How do I disable d_min?
+## Как отключить d_min? {#how-do-i-disable-d_min}
 
-Switch it off in the Configurator.
+Выключите его в Configurator.
 
-D_min can also be disabled, in the CLI, by setting d_min = 0, or if d_min is misconfigured to be greater than D.
+D_min также можно отключить в CLI, задав d_min = 0, или если d_min настроен неправильно и больше D.
 
-When disabled, the users Dmax value becomes the D value, and D is constantly at that value, all the time.
+Когда он отключён, значение Dmax пользователя становится значением D, и D постоянно находится на этом значении, всё время.
 
-## How should I set it up for my first flights?
+## Как настроить его для моих первых полётов? {#how-should-i-set-it-up-for-my-first-flights}
 
-The default Dmin values will be 23, 25 and 0 on roll, pitch and yaw. These are good, safe, starting points, for most quads.
+Значения Dmin по умолчанию будут 23, 25 и 0 на крене, тангаже и рыскании. Это хорошие, безопасные отправные точки для большинства квадов.
 
-For high-performance builds, and all new builds, the first flights should be done with the master P and D slider left a few clicks, just in case the PIDs are a bit high.
+Для высокопроизводительных сборок и всех новых сборок первые полёты следует выполнять с мастер-ползунком P и D, сдвинутым на несколько щелчков влево, на случай, если PID немного высоки.
 
-When tuning P and D with Dmin active, be sure to appreciate that the Dmax value is active during the faster periods of flips and rolls, and the Dmin value is active during steady flight and for smaller moves.
+При настройке P и D с активным Dmin обязательно учитывайте, что значение Dmax активно во время более быстрых периодов сальто и бочек, а значение Dmin активно в установившемся полёте и при меньших движениях.
 
-Some people advocate tuning P and D with Dmin off. The idea is to determine the P value that causes oscillation, and then the amount of D required to control it.
+Некоторые советуют настраивать P и D с выключенным Dmin. Идея в том, чтобы определить значение P, вызывающее колебания, а затем количество D, необходимое для их контроля.
 
-The pilot should first set D to about a third of P, push both upwards stepwise until P oscillation occurs, eg during tight fast turns, then back off both P and D until there is only a hint of P oscillation remaining. Then D can be brought up to a value that controls it, which usually would be about a number close to or just below the P value. Freestylers should use this value for Dmin. They may then be able to drive P higher until P oscillations just re-occur, and use Dmax at a higher value to control it. This should give optimal propwash handling as well.
+Пилоту следует сначала задать D около трети P, пошагово поднимать оба вверх, пока не возникнут колебания P, например во время тесных быстрых поворотов, затем отступить и с P, и с D, пока не останется лишь намёк на колебания P. После этого D можно поднять до значения, которое их контролирует, — обычно это число около значения P или чуть ниже его. Фристайлерам следует использовать это значение для Dmin. Затем они, возможно, смогут поднять P выше, пока колебания P снова не появятся, и использовать Dmax с более высоким значением для их контроля. Это также должно дать оптимальную обработку propwash.
 
-## Will adding D_min improve prop wash handling?
+## Улучшит ли добавление D_min обработку propwash? {#will-adding-d_min-improve-prop-wash-handling}
 
-If the Dmin value is set to your optimal D value, and Dmax is set to a higher value, this is likely to improve propwash.
+Если значение Dmin задано равным вашему оптимальному значению D, а Dmax задано выше, это, вероятно, улучшит propwash.
 
-If the Dmin value is set below the optimal D value, to keep motors cool / make the quad more responsive / improve bent prop tolerance, eg for racing, then propwash will likely be worse.
+Если значение Dmin задано ниже оптимального значения D, чтобы держать моторы холодными / сделать квад более отзывчивым / улучшить терпимость к погнутым пропеллерам, например для гонок, то propwash, вероятно, станет хуже.
 
-During propwash events, D typically climbs only about half-way to the Dmax value. The 'sensitivity' of the Dmin code to propwash is affected by the `d_min_boost_gain` parameter. Higher gains will push D up more quickly and more aggressively. The default is conservative. It can be set to 30-35 on most reasonable quads, and to 40-45 on really clean freestyle builds.
+Во время событий propwash D обычно поднимается только примерно на половину пути к значению Dmax. На «чувствительность» кода Dmin к propwash влияет параметр `d_min_boost_gain`. Более высокие усиления будут поднимать D быстрее и агрессивнее. Значение по умолчанию консервативно. Его можно задать 30–35 на большинстве разумных квадов и 40–45 на действительно чистых фристайл-сборках.
 
-If propwash is the primary problem, and motors are cool, bring the d_max value up, and the `d_min_boost_gain` up.
+Если propwash — основная проблема, а моторы холодные, поднимите значение d_max и `d_min_boost_gain`.
 
-For fine tuning of that kind, it's best to make a blackbox log with the debug mode set to D_MIN. This will show the amount of D you're actually getting at different times in the flight.
+Для такой тонкой настройки лучше всего сделать лог blackbox с режимом отладки D_MIN. Это покажет количество D, которое вы фактически получаете в разные моменты полёта.
 
-## Will adding d_min improve overshoot control?
+## Улучшит ли добавление d_min контроль перерегулирования? {#will-adding-d_min-improve-overshoot-control}
 
-Yes so long as it's overall effect is to give more D than you'd otherwise have had. The increase in D from the d_min boost effect is timed to work at exactly the best time to help control overshoot.
+Да, если её общий эффект состоит в том, чтобы дать больше D, чем у вас было бы иначе. Увеличение D от эффекта буста d_min синхронизировано так, чтобы работать точно в лучший момент для помощи в контроле перерегулирования.
 
-## What about the 'd_min_advance' parameter?
+## А что насчёт параметра 'd_min_advance'? {#what-about-the-d_min_advance-parameter}
 
-`D_min_advance` speeds up of onset of the boost effect, by boosting D when setpoint changes (as well as when gyro changes). Changes in setpoint happen immediately you move the sticks, before the quad starts to move, and before the gyro detects any change at all.
+`D_min_advance` ускоряет наступление эффекта буста, поднимая D при изменениях уставки (а также при изменениях гироскопа). Изменения уставки происходят сразу, как вы двигаете стики, до того как квад начнёт двигаться и до того как гироскоп вообще обнаружит какое-либо изменение.
 
-The default is 20, which is very little.
+Значение по умолчанию — 20, что очень мало.
 
-Zero advance is best for racers, and probably for most quads.
+Нулевой advance лучше всего для гонщиков и, вероятно, для большинства квадов.
 
-Stronger advance (up to 100, say) will push D up very early and that may improve overshoot control on some freestyle setups and in LOS quads that target extremely high maximum roll rates and are very susceptible to overshoot.
+Более сильный advance (скажем, до 100) будет поднимать D очень рано, и это может улучшить контроль перерегулирования на некоторых фристайл-конфигурациях и на LOS-квадах, которые нацелены на чрезвычайно высокие максимальные rates крена и очень подвержены перерегулированию.
 
-Because strong advance adds delay, try to use the lowest value possible. Always try it at zero, and if there is no apparent change in the handling of the quad, use zero.
+Поскольку сильный advance добавляет задержку, старайтесь использовать как можно меньшее значение. Всегда пробуйте его на нуле, и если в управлении квадом нет заметных изменений, используйте ноль.
 
-With an advance of zero, the D boost won't start until the motors start to turn the quad, which will happen some time after the sticks are moved. This allows FF and P to 'get started' on turning the quad early, and without any suppression by D, maximising initial turn responsiveness. But for very responsive quads, a gyro derived boost signal can come on a bit too late. Adding some advance will bring start boosting D as the sticks are moved, without waiting for the motors to spin.
+При advance, равном нулю, буст D не начнётся, пока моторы не начнут поворачивать квад, что произойдёт через некоторое время после движения стиков. Это позволяет FF и P «начать» поворачивать квад раньше и без какого-либо подавления со стороны D, максимизируя начальную отзывчивость при повороте. Но для очень отзывчивых квадов сигнал буста, производный от гироскопа, может приходить немного слишком поздно. Добавление некоторого advance начнёт поднимать D по мере движения стиков, не дожидаясь раскрутки моторов.
 
-## What about the `d_min_boost_gain` parameter?
+## А что насчёт параметра `d_min_boost_gain`? {#what-about-the-d_min_boost_gain-parameter}
 
-`d_min_boost_gain` determines how quickly, and strongly, D is boosted in response to flips and rolls and propwash.
+`d_min_boost_gain` определяет, насколько быстро и сильно поднимается D в ответ на сальто, бочки и propwash.
 
-The default value of 20 is safe for the majority of quads. 30-35 is a good value for a clean freestyle quad. Some extremely noise free quads can be OK with gain at 40-45.
+Значение по умолчанию 20 безопасно для большинства квадов. 30–35 — хорошее значение для чистого фристайл-квада. Некоторые исключительно бесшумные квады могут нормально работать с усилением 40–45.
 
-Dmin gain at the default of 20 is optimal for racers. It will keep D at the Dmin value most of the time, only coming up for stronger moves to prevent overshoot. It will not help much for propwash like this but gives the racer all the responsiveness and overshoot control benefits.
+Усиление Dmin на значении по умолчанию 20 оптимально для гонщиков. Оно будет держать D на значении Dmin большую часть времени, поднимаясь только при более сильных движениях для предотвращения перерегулирования. Так оно не очень поможет с propwash, но даёт гонщику все преимущества отзывчивости и контроля перерегулирования.
 
-Dmin gain of 35 is good for freestyle generally. Higher values to about 40-45 may be used on very clean quads but are best checked by logging with the debug set to D_MIN to check exactly what is happening.
+Усиление Dmin 35 хорошо для фристайла в целом. Более высокие значения до примерно 40–45 можно использовать на очень чистых квадах, но лучше всего проверять их логированием с отладкой D_MIN, чтобы точно увидеть, что происходит.
 
-The ideal gain value should result in little or no boost in gentle forward flight but a quick and significant boost effect with propwash.
+Идеальное значение усиления должно давать небольшой буст или его отсутствие в плавном прямом полёте, но быстрый и значительный эффект буста при propwash.
 
-Note that high Dmin gain will make the Dmin boost come on whenever there is fast quad movement or shaking. If set high, a bent prop, or any other shaking process, may cause D to go to the Dmax value, and you may then get a lot of D mediated motor heating. Hence it is really important not to use high gain and high Dmax value unless the build is clean and shake-free.
+Учтите, что высокое усиление Dmin заставит буст Dmin включаться всякий раз, когда есть быстрое движение или тряска квада. Если задать его высоким, погнутый пропеллер или любой другой процесс тряски может заставить D уйти к значению Dmax, и тогда вы можете получить сильный нагрев моторов, опосредованный D. Поэтому действительно важно не использовать высокое усиление и высокое значение Dmax, если сборка не чистая и не свободна от тряски.
 
-High Dmin gains should only be used for really clean builds that won't be flown with bad props.
+Высокие значения усиления Dmin следует использовать только для действительно чистых сборок, на которых не будут летать с плохими пропеллерами.
 
-If the quad can be logged, the ideal gain value for general use is where the realtime D value is at the minimum value in normal flight (not sitting exactly on the min value, but going up a tiny bit at times), and rising to about half way to max in propwash, and to Dmax with flips and rolls. Logging is really helpful to properly optimise the gain value.
+Если квад можно логировать, идеальное значение усиления для общего использования — то, при котором значение D в реальном времени находится на минимуме в обычном полёте (не ровно на минимуме, но время от времени немного поднимается), поднимается примерно до половины пути к максимуму при propwash и до Dmax при сальто и бочках. Логирование действительно помогает правильно оптимизировать значение усиления.
 
-## How do I know what the actual value of D is that I'm getting during a flight?
+## Как узнать, какое фактическое значение D я получаю во время полёта? {#how-do-i-know-what-the-actual-value-of-d-is-that-im-getting-during-a-flight}
 
-1.  Use the OSD: Enter `set debug_mode = D_MIN` in the CLI, and set your OSD to show debug2 on-screen. The number you see is roll D times ten. If it shows 350, you have 35 of D at that instant.
+1.  Используйте OSD: введите `set debug_mode = D_MIN` в CLI и настройте OSD на отображение debug2 на экране. Число, которое вы видите, — это D по крену, умноженное на десять. Если оно показывает 350, у вас в этот момент D равен 35.
 
-2.  Make a log: Enter `set debug_mode = D_MIN` in the CLI. Debug2 in blackbox explorer will show instantaneous D on roll, and debug3 shows D on pitch (note the numerical values are expressed as D\*10).
+2.  Сделайте лог: введите `set debug_mode = D_MIN` в CLI. Debug2 в blackbox explorer покажет мгновенное D по крену, а debug3 показывает D по тангажу (учтите, что числовые значения выражены как D\*10).
 
-Debug 2 shows D on roll, Debug 3 shows D on pitch. Both are before TPA attenuation.
-Debug 0 shows the gyro contribution, and Debug 1 the setpoint (advance) contribution, to the boosting effect.
+Debug 2 показывает D по крену, Debug 3 показывает D по тангажу. Оба — до ослабления TPA.
+Debug 0 показывает вклад гироскопа, а Debug 1 — вклад уставки (advance) в эффект буста.
 
-Note from @docteh: The debug OSD element in 4.0 and 4.1 shows debug 0 1 2 3 on one big line. You will only see values here if d_min is enabled.
+Примечание от @docteh: элемент OSD debug в 4.0 и 4.1 показывает debug 0 1 2 3 одной большой строкой. Вы увидите здесь значения, только если включён d_min.
 
-## What is the technology behind this?
+## Какая технология стоит за этим? {#what-is-the-technology-behind-this}
 
-Propwash is characterised by gyro oscillations in the 20-60hz range. Quick flips and turns are associated with larger gyro changes at frequencies in the 10-20hz range.
+Propwash характеризуется колебаниями гироскопа в диапазоне 20–60 Гц. Быстрые сальто и повороты связаны с более крупными изменениями гироскопа на частотах в диапазоне 10–20 Гц.
 
-The D_min code:
+Код D_min:
 
-- gets the differential of the gyro (its rate of change),
-- applies an 80hz biquad lowpass filter (to reject high frequency D noise),
-- get its absolute value, then
-- smooths and delays that signal it using a 10hz lowpass filter
-- applies the user specified amount of gain to the smoothed signal
-- boosts D up to a threshold where Dmax is reached.
+- получает дифференциал гироскопа (скорость его изменения),
+- применяет биквадный lowpass-фильтр 80 Гц (чтобы отклонить высокочастотный шум D),
+- получает его абсолютное значение, затем
+- сглаживает и задерживает этот сигнал с помощью lowpass-фильтра 10 Гц
+- применяет заданное пользователем усиление к сглаженному сигналу
+- поднимает D до порога, на котором достигается Dmax.
 
-The short delay from the 10hz filter is good because the boost occurs more towards the end of fast flip, rather than at the beginning. Hence the boost does not dampen the quad's initial responsiveness to commanded inputs.
+Небольшая задержка от фильтра 10 Гц полезна, потому что буст возникает скорее ближе к концу быстрого сальто, а не в начале. Поэтому буст не демпфирует начальную отзывчивость квада на командные вводы.
 
-## Does d_min add more CPU load?
+## Добавляет ли d_min дополнительную нагрузку на CPU? {#does-d_min-add-more-cpu-load}
 
-Yes, but only a tiny bit; one biquad filter and one PT1 filter, and some simple maths. To find out how much extra CPU, temporarily set d_min to zero on all axes and re-check CPU use in the CLI.
+Да, но совсем немного: один биквадный фильтр и один PT1-фильтр плюс немного простой математики. Чтобы узнать, насколько больше CPU это добавляет, временно задайте d_min равным нулю на всех осях и проверьте использование CPU в CLI.
 
-Turning advance to zero reduces the amount of processing required.
+Установка advance в ноль уменьшает объём требуемой обработки.
 
-## Is d_min available on all F3 targets?
+## Доступен ли d_min на всех таргетах F3? {#is-d_min-available-on-all-f3-targets}
 
-No. Some F3 chips don't have enough flash space for d_min. Boards with those chips will not show d_min options in CLI or OSD. Special F3 builds can be made that include d_min, by re-enabling it in the relevant target definition files, but it will be necessary to exclude something else to make room.
+Нет. Некоторым чипам F3 не хватает flash-памяти для d_min. Платы с такими чипами не будут показывать опции d_min в CLI или OSD. Можно сделать специальные сборки F3, включающие d_min, повторно включив его в соответствующих файлах определения таргета, но для освобождения места придётся исключить что-то ещё.
 
-See also:
+См. также:
 
-- [the original d_cut PR7373 by ctzsnooze Jan 2019](https://github.com/betaflight/betaflight/pull/7373)
-- [d_min PR7538, updating d_cut to d_min, by ctzsnooze Feb 2019](https://github.com/betaflight/betaflight/pull/7538)
-- [d_min PR7559, CMS menu changes, by eTracer Feb 2019](https://github.com/betaflight/betaflight/pull/7559)
+- [исходный PR7373 d_cut от ctzsnooze, январь 2019](https://github.com/betaflight/betaflight/pull/7373)
+- [PR7538 d_min, обновление d_cut до d_min, от ctzsnooze, февраль 2019](https://github.com/betaflight/betaflight/pull/7538)
+- [PR7559 d_min, изменения меню CMS, от eTracer, февраль 2019](https://github.com/betaflight/betaflight/pull/7559)
 
 ---

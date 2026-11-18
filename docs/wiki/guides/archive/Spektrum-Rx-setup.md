@@ -1,13 +1,13 @@
-# How to Setup Spektrum Serial Receivers
+# Как настроить последовательные приёмники Spektrum {#how-to-setup-spektrum-serial-receivers}
 
-## Binding
+## Биндинг {#binding}
 
-- [Spektrum Bind Facility](Spektrum-Satellite-Bind-for-3.2)
+- [Функция биндинга Spektrum](Spektrum-Satellite-Bind-for-3.2)
 
-## Telemetry
+## Телеметрия {#telemetry}
 
-- [Howto setup Spektrum SPM4649T Telemetry](Spektrum-SPM4649T-SRXL-Telemetry-setup)
+- [Как настроить телеметрию Spektrum SPM4649T](Spektrum-SPM4649T-SRXL-Telemetry-setup)
 
-## RSSI
+## RSSI {#rssi}
 
-- [Howto use RSSI with Spektrum SPM4649T and other satellites](RSSI-with-Spektrum-SPM4649T-and-other-satellites)
+- [Как использовать RSSI со Spektrum SPM4649T и другими спутниками](RSSI-with-Spektrum-SPM4649T-and-other-satellites)
