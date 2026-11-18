@@ -6,11 +6,11 @@
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 153 / 383 md-файлов (40%), 30 918 / 62 934 строк (49%)
+- **Переведено:** 173 / 383 md-файлов (45%), 36 681 / 62 935 строк (58%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** фаза 4 — `docs/wiki/guides/archive` (20 файлов, 5 762 строки), затем `docs/wiki/boards` (151 файл)
+- **Следующий шаг:** фаза 5 — `docs/wiki/boards` (151 файл, 13 331 строка)
 
 ## Прогресс по фазам
 
@@ -20,8 +20,8 @@
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
 | 3    | `wiki/guides/current`                                    |    94 |     94 | готово   |
-| 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |     18 | в работе |
-| 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
+| 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |     38 | готово   |
+| 5    | `wiki/boards`                                            |   151 |      0 | в работе |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
 | 7    | `sponsors`, `blog`, `src/pages`, компоненты              |    11 |      9 | в работе |
 | 8    | Финальная вычитка, поиск, вёрстка                        |     — |      — | ожидает  |
@@ -55,3 +55,4 @@
 - 2026-11-18 — шестнадцатый батч `docs/wiki/release` (8 файлов release notes: 3.5, 4.0, 4.1, 4.2, 4.4, 4.5, 2025.12, 2026.6); build OK, коммит `a1f1361`.
 - 2026-11-18 — семнадцатый батч `docs/wiki/release/older` (3.0, 3.1, 3.2, 3.4); `anchors.mjs` проставил 268 якорей, verify с 1 допустимым предупреждением (список значений протоколов), build OK, коммит `e36af5f`. Фаза `release` — 12/12 файлов.
 - 2026-11-18 — восемнадцатый батч `docs/wiki/tuning` (6 файлов: 3.4, 3.5, 4.0, 4.1, 4.2, 4.3); якоря расставлены, verify и build OK, коммиты `edc6d25`, `5e90d3d`, `9ef0a8e`, `45b6ef2`. Фаза `tuning` — 6/6 файлов.
+- 2026-11-18 — девятнадцатый батч `docs/wiki/guides/archive`: 16 малых страниц (`6ecac76`), затем крупные `DSHOT-ESC-Protocol-3-1`, `Gyro-And-Dterm-Filtering-Recommendations-3-1`, `Betaflight-4.0-CLI-commands`, `Betaflight-4.5-CLI-commands` (`98310a3`); якоря расставлены, verify и build OK. Фаза `guides/archive` — 20/20 файлов.

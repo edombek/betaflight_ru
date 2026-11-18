@@ -15,8 +15,8 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | Фаза | Каталог                                                             |  Файлов |  Строк |                   Батчей (план) | Статус   |
 | ---- | ------------------------------------------------------------------- | ------: | -----: | ------------------------------: | -------- |
 | 2    | `docs/wiki/getting-started` + `docs/wiki/app`                       |      32 |  3 373 |                             3–4 | готово   |
-| 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | в работе |
-| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | в работе |
+| 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | готово   |
+| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | готово   |
 | 5    | `docs/wiki/boards`                                                  |     151 | 13 180 |                             ~12 | ожидает  |
 | 6    | `docs/development`                                                  |      56 | 12 733 |                             ~10 | ожидает  |
 | 7    | `docs/sponsors`, `blog`, `src/pages`, UI-компоненты                 | 11 + UI |   ~560 |                              ~2 | в работе |
@@ -64,3 +64,6 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | 19   | `wiki/release` (8 release notes)                            | a1f1361 | OK     | OK    |
 | 20   | `wiki/release/older` (3.0, 3.1, 3.2, 3.4)                   | e36af5f | OK     | OK    |
 | 21   | `wiki/tuning` (3.4, 3.5, 4.0, 4.1, 4.2, 4.3)                | 45b6ef2 | OK     | OK    |
+| 22   | `guides/archive`, батч 1 (16 малых страниц)                 | 6ecac76 | OK     | OK    |
+| 23   | `guides/archive`, батч 2 (DSHOT, Gyro/Dterm)                | 98310a3 | OK     | OK    |
+| 24   | `guides/archive`, батч 3 (CLI 4.0 и 4.5)                    | 98310a3 | OK     | OK    |
