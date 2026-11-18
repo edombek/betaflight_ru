@@ -1,11 +1,11 @@
-3.1.7 : this target should be back to normal with DSHOT support on motors 1-4.
+3.1.7: эта цель снова должна работать нормально, с поддержкой DSHOT на моторах 1-4.
 
-Originally Posted by jdrotor:
-Ok, I figured out the issue today and wasn't sure who to share what I found. The default Resource Mapping for the Singularity FC in BF3.0.1 changed in BF3.1.+. I'm not sure if the board I was working on is an "old" version.
+Оригинальное сообщение от jdrotor:
+Хорошо, сегодня я разобрался в проблеме и не знал, с кем поделиться находкой. Стандартное сопоставление ресурсов для Singularity FC в BF3.0.1 изменилось в BF3.1+. Не уверен, была ли плата, с которой я работал, «старой» версией.
 
-In any case, I remapped the Motor resources back to the mapping in 3.0.1 and the motors arm , etc..
+В любом случае я переназначил ресурсы моторов обратно на сопоставление из 3.0.1, и моторы армируются и т. д.
 
-You should check your mappings to be sure it the same issue; if it is the CLI commands below is what I entered into FC:
+Проверьте свои сопоставления, чтобы убедиться, что проблема та же; если да, ниже приведены команды CLI, которые я ввёл в FC:
 
 `Resource PWM 2 None`
 `Resource PWM 3 None`
@@ -21,9 +21,9 @@ You should check your mappings to be sure it the same issue; if it is the CLI co
 `Resource PWM 4 A13`
 `Resource PWM 5 A14`
 
-I wasn't sure if the PWM's needed to be remapped but I had to free them to remap the Motors 1-4. Hope that helps.
+Я не был уверен, нужно ли переназначать PWM, но мне пришлось освободить их, чтобы переназначить моторы 1-4. Надеюсь, это поможет.
 
-Posted by mixblast:
-I can also confirm that this fixed motors not spinning on 3.1.6 on my Singularity. Apparently it will be fixed in the next betaflight revision https://github.com/betaflight/betaflight/pull/2530
+Сообщение от mixblast:
+Также подтверждаю, что это исправило невращающиеся моторы на 3.1.6 на моей Singularity. Судя по всему, это исправят в следующей ревизии Betaflight https://github.com/betaflight/betaflight/pull/2530
 
-I have also submitted a pull request which lets us use DShot on this target (not for motors 5-6 though). So hopefully that will also be included in 3.2.0 https://github.com/betaflight/betaflight/pull/2657
+Я также отправил pull request, который позволяет использовать DShot на этой цели (правда, не для моторов 5-6). Надеюсь, это тоже войдёт в 3.2.0 https://github.com/betaflight/betaflight/pull/2657

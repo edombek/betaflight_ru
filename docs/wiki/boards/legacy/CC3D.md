@@ -1,11 +1,11 @@
-## Flashing Cleanflight/BetaFlight to CC3D with Mainport and FTDI Video:
+## Прошивка Cleanflight/BetaFlight на CC3D через Mainport и FTDI (видео): {#flashing-cleanflightbetaflight-to-cc3d-with-mainport-and-ftdi-video}
 
 https://www.youtube.com/watch?v=5wjvJAMEMz0
 
-## Beeper setup
+## Настройка бипера {#beeper-setup}
 
-Posted by handsomejackuk:
-so i have figured out that I need to configure resources separately in betaflight 3.16 and so far on cc3d have setup my buzzer on pin 6 as confirmed working with older versions of betaflight...
+Сообщение от handsomejackuk:
+Итак, я выяснил, что в Betaflight 3.16 ресурсы нужно настраивать отдельно, и на данный момент на CC3D я настроил бипер на контакте 6, что подтверждено работающим на более старых версиях Betaflight...
 
 `# resource`
 `resource BEEPER 1 A02`

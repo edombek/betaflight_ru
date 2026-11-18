@@ -1,9 +1,9 @@
-### Note for Serial RX configuration (v3.3.0 and later)
+### Примечание по настройке Serial RX (v3.3.0 и новее) {#note-for-serial-rx-configuration-v330-and-later}
 
-FF*PIKOBLX target explicitly sets `serialrx_inverted` to `ON` as target default value to accommodate Furious FPV's non-standard non-inverting SBUS receiver. This setting \_inverts* the protocol standard of _inverted_ signal and bring it to _non-inverting_ state.
+Цель FF*PIKOBLX явно устанавливает `serialrx_inverted` в `ON` как значение по умолчанию, чтобы поддержать нестандартный неинвертирующий приёмник SBUS от Furious FPV. Эта настройка *инвертирует\* стандарт протокола для _инвертированного_ сигнала и приводит его в _неинвертированное_ состояние.
 
-Caveats with this arrangements
+Ограничения такой схемы
 
-- For standard SBUS receivers, `serialrx_inverted` must be set to `OFF`.
+- Для стандартных приёмников SBUS параметр `serialrx_inverted` должен быть установлен в `OFF`.
 
-- For all other serial RX, `serialrx_inverted` must also be set to `OFF` explicitly, as this setting does persist even when `serialrx_provider` is changed. This phenomenon started with v3.3.0, when old setting of `sbus_inversion` was changed to protocol independent `serialrx_inverted`. The former only affected SBUS and not other protocols.
+- Для всех остальных последовательных RX параметр `serialrx_inverted` также нужно явно установить в `OFF`, поскольку эта настройка сохраняется даже при изменении `serialrx_provider`. Это явление появилось в v3.3.0, когда старую настройку `sbus_inversion` заменили на независимую от протокола `serialrx_inverted`. Прежняя настройка влияла только на SBUS, но не на другие протоколы.

@@ -1,14 +1,14 @@
-# KISSFC
+# KISSFC {#kissfc}
 
 _Keep It Simple Stupid._
 
-## Описание
+## Описание {#description}
 
-KISSFC is a STM32F3 based flight controller with integrated voltage regulator, brushed motor drivers and a shared PPM/UART RX input pin.
+KISSFC — полётный контроллер на базе STM32F3 со встроенным стабилизатором напряжения, драйверами коллекторных моторов и общим контактом входа PPM/UART RX.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F3
 - IMU: MPU6050
@@ -16,35 +16,35 @@ KISSFC is a STM32F3 based flight controller with integrated voltage regulator, b
 - BARO: Нет
 - VCP: Да
 - Аппаратные UART: 3
-- Soft-serials: 2
+- Программные последовательные порты: 2
 - OSD: Нет
-- Blackbox: Yes, External blackbox device connected to UART1 (use PORT2 connector or TX/RX pads)
+- Blackbox: Да, внешнее устройство blackbox подключается к UART1 (используйте разъём PORT2 или площадки TX/RX)
 - PPM/UART общий: UART2
-- Battery Voltage Sensor: Yes, directly connected, no wiring necessary
-- Integrated Voltage Regulator: Yes, unknown voltage limit
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
+- Встроенный стабилизатор напряжения: Да, предельное напряжение неизвестно
 - Мосфеты коллекторных моторов: Да
 - Кнопки: 1 — DFU
 
-### Features
+### Возможности {#features}
 
-- Current Sensor: Yes (as of BF 3.1.6)
-- BlHeli passthrough: No (due to buffered outputs)
-- WS2811 Led Strip: Yes (as of BF 3.1)
+- Датчик тока: Да (начиная с BF 3.1.6)
+- Passthrough BlHeli: Нет (из-за буферизованных выходов)
+- LED-лента WS2811: Да (начиная с BF 3.1)
 - Транспондер: Нет
 
-### KISS FC Betaflight additional features pad assigments
+### Дополнительные назначения площадок KISS FC в Betaflight {#kiss-fc-betaflight-additional-features-pad-assigments}
 
-| PAD ON KISS FC | PIN ON MCU | BF FEATURE     |
-| -------------- | ---------- | -------------- |
-| PITCH          | A02        | Current sensor |
-| PWM5 (Motor 5) | A06        | LED strip      |
-| AUX1           | A13        | Softserial 1   |
-| ROLL           | A15        | Softserial 2   |
+| ПЛОЩАДКА KISS FC | КОНТАКТ MCU | ФУНКЦИЯ BF   |
+| ---------------- | ----------- | ------------ |
+| PITCH            | A02         | Датчик тока  |
+| PWM5 (Мотор 5)   | A06         | LED-лента    |
+| AUX1             | A13         | Softserial 1 |
+| ROLL             | A15         | Softserial 2 |
 
-Softserial pad assignment can be changed with the `resource` command. Current sensor and LED strip assignments are hard-coded and can not be changed runtime at the moment.
-By default the pads are assigned to their original function (see pad name) and need to be freed to be able to assign one of the alternate features shown in the table above.
+Назначение площадок Softserial можно изменить командой `resource`. Назначения датчика тока и LED-ленты жёстко заданы и на данный момент не могут быть изменены во время работы.
+По умолчанию площадки назначены на свою исходную функцию (см. название площадки), и их нужно освободить, чтобы назначить одну из альтернативных функций из таблицы выше.
 
-First free all (or some) resources:
+Сначала освободите все (или некоторые) ресурсы:
 
 `resource PWM 2 NONE`
 
@@ -54,70 +54,70 @@ First free all (or some) resources:
 
 `resource PWM 5 NONE`
 
-Assign resources for soft-serial:
+Назначьте ресурсы для soft-serial:
 
 `resource SERIAL_TX 11 A13`
 
 `resource SERIAL_TX 12 A15`
 
-## Аппаратные проекты (если доступны)
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [Flyduino.net](https://flyduino.net)
 
-Available here: http://flyduino.net/KISS-FC-32bit-Flight-Controller-V103_1
+Доступно здесь: http://flyduino.net/KISS-FC-32bit-Flight-Controller-V103_1
 
-## Разработчики
+## Разработчики {#designers}
 
-_(add your name here if you conributed to the design of this board)_
+_(добавьте своё имя здесь, если вы участвовали в разработке этой платы)_
 
 [fedorcomander](https://github.com/fedorcomander)
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
 _(добавьте здесь ссылки на платы, похожие по возможностям или функциям, но прошиваемые этим таргетом)_
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-_(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
+_(добавьте часто задаваемые вопросы, известные проблемы и обходные пути, относящиеся именно к этой плате. Ссылайтесь на связанные issue или pull request в GitHub)_
 
-### Maximum gyro update / PID loop frequency
+### Максимальная частота обновления гироскопа / цикла PID {#maximum-gyro-update--pid-loop-frequency}
 
-The KISS FC features an onboard MPU6050 gyro that is connected with I2C and is thereby limited to 4kHz gyro update frequency and 4kHz PID loop frequency.
+На KISS FC есть встроенный гироскоп MPU6050, подключённый по I2C, из-за чего частота обновления гироскопа ограничена 4 кГц, а частота цикла PID — 4 кГц.
 
-### ESC Telemetry (ESC Sensor)
+### Телеметрия ESC (датчик ESC) {#esc-telemetry-esc-sensor}
 
-When using KISS 24RE ESCs, you use the ESC telemetry by connecting the ESC telemetry wire to the TLM pads on the KISS FC board.
-To get ESC telemetry working with the TLM pads when using pre-BF 3.2, you will need to solder-bridge the TX3/RX3 pads on the bottom of the KISS FC board. In BF 3.2 the solder-bridge is not needed any more, with CLI command is `set esc_sensor_halfduplex = ON` you can set the UART to except TX and RX signals on the same pad.
+При использовании ESC KISS 24RE телеметрия ESC используется путём подключения провода телеметрии ESC к площадкам TLM на плате KISS FC.
+Чтобы телеметрия ESC работала через площадки TLM в версиях до BF 3.2, нужно соединить пайкой площадки TX3/RX3 на обратной стороне платы KISS FC. В BF 3.2 перемычка больше не нужна: командой CLI `set esc_sensor_halfduplex = ON` можно настроить UART на приём и передачу сигналов TX и RX на одной площадке.
 
-How to enable/use ESC Telemetry:
+Как включить и использовать телеметрию ESC:
 
-1. Create solder-brigde between TX3/RX3 on the bottom of the KISS FC board.
-2. Connect ESC telemetry wires to the TLM pads
-3. Start the Betaflight App
-4. Open Ports Tab
-5. Select `ESC` for `Sensor Input` on `UART3`.
-6. Hit Save & Reboot.
-7. Open Configuration Tab
-8. Enable `VBAT_SENSOR` feature. Select `ESC Sensor` for `Voltage Meter Type`
-9. Enable `CURRENT_SENSOR` feature. Select `ESC Sensor` for `Current Meter Type`.
-10. Hit Save & Reboot.
+1. Создайте перемычку пайкой между TX3/RX3 на обратной стороне платы KISS FC.
+2. Подключите провода телеметрии ESC к площадкам TLM
+3. Запустите приложение Betaflight
+4. Откройте вкладку Ports
+5. Выберите `ESC` в поле `Sensor Input` для `UART3`.
+6. Нажмите Save & Reboot.
+7. Откройте вкладку Configuration
+8. Включите функцию `VBAT_SENSOR`. Выберите `ESC Sensor` в поле `Voltage Meter Type`
+9. Включите функцию `CURRENT_SENSOR`. Выберите `ESC Sensor` в поле `Current Meter Type`.
+10. Нажмите Save & Reboot.
 
-### Motor order
+### Порядок моторов {#motor-order}
 
-KISS original firmware uses another motor layout pattern than Betaflight uses. There is no need to resolder the motors anymore. Betaflight has an build-in mixer to assign the right motor to the right pad, just solder the motors to the correspondig pads (Motor 1 -> PWM1, Motor 2 -> PWM2, ...). Betaflight will do the rest.
+Оригинальная прошивка KISS использует другую схему расположения моторов, чем Betaflight. Перепаивать моторы больше не нужно. В Betaflight есть встроенный микшер, который назначает нужный мотор на нужную площадку: просто припаяйте моторы к соответствующим площадкам (Мотор 1 -> PWM1, Мотор 2 -> PWM2, ...). Остальное Betaflight сделает сам.
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-Pinouts, schematics and RX wiring: http://nathan.vertile.com/blog/2016/07/29/betaflight-kiss-flight-controller/#pinout
+Распиновка, схемы и подключение RX: http://nathan.vertile.com/blog/2016/07/29/betaflight-kiss-flight-controller/#pinout
 
-Rcgroups Thread: http://www.rcgroups.com/forums/showthread.php?t=2555204
+Тема на Rcgroups: http://www.rcgroups.com/forums/showthread.php?t=2555204

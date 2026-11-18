@@ -1,16 +1,16 @@
-# SIRINFPV
+# SIRINFPV {#sirinfpv}
 
-_OSD and VTX_
+_OSD и VTX_
 
-## Описание
+## Описание {#description}
 
-The SirinFPV board integrates a Betaflight OSD and VTX.
+Плата SirinFPV объединяет OSD Betaflight и VTX.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-_TODO: (update to match the target)_
+_TODO: (обновить в соответствии с таргетом)_
 
 - MCU: STM32F3
 - IMU: MPU6050 (SPI)
@@ -21,56 +21,56 @@ _TODO: (update to match the target)_
 - OSD: Нет
 - Blackbox: Нет
 - PPM/UART общий: UART2
-- Battery Voltage Sensor: Yes, directly connected, no wiring necessary
-- Integrated Voltage Regulator: Yes, unknown voltage limit
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
+- Встроенный стабилизатор напряжения: Да, предельное напряжение неизвестно
 - Мосфеты коллекторных моторов: Да
 - Кнопки: 1 — DFU
 
-### Features
+### Возможности {#features}
 
-_TODO: (update to match the target)_
+_TODO: (обновить в соответствии с таргетом)_
 
-- Current Sensor: Not implemented
-- BlHeli passthrough: No (due to buffered outputs)
-- WS2811 Led Strip: Not implemented
+- Датчик тока: не реализован
+- Passthrough BlHeli: Нет (из-за буферизованных выходов)
+- LED-лента WS2811: не реализована
 - Транспондер: Нет
 
-## Аппаратные проекты (если доступны)
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
 `schematics, etc.`
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 `name of manufacturers and distributors for this specific board, variants go below`
 
-Available here: `link to purchase`
+Доступно здесь: `link to purchase`
 
-## Разработчики
+## Разработчики {#designers}
 
 [Savaga](https://github.com/savaga)
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
 [Savaga](https://github.com/savaga)
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
 - [OMNIBUS](/docs/wiki/boards/archive/OMNIBUS)
 
-## Варианты
+## Варианты {#variants}
 
 _(добавьте здесь ссылки на платы, похожие по возможностям или функциям, но прошиваемые этим таргетом)_
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-_(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
+_(добавьте часто задаваемые вопросы, известные проблемы и обходные пути, относящиеся именно к этой плате. Ссылайтесь на связанные issue или pull request в GitHub)_
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-_(add setup guides and instructional material here)_
+_(добавьте здесь руководства по настройке и обучающие материалы)_
 
-Rcgroups Thread: `link goes here`
+Тема на Rcgroups: `link goes here`

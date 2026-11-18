@@ -1,16 +1,16 @@
-# CrazyBee F3 FR
+# CrazyBee F3 FR {#crazybee-f3-fr}
 
-![CrazyBee F3 FR front](./images/CrazyBeeF3FRtop.jpg)
-![CrazyBee F3 FR back](./images/CrazyBeeF3FRbottom.jpg)
+![CrazyBee F3 FR, вид спереди](./images/CrazyBeeF3FRtop.jpg)
+![CrazyBee F3 FR, вид сзади](./images/CrazyBeeF3FRbottom.jpg)
 
-## Описание
+## Описание {#description}
 
-CrazyBee F3 flight controller is a Highly integrated board for 1S Whoop brushless racing drone.
-It might be the world first Tiny whoop size brushless flight controller which integrated Receiver/4in1 ESC/OSD/Current Meter.
+Полётный контроллер CrazyBee F3 — высокоинтегрированная плата для гоночного дрона 1S Whoop с бесколлекторными моторами.
+Возможно, это первый в мире бесколлекторный полётный контроллер размера Tiny Whoop со встроенным приёмником, 4-in-1 ESC, OSD и измерителем тока.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware and Features
+### Аппаратное обеспечение и возможности {#hardware-and-features}
 
 - MCU: STM32F303CCT6
 - IMU: MPU6000 (SPI)
@@ -18,71 +18,71 @@ It might be the world first Tiny whoop size brushless flight controller which in
 - VCP: Да
 - OSD: Betaflight OSD
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: yes, booster, 5V/800mA
-- Integrated Current sensor：Max 14A, could be modified to 28A by replace resistor
-- Integrated FrSky compatible receiver: FrSky_D(D8) and FrSky_X(D16) switchable mode
-- Buttons: 1 (Receiver bind button)
-- Integrated 4x Blheli_s ESC: Max 5A per ESC
-- ESC Connector: 3-pin, PicoBlade 1.25mm pitch
-- Beeper output: 2-pin, soldering pad
-- 4 Rx Indicating LEDs: 2 x red and 2 x white
+- Встроенный стабилизатор напряжения: да, повышающий, 5V/800 мА
+- Встроенный датчик тока: макс. 14A, можно изменить до 28A заменой резистора
+- Встроенный приёмник, совместимый с FrSky: переключаемые режимы FrSky_D (D8) и FrSky_X (D16)
+- Кнопки: 1 (кнопка привязки приёмника)
+- Встроенный 4-in-1 ESC Blheli_s: макс. 5A на ESC
+- Разъём ESC: 3-контактный, PicoBlade с шагом 1.25 мм
+- Выход бипера: 2-контактная контактная площадка для пайки
+- 4 индикаторных светодиода RX: 2 красных и 2 белых
 
-## Сопоставление ресурсов
+## Сопоставление ресурсов {#resource-mapping}
 
-| Метка            | Контакт | Timer     | DMA | По умолчанию | Note                 |
-| ---------------- | ------- | --------- | --- | ------------ | -------------------- |
-| MPU6000_INT_EXTI | PC13    |           |     |              |                      |
-| MPU6000_CS_PIN   | PA4     |           |     |              | SPI1                 |
-| MPU6000_SCK_PIN  | PA5     |           |     |              | SPI1                 |
-| MPU6000_MISO_PIN | PA6     |           |     |              | SPI1                 |
-| MPU6000_MOSI_PIN | PA7     |           |     |              | SPI1                 |
-| OSD_CS_PIN       | PB1     |           |     |              | SPI1                 |
-| OSD_SCK_PIN      | PA5     |           |     |              | SPI1                 |
-| OSD_MISO_PIN     | PA6     |           |     |              | SPI1                 |
-| OSD_MOSI_PIN     | PA7     |           |     |              | SPI1                 |
-| RX_CS_PIN        | PB12    |           |     |              | SPI2                 |
-| RX_SCK_PIN       | PB13    |           |     |              | SPI2                 |
-| RX_MISO_PIN      | PB14    |           |     |              | SPI2                 |
-| RX_MOSI_PIN      | PB15    |           |     |              | SPI2                 |
-| RX_GDO0_PIN      | PA8     |           |     |              |                      |
-| RX_BIND_PIN      | PA9     |           |     |              |                      |
-| RX_LED_PIN       | PA10    |           |     |              |                      |
-| PWM1             | PB8     | TIM8, CH2 |     |              |                      |
-| PWM2             | PB9     | TIM8, CH3 |     |              |                      |
-| PWM3             | PA3     | TIM2, CH4 |     |              |                      |
-| PWM4             | PA2     | TIM15,CH1 |     |              |                      |
-| VBAT_ADC_PIN     | PA0     |           |     |              | ADC1                 |
-| RSSI_ADC_PIN     | PA1     |           |     |              | ADC1                 |
-| BEEPER           | PC15    |           |     |              |                      |
-| UART3 TX         | PB10    |           |     |              | will add pinout soon |
-| UART3 RX         | PB11    |           |     |              | will add pinout soon |
+| Метка            | Контакт | Таймер    | DMA | По умолчанию | Примечание                       |
+| ---------------- | ------- | --------- | --- | ------------ | -------------------------------- |
+| MPU6000_INT_EXTI | PC13    |           |     |              |                                  |
+| MPU6000_CS_PIN   | PA4     |           |     |              | SPI1                             |
+| MPU6000_SCK_PIN  | PA5     |           |     |              | SPI1                             |
+| MPU6000_MISO_PIN | PA6     |           |     |              | SPI1                             |
+| MPU6000_MOSI_PIN | PA7     |           |     |              | SPI1                             |
+| OSD_CS_PIN       | PB1     |           |     |              | SPI1                             |
+| OSD_SCK_PIN      | PA5     |           |     |              | SPI1                             |
+| OSD_MISO_PIN     | PA6     |           |     |              | SPI1                             |
+| OSD_MOSI_PIN     | PA7     |           |     |              | SPI1                             |
+| RX_CS_PIN        | PB12    |           |     |              | SPI2                             |
+| RX_SCK_PIN       | PB13    |           |     |              | SPI2                             |
+| RX_MISO_PIN      | PB14    |           |     |              | SPI2                             |
+| RX_MOSI_PIN      | PB15    |           |     |              | SPI2                             |
+| RX_GDO0_PIN      | PA8     |           |     |              |                                  |
+| RX_BIND_PIN      | PA9     |           |     |              |                                  |
+| RX_LED_PIN       | PA10    |           |     |              |                                  |
+| PWM1             | PB8     | TIM8, CH2 |     |              |                                  |
+| PWM2             | PB9     | TIM8, CH3 |     |              |                                  |
+| PWM3             | PA3     | TIM2, CH4 |     |              |                                  |
+| PWM4             | PA2     | TIM15,CH1 |     |              |                                  |
+| VBAT_ADC_PIN     | PA0     |           |     |              | ADC1                             |
+| RSSI_ADC_PIN     | PA1     |           |     |              | ADC1                             |
+| BEEPER           | PC15    |           |     |              |                                  |
+| UART3 TX         | PB10    |           |     |              | распиновка будет добавлена позже |
+| UART3 RX         | PB11    |           |     |              | распиновка будет добавлена позже |
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 https://www.banggood.com/Racerstar-Crazybee-F3-Flight-Controller-4-IN-1-5A-1S-Blheli_S-ESC-Compatible-FrSky-D8-Receiver-p-1262972.html
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-## FAQ & Known Issues {#faq--known-issues}
+## Частые вопросы и известные проблемы {#faq--known-issues}
 
-- The board specifications claim DSHOT600-ready, but due to the use of a type L (BB1 24MHz) ESC, only DSHOT300 is reliably supported, although DSHOT600 seems to be working for quite a few people. But just how clean that ESC control signal is when using DSHOT600, is untested. For a discussion on this, see https://www.rcgroups.com/forums/showthread.php?3036325-Racerstar-Crazybee-F3-Ultimate-Micro-AIO-FC%21-1S-5A-BlheliS-FrSky-Flysky-OSD/page3 .
-- The factory default GYRO / PID config is 8KHz / 2KHz . There are reports that this may lead to possible instability and 4KHz / 4KHz is recommended.
+- В характеристиках платы заявлена готовность к DSHOT600, но из-за использования ESC типа L (BB1 24 МГц) надёжно поддерживается только DSHOT300, хотя у многих DSHOT600 вроде бы работает. Насколько чист сигнал управления ESC при DSHOT600, не проверялось. Обсуждение: https://www.rcgroups.com/forums/showthread.php?3036325-Racerstar-Crazybee-F3-Ultimate-Micro-AIO-FC%21-1S-5A-BlheliS-FrSky-Flysky-OSD/page3 .
+- Заводская конфигурация GYRO / PID — 8 кГц / 2 кГц. Есть сообщения, что это может приводить к нестабильности; рекомендуется 4 кГц / 4 кГц.
 
-Specific information for the factory supplied Betaflight 3.3.0 version:
+Особая информация для заводской версии Betaflight 3.3.0:
 
-- The DSHOT beeper function does not work.
-- When turtle mode ("Flip over after Crash") is activated, the FC will only arm if the failsafe timeout is 1s (10 \* 0.1s) or more. If the timeout is set lower than that, you may see the motors shortly try to spin up and then stop, and then the quad will not be armed. Rumour has it that this is fixed in BF 3.4 .
+- Функция бипера DSHOT не работает.
+- Когда активирован режим черепахи ("Flip over after Crash"), FC армируется, только если таймаут failsafe равен 1 с (10 \* 0.1 с) или больше. Если таймаут меньше, моторы могут ненадолго попытаться раскрутиться и остановиться, после чего квадрокоптер не армируется. Говорят, это исправлено в BF 3.4.
 
-FRSKY Version:
+Версия FRSKY:
 
-- To bind to your Taranis, you need to be running the non-eu OpenTX version, which allows you to use the required D8 setting to bind to the RX. The factory default BF receiver mode is FRSKY_X, so remember to configure this if needed.
-- FrSky X (8 / 16 channels) and FrSky D (8 channels) work both reliably, including in combination with crash flip / DShot beacon, as long as the TELEMETRY feature is disabled;
-  Basic telemetry information like RSSI and battery voltage will be sent even when the TELEMETRY feature is disabled;
-- On FrSky D, the TELEMETRY feature causes occasional dropouts, depending on how many sensors (BARO, GPS, ...) are enabled, probably due to a timing overrun;
-- On FrSky X, the TELEMETRY feature causes hard lockups due to a bug in the telemetry generation code.
+- Чтобы привязаться к Taranis, нужна версия OpenTX для не-ЕС, позволяющая использовать необходимую настройку D8 для привязки к RX. Заводской режим приёмника BF — FRSKY_X, поэтому при необходимости не забудьте это настроить.
+- FrSky X (8/16 каналов) и FrSky D (8 каналов) работают надёжно, в том числе вместе с crash flip / DShot beacon, если функция TELEMETRY отключена;
+  Базовая телеметрия, такая как RSSI и напряжение батареи, передаётся даже при отключённой функции TELEMETRY;
+- На FrSky D функция TELEMETRY вызывает периодические пропадания связи в зависимости от количества включённых датчиков (BARO, GPS, ...), вероятно, из-за переполнения по времени;
+- На FrSky X функция TELEMETRY вызывает жёсткие зависания из-за ошибки в коде формирования телеметрии.
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-User Manual: http://img.banggood.com/file/products/20180209021414Crazybeef3.pdf
+Руководство пользователя: http://img.banggood.com/file/products/20180209021414Crazybeef3.pdf

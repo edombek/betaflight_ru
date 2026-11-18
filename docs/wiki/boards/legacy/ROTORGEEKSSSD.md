@@ -1,68 +1,68 @@
-# RG SSD
+# RG SSD {#rg-ssd}
 
-## Описание
+## Описание {#description}
 
-The Rotorgeeks SSD is an F3 based flight controller with best-in-class components, an intelligent layout and a great price.
+Rotorgeeks SSD — полётный контроллер на базе F3 с компонентами лучшего класса, продуманной компоновкой и отличной ценой.
 
-It features native DSHOT support, MPU6000 (SPI), 5 UARTs, Onboard low-profile IR LEDs for integration into lap timing systems, high current 5V supply, direct battery connection up to 6S, MicroSD slot for blackbox.
+Он поддерживает нативный DSHOT, MPU6000 (SPI), 5 UART, встроенные низкопрофильные ИК-светодиоды для интеграции в системы хронометража, мощное питание 5V, прямое подключение батареи до 6S и слот MicroSD для blackbox.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F303RCT6
 - IMU: MPU6000 (SPI)
 - Прерывание IMU: Да
 - BARO: Нет
 - VCP: Да
-- Hardware UARTS: 5
+- Аппаратные UART: 5
 - OSD: Нет
-- Blackbox: Yes, micro SD
+- Blackbox: Да, micro SD
 - PPM/UART общий: UART2
-- Battery Voltage Sensor: Yes, integrated
-- Integrated Voltage Regulator: Yes, up to 6S
-- Buttons: no
+- Датчик напряжения батареи: Да, встроенный
+- Встроенный стабилизатор напряжения: Да, до 6S
+- Кнопки: нет
 
-### Features
+### Возможности {#features}
 
-- IR LEDs for lap timing sytem
-- Current Sensor: has input pin
+- ИК-светодиоды для системы хронометража
+- Датчик тока: есть входной контакт
 - Passthrough BLHeli: Да
-- WS2811 Led Strip: Yes, with 5V supply
-- Transponder: see IR LEDs
+- LED-лента WS2811: Да, с питанием 5V
+- Транспондер: см. ИК-светодиоды
 
-## Аппаратные проекты (если доступны)
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [Rotorgeeks](http://rotorgeeks.com)
 
-Available here: http://rotorgeeks.com/index.php?route=product/product&product_id=676
+Доступно здесь: http://rotorgeeks.com/index.php?route=product/product&product_id=676
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-_(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
+_(добавьте часто задаваемые вопросы, известные проблемы и обходные пути, относящиеся именно к этой плате. Ссылайтесь на связанные issue или pull request в GitHub)_
 
-- Voltage scale needs to be set to 119
+- Масштаб напряжения нужно установить в 119
 
-- RCGroup post on Beeper connection: https://www.rcgroups.com/forums/showpost.php?p=36610466&postcount=14
+- Сообщение на RCGroup о подключении бипера: https://www.rcgroups.com/forums/showpost.php?p=36610466&postcount=14
 
-- iLap and Easy Race Lap Timer
-  Some progress is being made on the IR transponder. One of the guys we know has it running on a test board and is working to get it implemented. Looking at multi-protocol support.
-  iLap and Easy Race Lap Timer (and another one I can't find much info about). ERLT is the one I really wanted to get going.
+- iLap и Easy Race Lap Timer
+  В работе над ИК-транспондером есть некоторый прогресс. Один из знакомых запустил его на тестовой плате и работает над реализацией. Рассматривается поддержка нескольких протоколов.
+  iLap и Easy Race Lap Timer (и ещё один, о котором я не смог найти много информации). ERLT — тот, который мне действительно хотелось запустить.
   https://github.com/betaflight/betaflight/issues/2131
 
-It's working its way through github now. I think it might appear on Cleanflight first.
+Работа продвигается через GitHub. Думаю, сначала это может появиться в Cleanflight.
 https://github.com/cleanflight/cleanflight/blob/master/docs/Transponder.md
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-[Manual](http://rotorgeeks.com/download/RG_SSD_Manual.pdf)
+[Руководство](http://rotorgeeks.com/download/RG_SSD_Manual.pdf)
 
-RCG Thread:
+Тема на RCG:
 https://www.rcgroups.com/forums/showthread.php?2805794-Rotorgeeks-SSD-F3-flight-controller
 
-## Изображение
+## Изображение {#image}
 
 ![](http://rotorgeeks.com/image/cache/data/electronics/FC/RG-SSD-top.800-800x600.jpg)
 ![](http://rotorgeeks.com/image/cache/data/electronics/FC/RG-SSD-bottom.800-800x600.jpg)

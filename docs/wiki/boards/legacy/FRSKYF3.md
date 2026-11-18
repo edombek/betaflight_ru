@@ -1,48 +1,48 @@
-## FRSKYF3 Board
+## Плата FRSKYF3 {#frskyf3-board}
 
-The FrSky F3 flight controller integrated FrSky's X8R Receiver,OSD and SD Card in one board. This board can select to use MPU6050 or MPU6000(Now the board is mounted with MPU6050).This board has no problem running fast loop times and ESC protocols. There is an On Screen Display (OSD) chip directly connected to the main processor (MCU). And the FC connect to the Receiver with SBUS and S.Port inner. You no longer need to mount another Reciver,and you can transimit FC's messages to Remote by Betaflight.
-For maximum ease of use, some FrSkyF3's board has an onboard PDB up to 6s with a battery XT60 JACK.Just plug your battery straight into the flight controller and you're ready to go!
+Полётный контроллер FrSky F3 объединяет на одной плате приёмник FrSky X8R, OSD и слот SD-карты. Плата позволяет выбрать MPU6050 или MPU6000 (сейчас плата поставляется с MPU6050). Она без проблем работает с быстрыми временами цикла и протоколами ESC. Микросхема экранного меню (OSD) подключена напрямую к главному процессору (MCU). FC соединяется с приёмником по SBUS и S.Port внутренне.
+Для максимального удобства некоторые платы FrSkyF3 имеют встроенный PDB до 6S с разъёмом XT60 для батареи. Просто подключите батарею прямо к полётному контроллеру — и можно лететь!
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
 MCU: STM32F3
-IMU: MPU6050(I2C) [--MPU6000 (SPI)]
-IMU Interrupt: Yes
-VCP: Yes
-Hardware UARTS: 3(UART2-->SBUS UART3-->S.PORT)
+IMU: MPU6050 (I2C) [--MPU6000 (SPI)]
+Прерывание IMU: Да
+VCP: Да
+Аппаратные UART: 3 (UART2-->SBUS, UART3-->S.PORT)
 OSD: BFOSD
-Blackbox: SD Card
-Battery Voltage Sensor: yes
-Integrated Voltage Regulator: Yes, supports up to 6S, 1AMP
-Brushed Motor Mosfets: No
-Buttons: 2 (1: DFU, 2:Receiver Bind)
+Blackbox: SD-карта
+Датчик напряжения батареи: да
+Встроенный стабилизатор напряжения: Да, до 6S, 1A
+Мосфеты коллекторных моторов: Нет
+Кнопки: 2 (1: DFU, 2: привязка приёмника)
 
-## Возможности
+## Возможности {#features}
 
-Current Sensor: PB2
-BlHeli passthrough: Yes
-WS2811 Led Strip: Yes
-Transponder: Yes
-Beeper: Inverted
-Receiver: FrSky X8R
-RSSI:SBUS channel 8
+Датчик тока: PB2
+Passthrough BlHeli: Да
+LED-лента WS2811: Да
+Транспондер: Да
+Бипер: инвертированный
+Приёмник: FrSky X8R
+RSSI: канал 8 SBUS
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-FrSky(Manufacturers)
+FrSky (производители)
 
-Available here soon:http://www.frsky-rc.com
+Скоро будет доступно здесь: http://www.frsky-rc.com
 
-## Разработчики
+## Разработчики {#designers}
 
 FrSky Co.Lt
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 shang2017
 
-## Различия:
+## Различия: {#differences}
 
-add Receiver with FC on one board
+добавлен приёмник вместе с FC на одной плате

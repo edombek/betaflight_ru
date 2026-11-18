@@ -1,125 +1,125 @@
-# Seriously Pro SP Racing F3 (Acro/Deluxe)
+# Seriously Pro SP Racing F3 (Acro/Deluxe) {#seriously-pro-sp-racing-f3-acrodeluxe}
 
-The Seriously Pro Racing F3 board (SPRacingF3) is the first board designed specifically for Cleanflight.
+Плата Seriously Pro Racing F3 (SPRacingF3) — первая плата, разработанная специально для Cleanflight.
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund Cleanflight development, it's the reason the Seriously Pro boards exist! Official retailers are always listed on the SeriouslyPro.com website.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку Cleanflight — именно ради этого и существуют платы Seriously Pro! Официальные продавцы всегда перечислены на сайте SeriouslyPro.com.
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingf3
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
-- No compromise I/O. Use all the features all the time; e.g. Connect your OSD + SmartPort + SBus + GPS + LED Strip + Battery Monitoring + Sonar + 8 motors - all at the same time!
-- On-board high-capacity black box flight log recorder - optimize your tuning and see the results of your setup without guesswork. (Acro and Deluxe)
-- Next-generation STM32 F3 processor with hardware floating point unit for efficient flight calculations and faster ARM-Cortex M4 core.
-- Stackable design - perfect for integrating with OSDs and power distribution boards.
-- 16 PWM I/O lines for ESCs, Servos and legacy receivers. 8 available on standard pin headers. 8 via side mounted connectors.
-- Supports SBus, SumH, SumD, Spektrum1024/2048, XBus, PPM, PWM receivers. No external inverters required (built-in).
-- Dedicated output for programmable LEDs - great for orientation, racing and night flying.
-- Dedicated I2C port for connection of OLED display without needing flight battery.
-- Battery monitoring ports for voltage and current.
-- Buzzer port for audible warnings and notifications.
-- Solder pads in addition to connectors for Sonar, PPM, RSSI, Current, GPIO, LED Strip, 3.3v,
-- Developer friendly debugging port (SWD) and boot mode selection, unbrickable bootloader.
-- Symmetrical design for a super tidy wiring.
-- Wire up using using pin headers, JST-SH sockets or solder pads. Use either right-angled or straight pin-headers.
-- Barometer mounted on the bottom of the board for easy wind isolation.
+- Бескомпромиссный I/O. Используйте все возможности одновременно: например, подключите OSD + SmartPort + SBus + GPS + LED-ленту + контроль батареи + сонар + 8 моторов — всё сразу!
+- Встроенный регистратор полётных логов blackbox большой ёмкости — оптимизируйте настройку и смотрите результат без догадок. (Acro и Deluxe)
+- Процессор STM32 F3 нового поколения с аппаратным блоком плавающей точки для эффективных вычислений в полёте и более быстрым ядром ARM Cortex M4.
+- Стекуемая конструкция — идеально для интеграции с OSD и платами распределения питания.
+- 16 линий PWM I/O для ESC, сервоприводов и старых приёмников. 8 доступны на стандартных штырьковых разъёмах, 8 — через разъёмы сбоку.
+- Поддерживает приёмники SBus, SumH, SumD, Spektrum1024/2048, XBus, PPM, PWM. Внешние инверторы не нужны (встроены).
+- Выделенный выход для программируемых светодиодов — отлично для ориентации, гонок и ночных полётов.
+- Выделенный порт I2C для подключения OLED-дисплея без полётной батареи.
+- Порты контроля батареи по напряжению и току.
+- Порт бипера для звуковых предупреждений и уведомлений.
+- Контактные площадки в дополнение к разъёмам для сонара, PPM, RSSI, тока, GPIO, LED-ленты, 3.3v,
+- Дружелюбный к разработчикам отладочный порт (SWD) и выбор режима загрузки, неокирпичиваемый загрузчик.
+- Симметричный дизайн для очень аккуратной разводки.
+- Подключение через штырьковые разъёмы, гнёзда JST-SH или контактные площадки. Используйте штырьковые разъёмы под прямым углом или прямые.
+- Барометр установлен на обратной стороне платы для простой изоляции от ветра.
 
-## Последовательные порты
+## Последовательные порты {#serial-ports}
 
-| Значение | Идентификатор | RX           | TX           | 5v Tolerant | Примечания                                                                                                         |
-| -------- | ------------- | ------------ | ------------ | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| 1        | USART1        | PA10         | PA9          | YES         | Internally connected to USB port via CP2102 IC. Also available on a USART1 JST connector and on through hole pins. |
-| 2        | USART2        | PA15         | PA14         | YES         | Available on USART2 JST port only.                                                                                 |
-| 3        | USART3        | PB11 / IO2_3 | PB10 / IO2_4 | NO          | Available on IO_2, USART3 JST port and through hole pins.                                                          |
+| Значение | Идентификатор | RX           | TX           | 5v Tolerant | Примечания                                                                                                             |
+| -------- | ------------- | ------------ | ------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1        | USART1        | PA10         | PA9          | YES         | Внутренне подключён к USB-порту через микросхему CP2102. Также доступен на разъёме JST USART1 и на сквозных контактах. |
+| 2        | USART2        | PA15         | PA14         | YES         | Доступен только на разъёме JST USART2.                                                                                 |
+| 3        | USART3        | PB11 / IO2_3 | PB10 / IO2_4 | NO          | Доступен на IO_2, разъёме JST USART3 и сквозных контактах.                                                             |
 
-- You cannot use SWD and USART2 at the same time.
-- You may encounter flashing problems if you have something connected to the USART1 RX/TX pins. Power other devices off and/or disconnect them.
+- Нельзя одновременно использовать SWD и USART2.
+- Если к контактам USART1 RX/TX что-то подключено, возможны проблемы с прошивкой. Отключите питание других устройств и/или отсоедините их.
 
-## Распиновка
+## Распиновка {#pinouts}
 
-Full pinout details are available in the manual, here:
+Полная распиновка приведена в руководстве:
 
 http://seriouslypro.com/spracingf3#manual
 
-### IO_1
+### IO_1 {#io_1}
 
-The 8 pin IO_1 connector has the following pinouts when used in RX_PARALLEL_PWM mode.
+8-контактный разъём IO_1 имеет следующую распиновку при работе в режиме RX_PARALLEL_PWM.
 
-| Контакт | Функция   | Примечания                                   |
-| ------- | --------- | -------------------------------------------- |
-| 1       | Земля     |                                              |
-| 2       | VCC_IN    | Voltage as-supplied by BEC.                  |
-| 3       | RC_CH1    |                                              |
-| 4       | RC_CH2    |                                              |
-| 5       | RC_CH5    |                                              |
-| 6       | RC_CH6    |                                              |
-| 7       | LED_STRIP | Enable `feature LED_STRIP`                   |
-| 8       | VCC       | 3.3v output for LOW CURRENT application only |
+| Контакт | Функция   | Примечания                                    |
+| ------- | --------- | --------------------------------------------- |
+| 1       | Земля     |                                               |
+| 2       | VCC_IN    | Напряжение, подаваемое BEC.                   |
+| 3       | RC_CH1    |                                               |
+| 4       | RC_CH2    |                                               |
+| 5       | RC_CH5    |                                               |
+| 6       | RC_CH6    |                                               |
+| 7       | LED_STRIP | Enable `feature LED_STRIP`                    |
+| 8       | VCC       | Выход 3.3v только для маломощных потребителей |
 
-When RX_PPM/RX_SERIAL is used the IO_1 pinout is as follows.
+При использовании RX_PPM/RX_SERIAL распиновка IO_1 следующая.
 
-| Контакт | Функция        | Примечания                                   |
-| ------- | -------------- | -------------------------------------------- |
-| 1       | Земля          |                                              |
-| 2       | VCC_IN         | Voltage as-supplied by BEC.                  |
-| 3       | RX_PPM         | Enable `feature RX_PPM`                      |
-| 4       | GPIO           |                                              |
-| 5       | SoftSerial1_RX |                                              |
-| 6       | SoftSerial1_TX |                                              |
-| 7       | LED_STRIP      | Enable `feature LED_STRIP`                   |
-| 8       | VCC            | 3.3v output for LOW CURRENT application only |
+| Контакт | Функция        | Примечания                                    |
+| ------- | -------------- | --------------------------------------------- |
+| 1       | Земля          |                                               |
+| 2       | VCC_IN         | Напряжение, подаваемое BEC.                   |
+| 3       | RX_PPM         | Включите `feature RX_PPM`                     |
+| 4       | GPIO           |                                               |
+| 5       | SoftSerial1_RX |                                               |
+| 6       | SoftSerial1_TX |                                               |
+| 7       | LED_STRIP      | Включите `feature LED_STRIP`                  |
+| 8       | VCC            | Выход 3.3v только для маломощных потребителей |
 
-### IO_2
+### IO_2 {#io_2}
 
-The 8 pin IO_2 connector has the following pinouts when used in RX_PARALLEL_PWM mode.
+8-контактный разъём IO_2 имеет следующую распиновку при работе в режиме RX_PARALLEL_PWM.
 
 | Контакт | Функция           | Примечания                  |
 | ------- | ----------------- | --------------------------- |
 | 1       | Земля             |                             |
-| 2       | VCC_IN            | Voltage as-supplied by BEC. |
+| 2       | VCC_IN            | Напряжение, подаваемое BEC. |
 | 3       | RC_CH3            |                             |
 | 4       | RC_CH4            |                             |
 | 5       | RC_CH7/SONAR_TRIG |                             |
 | 6       | RC_CH8/SONAR_ECHO |                             |
-| 7       | ADC_1             | Current Sensor              |
+| 7       | ADC_1             | Датчик тока                 |
 | 8       | ADC_2             | RSSI                        |
 
-When RX_PPM/RX_SERIAL is used the IO_2 pinout is as follows.
+При использовании RX_PPM/RX_SERIAL распиновка IO_2 следующая.
 
-| Контакт | Функция                   | Примечания                        |
-| ------- | ------------------------- | --------------------------------- |
-| 1       | Земля                     |                                   |
-| 2       | VCC_IN                    | Voltage as-supplied by BEC.       |
-| 3       | RX_SERIAL                 | UART3 RX                          |
-| 4       |                           | UART3_TX                          |
-| 5       | SONAR_TRIG/SoftSerial2_RX | Enable `feature SONAR/SOFTSERIAL` |
-| 6       | SONAR_ECHO/SoftSerial2_TX | Enable `feature SONAR/SOFTSERIAL` |
-| 7       | ADC_1                     | Current Sensor                    |
-| 8       | ADC_2                     | RSSI                              |
+| Контакт | Функция                   | Примечания                          |
+| ------- | ------------------------- | ----------------------------------- |
+| 1       | Земля                     |                                     |
+| 2       | VCC_IN                    | Напряжение, подаваемое BEC.         |
+| 3       | RX_SERIAL                 | UART3 RX                            |
+| 4       |                           | UART3_TX                            |
+| 5       | SONAR_TRIG/SoftSerial2_RX | Включите `feature SONAR/SOFTSERIAL` |
+| 6       | SONAR_ECHO/SoftSerial2_TX | Включите `feature SONAR/SOFTSERIAL` |
+| 7       | ADC_1                     | Датчик тока                         |
+| 8       | ADC_2                     | RSSI                                |
 
-### UART1/2/3
+### UART1/2/3 {#uart123}
 
 | Контакт | Функция | Примечания                  |
 | ------- | ------- | --------------------------- |
 | 1       | Земля   |                             |
-| 2       | VCC_IN  | Voltage as-supplied by BEC. |
+| 2       | VCC_IN  | Напряжение, подаваемое BEC. |
 | 3       | TXD     |                             |
 | 4       | RXD     |                             |
 
-### I2C
+### I2C {#i2c}
 
-| Контакт | Функция | Примечания                                   |
-| ------- | ------- | -------------------------------------------- |
-| 1       | Земля   |                                              |
-| 2       | 5.0v    | Voltage as-supplied by BEC OR USB, always on |
-| 3       | SCL     |                                              |
-| 4       | SDA     |                                              |
+| Контакт | Функция | Примечания                                          |
+| ------- | ------- | --------------------------------------------------- |
+| 1       | Земля   |                                                     |
+| 2       | 5.0v    | Напряжение, подаваемое BEC ИЛИ USB, всегда включено |
+| 3       | SCL     |                                                     |
+| 4       | SDA     |                                                     |
 
-### SWD
+### SWD {#swd}
 
-The port cannot be used at the same time as UART2.
+Порт нельзя использовать одновременно с UART2.
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
@@ -128,4 +128,4 @@ The port cannot be used at the same time as UART2.
 | 3       | SWDIO   |            |
 | 4       | SWDCLK  |            |
 
-Reference:[SPRF3](http://seriouslypro.com/files/SPRacingF3-Manual-latest.pdf)
+Ссылка: [SPRF3](http://seriouslypro.com/files/SPRacingF3-Manual-latest.pdf)

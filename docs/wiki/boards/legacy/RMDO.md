@@ -1,109 +1,109 @@
-# RMRC Dodo
+# RMRC Dodo {#rmrc-dodo}
 
-The RMRC Dodo board is made and sold by Ready Made RC. In terms of CPU pin mapping it is a clone of the SPRacingF3 board (also see the SPRacingF3 documentation). Currently there are three versions with slightly different hardware available: Rev. 1, 2, and 3.
+Плата RMRC Dodo производится и продаётся компанией Ready Made RC. По сопоставлению контактов CPU это клон платы SPRacingF3 (см. также документацию SPRacingF3). Сейчас доступны три версии с немного различающимся оборудованием: Rev. 1, 2 и 3.
 
-The revision 3 board changed the CPU from one with 128KB to one with 256KB however, for compatibility reasons, Cleanflight only supports and uses 128KB of it. The same binary can be used on all DODO boards.
+В ревизии 3 платы CPU заменён с 128 КБ на 256 КБ, однако ради совместимости Cleanflight поддерживает и использует только 128 КБ. Один и тот же бинарник подходит для всех плат DODO.
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
-- STM32 F3 ARM Cortex-M processor with 128KB or 256KB flash program memory (Rev. 1 and 2: 128KB flash, Rev 3 256K).
-- 2MB external flash memory for storage.
-- MPU6050 accelerometer/gyro (Rev. 2: MPU6000)
-- BMP280 Barometer
-- No compass sensor.
-- 3 hardware UARTs (+ 2 software) for GPS, telemetry, OSD, etc., 5V compatible
-- On-board 5V/0.5A BEC directly powered off 2-6S main battery pack. No external BEC/regulator necessary.
-- On-board 3.3V regulator to power peripherials like Spektrum satellite receiver.
-- 36x36mm board with 30.5mm mounting holes pattern (same as CC3D or Naze32, but different pin-out).
+- Процессор STM32 F3 ARM Cortex-M с 128 КБ или 256 КБ флеш-памяти программ (Rev. 1 и 2: 128 КБ, Rev 3: 256 КБ).
+- Внешняя флеш-память 2 МБ для хранения данных.
+- Акселерометр/гироскоп MPU6050 (Rev. 2: MPU6000)
+- Барометр BMP280
+- Нет датчика компаса.
+- 3 аппаратных UART (+ 2 программных) для GPS, телеметрии, OSD и т. п., совместимы с 5V
+- Встроенный BEC 5V/0.5A с прямым питанием от основной батареи 2-6S. Внешний BEC/стабилизатор не нужен.
+- Встроенный стабилизатор 3.3V для питания периферии, такой как спутниковый приёмник Spektrum.
+- Плата 36x36 мм с сеткой крепёжных отверстий 30.5 мм (как у CC3D или Naze32, но с другой распиновкой).
 
-Note: Earlier revisions had issues with the buzzer circuit.
+Примечание: в более ранних ревизиях были проблемы со схемой бипера.
 
-## Последовательные порты
+## Последовательные порты {#serial-ports}
 
-| Название | RX (Board) | TX (Board) | RX (MCU) | TX (MCU) | Примечания                                   |
+| Название | RX (плата) | TX (плата) | RX (MCU) | TX (MCU) | Примечания                                   |
 | :------: | :--------: | :--------: | :------: | :------: | -------------------------------------------- |
-|  UART1   |    U1RX    |    U1TX    |   PA10   |   PA9    | Shared with USB connection                   |
-|  UART2   |    U2RX    | U2TX/SWCLK |   PA15   |   PA14   | Shared with SWD                              |
-|  UART3   |   U3RX/3   |   U3TX/4   |   PB11   |   PB10   | RX also connected to Spektrum satellite port |
+|  UART1   |    U1RX    |    U1TX    |   PA10   |   PA9    | Общий с подключением USB                     |
+|  UART2   |    U2RX    | U2TX/SWCLK |   PA15   |   PA14   | Общий с SWD                                  |
+|  UART3   |   U3RX/3   |   U3TX/4   |   PB11   |   PB10   | RX также подключён к порту спутника Spektrum |
 
-## Распиновка
+## Распиновка {#pinouts}
 
-### Starboard (Front to back)
+### Правый борт (спереди назад) {#starboard-front-to-back}
 
 |         Метка          |               Примечания                |
 | :--------------------: | :-------------------------------------: |
-| RC_IN_8/SOFTSERIAL2_TX | RC8 ppm input or soft-serial 2 transmit |
-| RC_IN_7/SOFTSERIAL2_RX | RC7 ppm input or soft-serial 2 receive  |
-| RC_IN_6/SOFTSERIAL1_TX | RC6 ppm input or soft-serial 1 transmit |
-| RC_IN_5/SOFTSERIAL1_RX | RC5 ppm input or soft-serial 2 receive  |
-|      RC_IN_4/U3TX      |     RC4 ppm input or UART3 transmit     |
-|      RC_IN_3/U3RX      |     RC3 ppm input or UART3 receive      |
-|        RC_IN_2         |              RC2 ppm input              |
-|     RC_IN_1/PPM IN     |        RC1 ppm input or SUM/CPPM        |
-|           5V           |                 5V bus                  |
+| RC_IN_8/SOFTSERIAL2_TX | Вход RC8 ppm или передача soft-serial 2 |
+| RC_IN_7/SOFTSERIAL2_RX |  Вход RC7 ppm или приём soft-serial 2   |
+| RC_IN_6/SOFTSERIAL1_TX | Вход RC6 ppm или передача soft-serial 1 |
+| RC_IN_5/SOFTSERIAL1_RX |  Вход RC5 ppm или приём soft-serial 2   |
+|      RC_IN_4/U3TX      |     Вход RC4 ppm или передача UART3     |
+|      RC_IN_3/U3RX      |      Вход RC3 ppm или приём UART3       |
+|        RC_IN_2         |              Вход RC2 ppm               |
+|     RC_IN_1/PPM IN     |        Вход RC1 ppm или SUM/CPPM        |
+|           5V           |                 Шина 5V                 |
 |          GND           |                  Земля                  |
 
-### Back (Left to right)
+### Сзади (слева направо) {#back-left-to-right}
 
-|       Метка        |              Примечания              |
-| :----------------: | :----------------------------------: |
-|  SPEKTRUM_VCC/3V3  |             3.3V output              |
-|  SPEKTRUM_GND/GND  |                Земля                 |
-| SPEKTRUM_DATA/U3RX |            UART3 receive             |
-|        USB         |           Micro USB socket           |
-|        BAT+        | Main battery (2S - 6S) positive lead |
-|      GND/BAT-      |      Main battery negative lead      |
+|       Метка        |               Примечания               |
+| :----------------: | :------------------------------------: |
+|  SPEKTRUM_VCC/3V3  |               Выход 3.3V               |
+|  SPEKTRUM_GND/GND  |                 Земля                  |
+| SPEKTRUM_DATA/U3RX |              Приём UART3               |
+|        USB         |            Разъём Micro USB            |
+|        BAT+        | Положительный провод батареи (2S - 6S) |
+|      GND/BAT-      |      Отрицательный провод батареи      |
 
-### Front (Left to right)
+### Спереди (слева направо) {#front-left-to-right}
 
-|    Метка    |                            Примечания                             |
-| :---------: | :---------------------------------------------------------------: |
-|  BZ_5V/BZ+  |          5V, connect to positive (+) terminal of buzzer           |
-|  BZ_OC/BZ-  | Open-collector output, connect to negative (-) terminal of buzzer |
-|  RC_OUT_1   |            ESC 1 output (rear, starboard, CW on quad)             |
-|  RC_OUT_2   |           ESC 2 output (front, starboard, CCW on quad)            |
-|  RC_OUT_3   |              ESC 3 output (front, port, CW on quad)               |
-|  RC_OUT_4   |              ESC 4 output (rear, port, CCW on quad)               |
-|  RC_OUT_5   |                           PPM output 5                            |
-|  RC_OUT_6   |                           PPM output 6                            |
-|  RC_OUT_7   |                           PPM output 7                            |
-|  RC_OUT_8   |                           PPM output 8                            |
-|   LED_OUT   |                         WS2811 led output                         |
-| LED_GND/GND |                               Земля                               |
+|    Метка    |                                  Примечания                                   |
+| :---------: | :---------------------------------------------------------------------------: |
+|  BZ_5V/BZ+  |              5V, подключите к положительному (+) контакту бипера              |
+|  BZ_OC/BZ-  | Выход с открытым коллектором, подключите к отрицательному (-) контакту бипера |
+|  RC_OUT_1   |         Выход ESC 1 (сзади, правый борт, по часовой на квадрокоптере)         |
+|  RC_OUT_2   |      Выход ESC 2 (спереди, правый борт, против часовой на квадрокоптере)      |
+|  RC_OUT_3   |        Выход ESC 3 (спереди, левый борт, по часовой на квадрокоптере)         |
+|  RC_OUT_4   |       Выход ESC 4 (сзади, левый борт, против часовой на квадрокоптере)        |
+|  RC_OUT_5   |                                  Выход PPM 5                                  |
+|  RC_OUT_6   |                                  Выход PPM 6                                  |
+|  RC_OUT_7   |                                  Выход PPM 7                                  |
+|  RC_OUT_8   |                                  Выход PPM 8                                  |
+|   LED_OUT   |                           Выход светодиодов WS2811                            |
+| LED_GND/GND |                                     Земля                                     |
 
-### Starboard (Front to back)
+### Правый борт (спереди назад) {#starboard-front-to-back-1}
 
-|   Метка    | Column  |                       Примечания                        |
-| :--------: | :-----: | :-----------------------------------------------------: |
-|    GND     | Outside |                          Земля                          |
-|    U1TX    | Outside |                   UART1 transmit (1)                    |
-|    U1RX    | Outside |                    UART1 receive (1)                    |
-|     5V     | Outside |                         5V bus                          |
-|    3V3     | Outside |                     3.3V output (2)                     |
-|    GND     | Inside  |                          Земля                          |
-|    SDA     | Inside  |                        I2C data                         |
-|    SCL     | Inside  |                        I2C clock                        |
-|    3V3     | Inside  |                       3.3V output                       |
-|  PPM_RSSI  | Inside  | Low-pass filtered PPM-style RSSI input (FrSky or EzUHF) |
-|    U2RX    | Outside |                      UART2 receive                      |
-| U2TX/SWCLK | Outside |               UART2 transmit or SWD clock               |
-|   SWDIO    | Outside |                    SWD input/output                     |
-|    GND     | Outside |                          Земля                          |
+|   Метка    | Столбец |                            Примечания                            |
+| :--------: | :-----: | :--------------------------------------------------------------: |
+|    GND     | Снаружи |                              Земля                               |
+|    U1TX    | Снаружи |                        Передача UART1 (1)                        |
+|    U1RX    | Снаружи |                         Приём UART1 (1)                          |
+|     5V     | Снаружи |                             Шина 5V                              |
+|    3V3     | Снаружи |                          Выход 3.3V (2)                          |
+|    GND     | Внутри  |                              Земля                               |
+|    SDA     | Внутри  |                            Данные I2C                            |
+|    SCL     | Внутри  |                         Тактирование I2C                         |
+|    3V3     | Внутри  |                            Выход 3.3V                            |
+|  PPM_RSSI  | Внутри  | Вход RSSI в стиле PPM с фильтром низких частот (FrSky или EzUHF) |
+|    U2RX    | Снаружи |                           Приём UART2                            |
+| U2TX/SWCLK | Снаружи |               Передача UART2 или тактирование SWD                |
+|   SWDIO    | Снаружи |                          Вход/выход SWD                          |
+|    GND     | Снаружи |                              Земля                               |
 
-1. Shared with USB.
-2. Can be used to power external low-power devices like Spektrum satellite receiver.
+1. Общий с USB.
+2. Может использоваться для питания внешних маломощных устройств, таких как спутниковый приёмник Spektrum.
 
-### Top pads
+### Верхние площадки {#top-pads}
 
-| Метка |                          Примечания                          |
-| :---: | :----------------------------------------------------------: |
-| CURR  |             Current sensor ADC input, unbuffered             |
-| RSSI  | RSSI ADC input, unbuffered. Use PPM_RSSI for filtered input. |
-| BOOT  |       BOOT jumper for recovering a bricked boot loader       |
+| Метка |                                    Примечания                                    |
+| :---: | :------------------------------------------------------------------------------: |
+| CURR  |                     Аналоговый вход датчика тока, без буфера                     |
+| RSSI  | Аналоговый вход RSSI, без буфера. Для фильтрованного входа используйте PPM_RSSI. |
+| BOOT  |           Перемычка BOOT для восстановления «окирпиченного» загрузчика           |
 
-### Bottom pads
+### Нижние площадки {#bottom-pads}
 
-| Метка | Примечания                                                              |
-| :---: | :---------------------------------------------------------------------- |
-| TRIG  | Trigger for sonar (on-board 1kOhm series resistor for 5V compatibility) |
-| ECHO  | Echo for sonar (on-board 1kOhm series resistor for 5V compatibility)    |
+| Метка | Примечания                                                                         |
+| :---: | :--------------------------------------------------------------------------------- |
+| TRIG  | Триггер сонара (встроенный последовательный резистор 1 кОм для совместимости с 5V) |
+| ECHO  | Эхо сонара (встроенный последовательный резистор 1 кОм для совместимости с 5V)     |

@@ -1,12 +1,12 @@
 #AIR32
 
-## Описание
+## Описание {#description}
 
-The AIR32 flight controller uses SMT32F3 processor and low noise MPU6000 gyro on SPI bus for faster acquisition of gyro data. Board have 3 fully usable UART ports without interference in USB port (VCP) but it still compatible with BLHELI passtrough.
+Полётный контроллер AIR32 использует процессор STM32F3 и малошумный гироскоп MPU6000 на шине SPI для более быстрого получения данных гироскопа. Плата имеет 3 полностью используемых порта UART без конфликтов с USB-портом (VCP), но при этом совместима с passthrough BLHELI.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F3
 - IMU: MPU6000
@@ -15,50 +15,50 @@ The AIR32 flight controller uses SMT32F3 processor and low noise MPU6000 gyro on
 - Аппаратные UART: 3
 - OSD: Нет
 - Blackbox: Нет
-- PPM: Yes
+- PPM: Да
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: 5V 600mA (up to 6S input)
+- Встроенный стабилизатор напряжения: 5V 600 мА (вход до 6S)
 - Мосфеты коллекторных моторов: Нет
 - Кнопки: кнопка BOOT
 
-### Features
+### Возможности {#features}
 
-(add list of features)
+(добавьте список возможностей)
 
-## Производители и дистрибьюторы
-
-Flyinglemon
-
-## Разработчики
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 Flyinglemon
 
-## Сопровождающие
+## Разработчики {#designers}
 
-(add your name here if you help test or contribute code for this board)
+Flyinglemon
 
-## Похожие таргеты
+## Сопровождающие {#maintainers}
 
-(add links board descriptions here that are similar in features or function, but have a separate target)
+(добавьте своё имя здесь, если вы помогаете тестировать или пишете код для этой платы)
 
-## Варианты
+## Похожие таргеты {#similar-targets}
 
-Differences:
+(добавьте здесь ссылки на описания плат со схожими возможностями или функциями, но с отдельной целью)
 
-## FAQ and Known Issues
+## Варианты {#variants}
 
-**Wiring:**
-Use wiring only from the Flyinglemon PDF wiring diagram.
-On website graphics has mistake with GND and Vcc for UART1 - they are swapped.
+Отличия:
+
+## Частые вопросы и известные проблемы {#faq-and-known-issues}
+
+**Подключение:**
+Используйте только схему подключения из PDF-документа Flyinglemon.
+На графике на сайте перепутаны GND и Vcc для UART1.
 
 **DSHOT:**
-Working for now only with test version from master branch. Be careful with using test versions!
-If you are in to it you will need to make some adjustments:
+Пока работает только с тестовой версией из ветки master. Будьте осторожны с тестовыми версиями!
+Если вы готовы, потребуется внести некоторые изменения:
 
-1. Solder motor 1 to motor 5 pin on FC.
-2. Leave motor 2 and 3 on their pins.
-3. Solder motor 4 to motor 6 pin on FC.
-4. Remap by using following commands:
+1. Припаяйте мотор 1 к контакту мотора 5 на FC.
+2. Оставьте моторы 2 и 3 на их контактах.
+3. Припаяйте мотор 4 к контакту мотора 6 на FC.
+4. Переназначьте с помощью следующих команд:
 
 `resource MOTOR 5 free`
 `resource MOTOR 6 free`
@@ -66,5 +66,5 @@ If you are in to it you will need to make some adjustments:
 `resource MOTOR 4 A02`
 `save`
 
-LED strip output should work - its sharing DMA with motor 4 pad. This is the main reason why 4th motor should be remaped to other pin.
-PPM pad sharing same DMA channel like MOT6 so taking PPM pad for one of motors doesn't make sense. Better is to use motor 6 pad just to keep all motors on dedicated pads - MOT1-6.
+Выход LED-ленты должен работать — он делит DMA с площадкой мотора 4. Это основная причина, по которой 4-й мотор нужно переназначить на другой контакт.
+Площадка PPM использует тот же канал DMA, что и MOT6, поэтому использовать площадку PPM для одного из моторов не имеет смысла. Лучше использовать площадку мотора 6, чтобы все моторы оставались на выделенных площадках — MOT1-6.

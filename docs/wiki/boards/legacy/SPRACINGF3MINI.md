@@ -1,180 +1,180 @@
-# Seriously Pro SP Racing F3 MINI
+# Seriously Pro SP Racing F3 MINI {#seriously-pro-sp-racing-f3-mini}
 
-The Seriously Pro Racing F3 Mini (SPRacingF3Mini) is the second flight controller board designed specifically for Cleanflight. It is the only FC that supports all the latest Cleanflight features and the ONLY mini board with a full feature set that can also be mounted in mini frames as well as in standard 36x36mm mounting holes. With the new transponder feature it is the only truly race ready board available.
+Seriously Pro Racing F3 Mini (SPRacingF3Mini) — вторая плата полётного контроллера, разработанная специально для Cleanflight. Это единственный FC, поддерживающий все новейшие возможности Cleanflight, и ЕДИНСТВЕННАЯ мини-плата с полным набором функций, которую можно установить как в мини-рамы, так и в стандартные крепёжные отверстия 36x36 мм. Благодаря новой функции транспондера это единственная по-настоящему готовая к гонкам плата.
 
-It's full feature set, size and weight makes it perfect for incorporating in sub-250g drones to comply with USA drone regulations.
+Полный набор функций, размер и вес делают её идеальной для дронов легче 250 г в соответствии с правилами США о дронах.
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund Cleanflight development, it's the reason the Seriously Pro boards exist! Official retailers are always listed on the SeriouslyPro.com website.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку Cleanflight — именно ради этого и существуют платы Seriously Pro! Официальные продавцы всегда перечислены на сайте SeriouslyPro.com.
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingf3mini
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
-- Next-generation STM32 F3 processor with hardware floating point unit for efficient flight calculations and faster ARM-Cortex M4 core.
-- MicroSD-Card socket for black box flight log recorder - optimize your tuning and see the results of your setup without guesswork.
-- Race transponder built in - just turn up at a race and have your lap times recorded.
-- Onboard regulator (BEC) for powering the FC, receiver and small servos.
-- Features the latest Accelerometer, Gyro and Mag/Compass and Baro/Altitude sensor technology.
-- 2 Buttons for binding Spektrum Satellite receivers, activating USB bootloader mode or resetting the configuration. More future uses coming!
-- Wire up using pin headers for all major connections for excellent crash-durability. Use either right-angled or straight pin-headers.
-- No compromise I/O. Use all the features all the time; e.g. Connect your USB + OSD + SmartPort + SBus + GPS + LED Strip + Battery Monitoring + Sonar + 8 motors - all at the same time!
-- 8 PWM output lines for ESCs and Servos. Arranged for easy wiring on standard pin headers.
-- Supports direct connection of SBus, SumH, SumD, Spektrum1024/2048, XBus receivers. No external inverters required (built-in).
-- Supports direct connection of 3.3v Spektrum Satellite receivers via 3 pin through-hole JST-ZH connector.
-- Supports direct connection of 1-5 channel Parallel PWM receivers \*1.
-- Dedicated PPM receiver input.
-- 3 Serial Ports - NOT shared with the USB socket.
-- Telemetry port (via pin header or USART2 JST-SH socket).
-- Micro USB socket.
-- Dedicated output for programmable LEDs - great for orientation, racing and night flying. (Currently mutually exclusive with the Transponder).
-- Dedicated I2C port for connection of OLED display without needing flight battery.
-- Battery monitoring for voltage and current.
-- RSSI monitoring (analog or PWM).
-- Buzzer port for audible warnings and notifications.
-- Developer friendly debugging port (SWD) and boot mode selection, unbrickable bootloader.
-- Symmetrical design for a super tidy wiring.
-- JST-SH sockets only for I2C/UART2 and SWD.
-- Barometer mounted on the bottom of the board for easy wind isolation.
-- Flashing via USB or serial port.
-- Stackable design - perfect for integrating with OSDs and power distribution boards.
-- Modular design - the core of the board measures 36x22mm but has the ability to be mounted using standard 30.5mm mounting holes.
-- LEDs for 3v, 5v and Status for easy diagnostics.
-- Copper-etched Cleanflight and #RB logos.
+- Процессор STM32 F3 нового поколения с аппаратным блоком плавающей точки для эффективных вычислений в полёте и более быстрым ядром ARM Cortex M4.
+- Слот microSD для регистратора полётных логов blackbox — оптимизируйте настройку и смотрите результат без догадок.
+- Встроенный гоночный транспондер — просто приезжайте на гонку, и ваши круги будут засекаться.
+- Встроенный стабилизатор (BEC) для питания FC, приёмника и небольших сервоприводов.
+- Новейшие технологии акселерометра, гироскопа, магнитометра/компаса и барометра/датчика высоты.
+- 2 кнопки для привязки спутниковых приёмников Spektrum, включения режима загрузчика USB или сброса конфигурации. В будущем появится больше применений!
+- Все основные подключения через штырьковые разъёмы для отличной устойчивости к падениям. Используйте штырьковые разъёмы под прямым углом или прямые.
+- Бескомпромиссный I/O. Используйте все возможности одновременно: например, подключите USB + OSD + SmartPort + SBus + GPS + LED-ленту + контроль батареи + сонар + 8 моторов — всё сразу!
+- 8 выходных линий PWM для ESC и сервоприводов. Разведены для удобного подключения на стандартных штырьковых разъёмах.
+- Поддерживает прямое подключение приёмников SBus, SumH, SumD, Spektrum1024/2048, XBus. Внешние инверторы не нужны (встроены).
+- Поддерживает прямое подключение спутниковых приёмников Spektrum 3.3v через 3-контактный сквозной разъём JST-ZH.
+- Поддерживает прямое подключение параллельных PWM-приёмников на 1-5 каналов \*1.
+- Выделенный вход приёмника PPM.
+- 3 последовательных порта — НЕ общие с USB-разъёмом.
+- Порт телеметрии (через штырьковый разъём или гнездо JST-SH USART2).
+- Разъём Micro USB.
+- Выделенный выход для программируемых светодиодов — отлично для ориентации, гонок и ночных полётов. (Сейчас взаимно исключается с транспондером).
+- Выделенный порт I2C для подключения OLED-дисплея без полётной батареи.
+- Контроль батареи по напряжению и току.
+- Контроль RSSI (аналоговый или PWM).
+- Порт бипера для звуковых предупреждений и уведомлений.
+- Дружелюбный к разработчикам отладочный порт (SWD) и выбор режима загрузки, неокирпичиваемый загрузчик.
+- Симметричный дизайн для очень аккуратной разводки.
+- Гнёзда JST-SH только для I2C/UART2 и SWD.
+- Барометр установлен на обратной стороне платы для простой изоляции от ветра.
+- Прошивка через USB или последовательный порт.
+- Стекуемая конструкция — идеально для интеграции с OSD и платами распределения питания.
+- Модульная конструкция — ядро платы имеет размеры 36x22 мм, но её можно установить на стандартные крепёжные отверстия 30.5 мм.
+- Светодиоды 3v, 5v и статуса для простой диагностики.
+- Логотипы Cleanflight и #RB, вытравленные в меди.
 
-\*1 - PWM receiver must use 3.3v outputs. Works only in multirotor mode. Uses motor outputs 5-8 and PPM pin as RC 1-5 inputs.
+\*1 — PWM-приёмник должен выдавать сигналы 3.3v. Работает только в режиме мультикоптера. Входы RC 1-5 используют выходы моторов 5-8 и контакт PPM.
 
-## Распиновка
+## Распиновка {#pinouts}
 
-Full pinout details are available in the manual, here:
+Полная распиновка приведена в руководстве:
 
 http://seriouslypro.com/spracingf3mini#manual
 
-#### Main Section
+#### Основная секция {#main-section}
 
-The main section is the square part of the board with the 30.5mm mounting holes.
+Основная секция — квадратная часть платы с крепёжными отверстиями 30.5 мм.
 
-### Left Side IO (Front to Back)
+### IO слева (спереди назад) {#left-side-io-front-to-back}
 
-| Контакт | Функция                      | Примечания       |
-| ------- | ---------------------------- | ---------------- |
-| 1       | RX3                          | Square Pad       |
-| 2       | TX3                          | Круглая площадка |
-| 3       | PWM8 / SoftSerial 1 RX / RC4 | Square Pad       |
-| 4       | PWM7 / SoftSerial 1 TX / RC3 | Square Pad       |
+| Контакт | Функция                      | Примечания          |
+| ------- | ---------------------------- | ------------------- |
+| 1       | RX3                          | Квадратная площадка |
+| 2       | TX3                          | Круглая площадка    |
+| 3       | PWM8 / SoftSerial 1 RX / RC4 | Квадратная площадка |
+| 4       | PWM7 / SoftSerial 1 TX / RC3 | Квадратная площадка |
 
-To the left of both PWM7 and PWM8 there are 2 more pins - left to right: GND, VIN, PWM7/8.
-To the right of RX3 there are two more though holes. Use RX3 and the 2 holes to attach a JST-ZH connector for a Spektrum Satellite 3v receiver.
+Слева от PWM7 и PWM8 есть ещё 2 контакта — слева направо: GND, VIN, PWM7/8.
+Справа от RX3 есть ещё два сквозных отверстия. Используйте RX3 и эти 2 отверстия, чтобы подключить разъём JST-ZH для приёмника Spektrum Satellite 3v.
 
-### Right Side IO (Front to Back)
+### IO справа (спереди назад) {#right-side-io-front-to-back}
 
-| Контакт | Функция    | Примечания       |
-| ------- | ---------- | ---------------- |
-| 1       | RSSI       | Round Pad / PWM  |
-| 2       | CURRENT    | Круглая площадка |
-| 3       | PWM6 / RC2 | Square Pad       |
-| 4       | PWM5 / RC1 | Square Pad       |
-| 5       | T1         | Круглая площадка |
-| 6       | R1         | Круглая площадка |
-| 7       | 5v         | Круглая площадка |
-| 8       | GND        | Круглая площадка |
-| 9       | 5v         | Круглая площадка |
-| 10      | PPM        | Square Pad       |
+| Контакт | Функция    | Примечания             |
+| ------- | ---------- | ---------------------- |
+| 1       | RSSI       | Круглая площадка / PWM |
+| 2       | CURRENT    | Круглая площадка       |
+| 3       | PWM6 / RC2 | Квадратная площадка    |
+| 4       | PWM5 / RC1 | Квадратная площадка    |
+| 5       | T1         | Круглая площадка       |
+| 6       | R1         | Круглая площадка       |
+| 7       | 5v         | Круглая площадка       |
+| 8       | GND        | Круглая площадка       |
+| 9       | 5v         | Круглая площадка       |
+| 10      | PPM        | Квадратная площадка    |
 
-To the right of both PWM5 and PWM6 there are 2 more pins - left to right: PWM5/6, VIN, GND.
+Справа от PWM5 и PWM6 есть ещё 2 контакта — слева направо: PWM5/6, VIN, GND.
 
-Pins 8/9/10 allow a standard 3 pin cable to be attached for PPM receivers.
-Pins 8/7/6 allow a standard 3 pin cable to be attached for SBus/SerialRX receivers (5v).
+Контакты 8/9/10 позволяют подключить стандартный 3-контактный кабель для приёмников PPM.
+Контакты 8/7/6 позволяют подключить стандартный 3-контактный кабель для приёмников SBus/SerialRX (5v).
 
-### Top IO (Left to Right)
+### IO сверху (слева направо) {#top-io-left-to-right}
 
-| Контакт | Функция   | Примечания       |
-| ------- | --------- | ---------------- |
-| 1       | BATTERY - | Круглая площадка |
-| 2       | BATTERY + | Square Pad       |
+| Контакт | Функция   | Примечания          |
+| ------- | --------- | ------------------- |
+| 1       | BATTERY - | Круглая площадка    |
+| 2       | BATTERY + | Квадратная площадка |
 
-25V Absolute Maximum. No reverse polarity protection!
+25V абсолютный максимум. Защиты от обратной полярности нет!
 
-### Bottom Left IO (Left to Right)
+### IO снизу слева (слева направо) {#bottom-left-io-left-to-right}
 
-For Telemetry / LED / IR.
-
-A — нижний ряд (к краю платы)
-B — верхний ряд (к центру платы)
-
-| Контакт | Row | Функция        | Примечания          |
-| ------- | --- | -------------- | ------------------- |
-| 1       | A   | TELEMETRY / T2 | Square Pad          |
-| 2       | A   | GND            | Круглая площадка    |
-| 3       | B   | VIN            | Square Pad (Suface) |
-| 4       | B   | LED_STRIP/IR   | Круглая площадка    |
-
-### Bottom Right IO (Left to Right)
-
-For Buzzer.
+Для телеметрии / LED / ИК.
 
 A — нижний ряд (к краю платы)
 B — верхний ряд (к центру платы)
 
-| Контакт | Row | Функция  | Примечания             |
-| ------- | --- | -------- | ---------------------- |
-| 1       | A   | BUZZER - | Круглая площадка       |
-| 2       | A   | GND      | Square Pad             |
-| 3       | B   | 5v       | Round Pad (For Buzzer) |
-| 4       | B   | 3.3v     | Square Pad (Surface)   |
+| Контакт | Ряд | Функция        | Примечания                   |
+| ------- | --- | -------------- | ---------------------------- |
+| 1       | A   | TELEMETRY / T2 | Квадратная площадка          |
+| 2       | A   | GND            | Круглая площадка             |
+| 3       | B   | VIN            | Квадратная площадка (сверху) |
+| 4       | B   | LED_STRIP/IR   | Круглая площадка             |
 
-### Bottom Center IO (Left to Right)
+### IO снизу справа (слева направо) {#bottom-right-io-left-to-right}
 
-For ESC / Servos.
+Для бипера.
 
 A — нижний ряд (к краю платы)
-B - Middle Row
-C - Top Row (Towards board center)
+B — верхний ряд (к центру платы)
 
-| Контакт | Row | Функция | Примечания          |
-| ------- | --- | ------- | ------------------- |
-| 1       | A   | GND     | Круглая площадка    |
-| 2       | A   | GND     | Круглая площадка    |
-| 3       | A   | GND     | Круглая площадка    |
-| 4       | A   | GND     | Круглая площадка    |
-| 1       | B   | VIN     | Круглая площадка    |
-| 2       | B   | VIN     | Круглая площадка    |
-| 3       | B   | VIN     | Круглая площадка    |
-| 4       | B   | VIN     | Круглая площадка    |
-| 1       | C   | PWM1    | Square Pad (Suface) |
-| 2       | C   | PWM2    | Круглая площадка    |
-| 3       | C   | PWM3    | Круглая площадка    |
-| 4       | C   | PWM4    | Круглая площадка    |
+| Контакт | Ряд | Функция  | Примечания                    |
+| ------- | --- | -------- | ----------------------------- |
+| 1       | A   | BUZZER - | Круглая площадка              |
+| 2       | A   | GND      | Квадратная площадка           |
+| 3       | B   | 5v       | Круглая площадка (для бипера) |
+| 4       | B   | 3.3v     | Квадратная площадка (сверху)  |
 
-### Bottom IO (Underside, left to right)
+### IO снизу по центру (слева направо) {#bottom-center-io-left-to-right}
 
-| Pad  | Функция       | Примечания                      |
-| ---- | ------------- | ------------------------------- |
-| TRIG | SONAR TRIGGER | Also Switch B, 3.3v signal only |
-| ECHO | SONAR ECHO    | Also Switch A, 3.3v signal only |
+Для ESC / сервоприводов.
 
-### UART2
+A — нижний ряд (к краю платы)
+B — средний ряд
+C — верхний ряд (к центру платы)
 
-| Контакт | Функция | Примечания                                   |
-| ------- | ------- | -------------------------------------------- |
-| 1       | Земля   |                                              |
-| 2       | 5v      | Voltage as-supplied by BEC OR USB, always on |
-| 3       | TXD     |                                              |
-| 4       | RXD     |                                              |
+| Контакт | Ряд | Функция | Примечания                   |
+| ------- | --- | ------- | ---------------------------- |
+| 1       | A   | GND     | Круглая площадка             |
+| 2       | A   | GND     | Круглая площадка             |
+| 3       | A   | GND     | Круглая площадка             |
+| 4       | A   | GND     | Круглая площадка             |
+| 1       | B   | VIN     | Круглая площадка             |
+| 2       | B   | VIN     | Круглая площадка             |
+| 3       | B   | VIN     | Круглая площадка             |
+| 4       | B   | VIN     | Круглая площадка             |
+| 1       | C   | PWM1    | Квадратная площадка (сверху) |
+| 2       | C   | PWM2    | Круглая площадка             |
+| 3       | C   | PWM3    | Круглая площадка             |
+| 4       | C   | PWM4    | Круглая площадка             |
 
-### I2C
+### IO снизу (обратная сторона, слева направо) {#bottom-io-underside-left-to-right}
 
-| Контакт | Функция | Примечания                                   |
-| ------- | ------- | -------------------------------------------- |
-| 1       | Земля   |                                              |
-| 2       | 5v      | Voltage as-supplied by BEC OR USB, always on |
-| 3       | SCL     |                                              |
-| 4       | SDA     |                                              |
+| Площадка | Функция       | Примечания                                |
+| -------- | ------------- | ----------------------------------------- |
+| TRIG     | ТРИГГЕР SONAR | Также переключатель B, только сигнал 3.3v |
+| ECHO     | ЭХО SONAR     | Также переключатель A, только сигнал 3.3v |
 
-### SWD
+### UART2 {#uart2}
 
-The port cannot be used at the same time as UART2.
+| Контакт | Функция | Примечания                                          |
+| ------- | ------- | --------------------------------------------------- |
+| 1       | Земля   |                                                     |
+| 2       | 5v      | Напряжение, подаваемое BEC ИЛИ USB, всегда включено |
+| 3       | TXD     |                                                     |
+| 4       | RXD     |                                                     |
+
+### I2C {#i2c}
+
+| Контакт | Функция | Примечания                                          |
+| ------- | ------- | --------------------------------------------------- |
+| 1       | Земля   |                                                     |
+| 2       | 5v      | Напряжение, подаваемое BEC ИЛИ USB, всегда включено |
+| 3       | SCL     |                                                     |
+| 4       | SDA     |                                                     |
+
+### SWD {#swd}
+
+Порт нельзя использовать одновременно с UART2.
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
@@ -183,46 +183,46 @@ The port cannot be used at the same time as UART2.
 | 3       | SWDIO   |            |
 | 4       | SWDCLK  |            |
 
-### Transponder Section.
+### Секция транспондера. {#transponder-section}
 
-The transponder section of the board is where up to two IR leds (supplied) can be connected for the race timing transponder system. It can left attached, stacked above or below the main board or detached and connected via a cable, as appropriate.
+Секция транспондера — часть платы, к которой можно подключить до двух ИК-светодиодов (в комплекте) для системы хронометража гонок. Её можно оставить прикреплённой, установить над или под основной платой либо отсоединить и подключить кабелем, как удобно.
 
-The transponder section has a small enable jumper which must be bridged with solder before using the IR transponder feature.
+В секции транспондера есть небольшая перемычка включения, которую нужно замкнуть пайкой перед использованием функции ИК-транспондера.
 
-#### Bottom Left and Bottom Right Transponder IO (Left to Right)
+#### IO транспондера снизу слева и снизу справа (слева направо) {#bottom-left-and-bottom-right-transponder-io-left-to-right}
 
-For LED / IR. The 4 pins arranged in a square by the mounting holes of the transponder board have the same pinouts on the left and right hand sides of the board. They are the same so that a 4 pin cable can be attached either side when relocating the transponder section.
+Для LED / ИК. 4 контакта, расположенные квадратом у крепёжных отверстий платы транспондера, имеют одинаковую распиновку с левой и правой стороны платы. Они одинаковы, чтобы 4-контактный кабель можно было подключить с любой стороны при переносе секции транспондера.
 
 A — нижний ряд (к краю платы)
 B — верхний ряд (к центру платы)
 
-| Контакт | Row | Функция      | Примечания       |
-| ------- | --- | ------------ | ---------------- |
-| 1       | A   | N/C          | Square Pad       |
-| 2       | A   | GND          | Круглая площадка |
-| 3       | B   | 5v           | Круглая площадка |
-| 4       | B   | LED_STRIP/IR | Круглая площадка |
+| Контакт | Ряд | Функция      | Примечания          |
+| ------- | --- | ------------ | ------------------- |
+| 1       | A   | N/C          | Квадратная площадка |
+| 2       | A   | GND          | Круглая площадка    |
+| 3       | B   | 5v           | Круглая площадка    |
+| 4       | B   | LED_STRIP/IR | Круглая площадка    |
 
-### Bottom Left and Bottom Right IR
+### ИК снизу слева и снизу справа {#bottom-left-and-bottom-right-ir}
 
-There are two, two pin holes on the left and right of the transponder section either side of some surface mount components. They are for connecting up to two IR leds.
+Слева и справа в секции транспондера, по обе стороны от некоторых компонентов поверхностного монтажа, есть две пары отверстий. Они предназначены для подключения до двух ИК-светодиодов.
 A — нижний ряд (к краю платы)
 B — верхний ряд (к центру платы)
 
-| Контакт | Row | Функция | Примечания       |
-| ------- | --- | ------- | ---------------- |
-| 1       | A   | IR+     | Круглая площадка |
-| 2       | B   | IR-     | Square Pad       |
+| Контакт | Ряд | Функция | Примечания          |
+| ------- | --- | ------- | ------------------- |
+| 1       | A   | IR+     | Круглая площадка    |
+| 2       | B   | IR-     | Квадратная площадка |
 
-Note: The silk screen on early boards have IR+ and IR- transposed. Connect as above regardless of silkscreen.
+Примечание: на ранних платах шелкография для IR+ и IR- перепутана. Подключайте как указано выше, независимо от шелкографии.
 
-### Switch Section.
+### Секция переключателей. {#switch-section}
 
-On the bottom of the switch section there are 4 pads. The switch section can be relocated and reconnected to the main section via a 4 way cable.
+На обратной стороне секции переключателей есть 4 площадки. Секцию переключателей можно перенести и заново подключить к основной секции 4-жильным кабелем.
 
-| Pad On Switch Section | Pad on main section |
-| --------------------- | ------------------- |
-| A                     | ECHO                |
-| B                     | TRIG                |
-| GND                   | Any GND             |
-| 3v3                   | Any 3.3v            |
+| Площадка в секции переключателей | Площадка в основной секции |
+| -------------------------------- | -------------------------- |
+| A                                | ECHO                       |
+| B                                | TRIG                       |
+| GND                              | Любой GND                  |
+| 3v3                              | Любой 3.3v                 |

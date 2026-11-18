@@ -1,60 +1,60 @@
-# F3FC Racing
+# F3FC Racing {#f3fc-racing}
 
-Designed by RCExplorer.se
+Разработано RCExplorer.se
 
-Full details available on the website, here:
-
-http://rcexplorer.se/product/f3fc-racing/
-
-## Аппаратные возможности
-
-- STM32F303CC Processor
-- MPU6000 connected via SPI (With interrupt pin connected)
-- 3 UARTs
-- VCP USB
-- 6 PWM channels (PWM 6 used as PPM input when selected)
-- Supports SBus, SumH, SumD, Spektrum1024/2048, XBus and PPM receivers. No external inverters required.
-- Dedicated RGB LED control pin.
-- Dedicated I2C port
-- Integrated battery monitoring
-- Current sensor input pin
-- Buzzer/Beeper port
-- Built in 5V BEC (500mA)
-- Push button for entering DFU mode
-- 3.3V pad available for spectrum satellite receivers.
-
-## Последовательные порты
-
-| Значение | Идентификатор | RX   | TX   | Примечания                       |
-| -------- | ------------- | ---- | ---- | -------------------------------- |
-| 1        | VCP           | PA11 | PA12 | Mini USB connector               |
-| 2        | USART1        | PB7  | PB6  | Marked as R1 and T1 on the board |
-| 3        | USART2        | PA3  | PA2  | Marked as R2 and T2 on the board |
-| 4        | USART3        | PB11 | PB10 | Marked as R3 and T3 on the board |
-
-## Распиновка
-
-Full pinout details are available in the manual, here:
+Подробности на сайте:
 
 http://rcexplorer.se/product/f3fc-racing/
 
-### IOs
+## Аппаратные возможности {#hardware-features}
 
-| Pad    | Сигнал | Примечания                           |
-| ------ | ------ | ------------------------------------ |
-| Isense | PB2    | Analog sensor                        |
-| Vbat   | PA5    | Voltage supplied to the built in BEC |
-| LED    | PB8    | RGB LED control                      |
-| FB     | PA6    | Servo position FeedBack / RSSI input |
-| BZ-    | PA0    | Buzzer output                        |
-| 6      | PA1    | Used as PPM input when selected      |
-| SCLK   | PA9    | SCLK I2C                             |
-| SDA    | PA10   | SDA I2C                              |
+- Процессор STM32F303CC
+- MPU6000 подключён через SPI (с подключённым контактом прерывания)
+- 3 UART
+- USB VCP
+- 6 каналов PWM (PWM 6 используется как вход PPM, если выбран)
+- Поддерживает приёмники SBus, SumH, SumD, Spektrum1024/2048, XBus и PPM. Внешние инверторы не требуются.
+- Выделенный контакт управления RGB LED.
+- Выделенный порт I2C
+- Встроенный контроль батареи
+- Входной контакт датчика тока
+- Порт бипера
+- Встроенный BEC 5V (500 мА)
+- Кнопка для входа в режим DFU
+- Площадка 3.3V доступна для спутниковых приёмников Spektrum.
 
-PWM’s are marked as 1-6
+## Последовательные порты {#serial-ports}
 
-## Voltage and current monitoring
+| Значение | Идентификатор | RX   | TX   | Примечания                      |
+| -------- | ------------- | ---- | ---- | ------------------------------- |
+| 1        | VCP           | PA11 | PA12 | Разъём Mini USB                 |
+| 2        | USART1        | PB7  | PB6  | Обозначены как R1 и T1 на плате |
+| 3        | USART2        | PA3  | PA2  | Обозначены как R2 и T2 на плате |
+| 4        | USART3        | PB11 | PB10 | Обозначены как R3 и T3 на плате |
 
-Voltage is measured on the “Vbat” (which also powers the built in BEC) pads through a voltage divider of 10k/1k connected to PA5.
+## Распиновка {#pinouts}
 
-Isense pad is connected straight to PB2 and expects an analog voltage between 0-3.3V
+Полная распиновка приведена в руководстве:
+
+http://rcexplorer.se/product/f3fc-racing/
+
+### Входы/выходы {#ios}
+
+| Pad    | Сигнал | Примечания                                        |
+| ------ | ------ | ------------------------------------------------- |
+| Isense | PB2    | Аналоговый датчик                                 |
+| Vbat   | PA5    | Напряжение, подаваемое на встроенный BEC          |
+| LED    | PB8    | Управление RGB LED                                |
+| FB     | PA6    | Обратная связь положения сервопривода / вход RSSI |
+| BZ-    | PA0    | Выход бипера                                      |
+| 6      | PA1    | Используется как вход PPM, если выбран            |
+| SCLK   | PA9    | SCLK I2C                                          |
+| SDA    | PA10   | SDA I2C                                           |
+
+Выходы PWM обозначены как 1-6
+
+## Контроль напряжения и тока {#voltage-and-current-monitoring}
+
+Напряжение измеряется на площадках “Vbat” (они же питают встроенный BEC) через делитель 10k/1k, подключённый к PA5.
+
+Площадка Isense подключена напрямую к PB2 и ожидает аналоговое напряжение от 0 до 3.3V

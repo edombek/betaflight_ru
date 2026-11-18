@@ -1,125 +1,125 @@
-# TBS Colibri RACE
+# TBS Colibri RACE {#tbs-colibri-race}
 
-The Colibri RACE is a STM32F3 based flight control designed specifically to work with the TBS POWERCUBE multi rotor stack.
+Colibri RACE — полётный контроллер на базе STM32F3, специально разработанный для работы со стеком мультиротора TBS POWERCUBE.
 
-## Hardware Features:
+## Аппаратные возможности: {#hardware-features}
 
-- STM32F303 based chipset for ultimate performance
-- PPM, SBUS, DSM, DSMX input (5V and 3.3V provided over internal BUS). No inverters or hacks needed.
-- 6 PWM ESC output channels (autoconnect, internal BUS)
+- Чипсет на базе STM32F303 для максимальной производительности
+- Вход PPM, SBUS, DSM, DSMX (питание 5V и 3.3V подаётся по внутренней шине). Инверторы и хаки не нужны.
+- 6 выходных каналов PWM ESC (автоподключение, внутренняя шина)
 
-  - RGB LED strip support incl. power management
-  - Extension port for GPS / external compass / pressure sensor
-  - UART port for peripherals (Blackbox, FrSky telemetry etc.)
-  - Choose between plug & play sockets or solder pads for R/C and buzzer
-  - 5V buzzer output
-  - MPU6500 new generation accelerometer/gyro
-  - 3x status LED (DCDC pwr/ 3.3V pwr/ status)
-  - Battery monitoring for 12V, 5V and VBat supply
-  - Size: 36mmx36mm (30.5mm standard raster)
-  - Weight: 4.4g
+  - Поддержка LED-ленты RGB, включая управление питанием
+  - Порт расширения для GPS / внешнего компаса / датчика давления
+  - Порт UART для периферии (Blackbox, телеметрия FrSky и т. п.)
+  - На выбор готовые разъёмы или контактные площадки для пайки R/C и бипера
+  - Выход бипера 5V
+  - Акселерометр/гироскоп нового поколения MPU6500
+  - 3 индикаторных светодиода (питание DCDC / питание 3.3V / статус)
+  - Контроль батареи по питанию 12V, 5V и VBat
+  - Размер: 36x36 мм (стандартная сетка крепления 30.5 мм)
+  - Вес: 4.4 г
 
-  For more details please visit:
+  Подробнее см.:
   http://www.team-blacksheep.com/powercube
 
-## Последовательные порты
+## Последовательные порты {#serial-ports}
 
-| Значение | Идентификатор | Board Markings | Примечания                            |
-| -------- | ------------- | -------------- | ------------------------------------- |
-| 1        | VCP           | USB PORT       | Main Port For MSP                     |
-| 2        | USART1        | FREE PORT      | PC4 and PC5(Tx and Rx respectively)   |
-| 3        | USART2        | PPM Serial     | PA15                                  |
-| 4        | USART3        | GPS PORT       | PB10 and PB11(Tx and Rx respectively) |
+| Значение | Идентификатор | Маркировка платы | Примечания                           |
+| -------- | ------------- | ---------------- | ------------------------------------ |
+| 1        | VCP           | USB PORT         | Основной порт для MSP                |
+| 2        | USART1        | FREE PORT        | PC4 и PC5 (Tx и Rx соответственно)   |
+| 3        | USART2        | PPM Serial       | PA15                                 |
+| 4        | USART3        | GPS PORT         | PB10 и PB11 (Tx и Rx соответственно) |
 
-## Распиновка
+## Распиновка {#pinouts}
 
-Full pinout details are available in the manual, here:
+Полная распиновка приведена в руководстве:
 
 http://www.team-blacksheep.com/colibri_race
 
-### SWD - ICSP
+### SWD - ICSP {#swd---icsp}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
-| 1       | VCC_IN  | 3.3 Volt   |
+| 1       | VCC_IN  | 3.3 вольта |
 | 2       | SWDIO   |            |
 | 3       | nRESET  |            |
 | 4       | SWCLK   |            |
 | 5       | Земля   |            |
 | 6       | SWO/TDO |            |
 
-### Internal Bus
+### Внутренняя шина {#internal-bus}
 
-| Контакт | Функция    | Примечания                                    |
-| ------- | ---------- | --------------------------------------------- |
-| 1       | PWM1       | MOTOR 1                                       |
-| 2       | PWM2       | MOTOR 2                                       |
-| 3       | PWM3       | MOTOR 3                                       |
-| 4       | PWM4       | MOTOR 4                                       |
-| 5       | PWM5       | MOTOR 5 (For Y6 or Hex X)                     |
-| 6       | PWM6       | MOTOR 6 (For Y6 or Hex X)                     |
-| 7       | BST SDA    | Use For TBS CorePro Control Device            |
-| 8       | BST SCL    | Use For TBS CorePro Control Device            |
-| 9       | PWM7       | Can be a normal GPIO (PA1) or PWM             |
-| 10      | PWM8       | Can be a normal GPIO (PA2) or PWM             |
-| 11      | 12.2V DCDC | If 12v is detected, the Blue LED will turn on |
-| 12      | 5.1V DCDC  | Voltage for MCU                               |
+| Контакт | Функция    | Примечания                                     |
+| ------- | ---------- | ---------------------------------------------- |
+| 1       | PWM1       | МОТОР 1                                        |
+| 2       | PWM2       | МОТОР 2                                        |
+| 3       | PWM3       | МОТОР 3                                        |
+| 4       | PWM4       | МОТОР 4                                        |
+| 5       | PWM5       | МОТОР 5 (для Y6 или Hex X)                     |
+| 6       | PWM6       | МОТОР 6 (для Y6 или Hex X)                     |
+| 7       | BST SDA    | Для устройства управления TBS CorePro          |
+| 8       | BST SCL    | Для устройства управления TBS CorePro          |
+| 9       | PWM7       | Может быть обычным GPIO (PA1) или PWM          |
+| 10      | PWM8       | Может быть обычным GPIO (PA2) или PWM          |
+| 11      | 12.2V DCDC | При обнаружении 12v загорается синий светодиод |
+| 12      | 5.1V DCDC  | Напряжение для MCU                             |
 
-### Servo
+### Сервопривод {#servo}
 
-| Контакт | Функция   | Примечания                   |
-| ------- | --------- | ---------------------------- |
-| 1       | Земля     |                              |
-| 2       | VCC_OUT   | 5.1 Volt output to LCD Strip |
-| 3       | PWM Servo | PB14 - PWM10                 |
+| Контакт | Функция   | Примечания                    |
+| ------- | --------- | ----------------------------- |
+| 1       | Земля     |                               |
+| 2       | VCC_OUT   | Выход 5.1 вольта на LED-ленту |
+| 3       | PWM Servo | PB14 - PWM10                  |
 
-### IO_1 - LED Strip
+### IO_1 — LED-лента {#io_1---led-strip}
 
-| Контакт | Функция   | Примечания                   |
-| ------- | --------- | ---------------------------- |
-| 1       | LED_STRIP | Enable `feature LED_STRIP`   |
-| 2       | VCC_OUT   | 5.1 Volt output to LCD Strip |
-| 3       | Земля     |                              |
+| Контакт | Функция   | Примечания                    |
+| ------- | --------- | ----------------------------- |
+| 1       | LED_STRIP | Включите `feature LED_STRIP`  |
+| 2       | VCC_OUT   | Выход 5.1 вольта на LED-ленту |
+| 3       | Земля     |                               |
 
-### IO_2 - Sensor Interface
+### IO_2 — интерфейс датчиков {#io_2---sensor-interface}
 
-| Контакт | Функция  | Примечания                         |
-| ------- | -------- | ---------------------------------- |
-| 1       | VCC_OUT  | 4.7 Volt output to the device      |
-| 2       | Земля    |                                    |
-| 3       | UART3 TX | GPS                                |
-| 4       | UART3 RX | GPS                                |
-| 5       | SDA      | mag, pressure, or other i2c device |
-| 6       | SCL      | mag, pressure, or other i2c device |
+| Контакт | Функция  | Примечания                                             |
+| ------- | -------- | ------------------------------------------------------ |
+| 1       | VCC_OUT  | Выход 4.7 вольта на устройство                         |
+| 2       | Земля    |                                                        |
+| 3       | UART3 TX | GPS                                                    |
+| 4       | UART3 RX | GPS                                                    |
+| 5       | SDA      | магнитометр, датчик давления или другое устройство i2c |
+| 6       | SCL      | магнитометр, датчик давления или другое устройство i2c |
 
-### IO_3 - RC input
+### IO_3 — вход RC {#io_3---rc-input}
 
-IO_3 is used for RX_PPM/RX_SERIAL. Under the `PORT` tab, set RX_SERIAL to UART2 when using RX_SERIAL.
+IO_3 используется для RX_PPM/RX_SERIAL. На вкладке `PORT` при использовании RX_SERIAL установите RX_SERIAL на UART2.
 
-| Контакт | Функция    | Примечания                    |
-| ------- | ---------- | ----------------------------- |
-| 1       | PPM/Serial | Can PPM or Serial input       |
-| 2       | VCC_OUT    | 3.3 Volt output to the device |
-| 3       | Земля      |                               |
-| 4       | VCC_OUT    | 5.1 Volt output to the device |
+| Контакт | Функция    | Примечания                       |
+| ------- | ---------- | -------------------------------- |
+| 1       | PPM/Serial | Может быть входом PPM или Serial |
+| 2       | VCC_OUT    | Выход 3.3 вольта на устройство   |
+| 3       | Земля      |                                  |
+| 4       | VCC_OUT    | Выход 5.1 вольта на устройство   |
 
-### IO_4 - Buzzer
+### IO_4 — бипер {#io_4---buzzer}
 
-| Контакт | Функция | Примечания                    |
-| ------- | ------- | ----------------------------- |
-| 1       | BUZZER  | Normal high (5.1v)            |
-| 2       | VCC_OUT | 5.1 Volt output to the device |
+| Контакт | Функция | Примечания                     |
+| ------- | ------- | ------------------------------ |
+| 1       | BUZZER  | Обычный высокий уровень (5.1v) |
+| 2       | VCC_OUT | Выход 5.1 вольта на устройство |
 
-### IO_5 - Free UART
+### IO_5 — свободный UART {#io_5---free-uart}
 
-| Контакт | Функция  | Примечания                    |
-| ------- | -------- | ----------------------------- |
-| 1       | UART1 TX | Free UART                     |
-| 2       | UART1 RX | Free UART                     |
-| 3       | Земля    |                               |
-| 4       | VCC_OUT  | 4.7 Volt output to the device |
+| Контакт | Функция  | Примечания                     |
+| ------- | -------- | ------------------------------ |
+| 1       | UART1 TX | Свободный UART                 |
+| 2       | UART1 RX | Свободный UART                 |
+| 3       | Земля    |                                |
+| 4       | VCC_OUT  | Выход 4.7 вольта на устройство |
 
-### IO_6 - IR TX (extension)
+### IO_6 — ИК-передатчик (расширение) {#io_6---ir-tx-extension}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |

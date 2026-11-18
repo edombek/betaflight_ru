@@ -1,56 +1,56 @@
-# Flip32 F3 OSD
+# Flip32 F3 OSD {#flip32-f3-osd}
 
-## Описание
+## Описание {#description}
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: F3
 - IMU: MPU6500
 - BARO: BMP280
-- Hardware UARTS: 1 (USB), 2, 3
+- Аппаратные UART: 1 (USB), 2, 3
 - OSD: MWOSD
 - Blackbox:
 - Датчик напряжения батареи:
 - Встроенный стабилизатор напряжения:
 
-### Features
+### Возможности {#features}
 
-Flip 32 F3 OSD Flight controller is built with the next generation F3 processor, great for multirotors FPV racing and allows more configuration options. Build in OSD!
+Полётный контроллер Flip 32 F3 OSD построен на процессоре F3 нового поколения, отлично подходит для мультикоптеров и FPV-гонок и предоставляет больше возможностей конфигурации. Встроенный OSD!
 
-Default shipping firmware:
+Прошивка по умолчанию при поставке:
 
 OSD: scarab-osd-1.5.2.4
 
-FC:CleanFlight 1.12.0
+FC: CleanFlight 1.12.0
 
-Features:
-Build in OSD
-RSSI port
-F3 processor
+Возможности:
+Встроенный OSD
+Порт RSSI
+Процессор F3
 
-Normal header pins
-Built-in inverter for SBUS
-Voltage (VBAT) and Buzzer ports
+Обычные штырьковые разъёмы
+Встроенный инвертор для SBUS
+Порты напряжения (VBAT) и бипера
 
-Spectrum Sat. port installed
-RGB LED Port!
-Flash memory for Blackbox! ( 128Mb)
-Built-in inverter for SBUS
-easy bootloader pins
-compact size
+Установлен порт Spektrum Sat.
+Порт RGB LED!
+Флеш-память для Blackbox! (128 Мбит)
+Встроенный инвертор для SBUS
+Удобные контакты загрузчика
+Компактный размер
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 http://www.readytoflyquads.com/flip-32-f3-osd
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 Michael Keller
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
-95 % identical to SPRACINGF3
+На 95 % идентична SPRACINGF3

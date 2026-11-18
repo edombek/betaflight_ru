@@ -1,61 +1,61 @@
-# LUMBAF3
+# LUMBAF3 {#lumbaf3}
 
-Affordable basic Flight Controller based on F3 and MPU-6000.
+Доступный базовый полётный контроллер на F3 и MPU-6000.
 
-## Описание
+## Описание {#description}
 
-LUMBAF3 is a Flight Controller designed with basic necessity of a good flight controller for pilots that wants to experience awesome flight performance.
+LUMBAF3 — полётный контроллер, спроектированный вокруг базовых потребностей хорошего полётного контроллера для пилотов, которые хотят испытать отличную лётную производительность.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F3
 - IMU: MPU6000
 - USB: STM32 VCP
-- Hardware UARTS: 2
-- Software UARTS: 1
-- Blackbox: On-board flash memory
-- PPM/UART Shared: No
+- Аппаратные UART: 2
+- Программные UART: 1
+- Blackbox: встроенная флеш-память
+- Общий PPM/UART: Нет
 - Датчик напряжения батареи: да
-- Buttons: Yes for boot
-- Number of ESC/Motor outputs: 5 (1 shared with LED)
-- Unbuffered Bidirectional ESC out/in-puts: Yes
-- ESC passthrough possible: Yes
-- LED-strip output: Yes
-- Sbus inverter: Configurable, UARTx
+- Кнопки: есть для загрузки
+- Количество выходов ESC/моторов: 5 (1 общий с LED)
+- Небуферизованные двунаправленные входы/выходы ESC: Да
+- Возможен passthrough ESC: Да
+- Выход LED-ленты: Да
+- Инвертор Sbus: настраиваемый, UARTx
 
-### Программное обеспечение
+### Программное обеспечение {#software}
 
-- Firmware target: Betaflight
+- Цель прошивки: Betaflight
 
-### Features
+### Возможности {#features}
 
-- PPM only: Yes
-- Buzzer: Yes
-- Telemetry port: Yes
-- Spektrum Satellite Receivers: Yes
+- Только PPM: Да
+- Бипер: Да
+- Порт телеметрии: Да
+- Приёмники Spektrum Satellite: Да
 - Passthrough BLHeli: Да
-- WS2811 Led Strip: Yes\*\*
+- LED-лента WS2811: Да\*\*
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [EMCEE TECHNOLOGIES](http://www.emceetech.com)
 
-## Разработчики
+## Разработчики {#designers}
 
 Muzakkir aka miskol
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 Muzakkir aka miskol
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководства по настройке:
 
-![LUMBAF3 Diagram](https://www.dropbox.com/s/u5hwf2yf6vngtek/LumbaF3%20DiagramV2.jpg)
+![Схема LUMBAF3](https://www.dropbox.com/s/u5hwf2yf6vngtek/LumbaF3%20DiagramV2.jpg)
 
-## Изображение
+## Изображение {#image}
 
 ![LUMBAF3](https://instagram.fkul8-1.fna.fbcdn.net/t51.2885-15/e35/18013960_2105744329565129_7425440925079306240_n.jpg)

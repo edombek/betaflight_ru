@@ -1,49 +1,49 @@
-# AIORACERF3
+# AIORACERF3 {#aioracerf3}
 
-![AIORACERF3 Front](/img/boards/aioracerf3/aioracerf3_front.jpg)
+![AIORACERF3, вид спереди](/img/boards/aioracerf3/aioracerf3_front.jpg)
 
-![AIORACERF3 Back](/img/boards/aioracerf3/aioracerf3_back.jpg)
+![AIORACERF3, вид сзади](/img/boards/aioracerf3/aioracerf3_back.jpg)
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F303CCT6
 - IMU: MPU9250(SPI)
-- IMU interrupt: Yes
+- Прерывание IMU: Да
 - BARO: BMP280(I2C)
 - VCP: Да
 - Аппаратные UART: 3
-- PWM input: No
-- PWM outputs: 8
-- OSD: Yes, Minim-OSD, connected to UART1
-- Blackbox: MicroSD card slot (SD/SDHC, upto 64GB)
+- Вход PWM: Нет
+- Выходы PWM: 8
+- OSD: Да, Minim-OSD, подключён к UART1
+- Blackbox: слот microSD (SD/SDHC, до 64 ГБ)
 - PPM/UART общий: UART2
-- Serial-RX: selectable UART2/UART3
-- Battery Voltage Sensor: Yes, onboard voltage divider
-- Current Sensor: Provided by ARPDB (optional)
-- Voltage converter: 3.3V/500mA buck converter
-- IR-LED driver for ransponder: Yes
-- Buzzer driver: Yes
+- Serial-RX: выбирается UART2/UART3
+- Датчик напряжения батареи: Да, встроенный делитель напряжения
+- Датчик тока: от ARPDB (опционально)
+- Преобразователь напряжения: понижающий 3.3V/500 мА
+- Драйвер ИК-светодиода для транспондера: Да
+- Драйвер бипера: Да
 - Buttons: 1/DFU
-- RSSI Analog/PWM port: Yes
-- SWD port: Yes
+- Порт RSSI Analog/PWM: Да
+- Порт SWD: Да
 
-## Возможности
+## Возможности {#features}
 
-- The PWM solder pads close to the four corners, making it easier to connect the ESC signal lines.
-- Gyro via SPI and 8K ready.
-- Integrated Minim-OSD and FTDI debug socket.
-- ZH 1.5-3P socket used for DSM/S.BUS. and others SRX receivers, it can be selected voltage 3.3V/5V on backside solder pads.
-- WS2811 LED-strip supported.
-- Optimized solder pads for optional ARPDB.
-- Dimension: 35x35x7.4mm / fixing hole spacing 30mm.
-- Supports DShot.
-- ARPDB designed for ARF3 FC.
-- Two types, Type-A with XT60 mounting holes and suitable for X-frame, Type-B is classic version.
-- 3 oz copper for high current.
-- Max input voltage / current sensing: 28V/90A.
-- Back converter outputs: 5.3V/3.5A.
+- Контактные площадки PWM расположены рядом с четырьмя углами, что упрощает подключение сигнальных линий ESC.
+- Гироскоп по SPI, готов к 8K.
+- Встроенный Minim-OSD и отладочный разъём FTDI.
+- Разъём ZH 1.5-3P используется для DSM/S.BUS и других приёмников SRX; напряжение 3.3V/5V выбирается перемычками на обратной стороне платы.
+- Поддержка LED-ленты WS2811.
+- Оптимизированные площадки для опционального ARPDB.
+- Размеры: 35x35x7.4 мм / расстояние между крепёжными отверстиями 30 мм.
+- Поддержка DShot.
+- ARPDB разработан для FC ARF3.
+- Два типа: Type-A с крепёжными отверстиями XT60, подходит для X-рамы; Type-B — классическая версия.
+- Медь 3 oz для больших токов.
+- Максимальное входное напряжение / измерение тока: 28V/90A.
+- Выходы обратного преобразователя: 5.3V/3.5A.
 
-## Hardware Designs
+## Аппаратные решения {#hardware-designs}
 
 - GPIO
 - TX1:PA9/RX1:PA10
@@ -72,25 +72,25 @@
 - PWM7:PA3
 - PWM8:PA0
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 - CRIUS
-- [Available here](https://www.aliexpress.com/store/product/Crius-AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-Power-Distribution-Board-Output/604349_32729982152.html?spm=2114.12010608.0.0.TuYtnD)
-- [And here](http://www.ebay.com/itm/AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-B-Board-/322266398060)
+- [Доступно здесь](https://www.aliexpress.com/store/product/Crius-AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-Power-Distribution-Board-Output/604349_32729982152.html?spm=2114.12010608.0.0.TuYtnD)
+- [И здесь](http://www.ebay.com/itm/AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-B-Board-/322266398060)
 
-## Разработчики
+## Разработчики {#designers}
 
 CRIUS
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-- Hardware: Eric Liang
-- Software: tianbin4279 / lijingwei0710 / Michael Keller
+- Аппаратное обеспечение: Eric Liang
+- Программное обеспечение: tianbin4279 / lijingwei0710 / Michael Keller
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 - SPRACINGF3EVO
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-- [Manual](https://dl.dropboxusercontent.com/u/584481/AIO_RACER_F3_Manual_D20160909.pdf)
+- [Руководство](https://dl.dropboxusercontent.com/u/584481/AIO_RACER_F3_Manual_D20160909.pdf)

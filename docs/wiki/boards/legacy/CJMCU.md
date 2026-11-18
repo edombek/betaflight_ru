@@ -1,63 +1,63 @@
-# CJMCU
+# CJMCU {#cjmcu}
 
-The CJMCU is a tiny (80mm) board running a STM32F103, which contains a 3-Axis Compass (HMC5883L)
-and an Accelerometer/Gyro (MPU6050).
+CJMCU — крошечная плата (80 мм) на STM32F103 со встроенным трёхосевым компасом (HMC5883L)
+и акселерометром/гироскопом (MPU6050).
 
-This board does not have an onboard USB-Serial converter, so an external adapter is needed.
+На этой плате нет встроенного преобразователя USB-Serial, поэтому нужен внешний адаптер.
 
-# Hardware Revisions
+# Аппаратные ревизии {#hardware-revisions}
 
-| Revision | Примечания                                                                            |
-| -------- | ------------------------------------------------------------------------------------- |
-| 1        | No boot jumper pads by LED1. Uses blue and red LEDs                                   |
-| 2        | Boot jumper pads presoldered with pins and a jumper by LED1. Uses green and red LEDs. |
+| Revision | Примечания                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1        | Нет перемычек загрузчика рядом с LED1. Используются синий и красный светодиоды                                   |
+| 2        | Перемычки загрузчика уже распаяны штырьками и джампером рядом с LED1. Используются зелёный и красный светодиоды. |
 
-Version 2 boards are supported from firmware v1.4.0 onwards, do NOT flash earlier versions to version 2 boards.
+Платы версии 2 поддерживаются начиная с прошивки v1.4.0; НЕ прошивайте в платы версии 2 более ранние версии.
 
-# Pins
+# Контакты {#pins}
 
-## RX Connections
+## Подключение RX {#rx-connections}
 
-| Pin Label | Описание                 |
-| --------- | ------------------------ |
-| PA0       | RC Channel 1             |
-| PA1       | RC Channel 2             |
-| PA2       | RC Channel 3 / USART2 TX |
-| PA3       | RC Channel 4 / USART2 RX |
-| VCC       | Power (See note)         |
-| GND       | Земля                    |
+| Метка контакта | Описание                 |
+| -------------- | ------------------------ |
+| PA0            | Канал RC 1               |
+| PA1            | Канал RC 2               |
+| PA2            | Канал RC 3 / USART2 TX   |
+| PA3            | Канал RC 4 / USART2 RX   |
+| VCC            | Питание (см. примечание) |
+| GND            | Земля                    |
 
-NOTE: The VCC RX Pin is not regulated and will supply what ever voltage is provided to the board, this will mean it'll provide 5v if a 5v serial connection is used. Be careful if you are using a voltage sensitive RX. A regulated 3.3v supply can be found on the top pin of column 1, just below the RX GND pin.
+ПРИМЕЧАНИЕ: контакт VCC RX не стабилизирован и выдаёт то напряжение, которое подано на плату, то есть при использовании последовательного подключения на 5V он выдаст 5V. Будьте осторожны, если используете чувствительный к напряжению RX. Стабилизированное питание 3.3V можно взять с верхнего контакта столбца 1, сразу под контактом RX GND.
 
-## Serial Connections
+## Последовательные подключения {#serial-connections}
 
-USART1 (along with power) is on the following pins.
+USART1 (вместе с питанием) выведен на следующие контакты.
 
-| Pin Label | Описание    |
-| --------- | ----------- |
-| TX1       | UART1 TX    |
-| RX1       | UART2 RX    |
-| GND       | Земля       |
-| 3V3       | Power +3.3v |
-| 5V        | Power +5v   |
+| Метка контакта | Описание      |
+| -------------- | ------------- |
+| TX1            | UART1 TX      |
+| RX1            | UART2 RX      |
+| GND            | Земля         |
+| 3V3            | Питание +3.3v |
+| 5V             | Питание +5v   |
 
-USART2 is the following pins.
+USART2 выведен на следующие контакты.
 
-| Pin Label | Описание  |
-| --------- | --------- |
-| PA2       | USART2 TX |
-| PA3       | USART2 RX |
+| Метка контакта | Описание  |
+| -------------- | --------- |
+| PA2            | USART2 TX |
+| PA3            | USART2 RX |
 
-## Power Connections
+## Подключение питания {#power-connections}
 
-| Pin Label | Описание                |
-| --------- | ----------------------- |
-| Power +   | Power - 1 Cell 3.7v Max |
-| Power -   | Земля                   |
+| Метка контакта | Описание                       |
+| -------------- | ------------------------------ |
+| Power +        | Питание — 1 ячейка, макс. 3.7v |
+| Power -        | Земля                          |
 
-## Motor Connections
+## Подключение моторов {#motor-connections}
 
-In standard QUADX configuration, the motors are mapped:
+В стандартной конфигурации QUADX моторы сопоставлены так:
 
 | Cleanflight | CJMCU  |
 | ----------- | ------ |
@@ -66,80 +66,75 @@ In standard QUADX configuration, the motors are mapped:
 | Motor 3     | Motor4 |
 | Motor 4     | Motor1 |
 
-It is therefore simplest to wire the motors:
+Поэтому проще всего подключить моторы так:
 
-- Motor 1 -> Clockwise
-- Motor 2 -> Anti-Clockwise
-- Motor 3 -> Clockwise
-- Motor 4 -> Anti-Clockwise
+- Мотор 1 -> по часовой стрелке
+- Мотор 2 -> против часовой стрелки
+- Мотор 3 -> по часовой стрелке
+- Мотор 4 -> против часовой стрелки
 
-If you are using the Hubsan x4/Ladybird motors, clockwise are Blue (GND) / Red (VCC) wires, anticlockwise
-are Black (GND) / White (VCC).
-i.e. there is one wire on each motor out of the standard RED/BLACK VCC/GND polarity colors that can be used to identify polarity.
+Если вы используете моторы Hubsan x4/Ladybird, то провода для вращения по часовой стрелке — синий (GND) / красный (VCC), против часовой — чёрный (GND) / белый (VCC).
+То есть на каждом моторе есть один провод, отличный от стандартной полярности RED/BLACK VCC/GND, по которому можно определить полярность.
 
-If you have wired as above, Motor1/Motor2 on the board will be forward.
+Если вы подключили всё как выше, Motor1/Motor2 на плате будут спереди.
 
-# Connecting a Serial-USB Adapter
+# Подключение адаптера Serial-USB {#connecting-a-serial-usb-adapter}
 
-You will need a USB -> Serial UART adapter. Connect:
+Вам понадобится адаптер USB -> Serial UART. Подключите:
 
-| Adapter           | CJMCU                      |
-| ----------------- | -------------------------- |
-| Either 3.3v OR 5v | The correct 3.3v OR 5v pin |
-| RX                | TX                         |
-| TX                | RX                         |
+| Адаптер     | CJMCU                               |
+| ----------- | ----------------------------------- |
+| 3.3v ИЛИ 5v | Соответствующий контакт 3.3v ИЛИ 5v |
+| RX          | TX                                  |
+| TX          | RX                                  |
 
-When first connected this should power up the board, and will be in bootloader mode. If this does not happen, check
-the charge switch is set to POW.
-After the flashing process has been completed, this will allow access via the cleanflight configurator to change
-settings or flash a new firmware.
+При первом подключении плата должна включиться и перейти в режим загрузчика. Если этого не произошло, проверьте,
+что переключатель заряда установлен в положение POW.
+После завершения прошивки это даст доступ через конфигуратор Cleanflight для изменения настроек или прошивки новой версии.
 
-WARNING: If the motors are connected and the board boots into the bootloader, they will start
-to spin after around 20 seconds, it is recommended not to connect the motors until the board
-is flashed.
+ВНИМАНИЕ: если моторы подключены и плата загружается в загрузчик, они начнут вращаться примерно через 20 секунд; не подключайте моторы до тех пор, пока плата
+не прошита.
 
-# Flashing
+# Прошивка {#flashing}
 
-To flash the board:
+Чтобы прошить плату:
 
-- Open Cleanflight Configurator
-- Choose the latest CJMCU firmware from the list.
-- Select "Load Firmware [Online]" and wait for the firmware to download.
-- Tick "No Reboot Sequence" and "Full Chip Erase"
-- Connect the USB->Serial adapter to the board
-- Select the USB-UART adapter from the top left box
-- Click "Flash Firmware"
-- You should see "Programming: SUCCESSFUL" in the log box
-- Click "Connect" -> This should open the "Initial Setup" tab and you should see sensor data from the quad shown
-- Unplug the quad and short the 2 "BOOT0" pins. Revision 1 boards require this to be soldered, revision 2 boards can connect the included jumper to the two pre-soldered pins - This prevents the board from going into bootloader mode on next
-  boot, if anything goes wrong, simply disconnect these two pins and the bootloader will start, allowing you to reflash. You cannot
-  overwrite the bootloader.
+- Откройте конфигуратор Cleanflight
+- Выберите последнюю прошивку CJMCU из списка.
+- Выберите «Load Firmware [Online]» и дождитесь загрузки прошивки.
+- Отметьте «No Reboot Sequence» и «Full Chip Erase»
+- Подключите адаптер USB->Serial к плате
+- Выберите адаптер USB-UART в поле слева сверху
+- Нажмите «Flash Firmware»
+- В поле лога должно появиться «Programming: SUCCESSFUL»
+- Нажмите «Connect» — откроется вкладка «Initial Setup», и вы должны увидеть данные датчиков с квадрокоптера
+- Отключите квадрокоптер и замкните 2 контакта «BOOT0». На платах ревизии 1 это нужно припаять, на платах ревизии 2 можно подключить входящий в комплект джампер к двум уже распаянным контактам. Это не даст плате при следующей загрузке войти в режим загрузчика; если что-то пойдёт не так, просто разомкните эти два контакта, и загрузчик запустится, что позволит перепрошить плату. Перезаписать сам загрузчик
+  нельзя.
 
-# Charging
+# Зарядка {#charging}
 
-The CJMCU has on it a TP4056 Lithium battery charging IC that can charge a 1S battery at 1A using a provided 5v supply attached to the 5v serial pin.
+На CJMCU есть микросхема зарядки литиевых батарей TP4056, которая может заряжать батарею 1S током 1A от внешнего источника 5v, подключённого к контакту последовательного порта 5v.
 
-To charge an attached battery:
+Чтобы зарядить подключённую батарею:
 
-- Set the power switch to OFF
-- Set the charge switch to CHG
-- Plug in a 1S battery to the battery pins
-- Plug in a 5v supply to the 5v serial pins
+- Установите переключатель питания в OFF
+- Установите переключатель заряда в CHG
+- Подключите батарею 1S к контактам батареи
+- Подключите источник 5v к контактам последовательного порта 5v
 
-The charger will finish when either the battery reaches 4.2v, or the battery's voltage is greater than the charger's input voltage.
+Зарядка завершится, когда батарея достигнет 4.2v или её напряжение превысит входное напряжение зарядного устройства.
 
-The two nearby LEDs will show the status of charging:
+Два расположенных рядом светодиода показывают состояние зарядки:
 
-| Status             | Green LED | Red LED |
-| ------------------ | --------- | ------- |
-| Charging           | On        | Off     |
-| Finished           | Off       | On      |
-| 5v not connected   | Off       | Off     |
-| Batt not connected | Flashing  | On      |
+| Состояние             | Зелёный LED | Красный LED |
+| --------------------- | ----------- | ----------- |
+| Идёт зарядка          | Вкл.        | Выкл.       |
+| Завершено             | Выкл.       | Вкл.        |
+| 5v не подключено      | Выкл.       | Выкл.       |
+| Батарея не подключена | Мигает      | Вкл.        |
 
-# Helpful Hints
+# Полезные советы {#helpful-hints}
 
-- If you are only using a 4 channel RX, in the auxiliary configuration tab, you can add a "Horizon" mode range around 1500
-  for one of the AUX channels which will result in it being always on
-- Enabling the feature MOTOR_STOP helps with crashes so it doesn't try to keep spinning on its back
-- When the power runs low, the quad will start jumping around a bit, if the flight behavior seems strange, check your batteries charge
+- Если вы используете только 4-канальный RX, на вкладке дополнительной конфигурации можно задать диапазон режима «Horizon» около 1500 для одного из каналов AUX, и он будет включён всегда
+- Включение функции MOTOR_STOP помогает при падениях: моторы не пытаются продолжать вращаться, когда квадрокоптер лежит на спине
+- Когда питание садится, квадрокоптер начинает подпрыгивать; если поведение в полёте кажется странным, проверьте заряд батареи

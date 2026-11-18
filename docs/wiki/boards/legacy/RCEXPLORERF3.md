@@ -1,18 +1,18 @@
 <!-- test -->
 
-# RC Explorer F3 FC Racing
+# RC Explorer F3 FC Racing {#rc-explorer-f3-fc-racing}
 
-Designed with 2 things in mind; Performance and cost
+Создан с учётом двух вещей: производительности и цены
 
-## Описание
+## Описание {#description}
 
-The RCExplorer F3FC Racing is a cheap STM32F3 FC with integrated voltage regulator, voltage monitoring, current sensor input, 3 UARTS, LED port, Servo feedback/RSSI and MPU6000 gyro
+RCExplorer F3FC Racing — недорогой FC на STM32F3 со встроенным стабилизатором напряжения, контролем напряжения, входом датчика тока, 3 UART, портом LED, обратной связью сервопривода/RSSI и гироскопом MPU6000
 
-Target HEX name: RCEXPLORERF3
+Имя HEX цели: RCEXPLORERF3
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F303CC
 - IMU: MPU6000 (SPI)
@@ -22,50 +22,50 @@ Target HEX name: RCEXPLORERF3
 - Аппаратные UART: 3
 - OSD: Нет
 - Blackbox: Нет
-- PPM/UART Shared: No - PWM6 is used for PPM
-- Battery Voltage Sensor: Yes, directly connected, no wiring necessary
-- Integrated Voltage Regulator: Yes, 6S maximum
+- Общий PPM/UART: Нет — PWM6 используется для PPM
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
+- Встроенный стабилизатор напряжения: Да, максимум 6S
 - Мосфеты коллекторных моторов: Нет
 - Кнопки: 1 — DFU
 
-### Features
+### Возможности {#features}
 
-- Current Sensor: Yes, input accepts 0-3.3V
+- Датчик тока: Да, вход принимает 0-3.3V
 - Passthrough BLHeli: Да
-- WS2811 Led Strip: Yes, on dedicated LED output
+- LED-лента WS2811: Да, на выделенном выходе LED
 - Транспондер: Нет
 
-## Hardware Designs
+## Аппаратные решения {#hardware-designs}
 
-Not public
+Не опубликованы
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 RCExplorer.se
-Available here: http://rcexplorer.se/product/f3fc-racing/
+Доступно здесь: http://rcexplorer.se/product/f3fc-racing/
 
-## Разработчики
+## Разработчики {#designers}
 
 David Windestål
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 Jaakko Laurikainen
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 LUX_RACE
 SPARKY
 
-## Варианты
+## Варианты {#variants}
 
-None known
+Неизвестны
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-No known issues yet.
+Известных проблем пока нет.
 
-The default resource mappings on all boards are for use on a quadcopter. If you want to use the board for a tricopter, you will have to manually remap the resources so you get a resource for the tail servo. This should work for the F3FC (Rcexplorer FC)
+Стандартное сопоставление ресурсов на всех платах рассчитано на квадрокоптер. Если вы хотите использовать плату в трикоптере, придётся вручную переназначить ресурсы, чтобы получить ресурс для сервопривода хвоста. Для F3FC (Rcexplorer FC) это должно работать.
 
 ```
 resource MOTOR 1 A08
@@ -76,6 +76,6 @@ resource MOTOR 5 NONE
 resource SERVO 1 A07
 ```
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-Setup guide and such available here: http://rcexplorer.se/product/f3fc-racing/
+Руководство по настройке и прочее доступно здесь: http://rcexplorer.se/product/f3fc-racing/

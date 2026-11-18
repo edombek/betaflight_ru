@@ -1,95 +1,95 @@
-## REVOLT V2 OWNERS TAKE NOTE
+## ВНИМАНИЕ ВЛАДЕЛЬЦАМ REVOLT V2 {#revolt-v2-owners-take-note}
 
-All of the information referring to Revolt V2 applies to Skitzo FC as well, it's identical board (just different color).
+Вся информация, относящаяся к Revolt V2, применима и к Skitzo FC — это идентичная плата (просто другого цвета).
 
-Is not currently supported in current BetaFlight builds but can run BetaFlight now with the following instructions.
+Сейчас не поддерживается в актуальных сборках BetaFlight, но уже может работать с BetaFlight по следующей инструкции.
 
-1. Install 3.1.7 or higher Betaflight version
+1. Установите Betaflight версии 3.1.7 или новее
 
-2. Solder the pads on the bottom of the board to enable UART 1 for Inversion See this ![Photo.](https://static.rcgroups.net/forums/attachments/4/7/1/6/9/4/a9783283-253-Revolt_V2%20Bottom.jpg)
+2. Замкните пайкой площадки на обратной стороне платы, чтобы включить инверсию на UART 1. См. это ![Фото.](https://static.rcgroups.net/forums/attachments/4/7/1/6/9/4/a9783283-253-Revolt_V2%20Bottom.jpg)
 
-3. Solder up the cable for the receiver on UART 1 as shown in the revolt V2 diagram (make sure its the V2 diagram)
+3. Припаяйте кабель приёмника к UART 1, как показано на схеме Revolt V2 (убедитесь, что это схема именно V2)
    https://flightone.us/wiki/#pinout_section
 
-4. Do this command in CLI.
+4. Выполните эту команду в CLI.
 
 ```
 set serialrx_halfduplex=ON
 ```
 
-(This setting became default with v3.4.0.)
+(Эта настройка стала значением по умолчанию в v3.4.0.)
 
-5. Hit Save.
+5. Нажмите Save.
 
-6. On the REVOLT V2 you also need to jumper the RX1 and TX1 pads to get receiver working. [Take a look here.](https://drive.google.com/file/d/0B5fFGD7QYC-lVFBkT0dLV3Y2ekZId0RWTFV2ci1FWVNFNTlJ/view?usp=sharing&resourcekey=0-zYWN4zV_ZKSK-V4xl_J6Ow)
+6. На REVOLT V2 также нужно соединить перемычкой площадки RX1 и TX1, чтобы приёмник заработал. [Смотрите здесь.](https://drive.google.com/file/d/0B5fFGD7QYC-lVFBkT0dLV3Y2ekZId0RWTFV2ci1FWVNFNTlJ/view?usp=sharing&resourcekey=0-zYWN4zV_ZKSK-V4xl_J6Ow)
 
-Enjoy
+Приятного полёта
 
-#### Telemetry to FrSky XSR
+#### Телеметрия на FrSky XSR {#telemetry-to-frsky-xsr}
 
-As far telemetry you have to do the "un-inverted XSR hack" which isn't a big deal at all.
-[Link to the X4r/XSR hack](https://blck.mn/2016/06/smartport-the-frsky-xsr-and-betaflight/)
-the telemetry works with this XSR hack, just remember to connect your S.Port wire to TX3 pin on the Revolt v2, don't get confused with the Revolt v2 wiring diagram which shows S.Port going to Rx3 pin.
+Что касается телеметрии, нужно сделать «хак неинвертированного XSR», а это совсем несложно.
+[Ссылка на хак для X4r/XSR](https://blck.mn/2016/06/smartport-the-frsky-xsr-and-betaflight/)
+телеметрия работает с этим хаком XSR, только не забудьте подключить провод S.Port к контакту TX3 на Revolt v2 и не путайте со схемой подключения Revolt v2, где S.Port показан на контакте Rx3.
 
-#### Blackbox logs download corruption fix for MAC users
+#### Исправление повреждения при скачивании логов Blackbox для пользователей MAC {#blackbox-logs-download-corruption-fix-for-mac-users}
 
-If you have issues downloading blackbox logs, this will fix the problem :
+Если у вас есть проблемы со скачиванием логов blackbox, это исправит проблему:
 https://www.rcgroups.com/forums/showpost.php?p=36811734&postcount=44503
-more details here :
+подробности здесь:
 https://github.com/betaflight/betaflight-configurator/issues/411
 
-It's a temporary solution requiring you to manually install patched up version of BF configurator, next release of official BF configurator is going to fix that.
+Это временное решение, требующее ручной установки пропатченной версии конфигуратора BF; следующий релиз официального конфигуратора BF это исправит.
 
-## Revolt V1 S.BUS configuration after v3.4.0
+## Настройка S.BUS на Revolt V1 после v3.4.0 {#revolt-v1-sbus-configuration-after-v340}
 
-With v3.4.0, REVOLT target was completely rewritten as a standalone target, rather than a sub-target of REVO target. The new target also introduced a new default value of duplex option for UART1 which is suitable only for V2 and V3 boards, but it made Revolt V1 configuration from pre-v3.4.0 incompatible with post-v3.4.0 configuration.
+В v3.4.0 цель REVOLT была полностью переписана как самостоятельная цель, а не подцель REVO. Новая цель также ввела новое значение по умолчанию для опции duplex на UART1, которое подходит только для плат V2 и V3, из-за чего конфигурация Revolt V1 до v3.4.0 стала несовместима с конфигурацией после v3.4.0.
 
-With post-v3.4.0, Revolt V1 users who are connecting S.BUS to SBUS pad must explicitly turn off the `serialrx_halfduplex` to `OFF`.
+В версиях после v3.4.0 пользователям Revolt V1, подключающим S.BUS к площадке SBUS, нужно явно выключить `serialrx_halfduplex`, установив его в `OFF`.
 
 ```
 set serialrx_halfduplex = OFF
 ```
 
-The theory behind this operation is depicted by this drawing.
+Теория этой операции показана на рисунке.
 
-![Hardware differences between V1, V2 and V3](https://user-images.githubusercontent.com/14850998/44298169-38f6ac00-a319-11e8-8db7-1132bcf28d09.png)
+![Аппаратные отличия между V1, V2 и V3](https://user-images.githubusercontent.com/14850998/44298169-38f6ac00-a319-11e8-8db7-1132bcf28d09.png)
 
 ---
 
-# Board Information
+# Информация о плате {#board-information}
 
-## Name
+## Название {#name}
 
 Revolt V1 and V2
 
-## Описание
+## Описание {#description}
 
-FC designed to run RaceFlight 'closed source' firmware, but has a target called REVOLT in Betaflight.
+Полётный контроллер, рассчитанный на «закрытую» прошивку RaceFlight, но в Betaflight есть цель с названием REVOLT.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RGT6
 - IMU: ICM-20602
-- Virtual Com Port (VCP)
+- Виртуальный COM-порт (VCP)
 - Blackbox
-- PPM/UART Shared
-- Battery Voltage Sensor (VBAT)
-- Boot Pads (no button)
+- Общий PPM/UART
+- Датчик напряжения батареи (VBAT)
+- Площадки загрузки (без кнопки)
 
-### Features
+### Возможности {#features}
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
-This is a variant of the REVO, but is a cut down version, many of the pin outs of the STM MCU are the same.
+Это вариант REVO, но урезанный: многие распиновки STM MCU совпадают.
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}

@@ -1,76 +1,76 @@
-# KAKUTE F3
+# KAKUTE F3 {#kakute-f3}
 
-## Target Hex code: SPRACINGF3
+## HEX-код цели: SPRACINGF3 {#target-hex-code-spracingf3}
 
-## Описание
+## Описание {#description}
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-- STM32F303CCT6(256kB flash) 32-bit processor
-- MPU6050 Gyro/Accelerometer
-- High quality, gold plated PCB
-- Micro USB connector for programming
-- Dimensions: 36x36x6mm (includes USB in height)
-- Mounting Holes: 30.5mm square to center of holes
-- Weight: 4.2g
+- Процессор STM32F303CCT6 (256 КБ флеш-памяти), 32-битный
+- Гироскоп/акселерометр MPU6050
+- Качественная PCB с золочением
+- Разъём micro USB для программирования
+- Размеры: 36x36x6 мм (с учётом USB по высоте)
+- Крепёжные отверстия: 30.5 мм по квадрату между центрами отверстий
+- Вес: 4.2 г
 
-### Features
+### Возможности {#features}
 
-- Recessed, sideways pin headers. Also enables soldering of all wires directly to pads without use of any pin headers.
-- Dedicated Boot button for easy firmware flashing.
-- Reinforced solder pads for trouble-free direct soldering.
-- Extremely low profile design.
-- Input voltage 7v to 42v. Power the board directly from flight pack up to 6S (on 'BAT' pad only!).
-- VIN + VBAT merged -A single wire to power the board will provide voltage input and Telemetry/OSD voltage data.
-- Filtered voltage output -output 5v 800mA (and 3.3v 150mA where applicable) to power peripherals such as GPS, RX, BLACKBOX, OSD. 5v/3.3v RX selectable.
-- Cleanflight support (RACE target).
-- BLHeli flashing supported by hardware
-- Raceflight ready
-- Betaflight ready
+- Утопленные боковые штырьковые разъёмы. Также позволяют припаивать все провода прямо к площадкам без использования штырьковых разъёмов.
+- Отдельная кнопка Boot для простой прошивки.
+- Усиленные контактные площадки для беспроблемной прямой пайки.
+- Чрезвычайно низкопрофильный дизайн.
+- Входное напряжение от 7 до 42 В. Питание платы напрямую от полётной батареи до 6S (только на площадке "BAT"!).
+- VIN + VBAT объединены: один провод питания платы обеспечивает вход напряжения и данные напряжения для телеметрии/OSD.
+- Фильтрованный выход напряжения: 5V 800 мА (и 3.3V 150 мА, где применимо) для питания периферии, такой как GPS, RX, BLACKBOX, OSD. Выбор RX 5V/3.3V.
+- Поддержка Cleanflight (цель RACE).
+- Прошивка BLHeli поддерживается аппаратно
+- Готов к Raceflight
+- Готов к Betaflight
 
-### Kakute FC Betaflight additional features pad assignments
+### Дополнительные назначения площадок Kakute FC в Betaflight {#kakute-fc-betaflight-additional-features-pad-assignments}
 
-| PAD ON Kakute FC | FUNCTION     |
-| ---------------- | ------------ |
-| PPM              | Softserial 1 |
-| LED              | Softserial 2 |
+| Площадка на Kakute FC | Функция      |
+| --------------------- | ------------ |
+| PPM                   | Softserial 1 |
+| LED                   | Softserial 2 |
 
-Softserial pad assignment can be enabled with the resource command.
-You can use these pads to connect to SmartAudio on a unify or telemetry on a tramp.
-**Note: you must be using Betaflight 3.1.6 or later.**
-In cli type these commands:
+Назначение площадок Softserial можно включить командой resource.
+Эти площадки можно использовать для подключения SmartAudio на Unify или телеметрии на Tramp.
+**Примечание: необходимо использовать Betaflight 3.1.6 или новее.**
+В CLI введите следующие команды:
 resource ppm none
 resource serial_tx 11 a00
 resource led 1 none
 resource serial_tx 12 A08
 save
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 https://www.nextfpv.com.au/products/full-metal-racing-kakute-f3-flight-controller-v1-0
 
-## Руководство
+## Руководство {#manual}
 
 https://cdn.shopify.com/s/files/1/0412/2761/files/FMR_Kakute_Flight_Controller_Manual_v2.pdf?2155904968756041300
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
-## Варианты
+## Варианты {#variants}
 
-Differences:
+Отличия:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководство по настройке:
 
-Rcgroups Thread:
+Тема на Rcgroups:
 
-## Изображение
+## Изображение {#image}
 
 ![](http://www.fpvwarehouse.com.au/image/cache/product_images/fmr/kakute/KAKUTE-BOT_large-1008x800.png)

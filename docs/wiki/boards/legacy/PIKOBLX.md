@@ -1,3 +1,3 @@
-#### This board target has been renamed to FF_PIKOBLX.
+#### Цель этой платы переименована в FF_PIKOBLX. {#this-board-target-has-been-renamed-to-ff_pikoblx}
 
-[FF_PIKOBLK board wiki page](FF_PIKOBLX)
+[Страница платы FF_PIKOBLX в вики](FF_PIKOBLX)

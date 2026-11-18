@@ -1,39 +1,39 @@
-# Sparky
+# Sparky {#sparky}
 
-The Sparky is a very low cost and very powerful board.
+Sparky — очень недорогая и очень мощная плата.
 
-- 3 hardware serial ports.
-- Built-in serial port inverters which allows S.BUS receivers to be used without external inverters.
-- USB (can be used at the same time as the serial ports).
-- 10 PWM outputs.
-- Dedicated PPM/SerialRX input pin.
-- MPU9150 I2C Acc/Gyro/Mag
-- Baro
+- 3 аппаратных последовательных порта.
+- Встроенные инверторы последовательных портов, позволяющие использовать приёмники S.BUS без внешних инверторов.
+- USB (можно использовать одновременно с последовательными портами).
+- 10 выходов PWM.
+- Выделенный контакт входа PPM/SerialRX.
+- Акселерометр/гироскоп/магнитометр MPU9150 по I2C
+- Барометр
 
-Tested with revision 1 & 2 boards.
+Проверено на платах ревизий 1 и 2.
 
-## Список задач
+## Список задач {#todo}
 
-- Display (via Flex port)
-- SoftSerial - though having 3 hardware serial ports makes it a little redundant.
-- Airplane PWM mappings.
+- Дисплей (через порт Flex)
+- SoftSerial — правда, при наличии 3 аппаратных последовательных портов это несколько избыточно.
+- Сопоставления PWM для самолёта.
 
-# Voltage and Current Monitoring (ADC Support)
+# Контроль напряжения и тока (поддержка ADC) {#voltage-and-current-monitoring-adc-support}
 
-Voltage monitoring is possible when enabled via PWM9 pin and current can be monitored via PWM8 pin. The voltage divider and current sensor need to be connected externally. The vbatscale cli parameter need to be adjusted to fit the sensor specification. For more details regarding the sensor hardware you can check here: https://github.com/TauLabs/TauLabs/wiki/User-Guide:-Battery-Configuration
+Контроль напряжения возможен при включении через контакт PWM9, а ток можно измерять через контакт PWM8. Делитель напряжения и датчик тока нужно подключить внешне. Параметр CLI vbatscale нужно настроить под характеристики датчика. Подробнее об оборудовании датчика см. здесь: https://github.com/TauLabs/TauLabs/wiki/User-Guide:-Battery-Configuration
 
-# Flashing
+# Прошивка {#flashing}
 
-## Via Device Firmware Upload (DFU, USB) - Windows
+## Через загрузку прошивки устройства (DFU, USB) — Windows {#via-device-firmware-upload-dfu-usb---windows}
 
-These instructions are for flashing the Sparky board under Windows using DfuSE.
-Credits go to Thomas Shue (Full video of the below steps can be found here: https://www.youtube.com/watch?v=I4yHiRVRY94)
+Эта инструкция описывает прошивку платы Sparky в Windows с помощью DfuSE.
+Спасибо Thomas Shue (полное видео шагов ниже доступно здесь: https://www.youtube.com/watch?v=I4yHiRVRY94)
 
-Required Software:
-DfuSE Version 3.0.2 (latest version 3.0.4 causes errors): http://code.google.com/p/multipilot32/downloads/detail?name=DfuSe.rar
-STM VCP Driver 1.4.0: http://www.st.com/web/en/catalog/tools/PF257938
+Необходимое ПО:
+DfuSE версии 3.0.2 (последняя версия 3.0.4 вызывает ошибки): http://code.google.com/p/multipilot32/downloads/detail?name=DfuSe.rar
+Драйвер STM VCP 1.4.0: http://www.st.com/web/en/catalog/tools/PF257938
 
-A binary file is required for DFU, not a .hex file. If one is not included in the release then build one as follows.
+Для DFU нужен бинарный файл, а не .hex. Если его нет в релизе, соберите его так, как описано ниже.
 
 ```
 Unpack DfuSE and the STM VCP Drivers into a folder on your Hardrive
@@ -50,17 +50,17 @@ If all worked well you should see " Success for 'Image for lternate Setting 00 (
 
 ```
 
-Put the device into DFU mode by powering on the sparky with the bootloader pins temporarily bridged. The only light that should come on is the blue PWR led.
+Переведите устройство в режим DFU, включив sparky с временно замкнутыми контактами загрузчика. Должен гореть только синий светодиод PWR.
 
-Check the windows device manager to make sure the board is recognized correctly.
-It should show up as "STM Device in DFU mode" under Universal Serial Bus Controllers
+Проверьте в диспетчере устройств Windows, что плата распознана правильно.
+Она должна отображаться как «STM Device in DFU mode» в разделе «Universal Serial Bus Controllers».
 
-If it shows up as "STMicroelectronics Virtual COM" under Ports (COM & LPT) instead then the board is not in DFU mode. Disconnect the board, short the bootloader pins again while connecting the board.
+Если вместо этого она отображается как «STMicroelectronics Virtual COM» в разделе «Ports (COM & LPT)», значит плата не в режиме DFU. Отключите плату и снова замкните контакты загрузчика при подключении платы.
 
-If the board shows up as "STM 32 Bootloader" device in the device manager, the drivers need to be updated manually.
-Select the device in the device manager, press "update drivers", select "manual update drivers" and choose the location where you extracted the STM VCP Drivers, select "let me choose which driver to install". You should now be able to select either the STM32 Bootloader driver or the STM in DFU mode driver. Select the later and install.
+Если плата отображается в диспетчере устройств как «STM 32 Bootloader», драйверы нужно обновить вручную.
+Выберите устройство в диспетчере устройств, нажмите «обновить драйверы», выберите «установить драйверы вручную» и укажите папку, куда вы распаковали драйверы STM VCP, затем выберите «выбрать драйвер для установки из списка». Теперь вы должны увидеть драйвер STM32 Bootloader и драйвер STM in DFU mode. Выберите последний и установите.
 
-Then flash the binary as below.
+Затем прошейте бинарный файл, как описано ниже.
 
 ```
 In your DfuSE folder go to BIN and start DfuSeDemo.exe
@@ -72,24 +72,24 @@ The status bar will show the upload progress and confirm that the upload is comp
 
 ```
 
-Disconnect and reconnect the board from USB and continue to configure it via the Cleanflight configurator as per normal
+Отключите и снова подключите плату по USB и продолжайте настраивать её через конфигуратор Cleanflight как обычно
 
-## Via Device Firmware Upload (DFU, USB) - Mac OS X / Linux
+## Через загрузку прошивки устройства (DFU, USB) — Mac OS X / Linux {#via-device-firmware-upload-dfu-usb---mac-os-x--linux}
 
-These instructions are for dfu-util, tested using dfu-util 0.7 for OSX from the OpenTX project.
+Эта инструкция для dfu-util, проверено на dfu-util 0.7 для OSX из проекта OpenTX.
 
 http://www.open-tx.org/2013/07/15/dfu-util-07-for-mac-taranis-flashing-utility/
 
-A binary file is required for DFU, not a .hex file. If one is not included in the release then build one as follows.
+Для DFU нужен бинарный файл, а не .hex. Если его нет в релизе, соберите его так, как описано ниже.
 
 ```
 make TARGET=SPARKY clean
 make TARGET=SPARKY binary
 ```
 
-Put the device into DFU mode by powering on the sparky with the bootloader pins temporarily bridged. The only light that should come on is the blue PWR led.
+Переведите устройство в режим DFU, включив sparky с временно замкнутыми контактами загрузчика. Должен гореть только синий светодиод PWR.
 
-Run 'dfu-util -l' to make sure the device is listed, as below.
+Запустите 'dfu-util -l', чтобы убедиться, что устройство в списке, как показано ниже.
 
 ```
 $ dfu-util -l
@@ -104,13 +104,13 @@ Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=0, name="@Internal Flash  /0
 Found DFU: [0483:df11] devnum=0, cfg=1, intf=0, alt=1, name="@Option Bytes  /0x1FFFF800/01*016 e"
 ```
 
-Then flash the binary as below.
+Затем прошейте бинарный файл, как описано ниже.
 
 ```
 dfu-util -D obj/cleanflight_SPARKY.bin --alt 0 -R -s 0x08000000
 ```
 
-The output should be similar to this:
+Вывод должен быть примерно таким:
 
 ```
 dfu-util 0.7
@@ -142,74 +142,74 @@ Resetting USB to switch back to runtime mode
 
 ```
 
-On Linux you might want to take care that the modemmanager isn't trying to use your sparky as modem getting it into bootloader mode while doing so. In doubt you probably want to uninstall it. It could also be good idea to get udev fixed. It looks like teensy did just that -> http://www.pjrc.com/teensy/49-teensy.rules (untested)
+В Linux стоит позаботиться о том, чтобы modemmanager не пытался использовать ваш sparky как модем и тем самым не переводил его в режим загрузчика. Если сомневаетесь — лучше удалите его. Также не помешает исправить udev. Похоже, teensy сделал именно это -> http://www.pjrc.com/teensy/49-teensy.rules (не проверялось)
 
-To make a full chip erase you can use a file created by
+Чтобы выполнить полное стирание чипа, можно использовать файл, созданный командой
 
 ```
 dd if=/dev/zero of=zero.bin bs=1 count=262144
 ```
 
-This can be used by dfu-util.
+Его можно использовать в dfu-util.
 
-## Via SWD
+## Через SWD {#via-swd}
 
-On the bottom of the board there is an SWD header socket onto switch a JST-SH connector can be soldered.
-Once you have SWD connected you can use the st-link or j-link tools to flash a binary.
+На обратной стороне платы есть гнездо SWD, к которому можно припаять разъём JST-SH.
+После подключения SWD можно использовать инструменты st-link или j-link для прошивки бинарного файла.
 
-See Sparky schematic for CONN2 pinouts.
+Распиновка CONN2 приведена в схеме Sparky.
 
-## TauLabs bootloader
+## Загрузчик TauLabs {#taulabs-bootloader}
 
-Flashing cleanflight will erase the TauLabs bootloader, this is not a problem and can easily be restored using the st flashloader tool.
+Прошивка Cleanflight сотрёт загрузчик TauLabs; это не проблема, его легко восстановить с помощью инструмента st flashloader.
 
-# Serial Ports
+# Последовательные порты {#serial-ports}
 
-| Значение | Идентификатор | RX        | TX         | Примечания                                                     |
-| -------- | ------------- | --------- | ---------- | -------------------------------------------------------------- |
-| 1        | USB VCP       | RX (USB)  | TX (USB)   |                                                                |
-| 2        | USART1        | RX / PB7  | TX / PB6   | Conn1 / Flexi Port.                                            |
-| 3        | USART2        | RX / PA3  | PWM6 / PA2 | On RX is on INPUT header. Best port for Serial RX input        |
-| 4        | USART3        | RX / PB11 | TX / PB10  | RX/TX is on one end of the 6-pin header above the PWM outputs. |
+| Значение | Идентификатор | RX        | TX         | Примечания                                                      |
+| -------- | ------------- | --------- | ---------- | --------------------------------------------------------------- |
+| 1        | USB VCP       | RX (USB)  | TX (USB)   |                                                                 |
+| 2        | USART1        | RX / PB7  | TX / PB6   | Conn1 / Flexi Port.                                             |
+| 3        | USART2        | RX / PA3  | PWM6 / PA2 | RX на штырьковом разъёме INPUT. Лучший порт для входа Serial RX |
+| 4        | USART3        | RX / PB11 | TX / PB10  | RX/TX на одном конце 6-контактного разъёма над выходами PWM.    |
 
-USB VCP _can_ be used at the same time as other serial ports (unlike Naze32).
+USB VCP _можно_ использовать одновременно с другими последовательными портами (в отличие от Naze32).
 
-All USART ports all support automatic hardware inversion which allows direct connection of serial rx receivers like the FrSky X4RSB - no external inverter needed.
+Все порты USART поддерживают автоматическую аппаратную инверсию, что позволяет напрямую подключать последовательные приёмники RX, такие как FrSky X4RSB, без внешнего инвертора.
 
-# Sonar Connections
+# Подключение сонара {#sonar-connections}
 
-| Контакт | Сигнал | Функция     | Resistor |
-| ------- | ------ | ----------- | -------- |
-| PWM6    | PA2    | Trigger pin | 1K Ohm   |
-| PWM7    | PB1    | Echo pin    | 1K Ohm   |
+| Контакт | Сигнал | Функция          | Резистор |
+| ------- | ------ | ---------------- | -------- |
+| PWM6    | PA2    | Контакт триггера | 1 кОм    |
+| PWM7    | PB1    | Контакт эха      | 1 кОм    |
 
-WARNING: Both PWM6 and PWM7 pins are NOT 5 volt tolerant, so a 1K Ohm resistor is required between the sensor and the FC pins.
+ВНИМАНИЕ: контакты PWM6 и PWM7 НЕ выдерживают 5 вольт, поэтому между датчиком и контактами FC нужен резистор 1 кОм.
 
-# Battery Monitoring Connections
+# Подключение контроля батареи {#battery-monitoring-connections}
 
 | Контакт | Сигнал | Функция            |
 | ------- | ------ | ------------------ |
 | PWM9    | PA4    | Напряжение батареи |
-| PWM8    | PA7    | Current Meter      |
+| PWM8    | PA7    | Измеритель тока    |
 
-## Voltage Monitoring
+## Контроль напряжения {#voltage-monitoring}
 
-The Sparky has no battery divider cricuit, PWM9 has an inline 10k resistor which has to be factored into the resistor calculations.
-The divider circuit should eventally create a voltage between 0v and 3.3v (MAX) at the MCU input pin.
+У Sparky нет схемы делителя батареи: на PWM9 стоит последовательный резистор 10 кОм, который нужно учесть в расчёте резисторов.
+Схема делителя должна в итоге выдавать напряжение от 0v до 3.3v (МАКС.) на входном контакте MCU.
 
-WARNING: Double check the output of your voltage divider using a voltmeter _before_ connecting to the FC.
+ВНИМАНИЕ: обязательно проверьте выход своего делителя напряжения вольтметром, _прежде чем_ подключать его к FC.
 
-### Example Circuit
+### Пример схемы {#example-circuit}
 
-For a 3Cell battery divider the following circuit works:
+Для делителя под батарею 3S работает следующая схема:
 
 `Battery (+) ---< R1 >--- PWM9 ---< R2 >--- Battery (-)`
 
-- R1 = 8k2 (Grey Red Red)
-- R2 = 2k0 (Red Black Red)
+- R1 = 8k2 (серый, красный, красный)
+- R2 = 2k0 (красный, чёрный, красный)
 
-This gives a 2.2k for an 11.2v battery. The `vbat_scale` for this divider should be set around `52`.
+Это даёт 2.2k для батареи 11.2v. Параметр `vbat_scale` для такого делителя следует установить около `52`.
 
-## Current Monitoring
+## Контроль тока {#current-monitoring}
 
-Connect a current sensor to PWM8/PA7 that gives a range between 0v and 3.3v out (MAX).
+Подключите датчик тока к PWM8/PA7, выдающий диапазон от 0v до 3.3v (МАКС.).

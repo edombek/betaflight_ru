@@ -1,102 +1,102 @@
-# Seriously Pro SP Racing F3 NEO
+# Seriously Pro SP Racing F3 NEO {#seriously-pro-sp-racing-f3-neo}
 
-The Seriously Pro Racing F3 NEO board (SPRacingF3NEO) is a full-featured board designed specifically for quadcopters. The NEO FC/PDB features the latest gyro technology and stacks with an OSD/VTX board. The stack makes for an extremely compact and easy to install solution with the minimal of solder connections and external cables required. It's perfect for beginners and experienced pilots. The acc/gyro is an ICM20602, which is newer than you'll find in all other F3 boards and most F4 boards as of December 2016.
+Плата Seriously Pro Racing F3 NEO (SPRacingF3NEO) — многофункциональная плата, разработанная специально для квадрокоптеров. FC/PDB NEO оснащён новейшей технологией гироскопа и стекуется с платой OSD/VTX. Такой стек — крайне компактное и простое в установке решение с минимумом паяных соединений и внешних кабелей. Он идеален и для новичков, и для опытных пилотов. Акселерометр/гироскоп — ICM20602, который новее, чем во всех остальных платах F3 и большинстве плат F4 на декабрь 2016 года.
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund Cleanflight development, it's the reason the Seriously Pro boards exist! Official retailers are always listed on the SeriouslyPro.com website.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку Cleanflight — именно ради этого и существуют платы Seriously Pro! Официальные продавцы всегда перечислены на сайте SeriouslyPro.com.
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingf3neo
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
-The NEO comprises of two boards.
+NEO состоит из двух плат.
 
-1. NEO FC/PDB - FC/PDB/AMPERAGE MONITORING/LC FILTER/12V BEC/5V BEC/ETC
-2. NEO OSD/VTX - OSD/VTX/BUTTON/ANTENNA/ETC
+1. NEO FC/PDB — FC/PDB/ИЗМЕРЕНИЕ ТОКА/LC-ФИЛЬТР/BEC 12V/BEC 5V/И Т. Д.
+2. NEO OSD/VTX — OSD/VTX/КНОПКА/АНТЕННА/И Т. Д.
 
-The height of the combined stack is just 15mm high.
+Высота собранного стека — всего 15 мм.
 
-### NEO FC/PDB board.
+### Плата NEO FC/PDB. {#neo-fcpdb-board}
 
-- Next-generation STM32 F3 processor with hardware floating point unit for efficient flight calculations and faster ARM-Cortex M4 core.
-- Features the latest accelerometer and gyro technology (ICM20602) via SPI connection.
-- MicroSD-Card socket for black box flight log recorder - optimize your tuning and see the results of your setup without guesswork.
-- Built in amperage/current monitoring sensor, 110A.
-- Telemetry support (FrSky, SmartPort/S.PORT, IBus, etc).
-- 5 Serial ports. e.g Receiver + Telemetry + 3 Spare - None shared with the USB.
-- Built-in LC-Filter for clearer video.
-- Race transponder built in - just turn up at a race and have your lap times recorded.
-- Boot button for easy DFU/USB flashing.
-- Wire up using solder pads for ESC connections and cable or header pins for receiver.
-- 6 PWM output lines for ESCs and Servos. 4 are arranged for easy wiring on each corner of the board. (The 4 main outputs support DSHOT \*).
-- Supports direct connection of SBus, SumH, SumD, Spektrum1024/2048, XBus/IBus receivers. No external inverters required (built-in).
-- Supports direct connection of 3.3v Spektrum Satellite receivers via 3 pin through-hole JST-ZH connector.
-- Supports PPM receivers.
-- Micro USB socket.
-- Dedicated output for programmable LEDs - great for orientation, racing and night flying.
-- Dedicated I2C/UART3/UART5 port for connection of OLED display, GPS receivers, external MAG/BARO without needing flight battery.
-- Voltage monitoring for battery, 12v and 5v supplies.
-- Analog RSSI monitoring.
-- Buzzer port for audible warnings and notifications.
-- Developer friendly debugging port (SWD) unbrickable bootloader.
-- Symmetrical design for a super tidy wiring, just 4 wires per corner to each ESC and you're done!
-- JST-SH sockets only for I2C/UART3/UART4 and SWD. UART1 available on through-hole stacking pins and broken out on OSD/VTX board.
-- 12 position connector for stacking the OSD/VTX board. (SPI/CS1/CS2/VSYNC/HSYNC/VTX ENABLE/BUTTON),
-- Through-hole solder pads AND solder-less connections for receiver via PicoBlade connector.
-- Through-hole solder pads for Transponder IR LED.
-- Solder pads for RSSI.
-- Solder pads for LED Strip.
-- Solder pads for ESC power. (2 by each corner)
-- Solder pads for ESC signal and ground. (2 by each corner).
-- Solder pads for 2x additional PWM outputs (e.g. for pan / tilt servos).
-- Direct connection for XT60 socket. (Through hole).
-- Flashing via USB or serial port.
-- Standard 30.5mm mounting holes, board fits in most 36x36x mounting spaces.
-- Board is 45x50mm with corner cutouts to allow frame clearance.
-- LEDs for 3v (Blue), 5v (Green) and 12v (Yellow) supplies.
-- Two status LEDs (Red, White) for easy diagnostics/flight mode indications.
-- Supplied with cable for no-solder connection to FrSky XSR receivers.
-- Supplied with receiver cable for no-solder connection to most other receviers.
-- Supplied with JST-ZH socket for connection to 3.3v spektrum satellite receivers.
-- Cleanflight logo.
-- SPRacing logo.
+- Процессор STM32 F3 нового поколения с аппаратным блоком плавающей точки для эффективных вычислений в полёте и более быстрым ядром ARM Cortex M4.
+- Новейшая технология акселерометра и гироскопа (ICM20602) по соединению SPI.
+- Слот microSD для регистратора полётных логов blackbox — оптимизируйте настройку и смотрите результат без догадок.
+- Встроенный датчик тока, 110A.
+- Поддержка телеметрии (FrSky, SmartPort/S.PORT, IBus и т. д.).
+- 5 последовательных портов. Например: приёмник + телеметрия + 3 свободных. Ни один не общий с USB.
+- Встроенный LC-фильтр для более чистого видео.
+- Встроенный гоночный транспондер — просто приезжайте на гонку, и ваши круги будут засекаться.
+- Кнопка загрузки для простой прошивки через DFU/USB.
+- Подключение ESC через контактные площадки, приёмника — через кабель или штырьковые разъёмы.
+- 6 выходных линий PWM для ESC и сервоприводов. 4 разведены для удобного подключения по углам платы. (4 основных выхода поддерживают DSHOT \*).
+- Поддерживает прямое подключение приёмников SBus, SumH, SumD, Spektrum1024/2048, XBus/IBus. Внешние инверторы не нужны (встроены).
+- Поддерживает прямое подключение спутниковых приёмников Spektrum 3.3v через 3-контактный сквозной разъём JST-ZH.
+- Поддерживает приёмники PPM.
+- Разъём Micro USB.
+- Выделенный выход для программируемых светодиодов — отлично для ориентации, гонок и ночных полётов.
+- Выделенный порт I2C/UART3/UART5 для подключения OLED-дисплея, GPS-приёмников, внешнего магнитометра/барометра без полётной батареи.
+- Контроль напряжения питания батареи, 12v и 5v.
+- Аналоговый контроль RSSI.
+- Порт бипера для звуковых предупреждений и уведомлений.
+- Дружелюбный к разработчикам отладочный порт (SWD), неокирпичиваемый загрузчик.
+- Симметричный дизайн для очень аккуратной разводки: всего 4 провода на каждый ESC по углам — и готово!
+- Гнёзда JST-SH только для I2C/UART3/UART4 и SWD. UART1 доступен на сквозных контактах стека и выведен на плате OSD/VTX.
+- 12-контактный разъём для стекирования платы OSD/VTX (SPI/CS1/CS2/VSYNC/HSYNC/VTX ENABLE/BUTTON),
+- Сквозные контактные площадки И беспаечное подключение приёмника через разъём PicoBlade.
+- Сквозные контактные площадки для ИК-светодиода транспондера.
+- Контактные площадки для RSSI.
+- Контактные площадки для LED-ленты.
+- Контактные площадки для питания ESC (по 2 у каждого угла)
+- Контактные площадки для сигнала ESC и земли (по 2 у каждого угла).
+- Контактные площадки для 2 дополнительных выходов PWM (например, для сервоприводов панорамирования/наклона).
+- Прямое подключение разъёма XT60 (сквозные отверстия).
+- Прошивка через USB или последовательный порт.
+- Стандартные крепёжные отверстия 30.5 мм, плата подходит для большинства посадочных мест 36x36 мм.
+- Плата 45x50 мм со срезами по углам для запаса по раме.
+- Светодиоды питания 3v (синий), 5v (зелёный) и 12v (жёлтый).
+- Два индикаторных светодиода (красный, белый) для простой диагностики и индикации режимов полёта.
+- В комплекте кабель для беспаечного подключения к приёмникам FrSky XSR.
+- В комплекте кабель приёмника для беспаечного подключения к большинству других приёмников.
+- В комплекте гнездо JST-ZH для подключения спутниковых приёмников Spektrum 3.3v.
+- Логотип Cleanflight.
+- Логотип SPRacing.
 
-- Note: DSHOT support is coming to a future Cleanflight release.
+- Примечание: поддержка DSHOT появится в одном из будущих релизов Cleanflight.
 
-### NEO VTX/OSD board.
+### Плата NEO VTX/OSD. {#neo-vtxosd-board}
 
-- OSD with customisable layout.
-- VTX with 25/200mw output.
-- Button for changing VTX channel/band/rf power/power/etc.
-- Configurable via cleanflight configurator, via the NEO USB socket.
-- U.FL socket for antenna connection, gold plated.
-- Display of amperage/current, voltage, RSSI, flight modes, on duration, armed duration, 5v, 12v, callsign, motors, etc.
-- Available without VTX module, so users can use external VTX or alternative compatible VTX modules.
-- VTX can be turned off remotely (e.g via transmitter). Great for team races or in-pit configuration.
-- Solder pads for 5V, 5V switched, 3.3V, 12V, Video IN/OUT, Audio, GND.
-- Breakout 2.54mm pitch though-holes for connecting to UART1 on the NEO - e.g. for Bluetooth/Wifi modules.
-- Picoplade connector for no-solder connection to external VTX, with 12V/VIDEO/AUDIO/5V switched/GND signals.
-- 2.54mm Through hole pads for connecting Buzzer (controlled via NEO).
-- 2.54mm Through hole pads for connecting 12V devices.
-- Though hole pads for JST-ZH sockets (supplied) connecting CAMERA an EXTERNAL VTX boards.
-- Solder pads for PCB side-mount antenna JACK connection (when not using U.FL connector).
-- CAMERA and EXTERNAL VTX sockets power selectable between 5V and 12V.
-- Hole for accessing the boot button (via paperclip) on the NEO below it.
-- Board is 36x36mm with standard 30.5mm mounting holes.
-- 12 position connector for stacking above the NEO.
-- Illuminating white LED.
-- Blue LED for 3v3 power.
-- Cleanflight logos.
-- SPRacing logo.
+- OSD с настраиваемой компоновкой.
+- VTX с выходной мощностью 25/200 мВт.
+- Кнопка для смены канала/диапазона/мощности РФ/питания и т. д. VTX.
+- Настраивается через конфигуратор Cleanflight, через USB-разъём NEO.
+- Гнездо U.FL для подключения антенны, с золочением.
+- Отображение тока, напряжения, RSSI, режимов полёта, времени включения, времени в армированном состоянии, 5v, 12v, позывного, моторов и т. д.
+- Доступна без модуля VTX, чтобы пользователи могли использовать внешний VTX или другие совместимые модули VTX.
+- VTX можно отключить удалённо (например, с передатчика). Отлично для командных гонок или настройки в боксах.
+- Контактные площадки для 5V, коммутируемого 5V, 3.3V, 12V, Video IN/OUT, Audio, GND.
+- Сквозные отверстия с шагом 2.54 мм для подключения к UART1 на NEO — например, для модулей Bluetooth/Wifi.
+- Разъём PicoBlade для беспаечного подключения внешнего VTX с сигналами 12V/VIDEO/AUDIO/коммутируемое 5V/GND.
+- Сквозные площадки 2.54 мм для подключения бипера (управляется через NEO).
+- Сквозные площадки 2.54 мм для подключения устройств 12V.
+- Сквозные площадки для гнёзд JST-ZH (в комплекте) для подключения КАМЕРЫ и ВНЕШНЕГО VTX.
+- Контактные площадки для подключения бокового разъёма антенны на PCB (если не используется гнездо U.FL).
+- Питание разъёмов КАМЕРЫ и ВНЕШНЕГО VTX выбирается между 5V и 12V.
+- Отверстие для доступа к кнопке загрузки (скрепкой) на NEO под ней.
+- Плата 36x36 мм со стандартными крепёжными отверстиями 30.5 мм.
+- 12-контактный разъём для стекирования над NEO.
+- Светящийся белый светодиод.
+- Синий светодиод питания 3v3.
+- Логотипы Cleanflight.
+- Логотип SPRacing.
 
-## Распиновка
+## Распиновка {#pinouts}
 
-Full pinout details are available in the manual, here:
+Полная распиновка приведена в руководстве:
 
 http://seriouslypro.com/files/SPRacingF3NEO-Manual-latest.pdf
 
-### Spektrum Satellite
+### Spektrum Satellite {#spektrum-satellite}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
@@ -104,30 +104,30 @@ http://seriouslypro.com/files/SPRacingF3NEO-Manual-latest.pdf
 | 2       | Земля   |            |
 | 1       | RXD     |            |
 
-### Приёмник
+### Приёмник {#receiver}
 
-| Контакт | Функция  | Примечания                                   |
-| ------- | -------- | -------------------------------------------- |
-| 1       | UART2 RX | Serial RX or PPM                             |
-| 2       | UART2 TX | FrSky Telemetry                              |
-| 3       | UART5 TX | SmartPort/S.PORT telemetry                   |
-| 4       | 5.0v     | Voltage as-supplied by BEC or USB, always on |
-| 5       | Земля    |                                              |
+| Контакт | Функция  | Примечания                                          |
+| ------- | -------- | --------------------------------------------------- |
+| 1       | UART2 RX | Serial RX или PPM                                   |
+| 2       | UART2 TX | Телеметрия FrSky                                    |
+| 3       | UART5 TX | Телеметрия SmartPort/S.PORT                         |
+| 4       | 5.0v     | Напряжение, подаваемое BEC или USB, всегда включено |
+| 5       | Земля    |                                                     |
 
-### I2C/UART3/UART4
+### I2C/UART3/UART4 {#i2cuart3uart4}
 
-| Контакт | Функция   | Примечания                                   |
-| ------- | --------- | -------------------------------------------- |
-| 1       | Земля     |                                              |
-| 2       | 5.0v      | Voltage as-supplied by BEC OR USB, always on |
-| 3       | SCL       | 3.3V signals only                            |
-| 4       | SDA       | 3.3V signals only                            |
-| 5       | UART3 RXD | 3.3V signals only                            |
-| 6       | UART3 TXD | 3.3V signals only                            |
-| 7       | UART4 RXD | 3.3V or 5V signals OK                        |
-| 8       | UART4 TXD | 3.3V or 5V signals OK                        |
+| Контакт | Функция   | Примечания                                          |
+| ------- | --------- | --------------------------------------------------- |
+| 1       | Земля     |                                                     |
+| 2       | 5.0v      | Напряжение, подаваемое BEC ИЛИ USB, всегда включено |
+| 3       | SCL       | Только сигналы 3.3V                                 |
+| 4       | SDA       | Только сигналы 3.3V                                 |
+| 5       | UART3 RXD | Только сигналы 3.3V                                 |
+| 6       | UART3 TXD | Только сигналы 3.3V                                 |
+| 7       | UART4 RXD | Допустимы сигналы 3.3V или 5V                       |
+| 8       | UART4 TXD | Допустимы сигналы 3.3V или 5V                       |
 
-### SWD
+### SWD {#swd}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |

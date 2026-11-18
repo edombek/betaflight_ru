@@ -1,60 +1,60 @@
-# MotoLab
+# MotoLab {#motolab}
 
-The MOTOLAB build target supports the STM32F3-based boards provided by MotoLab.
+Сборочная цель MOTOLAB поддерживает платы на базе STM32F3, выпускаемые MotoLab.
 
-At present this includes the TornadoFC, CycloneFC and MotoF3.
+Сейчас сюда входят TornadoFC, CycloneFC и MotoF3.
 
-The CycloneFC and TornadoFC are described here:
+CycloneFC и TornadoFC описаны здесь:
 
 http://www.rcgroups.com/forums/showpost.php?p=32330479&postcount=2
 
-The MotoF3 is described here:
+MotoF3 описан здесь:
 
 http://www.rcgroups.com/forums/showpost.php?p=28508139&postcount=3
 
-All boards use the STM32F303 microcontroller and have the following features:
+Все платы используют микроконтроллер STM32F303 и имеют следующие возможности:
 
-- 256K bytes of flash memory
-- Floating point math coprocessor
-- Three hardware serial port UARTs
-- USB using the built-in USB phy that does not interfere with any hardware UART
-- Stable voltage regulation
-- High-voltage/high-current buzzer/LED output
-- Serial LED interface
-- Low-pass filtered VBAT input with 1/10 divider ratio
-- Low-pass filtered PWM or analog RSSI input
-- 8 short-circuit protected PWM outputs, with 5V buffering on the TornadoFC
-- On-board 4S-compatible switching regulator (CycloneFC and MotoF3)
-- Direct mounting option for a Pololu switching regulator for up to 6S lipo operation (TornadoFC)
-- Pass-through programming and configuration of BLHeli-based ESCs using Cleanflight Configurator
+- 256 КБ флеш-памяти
+- Сопроцессор арифметики с плавающей точкой
+- Три аппаратных UART
+- USB через встроенный USB-контроллер, не конфликтующий ни с одним аппаратным UART
+- Стабильная стабилизация напряжения
+- Высоковольтный/высокотоковый выход бипера/LED
+- Последовательный интерфейс LED
+- Вход VBAT с фильтром низких частот и делителем 1/10
+- Вход PWM или аналогового RSSI с фильтром низких частот
+- 8 выходов PWM с защитой от короткого замыкания, с буферизацией 5V на TornadoFC
+- Встроенный импульсный стабилизатор, совместимый с 4S (CycloneFC и MotoF3)
+- Возможность прямого монтажа импульсного стабилизатора Pololu для работы от LiPo до 6S (TornadoFC)
+- Программирование и настройка ESC на базе BLHeli через конфигуратор Cleanflight
 
-The MotoF3 also provides built-in power distribution for four ESCs, an on-board buzzer, and 2Mbyte SPI flash for data logging.
+MotoF3 также имеет встроенное распределение питания для четырёх ESC, встроенный бипер и SPI-флеш-память 2 МБ для логирования данных.
 
-# Flashing
+# Прошивка {#flashing}
 
-MotoLab boards all use the built-in USB interface on the STM32F3 microcontroller. New versions of Cleanflight can be installed using Cleanflight Configurator through the USB interface. Installation of new firmware is described here:
+Все платы MotoLab используют встроенный USB-интерфейс микроконтроллера STM32F3. Новые версии Cleanflight можно установить через USB с помощью конфигуратора Cleanflight. Установка новой прошивки описана здесь:
 
 [USB Flashing](/docs/wiki/guides/current/USB-Flashing)
 
-Firmware installation using Windows operating system is complicated because the default device driver for the STM32 USB interface in DFU programming mode is not compatible with the Configurator flash tool. The required DFU mode driver must be manually installed. The default driver for the USB port in normal (VCP) mode is also required for connection to Configurator. Additional details on the drivers and their installion is provided here:
+Установка прошивки в Windows сложна, поскольку стандартный драйвер устройства для USB-интерфейса STM32 в режиме программирования DFU несовместим с инструментом прошивки конфигуратора. Необходимый драйвер для режима DFU нужно установить вручную. Для подключения к конфигуратору также нужен стандартный драйвер USB-порта в обычном режиме (VCP). Дополнительные сведения о драйверах и их установке приведены здесь:
 
 http://www.rcgroups.com/forums/showthread.php?t=2537379
 
-## CONTENT FROM SAME FILE IN OTHER FOLDER
+## СОДЕРЖИМОЕ ТОГО ЖЕ ФАЙЛА ИЗ ДРУГОЙ ПАПКИ {#content-from-same-file-in-other-folder}
 
-## Описание
+## Описание {#description}
 
-Four FCs that all use the same Target HEX
+Четыре полётных контроллера, использующие один и тот же HEX цели
 
-- MotoF3 - Board shape designed for the ImpulseRC Warp Quads as part of the frame.
-- Tornado - Does not allow BLHeli Pass-through due to have 5V uni-directional drivers on the motor output pins.
-  Requires a Pololu 5V regulator mounted on the board.
-- Cyclone - Like the Tornado but supports BLHeli pass-through and has the 5V regulator built onto the board.
-- Tempest (F3 version) - Has PDB built into the board as well as a 5V regulator to power accessories.
+- MotoF3 — форма платы, рассчитанная под рамы ImpulseRC Warp Quads как их часть.
+- Tornado — не поддерживает passthrough BLHeli из-за односторонних драйверов 5V на выходах моторов.
+  Требует установленного на плате стабилизатора Pololu 5V.
+- Cyclone — как Tornado, но поддерживает passthrough BLHeli, а стабилизатор 5V встроен в плату.
+- Tempest (версия F3) — PDB встроен в плату, а также есть стабилизатор 5V для питания периферии.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F3
 - IMU: MPU6000, SPI (Cyclone, Tempest)
@@ -67,78 +67,79 @@ Four FCs that all use the same Target HEX
 - Blackbox: Serial
 - PPM/UART общий: UART2
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: Yes (MotoF3, Cyclone, Tempest)
+- Встроенный стабилизатор напряжения: Да (MotoF3, Cyclone, Tempest)
   : Pololu 5V (Tornado)
 - Мосфеты коллекторных моторов: Нет
 - Кнопки: нет. Замкните площадки BOOT
 
-### Features
+### Возможности {#features}
 
 _(добавьте список возможностей)_
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 _(добавьте ссылки на производителей и дистрибьюторов)_
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
-Differences:
+Отличия:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-- The BF developers removed flash support from the MotoLab target in 3.1.x. The other MotoLab boards use the same target but don't have flash, so apparently they overlooked the MotoF3 and thought the flash code wasn't needed.
+- Разработчики BF убрали поддержку флеш-памяти из цели MotoLab в 3.1.x. Остальные платы MotoLab используют ту же цель, но не имеют флеш-памяти, поэтому они, видимо, упустили MotoF3 и решили, что код флеш-памяти не нужен.
 
-- To use DSHOT ESC protocol with ßF3.1 Motor1 needs to be re-mapped to the PPM pin.
+- Чтобы использовать протокол ESC DSHOT с ßF3.1, мотор 1 нужно переназначить на контакт PPM.
 
-- Tornado has output driver chips so can not add a wire to the output pin header to use DSHOT. So just wire Motor #1's ESC directly to the PPM pin and re-map.
+- На Tornado стоят микросхемы драйверов выходов, поэтому нельзя добавить провод к штырьковому выходу для использования DSHOT. Просто подключите ESC мотора №1 напрямую к контакту PPM и переназначьте.
 
-- The Cyclone and Tempest boards can have the PPM pin wired to the motor #1 output pin.
+- На платах Cyclone и Tempest контакт PPM можно подключить к выходному контакту мотора №1.
 
-See the [DSHOT & Betaflight](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1) page.
+См. страницу [DSHOT и Betaflight](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1).
 
-For Cyclone & Tempest -
-A wire can be soldered from the PPM pin to the motor 1 header pin or just connect ESC#1 directly to the PPM pin.
-Note: Adding this wire is not required if you connect signal wire from ESC #1 directly to the PPM pin.
-Move motor 1 from Output #1 header pin to the PPM input header pin.
+Для Cyclone и Tempest —
+Провод можно припаять от контакта PPM к штырьковому контакту мотора 1 или просто подключить ESC №1 напрямую к контакту PPM.
+Примечание: добавлять этот провод не нужно, если вы подключаете сигнальный провод от ESC №1 напрямую к контакту PPM.
+Перенесите мотор 1 со штырькового контакта выхода №1 на штырьковый контакт входа PPM.
 
-Follow above and to re-map output type in CLI:
+Сделайте всё выше и переназначьте тип выхода в CLI:
 `resource ppm none  `
 `resource motor 1 A07 `
 `save  `
 
-- Photo of wire added to a Cyclone.
+- Фото добавленного провода на Cyclone.
   https://www.rcgroups.com/forums/showpost.php?p=36589146&postcount=2787
 
-- Photo and post on modifying the MotorF3 (Warp Quad) board to use DShot. Note this is an alternet method that wires the PPM to Motor #7 output since the #7 output is very close to the PPM pin.
+- Фото и пост о доработке платы MotorF3 (Warp Quad) для использования DShot. Учтите, что это альтернативный метод: PPM подключается к выходу мотора №7, так как выход №7 расположен очень близко к контакту PPM.
 
-The CLI re-mapping is:
+Переназначение в CLI:
 `resource motor 7 none `
 `resource ppm none `
 `resource motor 1 A07 `
 `save `
 https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-Troubleshooting/page197#post37314713
 
-- Report that with the Mod and remapping to run DSHOT there is a conflict with DMA for LEDs with Motor #4.
-  Currently LEDs need to be disabled to run DSHOT.
-  ctzsnooze reported a fix:
-  The solution, for versions of betaflight before 3.3, is to solder the ESC signal wire for motor 4 to the motor 5 pad, and in the CLI save:
+- Сообщение, что после доработки и переназначения для запуска DSHOT возникает конфликт DMA между LED и мотором №4.
+  Сейчас для запуска DSHOT светодиоды нужно отключать.
+  ctzsnooze сообщил об исправлении:
+  Решение для версий Betaflight до 3.3 — припаять сигнальный провод ESC мотора 4 к площадке мотора 5 и сохранить в CLI:
   `resource MOTOR 4 A01`
   `resource MOTOR 5 NONE`
 
-### Servo_tilt with DSHOT on BF3.1:
+### Servo_tilt с DSHOT на BF3.1: {#servo_tilt-with-dshot-on-bf31}
 
-Do mod and setup for DSHOT as above.
-Outputs 7 & 8 on the Cyclone (Tornado & Tempest) have timers available for servos (Outputs 5 & 6 might also be available but not tested).
+Сделайте доработку и настройку для DSHOT, как описано выше.
+На Cyclone (Tornado и Tempest) для выходов 7 и 8 есть доступные таймеры для сервоприводов (выходы 5 и 6, возможно, тоже доступны, но не проверялись).
+В CLI введите:
 In CLI type:
 
 `resource motor 7 none`
@@ -147,33 +148,33 @@ In CLI type:
 `resource servo 2 A08`
 `save`
 
-Reconnect USB and reopen configurator.
-On Config Tab Enable 'Servo_tilt' and click "SAVE and REBOOT".
-On Servo Tab check CH1 (Roll) for Servo 0 (servo 0 here is Servo 1 in CLI) and check CH2 (Pitch) for Servo 1.
-Click Save. Outputs 7 & 8 should now be 1000 to 2000usec servo pulses. Use the Motors Tab to check or an O'scope on the output pins. Adjust the MIN & MAX to get the movement desired.
+Переподключите USB и заново откройте конфигуратор.
+На вкладке Config включите «Servo_tilt» и нажмите «SAVE and REBOOT».
+На вкладке Servo установите галочку CH1 (Roll) для Servo 0 (здесь Servo 0 — это Servo 1 в CLI) и галочку CH2 (Pitch) для Servo 1.
+Нажмите Save. Выходы 7 и 8 теперь должны выдавать импульсы сервоприводов от 1000 до 2000 мкс. Проверьте на вкладке Motors или осциллографом на выходных контактах. Настройте MIN и MAX, чтобы получить нужное перемещение.
 
-### Tri-copter with DShot ESCs on BF3.1:
+### Трикоптер с ESC DShot на BF3.1: {#tri-copter-with-dshot-escs-on-bf31}
 
-Must add wire from PPM to output1 for DShot.
-Servo must be on output 5 or 6 (Timer restriction: see SERVO_TILT wiki page). Do NOT enable SERVO_TILT, selecting TRICOPTER directs Yaw stick to Servo 1.
-Re-map motor 5 to Servo 1 with the following CLI commands (servo on output 5):
+Для DShot нужно добавить провод от PPM к выходу 1.
+Сервопривод должен быть на выходе 5 или 6 (ограничение таймера: см. страницу SERVO_TILT в вики). НЕ включайте SERVO_TILT: при выборе TRICOPTER стик Yaw направляется на Servo 1.
+Переназначьте мотор 5 на Servo 1 следующими командами CLI (сервопривод на выходе 5):
 
 `resource MOTOR 5 none  `
 `resource servo 1 A01  `
 `save  `
 
-### Hex-copter with DShot ESCs on BF3.1:
+### Гексакоптер с ESC DShot на BF3.1: {#hex-copter-with-dshot-escs-on-bf31}
 
-This did not seem to work. No DSHOT output on motor 1 (No DMA assignment) and bad output on motor 6.
+Похоже, это не заработало. Нет выхода DSHOT на моторе 1 (нет назначения DMA) и плохой сигнал на моторе 6.
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководства по настройке:
 
-Tornado and Cyclone
+Tornado и Cyclone
 https://www.rcgroups.com/forums/showthread.php?t=2537379
 
 Tempest
 https://www.rcgroups.com/forums/showthread.php?t=2715556
 
-## Изображение
+## Изображение {#image}

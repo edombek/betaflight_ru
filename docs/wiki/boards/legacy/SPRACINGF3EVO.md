@@ -1,126 +1,126 @@
-# Seriously Pro SP Racing F3 EVO
+# Seriously Pro SP Racing F3 EVO {#seriously-pro-sp-racing-f3-evo}
 
-The Seriously Pro Racing F3 Evo board (SPRacingF3EVO) is the evolution of the first board designed specifically for Cleanflight.
+Плата Seriously Pro Racing F3 Evo (SPRacingF3EVO) — развитие первой платы, разработанной специально для Cleanflight.
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund Cleanflight development, it's the reason the Seriously Pro boards exist! Official retailers are always listed on the SeriouslyPro.com website.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку Cleanflight — именно ради этого и существуют платы Seriously Pro! Официальные продавцы всегда перечислены на сайте SeriouslyPro.com.
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingf3evo
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
-- Next-generation STM32 F3 processor with hardware floating point unit for efficient flight calculations and faster ARM-Cortex M4 core.
-- MicroSD-Card socket for black box flight log recorder - optimize your tuning and see the results of your setup without guesswork.
-- Race transponder built in - just turn up at a race and have your lap times recorded.
-- Features the latest Accelerometer, Gyro and Mag/Compass and Baro/Altitude sensor technology.
-- Wire up using pin headers for all major connections for excellent crash-durability. Use either right-angled or straight pin-headers.
-- No compromise I/O. Use all the features all the time; e.g. Connect your USB + OSD + SmartPort + SBus + GPS + LED Strip + Battery Monitoring + 8 motors - all at the same time! (Sonar will be supported in CF 1.14)
-- 8 PWM output lines for ESCs and Servos. Arranged for easy wiring on standard pin headers.
-- Supports direct connection of SBus, SumH, SumD, Spektrum1024/2048, XBus receivers. No external inverters required (built-in).
-- Supports direct connection of 3.3v Spektrum Satellite receivers via 3 pin through-hole JST-ZH connector.
-- Dedicated PPM receiver input.
-- 3 Serial Ports - NOT shared with the USB socket.
-- Telemetry port
-- Micro USB socket.
-- Dedicated output for programmable LEDs - great for orientation, racing and night flying. (Currently mutually exclusive with the Transponder).
-- Dedicated I2C port for connection of OLED display without needing flight battery.
-- Battery monitoring for voltage and current.
-- RSSI monitoring (analogue or PWM).
-- Buzzer port for audible warnings and notifications.
-- Developer friendly debugging port (SWD) and boot mode selection, unbrickable bootloader.
-- Symmetrical design for a super tidy wiring.
-- JST-SH sockets only for I2C, UART2 and SWD. UART2 also on through-hole pins.
-- Flashing via USB or serial port.
-- Stackable design - perfect for integrating with OSDs and power distribution boards.
-- Standard mounting - 36x36mm with standard 30.5mm mounting holes.
-- LEDs for 3v, 5v and Status for easy diagnostics.
-- Copper-etched Cleanflight logo.
+- Процессор STM32 F3 нового поколения с аппаратным блоком плавающей точки для эффективных вычислений в полёте и более быстрым ядром ARM Cortex M4.
+- Слот microSD для регистратора полётных логов blackbox — оптимизируйте настройку и смотрите результат без догадок.
+- Встроенный гоночный транспондер — просто приезжайте на гонку, и ваши круги будут засекаться.
+- Новейшие технологии акселерометра, гироскопа, магнитометра/компаса и барометра/датчика высоты.
+- Все основные подключения через штырьковые разъёмы для отличной устойчивости к падениям. Используйте штырьковые разъёмы под прямым углом или прямые.
+- Бескомпромиссный I/O. Используйте все возможности одновременно: например, подключите USB + OSD + SmartPort + SBus + GPS + LED-ленту + контроль батареи + 8 моторов — всё сразу! (Сонар будет поддерживаться в CF 1.14)
+- 8 выходных линий PWM для ESC и сервоприводов. Разведены для удобного подключения на стандартных штырьковых разъёмах.
+- Поддерживает прямое подключение приёмников SBus, SumH, SumD, Spektrum1024/2048, XBus. Внешние инверторы не нужны (встроены).
+- Поддерживает прямое подключение спутниковых приёмников Spektrum 3.3v через 3-контактный сквозной разъём JST-ZH.
+- Выделенный вход приёмника PPM.
+- 3 последовательных порта — НЕ общие с USB-разъёмом.
+- Порт телеметрии
+- Разъём Micro USB.
+- Выделенный выход для программируемых светодиодов — отлично для ориентации, гонок и ночных полётов. (Сейчас взаимно исключается с транспондером).
+- Выделенный порт I2C для подключения OLED-дисплея без полётной батареи.
+- Контроль батареи по напряжению и току.
+- Контроль RSSI (аналоговый или PWM).
+- Порт бипера для звуковых предупреждений и уведомлений.
+- Дружелюбный к разработчикам отладочный порт (SWD) и выбор режима загрузки, неокирпичиваемый загрузчик.
+- Симметричный дизайн для очень аккуратной разводки.
+- Гнёзда JST-SH только для I2C, UART2 и SWD. UART2 также на сквозных контактах.
+- Прошивка через USB или последовательный порт.
+- Стекуемая конструкция — идеально для интеграции с OSD и платами распределения питания.
+- Стандартное крепление — 36x36 мм с крепёжными отверстиями 30.5 мм.
+- Светодиоды 3v, 5v и статуса для простой диагностики.
+- Логотип Cleanflight, вытравленный в меди.
 
-## Последовательные порты
+## Последовательные порты {#serial-ports}
 
-| Значение | Идентификатор | RX         | TX           | 5v Tolerant | Примечания                                                                                                                          |
-| -------- | ------------- | ---------- | ------------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 1        | USART1        | PA10       | PA9          | YES         | 2 through-hole pins. Use for connecting to OSD/GPS/BlueTooth.                                                                       |
-| 2        | USART2        | PA15       | PA14 / SWCLK | YES         | JST socket and PPM header. Use to connect to RX.                                                                                    |
-| 3        | USART3        | PB11 / AF7 | PB10 / AF7   | NO          | Available on 4 through-hole pins. 3.3V signals only ! Use for GPS, Spektrum Satellite RX, SmartPort Telemetry, HoTT telemetry, etc. |
+| Значение | Идентификатор | RX         | TX           | 5v Tolerant | Примечания                                                                                                                           |
+| -------- | ------------- | ---------- | ------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1        | USART1        | PA10       | PA9          | YES         | 2 сквозных контакта. Используйте для подключения OSD/GPS/Bluetooth.                                                                  |
+| 2        | USART2        | PA15       | PA14 / SWCLK | YES         | Гнездо JST и штырьковый разъём PPM. Используйте для подключения RX.                                                                  |
+| 3        | USART3        | PB11 / AF7 | PB10 / AF7   | NO          | Доступен на 4 сквозных контактах. Только сигналы 3.3V! Используйте для GPS, спутника Spektrum RX, телеметрии SmartPort, HoTT и т. п. |
 
-- You cannot use SWD and USART2 at the same time.
-- When using a Serial RX receiver the TXD (T2) pin cannot be used for telemetry. Use UART3 TXD instead.
-- Software serial is not supported
-- Windows DFU Flashing requires Zadig (see configurator)
+- Нельзя одновременно использовать SWD и USART2.
+- При использовании приёмника Serial RX контакт TXD (T2) нельзя использовать для телеметрии. Используйте вместо него UART3 TXD.
+- Программный последовательный порт не поддерживается
+- Для прошивки через DFU в Windows требуется Zadig (см. конфигуратор)
 
-## Распиновка
+## Распиновка {#pinouts}
 
-Full pinout details are available in the manual, here:
+Полная распиновка приведена в руководстве:
 
 http://seriouslypro.com/files/SPRacingF3EVO-Manual-latest.pdf
 
-### IO_1
+### IO_1 {#io_1}
 
-The 6 pin IO_1 connector has the following pinouts when used in RX_SERIAL mode.
+6-контактный разъём IO_1 имеет следующую распиновку при работе в режиме RX_SERIAL.
 
-| Контакт | Функция    | Примечания                      |
-| ------- | ---------- | ------------------------------- |
-| 1       | Земля      |                                 |
-| 2       | VCC_IN     | Voltage as-supplied by BEC.     |
-| 3       | RX_SERIAL  | Enable `feature RX_SERIAL`      |
-| 4       |            |                                 |
-| 5       | +V BATTERY | Voltage as-supplied by Battery. |
-| 6       | -V BATTERY | Voltage as-supplied by Battery. |
+| Контакт | Функция    | Примечания                       |
+| ------- | ---------- | -------------------------------- |
+| 1       | Земля      |                                  |
+| 2       | VCC_IN     | Напряжение, подаваемое BEC.      |
+| 3       | RX_SERIAL  | Включите `feature RX_SERIAL`     |
+| 4       |            |                                  |
+| 5       | +V BATTERY | Напряжение, подаваемое батареей. |
+| 6       | -V BATTERY | Напряжение, подаваемое батареей. |
 
-When RX_PPM is used the IO_1 pinout is as follows.
+При использовании RX_PPM распиновка IO_1 следующая.
 
-| Контакт | Функция    | Примечания                      |
-| ------- | ---------- | ------------------------------- |
-| 1       | Земля      |                                 |
-| 2       | VCC_IN     | Voltage as-supplied by BEC.     |
-| 3       | RX_PPM     | Enable `feature RX_PPM`         |
-| 4       | TELEMETRY  | Enable `feature TELEMETRY`      |
-| 5       | +V BATTERY | Voltage as-supplied by Battery. |
-| 6       | -V BATTERY | Voltage as-supplied by Battery. |
+| Контакт | Функция    | Примечания                       |
+| ------- | ---------- | -------------------------------- |
+| 1       | Земля      |                                  |
+| 2       | VCC_IN     | Напряжение, подаваемое BEC.      |
+| 3       | RX_PPM     | Включите `feature RX_PPM`        |
+| 4       | TELEMETRY  | Включите `feature TELEMETRY`     |
+| 5       | +V BATTERY | Напряжение, подаваемое батареей. |
+| 6       | -V BATTERY | Напряжение, подаваемое батареей. |
 
-### IO_2
+### IO_2 {#io_2}
 
-When TRANSPONDER is used and the IR solder pads are shorted, the 6 pin IO_2 pinout is as follows.
+При использовании TRANSPONDER и замкнутых площадках ИК-светодиода распиновка 6-контактного IO_2 следующая.
 
-| Контакт | Функция | Примечания                                   |
-| ------- | ------- | -------------------------------------------- |
-| 1       | IR-     | Short leg of the IR LED                      |
-| 2       | IR+     | Long leg of the IR LED                       |
-| 3       | CURRENT | Current Sensor                               |
-| 4       | RSSI    | RSSI (PWM or Analog - select by solder pads) |
-| 5       | BUZZER+ | 5V Source                                    |
-| 6       | BUZZER- | Buzzer signal                                |
+| Контакт | Функция | Примечания                                        |
+| ------- | ------- | ------------------------------------------------- |
+| 1       | IR-     | Короткая ножка ИК-светодиода                      |
+| 2       | IR+     | Длинная ножка ИК-светодиода                       |
+| 3       | CURRENT | Датчик тока                                       |
+| 4       | RSSI    | RSSI (PWM или аналоговый — выбирается площадками) |
+| 5       | BUZZER+ | Источник 5V                                       |
+| 6       | BUZZER- | Сигнал бипера                                     |
 
-When LEDSTRIP is used and the LED solder pads are shorted, the 6 pin IO_2 pinout is as follows.
+При использовании LEDSTRIP и замкнутых площадках LED распиновка 6-контактного IO_2 следующая.
 
-| Контакт | Функция  | Примечания                                   |
-| ------- | -------- | -------------------------------------------- |
-| 1       |          |                                              |
-| 2       | LEDSTRIP | WS2812 Ledstrip data                         |
-| 3       | CURRENT  | Current Sensor                               |
-| 4       | RSSI     | RSSI (PWM or Analog - select by solder pads) |
-| 5       | BUZZER+  | 5V Source                                    |
-| 6       | BUZZER-  | Buzzer signal                                |
+| Контакт | Функция  | Примечания                                        |
+| ------- | -------- | ------------------------------------------------- |
+| 1       |          |                                                   |
+| 2       | LEDSTRIP | Данные LED-ленты WS2812                           |
+| 3       | CURRENT  | Датчик тока                                       |
+| 4       | RSSI     | RSSI (PWM или аналоговый — выбирается площадками) |
+| 5       | BUZZER+  | Источник 5V                                       |
+| 6       | BUZZER-  | Сигнал бипера                                     |
 
-### UART1
+### UART1 {#uart1}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
 | 3       | TXD     |            |
 | 4       | RXD     |            |
 
-### UART2/3
+### UART2/3 {#uart23}
 
 | Контакт | Функция | Примечания                  |
 | ------- | ------- | --------------------------- |
 | 1       | Земля   |                             |
-| 2       | VCC_IN  | Voltage as-supplied by BEC. |
+| 2       | VCC_IN  | Напряжение, подаваемое BEC. |
 | 3       | TXD     |                             |
 | 4       | RXD     |                             |
 
-### Spektrum Satellite
+### Spektrum Satellite {#spektrum-satellite}
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
@@ -128,18 +128,18 @@ When LEDSTRIP is used and the LED solder pads are shorted, the 6 pin IO_2 pinout
 | 2       | Земля   |            |
 | 1       | RXD     |            |
 
-### I2C
+### I2C {#i2c}
 
-| Контакт | Функция | Примечания                                   |
-| ------- | ------- | -------------------------------------------- |
-| 1       | Земля   |                                              |
-| 2       | 5.0v    | Voltage as-supplied by BEC OR USB, always on |
-| 3       | SCL     | 3.3V signals only                            |
-| 4       | SDA     | 3.3V signals only                            |
+| Контакт | Функция | Примечания                                          |
+| ------- | ------- | --------------------------------------------------- |
+| 1       | Земля   |                                                     |
+| 2       | 5.0v    | Напряжение, подаваемое BEC ИЛИ USB, всегда включено |
+| 3       | SCL     | Только сигналы 3.3V                                 |
+| 4       | SDA     | Только сигналы 3.3V                                 |
 
-### SWD
+### SWD {#swd}
 
-The port cannot be used at the same time as UART2.
+Порт нельзя использовать одновременно с UART2.
 
 | Контакт | Функция | Примечания |
 | ------- | ------- | ---------- |
@@ -148,66 +148,66 @@ The port cannot be used at the same time as UART2.
 | 3       | SWDIO   |            |
 | 4       | SWDCLK  |            |
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F3
-- IMU: MPU9250 accelerometer/gyro/compass (SPI)
+- IMU: акселерометр/гироскоп/компас MPU9250 (SPI)
 - Прерывание IMU: Да
 - BARO: BMP280
 - VCP: Да
 - Аппаратные UART: 3
 - OSD: Нет
-- Blackbox: MicroSD card slot (SD/SDHC, up to 32GB)
+- Blackbox: слот microSD (SD/SDHC, до 32 ГБ)
 - PPM/UART общий: UART2
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: Yes (3.3V 100mA max. / 5.0V is also supplied when powering via USB)
+- Встроенный стабилизатор напряжения: Да (3.3V макс. 100 мА; при питании через USB также подаётся 5.0V)
 - Мосфеты коллекторных моторов: Нет
-- Buttons: No
+- Кнопки: нет
 
-### Features
+### Возможности {#features}
 
-- PPM only: Yes
-- RSSI: Yes (Analog/PWM)
-- Buzzer: Yes
-- Telemetry port: Yes
-- Spektrum Satellite Receivers: Yes (Connector supplied)
-- Current Sensor: Yes
+- Только PPM: Да
+- RSSI: Да (аналоговый/PWM)
+- Бипер: Да
+- Порт телеметрии: Да
+- Приёмники Spektrum Satellite: Да (разъём в комплекте)
+- Датчик тока: Да
 - Passthrough BLHeli: Да
-- WS2811 Led Strip: Yes\*\*
-- Transponder: Yes\*\*
+- LED-лента WS2811: Да\*\*
+- Транспондер: Да\*\*
 
-\*\* You can only use Led Strip or Transponder, but not both together.
+\*\* Можно использовать только LED-ленту или транспондер, но не оба одновременно.
 
-## Аппаратные проекты (если доступны)
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [Seriously Pro](http://seriouslypro.com/)
 
-Available here: [Seriously Pro Shop](http://shop.seriouslypro.com/sp-racing-f3-evo)
+Доступно здесь: [Seriously Pro Shop](http://shop.seriouslypro.com/sp-racing-f3-evo)
 
-## Разработчики
+## Разработчики {#designers}
 
-Hardware design by [Dominic Clifton](https://github.com/hydra).
+Аппаратный дизайн — [Dominic Clifton](https://github.com/hydra).
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-[Cleanflight firmware](https://github.com/cleanflight/cleanflight/releases) and [GUI tools](https://chrome.google.com/webstore/detail/cleanflight-configurator/enacoimjcgeinfnnnpajinjgmkahmfgb) are maintained by [Dominic Clifton](https://github.com/hydra).
+Прошивка [Cleanflight](https://github.com/cleanflight/cleanflight/releases) и [GUI-инструменты](https://chrome.google.com/webstore/detail/cleanflight-configurator/enacoimjcgeinfnnnpajinjgmkahmfgb) поддерживаются [Dominic Clifton](https://github.com/hydra).
 
-[Betaflight firmware](https://github.com/betaflight/betaflight/releases) and [GUI tools](https://chrome.google.com/webstore/detail/betaflight-configurator/kdaghagfopacdngbohiknlhcocjccjao) are maintained by [Boris B](https://github.com/borisbstyle).
+Прошивка [Betaflight](https://github.com/betaflight/betaflight/releases) и [GUI-инструменты](https://chrome.google.com/webstore/detail/betaflight-configurator/kdaghagfopacdngbohiknlhcocjccjao) поддерживаются [Boris B](https://github.com/borisbstyle).
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
 _(добавьте здесь ссылки на платы, похожие по возможностям или функциям, но прошиваемые этим таргетом)_
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-- Softserial is disabled for this target in bf 3.1.7 but works in nightly build 3.2.0 as of today (2017-05-13).
-- DSHot does not work out of the box, due to DMA limitations. The solution to enable DSHOT on this board is to remap motor 4 to motor pin 5 (A06), this can be done through CLI as follows:
+- Softserial отключён для этой цели в bf 3.1.7, но работает в ночной сборке 3.2.0 на сегодня (2017-05-13).
+- DSHot не работает из коробки из-за ограничений DMA. Решение для включения DSHOT на этой плате — переназначить мотор 4 на контакт мотора 5 (A06), это можно сделать через CLI так:
 
 `resource MOTOR 5 NONE`
 
@@ -215,20 +215,20 @@ _(добавьте здесь ссылки на платы, похожие по 
 
 `save`
 
-Note that, if you wish to use SDCARD Blackbox logging with DSHOT, you will have to disable SDCARD DMA. This will negatively impact SDCARD logging rate. As of BF 3.2.0-RC3 there is no other solution. This can be done as follows:
+Учтите: если вы хотите использовать логирование blackbox на SDCARD вместе с DSHOT, придётся отключить DMA для SDCARD. Это негативно скажется на скорости записи на SDCARD. В BF 3.2.0-RC3 другого решения нет. Это делается так:
 
 `set sdcard_dma = OFF`
 
 `save`
 
-Source: https://github.com/betaflight/betaflight/issues/2162
+Источник: https://github.com/betaflight/betaflight/issues/2162
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-Manual: [SPRacingF3EVO PDF manual](http://seriouslypro.com/files/SPRacingF3EVO-Manual-latest.pdf)
+Руководство: [PDF-руководство SPRacingF3EVO](http://seriouslypro.com/files/SPRacingF3EVO-Manual-latest.pdf)
 
-Rcgroups Thread: [SPRacingF3EVO flight controller - CHEAP! F3/SDCard Socket/Race Transponder](http://www.rcgroups.com/forums/showthread.php?t=2641205)
+Тема на Rcgroups: [Полётный контроллер SPRacingF3EVO — ДЕШЕВО! F3/слот SDCard/гоночный транспондер](http://www.rcgroups.com/forums/showthread.php?t=2641205)
 
-## Изображение
+## Изображение {#image}
 
 ![](http://shop.seriouslypro.com/pub/media/catalog/product/cache/1/image/e9c3970ab036de70892d86c6d221abfe/i/m/img_9310-web.jpg)
