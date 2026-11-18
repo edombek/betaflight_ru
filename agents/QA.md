@@ -57,3 +57,5 @@ for (const f of execSync("git diff --name-only -- docs blog",{encoding:"utf8"}).
 | 2026-11-18 | `guides/current` (батч 11)     | OK     | OK    | 3 крупных файла: Serial, GPS-Rescue, Magnetometer; 1 предупреждение — индентированный код `serialpassthrough`                         |
 | 2026-11-18 | `guides/current` (батч 12)     | OK     | OK    | `LED-Strip-Functionality`, `PID-Tuning-Guide`; 140 якорей, предупреждений нет                                                         |
 | 2026-11-18 | `guides/current` (батч 13)     | OK     | OK    | `Cli` — полный справочник переменных CLI; таблицы переведены, имена и значения не тронуты                                             |
+| 2026-11-18 | `guides/current` (батч 14)     | OK     | OK    | `Community-Presets` (40 якорей), `Betaflight-2025.12-CLI-commands`; проза переведена, CLI-дампы не тронуты                            |
+| 2026-11-18 | `guides/current` (батч 15)     | OK     | OK    | `FAQ` (132 якоря, 1729 строк); 1 предупреждение — комментарий внутри кода                                                             |

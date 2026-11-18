@@ -6,11 +6,11 @@
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 132 / 383 md-файлов (34%), 19 408 / 62 935 строк (31%)
+- **Переведено:** 135 / 383 md-файлов (35%), 24 969 / 62 935 строк (40%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** батч 14 `docs/wiki/guides/current` (крупные: FAQ 1729, Community-Presets 1731, Betaflight-2025.12-CLI-commands 2098)
+- **Следующий шаг:** фаза 4 — `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` (38 файлов, 11 712 строк)
 
 ## Прогресс по фазам
 
@@ -19,7 +19,7 @@
 | 0    | Импорт upstream, сборка, dev-сервер                      |     — |      — | готово   |
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
-| 3    | `wiki/guides/current`                                    |    94 |     91 | в работе |
+| 3    | `wiki/guides/current`                                    |    94 |     94 | готово   |
 | 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |      0 | ожидает  |
 | 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
@@ -51,3 +51,4 @@
 - 2026-11-18 — одиннадцатый батч `docs/wiki/guides/current` (3 крупных файла: Serial 482, GPS-Rescue 531, Magnetometer 614); `anchors.mjs` учитывает явные якоря upstream, `verify.mjs` игнорирует экранированный `<` и сообщает реальные номера строк; verify (1 предупреждение — индентированный код) и build OK.
 - 2026-11-18 — двенадцатый батч `docs/wiki/guides/current` (LED-Strip-Functionality 826, PID-Tuning-Guide 996); 140 якорей, verify и build OK.
 - 2026-11-18 — тринадцатый батч `docs/wiki/guides/current` (Cli 1204 строки, 47 якорей); verify и build OK.
+- 2026-11-18 — четырнадцатый батч `guides/current` (Community-Presets 1732 строки, Betaflight-2025.12-CLI-commands 1527 строк) и пятнадцатый батч (FAQ 1729 строк); `guides/current` переведён полностью (94 файла), verify и build OK.
