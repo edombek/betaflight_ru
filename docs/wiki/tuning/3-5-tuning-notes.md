@@ -2,42 +2,42 @@
 sidebar_position: 14
 ---
 
-# Betaflight 3.5 Tuning Notes
+# Заметки о настройке Betaflight 3.5 {#betaflight-35-tuning-notes}
 
-- [A new Feed Forward PID system](#goodbye-d-setpoint-weight-hello-feed-forward)
-- [Anti Gravity improvements](#smoother-anti_gravity)
-- [Dynamic Notch filter optimisation options](#tuning-the-dynamic-filter---for-clean-quads)
-- bug fixes and optimisations
+- [Новая система Feed Forward PID](#goodbye-d-setpoint-weight-hello-feed-forward)
+- [Улучшения Anti Gravity](#smoother-anti_gravity)
+- [Опции оптимизации динамического notch-фильтра](#tuning-the-dynamic-filter---for-clean-quads)
+- исправления ошибок и оптимизации
 
-In practical terms these changes should:
+На практике эти изменения должны:
 
-- [significantly improve yaw performance](#feed-forward-on-yaw) and make tuning easier
-- [improve nose up/down wobble when changing throttle quickly](#smoother-anti_gravity)
-- [allow more focused noise reception, and/or less delay](#dynamic-notch-filter-tuning) especially on clean quads.
+- [значительно улучшить работу рыскания](#feed-forward-on-yaw) и упростить настройку
+- [уменьшить качание носа вверх/вниз при быстром изменении газа](#smoother-anti_gravity)
+- [позволить более точный приём шума и/или меньшую задержку](#dynamic-notch-filter-tuning), особенно на чистых квадах.
 
-**3.5 RC1 is experimental.** Please confirm all PID changes in the CLI before flying. Full configurator, Lua, Blackbox and OSD support will happen but won't be there yet.
+**3.5 RC1 экспериментальна.** Перед полётом обязательно проверьте все изменения PID в CLI. Полная поддержка configurator, Lua, Blackbox и OSD появится, но пока её ещё нет.
 
-Configurator 10.4 and Log Viewer 3.2 or higher will be available soon for use with 3.5.
+Configurator 10.4 и Log Viewer 3.2 или выше скоро будут доступны для работы с 3.5.
 
-## Can I just update and go fly?
+## Можно просто обновиться и летать? {#can-i-just-update-and-go-fly}
 
-Yes, especially if moving from defaults... but:
+Да, особенно если вы переходите со значений по умолчанию... но:
 
-- If you are updating from pre-3.4, please read the [Betaflight 3.4 Tuning Notes](older/3-4-tuning-notes) because they apply to 3.5 also.
+- Если вы обновляетесь с версии до 3.4, прочитайте [Заметки о настройке Betaflight 3.4](older/3-4-tuning-notes), поскольку они относятся и к 3.5.
 
-- If you had customised D weight and transition, your sensitivity to quick stick inputs may be different. You may need to modify the new Feed Forward and Feed Forward Transition values to reflect your old settings.
+- Если вы настраивали D weight и transition, ваша чувствительность к быстрым движениям стиков может измениться. Возможно, придётся изменить новые значения Feed Forward и Feed Forward Transition, чтобы они соответствовали вашим прежним настройкам.
 
-- The new Anti Gravity code defaults to `SMOOTH`, and should be better than before, but if you hate it, you can go back to the old `STEP` method.
+- Новый код Anti Gravity по умолчанию использует `SMOOTH` и должен работать лучше, чем раньше, но если он вам не нравится, можно вернуться к старому методу `STEP`.
 
-- You will get slightly better dynamic notch functionality than before, but to really improve things on cleaner quads, the settings should be modified from defaults.
+- Динамический notch будет работать немного лучше, чем раньше, но чтобы действительно улучшить всё на более чистых квадах, настройки стоит изменить относительно значений по умолчанию.
 
-- D weight settings, including changes via OSD or Lua, will be ignored.
+- Настройки D weight, включая изменения через OSD или Lua, будут игнорироваться.
 
-## Goodbye D Setpoint Weight: Hello Feed Forward!
+## Прощай, D Setpoint Weight: здравствуй, Feed Forward! {#goodbye-d-setpoint-weight-hello-feed-forward}
 
-This is perhaps the biggest change in recent years: **No more D Setpoint Weight**.
+Это, пожалуй, самое крупное изменение за последние годы: **D Setpoint Weight больше нет**.
 
-Feed Forward now takes over the role of D setpoint weight, and can be configured independently for each axis (pitch, roll and yaw).
+Теперь роль D setpoint weight берёт на себя Feed Forward, и его можно настраивать независимо для каждой оси (тангаж, крен и рыскание).
 
 ```
 set f_pitch = 60,
@@ -46,43 +46,43 @@ set f_yaw = 60,
 Allowed range: 0 - 2000
 ```
 
-The default values (60) for FF are comparable to the previous 3.4 defaults.
+Значения по умолчанию (60) для FF сопоставимы с прежними значениями по умолчанию в 3.4.
 
-**NOTE: Your old D weight settings will be lost, in each PID profile, on updating from previous versions**.
+**ПРИМЕЧАНИЕ: ваши старые настройки D weight будут потеряны в каждом профиле PID при обновлении с предыдущих версий**.
 
-To start using 3.5 with exactly the same Feed Forward behavior as you had with the old D weight method, calculate FF as `(D/26)*D_Weight`, where D is your PID 'D' value, and D_Weight is 100 times your D_Weight slider value, or your exact dterm_setpoint_weight value from the CLI. For example, if your D was 26, and your D weight slider was 1.0, the equivalent FF would be 100. If your D was 52, and D weight was 100, an FF of 200 would fly the same on that axis. Yaw FF is covered further down.
+Чтобы начать использовать 3.5 с точно таким же поведением Feed Forward, как при старом методе D weight, вычислите FF по формуле `(D/26)*D_Weight`, где D — ваше значение PID «D», а D_Weight — это 100, умноженное на значение ползунка D_Weight, либо ваше точное значение dterm_setpoint_weight из CLI. Например, если ваш D был 26, а ползунок D weight стоял на 1.0, эквивалентный FF будет 100. Если ваш D был 52, а D weight был 100, то FF 200 будет летать так же на этой оси. Про FF по рысканию рассказывается ниже.
 
-You may have to update your transition value manually also, but the units, and behavior, are the same.
+Возможно, придётся также вручную обновить значение transition, но единицы измерения и поведение те же.
 
-Feed Forward provides 'dynamic stick boost' or 'dynamic stick responsiveness'. It pushes the quad quicker into turns when the sticks are moved quickly. With Feed Forward, the faster the sticks are moved, the bigger the push. And it doesn't wait for any error to develop, the response is instantaneous.
+Feed Forward обеспечивает «динамический буст стика» или «динамическую отзывчивость стика». Он быстрее вводит квад в повороты при быстрых движениях стиков. С Feed Forward чем быстрее двигаются стики, тем сильнее толчок. И ему не нужно ждать появления какой-либо ошибки — реакция мгновенная.
 
-The Feed Forward effect is attenuated around center sticks by the transition parameter, so the quad can be made more damped (less twitchy) around center for freestyle type flying by setting transition to 0.5 or 0.1 as usual, but for racing and for direct responses it's best to leave transition at 0.
+Эффект Feed Forward ослабляется около центра стиков параметром transition, поэтому квад можно сделать более задемпфированным (менее дёрганым) вокруг центра для фристайла, задав transition 0.5 или 0.1, как обычно, но для гонок и прямой реакции лучше оставлять transition на 0.
 
-Zero Feed Forward allows D to dampen the quad all the time, even when the quad is instructed to turn quickly. Too much Feed Forward may make the quad too twitchy, and may cause overshoot.
+Нулевой Feed Forward позволяет D демпфировать квад всё время, даже когда кваду велено быстро поворачивать. Слишком большой Feed Forward может сделать квад слишком дёрганым и вызвать перерегулирование.
 
-**The default FF values of 60 are 'mid-range' values.**
+**Значения FF по умолчанию, 60, — это «средние» значения.**
 
-Typically an FF value around 100 is a reasonable amount for a responsive race oriented quad.
+Обычно FF около 100 — разумная величина для отзывчивого гоночного квада.
 
-Overall responsiveness to stick input depends on both P and FF. It is no longer necessary, or desirable, to keep increasing P to improve transient stick responsiveness. Adding FF is a much better way to achieve stick responsiveness than adding P.
+Общая отзывчивость на отклонения стиков зависит и от P, и от FF. Уже не нужно и не желательно постоянно увеличивать P, чтобы улучшить кратковременную отзывчивость на стик. Добавление FF — гораздо лучший способ добиться отзывчивости стика, чем добавление P.
 
-## Feed Forward on Yaw
+## Feed Forward по рысканию {#feed-forward-on-yaw}
 
-Yaw performance has historically been weaker than pitch and roll, leading people to run high levels of yaw P, leading to noise and wobble on yaw, overshoot and bounce back.
+Рыскание исторически было слабее тангажа и крена, из-за чего люди использовали высокие значения yaw P, что приводило к шуму и качанию по рысканию, перерегулированию и отскоку.
 
-Not any more! **In 3.5, yaw will typically be just as responsive and precise as pitch and roll.**
+Больше нет! **В 3.5 рыскание, как правило, будет таким же отзывчивым и точным, как тангаж и крен.**
 
-At least 50 of FF on yaw is recommended on all quads. The default is 60.
+На всех квадах рекомендуется FF по рысканию не менее 50. По умолчанию — 60.
 
-P should not need to be more than 40-60 for great yaw responsiveness, in fact lower P reduces yaw noise and bounce back.
+Для отличной отзывчивости рыскания P не должен быть больше 40–60; на самом деле меньший P снижает шум рыскания и отскок.
 
-Really high yaw I works great on most quads, and (strangely enough) actually reduces bounce back, when combined with yaw feed forward.
+Довольно высокий yaw I отлично работает на большинстве квадов и (как ни странно) на самом деле уменьшает отскок в сочетании с feed forward по рысканию.
 
-With those changes, yaw responsiveness will be as good, or better, than pitch and roll. With Feed Forward and high I on yaw, bounce back will be minimal, and there is no need to run iTerm_Relax on these settings.
+С этими изменениями отзывчивость рыскания будет не хуже, а то и лучше, чем у тангажа и крена. С Feed Forward и высоким I по рысканию отскок будет минимальным, и на этих настройках iTerm_Relax не нужен.
 
-** Yaw D is experimental. For normal quads, do not add any D to yaw, or you'll likely get mad yaw oscillation.** Yaw D _may_ be useful for tricopters.
+** Yaw D экспериментален. Для обычных квадов не добавляйте D по рысканию, иначе, скорее всего, получите бешеные колебания по рысканию.** Yaw D _может_ пригодиться для трикоптеров.
 
-These are the yaw related values I'd personally recommend for a typical quad:
+Вот значения, связанные с рысканием, которые я лично рекомендую для типичного квада:
 
 ```
 set iterm_relax = RP
@@ -92,91 +92,91 @@ set d_yaw = 0
 set f_yaw = 100
 ```
 
-## Smoother Anti_Gravity
+## Более плавный Anti_Gravity {#smoother-anti_gravity}
 
-Quadcopters, particularly battery on the bottom designs where the center of gravity is below the center of thrust, or those where increasing airflow would tend to rotate the quad backwards, need to accumulate I as forward speed increases to maintain the set pitch angle. When the throttle is moved up and down quickly in forward flight, these kinds of quads may pitch their nose up and down. Anti-Gravity is the Betaflight function that helps I adapt more quickly to the new value required after a quick change in airspeed.
+Квадрокоптерам, особенно с батареей снизу, где центр тяжести ниже центра тяги, или тем, у которых увеличение воздушного потока стремится повернуть квад назад, нужно накапливать I с ростом скорости движения вперёд, чтобы поддерживать заданный угол тангажа. Когда газ быстро поднимают и опускают в прямом полёте, такие квады могут поднимать и опускать нос. Anti-Gravity — это функция Betaflight, которая помогает I быстрее адаптироваться к новому значению, необходимому после резкого изменения воздушной скорости.
 
-Before 3.5, Anti_Gravity used an 'all or none' method. Each time a new throttle value arrived, if that step change in throttle exceeded the threshold value, I was multiplied by the Anti_Gravity_Gain amount. But if the next step was just less than the threshold, nothing would happen.
+До 3.5 Anti_Gravity использовала метод «всё или ничего». Каждый раз, когда приходило новое значение газа, если этот шаг изменения газа превышал порог, I умножался на величину Anti_Gravity_Gain. Но если следующий шаг был чуть меньше порога, ничего не происходило.
 
-Because the time intervals between RC steps vary significantly from radio to radio, the throttle change amount per step could change a lot. Hence it was a bit of a lottery as to whether or not the anti-gravity effect actually worked or not.
+Поскольку интервалы между шагами RC сильно различаются от аппаратуры к аппаратуре, величина изменения газа за шаг могла сильно меняться. Поэтому эффект антигравитации срабатывал или нет скорее как лотерея.
 
-The new default `set anti_gravity_mode = SMOOTH` mode increases I in smooth proportion to the rate of change of throttle. There are no sudden steps and no threshold values to worry about - the old threshold is ignored.
+Новый режим по умолчанию `set anti_gravity_mode = SMOOTH` увеличивает I плавно, пропорционально скорости изменения газа. Здесь нет резких скачков и пороговых значений, о которых стоит беспокоиться, — старый порог игнорируется.
 
-The overall strength of the effect can be altered by increasing or decreasing the anti_gravity_gain parameter. Your old values should be a good starting point, but the default of 5000 is recommended.
+Общую силу эффекта можно изменить, увеличивая или уменьшая параметр anti_gravity_gain. Ваши старые значения должны быть хорошей отправной точкой, но рекомендуется значение по умолчанию 5000.
 
-Note: When chopping throttle hard to zero, inflow to the props can get reversed, causing marked pitch and roll instability, so don't expect the quad to stay rock solid under those conditions.
+Примечание: при резком сбросе газа до нуля поток воздуха к пропеллерам может поменять направление, вызывая заметную нестабильность по тангажу и крену, так что не ждите, что квад останется совершенно устойчивым в таких условиях.
 
-The old method can be selected by choosing `set anti_gravity_mode = STEP`.
+Старый метод можно выбрать, задав `set anti_gravity_mode = STEP`.
 
-## Dynamic Notch Filter tuning
+## Настройка динамического notch-фильтра {#dynamic-notch-filter-tuning}
 
-The Dynamic Notch has been a vital factor in effective noise management.
+Динамический notch был жизненно важным фактором эффективного управления шумом.
 
-3.5 improves the algorithms and allows tuning via the CLI. Appropriate changes can, on many setups, result in less delay and/or even better noise control.
+3.5 улучшает алгоритмы и позволяет настраивать их через CLI. Подходящие изменения на многих конфигурациях могут дать меньшую задержку и/или даже лучший контроль шума.
 
-Using the defaults preserves the old behavior.
+Использование значений по умолчанию сохраняет старое поведение.
 
-Quadcopters with relatively stiff frames, good motors and new props typically have a clean noise profile, apart from one noise peak that increases as the motor noise goes up.
+Квадрокоптеры с относительно жёсткими рамами, хорошими моторами и новыми пропеллерами обычно имеют чистый профиль шума, кроме одного пика шума, который растёт вместе с шумом моторов.
 
-On these quads, the old dynamic notch code tended to go too low during high throttle periods, adding significantly to delay without removing the noise.
+На таких квадах старый код динамического notch часто уходил слишком низко на высоком газу, существенно добавляя задержку, но не убирая шум.
 
-For noisy quads, the old dynamic notch ended up staying tightly in a range between 200 and 300Hz, acting more like a fixed notch.
+На шумных квадах старый динамический notch в итоге оставался в тесном диапазоне между 200 и 300 Гц, работая скорее как фиксированный notch.
 
-The code was changed to:
+Код был изменён так, чтобы:
 
-- operate on post-filter, post-notch input data, so that if you added a notch, the dynamic would not end up on the same point
-- ignore low frequency inputs that sometimes pushed it too low
-- better track peaks
-- go up to the highest value if there was no peak, to minimise delay
-- allow the user to configure the quality factor so that it could to track a wider range of input data
-- allow the user to set how wide the notch would be, narrower causing less delay.
+- работать на входных данных после фильтрации и notch, чтобы, если вы добавили notch, динамический фильтр не оказался в той же точке
+- игнорировать низкочастотные входные данные, которые иногда уводили его слишком низко
+- лучше отслеживать пики
+- подниматься до самого высокого значения, если пика не было, чтобы минимизировать задержку
+- позволить пользователю настроить добротность, чтобы можно было отслеживать более широкий диапазон входных данных
+- позволить пользователю задать, насколько широким будет notch; более узкий даёт меньшую задержку.
 
-**IMPORTANT NOTE: Noisy quads with warm motors should be left at the defaults.**
+**ВАЖНОЕ ПРИМЕЧАНИЕ: шумные квады с горячими моторами следует оставлять на значениях по умолчанию.**
 
-## Tuning the dynamic filter - for clean quads
+## Настройка динамического фильтра — для чистых квадов {#tuning-the-dynamic-filter---for-clean-quads}
 
-`dyn_notch_quality` is the CLI value that sets how widely the notch filter is allowed to move. Technically, this sets the Q factor of the input bandpass filter.
+`dyn_notch_quality` — это значение CLI, задающее, насколько широко notch-фильтру разрешено перемещаться. Технически оно задаёт Q-фактор входного полосового фильтра.
 
-The old dynamic notch Q factor, and the current default, was 70. This restricted the range of movement of the dynamic to relatively narrow band, typically between 240 and 300 Hz. Setting dyn_notch_quality to 5 opens the bandwidth up to a range between 150 and 600Hz. This works really well on clean quads with a dominant well defined motor speed related peak that runs up to 600Hz.
+Старый Q-фактор динамического notch, а также текущее значение по умолчанию, равнялся 70. Это ограничивало диапазон перемещения динамического фильтра относительно узкой полосой, обычно между 240 и 300 Гц. Установка dyn_notch_quality в 5 открывает полосу до диапазона между 150 и 600 Гц. Это очень хорошо работает на чистых квадах с доминирующим, хорошо очерченным пиком, связанным со скоростью моторов, который доходит до 600 Гц.
 
-`dyn_notch_width_percent` sets how wide the dynamic notch will be. If set to 20, the notch will be +/- 20% of center frequency. If the algorithm would have set center frequency to 300, a 20% wide notch would cover the range 240 to 360.
+`dyn_notch_width_percent` задаёт, насколько широким будет динамический notch. Если задано 20, notch будет +/- 20 % от центральной частоты. Если алгоритм задал бы центральную частоту 300, notch шириной 20 % покрыл бы диапазон от 240 до 360.
 
-The current default is 50%, which is about how wide the old dynamic filter was. Given the typical center values of the old filter, this resulted in a wide notch, which caused meaningful additional delay.
+Текущее значение по умолчанию — 50 %, примерно такая ширина была у старого динамического фильтра. С учётом типичных центральных значений старого фильтра это давало широкий notch, который вызывал заметную дополнительную задержку.
 
-On clean quads, the dynamic can be narrowed to say 20% and still work really well.
+На чистых квадах динамический фильтр можно сузить, скажем, до 20 %, и он всё равно будет работать очень хорошо.
 
-For medium clean quads, try:
+Для среднечистых квадов попробуйте:
 
 ```
 set dyn_notch_quality = 15
 set dyn_notch_width_percent = 30
 ```
 
-For really clean quads, try:
+Для действительно чистых квадов попробуйте:
 
 ```
 set dyn_notch_quality = 5
 set dyn_notch_width_percent = 20
 ```
 
-To see what the center frequency of the notch is doing on each axis in blackbox, and log raw gyro:
+Чтобы в blackbox увидеть, что делает центральная частота notch на каждой оси, и записать сырые данные гироскопа:
 
 ```
 set debug_mode = FFT_FREQ
 ```
 
-## More detail about Feed Forward in 3.5
+## Подробнее о Feed Forward в 3.5 {#more-detail-about-feed-forward-in-35}
 
-Prior to 3.5, the feed forward factor was included within the D calculation, and increased whenever you added D.
+До 3.5 коэффициент feed forward входил в расчёт D и увеличивался всякий раз, когда вы добавляли D.
 
-The old D weight approach was undesirable for the following reasons:
+Старый подход с D weight был нежелателен по следующим причинам:
 
-- Conceptually, it was confusing. We were linking a factor that improved stick responsiveness to a factor that was supposed to dampen reactions. There were good reasons for this, but it sure complicated things.
+- Концептуально он путал. Мы связывали фактор, улучшающий отзывчивость стика, с фактором, который должен был демпфировать реакции. У этого были веские причины, но это точно всё усложняло.
 
-- Previously, when adding D to tune out wobble after quick stick inputs, there was a simultaneous increase in turn rate, so it was not possible to 'just add more D'. Now, when adding more D, all you get is... more D. So D can be tuned in the classical method of adding it to control P wobble much more easily.
+- Раньше при добавлении D для устранения качания после быстрых движений стика одновременно росла скорость поворота, так что нельзя было «просто добавить больше D». Теперь, добавляя больше D, вы получаете лишь... больше D. Так что D можно настраивать классическим методом — добавляя его для контроля качания P — гораздо проще.
 
-- Previously, any change in D would change how much feed forward or stick responsiveness you got. Now they are entirely independent.
+- Раньше любое изменение D меняло величину feed forward или отзывчивости стика. Теперь они полностью независимы.
 
-We can now plot the Feed Forward and D elements independently in the Blackbox Log Viewer, showing exactly what D does, and how much D and FF contribute, independently, to pidSum. This simplifies blackbox-assisted tuning.
+Теперь мы можем строить элементы Feed Forward и D независимо в Blackbox Log Viewer, точно показывая, что делает D и какой вклад D и FF вносят независимо в pidSum. Это упрощает настройку с помощью blackbox.
 
-Feed Forward requires RC smoothing to be enabled (the Filter method is best). Without RC smoothing, Feed Forward will generate spikes in the motor traces and to prevent this the firmware will disable Feed Forward on any channels not smoothed. So the default has been changed to enable smoothing on all channels (`rc_interp_ch = RPYT`).
+Feed Forward требует включённого сглаживания RC (лучше всего подходит метод Filter). Без сглаживания RC Feed Forward создаст всплески в трассах моторов, и чтобы этого избежать, прошивка отключит Feed Forward на любых несглаженных каналах. Поэтому значение по умолчанию изменено так, чтобы включить сглаживание на всех каналах (`rc_interp_ch = RPYT`).
