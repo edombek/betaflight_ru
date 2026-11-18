@@ -1,193 +1,193 @@
 ---
 sidebar_position: 4
-sidebar_label: 4.4 Release Notes
+sidebar_label: Заметки о выпуске 4.4
 ---
 
-# 4.4 Release Notes
+# Заметки о выпуске 4.4 {#44-release-notes}
 
-**Cloud building, HD OSD, GPS Rescue, Presets and more...**
+**Облачная сборка, HD OSD, GPS Rescue, пресеты и многое другое...**
 
-## 1. Cloud Build
+## 1. Облачная сборка {#1-cloud-build}
 
-This is predominantly brought to you for convenience, and to ensure we can keep the 512kb flash targets (STM32F411 and STM32F722) alive and well for years to come. The cloud build system will allow you, the flyer, to select the features you want, and a **custom firmware** will be created for you.
+В первую очередь это сделано для удобства и чтобы таргеты с 512 КБ flash (STM32F411 и STM32F722) оставались живы и здоровы ещё долгие годы. Система облачной сборки позволит вам, пилоту, выбрать нужные функции, и для вас будет создана **пользовательская прошивка**.
 
-For any issues with the cloud build process please check out the #cloud-build-issues channel on the [Discord server](https://discord.betaflight.com/invite). Help us to help you, buy taking advantage of the new `Support` button in the Command Line Interface (CLI) tab in Configurator 10.9.0. This will give us valuable information in trying to diagnose your issue.
+По любым проблемам с процессом облачной сборки обращайтесь в канал #cloud-build-issues на [сервере Discord](https://discord.betaflight.com/invite). Помогите нам помочь вам: воспользуйтесь новой кнопкой `Support` на вкладке Command Line Interface (CLI) в Configurator 10.9.0. Она даст нам ценную информацию для диагностики вашей проблемы.
 
-**NOTE:** If you have something missing from your cloud build that you would normally expect to be present, e.g. a flash chip or barometer, the reason is because the board configuration (in unified targets) has not been updated with this information (either by the community, or the manufacturer).
+**ПРИМЕЧАНИЕ:** Если в вашей облачной сборке отсутствует что-то, что вы обычно ожидаете увидеть, например микросхема flash или барометр, причина в том, что конфигурация платы (в унифицированных таргетах) не была обновлена этими сведениями (ни сообществом, ни производителем).
 
-If you do have something missing then we suggest flashing the `core` version. This will load all the hardware drivers (but not all features), and then you can submit a `Support` level of detail from the CLI tab. In addition you can use the **custom defines** input box that is shown when "Expert Mode" is enabled.
+Если у вас действительно чего-то не хватает, советуем прошить версию `core`. Она загрузит все драйверы оборудования (но не все функции), после чего можно отправить данные уровня `Support` с вкладки CLI. Кроме того, можно использовать поле **custom defines**, которое показывается при включённом «Expert Mode».
 
-For those missing a barometer: You can try any or all of `BARO_MS5611 BARO_SPI_MS5611 BARO_BMP280 BARO_SPI_BMP280 BARO_BMP388 BARO_SPI_BMP388 BARO_LPS BARO_SPI_LPS BARO_QMP6988 BARO_SPI_QMP6988 BARO_DPS310 BARO_SPI_DPS310 BARO_BMP085 BARO_2SMBP_02B BARO_SPI_2SMBP_02B` in the **custom defines** input box.
+Тем, у кого нет барометра: попробуйте любые из `BARO_MS5611 BARO_SPI_MS5611 BARO_BMP280 BARO_SPI_BMP280 BARO_BMP388 BARO_SPI_BMP388 BARO_LPS BARO_SPI_LPS BARO_QMP6988 BARO_SPI_QMP6988 BARO_DPS310 BARO_SPI_DPS310 BARO_BMP085 BARO_2SMBP_02B BARO_SPI_2SMBP_02B` в поле **custom defines**.
 
-For those missing the flash chip: You can try any or all of `FLASH_W25P16 FLASH_W25Q128FV FLASH_W25M02G FLASH_W25N01G FLASH_W25M` in the **custom defines** input box.
+Тем, у кого нет микросхемы flash: попробуйте любые из `FLASH_W25P16 FLASH_W25Q128FV FLASH_W25M02G FLASH_W25N01G FLASH_W25M` в поле **custom defines**.
 
-Thank you all for your patience and assistance in working through what boards have what hardware. Unfortunately we need our flyers to help crowd source this information - as there is such diverse hardware out there!
+Спасибо всем за терпение и помощь в выяснении того, какое железо стоит на каких платах. К сожалению, нам нужны наши пилоты, чтобы собрать эту информацию сообща — уж очень разнообразно железо на свете!
 
-Thanks to @blckmn for the implementation of the cloud build!
+Спасибо @blckmn за реализацию облачной сборки!
 
-## 2. HD OSD
+## 2. HD OSD {#2-hd-osd}
 
-HD OSD is now supported and adds the following features. Note that not all HD Goggle/VTX combinations support all features, but hopefully will do so in time.
+Теперь поддерживается HD OSD, и он добавляет следующие функции. Учтите, что не все комбинации HD-очков и VTX поддерживают все функции, но со временем, надеемся, будут.
 
-If the `OSD` option alone, or the `OSD (HD)` option is included in the build options, then HD support will be included.
+Если в параметрах сборки включена только опция `OSD` или опция `OSD (HD)`, поддержка HD будет включена.
 
-To enable HD support select `VTX (MSP + Displayport)` on the ports tab for the UART to which the VTX is connected. The `MSP` option will automatically be selected.
+Чтобы включить поддержку HD, выберите `VTX (MSP + Displayport)` на вкладке ports для UART, к которому подключён VTX. Опция `MSP` выберется автоматически.
 
 ![image](https://user-images.githubusercontent.com/11480839/212375683-0ac11ca1-9694-451d-a399-db910a72a062.png)
 
-The OSD `HD` preview may be manually selected on the OSD tab along side the `PAL` and `NTSC` options however this is not necessary as the first time the HD Goggle/VTX system is powered the FC detects it and automatically applies the following settings, saves and reboots automatically. This only happens if the setting below are not already applied. This is a new feature, and may not be supported by the your HD system yet, so if the OSD tab does not automatically switch to HD, please enter the commands below manually.
+Предпросмотр `HD` OSD можно выбрать вручную на вкладке OSD рядом с опциями `PAL` и `NTSC`, однако это не обязательно: при первом включении системы HD-очков и VTX полётный контроллер обнаружит её, автоматически применит приведённые ниже настройки, сохранит их и перезагрузится. Это происходит только если указанные ниже настройки ещё не применены. Это новая функция, и ваша HD-система пока может её не поддерживать, поэтому если вкладка OSD не переключилась на HD автоматически, введите команды ниже вручную.
 
 ```
 set osd_displayport_device = MSP
 set vcd_video_system = HD
 ```
 
-The size of the canvas (visible number of columns/rows) defaults to 53x20 (compared to 30x16 for PAL and 30x13 for NTSC). The VTX is then able to adjust this by sending an MSP command to adjust the canvas size. WTFOS will set this to 60x22 for example. This will be automatic with no user interaction required. Should the goggle vendor decide to support alternate canvas sizes then they would be selected in the goggle menus, and the new canvas size communicated to Betaflight which would then adjust the usable number of OSD rows/columns accordingly.
+Размер холста (видимое число столбцов/строк) по умолчанию равен 53x20 (для сравнения: 30x16 для PAL и 30x13 для NTSC). VTX может скорректировать его, отправив команду MSP для изменения размера холста. Например, WTFOS установит 60x22. Это происходит автоматически, без участия пользователя. Если производитель очков решит поддерживать другие размеры холста, они будут выбираться в меню очков, а новый размер холста будет передан в Betaflight, который скорректирует используемое число строк/столбцов OSD.
 
-Regardless of the canvas size the boot logo, armed message, stats, CMS menu etc. will be centered correctly.
+Независимо от размера холста загрузочный логотип, сообщение о армировании, статистика, меню CMS и т. п. будут правильно центрированы.
 
-If the canvas size is reduced, either by selecting the PAL/NTSC options or by the VTX sending a different canvas size, all OSD elements will be moved onto the available canvas so they can be repositioned using the configurator.
+Если размер холста уменьшается — выбором опций PAL/NTSC или отправкой VTX другого размера холста, — все элементы OSD будут перемещены на доступный холст, чтобы их можно было переставить в configurator.
 
-In addition to the usual OSD elements it is now possible, where supported by the Goggle/VTX vendor, to enable/disable and reposition the following OSD elements. If none are explicitly enabled then all those supported will be displayed at their default locations.
+Помимо обычных элементов OSD теперь можно (если это поддерживает производитель очков или VTX) включать, отключать и перемещать следующие элементы OSD. Если ни один не включён явно, все поддерживаемые отображаются в своих местах по умолчанию.
 
-1. Goggle battery voltage
-2. VTX voltage
-3. Bit-rate
-4. Delay
-5. Distance
-6. Video link quality
-7. Goggle DVR icon
-8. VTX DVR icon
-9. VTX warnings
-10. VTX temperature
-11. Goggle fan speed
+1. Напряжение батареи очков
+2. Напряжение VTX
+3. Битрейт
+4. Задержка
+5. Расстояние
+6. Качество видеосигнала
+7. Значок DVR очков
+8. Значок DVR VTX
+9. Предупреждения VTX
+10. Температура VTX
+11. Скорость вентилятора очков
 <br/>
 
-To make better use of the colour OSD capabilities of the HD systems, four fonts are now supported. The intent is that these be used to display text and other icons in **white**, **green**, **amber** and **red** corresponding to **normal**, **good**, **marginal**, **critical** conditions respectively. This will allow the link quality text and icon to be display in red when **critical**, **amber** when **marginal**, and **green** when **good** for example.
+Чтобы лучше использовать цветовые возможности OSD HD-систем, теперь поддерживаются четыре шрифта. Предполагается, что они используются для отображения текста и других значков **белым**, **зелёным**, **янтарным** и **красным** цветом, соответствующим состояниям **normal**, **good**, **marginal** и **critical** соответственно. Например, это позволит отображать текст и значок качества связи красным при **critical**, янтарным при **marginal** и зелёным при **good**.
 
-To enable this feature set the `displayport_msp_fonts` array to select the font number (0-4) to use for each of **normal**, **good**, **marginal**, **critical** conditions respectively.
+Чтобы включить эту функцию, задайте массив `displayport_msp_fonts`, выбрав номер шрифта (0–4) для каждого из состояний **normal**, **good**, **marginal** и **critical** соответственно.
 
-To enable all four fonts:
+Чтобы включить все четыре шрифта:
 
 ```
 set displayport_msp_fonts = 0,1,2,3
 ```
 
-To only use the default (predominantly white) font:
+Чтобы использовать только шрифт по умолчанию (в основном белый):
 
 ```
 set displayport_msp_fonts = 0,0,0,0
 ```
 
-To display critial warnings in red, select the first font for **normal**, **good**, and **marginal** OSD elements and for **critical** OSD elements select the third font:
+Чтобы отображать критические предупреждения красным, выберите первый шрифт для элементов OSD **normal**, **good** и **marginal**, а для элементов **critical** выберите третий шрифт:
 
 ```
 set displayport_msp_fonts = 0,0,0,3
 ```
 
-Thanks goes to @SteveCEvans for these improvements!
+Спасибо @SteveCEvans за эти улучшения!
 
-## 3. Preset Favourites
+## 3. Избранные пресеты {#3-preset-favourites}
 
-This feature reduces the amount of search the users have to do in the presets tab. Configurator will remember the presets you are using, automatically marking them with the "star". Favorite presets will always appear first in the initial list and the search results. In combination with the fix that preselects the current firmware from the plugged in FC it allows users to completely avoid searching of the commonly used presets, and pick them right away. The UI "stars" are clickable, so users can manually add/remove favorite presets.
+Эта функция сокращает объём поиска, который приходится выполнять пользователям на вкладке пресетов. Configurator запоминает используемые вами пресеты и автоматически помечает их «звёздочкой». Избранные пресеты всегда отображаются первыми в исходном списке и в результатах поиска. В сочетании с исправлением, которое предварительно выбирает текущую прошивку подключённого FC, это позволяет пользователям полностью избежать поиска часто используемых пресетов и сразу их выбирать. «Звёздочки» в интерфейсе кликабельны, поэтому пользователи могут вручную добавлять и удалять избранные пресеты.
 
 ![image](https://user-images.githubusercontent.com/2925027/212130300-f67a5d82-dbc2-4726-9c07-b6aae0aa98ae.png)
 
-Favorite presets are being remembered by it's path+name in the repo. So a favorite preset in one repository becomes automatically a favorite in another, if it's sharing the same name and path within the repos.
+Избранные пресеты запоминаются по их пути и имени в репозитории. Поэтому избранный пресет в одном репозитории автоматически становится избранным в другом, если совпадают имя и путь внутри репозиториев.
 
-## 4. GPS Return to Home Enhancements
+## 4. Улучшения возврата домой по GPS {#4-gps-return-to-home-enhancements}
 
-**GPS "Rescue" has been extensively revised and greatly improved.** The quad should reliably return at the set speed, descend at an angle, land within a few metres of the home point, and disarm automatically on touch-down. There are separate PID control elements for altitude and return velocity t home; the defaults work very well for 'typical' quads. The system should initially be tested with a switch at reasonably close range and low altitude. Setting up and testing GPS Rescue to provide a reliable return on the event of an RxLoss failsafe is a non-trivial task, but well worth the trouble.
+**GPS «Rescue» был существенно переработан и сильно улучшен.** Квад должен надёжно возвращаться с заданной скоростью, снижаться под углом, садиться в нескольких метрах от домашней точки и автоматически разarmироваться при касании земли. Есть отдельные элементы PID-регулирования высоты и скорости возврата домой; значения по умолчанию очень хорошо работают для «типичных» квадов. Сначала систему следует тестировать переключателем на разумно близкой дистанции и небольшой высоте. Настроить и проверить GPS Rescue так, чтобы он надёжно возвращал аппарат при срабатывании failsafe из-за потери сигнала RX, — задача непростая, но затраченные усилия того стоят.
 
-**We strongly recommend reading the [instructions](/docs/wiki/guides/current/GPS-Rescue).**
+**Мы настоятельно рекомендуем прочитать [инструкции](/docs/wiki/guides/current/GPS-Rescue).**
 
-Remember that in any true failsafe the quad will always enter Failsafe Stage 1 phase for 1s (user-configurable) before initiating the Rescue. You MUST set the Stage 1 behavior NOT to DROP, or it will disarm and drop in Stage 1 and never enter GPS Rescue. The safest option for Stage 1 is to configure Angle Mode on an aux switch, and set Stage 1 Failsafe to enable Angle Mode at a fixed hover / light climb throttle value with all other sticks forced to center. When you get signal loss of more than 300ms, you'll enter Angle Mode, and the will start to level out. That will give you a clear advance warning that you are getting signal breakup. Alternatively, you can set Failsafe Stage 1 to hold all current values; the quad will then continue on the same path until Stage 1 Failsafe expires and the Rescue starts.
+Помните, что при любом настоящем failsafe квад всегда на 1 с (настраивается пользователем) входит в фазу Failsafe Stage 1, прежде чем начать Rescue. Вы ОБЯЗАНЫ настроить поведение Stage 1 так, чтобы оно НЕ было DROP, иначе квад разarmируется и упадёт на этапе Stage 1 и никогда не перейдёт в GPS Rescue. Самый безопасный вариант для Stage 1 — настроить Angle Mode на переключателе AUX и задать для Failsafe Stage 1 включение Angle Mode с фиксированным газом висения или лёгкого набора высоты, а все остальные стики принудительно в центр. При потере сигнала более 300 мс вы войдёте в Angle Mode, и аппарат начнёт выравниваться. Это даст вам явное предупреждение о том, что сигнал начинает пропадать. Как вариант, можно настроить Failsafe Stage 1 на удержание всех текущих значений: тогда квад продолжит идти тем же курсом, пока Stage 1 Failsafe не истечёт и не начнётся Rescue.
 
-**Please disable the compass/magnetometer** unless:
+**Пожалуйста, отключите компас/магнитометр**, если только:
 
-- it has been fully calibrated, and
-- you have confirmed, by logging, that the magnetometer heading values are noise free and reflect the true attitude of the quad.
+- он полностью откалиброван, и
+- вы подтвердили по логам, что значения курса магнитометра свободны от шума и отражают истинную ориентацию квада.
 
-**In most short flights, using the Baro provides a significant improvement in altitude control.** Baro data is updated more frequently than GPS data, and often varies less. The user can control how much trust they place on the Baro vs GPS altitude data. Over long flights, and with some particular Baro units or installations, Baro drift can be more of a problem, and the GPS data should be trusted more.
+**На большинстве коротких полётов использование баро даёт значительное улучшение управления высотой.** Данные баро обновляются чаще данных GPS и часто меньше изменяются. Пользователь может управлять тем, насколько доверять высоте по баро по сравнению с GPS. На длинных полётах, а также с некоторыми конкретными модулями баро или вариантами их установки дрейф баро может быть большей проблемой, и данным GPS следует доверять больше.
 
-There are three new, and very useful, GPS Rescue Debug modes. One shows how accurately the quad tracks the requested altitude and the requested velocity. The other two are used for tuning the GPS Rescue PIDs. If Mag is enabled, Mag information is automatically recorded.
+Есть три новых и очень полезных режима отладки GPS Rescue. Один показывает, насколько точно квад отслеживает запрошенную высоту и запрошенную скорость. Два других используются для настройки PID GPS Rescue. Если магнитометр включён, его информация записывается автоматически.
 
-Data acquisition from GPS hardware now uses the UBlox protocol, at 10hz, by default. NMEA mode has been improved and in some cases will run at 10hz. We now can log Dilution Of Precision values for future improvements.
+Получение данных от GPS-оборудования теперь по умолчанию использует протокол UBlox на частоте 10 Гц. Режим NMEA улучшен и в некоторых случаях работает на 10 Гц. Теперь мы можем логировать значения Dilution Of Precision для будущих улучшений.
 
-There are extensive changes to sanity checks, and in most cases the quad will attempt to land itself, rather than disarm, if necessary using only the Baro signal.
+Проверки корректности данных (sanity checks) существенно изменены, и в большинстве случаев квад попытается сам сесть, а не разarmироваться, при необходимости используя только сигнал баро.
 
-**WARNING: ALWAYS CHECK that the Home Arrow points directly back towards home after takeoff!** Sometimes, if you take off and spin around during arming, or immediately on takeoff, the quad's attitude information can become corrupted, and the Home Arrow can point the wrong way. It's best to arm cleanly and fly away from Home in a straight line at reasonable speed immediately after takeoff. Watch the Home Arrow carefully to ensure that it quickly points back to Home. If the Home Arrow points the wrong way when a failsafe occurs, the GPS Rescue will initially fly off in the wrong direction and in some cases you may lose the quad.
+**ВНИМАНИЕ: ВСЕГДА ПРОВЕРЯЙТЕ, что стрелка «домой» после взлёта указывает прямо на домашнюю точку!** Иногда, если при армировании или сразу после взлёта вы разворачиваетесь, информация об ориентации квада может исказиться, и стрелка «домой» будет указывать не туда. Лучше чисто армироваться и сразу после взлёта улетать от домашней точки по прямой с разумной скоростью. Внимательно следите за стрелкой «домой», чтобы убедиться, что она быстро указывает обратно на дом. Если при срабатывании failsafe стрелка «домой» указывает не туда, GPS Rescue сначала полетит в неправильном направлении, и в некоторых случаях вы можете потерять квад.
 
-thanks to @ctzsnooze, @karatebrot, @haslinghuis
+спасибо @ctzsnooze, @karatebrot, @haslinghuis
 
-## 5. Other OSD Improvements
+## 5. Другие улучшения OSD {#5-other-osd-improvements}
 
-**Option to show 'READY' in the OSD with a mode switch**
-This is a niche improvement, intended for racing situations where all pilots video feeds are on one central screen.
-The pilot can flick a switch to indicate that they are ready to fly, and the word `READY` appears on their OSD.
-The race director can then tell if all pilots are ready by looking at the central screen.
-On arming, the `READY` text disappears.
-For more info see [PR#11886](https://github.com/betaflight/betaflight/pull/11886) - thanks @jonmahoney15
+**Возможность показывать «READY» в OSD с помощью переключателя режима**
+Это нишевое улучшение, предназначенное для гонок, где видеосигналы всех пилотов выводятся на один центральный экран.
+Пилот может щёлкнуть переключателем, показывая, что готов лететь, и на его OSD появляется слово `READY`.
+Тогда директор гонки по центральному экрану может понять, все ли пилоты готовы.
+При армировании текст `READY` исчезает.
+Подробнее см. [PR#11886](https://github.com/betaflight/betaflight/pull/11886) — спасибо @jonmahoney15
 
-**Craft and Pilot name now handled correctly**
-The user can now configure their OSD to show either Craft or Pilot name, or both.
-For more info see [PR#11391](https://github.com/betaflight/betaflight/pull/11391) - thanks @krasiyan
+**Имя аппарата и пилота теперь обрабатывается правильно**
+Теперь пользователь может настроить OSD так, чтобы показывать имя аппарата, имя пилота или оба.
+Подробнее см. [PR#11391](https://github.com/betaflight/betaflight/pull/11391) — спасибо @krasiyan
 
-**PID profile and Rate profile names shown in OSD**
+**Имена профилей PID и rates отображаются в OSD**
 
-Thanks @qvasic
+Спасибо @qvasic
 
-## 6. Support for Extended DShot Telemetry
+## 6. Поддержка расширенной телеметрии DShot {#6-support-for-extended-dshot-telemetry}
 
-If the ESC supports it, we now can get per-motor temp, current and voltage via DSHot Telemetry.
-For more info see [PR11694](https://github.com/betaflight/betaflight/pull/11694) - thanks @damosvil
+Если ESC это поддерживает, теперь можно получать температуру, ток и напряжение каждого мотора через телеметрию DShot.
+Подробнее см. [PR11694](https://github.com/betaflight/betaflight/pull/11694) — спасибо @damosvil
 
-## 7. Flight Improvements
+## 7. Улучшения полёта {#7-flight-improvements}
 
 **Antigravity**
 
-AntiGravity has been tweaked, resulting in greater stablility during rapid throttle changes, by:
+AntiGravity доработан, что даёт большую стабильность при резких изменениях газа, за счёт:
 
-- not applying AntiGravity P boost to yaw, preventing additional yaw wobbles during rapid throttle changes
-- reducing the overall AntiGravity P boost to reduce the chance of unwanted P wobbles
-- allows the relative P gain during AntiGravity to be set independently of the I boost, with `anti_gravity_p_gain`. The default is 100, meaning 'normal'. A lower number will give proportionally less P boost than default, for machines that get P wobbles readily during throttle boost, and vice versa.
-- further optimisations of the timing of the boost effect. A PT2 filter is used at 6Hz by default. The value can be tweaked to focus the boost when it is needed most by changing the `anti_gravity_cutoff` value. Higher values will make the boost a bit stronger but of shorter duration. Lower values may work better for less responsive builds or where a more prolonged boost is needed.
-- applying iTerm windup constraints to antigravity-induced iTerm increases (thanks tbolin)
-- removing the old 'step' mode, which wasn't working as intended
-  The AntiGravity value is now directly related to the amount of iTerm boost. The default is now 80, meaning 8x iTerm boost on fast throttle cuts.
-  **Do not increase AntiGravity unless you've made a log and confirm that there is no P wobble. Use the debug.**
-  See [PR#11679](https://github.com/betaflight/betaflight/pull/11679) for more information - thanks @ctzsnooze, @tbolin.
+- отказа от применения усиления P от AntiGravity к рысканию, что предотвращает дополнительные колебания рыскания при резких изменениях газа;
+- уменьшения общего усиления P от AntiGravity, чтобы снизить вероятность нежелательных колебаний P;
+- возможности задавать относительное усиление P во время AntiGravity независимо от усиления I с помощью `anti_gravity_p_gain`. По умолчанию 100, что означает «нормально». Меньшее число даст пропорционально меньшее усиление P, чем по умолчанию, для аппаратов, которые легко впадают в колебания P при усилении газа, и наоборот.
+- дальнейшей оптимизации тайминга эффекта усиления. По умолчанию используется фильтр PT2 на 6 Гц. Значение можно подстроить, чтобы сосредоточить усиление тогда, когда оно нужнее всего, изменив `anti_gravity_cutoff`. Большие значения сделают усиление чуть сильнее, но короче. Меньшие значения могут лучше работать для менее отзывчивых сборок или там, где нужно более продолжительное усиление.
+- применения ограничений накопления iTerm к приросту iTerm, вызванному antigravity (спасибо tbolin);
+- удаления старого режима «step», который работал не так, как задумано.
+  Теперь значение AntiGravity напрямую связано с величиной усиления iTerm. По умолчанию теперь 80, то есть 8-кратное усиление iTerm при быстрых сбросах газа.
+  **Не увеличивайте AntiGravity, пока не сделаете лог и не убедитесь, что колебаний P нет. Используйте debug.**
+  Подробнее см. [PR#11679](https://github.com/betaflight/betaflight/pull/11679) — спасибо @ctzsnooze, @tbolin.
 
 **iTermWindup**
 
-iTermWindup is an 'old' way to prevent iTerm growth when the quad cannot achieve the requested target rate.
-In 4.4 we are making iTermWindup active by default, at a value of 85.
-Whenever the motorMix percentage exceeds the `iterm_windup` limit value of 85%, iTerm growth will be reduced to the extent that `motor_mix` exceeds the `iterm_windup` value. There will be zero iTerm growth only when motorMix differential is 100%. The iTerm inhibiotion will apply on all axes, including yaw.
-The default value is appropriate for nearly all quads. Heavy or very low authority quads with significant iTerm windup problems (slow oscillations on larger moves) may benefit from lower iterm_windup values.
-iTermWindup complements iTermRelax, and is especially useful to prevent iterm windup in low authority quads where the machine is not able to meet the target rate for some time after the sticks have stopped moving. iTermRelax is most effective, and operates more smoothly, when the sticks are moving fast. iTermWindup also constrains iTerm growth in a variety of impact or failure states.
-For more information see [PR#11806](https://github.com/betaflight/betaflight/pull/11806) - thanks @ctzsnooze.
+iTermWindup — «старый» способ предотвратить рост iTerm, когда квад не может достичь запрошенной целевой скорости.
+В 4.4 мы включаем iTermWindup по умолчанию со значением 85.
+Всякий раз, когда процент motorMix превышает предельное значение `iterm_windup`, равное 85 %, рост iTerm уменьшается настолько, насколько `motor_mix` превышает значение `iterm_windup`. Рост iTerm будет нулевым только при дифференциале motorMix 100 %. Подавление iTerm применяется по всем осям, включая рыскание.
+Значение по умолчанию подходит почти для всех квадов. Тяжёлым квадам или квадам с очень низким авторитетом и заметными проблемами накопления iTerm (медленные колебания на крупных манёврах) могут помочь меньшие значения iterm_windup.
+iTermWindup дополняет iTermRelax и особенно полезен для предотвращения накопления iterm на квадах с низким авторитетом, где аппарат не может достичь целевой скорости в течение некоторого времени после остановки стиков. iTermRelax наиболее эффективен и работает плавнее, когда стики двигаются быстро. iTermWindup также ограничивает рост iTerm в различных состояниях удара или отказа.
+Подробнее см. [PR#11806](https://github.com/betaflight/betaflight/pull/11806) — спасибо @ctzsnooze.
 
-**Smoother mixer throttle adjustment with extreme stick inputs or gyro rates**
+**Более плавная корректировка газа в микшере при экстремальных отклонениях стиков или скоростях гироскопа**
 
-There were a number of edge cases where the onset of airmode throttle boost was not smooth, with different outcomes depending on the mixer type. The mixer is now better behaved.
-For more information see [PR#11867](https://github.com/betaflight/betaflight/pull/11867) and [PR#11857](https://github.com/betaflight/betaflight/pull/11857) - thanks @QuickFlash.
+Было несколько граничных случаев, когда включение усиления газа airmode происходило не плавно, с разными результатами в зависимости от типа микшера. Теперь микшер ведёт себя лучше.
+Подробнее см. [PR#11867](https://github.com/betaflight/betaflight/pull/11867) и [PR#11857](https://github.com/betaflight/betaflight/pull/11857) — спасибо @QuickFlash.
 
-## 7. ELRS 3.x Support for ELRS SPI Boards
+## 7. Поддержка ELRS 3.x для плат с ELRS SPI {#7-elrs-3x-support-for-elrs-spi-boards}
 
-NOTE: ELRS 2.x transmitters will not be able to bind to ELRS SPI Boards flashed with Betaflight 4.x.
+ПРИМЕЧАНИЕ: передатчики ELRS 2.x не смогут привязаться к платам с ELRS SPI, прошитым Betaflight 4.x.
 
-## Other Changes
+## Прочие изменения {#other-changes}
 
-- Four PID profiles (was 6), and 4 rate profiles (was 3) - thanks @haslinghuis
-- TPA settings inside the PID profile - thanks @haslinghuis
-- improved barometer smoothing and calibration, attitude calculation fixes, filter fixes - thanks @karatebrot
-- HD OSD support - thanks @SteveCEvans
-- VTX device over MSP [PR11705](https://github.com/betaflight/betaflight/pull/11705) - thanks @phobos
-- parse and log GPS degree of precision (DOP) values [PR11912](https://github.com/betaflight/betaflight/pull/11912) - thanks @karatebrot
-- hardware support for newer gyro chips, improved filtering for BMI160/270, etc - thanks @SteveCEvans and others
-- lower minimum of 20Hz for dynamic notch, useful for low RPM setups with very large props
-- increased dynamic idle minimum RPM from 100 (10k RPM) to 200 (20k rpm) for quads with very small props
-- support for 64 discrete LEDs via cloud build option - PR12064 - thanks @Limonspb
-- Fixes to NMEA at 10hz and UBlox comms - thanks @Karatebrot, @krzysztofkuczek
-- Winbond W25q80 flash support - thanks @David-OConnor
-- many bugfixes, target updates, driver updates and fixes - thanks to too many people to mention individually
+- Четыре профиля PID (было 6) и 4 профиля rates (было 3) — спасибо @haslinghuis
+- Настройки TPA внутри профиля PID — спасибо @haslinghuis
+- улучшены сглаживание и калибровка барометра, исправлены расчёт ориентации и фильтры — спасибо @karatebrot
+- Поддержка HD OSD — спасибо @SteveCEvans
+- Устройство VTX через MSP [PR11705](https://github.com/betaflight/betaflight/pull/11705) — спасибо @phobos
+- разбор и запись значений точности GPS (DOP) [PR11912](https://github.com/betaflight/betaflight/pull/11912) — спасибо @karatebrot
+- поддержка новых микросхем гироскопов, улучшенная фильтрация для BMI160/270 и т. п. — спасибо @SteveCEvans и другим
+- минимальный порог динамического notch снижен до 20 Гц, что полезно для сборок с низкими RPM и очень большими пропеллерами
+- минимальные обороты dynamic idle увеличены с 100 (10 тыс. RPM) до 200 (20 тыс. RPM) для квадов с очень маленькими пропеллерами
+- поддержка 64 отдельных светодиодов через опцию облачной сборки — PR12064 — спасибо @Limonspb
+- Исправления NMEA на 10 Гц и связи с UBlox — спасибо @Karatebrot, @krzysztofkuczek
+- Поддержка flash Winbond W25q80 — спасибо @David-OConnor
+- множество исправлений ошибок, обновлений таргетов, обновлений и исправлений драйверов — спасибо слишком многим людям, чтобы перечислять их всех

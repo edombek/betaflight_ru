@@ -1,51 +1,51 @@
 ---
 sidebar_position: 6
-sidebar_label: 4.1 Release Notes
+sidebar_label: Заметки о выпуске 4.1
 ---
 
-# 4.1 Release Notes
+# Заметки о выпуске 4.1 {#41-release-notes}
 
-**We're already late, so let's keep this short!**
+**Мы уже опаздываем, так что будем краткими!**
 
-As you've come to expect, we've packed this release with a whole lot of new flying goodness, new features, and support for a bunch of new targets.
+Как вы и привыкли ожидать, мы набили этот выпуск кучей новых прелестей для полётов, новыми функциями и поддержкой множества новых таргетов.
 
-For an extended list of new features see below.
-
-
-To make sure you get the latest version of your target installed, head over to [the GitHub Betaflight Configurator Releases page](https://github.com/betaflight/betaflight-configurator/releases) and install at least version 10.6 **before updating your firmware**.  Later versions of Configurator should work, but may have minor issues.
-
-To get the best out of the flight performance improvements, please read these [tuning tips](/docs/wiki/tuning/4-1-Tuning-Notes).
-
-If you are upgrading from an earlier version of Betaflight, please read the following section containing a list of things that you might have to change in your configuration.
+Расширенный список новых функций см. ниже.
 
 
-We have tried to make this release as bug free as possible. If you still find a **bug**, please report it back to us by opening an **issue [here](https://github.com/betaflight/betaflight/issues)**.
+Чтобы гарантированно установить последнюю версию своего таргета, зайдите на [страницу релизов Betaflight Configurator на GitHub](https://github.com/betaflight/betaflight-configurator/releases) и установите как минимум версию 10.6 **до обновления прошивки**. Более поздние версии Configurator должны работать, но могут иметь мелкие проблемы.
 
-_Have fun_
+Чтобы получить максимум от улучшений лётных характеристик, прочитайте эти [советы по настройке](/docs/wiki/tuning/4-1-Tuning-Notes).
 
-
-## Important information when upgrading
-
-- Betaflight 4.1 brings a fundamental change to how targets are downloaded and installed. The latest release of [Betaflight configurator](https://github.com/betaflight/betaflight-configurator/releases), 10.6.0, contains the changes necessary to support this. For this reason **it is important that you update to the version 10.6.0 or newer of Betaflight Configurator (installation instructions [here](https://github.com/betaflight/betaflight-configurator#installation)) in order to get the latest version of your targets installed**;
-- if you are using the [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), there is an updated version 3.4.0 to go with Betaflight 4.1 (installation instructions [here](https://github.com/betaflight/blackbox-log-viewer#installation));
-- version 1.4.0 of the [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases) has been released. This includes changes to go with Betaflight 4.1 (installation instructions [here](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
-- bidirectional DShot, which is the basis for RPM based filtering, has been improved and is now available with BLHeli\_32 (from version 32.7 on) and on BLHeli\_S hardware (by using the JESC firmware). Use [these instructions](/docs/wiki/guides/current/DSHOT-RPM-Filtering) to get it set up ([#8554](https://github.com/betaflight/betaflight/pull/8554), [#8779](https://github.com/betaflight/betaflight/pull/8779));
-- as you have come to expect, there is a detailed [Tuning Notes](/docs/wiki/tuning/4-1-Tuning-Notes) for Betaflight 4.1. Use them, or use the new tuning sliders in the Betaflight configurator 10.6.0 to get your craft tuned. Please **do not paste tuning configurations from previous versions of the firmware**. Some defaults have been changed, and some parameters are used in different ways, so previous tuning settings will not work well with Betaflight 4.1 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
-- with the introduction of fully configurable VTX control (VTX tables), after flashing the firmware you now have to load a VTX tables appropriate for your VTX and for the country you are flying in before you can control your VTX through Betaflight. Support for loading VTX tables from files is integrated into Betaflight configurator from version 10.6.0 on. Please see the documentation in the new 'Video Transmitter' tab for instructions on how to find an appropriate VTX table and install it ([#7251](https://github.com/betaflight/betaflight/pull/7251));
-- some optimisations were made to the OSD fonts, and some characters were improved. In order to get a properly working OSD with Betaflight 4.1, the font loaded onto the OSD needs to be updated to the latest version (available in configurator 10.6.0 or newer) ([#8390](https://github.com/betaflight/betaflight/pull/8390));
-- as announced before the release of Betaflight 4.0, support for F3 based flight controllers has been removed from Betaflight 4.1.
+Если вы обновляетесь с более ранней версии Betaflight, прочитайте следующий раздел со списком того, что, возможно, придётся изменить в конфигурации.
 
 
-## Major features:
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите нам, открыв **issue [здесь](https://github.com/betaflight/betaflight/issues)**.
 
-- new and improved feed forward 2.0 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
-- reworked bidirectional DShot ([#8554](https://github.com/betaflight/betaflight/pull/8554), [#8779](https://github.com/betaflight/betaflight/pull/8779));
-- dynamic idle management using RPM telemetry ([#8604](https://github.com/betaflight/betaflight/pull/8604));
-- fully configurable VTX control with VTX tables ([#7251](https://github.com/betaflight/betaflight/pull/7251)).
+_Приятного полёта_
+
+
+## Важная информация при обновлении {#important-information-when-upgrading}
+
+- Betaflight 4.1 вносит принципиальное изменение в то, как скачиваются и устанавливаются таргеты. Последний выпуск [Betaflight configurator](https://github.com/betaflight/betaflight-configurator/releases), 10.6.0, содержит необходимые для этого изменения. Поэтому **важно обновиться до версии 10.6.0 или новее Betaflight Configurator (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)), чтобы установить последнюю версию своих таргетов**;
+- если вы используете [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), для Betaflight 4.1 есть обновлённая версия 3.4.0 (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation));
+- выпущена версия 1.4.0 [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases). Она содержит изменения под Betaflight 4.1 (инструкции по установке [здесь](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
+- двунаправленный DShot, на котором основана фильтрация по RPM, улучшен и теперь доступен с BLHeli\_32 (начиная с версии 32.7) и на железе BLHeli\_S (с прошивкой JESC). Настроить его помогут [эти инструкции](/docs/wiki/guides/current/DSHOT-RPM-Filtering) ([#8554](https://github.com/betaflight/betaflight/pull/8554), [#8779](https://github.com/betaflight/betaflight/pull/8779));
+- как вы и привыкли ожидать, для Betaflight 4.1 есть подробные [заметки по настройке](/docs/wiki/tuning/4-1-Tuning-Notes). Используйте их или новые ползунки настройки в Betaflight configurator 10.6.0, чтобы настроить аппарат. Пожалуйста, **не вставляйте конфигурации настройки из предыдущих версий прошивки**. Некоторые значения по умолчанию изменены, а некоторые параметры используются иначе, поэтому прежние настройки будут плохо работать с Betaflight 4.1 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
+- с появлением полностью настраиваемого управления VTX (таблиц VTX) после прошивки теперь нужно загрузить таблицы VTX, подходящие для вашего VTX и страны, в которой вы летаете, прежде чем управлять VTX через Betaflight. Поддержка загрузки таблиц VTX из файлов встроена в Betaflight configurator начиная с версии 10.6.0. Инструкции о том, как найти подходящую таблицу VTX и установить её, см. в документации на новой вкладке «Video Transmitter» ([#7251](https://github.com/betaflight/betaflight/pull/7251));
+- в шрифтах OSD сделаны некоторые оптимизации, а отдельные символы улучшены. Чтобы OSD корректно работал с Betaflight 4.1, загруженный в OSD шрифт нужно обновить до последней версии (доступна в configurator 10.6.0 или новее) ([#8390](https://github.com/betaflight/betaflight/pull/8390));
+- как и было объявлено до выпуска Betaflight 4.0, поддержка полётных контроллеров на базе F3 удалена из Betaflight 4.1.
+
+
+## Основные возможности: {#major-features}
+
+- новый и улучшенный feed forward 2.0 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
+- переработан двунаправленный DShot ([#8554](https://github.com/betaflight/betaflight/pull/8554), [#8779](https://github.com/betaflight/betaflight/pull/8779));
+- динамическое управление холостым ходом по телеметрии RPM ([#8604](https://github.com/betaflight/betaflight/pull/8604));
+- полностью настраиваемое управление VTX с помощью таблиц VTX ([#7251](https://github.com/betaflight/betaflight/pull/7251)).
 
  
-## Minor features:
+## Второстепенные возможности: {#minor-features}
 
-- support for the Spektrum SRXL2 serial protocol ([#8606](https://github.com/betaflight/betaflight/pull/8606));
-- support for board-specific custom defaults ([#8707](https://github.com/betaflight/betaflight/pull/8707));
-- support for arbitrary gyro and mag alignment ([#8474](https://github.com/betaflight/betaflight/pull/8474)).
+- поддержка последовательного протокола Spektrum SRXL2 ([#8606](https://github.com/betaflight/betaflight/pull/8606));
+- поддержка пользовательских значений по умолчанию для конкретной платы ([#8707](https://github.com/betaflight/betaflight/pull/8707));
+- поддержка произвольной ориентации гироскопа и магнитометра ([#8474](https://github.com/betaflight/betaflight/pull/8474)).

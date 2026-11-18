@@ -1,76 +1,76 @@
 ---
 sidebar_position: 2
-sidebar_label: 2025.12 Release Notes
+sidebar_label: Заметки о выпуске 2025.12
 ---
 
-# 2025.12 Release Notes
+# Заметки о выпуске 2025.12 {#202512-release-notes}
 
 :::warning
-IMPORTANT: Check your board alignment
+ВАЖНО: проверьте ориентацию платы
 
-If your quad does not respond correctly, i.e. flips or similar, after updating check your board alignment is correct. This version removes the "non-user serviceable" gyro alignment in favour of simplifying the board alignment. Gyro alignment is the placement of the IMU on the flight controller PCB, and cannot be changed by you, so ensure the board alignment is correct for your setup. There should be an arrow on your PCB indicating the forward position on the board. If that is facing forward (to the front of the quad) then your board alignment should be 0 (ZERO). 
+Если квад после обновления ведёт себя неправильно (переворачивается и т. п.), проверьте правильность ориентации платы. В этой версии удалена ориентация гироскопа, «недоступная для изменения пользователем», ради упрощения ориентации платы. Ориентация гироскопа — это размещение IMU на печатной плате полётного контроллера, и вы не можете её изменить, поэтому убедитесь, что ориентация платы соответствует вашей сборке. На плате должна быть стрелка, указывающая направление вперёд. Если она смотрит вперёд (к передней части квада), ориентация платы должна быть 0 (НОЛЬ). 
 :::
 
 :::warning
-IST8310 compass no longer detected? Its default I2C address changed.
+Компас IST8310 больше не определяется? Изменился его I2C-адрес по умолчанию.
 
-The default I2C address for the **IST8310** magnetometer changed from `0x0C` (12) to `0x0E` (14) ([#13995](https://github.com/betaflight/betaflight/pull/13995)), matching the address used by most IST8310 modules. If your IST8310 compass stopped being detected after upgrading, restore the previous address from the CLI with `set mag_i2c_address = 12` (then `save`), or set the I2C address to `12` in the Magnetometer configuration in the app. Some IST8310 modules sit at a different address, so if `12` does not work try `13` or `15`.
+I2C-адрес магнитометра **IST8310** по умолчанию изменён с `0x0C` (12) на `0x0E` (14) ([#13995](https://github.com/betaflight/betaflight/pull/13995)) — теперь он совпадает с адресом, который используют большинство модулей IST8310. Если ваш компас IST8310 перестал определяться после обновления, верните прежний адрес из CLI командой `set mag_i2c_address = 12` (затем `save`) или задайте I2C-адрес `12` в настройках магнитометра в приложении. Некоторые модули IST8310 находятся по другому адресу, так что если `12` не работает, попробуйте `13` или `15`.
 :::
 
-Welcome to the Betaflight 2025.12 release. Please note we have a new calendar based release versioning convention. It will take the format YYYY.M.PATCH going forward, and we expect a release cadence of every 6 months. 
+Добро пожаловать в выпуск Betaflight 2025.12. Обратите внимание: у нас новая календарная схема версионирования выпусков. Теперь она будет в формате ГГГГ.М.ПАТЧ, и мы планируем выпускать новую версию каждые 6 месяцев. 
 
-We have tried to make this release as bug free as possible. If you still find a **bug**, please report it by opening an **issue on our [GitHub tracker](https://github.com/betaflight/betaflight/issues)**.
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите о нём, открыв **issue в нашем [трекере GitHub](https://github.com/betaflight/betaflight/issues)**.
 
-Always remember there is a dedicated [Discord](https://discord.gg/n4E6ak4u3c) server for help, support and general community.
+И не забывайте: для помощи, поддержки и общения с сообществом есть отдельный сервер [Discord](https://discord.gg/n4E6ak4u3c).
 
-## 1. The App
+## 1. Приложение {#1-the-app}
 
 :::note
-Please use the new Progressive Web App (PWA) located [online](https://app.betaflight.com).
+Пожалуйста, используйте новое Progressive Web App (PWA), доступное [онлайн](https://app.betaflight.com).
 :::
 
-Our app is now using the same release version as the compatible firmware, i.e. 2025.12, so the app and firmware are released together.
+Теперь наше приложение использует ту же версию выпуска, что и совместимая прошивка, то есть 2025.12, поэтому приложение и прошивка выпускаются вместе.
 
-The app has received a huge lift-up in lots of modules. 
+Приложение получило огромный подъём во многих модулях. 
 
-It is now a Progressive Web App (PWA), meaning it will be changed and enhanced with the approved PR (Pull Request on Github) online. No hassle to download a new version, it will update automatically for you online (you will get a notification if it wants to update).
+Теперь это Progressive Web App (PWA): оно будет меняться и улучшаться онлайн по мере принятия PR (Pull Request на Github). Не нужно возиться со скачиванием новой версии — она обновится автоматически онлайн (вы получите уведомление, если потребуется обновление).
 
-## 2. The Firmware
+## 2. Прошивка {#2-the-firmware}
 
-### 2.1 🚀 Key New Features
+### 2.1 🚀 Ключевые новые функции {#21--key-new-features}
 
-* **Autonomous & Safety Features:** New capabilities include **Altitude Hold**, **Position Hold**, **Collision Detection**, and an **auto-disarm** function that triggers on landing impact.
-* **Fixed-Wing Enhancements:** A major focus of this release, with many new tools for wings, such as an **S-term** for smoother flight, **Throttle and PID Attenuation (TPA)** modes based on airspeed, and specialized PID multiplier curves.
-* **Flight & User Experience:**
-  * **Updated Turtle/Crashflip Mode:** Improvements to the mode that helps you flip your drone back over after a crash.
-  * **Launch Timer:** A new timer specifically for launches.
-  * **LED Dimmer & Functions:** Added an LED dimmer and new LED bar indicators for GPS, battery, and altitude.
+* **Автономные функции и безопасность:** новые возможности включают **Altitude Hold**, **Position Hold**, **Collision Detection** и функцию **auto-disarm**, срабатывающую при ударе о землю при посадке.
+* **Улучшения для крыльев:** одно из главных направлений этого выпуска, с множеством новых инструментов для крылатых аппаратов: **S-term** для более плавного полёта, режимы **Throttle and PID Attenuation (TPA)** на основе воздушной скорости и специальные кривые множителей PID.
+* **Полёт и пользовательский опыт:**
+  * **Обновлённый режим Turtle/Crashflip:** улучшения режима, который помогает перевернуть дрон обратно после краша.
+  * **Таймер запуска:** новый таймер специально для стартов.
+  * **Диммер и функции LED:** добавлены диммер LED и новые индикаторы-полоски LED для GPS, батареи и высоты.
 
-### 2.2 ✨ Improvements & Optimizations
+### 2.2 ✨ Улучшения и оптимизации {#22--improvements--optimizations}
 
-* **Hardware Support:** Support has been added for new gyros (like IIM42653, ICM456xx), flash memory chips, rangefinders, and a CADDX camera gimbal.
-* **Protocols & Communication:** Enhancements have been made to various communication protocols, including CRSF (vario and barometer support), ELRS (FLRC F-modes, Model Match ID), and MAVLink. MSP has been expanded to support more commands and pass-through CLI commands.
-* **Blackbox & OSD:** Blackbox logging is now more comprehensive, with the ability to log servo data, GPS home altitude, IMU attitude, and MCU ID. The On-Screen Display (OSD) also gains new elements and display options.
-* **Code Refactoring:** A massive effort was undertaken to clean up and reorganize the codebase. This involves moving platform-specific code (for different microcontrollers) into dedicated directories, which simplifies future development and improves maintainability.
+* **Поддержка оборудования:** добавлена поддержка новых гироскопов (например, IIM42653, ICM456xx), микросхем flash-памяти, дальномеров и подвеса камеры CADDX.
+* **Протоколы и связь:** улучшены различные протоколы связи, включая CRSF (поддержка вариометра и барометра), ELRS (режимы FLRC F, Model Match ID) и MAVLink. MSP расширен для поддержки большего числа команд и сквозной передачи команд CLI.
+* **Blackbox и OSD:** логирование Blackbox стало более полным — теперь можно записывать данные сервоприводов, высоту домашней точки GPS, ориентацию IMU и ID MCU. Экранный дисплей (OSD) также получил новые элементы и варианты отображения.
+* **Рефакторинг кода:** проделана огромная работа по очистке и реорганизации кодовой базы. Платформозависимый код (для разных микроконтроллеров) перенесён в отдельные каталоги, что упрощает дальнейшую разработку и сопровождение.
 
-### 2.3 🛠️ Bug Fixes
+### 2.3 🛠️ Исправления ошибок {#23-️-bug-fixes}
 
-This release addresses a vast number of bugs. Check the full [change log](https://github.com/betaflight/betaflight/compare/4.5.0...2025.12.0-RC1) for a comprehensive list.
+В этом выпуске исправлено огромное количество ошибок. Полный список см. в [changelog](https://github.com/betaflight/betaflight/compare/4.5.0...2025.12.0-RC1).
 
-### 2.4 🎯 New Hardware Targets
+### 2.4 🎯 Новые аппаратные таргеты {#24--new-hardware-targets}
 
-Support has been added for new microcontrollers, significantly expanding the range of compatible flight controllers. This release now includes support for:
+Добавлена поддержка новых микроконтроллеров, что значительно расширило диапазон совместимых полётных контроллеров. Теперь поддерживаются:
 * **Raspberry Pi PICO (RP2350)**
 * **APM32F40X series**
 
-There has been significant refactoring of the code base to separate platform specific code from the Betaflight core code, and this will allow faster adoption of new technologies in the future.
+Кодовая база существенно отрефакторена, чтобы отделить платформозависимый код от ядра Betaflight; это позволит быстрее внедрять новые технологии в будущем.
 
-# Thank You All
+# Спасибо всем {#thank-you-all}
 
-With the launch of Betaflight 2025.12, we want to extend our deepest gratitude to every contributor, both past and present.
+С запуском Betaflight 2025.12 мы хотим выразить глубочайшую благодарность каждому участнику — и прошлому, и настоящему.
 
-This project's success is a direct result of your collective passion and dedication. From the core developers who write the code, to the tireless testers who ensure its stability, and to everyone who provides documentation and support – your efforts have made this incredible release possible.
+Успех этого проекта — прямой результат вашей общей страсти и преданности делу. От основных разработчиков, пишущих код, до неутомимых тестировщиков, обеспечивающих стабильность, и до всех, кто пишет документацию и оказывает поддержку, — ваши усилия сделали этот невероятный выпуск возможным.
 
-Betaflight 2025.12 is a milestone that belongs to all of you. Thank you for your unwavering commitment to making FPV flight better for everyone.
+Betaflight 2025.12 — это веха, принадлежащая всем вам. Спасибо за вашу неизменную приверженность тому, чтобы FPV-полёты становились лучше для всех.
 
-Happy flying!
+Удачных полётов!

@@ -1,64 +1,64 @@
 ---
 sidebar_position: 5
-sidebar_label: 4.2 Release Notes
+sidebar_label: Заметки о выпуске 4.2
 ---
 
-# 4.2 Release Notes
+# Заметки о выпуске 4.2 {#42-release-notes}
 
-**Just in time for summer...**
+**Как раз к лету...**
 
-...for most of us, and in time for the end of COVID-19 related lockdowns in a lot of places, we are proud to announce the release of Betaflight 4.2.0!
+...для большинства из нас, и как раз к завершению связанных с COVID-19 локдаунов во многих местах, мы с гордостью объявляем о выпуске Betaflight 4.2.0!
 
-This is the third release of Betaflight after the switch to our new approach of how we support targets for different boards, and we have put effort into making support for these 'Unified Targets' easier and more seamless than before. We have also managed to convert most of the existing targets to use this new approach. This is enabling us to add support for new targets without additional effort for the developers, and as a result Betaflight is now supporting more different hardware than ever before (currently we are supporting 185 different flight controller models and counting).
+Это третий выпуск Betaflight после перехода на новый подход к поддержке таргетов для разных плат, и мы постарались сделать поддержку этих «унифицированных таргетов» проще и незаметнее, чем раньше. Нам также удалось перевести большинство существующих таргетов на новый подход. Это позволяет добавлять поддержку новых таргетов без дополнительных усилий разработчиков, и в результате Betaflight теперь поддерживает больше разного железа, чем когда-либо (сейчас поддерживается 185 моделей полётных контроллеров, и это число растёт).
 
-As usual, our flight performance wizards have kept busy as well, and have added a bunch of improvements to how Betaflight flies. On top of that, they have improved the defaults, and made the firmware easier to tune than ever before.
+Как обычно, наши волшебники лётных характеристик тоже не сидели без дела и добавили массу улучшений в то, как летает Betaflight. Вдобавок они улучшили значения по умолчанию и сделали прошивку проще в настройке, чем когда-либо.
 
-One new feature that will be of interest to pilots still forced to stay inside is the new battery sag compensation: This feature results in a more consistent stick feel for the entire duration of the battery. The feedback that we are getting from many of our test pilots is that this is particularly useful for small indoor setups, like whoops or similar. Have a look at the [4.2 Tuning Notes](/docs/wiki/tuning/4-2-Tuning-Notes) to find out how to set this up.
+Одна из новых функций будет интересна пилотам, которые всё ещё вынуждены оставаться в помещении, — компенсация просадки батареи: она обеспечивает более стабильное ощущение стиков на протяжении всего времени работы батареи. По отзывам многих наших тестовых пилотов, это особенно полезно для небольших комнатных сборок вроде whoop и подобных. Как это настроить, см. в [заметках по настройке 4.2](/docs/wiki/tuning/4-2-Tuning-Notes).
 
-Last but not least, we have also reworked how the gyro loop works, and it now runs at a fixed speed that is identical to the native update speed for the model of gyro that is used. This has simplified the setup of loop speeds, and allowed us to add support for a number of new gyro models - hopefully we'll see manufacturers pick this up and start offering exciting new flight controllers with these new gyros. 
+И последнее, но не менее важное: мы переработали работу цикла гироскопа, и теперь он работает на фиксированной частоте, совпадающей с собственной частотой обновления используемой модели гироскопа. Это упростило настройку частот цикла и позволило добавить поддержку ряда новых моделей гироскопов — надеемся, производители подхватят это и начнут выпускать интересные новые полётные контроллеры с этими гироскопами. 
 
-For an extended list of new features see below.
-
-
-To make sure you get the latest version of your target installed, head over to [this page](https://github.com/betaflight/betaflight-configurator/releases) and make sure you have got the latest version of Betaflight configurator installed **before updating your firmware**.
-
-To get the best out of the flight performance improvements, please read the [Tuning Notes](/docs/wiki/tuning/4-2-Tuning-Notes).
-
-If you are upgrading from an earlier version of Betaflight, please read the following section containing a list of things that you might have to change in your configuration.
+Расширенный список новых функций см. ниже.
 
 
-We have tried to make this release as bug free as possible. If you still find a **bug**, please report it back to us by opening an **issue [here](https://github.com/betaflight/betaflight/issues)**.
+Чтобы гарантированно установить последнюю версию своего таргета, зайдите на [эту страницу](https://github.com/betaflight/betaflight-configurator/releases) и убедитесь, что у вас установлена последняя версия Betaflight configurator, **до обновления прошивки**.
 
-_Happy flying, enjoy summer_
+Чтобы получить максимум от улучшений лётных характеристик, прочитайте [заметки по настройке](/docs/wiki/tuning/4-2-Tuning-Notes).
 
-
-## Important information when upgrading
-
-- Betaflight 4.2 brings some changes to how targets are downloaded and installed. The [latest release](https://github.com/betaflight/betaflight-configurator/releases) of Betaflight Configurator, 10.7.0, contains the changes necessary to support this. For this reason **it is important that you update to the version 10.7.0 or newer of Betaflight Configurator (installation instructions [here](https://github.com/betaflight/betaflight-configurator#installation)) in order to get the latest version of your targets installed**;
-- if you are using the [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), there is an updated version 3.5.0 to go with Betaflight 4.2 (installation instructions [here](https://github.com/betaflight/blackbox-log-viewer#installation));
-- version 1.5.0 of the [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases) has been released. This includes changes to go with Betaflight 4.2 (installation instructions [here](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
-- as you have come to expect, there is a detailed [Tuning Notes](/docs/wiki/tuning/4-2-Tuning-Notes) for Betaflight 4.2. Use them, or use the improved tuning sliders in the Betaflight configurator 10.7.0 to get your craft tuned. Please **do not paste tuning configurations from previous versions of the firmware**. Some defaults have been changed, and some parameters are used in different ways, so previous tuning settings will not work well with Betaflight 4.1 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
-- after installing new firmware or resetting the configuration, the motor output protocol selected by default is now 'disabled'. This means that the correct motor protocol has to be selected before the craft can be armed. But this also removed the limitation on the maximum possible PID loop speed imposed by the pre-selected legacy protocol (OneShot125) in earlier versions, resulting in the maximum possible PID loop speed for each MCU type being pre-selected. Arming will be disabled and a warning displayed in configurator until a motor output protocol has been selected ([#9619](https://github.com/betaflight/betaflight/pull/9619));
-- when enabling bidirectional DShot, the maximum possible PID loop speed for DShot protocols will be reduced by half to accommodate for the time taken by the ESC to send the RPM data packet to the flight controller. This does not affect DShot600, but if bidirectional DShot is used with DShot300, the maximum PID loop speed is 4 kHz, and 2 kHz for DShot150 ([#9642](https://github.com/betaflight/betaflight/pull/9642));
-- the threshold for activation of the yaw spin recovery feature has had an automatic mode added - this mode sets the threshold to a value that is based on the currently configured maximum yaw rate, with a buffer added on top of it. This new mode is the default for yaw spin threshold, since it provides a setting that is safe to use for most users. Manual configuration of the yaw spin threshold is still possible ([#9455](https://github.com/betaflight/betaflight/pull/9455));
-- accelerometer calibration is now required before arming is allowed if any feature is enabled that requires the accelerometer. This is to prevent situations arising where the craft may try to self-level with an uncalibrated accelerometer, leading to unexpected or dangerous results. Arming will be disabled and a warning displayed in configurator until the accelerometer has been calibrated ([#9031](https://github.com/betaflight/betaflight/pull/9031));
-- the calculation for the virtual current meter device has been changed to be based on the throttle value used in the mixer, instead of the throttle channel RC input. This means that this value has things like throttle limiting and throttle boost applied, resulting in more accurate prediction of current and consumption. If you are using the virtual current meter device, make sure to calibrate it again after updating the firmware to make sure the calibration is still correct ([#9153](https://github.com/betaflight/betaflight/pull/9153));
-- the way that the 'RSSI dBm' value is tracked in the firmware has changed to use actual dBM value in a range of -130 to 0, instead of the previous version's 130 to 0 range. This means that if a custom setting for `osd_rssi_dbm_alarm` is used, this will have to be changed to be the inversion of its previous value (e.g. `60` becomes `-60`) ([#9550](https://github.com/betaflight/betaflight/pull/9550));
-- since stick arming is not recommended for multirotor craft because it can lead to accidental disarms, it has been disabled by default. If you want to use stick arming (at your own risk), it has to be enabled by setting `enable_stick_arming` to `on` ([#9183](https://github.com/betaflight/betaflight/pull/9183));
-- the `name` CLI command has been removed. Use `set name = <name>` instead ([#8837](https://github.com/betaflight/betaflight/pull/8837)).
+Если вы обновляетесь с более ранней версии Betaflight, прочитайте следующий раздел со списком того, что, возможно, придётся изменить в конфигурации.
 
 
-## Major Features:
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите нам, открыв **issue [здесь](https://github.com/betaflight/betaflight/issues)**.
 
-- completely reworked the gyro loop, improved performance and made it always run at the native speed of the gyro ([#9444](https://github.com/betaflight/betaflight/pull/9444));
-- added new selectable ACTUAL and QUICK rates models ([#9495](https://github.com/betaflight/betaflight/pull/9495), [#9506](https://github.com/betaflight/betaflight/pull/9506));
-- added compensation for sagging battery voltage, resulting in more consistent throttle / PID behavior over for the entire flight time ([#9561](https://github.com/betaflight/betaflight/pull/9561));
-- Added level race mode ('NFE race mode' in Silverware) ([#9481](https://github.com/betaflight/betaflight/pull/9481)).
+_Удачных полётов, хорошего лета_
 
 
-## Minor Features:
+## Важная информация при обновлении {#important-information-when-upgrading}
 
-- added the option to display the OSD logo on arming ([#9244](https://github.com/betaflight/betaflight/pull/9244));
-- added support for enhanced OSD / CMS devices, made it possible to support highlighting of text or symbols ([#9212](https://github.com/betaflight/betaflight/pull/9212));
-- added support for FrSkyOSD OSD devices ([#9127](https://github.com/betaflight/betaflight/pull/9127));
-- added support for the Redpine RC protocol on devices with an SPI connected CC2500 chip (FrSky SPI) ([#7601](https://github.com/betaflight/betaflight/pull/7601)).
+- Betaflight 4.2 вносит некоторые изменения в то, как скачиваются и устанавливаются таргеты. [Последний выпуск](https://github.com/betaflight/betaflight-configurator/releases) Betaflight Configurator, 10.7.0, содержит необходимые для этого изменения. Поэтому **важно обновиться до версии 10.7.0 или новее Betaflight Configurator (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)), чтобы установить последнюю версию своих таргетов**;
+- если вы используете [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), для Betaflight 4.2 есть обновлённая версия 3.5.0 (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation));
+- выпущена версия 1.5.0 [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases). Она содержит изменения под Betaflight 4.2 (инструкции по установке [здесь](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
+- как вы и привыкли ожидать, для Betaflight 4.2 есть подробные [заметки по настройке](/docs/wiki/tuning/4-2-Tuning-Notes). Используйте их или улучшенные ползунки настройки в Betaflight configurator 10.7.0, чтобы настроить аппарат. Пожалуйста, **не вставляйте конфигурации настройки из предыдущих версий прошивки**. Некоторые значения по умолчанию изменены, а некоторые параметры используются иначе, поэтому прежние настройки будут плохо работать с Betaflight 4.1 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));
+- после установки новой прошивки или сброса конфигурации протокол выхода моторов по умолчанию теперь «disabled». Это значит, что перед армированием нужно выбрать правильный протокол моторов. Но это также снимает ограничение максимальной частоты цикла PID, навязанное предварительно выбранным устаревшим протоколом (OneShot125) в более ранних версиях: теперь для каждого типа MCU предварительно выбирается максимально возможная частота цикла PID. Пока протокол выхода моторов не выбран, армирование отключено, а в configurator отображается предупреждение ([#9619](https://github.com/betaflight/betaflight/pull/9619));
+- при включении двунаправленного DShot максимально возможная частота цикла PID для протоколов DShot уменьшается вдвое, чтобы учесть время, которое ESC тратит на отправку пакета данных RPM в полётный контроллер. DShot600 это не затрагивает, но если двунаправленный DShot используется с DShot300, максимальная частота цикла PID — 4 кГц, а для DShot150 — 2 кГц ([#9642](https://github.com/betaflight/betaflight/pull/9642));
+- для порога срабатывания функции восстановления после вращения по рысканию добавлен автоматический режим: он задаёт порог на основе текущей настроенной максимальной скорости рыскания плюс запас. Этот новый режим стал значением по умолчанию для порога вращения по рысканию, поскольку даёт безопасную настройку для большинства пользователей. Ручная настройка порога вращения по рысканию по-прежнему возможна ([#9455](https://github.com/betaflight/betaflight/pull/9455));
+- теперь калибровка акселерометра обязательна перед разрешением армирования, если включена любая функция, требующая акселерометра. Это предотвращает ситуации, когда аппарат может попытаться самовыровняться с неоткалиброванным акселерометром, что приводит к неожиданным или опасным результатам. Пока акселерометр не откалиброван, армирование отключено, а в configurator отображается предупреждение ([#9031](https://github.com/betaflight/betaflight/pull/9031));
+- расчёт для устройства виртуального измерения тока теперь основан на значении газа, используемом в микшере, а не на входе канала газа RC. Это значит, что к значению применяются ограничение газа и throttle boost, что даёт более точное предсказание тока и расхода. Если вы используете устройство виртуального измерения тока, обязательно откалибруйте его заново после обновления прошивки, чтобы убедиться, что калибровка по-прежнему верна ([#9153](https://github.com/betaflight/betaflight/pull/9153));
+- способ отслеживания значения «RSSI dBm» в прошивке изменился: теперь используется фактическое значение dBm в диапазоне от -130 до 0 вместо диапазона от 130 до 0 в предыдущей версии. Это значит, что если задано пользовательское значение `osd_rssi_dbm_alarm`, его нужно изменить на противоположное по знаку (например, `60` становится `-60`) ([#9550](https://github.com/betaflight/betaflight/pull/9550));
+- поскольку армирование стиками не рекомендуется для мультикоптеров из-за риска случайного разarmирования, оно отключено по умолчанию. Если хотите использовать армирование стиками (на свой страх и риск), его нужно включить, задав `enable_stick_arming` в `on` ([#9183](https://github.com/betaflight/betaflight/pull/9183));
+- команда CLI `name` удалена. Вместо неё используйте `set name = <name>` ([#8837](https://github.com/betaflight/betaflight/pull/8837)).
+
+
+## Основные возможности: {#major-features}
+
+- полностью переработан цикл гироскопа, повышена производительность, и теперь он всегда работает на собственной частоте гироскопа ([#9444](https://github.com/betaflight/betaflight/pull/9444));
+- добавлены новые выбираемые модели rates ACTUAL и QUICK ([#9495](https://github.com/betaflight/betaflight/pull/9495), [#9506](https://github.com/betaflight/betaflight/pull/9506));
+- добавлена компенсация просадки напряжения батареи, что обеспечивает более стабильное поведение газа и PID на протяжении всего полёта ([#9561](https://github.com/betaflight/betaflight/pull/9561));
+- Добавлен гоночный режим level («NFE race mode» в Silverware) ([#9481](https://github.com/betaflight/betaflight/pull/9481)).
+
+
+## Второстепенные возможности: {#minor-features}
+
+- добавлена возможность показывать логотип OSD при армировании ([#9244](https://github.com/betaflight/betaflight/pull/9244));
+- добавлена поддержка расширенных устройств OSD / CMS, появилась возможность подсветки текста или символов ([#9212](https://github.com/betaflight/betaflight/pull/9212));
+- добавлена поддержка устройств FrSkyOSD ([#9127](https://github.com/betaflight/betaflight/pull/9127));
+- добавлена поддержка протокола Redpine RC на устройствах с чипом CC2500, подключённым по SPI (FrSky SPI) ([#7601](https://github.com/betaflight/betaflight/pull/7601)).

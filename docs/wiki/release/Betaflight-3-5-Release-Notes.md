@@ -1,40 +1,40 @@
 ---
 sidebar_position: 8
-sidebar_label: 3.5 Release Notes
+sidebar_label: Заметки о выпуске 3.5
 ---
 
-# 3.5 Release Notes
+# Заметки о выпуске 3.5 {#35-release-notes}
 
-**Wait, there is one more thing we can do to make it better!**
+**Погодите, есть ещё одна вещь, которая сделает его лучше!**
 
-This is what we realized about two months ago, as we were preparing for the release of Betaflight 3.4.0. And this is what led to the 'Feed Forward PID controller' being born. But when we came up with it was already too late to add it to 3.4.0, and it needed some more refinement before it was ready to go out anyway. So we decided to do Betaflight 3.5.0, a release that focuses on more flight improvements. We put the Feed Forward PID controller into it, we have made the dynamic notch filter a whole lot more awesome, and we made improvements to how anti gravity works. Man, all of these improvements show when you fly it!
+Мы поняли это около двух месяцев назад, когда готовились к выпуску Betaflight 3.4.0. Именно так родился «PID-контроллер с feed forward». Но когда мы его придумали, добавлять его в 3.4.0 было уже слишком поздно, да и ему требовалось ещё немного доработки, прежде чем выпускать. Поэтому мы решили сделать Betaflight 3.5.0 — выпуск, сосредоточенный на дальнейших улучшениях полёта. В него вошёл PID-контроллер с feed forward, динамический notch-фильтр стал гораздо круче, а ещё мы улучшили работу anti gravity. Боже, все эти улучшения чувствуются в полёте!
 
-To get the best out of the flight performance improvements, please read these [tuning tips](/docs/wiki/tuning/3-5-tuning-notes).
+Чтобы получить максимум от улучшений лётных характеристик, прочитайте эти [советы по настройке](/docs/wiki/tuning/3-5-tuning-notes).
 
-If you are upgrading from an earlier version of Betaflight, please read the following section containing a list of things that you might have to change in your configuration.
+Если вы обновляетесь с более ранней версии Betaflight, прочитайте следующий раздел со списком того, что, возможно, придётся изменить в конфигурации.
 
-We have tried to make this release as bug free as possible. If you still find a **bug**, please report it back to us by opening an **issue [here](https://github.com/betaflight/betaflight/issues)**.
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите нам, открыв **issue [здесь](https://github.com/betaflight/betaflight/issues)**.
 
-We also have a Facebook Group: If you want to talk about Betaflight, ask configuration questions, or just hang out with fellow pilots, you can do this [here](https://www.facebook.com/groups/betaflightgroup/).
+У нас также есть группа в Facebook: если хотите поговорить о Betaflight, задать вопросы по настройке или просто пообщаться с другими пилотами, это можно сделать [здесь](https://www.facebook.com/groups/betaflightgroup/).
 
-Happy Props!
-
-
-## Important information when upgrading
-
-- A number of changes and improvements in this release require changes to the Betaflight App. These changes have been added to [Betaflight configurator 10.4.0](https://github.com/betaflight/betaflight-configurator/releases/tag/10.4.0)(installation instructions [here](https://github.com/betaflight/betaflight-configurator#installation)), please update your Betaflight configurator to at least this version;
-- if you are using the Blackbox Log Viewer, there is an updated [version 3.2.0](https://github.com/betaflight/blackbox-log-viewer/releases/tag/3.2.0) to go with Betaflight 3.5 (installation instructions [here](https://github.com/betaflight/blackbox-log-viewer#installation)). Please update to at least version 3.2.0;
-- a new 'Feed Forward PID' algorithm has been implemented, replacing setpoint weight ([#6355](https://github.com/betaflight/betaflight/pull/6355)). In addition to this, the dynamic notch filter ([#6411](https://github.com/betaflight/betaflight/pull/6411)) and anti-gravity ([#6220](https://github.com/betaflight/betaflight/pull/6220)) have been optimised for improved flight performance. For all of these changes, default values have been chosen that should result in good flight characteristics for most setups. It is recommended to start testing with default settings, incorporating tuned settings from previous versions if needed, where needed. For more in-depth instructions for tuning Betaflight 3.5, please consult [these notes](/docs/wiki/tuning/3-5-tuning-notes).
-- unfortunately, bugfixes in the flight controller core functionality have led to an increase of the firmware size, causing it to overflow the available space on a number of F3 based flight controllers. As a result, some features have had to be removed from a number of F3 based flight controllers in order to make the firmware fit into flash. The following targets are affected: CRAZYBEEF3FR, CRAZYBEEF3FS, FRSKYF3, FURYF3, FURYF3OSD, OMNIBUS, SPRACINGF3, SPRACINGF3EVO, SPRACINGF3MINI, SPRACINGF3NEO ([#6497](https://github.com/betaflight/betaflight/pull/6497), [#6501](https://github.com/betaflight/betaflight/pull/6501))
+Удачных пропов!
 
 
-## Major features:
+## Важная информация при обновлении {#important-information-when-upgrading}
 
-- Added support for feed forward to the PID controller ([#6355](https://github.com/betaflight/betaflight/pull/6355)).
-- Improved the performance of the dynamic notch filter ([#6411](https://github.com/betaflight/betaflight/pull/6411)).
+- Ряд изменений и улучшений в этом выпуске требует изменений в Betaflight App. Они добавлены в [Betaflight configurator 10.4.0](https://github.com/betaflight/betaflight-configurator/releases/tag/10.4.0) (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)); обновите Betaflight configurator хотя бы до этой версии;
+- если вы используете Blackbox Log Viewer, для Betaflight 3.5 есть обновлённая [версия 3.2.0](https://github.com/betaflight/blackbox-log-viewer/releases/tag/3.2.0) (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation)). Обновитесь хотя бы до версии 3.2.0;
+- реализован новый алгоритм «Feed Forward PID», заменяющий setpoint weight ([#6355](https://github.com/betaflight/betaflight/pull/6355)). Кроме того, динамический notch-фильтр ([#6411](https://github.com/betaflight/betaflight/pull/6411)) и anti-gravity ([#6220](https://github.com/betaflight/betaflight/pull/6220)) оптимизированы для улучшения лётных характеристик. Для всех этих изменений выбраны значения по умолчанию, которые должны обеспечить хорошие лётные качества на большинстве конфигураций. Рекомендуется начинать тестирование со значений по умолчанию, при необходимости перенося настроенные параметры из предыдущих версий туда, где они нужны. Более подробные инструкции по настройке Betaflight 3.5 см. в [этих заметках](/docs/wiki/tuning/3-5-tuning-notes).
+- к сожалению, исправления ошибок в ядре полётного контроллера увеличили размер прошивки, из-за чего она перестала помещаться в доступное место на ряде полётных контроллеров на базе F3. В результате с некоторых плат F3 пришлось убрать часть функций, чтобы прошивка влезла во flash. Затронуты следующие таргеты: CRAZYBEEF3FR, CRAZYBEEF3FS, FRSKYF3, FURYF3, FURYF3OSD, OMNIBUS, SPRACINGF3, SPRACINGF3EVO, SPRACINGF3MINI, SPRACINGF3NEO ([#6497](https://github.com/betaflight/betaflight/pull/6497), [#6501](https://github.com/betaflight/betaflight/pull/6501))
 
-## Minor features:
 
-- Improved the performance of anti-gravity ([#6220](https://github.com/betaflight/betaflight/pull/6220));
-- Added support for linking of modes ([#6335](https://github.com/betaflight/betaflight/pull/6335));
-- Added support for dynamic filter in dual gyro mode ([#6428](https://github.com/betaflight/betaflight/pull/6428)).
+## Основные возможности: {#major-features}
+
+- В PID-контроллер добавлена поддержка feed forward ([#6355](https://github.com/betaflight/betaflight/pull/6355)).
+- Повышена производительность динамического notch-фильтра ([#6411](https://github.com/betaflight/betaflight/pull/6411)).
+
+## Второстепенные возможности: {#minor-features}
+
+- Повышена производительность anti-gravity ([#6220](https://github.com/betaflight/betaflight/pull/6220));
+- Добавлена поддержка связывания режимов ([#6335](https://github.com/betaflight/betaflight/pull/6335));
+- Добавлена поддержка динамического фильтра в режиме двойного гироскопа ([#6428](https://github.com/betaflight/betaflight/pull/6428)).

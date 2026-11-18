@@ -1,606 +1,606 @@
 ---
 sidebar_position: 1
-sidebar_label: 2026.6 Release Notes
+sidebar_label: Заметки о выпуске 2026.6
 ---
 
-# 2026.6 Release Notes
+# Заметки о выпуске 2026.6 {#20266-release-notes}
 
-Welcome to Betaflight 2026.6! This release lays the **first foundations for autonomous flight** -- a brand-new Flight Plan tab and the underlying autopilot, both currently simulation-only and intended to mature over the coming releases. Alongside that, 2026.6 brings new platform support for ESP32 and STM32H5/N6/C5 processors (including the first viable C5 development board, NUCLEOC562RE), STM32H757 dual-core MCUs, and the new X-CORE Labs X32M7 platform, switchable battery profiles, optical flow position hold, a rebuilt and considerably more precise GPS Rescue, a fully modernised app now built almost entirely on the Nuxt UI component library, a brand-new pixel-based OSD for Raspberry Pi Pico 2 (RP2350) flight controllers, the first DroneCAN GPS support, expanded MAVLink telemetry for QGroundControl compatibility (now including waypoint mission transfer), native Android firmware flashing over USB, a new in-app Blackbox log viewer, a dedicated iOS app, and a brand-new **Betaflight Bridge** companion that lets iOS and other Wi-Fi-only devices connect to a flight controller wirelessly, plus a wide range of sensor, protocol, and hardware additions.
+Добро пожаловать в Betaflight 2026.6! Этот выпуск закладывает **первые основы автономного полёта** — совершенно новую вкладку Flight Plan и лежащий в её основе автопилот; и то и другое пока работает только в симуляции и должно развиваться в следующих выпусках. Кроме того, 2026.6 приносит поддержку новых платформ: процессоров ESP32 и STM32H5/N6/C5 (включая первую жизнеспособную отладочную плату C5 — NUCLEOC562RE), двухъядерных MCU STM32H757 и новой платформы X-CORE Labs X32M7; переключаемые профили батарей; удержание позиции по оптическому потоку; переработанный и значительно более точный GPS Rescue; полностью модернизированное приложение, теперь построенное почти целиком на библиотеке компонентов Nuxt UI; совершенно новый пиксельный OSD для полётных контроллеров на Raspberry Pi Pico 2 (RP2350); первую поддержку GPS по DroneCAN; расширенную телеметрию MAVLink для совместимости с QGroundControl (теперь включая передачу миссий по путевым точкам); нативную прошивку Android по USB; новый встроенный просмотрщик логов Blackbox; отдельное приложение для iOS и совершенно новый компаньон **Betaflight Bridge**, который позволяет iOS и другим устройствам только с Wi-Fi подключаться к полётному контроллеру по беспроводной сети, а также широкий набор дополнений по датчикам, протоколам и оборудованию.
 
-We have tried to make this release as bug-free as possible. If you still find a **bug**, please report it by opening an **issue on our [GitHub tracker](https://github.com/betaflight/betaflight/issues)**.
+Мы постарались сделать этот выпуск максимально свободным от ошибок. Если вы всё же нашли **баг**, сообщите о нём, открыв **issue в нашем [трекере GitHub](https://github.com/betaflight/betaflight/issues)**.
 
-Always remember there is a dedicated [Discord](https://discord.gg/n4E6ak4u3c) server for help, support and general community.
+И не забывайте: для помощи, поддержки и общения с сообществом есть отдельный сервер [Discord](https://discord.gg/n4E6ak4u3c).
 
-## 1. The App
+## 1. Приложение {#1-the-app}
 
 :::note
-Please use the Progressive Web App (PWA) located [online](https://app.betaflight.com).
+Пожалуйста, используйте Progressive Web App (PWA), доступное [онлайн](https://app.betaflight.com).
 :::
 
-The app continues to use the same release version as the compatible firmware (2026.6) and updates automatically online.
+Приложение по-прежнему использует ту же версию выпуска, что и совместимая прошивка (2026.6), и обновляется автоматически онлайн.
 
-### 1.1 Complete Vue 3 and Pinia Migration
+### 1.1 Полный переход на Vue 3 и Pinia {#11-complete-vue-3-and-pinia-migration}
 
-The entire app has been rebuilt on **Vue 3** with **Pinia** state management, replacing the legacy jQuery framework. Every tab has been rewritten as a modern Vue Single File Component. This delivers faster load times, smoother interactions, and a more consistent experience across the app. jQuery and all legacy plugins have been fully removed.
+Всё приложение перестроено на **Vue 3** с управлением состоянием **Pinia**, вместо устаревшего фреймворка jQuery. Каждая вкладка переписана как современный однофайловый компонент Vue. Это даёт более быструю загрузку, более плавное взаимодействие и более единообразный опыт во всём приложении. jQuery и все устаревшие плагины полностью удалены.
 
-### 1.2 Nuxt UI Component Library Migration
+### 1.2 Переход на библиотеку компонентов Nuxt UI {#12-nuxt-ui-component-library-migration}
 
-Building on the Vue 3 migration, the app is progressively adopting the **Nuxt UI** component library for a more consistent, modern, and accessible interface. Nuxt UI's theming is synchronised with the app's light/dark themes, and responsive breakpoints are improved throughout.
+Развивая переход на Vue 3, приложение постепенно переходит на библиотеку компонентов **Nuxt UI** ради более единообразного, современного и доступного интерфейса. Оформление Nuxt UI синхронизировано со светлой и тёмной темами приложения, а адаптивные точки перелома повсюду улучшены.
 
-Almost every tab has now been converted. Landed in this release:
+Почти все вкладки уже переведены. В этом выпуске готовы:
 
-* **App shell** -- connection/flasher buttons, port selection, and firmware virtual options
-* **Sidebar** navigation (Nuxt UI `UNavigationMenu`)
-* **Options** tab
-* **Documentation & Support** tab
-* **Setup** tab
-* **Ports** tab
-* **Configuration** tab
-* **Receiver** tab
-* **PID Tuning** tab
-* **Adjustments** tab
-* **FailSafe** tab
-* **OSD** tab
-* **Motors** tab
-* **Sensors** tab
-* **GPS** tab
-* **Modes** tab
-* **Presets** tab
-* **LED Strip** tab
-* **CLI** tab
-* **Blackbox** tab (with improved search)
-* **Flight Plan** tab
-* **Autotune** tab
-* **Firmware Flasher** tab (with a refreshed facelift)
-* **Power** tab
-* **User Profile** tab
-* **Backups** tab (plus cloud backup/user-profile tables and the login modal)
-* **Servo** tab
-* **Tethered Logging** tab
-* **VTX** tab
+* **Оболочка приложения** — кнопки подключения/прошивки, выбор порта и виртуальные параметры прошивки
+* Навигация в **боковой панели** (Nuxt UI `UNavigationMenu`)
+* Вкладка **Options**
+* Вкладка **Documentation & Support**
+* Вкладка **Setup**
+* Вкладка **Ports**
+* Вкладка **Configuration**
+* Вкладка **Receiver**
+* Вкладка **PID Tuning**
+* Вкладка **Adjustments**
+* Вкладка **FailSafe**
+* Вкладка **OSD**
+* Вкладка **Motors**
+* Вкладка **Sensors**
+* Вкладка **GPS**
+* Вкладка **Modes**
+* Вкладка **Presets**
+* Вкладка **LED Strip**
+* Вкладка **CLI**
+* Вкладка **Blackbox** (с улучшенным поиском)
+* Вкладка **Flight Plan**
+* Вкладка **Autotune**
+* Вкладка **Firmware Flasher** (с обновлённым видом)
+* Вкладка **Power**
+* Вкладка **User Profile**
+* Вкладка **Backups** (плюс таблицы облачных резервных копий и профиля пользователя и диалог входа)
+* Вкладка **Servo**
+* Вкладка **Tethered Logging**
+* Вкладка **VTX**
 
-The shared dialogs across the app (copy-profile, reboot, problem-report, profile-selection, wait, yes/no, and the per-tab dialogs in Backups, CLI, Flasher, Motors, OSD, Presets, Setup, and User Profile) have also been migrated to Nuxt UI's `UModal`, for consistent look-and-feel and behaviour.
+Общие диалоги приложения (копирование профиля, перезагрузка, сообщение о проблеме, выбор профиля, ожидание, да/нет, а также диалоги вкладок Backups, CLI, Flasher, Motors, OSD, Presets, Setup и User Profile) также переведены на `UModal` из Nuxt UI, чтобы внешний вид и поведение были единообразными.
 
-Any remaining legacy tabs will follow in subsequent releases.
+Остальные устаревшие вкладки переведут в последующих выпусках.
 
-### 1.3 Layout Overhaul
+### 1.3 Переработка макета {#13-layout-overhaul}
 
-The top header bar has been retired; connection status, firmware/virtual options and utility actions now live in the sidebar and each tab's own toolbar. This gives every tab more vertical space and makes the overall layout more consistent across desktop and mobile.
+Верхняя панель заголовка убрана; состояние подключения, параметры прошивки/виртуального режима и служебные действия теперь находятся в боковой панели и собственной панели инструментов каждой вкладки. Это даёт каждой вкладке больше вертикального пространства и делает общий макет единообразнее на компьютере и мобильных устройствах.
 
-### 1.4 Flight Planning UI (First Steps)
+### 1.4 Интерфейс планирования полёта (первые шаги) {#14-flight-planning-ui-first-steps}
 
-This release introduces the **first version** of a new **Flight Plan** tab -- the user-facing groundwork for autonomous missions in Betaflight. You can lay out waypoints visually on an interactive map, edit and reorder them, view their elevation profile, and save or load plans directly from the flight controller. Alongside basic position waypoints, the editor now supports **TAKEOFF** waypoints and **modifier** waypoint types so that take-off behaviour and per-segment modifiers can be expressed directly in the plan.
+Этот выпуск представляет **первую версию** новой вкладки **Flight Plan** — пользовательскую основу для автономных миссий в Betaflight. Можно расставлять путевые точки визуально на интерактивной карте, редактировать и менять их порядок, смотреть профиль высот и сохранять или загружать планы прямо с полётного контроллера. Помимо базовых путевых точек позиции, редактор теперь поддерживает путевые точки **TAKEOFF** и типы точек-**модификаторов**, чтобы поведение при взлёте и модификаторы для отдельных сегментов можно было задавать прямо в плане.
 
-Think of this as the **foundation**: the tab is in place, the workflow is wired through, and we'll be steadily filling in functionality release after release.
+Считайте это **фундаментом**: вкладка есть, рабочий процесс связан, и мы будем постепенно наполнять функциональность выпуск за выпуском.
 
 :::warning
-The underlying autopilot firmware is **experimental and not flight-ready**. It is currently only tested in simulation (SITL). Do not arm a real aircraft with autopilot enabled. The Flight Plan tab is intended for early experimentation in simulation while the feature matures in future releases.
+Лежащая в основе прошивка автопилота **экспериментальна и не готова к полётам**. Сейчас она проверяется только в симуляции (SITL). Не армируйте реальный аппарат с включённым автопилотом. Вкладка Flight Plan предназначена для ранних экспериментов в симуляции, пока функция развивается в будущих выпусках.
 :::
 
-### 1.5 Battery Profile Support
+### 1.5 Поддержка профилей батарей {#15-battery-profile-support}
 
-The app now supports switching between **multiple battery profiles** configured on the flight controller, making it easy to swap between different battery types without reconfiguring.
+Приложение теперь поддерживает переключение между **несколькими профилями батарей**, настроенными на полётном контроллере, что позволяет легко менять типы батарей без перенастройки.
 
-### 1.6 Autotune Tab (Experimental)
+### 1.6 Вкладка Autotune (экспериментальная) {#16-autotune-tab-experimental}
 
-A new **Autotune** tab provides a file-based workflow for analysing flight-controller tuning from a blackbox log. It imports a log containing chirp sweep data, computes the closed-loop frequency response using Welch's method, and recommends **Simplified Tuning** slider values based on bandwidth, phase margin, resonant peak, and noise floor.
+Новая вкладка **Autotune** предлагает файловый рабочий процесс для анализа настройки полётного контроллера по логу blackbox. Она импортирует лог с данными чирп-развёртки, вычисляет частотную характеристику замкнутого контура методом Уэлча и рекомендует значения ползунков **Simplified Tuning** на основе полосы пропускания, запаса по фазе, резонансного пика и уровня шума.
 
-The tab works without a flight controller connected. When connected, the **Apply Gains** button writes the recommended simplified-tuning values back via MSP. Segmentation of chirp data is driven by the `BOXCHIRP` flight-mode bit. Autotune is now **gated behind Expert Mode** in the Options tab and lives in the sidebar alongside Blackbox, keeping the standard sidebar uncluttered for everyday users.
+Вкладка работает без подключённого полётного контроллера. При подключении кнопка **Apply Gains** записывает рекомендованные значения simplified tuning обратно через MSP. Сегментация данных чирп-развёртки управляется битом полётного режима `BOXCHIRP`. Теперь Autotune **доступна только в Expert Mode** на вкладке Options и находится в боковой панели рядом с Blackbox, чтобы стандартная панель не загромождалась для обычных пользователей.
 
-### 1.7 User Accounts, Backups, and Cloud Sync
+### 1.7 Учётные записи, резервные копии и облачная синхронизация {#17-user-accounts-backups-and-cloud-sync}
 
-A new **WebAuthn-based login** system lets you securely save and manage configuration backups in the cloud, organised by aircraft. Backups can be downloaded, edited, and deleted. Includes avatar editing and automatic backup functionality.
+Новая система входа на основе **WebAuthn** позволяет безопасно сохранять резервные копии конфигурации в облаке и управлять ими, с организацией по аппаратам. Копии можно скачивать, редактировать и удалять. Есть редактирование аватара и автоматическое резервное копирование.
 
-An **email-code login** option is also available as an alternative to passkeys, for browsers where WebAuthn is unreliable (for example, Safari). The redesigned login dialog offers a primary passkey button, a passkey-setup link, and a toggle to switch into email request/verify steps.
+Также доступен вариант входа по **коду из письма** вместо passkey — для браузеров, где WebAuthn ненадёжен (например, Safari). Переработанный диалог входа предлагает основную кнопку passkey, ссылку на настройку passkey и переключатель для перехода к шагам запроса и проверки кода из письма.
 
-### 1.8 Colour Themes
+### 1.8 Цветовые темы {#18-colour-themes}
 
-Three new colour themes are available in the Options tab: **Yellow** (default), **Amber**, and **High Contrast**, giving you more control over the app's appearance.
+На вкладке Options доступны три новые цветовые темы: **Yellow** (по умолчанию), **Amber** и **High Contrast**, что даёт больше контроля над внешним видом приложения.
 
-### 1.9 Preflight Environment Check
+### 1.9 Предполётная проверка условий {#19-preflight-environment-check}
 
-A new **Preflight** tab displays real-time conditions critical for safe flying: weather (temperature, wind, visibility, precipitation), solar activity (Kp index), battery status, density altitude, civil twilight window, fog probability, and location elevation. Supports geolocation and saved favourite flying spots.
+Новая вкладка **Preflight** показывает условия в реальном времени, критичные для безопасных полётов: погоду (температура, ветер, видимость, осадки), солнечную активность (Kp-индекс), состояние батареи, плотностную высоту, интервал гражданских сумерек, вероятность тумана и высоту местоположения. Поддерживаются геолокация и сохранённые избранные места для полётов.
 
-The tab also includes an **Airspace & No-Fly Zones** section that fetches NOTAMs and airspace data for your location, parsing NOTAM, TFR, special-use-airspace, SNOWTAM, and ASHTAM entries with their active windows and altitude limits, plus a SkyVector airspace-chart link. The NOTAM source is selectable -- the **FAA NOTAM API** (US) or **OpenAIP** (global), each requiring a user-supplied API key, alongside EUROCONTROL NOTAMs for Europe.
+Вкладка также включает раздел **Airspace & No-Fly Zones**, который получает NOTAM и данные о воздушном пространстве для вашего местоположения, разбирая записи NOTAM, TFR, воздушного пространства специального использования, SNOWTAM и ASHTAM с их окнами действия и ограничениями высоты, а также ссылку на карту воздушного пространства SkyVector. Источник NOTAM можно выбрать — **FAA NOTAM API** (США) или **OpenAIP** (весь мир), для каждого нужен свой API-ключ пользователя, плюс NOTAM EUROCONTROL для Европы.
 
-### 1.10 Board Qualification
+### 1.10 Квалификация плат {#110-board-qualification}
 
-The Firmware Flasher now shows **board qualification status** -- whether a target is officially verified (Verified Partner), community-supported (Vendor/Community), or legacy -- helping you understand support levels before flashing.
+Firmware Flasher теперь показывает **статус квалификации платы** — официально проверенный таргет (Verified Partner), поддерживаемый сообществом (Vendor/Community) или устаревший (legacy), — помогая понять уровень поддержки перед прошивкой.
 
-The Flasher has also been restructured: the previous four sub-tabs are consolidated into just two -- **Board & Build** (board selection plus build configuration) and **Flash** (release/build info plus the flashing terminal) -- with a tab-style layout, sidebar icons, and collapsible info boxes. Cloud-build and flashing status are surfaced with a persistent **progress ring**, and the flash outcome stays visible after completion so you can review results without rerunning the flow.
+Flasher также перестроен: прежние четыре подвкладки объединены всего в две — **Board & Build** (выбор платы и конфигурация сборки) и **Flash** (информация о выпуске/сборке и терминал прошивки) — с макетом в стиле вкладок, значками в боковой панели и сворачиваемыми информационными блоками. Статус облачной сборки и прошивки отображается постоянным **индикатором прогресса**, а результат прошивки остаётся видимым после завершения, чтобы можно было его просмотреть, не повторяя процесс.
 
-Two further flasher additions in this release:
+Ещё два дополнения Flasher в этом выпуске:
 
-* **ESP32 firmware flashing** -- the flasher can now write a merged ESP32 `.bin` directly over the serial bootloader (chip auto-detection and reset handling included), complementing the new firmware-side ESP32 platform support. This path is **Web Serial only** for now (it relies on DTR/RTS control that the desktop and mobile serial layers don't yet expose)
-* **Post-flash backup restore** -- when a backup was captured before flashing, the flasher can now restore it in place straight after a successful flash, without reconnecting and visiting the Backups or Presets tab. The backup-on-flash option has moved into the flasher's advanced settings
+* **Прошивка ESP32** — flasher теперь может записывать объединённый `.bin` ESP32 напрямую через последовательный загрузчик (включая автоопределение чипа и обработку сброса), дополняя новую поддержку платформы ESP32 в прошивке. Этот путь пока работает **только через Web Serial** (он опирается на управление DTR/RTS, которое настольный и мобильный последовательные слои пока не предоставляют)
+* **Восстановление резервной копии после прошивки** — если копия была сделана до прошивки, flasher теперь может восстановить её на месте сразу после успешной прошивки, без переподключения и перехода на вкладки Backups или Presets. Опция резервного копирования при прошивке переехала в расширенные настройки flasher
 
-### 1.11 Responsive and Mobile Improvements
+### 1.11 Улучшения адаптивности и мобильной версии {#111-responsive-and-mobile-improvements}
 
-* Responsive header bar that adapts to different screen sizes
-* Improved landscape mobile layouts
-* Responsive GPS tab with flexible grid layout
-* Overall better usability on tablets and phones
+* Адаптивная панель заголовка, подстраивающаяся под разные размеры экрана
+* Улучшенные мобильные макеты в альбомной ориентации
+* Адаптивная вкладка GPS с гибкой сеткой
+* В целом лучшее удобство на планшетах и телефонах
 
-### 1.12 Android and Desktop
+### 1.12 Android и настольные платформы {#112-android-and-desktop}
 
-* **DFU over USB on Android** -- native firmware flashing directly from the Android build, no extra tooling required
-* **Android file access** -- full file-picker support for opening and saving configuration backups and logs on-device
-* **Tauri desktop scaffold** -- initial groundwork for a lightweight Tauri-based desktop build alongside the PWA
-* **iOS app (TestFlight)** -- a native **Tauri-based iOS app** is now built and signed in CI and distributed via **TestFlight**. Because iOS has no USB serial, the iOS app connects over **TCP to the [Betaflight Bridge](#3-betaflight-bridge-experimental)** -- making it the first practical way to use the Betaflight app on an iPhone or iPad
-* **Tauri Android build** -- in addition to the existing Capacitor Android build, a Tauri-based Android target with a Google Play CI pipeline has been added
-* **Embedded WebSocket deployments** -- the compatibility gate and service worker are skipped when the app is served from an embedded WebSocket (e.g. running directly off a flight controller or companion device), avoiding reload loops in that mode
+* **DFU по USB на Android** — нативная прошивка прямо из сборки для Android, без дополнительных инструментов
+* **Доступ к файлам на Android** — полная поддержка выбора файлов для открытия и сохранения резервных копий конфигурации и логов на устройстве
+* **Каркас настольной версии на Tauri** — начальная основа для лёгкой настольной сборки на Tauri наряду с PWA
+* **Приложение iOS (TestFlight)** — нативное **приложение iOS на Tauri** теперь собирается и подписывается в CI и распространяется через **TestFlight**. Поскольку в iOS нет USB-последовательного порта, приложение подключается по **TCP к [Betaflight Bridge](#3-betaflight-bridge-experimental)** — это первый практичный способ использовать приложение Betaflight на iPhone или iPad
+* **Сборка Android на Tauri** — в дополнение к существующей сборке Android на Capacitor добавлена цель Android на Tauri с конвейером CI для Google Play
+* **Развёртывания со встроенным WebSocket** — проверка совместимости и service worker пропускаются, когда приложение обслуживается из встроенного WebSocket (например, работает напрямую с полётного контроллера или компаньон-устройства), что избегает циклов перезагрузки в этом режиме
 
-### 1.13 Restore Backups Directly to Your Aircraft
+### 1.13 Восстановление резервных копий прямо на аппарат {#113-restore-backups-directly-to-your-aircraft}
 
-The **Backups** tab now has a **Restore** button that writes a backup straight back to a connected flight controller. Under the hood, the app no longer needs to open an interactive CLI session to apply a backup -- it sends each setting one at a time and shows live progress in the dialog. The classic CLI tab is unchanged and remains available as a manual fallback.
+На вкладке **Backups** теперь есть кнопка **Restore**, которая записывает резервную копию напрямую в подключённый полётный контроллер. Внутри приложению больше не нужно открывать интерактивный сеанс CLI для применения копии — оно отправляет каждую настройку по одной и показывает ход выполнения в диалоге. Классическая вкладка CLI не изменилась и остаётся ручным запасным вариантом.
 
-### 1.14 Desktop App and Nightly Downloads
+### 1.14 Настольное приложение и ночные сборки {#114-desktop-app-and-nightly-downloads}
 
-Desktop installers for the new Tauri-based Betaflight app -- Windows, macOS, and Linux -- are now published at **[downloads.betaflight.com](https://downloads.betaflight.com)**, alongside the Android APK. The same site also hosts **nightly builds** of the desktop app and the Android APK, making it easy to try the very latest changes between releases without waiting for a tagged release.
+Установщики настольной версии нового приложения Betaflight на Tauri — для Windows, macOS и Linux — теперь публикуются на **[downloads.betaflight.com](https://downloads.betaflight.com)** вместе с APK для Android. На том же сайте размещены **ночные сборки** настольного приложения и APK для Android, так что можно легко попробовать самые последние изменения между выпусками, не дожидаясь отмеченного тегом релиза.
 
-The desktop bundles are now named `betaflight-app` for consistency across platforms.
+Настольные пакеты теперь называются `betaflight-app` для единообразия на всех платформах.
 
-### 1.15 Expert Mode for Advanced Connections
+### 1.15 Expert Mode для продвинутых подключений {#115-expert-mode-for-advanced-connections}
 
-The **Virtual Connect** and **Manual Connect** options are now hidden unless **Expert Mode** is enabled in the Options tab, reducing clutter for everyday users while still keeping these tools available to power users and developers.
+Опции **Virtual Connect** и **Manual Connect** теперь скрыты, если на вкладке Options не включён **Expert Mode**, что уменьшает загромождение для обычных пользователей, сохраняя эти инструменты для опытных пользователей и разработчиков.
 
-### 1.16 Tuning UI Refinements
+### 1.16 Улучшения интерфейса настройки {#116-tuning-ui-refinements}
 
-* The **Yaw Low-Pass Filter** switch on the PID Filters page has been restored, alongside on/off switches built directly into each filter slider (Low / Default / High labels)
-* The **PID tab** has been rearranged and the active profile names now sit in the tab header, making it clearer which profile you are editing
-* The `dyn_notch_q` slider tooltip now states clearly that the value shown is divided by 100
-* **RPM filter settings** are now exposed in the PID Filters page, so the harmonic count, Q factor, and minimum frequency can be tweaked directly from the app instead of via CLI
+* Переключатель **Yaw Low-Pass Filter** на странице PID Filters восстановлен, а рядом появились переключатели вкл/выкл, встроенные прямо в каждый ползунок фильтра (метки Low / Default / High)
+* Вкладка **PID** перестроена: имена активных профилей теперь находятся в заголовке вкладки, что яснее показывает, какой профиль вы редактируете
+* Подсказка ползунка `dyn_notch_q` теперь ясно сообщает, что отображаемое значение делится на 100
+* **Настройки RPM-фильтра** теперь доступны на странице PID Filters, так что число гармоник, Q-фактор и минимальную частоту можно настраивать прямо из приложения, а не через CLI
 
-### 1.17 Blackbox Log Viewer
+### 1.17 Просмотрщик логов Blackbox {#117-blackbox-log-viewer}
 
-A full **Blackbox log viewer and analyser** is now built into the app as its own **Blackbox Viewer** tab -- the standalone Blackbox Explorer brought directly into the Betaflight app. Open a recorded blackbox log and inspect it with configurable graphs, a spectrum analyser, a 2D/3D craft attitude view, a GPS map, time-line playback, and CSV export, all without leaving the app. Multi-log files let you pick which log's header to view, and graph panels can be reordered by drag-and-drop.
+Полноценный **просмотрщик и анализатор логов Blackbox** теперь встроен в приложение в виде отдельной вкладки **Blackbox Viewer** — отдельный Blackbox Explorer, перенесённый прямо в приложение Betaflight. Откройте записанный лог blackbox и изучайте его с настраиваемыми графиками, анализатором спектра, 2D/3D-видом ориентации аппарата, картой GPS, воспроизведением по таймлайну и экспортом в CSV, не покидая приложение. Файлы с несколькими логами позволяют выбрать, заголовок какого лога смотреть, а панели графиков можно переставлять перетаскиванием.
 
-This is distinct from the existing tabs that share the "blackbox" name: the **Blackbox** tab configures on-board logging and downloads logs from the flight controller, **Tethered Logging** captures a live log over the connection, and the new **Blackbox Viewer** is for analysing recorded logs offline.
+Это отличается от существующих вкладок с названием «blackbox»: вкладка **Blackbox** настраивает встроенное логирование и скачивает логи с полётного контроллера, **Tethered Logging** записывает живой лог через соединение, а новый **Blackbox Viewer** предназначен для анализа записанных логов офлайн.
 
-### 1.18 Board Alignment Wizard
+### 1.18 Мастер выравнивания платы {#118-board-alignment-wizard}
 
-A new **Board Alignment Wizard** has been added to the Sensors tab to help correctly align the flight controller's orientation.
-It provides clear, step-by-step guidance for interactively setting the correct board orientation by calculating it on the fly from the accelerometer and gyroscope readings.
+В вкладку Sensors добавлен новый **мастер выравнивания платы**, помогающий правильно сориентировать полётный контроллер.
+Он даёт понятные пошаговые указания для интерактивной установки правильной ориентации платы, вычисляя её на лету по показаниям акселерометра и гироскопа.
 
-### 1.19 Other App Changes
+### 1.19 Прочие изменения приложения {#119-other-app-changes}
 
-* **Transponder tab removed** -- the feature has been retired in the configurator; transponder provider and data are now managed via CLI on the firmware side
-* **Firefox 151+ supported** -- now that Firefox 151 ships WebSerial, the Chromium-only browser check has been removed and the app runs natively on Firefox
-* **CH340 USB-to-Serial adapters** are now recognised by the connection list, including CH340 variants, CH341, and CH340S; the Android USB filter includes the WCH vendor entries so adapters work on mobile as well
-* **Sensor hardware display** separated from GPS protocols in the Sensors tab
-* **Magnetometer calibration overhaul** in the Sensors tab. Beyond the basic guided calibration, two new modes are available: a **Guided (Client)** mode that fits the calibration sphere on the client side, and a one-pass **Full Cal (auto-align)** tumble that solves hard-iron and soft-iron correction *and* the sensor-to-flight-controller mounting alignment from a single tumble. Coverage is tracked across 20 icosahedral zones with an 8-step guided choreography, the craft icon and field-vector arrow are drawn from a **quaternion attitude** feed (`MSP_ATTITUDE_QUATERNION`) so the sphere view never gimbal-locks, and the compass cardinal markers have been enlarged for clarity
-* **Sidebar and UserSession redesign** -- the log moves into its own modal, user-session UI is rebuilt on Nuxt UI, and the sidebar restores click-outside dismissal and improves mobile/accessibility behaviour
-* **Absolute Control hidden** in the PID tab when connected to firmware on MSP API >= 1.48 (which no longer supports the feature)
-* **Simplified Master Slider** and **adjCenter/adjScale** added to the Adjustments tab, now with an explicit **Step / Absolute mode selector** per adjustment -- the Center and Scale inputs are shown only when the selected mode uses them, instead of being inferred from non-zero values
-* **Power tab battery state** now shows live **power draw** (watts) and **voltage drop** alongside the existing battery readings
-* **Receiver failsafe warning** -- when the flight controller is in failsafe, the Receiver tab shows a banner and tints the channel bars, so failsafe output values are not mistaken for a broken receiver
-* **Virtual Mode quality-of-life** -- sensible default PID/Rate/Filter values, CRSF and SBUS added as virtual-mode receiver options, simplified-tuning support ported from firmware, and Virtual Mode now shown as a device in the status bar
-* **X32M7 boards recognised** -- USB serial and DFU filters added for the new X-CORE Labs X32M7 platform, on both desktop and Android
-* **Georgian** added to the UI language list
-* **Relative drag-and-drop on OSD elements** -- elements now move by the actual cursor delta instead of snapping to the drop cell, making fine adjustments much more predictable, including for large elements
-* **OSD time variant** element support
-* **POSHOLD_FAILED OSD warning** element for indicating position-hold failures
-* **Autopilot safety surfaced** -- the app recognises the firmware's new `AUTOPILOT` arming-disable flag and the mission-abort OSD warning element
-* **Only one UART can be assigned as the Serial RX input** in the Ports tab, preventing an invalid multi-port configuration that previously had to be untangled by hand
-* **Icon set migrated** from Font Awesome to **Lucide** (via `UIcon`), removing the Font Awesome dependency entirely
-* **sslip.io** support for local network development with Android devices
-* Adaptive launcher icons for Android (light/dark mode support)
-* Updated to Capacitor 8.0.2 for improved Android compatibility
-* Status bar restored on mobile
+* **Вкладка Transponder удалена** — функция убрана из configurator; теперь провайдер и данные транспондера управляются через CLI на стороне прошивки
+* **Поддержка Firefox 151+** — поскольку Firefox 151 поставляет WebSerial, проверка только для Chromium удалена, и приложение работает в Firefox нативно
+* **USB-последовательные адаптеры CH340** теперь распознаются в списке подключений, включая варианты CH340, CH341 и CH340S; в USB-фильтр Android добавлены записи производителя WCH, так что адаптеры работают и на мобильных устройствах
+* **Отображение оборудования датчиков** отделено от протоколов GPS на вкладке Sensors
+* **Переработка калибровки магнитометра** на вкладке Sensors. Помимо базовой ведомой калибровки доступны два новых режима: **Guided (Client)**, подгоняющий сферу калибровки на стороне клиента, и однопроходное кувыркание **Full Cal (auto-align)**, которое решает коррекцию жёсткого и мягкого железа *и* выравнивание установки датчика относительно полётного контроллера за одно кувыркание. Покрытие отслеживается по 20 зонам икосаэдра с 8-шаговой ведомой хореографией, значок аппарата и стрелка вектора поля рисуются по потоку **ориентации в кватернионах** (`MSP_ATTITUDE_QUATERNION`), поэтому вид сферы никогда не испытывает gimbal lock, а кардинальные метки компаса увеличены для ясности
+* **Переработка Sidebar и UserSession** — журнал переехал в отдельный модальный диалог, интерфейс пользовательских сессий перестроен на Nuxt UI, а боковая панель снова закрывается щелчком снаружи и лучше ведёт себя на мобильных устройствах и в плане доступности
+* **Absolute Control скрыт** на вкладке PID при подключении к прошивке с MSP API >= 1.48 (которая больше не поддерживает эту функцию)
+* **Simplified Master Slider** и **adjCenter/adjScale** добавлены на вкладку Adjustments, теперь с явным **переключателем режима Step / Absolute** для каждой настройки — поля Center и Scale показываются только когда выбранный режим их использует, вместо вывода по ненулевым значениям
+* **Состояние батареи на вкладке Power** теперь показывает в реальном времени **потребляемую мощность** (ватты) и **просадку напряжения** вместе с существующими показаниями батареи
+* **Предупреждение о failsafe приёмника** — когда полётный контроллер в failsafe, вкладка Receiver показывает баннер и подсвечивает полосы каналов, чтобы значения выхода в failsafe не приняли за сломанный приёмник
+* **Удобства Virtual Mode** — разумные значения PID/Rate/Filter по умолчанию, CRSF и SBUS добавлены как варианты приёмника виртуального режима, поддержка simplified tuning перенесена из прошивки, а Virtual Mode теперь отображается как устройство в строке состояния
+* **Платы X32M7 распознаются** — для новой платформы X-CORE Labs X32M7 добавлены фильтры USB serial и DFU как на компьютере, так и на Android
+* **Грузинский** добавлен в список языков интерфейса
+* **Относительное перетаскивание элементов OSD** — элементы теперь двигаются на фактическую дельту курсора, а не привязываются к ячейке сброса, что делает точную подстройку гораздо предсказуемее, в том числе для крупных элементов
+* Поддержка элемента **OSD time variant**
+* Элемент предупреждения OSD **POSHOLD_FAILED** для индикации сбоев удержания позиции
+* **Безопасность автопилота на виду** — приложение распознаёт новый флаг запрета армирования `AUTOPILOT` прошивки и элемент предупреждения OSD о прерывании миссии
+* **Только один UART можно назначить входом Serial RX** на вкладке Ports, что предотвращает некорректную конфигурацию с несколькими портами, которую раньше приходилось распутывать вручную
+* **Набор значков переведён** с Font Awesome на **Lucide** (через `UIcon`), полностью убрав зависимость от Font Awesome
+* Поддержка **sslip.io** для разработки в локальной сети с устройствами Android
+* Адаптивные значки запуска для Android (поддержка светлой и тёмной темы)
+* Обновление до Capacitor 8.0.2 для лучшей совместимости с Android
+* Строка состояния восстановлена на мобильных устройствах
 
-### 1.20 App Bug Fixes
+### 1.20 Исправления ошибок приложения {#120-app-bug-fixes}
 
-* Fixed DFU flashing stalling after Vue migration
-* Fixed motor testing not working
-* Fixed CLI console issues
-* Fixed dynamic notch filter setting when switching bidirectional DShot
-* Fixed preset warning dialog being hidden
-* Fixed beeper config initial load and bulk toggle refresh
-* Fixed GNSS feature enabling in Ports tab
-* Fixed servo index display order
-* Fixed reconnection progress and DFU waiting issues
-* Fixed race conditions in reboot timestamp tracking and compass availability
-* Fixed GPS and blackbox tabs not loading due to undefined references
-* Fixed throttle curve preview not updating
-* Fixed OSD tab losing its dirty state after edits
-* Fixed number inputs and numeric formatting across the new Nuxt UI tabs
-* Fixed CLI tab copy-and-paste behaviour
-* Fixed semver comparison for `itermThrottleThreshold` and `antiGravity`
-* Fixed a forced-reflow performance issue in the UI
-* Fixed Adjustments tab tooltip being clipped under the sticky page header
-* Fixed firmware-upgrade-required prompt not using the modern dialog store, so the warning now renders consistently with the rest of the app
-* Fixed OSD alarm ranges and dirty-state tracking so changes are accurately reflected in the Save state
-* Fixed Motors tab ESC sensor handling, dirty-state propagation, and numeric formatting
-* Fixed Receiver tab dirty-state and stale reboot-state handling on refresh
-* Fixed DFU flashing crash when flashing without a full chip erase
-* Fixed Options-dialog `USelect` dropdowns being unclickable, and resynced theme/expert/colour state when the dialog opens so it no longer shows stale values
-* Fixed the Presets tab sticky filter bar overlaying the Options dialog
-* Fixed the Failsafe tab not loading mode data on first visit, and replaced raw-HTML badges with `UBadge`
-* Fixed the WebSerial port not being closed on page unload, which had been causing replug-required errors on reload
-* Fixed CLI paste slowdown, forced reflow on large pastes, and unreliable autoscroll
-* Fixed the D-Term Lowpass 1 dynamic max-cutoff slider constraints, which disagreed with the firmware range and caused default values to snap upward
-* Fixed the rates preview not rendering correctly
-* Fixed reconnection after save, reboot, and preset apply -- including keeping BLE connections alive through a flight controller reboot -- and stabilised device identities so the right port is re-opened
-* Fixed waypoint type and pattern dropdowns being unselectable in the flight plan editor
-* Fixed Backups tab access while connected, and spurious CLI errors during a backup restore
-* Fixed an East/West inversion in the magnetometer calibration attitude fallback
-* Fixed OSD virtual-anchor elements jumping when dragged to the grid edges
-* Fixed the PID tab not reflecting profile changes made from the transmitter
-* Fixed Autotune so it can never recommend *less* D-term filtering than currently configured (flyaway safety), alongside more robust chirp-log parsing
-* Fixed MSP requests hanging on timeout, disconnect, or CRC failure -- they now settle cleanly so tabs cannot get stuck waiting
-* Security fix for [CVE-2026-39315](https://github.com/advisories/GHSA-95h2-gj7x-gx9w)
+* Исправлено зависание прошивки DFU после перехода на Vue
+* Исправлена неработающая проверка моторов
+* Исправлены проблемы консоли CLI
+* Исправлена настройка динамического notch-фильтра при переключении двунаправленного DShot
+* Исправлено скрытие диалога предупреждения о пресете
+* Исправлены начальная загрузка конфигурации пищалки и обновление при массовом переключении
+* Исправлено включение функции GNSS на вкладке Ports
+* Исправлен порядок отображения индексов сервоприводов
+* Исправлены проблемы с прогрессом переподключения и ожиданием DFU
+* Исправлены гонки в отслеживании метки времени перезагрузки и доступности компаса
+* Исправлена незагрузка вкладок GPS и blackbox из-за неопределённых ссылок
+* Исправлено необновляющееся превью кривой газа
+* Исправлена потеря состояния изменений на вкладке OSD после правок
+* Исправлены числовые поля и числовое форматирование на новых вкладках Nuxt UI
+* Исправлено поведение копирования и вставки на вкладке CLI
+* Исправлено сравнение semver для `itermThrottleThreshold` и `antiGravity`
+* Исправлена проблема производительности из-за принудительного reflow в интерфейсе
+* Исправлена обрезка подсказки вкладки Adjustments под закреплённым заголовком страницы
+* Исправлено: запрос необходимости обновления прошивки не использовал современное хранилище диалогов; теперь предупреждение отображается единообразно с остальным приложением
+* Исправлены диапазоны тревог OSD и отслеживание изменений, чтобы правки точно отражались в состоянии Save
+* Исправлены обработка датчиков ESC, передача состояния изменений и числовое форматирование на вкладке Motors
+* Исправлены состояние изменений и обработка устаревшего состояния перезагрузки при обновлении на вкладке Receiver
+* Исправлен сбой прошивки DFU при прошивке без полного стирания чипа
+* Исправлена некликабельность выпадающих списков `USelect` в диалоге Options; состояние темы/expert/цвета синхронизируется при открытии диалога, поэтому он больше не показывает устаревшие значения
+* Исправлено перекрытие диалога Options закреплённой панелью фильтров вкладки Presets
+* Исправлена незагрузка данных режимов на вкладке Failsafe при первом посещении; значки из сырого HTML заменены на `UBadge`
+* Исправлено незакрытие порта WebSerial при выгрузке страницы, из-за которого при перезагрузке требовалось переподключение
+* Исправлены замедление вставки в CLI, принудительный reflow при больших вставках и ненадёжная автопрокрутка
+* Исправлены ограничения ползунка динамической максимальной частоты среза D-Term Lowpass 1, которые не совпадали с диапазоном прошивки и заставляли значения по умолчанию подскакивать вверх
+* Исправлено некорректное отображение превью rates
+* Исправлено переподключение после сохранения, перезагрузки и применения пресета — включая сохранение BLE-соединений при перезагрузке полётного контроллера — и стабилизированы идентификаторы устройств, чтобы открывался правильный порт
+* Исправлена невозможность выбрать выпадающие списки типа и шаблона путевой точки в редакторе плана полёта
+* Исправлены доступ к вкладке Backups при подключении и ложные ошибки CLI во время восстановления резервной копии
+* Исправлена инверсия восток/запад в резервном определении ориентации при калибровке магнитометра
+* Исправлены скачки элементов с виртуальными якорями OSD при перетаскивании к краям сетки
+* Исправлено неотражение на вкладке PID изменений профиля, сделанных с передатчика
+* Исправлено: Autotune теперь никогда не может рекомендовать *меньше* фильтрации D-составляющей, чем настроено сейчас (безопасность от улёта), плюс более надёжный разбор логов чирп-развёртки
+* Исправлено зависание запросов MSP при тайм-ауте, отключении или ошибке CRC — теперь они корректно завершаются, и вкладки не застревают в ожидании
+* Исправление безопасности для [CVE-2026-39315](https://github.com/advisories/GHSA-95h2-gj7x-gx9w)
 
-## 2. The Firmware
+## 2. Прошивка {#2-the-firmware}
 
-### 2.1 Key New Features
+### 2.1 Ключевые новые функции {#21-key-new-features}
 
-#### Autopilot and Waypoint Missions (First Steps -- Simulation Only)
+#### Автопилот и миссии по путевым точкам (первые шаги — только симуляция) {#autopilot-and-waypoint-missions-first-steps----simulation-only}
 
-This release lays the **foundation** for autonomous flight in Betaflight. The first version of an autopilot with **GPS waypoint navigation** for both multirotors and fixed-wing aircraft is included, supporting up to 30 waypoints with configurable speed, altitude, and hold behaviour at each.
+Этот выпуск закладывает **фундамент** автономного полёта в Betaflight. Включена первая версия автопилота с **навигацией по путевым точкам GPS** как для мультикоптеров, так и для крылатых аппаратов, с поддержкой до 30 путевых точек с настраиваемой скоростью, высотой и поведением удержания в каждой.
 
-What's in place today: the flight-mode plumbing, the in-firmware waypoint store, an `AUTOPILOT` mode bit, the navigation maths (waypoint following, spiral landing, multiple yaw modes for multirotors and wings), and the RX-loss policy. A thin **flight-plan guidance executor** sits on top of this, driving the position-navigation outer loop directly from the stored flight plan when `AUTOPILOT` is engaged -- `FLYOVER`, `FLYBY`, `HOLD` (with duration), and `LAND` waypoint behaviours are wired through, with `ORBIT` and `FIGURE8` patterns still to come. A `LAND` waypoint flies to the commanded location, descends with touchdown detection, and disarms -- so a mission can now end with an autonomous landing.
+Что уже есть: связка полётных режимов, хранилище путевых точек в прошивке, бит режима `AUTOPILOT`, навигационная математика (следование путевым точкам, спиральная посадка, несколько режимов рыскания для мультикоптеров и крыльев) и политика при потере RX. Поверх этого работает тонкий **исполнитель наведения по плану полёта**, который напрямую управляет внешним контуром навигации по позиции из сохранённого плана при включённом `AUTOPILOT` — поведение путевых точек `FLYOVER`, `FLYBY`, `HOLD` (с длительностью) и `LAND` уже подключено, а шаблоны `ORBIT` и `FIGURE8` ещё впереди. Путевая точка `LAND` летит к заданному месту, снижается с обнаружением касания и разarmируется — так миссия теперь может завершаться автономной посадкой.
 
-Mission **yaw control** is also in place: the autopilot steers the nose to the ground course (`ap_yaw_mode` = `VELOCITY`, the default), the bearing to the active waypoint (`BEARING`), or course-with-bearing-fallback (`HYBRID`), clamped to `ap_max_yaw_rate`; deflecting the yaw stick hands yaw back to the pilot.
+**Управление рысканием** в миссии тоже реализовано: автопилот направляет нос по путевому углу относительно земли (`ap_yaw_mode` = `VELOCITY`, по умолчанию), по пеленгу на активную путевую точку (`BEARING`) или по курсу с запасным пеленгом (`HYBRID`), с ограничением `ap_max_yaw_rate`; отклонение стика рыскания возвращает рыскание пилоту.
 
-A round of **safety groundwork** backs the executor: arming is blocked while the `AUTOPILOT` switch is on, missions abort into position hold (with an OSD warning) on estimator loss, stalled progress, or flyaway, and a configurable **geofence** (`ap_max_distance_from_home` / `ap_geofence_action`) can force a landing or a return-to-home when the mission strays too far.
+Ряд **наработок по безопасности** поддерживает исполнитель: армирование блокируется, пока включён переключатель `AUTOPILOT`; миссии прерываются переходом в удержание позиции (с предупреждением OSD) при потере оценки, остановке прогресса или улёте; настраиваемый **геозабор** (`ap_max_distance_from_home` / `ap_geofence_action`) может принудительно посадить аппарат или вернуть его домой, если миссия уходит слишком далеко.
 
-The underlying **3D position estimator** that drives it all -- fusing GPS, accelerometer, optical flow, and rangefinder data into a single smooth position fix -- is also new in this release, and is what makes both the autopilot and the GPS-free Position Hold feature possible.
+Лежащая в основе **3D-оценка позиции**, которая всем этим управляет — объединяя данные GPS, акселерометра, оптического потока и дальномера в одно плавное определение позиции, — тоже нова в этом выпуске и делает возможными как автопилот, так и функцию удержания позиции без GPS.
 
-The intention is to keep building on this foundation across the next few releases until the feature is **fully ready for real-world use**.
+Мы намерены продолжать развивать этот фундамент в следующих нескольких выпусках, пока функция не станет **полностью готовой к реальному использованию**.
 
 :::danger
-Autopilot is **experimental and only tested in simulation (SITL)**. It is **not flight-ready** and must not be armed on a real aircraft. This first version is included so developers and early testers can start exercising the workflow end-to-end while the feature matures.
+Автопилот **экспериментален и проверен только в симуляции (SITL)**. Он **не готов к полётам**, и его нельзя армировать на реальном аппарате. Эта первая версия включена, чтобы разработчики и ранние тестировщики могли начать проходить рабочий процесс от начала до конца, пока функция развивается.
 :::
 
-**Trying it (in simulation):**
-* Assign the `AUTOPILOT` flight mode to a switch in the Modes tab
-* Use the `waypoint` CLI command to add, edit, or dump waypoints
-* Configure behaviour with `set ap_hover_throttle`, `set ap_landing_altitude_m`, velocity PID terms, and geofence limits
-* Tune approach/stop behaviour with the new `ap_stop_threshold` setting -- the autopilot now brakes more cleanly into the next waypoint, and the legacy `ap_position_a` term has been removed in favour of the new braking math
-* Set an RX-loss policy with `ap_rx_loss_policy` (hand over to failsafe, continue the mission, or land)
+**Как попробовать (в симуляции):**
+* Назначьте полётный режим `AUTOPILOT` на переключатель на вкладке Modes
+* Используйте команду CLI `waypoint` для добавления, редактирования или вывода путевых точек
+* Настройте поведение с помощью `set ap_hover_throttle`, `set ap_landing_altitude_m`, членов PID скорости и лимитов геозабора
+* Настройте поведение подхода и остановки новой настройкой `ap_stop_threshold` — автопилот теперь чище тормозит на подходе к следующей путевой точке, а устаревший член `ap_position_a` удалён в пользу новой математики торможения
+* Задайте политику при потере RX с помощью `ap_rx_loss_policy` (передать failsafe, продолжить миссию или сесть)
 
-The **Upixel UP-T1-001-Plus** rangefinder is now handled directly by the optical-flow code path, removing the need for a separate driver.
+Дальномер **Upixel UP-T1-001-Plus** теперь обрабатывается напрямую кодом оптического потока, поэтому отдельный драйвер больше не нужен.
 
-#### GPS Rescue Rebuilt on the Position Estimator
+#### GPS Rescue перестроен на основе оценки позиции {#gps-rescue-rebuilt-on-the-position-estimator}
 
-**GPS Rescue has been rebuilt** on top of the new 3D position estimator and the position-hold control code, replacing the legacy velocity-to-home and direct pitch/roll angle manipulation. The result is a much more precise rescue: the craft comes home straight, corrects for wind on both pitch and roll, and descends smoothly onto the landing point.
+**GPS Rescue перестроен** на основе новой 3D-оценки позиции и кода управления удержанием позиции, заменив прежнее управление скоростью возврата домой и прямое управление углами тангажа и крена. Результат — гораздо более точный rescue: аппарат возвращается домой по прямой, компенсирует ветер и по тангажу, и по крену и плавно снижается к точке посадки.
 
-What this means in practice:
+Что это значит на практике:
 
-* **Shared tuning with position hold** -- the rescue now flies on the same `ap_position_` PID terms as position hold, so it can be tuned while hovering in position hold. The legacy rescue-specific settings (`gps_rescue_velocity_p/i/d`, `gps_rescue_max_angle`, `gps_rescue_roll_mix`, `gps_rescue_pitch_cutoff`, `gps_rescue_imu_yaw_gain`, and `gps_rescue_use_mag`) have been **removed**
-* **Smoother repositioning in position hold** -- stick inputs while in position hold now request a target velocity instead of dropping the craft out into angle mode, so you can nudge the craft around precisely without losing the hold
-* **Lower minimum distances** -- `gps_rescue_min_start_dist` and `gps_rescue_descent_dist` can now be set as low as 5 m
-* **Revised sanity checks** -- if a rescue goes wrong, the firmware now attempts a controlled descent, and new **RESCUE FAIL** and **HEADING N/A** OSD warnings report why
+* **Общая настройка с удержанием позиции** — rescue теперь летает на тех же членах PID `ap_position_`, что и удержание позиции, поэтому его можно настраивать, вися в удержании позиции. Устаревшие настройки rescue (`gps_rescue_velocity_p/i/d`, `gps_rescue_max_angle`, `gps_rescue_roll_mix`, `gps_rescue_pitch_cutoff`, `gps_rescue_imu_yaw_gain` и `gps_rescue_use_mag`) **удалены**
+* **Более плавное перемещение в удержании позиции** — отклонения стиков в удержании позиции теперь задают целевую скорость вместо выхода аппарата в режим angle, так что можно точно подталкивать аппарат, не теряя удержание
+* **Меньшие минимальные дистанции** — `gps_rescue_min_start_dist` и `gps_rescue_descent_dist` теперь можно задать всего от 5 м
+* **Пересмотренные проверки корректности** — если rescue идёт не так, прошивка теперь пытается выполнить контролируемое снижение, а новые предупреждения OSD **RESCUE FAIL** и **HEADING N/A** сообщают причину
 
 :::warning
-**Compass users must opt in with `set trust_mag = ON`.** A new `trust_mag` setting (default `OFF`) controls whether the magnetometer is accepted as a heading source for position hold and GPS Rescue. Only enable it once you have verified that your compass is correctly oriented and calibrated. Without a trusted compass, the craft needs a period of clean nose-forward flight so the IMU heading can be calibrated from the GPS course over ground before a rescue or position hold can work -- a compass is strongly recommended on any craft where a reliable rescue matters.
+**Пользователи компаса должны включить его явно: `set trust_mag = ON`.** Новая настройка `trust_mag` (по умолчанию `OFF`) определяет, принимается ли магнитометр как источник курса для удержания позиции и GPS Rescue. Включайте её только после того, как убедились, что компас правильно ориентирован и откалиброван. Без доверенного компаса аппарату нужен период чистого полёта носом вперёд, чтобы курс IMU можно было откалибровать по путевому углу GPS относительно земли до того, как заработают rescue или удержание позиции, — компас настоятельно рекомендуется на любом аппарате, где важна надёжность rescue.
 :::
 
-#### Switchable Battery Profiles
+#### Переключаемые профили батарей {#switchable-battery-profiles}
 
-Store **multiple battery profiles** with independent voltage thresholds, cell counts, and capacity settings. Switch profiles from the CLI or over MSP when swapping between different battery types.
+Храните **несколько профилей батарей** с независимыми порогами напряжения, числом ячеек и настройками ёмкости. Переключайте профили из CLI или через MSP при смене типов батарей.
 
-**Setup:**
-* Use `battery_profile <index>` in the CLI to switch profiles
-* Each profile has its own `vbatmaxcellvoltage`, `vbatmincellvoltage`, `batteryCapacity`, `forceBatteryCellCount`, and warning thresholds
-* Profiles can be named (up to 8 characters) for easy identification
-* Optional auto-switching based on detected cell count
+**Настройка:**
+* Используйте `battery_profile <index>` в CLI для переключения профилей
+* У каждого профиля свои `vbatmaxcellvoltage`, `vbatmincellvoltage`, `batteryCapacity`, `forceBatteryCellCount` и пороги предупреждений
+* Профилям можно давать имена (до 8 символов) для удобной идентификации
+* Необязательное автопереключение по определённому числу ячеек
 
-#### Optical Flow Position and Altitude Hold
+#### Удержание позиции и высоты по оптическому потоку {#optical-flow-position-and-altitude-hold}
 
-Support for the **Upixel UP-T1-001-Plus** combined optical flow and laser rangefinder sensor enables position and altitude hold without GPS, ideal for indoor flying.
+Поддержка комбинированного датчика оптического потока и лазерного дальномера **Upixel UP-T1-001-Plus** позволяет удерживать позицию и высоту без GPS — идеально для полётов в помещении.
 
-**Setup:**
-* Connect the Upixel sensor to a spare UART at 115200 baud
-* Set `set poshold_position_source = AUTO` to auto-select between GPS and optical flow, or force one with `GPS_ONLY` or `OPTICALFLOW_ONLY`
-* Tune thresholds with `poshold_opticalflow_quality_min` and `poshold_opticalflow_max_range`
-* Range: 2.5 cm to 12 m
+**Настройка:**
+* Подключите датчик Upixel к свободному UART на 115200 бод
+* Задайте `set poshold_position_source = AUTO` для автовыбора между GPS и оптическим потоком или принудительно выберите один из них через `GPS_ONLY` или `OPTICALFLOW_ONLY`
+* Настройте пороги с помощью `poshold_opticalflow_quality_min` и `poshold_opticalflow_max_range`
+* Диапазон: от 2,5 см до 12 м
 
-#### CAN Bus Support and First DroneCAN GPS
+#### Поддержка шины CAN и первый GPS по DroneCAN {#can-bus-support-and-first-dronecan-gps}
 
-Betaflight now supports the **CAN bus** -- a long-distance, noise-resistant communication standard widely used for connecting peripherals such as GPS modules, electronic speed controllers, gimbals, and airspeed sensors. Hardware support is enabled on **STM32G4**, **STM32H7**, and the new **STM32C5** family.
+Betaflight теперь поддерживает **шину CAN** — стандарт связи на большие расстояния, устойчивый к помехам и широко используемый для подключения периферии: GPS-модулей, электронных регуляторов хода, подвесов и датчиков воздушной скорости. Аппаратная поддержка включена на **STM32G4**, **STM32H7** и новом семействе **STM32C5**.
 
-Built on top of the CAN driver, this release also ships the first piece of **DroneCAN** -- the open-standard protocol used by many modern UAV peripherals:
+Поверх драйвера CAN в этом выпуске также поставляется первая часть **DroneCAN** — протокола открытого стандарта, используемого многими современными периферийными устройствами БПЛА:
 
-* A core **DroneCAN protocol stack** with node-status announcements and node-info responses, so a DroneCAN GPS or other device can see the flight controller on the bus and identify it
-* A **DroneCAN GPS provider** that consumes the standard `Fix2` GPS message and feeds it into Betaflight's normal GPS pipeline -- meaning GPS Rescue, position hold, OSD coordinates, and blackbox logs all work with a DroneCAN GPS just like they do with a serial GPS
+* Базовый **стек протокола DroneCAN** с объявлениями состояния узла и ответами с информацией об узле, чтобы GPS или другое устройство DroneCAN видело полётный контроллер на шине и могло его идентифицировать
+* **Провайдер GPS DroneCAN**, который принимает стандартное сообщение GPS `Fix2` и подаёт его в обычный конвейер GPS Betaflight — то есть GPS Rescue, удержание позиции, координаты OSD и логи blackbox работают с GPS по DroneCAN так же, как с последовательным GPS
 
-Configure the CAN pins with `resource CAN_TX <n> <pin>` and `resource CAN_RX <n> <pin>`, and set the bus speed with `set can_bitrate` (default 1 Mbit/s).
+Настройте пины CAN командами `resource CAN_TX <n> <pin>` и `resource CAN_RX <n> <pin>`, а скорость шины задайте через `set can_bitrate` (по умолчанию 1 Мбит/с).
 
 :::note
-DroneCAN support is initial. Many peripheral types are not yet supported, and only a subset of common GPS modules has been tested. STM32H5 and STM32N6 CAN support is planned for a future release.
+Поддержка DroneCAN начальная. Многие типы периферии пока не поддерживаются, и проверена лишь часть распространённых GPS-модулей. Поддержка CAN на STM32H5 и STM32N6 запланирована на будущий выпуск.
 :::
 
-#### Pixel OSD for Raspberry Pi Pico 2 (RP2350)
+#### Пиксельный OSD для Raspberry Pi Pico 2 (RP2350) {#pixel-osd-for-raspberry-pi-pico-2-rp2350}
 
-Betaflight 2026.6 introduces a **brand-new on-screen display system** for flight controllers built around the Raspberry Pi Pico 2 (RP2350). Where every previous Betaflight OSD has relied on a separate dedicated chip (such as the MAX7456) to overlay text and symbols on a video signal, **Pico 2 boards now do this entirely inside the main microcontroller** -- no extra OSD chip required.
+Betaflight 2026.6 представляет **совершенно новую систему экранного дисплея** для полётных контроллеров на базе Raspberry Pi Pico 2 (RP2350). Если все прежние OSD Betaflight полагались на отдельную специализированную микросхему (например, MAX7456) для наложения текста и символов на видеосигнал, то **платы Pico 2 теперь делают это целиком внутри основного микроконтроллера** — дополнительная микросхема OSD не нужна.
 
-This is what makes it different:
+Вот чем он отличается:
 
-* **Native analogue video output** -- the OSD is overlaid directly onto a standard analogue video signal, ready to be sent to any FPV video transmitter that accepts composite video. Both **PAL and NTSC** are supported.
-* **Auto-detects PAL or NTSC** -- when the flight controller boots, it samples the incoming video sync and chooses the right mode automatically. If you have a video format set in the OSD profile that does not match the camera, you'll see a warning and the OSD will follow what's actually on the wire.
-* **Pixel-defined OSD elements** -- alongside the classic character-grid elements, the **artificial horizon, horizon sidebars, and stick-overlay graphics** are now drawn pixel-by-pixel. The result is much smoother lines, finer angles, and graphics that aren't restricted to a 12 × 18 pixel character cell.
-* **Custom font upload** -- the standard Betaflight OSD font is built in by default, and you can upload your own fonts from the configurator app's OSD tab, exactly as you would on a MAX7456-based flight controller.
-* **Standard SD layout** -- the screen still uses the familiar 30-column layout (16 rows on PAL, 13 rows on NTSC), so existing OSD layouts and warnings move across without changes.
-* **Smooth, tear-free updates** -- the OSD draws into a back buffer and swaps it onto the screen between video frames, so the picture never tears or flickers, even with busy elements like the artificial horizon.
-* **Doesn't slow down the flight loop** -- rendering uses the Pico 2's specialised on-chip hardware to push pixel data out independently of the processor, leaving the gyro loop unaffected.
+* **Нативный аналоговый видеовыход** — OSD накладывается прямо на стандартный аналоговый видеосигнал, готовый к отправке на любой FPV-видеопередатчик, принимающий композитное видео. Поддерживаются и **PAL, и NTSC**.
+* **Автоопределение PAL или NTSC** — при загрузке полётный контроллер анализирует входящую видеосинхронизацию и автоматически выбирает нужный режим. Если в профиле OSD задан формат видео, не совпадающий с камерой, вы увидите предупреждение, а OSD будет следовать тому, что реально приходит по проводу.
+* **Элементы OSD, задаваемые попиксельно** — наряду с классическими элементами символьной сетки, **искусственный горизонт, боковые полосы горизонта и графика наложения стиков** теперь рисуются попиксельно. Результат — гораздо более плавные линии, более точные углы и графика, не ограниченная знаком 12 × 18 пикселей.
+* **Загрузка собственного шрифта** — стандартный шрифт OSD Betaflight встроен по умолчанию, а свои шрифты можно загружать с вкладки OSD в приложении configurator точно так же, как на полётном контроллере с MAX7456.
+* **Стандартная компоновка SD** — экран по-прежнему использует привычную компоновку из 30 столбцов (16 строк в PAL, 13 строк в NTSC), поэтому существующие компоновки OSD и предупреждения переносятся без изменений.
+* **Плавное обновление без разрывов** — OSD рисует в задний буфер и подменяет его на экране между видеокадрами, поэтому картинка никогда не рвётся и не мерцает даже при насыщенных элементах вроде искусственного горизонта.
+* **Не замедляет полётный цикл** — рендеринг использует специализированное аппаратное обеспечение Pico 2 на кристалле, чтобы выводить пиксельные данные независимо от процессора, не затрагивая цикл гироскопа.
 
-To use it, your flight controller needs three signal pins wired to the video circuit: a **white pin**, a **black pin**, and a **sync-detect input**. Hardware vendors will publish board-specific wiring as their Pico 2 designs become available.
+Чтобы использовать его, полётному контроллеру нужны три сигнальных пина, подключённых к видеосхеме: **белый пин**, **чёрный пин** и **вход обнаружения синхронизации**. Производители оборудования опубликуют схему подключения для конкретных плат по мере появления своих конструкций на Pico 2.
 
 :::note
-The Pixel OSD is only available on RP2350 (Raspberry Pi Pico 2) flight controllers. MAX7456 and other character-based OSD hardware continues to work as before on every other supported platform.
+Пиксельный OSD доступен только на полётных контроллерах RP2350 (Raspberry Pi Pico 2). MAX7456 и другое символьное оборудование OSD продолжает работать как раньше на всех остальных поддерживаемых платформах.
 :::
 
-### 2.2 New Platform Support
+### 2.2 Поддержка новых платформ {#22-new-platform-support}
 
-#### ESP32 (Experimental)
+#### ESP32 (экспериментально) {#esp32-experimental}
 
-Betaflight now runs on ESP32 microcontrollers. Both the **ESP32-S3** and the original **ESP32-WROOM** are supported as build targets.
+Betaflight теперь работает на микроконтроллерах ESP32. В качестве целей сборки поддерживаются и **ESP32-S3**, и исходный **ESP32-WROOM**.
 
-**ESP32-S3 features:**
-* DShot 150/300 motor output with command support
-* All major receiver protocols (CRSF, S.BUS, GHST, IBUS, FPORT), telemetry, and MSP over USB or serial
-* I2C with automatic error recovery, ADC, and USB with connection detection
-* SD card blackbox
+**Возможности ESP32-S3:**
+* Выход моторов DShot 150/300 с поддержкой команд
+* Все основные протоколы приёмников (CRSF, S.BUS, GHST, IBUS, FPORT), телеметрия и MSP по USB или последовательному порту
+* I2C с автоматическим восстановлением после ошибок, ADC и USB с обнаружением подключения
+* Blackbox на SD-карту
 
-**ESP32-WROOM** (the original ESP32) is also supported, with all of the above except higher-speed bulk transfers; suitable for lower-end use cases.
+**ESP32-WROOM** (исходный ESP32) также поддерживается со всем вышеперечисленным, кроме высокоскоростных массовых передач; подходит для менее требовательных задач.
 
-Build-target skeletons for the **ESP32-C5** and **ESP32-P4** have also been added (alongside an update to ESP-IDF 5.4), laying the groundwork for future support on those parts.
+Также добавлены каркасы целей сборки для **ESP32-C5** и **ESP32-P4** (вместе с обновлением до ESP-IDF 5.4), закладывая основу для будущей поддержки этих чипов.
 
 :::warning
-ESP32 support is experimental. Expect ongoing development and possible breaking changes.
+Поддержка ESP32 экспериментальна. Ожидайте продолжающейся разработки и возможных несовместимых изменений.
 :::
 
-#### STM32H5
+#### STM32H5 {#stm32h5}
 
-Full support for **STM32H562** and **STM32H563** processors, opening up another modern, mid-range option for flight controller manufacturers. ST's **NUCLEO-H563ZI** development board is brought up as a reference target, making it easy for developers to start working with the H5 family.
+Полная поддержка процессоров **STM32H562** и **STM32H563**, открывающая производителям полётных контроллеров ещё один современный вариант среднего класса. Отладочная плата ST **NUCLEO-H563ZI** заведена как эталонный таргет, что упрощает разработчикам начало работы с семейством H5.
 
-Working peripherals include: serial ports (UART), SPI, I2C, ADC, USB, SD card via SDIO, DShot motor output, regular PWM output, LED strips, transponder, camera control, on-chip config storage, and hardware memory protection.
+Работающая периферия: последовательные порты (UART), SPI, I2C, ADC, USB, SD-карта через SDIO, выход моторов DShot, обычный выход PWM, светодиодные ленты, транспондер, управление камерой, хранение конфигурации на кристалле и аппаратная защита памяти.
 
-#### STM32N6 (Developer Preview)
+#### STM32N6 (предварительная версия для разработчиков) {#stm32n6-developer-preview}
 
-Initial support for **STM32N657** with most core peripherals working: UART, SPI, I2C, ADC, USB, DShot, PWM output, and SD card via SDIO. Flash storage and execution from external memory is also supported. ST's **STM32N6570-DK** development board has been brought up as the reference target, with an **LTDC** display backend, an **SSD1306** I2C OLED backend, and a CLI `dump` command for inspecting on-board state. Betaflight also runs execute-in-place from XSPI flash on N6 boards with persistent on-chip configuration (eeprom save/load, VCP enumeration, and reboot all working end-to-end).
+Начальная поддержка **STM32N657** с работающей большей частью основной периферии: UART, SPI, I2C, ADC, USB, DShot, выход PWM и SD-карта через SDIO. Также поддерживается хранение во flash и выполнение кода из внешней памяти. Отладочная плата ST **STM32N6570-DK** заведена как эталонный таргет, с бэкендом дисплея **LTDC**, бэкендом I2C OLED **SSD1306** и командой CLI `dump` для просмотра состояния на плате. Betaflight также работает с выполнением на месте из flash XSPI на платах N6 с постоянной конфигурацией на кристалле (сохранение/загрузка eeprom, перечисление VCP и перезагрузка — всё работает от начала до конца).
 
-Follow-up N6 work in this release also corrects a large number of pin/AF table entries that had been carried over verbatim from H7 -- the timer, SPI, I2C, UART, and ADC tables are now audited against ST's N6 datasheet, RIFSC/GPDMA secure-alias paths have been fixed, and **DShot motor output** is now functional on N6.
+Дополнительная работа по N6 в этом выпуске также исправляет большое число записей таблиц пинов/AF, перенесённых дословно из H7 — таблицы таймеров, SPI, I2C, UART и ADC теперь сверены с даташитом ST для N6, исправлены пути защищённых псевдонимов RIFSC/GPDMA, а **выход моторов DShot** теперь работает на N6.
 
 :::warning
-STM32N6 is suitable for developers and early adopters only.
+STM32N6 подходит только разработчикам и ранним последователям.
 :::
 
-#### STM32C5 with NUCLEOC562RE Development Board (Developer Preview)
+#### STM32C5 с отладочной платой NUCLEOC562RE (предварительная версия для разработчиков) {#stm32c5-with-nucleoc562re-development-board-developer-preview}
 
-The new **STM32C5 family** is a low-cost Cortex-M33 line from ST that runs at 144 MHz. Betaflight 2026.6 introduces support for three members of the family:
+Новое **семейство STM32C5** — это недорогая линейка Cortex-M33 от ST с частотой 144 МГц. Betaflight 2026.6 вводит поддержку трёх представителей семейства:
 
-* **STM32C591** -- the original C5 chip (1 MB flash, 256 KB SRAM)
-* **STM32C562** -- a smaller variant (512 KB flash, 128 KB SRAM); the **NUCLEOC562RE** development board from ST is the **first viable Betaflight target** on the C5 family and a great low-cost board for developers and early adopters wanting to bring their own hardware up
-* **STM32C593** -- the variant with built-in CAN bus
+* **STM32C591** — исходный чип C5 (1 МБ flash, 256 КБ SRAM)
+* **STM32C562** — меньший вариант (512 КБ flash, 128 КБ SRAM); отладочная плата ST **NUCLEOC562RE** — **первый жизнеспособный таргет Betaflight** на семействе C5 и отличная недорогая плата для разработчиков и ранних последователей, желающих завести собственное железо
+* **STM32C593** — вариант со встроенной шиной CAN
 
-What's working on NUCLEOC562RE today: serial ports (UART), SPI, I2C, ADC, USB, DShot motor output (bit-banged), WS2811 LED strips, on-chip config storage, EXTI interrupts, and a 144 MHz system clock. SD card is not yet implemented.
+Что сегодня работает на NUCLEOC562RE: последовательные порты (UART), SPI, I2C, ADC, USB, выход моторов DShot (программный, bit-bang), светодиодные ленты WS2811, хранение конфигурации на кристалле, прерывания EXTI и системная частота 144 МГц. SD-карта пока не реализована.
 
 :::warning
-STM32C5 support is a developer preview intended for platform bring-up. The NUCLEOC562RE makes a good development board, but no production STM32C5 flight controllers are available yet. Some peripheral types are still being filled in and the targets are currently excluded from CI.
+Поддержка STM32C5 — предварительная версия для разработчиков, предназначенная для заведения платформы. NUCLEOC562RE — хорошая отладочная плата, но серийных полётных контроллеров на STM32C5 пока нет. Некоторые типы периферии ещё дополняются, а таргеты сейчас исключены из CI.
 :::
 
-#### Xcore32m7 (X-CORE Labs, Experimental)
+#### Xcore32m7 (X-CORE Labs, экспериментально) {#xcore32m7-x-core-labs-experimental}
 
-Betaflight now runs on the **X32M7**, a Cortex-M7 microcontroller from **X-CORE Labs**. The reference target is the **X32M7B** board, brought up against the vendor's X32M7 SDK.
+Betaflight теперь работает на **X32M7** — микроконтроллере Cortex-M7 от **X-CORE Labs**. Эталонный таргет — плата **X32M7B**, заведённая на основе вендорского SDK X32M7.
 
-Working peripherals include: serial ports (UART), SPI, I2C, ADC, DAC, USB (high-speed VCP plus USB mass-storage), SD card via SDMMC/SDIO blackbox, DShot motor output (bit-banged), WS2811 LED strips, FDCAN, EXTI interrupts, RTC, external gyro clock input (`GYRO_CLKIN`), execute-in-place from XSPI flash, and persistent on-chip config storage.
+Работающая периферия: последовательные порты (UART), SPI, I2C, ADC, DAC, USB (высокоскоростной VCP плюс USB mass-storage), blackbox на SD-карту через SDMMC/SDIO, выход моторов DShot (программный, bit-bang), светодиодные ленты WS2811, FDCAN, прерывания EXTI, RTC, внешний вход тактирования гироскопа (`GYRO_CLKIN`), выполнение на месте из flash XSPI и постоянное хранение конфигурации на кристалле.
 
 :::warning
-X32M7 support is experimental and new in this release. Expect ongoing development and possible breaking changes.
+Поддержка X32M7 экспериментальна и нова в этом выпуске. Ожидайте продолжающейся разработки и возможных несовместимых изменений.
 :::
 
-#### RP2350 (Raspberry Pi Pico 2) Improvements
+#### Улучшения RP2350 (Raspberry Pi Pico 2) {#rp2350-raspberry-pi-pico-2-improvements}
 
-* **Pixel OSD** -- a brand-new on-screen display that overlays directly onto an analogue video signal, with no separate OSD chip. See [Pixel OSD for Raspberry Pi Pico 2](#pixel-osd-for-raspberry-pi-pico-2-rp2350) above for details
-* **Bidirectional DShot telemetry** is now fully working, which means **RPM filtering, dynamic idle, and dynamic notch filters** are all available on Pico 2 boards
-* **SBUS receiver protocol** is now supported on RP2350A and RP2350B
-* **Magnetometer**, **MSP over UART**, and **VTX** support added
-* Fixed erratic motor twitching while disarmed, caused by motor-timing issues
-* Various serial-port reliability fixes
-* Both RP2350A and RP2350B variants are supported
+* **Пиксельный OSD** — совершенно новый экранный дисплей, накладываемый прямо на аналоговый видеосигнал без отдельной микросхемы OSD. Подробности см. в разделе [Пиксельный OSD для Raspberry Pi Pico 2](#pixel-osd-for-raspberry-pi-pico-2-rp2350) выше
+* **Двунаправленная телеметрия DShot** теперь полностью работает, а значит на платах Pico 2 доступны **фильтрация RPM, dynamic idle и динамические notch-фильтры**
+* Протокол приёмника **SBUS** теперь поддерживается на RP2350A и RP2350B
+* Добавлена поддержка **магнитометра**, **MSP по UART** и **VTX**
+* Исправлено хаотичное подёргивание моторов в разarmированном состоянии из-за проблем с таймингом моторов
+* Различные исправления надёжности последовательных портов
+* Поддерживаются оба варианта: RP2350A и RP2350B
 
-### 2.3 New Hardware Support
+### 2.3 Поддержка нового оборудования {#23-new-hardware-support}
 
-#### Sensors
+#### Датчики {#sensors}
 
-| Type | Sensor | Notes |
+| Тип | Датчик | Примечания |
 |------|--------|-------|
-| IMU | ICM-42686P | 6-axis, SPI |
-| IMU | ICM-42622P | 6-axis, SPI |
-| IMU | LSM6DSK320X | 6-axis, SPI |
-| Barometer | BMP580 / BMP581 | I2C |
-| Magnetometer | MMC5603 | I2C |
-| Rangefinder | Nooploop TOFSense family | F, FP, F2, F2P, F2PH, F2MINI variants; 115200 baud UART |
-| Optical Flow | Upixel UP-T1-001-Plus | Combined optical flow + laser rangefinder |
+| IMU | ICM-42686P | 6 осей, SPI |
+| IMU | ICM-42622P | 6 осей, SPI |
+| IMU | LSM6DSK320X | 6 осей, SPI |
+| Барометр | BMP580 / BMP581 | I2C |
+| Магнитометр | MMC5603 | I2C |
+| Дальномер | Семейство Nooploop TOFSense | варианты F, FP, F2, F2P, F2PH, F2MINI; UART 115200 бод |
+| Оптический поток | Upixel UP-T1-001-Plus | Комбинированный оптический поток и лазерный дальномер |
 
-#### Flash Chips
+#### Микросхемы flash {#flash-chips}
 
-New blackbox / config storage flash chips supported in this release:
+Новые микросхемы flash для blackbox и хранения конфигурации в этом выпуске:
 
-* GD25Q16E (16 Mbit), GD25Q128 (128 Mbit), BY25Q64 (64 Mbit), BY25Q128ES (128 Mbit), Zetta ZD25WQ32CE (32 Mbit), Macronix MX25L12845G (128 Mbit), XTX XT25F128F (128 Mbit), Giantec GT25Q80A/GT25Q16A/GT25Q32A (8/16/32 Mbit), FMSH FM25Q64A/FM25Q128A/FM25Q256 (64/128/256 Mbit) NOR flash
-* **OctoSPI multichip support** with the **Macronix MX66UW1G45G** (1 Gbit) OctoSPI NOR flash driver -- a much higher-capacity, higher-bandwidth option for blackbox storage on platforms with an OctoSPI bus
-* **MT29F NAND flash** (MT29F1G01ABAFDWB, 1 Gbit) with improved block management -- significantly more blackbox storage capacity
+* NOR flash: GD25Q16E (16 Мбит), GD25Q128 (128 Мбит), BY25Q64 (64 Мбит), BY25Q128ES (128 Мбит), Zetta ZD25WQ32CE (32 Мбит), Macronix MX25L12845G (128 Мбит), XTX XT25F128F (128 Мбит), Giantec GT25Q80A/GT25Q16A/GT25Q32A (8/16/32 Мбит), FMSH FM25Q64A/FM25Q128A/FM25Q256 (64/128/256 Мбит)
+* **Поддержка нескольких чипов OctoSPI** с драйвером NOR flash **Macronix MX66UW1G45G** (1 Гбит) на OctoSPI — вариант гораздо большей ёмкости и пропускной способности для хранения blackbox на платформах с шиной OctoSPI
+* **NAND flash MT29F** (MT29F1G01ABAFDWB, 1 Гбит) с улучшенным управлением блоками — значительно большая ёмкость хранения blackbox
 
-#### Additional Microcontroller Families
+#### Дополнительные семейства микроконтроллеров {#additional-microcontroller-families}
 
-Beyond the new STM32 platforms above, manufacturers also have access to:
+Помимо новых платформ STM32 выше, производителям доступны:
 
-* **STM32H757** -- a new **dual-core** member of the H7 family (Cortex-M7 + Cortex-M4); Betaflight runs on the M7 core, while the M4 is only released from reset if a valid M4 image is flashed at `0x08180000` (otherwise it stays halted). USB clock setup races have also been tightened so OTG enumerates reliably on H757 boards
-* **GD32H7** -- GigaDevice's H7 family is now supported, broadening the range of high-performance flight controllers that can run Betaflight
-* **APM32F4** (F425/F427) -- additional APM32 variants alongside existing F4 support, giving manufacturers more sourcing flexibility
+* **STM32H757** — новый **двухъядерный** представитель семейства H7 (Cortex-M7 + Cortex-M4); Betaflight работает на ядре M7, а M4 выходит из сброса только если по адресу `0x08180000` прошит корректный образ M4 (иначе он остаётся остановленным). Также устранены гонки при настройке тактирования USB, чтобы OTG надёжно перечислялся на платах H757
+* **GD32H7** — теперь поддерживается семейство H7 от GigaDevice, расширяя круг высокопроизводительных полётных контроллеров, способных работать на Betaflight
+* **APM32F4** (F425/F427) — дополнительные варианты APM32 в дополнение к существующей поддержке F4, давая производителям больше гибкости в выборе поставщика
 
-### 2.4 Protocol and Connectivity
+### 2.4 Протоколы и связь {#24-protocol-and-connectivity}
 
-#### ExpressLRS 4.0 SPI Support
+#### Поддержка ExpressLRS 4.0 по SPI {#expresslrs-40-spi-support}
 
-ExpressLRS V4 compatible protocol support for SPI-based receivers, with more robust packet sync, and higher telemetry bandwidth.
+Поддержка протокола, совместимого с ExpressLRS V4, для приёмников на SPI, с более надёжной синхронизацией пакетов и более высокой пропускной способностью телеметрии.
 
-ELRS V3 is the default protocol when flashing new firmware, and is not compatible with ELRS V4 transmitters. V4 is enabled by setting ELRSV4 in the build flags in the firmware flasher, which would then be incompatible with ELRS V3 transmitters.
+ELRS V3 — протокол по умолчанию при прошивке новой прошивки, и он несовместим с передатчиками ELRS V4. V4 включается установкой ELRSV4 во флагах сборки в firmware flasher, после чего сборка будет несовместима с передатчиками ELRS V3.
 
-#### CRSF AHRS Telemetry
+#### Телеметрия CRSF AHRS {#crsf-ahrs-telemetry}
 
-CRSF telemetry has been expanded to include full-resolution motion data (accelerometer and gyroscope), barometric altitude and vertical speed, magnetic heading, and 3-axis GPS velocity. The result is much richer real-time data on the screen of CRSF-capable transmitters.
+Телеметрия CRSF расширена: теперь она включает данные движения полного разрешения (акселерометр и гироскоп), барометрическую высоту и вертикальную скорость, магнитный курс и 3-осевую скорость GPS. В результате на экране передатчиков с поддержкой CRSF гораздо больше данных в реальном времени.
 
-A dedicated **CRSF GPS Time message (0x03)** is also now emitted, allowing CRSF transmitters and downstream tools to align logs and overlays with precise GPS time.
+Также теперь передаётся отдельное **сообщение времени GPS CRSF (0x03)**, позволяющее передатчикам CRSF и нижестоящим инструментам синхронизировать логи и оверлеи с точным временем GPS.
 
-#### MAVLink Telemetry -- QGroundControl Compatibility
+#### Телеметрия MAVLink — совместимость с QGroundControl {#mavlink-telemetry----qgroundcontrol-compatibility}
 
-The MAVLink telemetry path has been expanded with the specific goal of making Betaflight aircraft behave correctly in **[QGroundControl](https://qgroundcontrol.com/)** -- the open-source MAVLink ground control station. Previous releases sent enough MAVLink to be detected by a GCS, but the heading arrow misbehaved, there was no home position, no time sync, no human-readable arming feedback, and no way for QGC to identify or unlock the vehicle. 2026.6 closes those gaps:
+Путь телеметрии MAVLink расширен с конкретной целью — заставить аппараты Betaflight корректно вести себя в **[QGroundControl](https://qgroundcontrol.com/)** — наземной станции управления MAVLink с открытым исходным кодом. Предыдущие выпуски отправляли достаточно MAVLink, чтобы GCS его обнаружила, но стрелка курса вела себя неправильно, не было домашней позиции, синхронизации времени, понятной человеку обратной связи об армировании и способа для QGC идентифицировать или разблокировать аппарат. 2026.6 закрывает эти пробелы:
 
-* **Correct heading arrow** -- `GLOBAL_POSITION_INT.hdg` is now sent in centidegrees as required by the MAVLink common dialect, fixing a 100x under-scale that previously confined QGC's heading arrow to the first ~3.6 degrees of compass
-* **Home position on the map** -- `HOME_POSITION` is sent alongside `GPS_GLOBAL_ORIGIN` whenever a home fix is set, so QGC can draw the home marker with lat/lon/AMSL altitude
-* **Time sync** -- `SYSTEM_TIME` is sent at the extended-status stream rate, populated from RTC when available so QGC can line wall time up with the aircraft
-* **Arming feedback** -- `STATUSTEXT` is emitted whenever the arming-disable flags change, giving QGC a human-readable reason on screen whenever the aircraft refuses to arm
+* **Правильная стрелка курса** — `GLOBAL_POSITION_INT.hdg` теперь передаётся в сантиградусах, как требует общий диалект MAVLink, что исправляет 100-кратное занижение масштаба, из-за которого стрелка курса QGC раньше ограничивалась первыми ~3,6 градуса компаса
+* **Домашняя позиция на карте** — `HOME_POSITION` передаётся вместе с `GPS_GLOBAL_ORIGIN` всякий раз, когда задана домашняя точка, чтобы QGC могла нарисовать маркер дома с широтой/долготой и высотой над уровнем моря
+* **Синхронизация времени** — `SYSTEM_TIME` передаётся с частотой потока расширенного статуса и заполняется из RTC, когда он доступен, чтобы QGC могла сопоставить реальное время с аппаратом
+* **Обратная связь об армировании** — `STATUSTEXT` передаётся всякий раз, когда меняются флаги запрета армирования, давая QGC понятную человеку причину на экране, когда аппарат отказывается армироваться
 
-To enable two-way conversation with QGC, the telemetry port now opens in `MODE_RXTX` with a MAVLink **receive dispatcher**. Three handshake responders ship today so QGC's standard connection sequence completes cleanly: **HEARTBEAT** (stub), **PING** (echoes time/seq back), and **TIMESYNC** (replies with the firmware's time in nanoseconds). The MAVLink **vehicle-setup unlock** flow and `custom_mode` discovery are also wired up so QGC can identify the vehicle and unlock it for configuration. RX drain is bounded per call so a flooded link cannot starve the telemetry task.
+Чтобы включить двусторонний обмен с QGC, порт телеметрии теперь открывается в `MODE_RXTX` с **диспетчером приёма** MAVLink. Сегодня поставляются три ответчика рукопожатия, чтобы стандартная последовательность подключения QGC проходила чисто: **HEARTBEAT** (заглушка), **PING** (возвращает время/seq) и **TIMESYNC** (отвечает временем прошивки в наносекундах). Также подключены поток **разблокировки для настройки аппарата** MAVLink и обнаружение `custom_mode`, чтобы QGC могла идентифицировать аппарат и разблокировать его для настройки. Опустошение RX ограничено на каждый вызов, чтобы перегруженная линия не могла заморить задачу телеметрии.
 
-Building on that dispatcher, GCS-initiated traffic now lands in this release rather than being deferred:
+Развивая этот диспетчер, трафик, инициируемый GCS, теперь попадает в этот выпуск, а не откладывается:
 
-* **Waypoint mission transfer** -- the full MAVLink **MISSION protocol** is implemented, so QGC can **upload and download missions** to and from the flight controller's in-firmware flight-plan store. Missions planned in QGC can be written to the aircraft, and the stored plan read back, over the standard mission-transfer sequence
-* **GCS-controlled message rates** -- handlers for `MAV_CMD_SET_MESSAGE_INTERVAL` and the `MESSAGE_INTERVAL` message let the ground station set, disable, or reset the send interval of individual telemetry messages; each message is now streamed independently with its requested interval validated
+* **Передача миссий по путевым точкам** — реализован полный **протокол MISSION** MAVLink, поэтому QGC может **загружать и скачивать миссии** в хранилище планов полёта в прошивке полётного контроллера и из него. Миссии, построенные в QGC, можно записать в аппарат, а сохранённый план прочитать обратно по стандартной последовательности передачи миссии
+* **Управляемые GCS частоты сообщений** — обработчики `MAV_CMD_SET_MESSAGE_INTERVAL` и сообщения `MESSAGE_INTERVAL` позволяют наземной станции задавать, отключать или сбрасывать интервал отправки отдельных сообщений телеметрии; теперь каждое сообщение передаётся независимо, а запрошенный интервал проверяется
 
 :::note
-MAVLink mission transfer and GCS message-rate control are new and primarily exercised against QGroundControl. They share the same simulation-first maturity caveat as the autopilot and Flight Plan workflow they feed into.
+Передача миссий MAVLink и управление частотой сообщений GCS новы и в основном проверяются на QGroundControl. Они разделяют ту же оговорку о зрелости «сначала симуляция», что и автопилот с рабочим процессом Flight Plan, которые они обслуживают.
 :::
 
-#### MSP Enhancements
+#### Улучшения MSP {#msp-enhancements}
 
-* **Read and write any CLI setting over MSP**: the configurator app (and any third-party tool) can now read and change any CLI setting by name, without needing to open an interactive CLI session. This is what enables the new direct-restore in the Backups tab
-* **Setting metadata**: tools can also query a setting's type, allowed range, options, and default
-* **Attitude as quaternions**: aircraft attitude is now also available in quaternion form for 3D and external visualisation tools
-* **OSD custom text**: external apps can push up to four custom messages onto the OSD
-* **Additional RPM fields**: motor RPM telemetry is now exposed over MSP with extra per-motor fields for richer external monitoring
+* **Чтение и запись любой настройки CLI через MSP**: приложение configurator (и любой сторонний инструмент) теперь может читать и изменять любую настройку CLI по имени, не открывая интерактивный сеанс CLI. Именно это обеспечивает новое прямое восстановление на вкладке Backups
+* **Метаданные настроек**: инструменты также могут запросить тип настройки, допустимый диапазон, варианты и значение по умолчанию
+* **Ориентация в кватернионах**: ориентация аппарата теперь доступна и в форме кватерниона для 3D и внешних инструментов визуализации
+* **Пользовательский текст OSD**: внешние приложения могут выводить в OSD до четырёх пользовательских сообщений
+* **Дополнительные поля RPM**: телеметрия RPM моторов теперь доступна через MSP с дополнительными полями по каждому мотору для более богатого внешнего мониторинга
 
-#### Strengthened MSP/CRSF Packet Validation
+#### Усиленная проверка пакетов MSP/CRSF {#strengthened-mspcrsf-packet-validation}
 
-Improved input validation for MSP and CRSF packets to guard against malformed data, including bounding MSP stream reads against the declared payload length and stricter CRSF frame-length validation. The project has also published a formal [security policy](https://github.com/betaflight/betaflight/blob/master/SECURITY.md) covering supported versions and how to report vulnerabilities.
+Улучшена проверка входных данных для пакетов MSP и CRSF для защиты от некорректных данных, включая ограничение чтения потока MSP объявленной длиной полезной нагрузки и более строгую проверку длины кадра CRSF. Проект также опубликовал официальную [политику безопасности](https://github.com/betaflight/betaflight/blob/master/SECURITY.md), охватывающую поддерживаемые версии и порядок сообщения об уязвимостях.
 
-### 2.5 Flight Controller Changes
+### 2.5 Изменения полётного контроллера {#25-flight-controller-changes}
 
-* **Servo channel forwarding**: any individual servo can be set to follow a chosen RC channel directly, bypassing the servo mixer -- handy for plain pass-through outputs like flaps or gimbal control. Configure per-servo with `set servo_<N>_forward_from_channel = <1-16>` (0 = disabled)
-* **Simplified Master Slider**: a new in-flight adjustment that scales all PID values together from a single switch or knob, so you can tune all axes up or down at once
-* **Altitude hold rework**: the altitude-hold controller has been simplified, with corrected feed-forward scaling and vertical-acceleration sign handling for steadier altitude tracking. The `altitude_lpf` and `altitude_d_lpf` filter ranges have been widened (maximum raised from 1000 to 5000)
-* **Absolute control removed**: the experimental Absolute Control feature and its `abs_control_*` settings have been retired -- the iterm-relax / iterm-rotation path is the long-term direction for yaw/roll handling
-* **OSD VTX status on non-factory bands**: when an MSP-controlled VTX (e.g. HDZERO) is on a non-factory band, the OSD now displays its current band/channel/power status correctly; SmartAudio behaviour is unchanged
-* **LED strip colour by VTX frequency**: a new LED-strip overlay colours the strip according to the current VTX channel -- white below R1, sweeping red through magenta up to R8, and off when no channel is set -- making it easy to identify the VTX channel at a glance
-* **Airmode response**: the small filter on airmode has been removed, giving a more direct feel
-* **State Variable Filters**: the internal biquad (Direct Form 1) filter implementation has been replaced throughout the gyro, PID, RPM, dynamic-notch, and servo paths with **State Variable Filters (SVF)** -- a more numerically stable, lower-overhead topology. Functionally the filtering behaves as before; the practical change is that the filter-type option that previously read `BIQUAD` now reads `SVF`
-* **Thrust linearization rescaled**: the thrust-linearization curve has been re-derived to match ArduPilot's `MOT_THST_EXPO` model, so per-propeller recommendations port across directly (roughly 55 for 5", 65 for 10", 75 for 20"+). Existing `thrust_linear` values will produce a slightly different curve shape after upgrading
-* **Faster maths**: sine and cosine calculations have been sped up, freeing a little headroom in the flight loop
-* **D Gain / D Advance defaults revised**: following the decoupling of D Gain from D Advance, the defaults for both have been set to sensible values, and `d_max_advance` now defaults to 0 to match the configurator's guidance
-* **Serial passthrough escape**: typing `+++` now exits serial passthrough on links without DTR control (for example a plain telemetry radio), so the flight controller no longer needs a power cycle to get the CLI back
+* **Перенаправление каналов сервоприводов**: любой отдельный сервопривод можно настроить на прямое следование выбранному каналу RC, минуя микшер сервоприводов, — удобно для простых сквозных выходов, таких как закрылки или управление подвесом. Настраивается для каждого сервопривода: `set servo_<N>_forward_from_channel = <1-16>` (0 = отключено)
+* **Simplified Master Slider**: новая настройка в полёте, масштабирующая все значения PID вместе одним переключателем или ручкой, чтобы можно было поднять или опустить настройку всех осей сразу
+* **Переработка удержания высоты**: контроллер удержания высоты упрощён, исправлены масштабирование feed-forward и обработка знака вертикального ускорения для более стабильного отслеживания высоты. Диапазоны фильтров `altitude_lpf` и `altitude_d_lpf` расширены (максимум поднят с 1000 до 5000)
+* **Absolute control удалён**: экспериментальная функция Absolute Control и её настройки `abs_control_*` убраны — долгосрочное направление обработки рыскания и крена — путь iterm-relax / iterm-rotation
+* **Статус VTX в OSD на нефабричных диапазонах**: когда управляемый по MSP VTX (например, HDZERO) работает на нефабричном диапазоне, OSD теперь корректно показывает текущий band/channel/power; поведение SmartAudio не изменилось
+* **Цвет светодиодной ленты по частоте VTX**: новое наложение для светодиодной ленты окрашивает её в соответствии с текущим каналом VTX — белый ниже R1, переход от красного через пурпурный до R8, и выключено, когда канал не задан, — что позволяет с первого взгляда определять канал VTX
+* **Отклик airmode**: небольшой фильтр на airmode удалён, что даёт более непосредственное ощущение
+* **State Variable Filters**: внутренняя реализация фильтра biquad (Direct Form 1) заменена во всех путях гироскопа, PID, RPM, динамического notch и сервоприводов на **State Variable Filters (SVF)** — более численно устойчивую топологию с меньшими накладными расходами. Функционально фильтрация ведёт себя как раньше; практическое изменение в том, что опция типа фильтра, ранее называвшаяся `BIQUAD`, теперь называется `SVF`
+* **Перемасштабирование линеаризации тяги**: кривая линеаризации тяги пересчитана под модель `MOT_THST_EXPO` ArduPilot, поэтому рекомендации для пропеллеров переносятся напрямую (примерно 55 для 5", 65 для 10", 75 для 20"+). Существующие значения `thrust_linear` после обновления дадут немного другую форму кривой
+* **Быстрее математика**: вычисления синуса и косинуса ускорены, что освобождает немного запаса в полётном цикле
+* **Пересмотрены значения по умолчанию D Gain / D Advance**: после разделения D Gain и D Advance значения по умолчанию для обоих установлены разумными, а `d_max_advance` теперь по умолчанию 0 в соответствии с рекомендациями configurator
+* **Выход из serial passthrough**: ввод `+++` теперь выходит из serial passthrough на линиях без управления DTR (например, на простом телеметрийном радио), так что для возврата CLI полётному контроллеру больше не нужен цикл питания
 
-### 2.6 GPS Improvements
+### 2.6 Улучшения GPS {#26-gps-improvements}
 
-* **AssistNow Autonomous**: Enable with `set gps_ublox_enable_ana = ON` for faster GPS fix acquisition using UBLOX predicted satellite data
-* **DroneCAN GPS support**: GPS modules connected via DroneCAN now work end-to-end -- see the new CAN section above
-* **Faster serial GPS decoding**: The serial GPS message parser has been sped up, freeing scheduler headroom on slower flight controllers
-* **Blackbox GPS timestamps**: precise time information is now written to blackbox logs so flight tracks can be lined up exactly with external data
-* **UBLOX message priority**: position-update messages are processed first for faster position updates
-* **Heading required before GPS position hold**: GPS-based position hold now waits until a valid heading is known before engaging, and the `poshold_without_mag` setting has been removed (any saved diff referencing it will be rejected on load)
-* Improved GPS message handling and deduplication
+* **AssistNow Autonomous**: включите `set gps_ublox_enable_ana = ON` для более быстрого получения фикса GPS по прогнозируемым данным спутников UBLOX
+* **Поддержка GPS DroneCAN**: GPS-модули, подключённые по DroneCAN, теперь работают от начала до конца — см. новый раздел CAN выше
+* **Более быстрый разбор последовательного GPS**: парсер сообщений последовательного GPS ускорен, что освобождает запас планировщика на более медленных полётных контроллерах
+* **Метки времени GPS в Blackbox**: точная информация о времени теперь записывается в логи blackbox, чтобы траектории полёта можно было точно сопоставить с внешними данными
+* **Приоритет сообщений UBLOX**: сообщения обновления позиции обрабатываются первыми для более быстрого обновления позиции
+* **Для удержания позиции по GPS нужен курс**: удержание позиции по GPS теперь ждёт, пока не станет известен корректный курс, прежде чем включиться, а настройка `poshold_without_mag` удалена (любой сохранённый diff, ссылающийся на неё, будет отклонён при загрузке)
+* Улучшены обработка и дедупликация сообщений GPS
 
-### 2.7 CLI Changes
+### 2.7 Изменения CLI {#27-cli-changes}
 
-* New `options` command displays the firmware build configuration
-* New `sensor_hardware` command replaces the deprecated `gyro_hardware` command
-* New `waypoint` command for flight plan management
-* New `battery_profile` command for switching battery profiles
-* New `resource CAN_TX / CAN_RX` and `set can_bitrate` for configuring the CAN bus on supported processors
-* New `env` command for inspecting the runtime build environment, replacing the older compiled-in MCU type identifier
-* **Transponder** provider and data are now exposed via the CLI (replacing the removed app tab)
-* Expanded **chirp debug channels** for the analysis workflow used by the new Autotune tab
-* The external gyro clock-input feature (`GYRO_CLKIN`) is now restricted to gyro sensors that actually support it
+* Новая команда `options` показывает конфигурацию сборки прошивки
+* Новая команда `sensor_hardware` заменяет устаревшую команду `gyro_hardware`
+* Новая команда `waypoint` для управления планом полёта
+* Новая команда `battery_profile` для переключения профилей батарей
+* Новые `resource CAN_TX / CAN_RX` и `set can_bitrate` для настройки шины CAN на поддерживаемых процессорах
+* Новая команда `env` для просмотра среды сборки во время выполнения, заменяющая старый вкомпилированный идентификатор типа MCU
+* **Транспондер**: провайдер и данные теперь доступны через CLI (вместо удалённой вкладки приложения)
+* Расширены **отладочные каналы chirp** для рабочего процесса анализа, используемого новой вкладкой Autotune
+* Функция внешнего тактирования гироскопа (`GYRO_CLKIN`) теперь ограничена гироскопами, которые её действительно поддерживают
 
-### 2.8 Bug Fixes
+### 2.8 Исправления ошибок {#28-bug-fixes}
 
 :::warning
-**IIM-42652 gyro full-scale-range fix (breaking).** The IIM-42652 was previously mis-configured at ±4000 DPS and has been corrected to its silicon-correct ±2000 DPS. This effectively doubles your existing PID gains, so if you fly an IIM-42652-equipped board you **must reset and re-tune your PIDs** after upgrading -- do not arm on your old tune. (The related IIM-42653 anti-alias filter placement has also been corrected.)
+**Исправление полной шкалы гироскопа IIM-42652 (несовместимое изменение).** Раньше IIM-42652 был настроен неверно на ±4000 DPS, а теперь исправлен на соответствующие кремнию ±2000 DPS. Это фактически удваивает ваши текущие коэффициенты PID, поэтому если вы летаете на плате с IIM-42652, после обновления вы **обязаны сбросить и заново настроить PID** — не армируйте со старой настройкой. (Также исправлено размещение антиалиасингового фильтра у связанного IIM-42653.)
 :::
 
 :::warning
-**IST8310 compass default I2C address (changed in 2025.12).** The default I2C address for the **IST8310** magnetometer changed from `0x0C` (12) to `0x0E` (14) ([#13995](https://github.com/betaflight/betaflight/pull/13995)) to match most IST8310 modules. If you upgrade from 4.5 (skipping 2025.12) and your IST8310 compass is no longer detected, restore the previous address from the CLI with `set mag_i2c_address = 12` (then `save`), or set the I2C address to `12` in the Magnetometer configuration in the app. Some IST8310 modules sit at a different address, so if `12` does not work try `13` or `15`.
+**Адрес I2C по умолчанию для компаса IST8310 (изменён в 2025.12).** Адрес I2C по умолчанию для магнитометра **IST8310** изменён с `0x0C` (12) на `0x0E` (14) ([#13995](https://github.com/betaflight/betaflight/pull/13995)), чтобы соответствовать большинству модулей IST8310. Если вы обновляетесь с 4.5 (пропуская 2025.12) и ваш компас IST8310 больше не обнаруживается, верните прежний адрес из CLI командой `set mag_i2c_address = 12` (затем `save`) или задайте адрес I2C `12` в настройках магнитометра в приложении. Некоторые модули IST8310 находятся по другому адресу, так что если `12` не работает, попробуйте `13` или `15`.
 :::
 
-* **ICM-40609D accelerometer** reading 0.5g instead of 1.0g due to incorrect full-scale register values
-* **LSM6DSV16X** FS_G_4000DPS register encoding corrected
-* **DShot beacon** no longer sounds when the configurator is connected, and a 35-minute arming lockout from timestamp overflow is fixed
-* **Motor output** now properly restored after exiting ESC passthrough
-* **CRSF subset frame** race condition where frame data could be read before copy completed
-* **Battery percentage** integer underflow when capacity is set to 0
-* **Magnetometer yaw alignment** configuration now applied correctly
-* **VTX table power labels** buffer corruption with exactly 3-character labels
-* **RX_MSP** missing CLI feature name and RX rate always showing 0
-* **CLI help** NULL pointer crash when searching commands without descriptions
-* **Post-flight statistics** max current now displayed with decimal precision
-* **escprog `ki 255` (KISSALL)** no longer broken on DShot builds
-* **Altitude** is now displayed in the sensors tab even when not armed
-* **QMC5883P magnetometer** initialisation fixed so the sensor is detected and read correctly
-* **Failsafe procedure** is now unconditionally clamped to the valid range on load, preventing an invalid stored value from putting the aircraft in an undefined failsafe state
-* **MSP serial processing** race condition fixed where an MSP frame arriving exactly as the CLI was being entered could leave the port in an inconsistent state
-* **busBusy()** now NULL-checks `dev->bus`, removing a crash path when a driver queries a partially initialised bus device
-* **Position estimator** GPS distance calculation and the sign of the east acceleration term corrected (including an east-west inversion in the linear-acceleration computation), improving position-hold and autopilot accuracy
-* **OSD clock** RTC date/time elements now apply the configured timezone offset and show local time instead of UTC
-* **Bidirectional DShot telemetry** reads on the bit-bang path no longer busy-wait -- the DMA is aborted asynchronously, reducing flight-loop stalls on STM32, AT32, and APM32
-* **SBUS frame synchronisation** now detects frame boundaries via an inter-byte timeout instead of fixed timing, fixing dropped frames with receivers running fast (1 ms) refresh rates
-* **CRSF telemetry** update checks are now rate-limited, preventing a flood of telemetry work from starving the scheduler
-* **VTX activation conditions** are now all applied when multiple conditions match, instead of only the first
-* **Bidirectional DShot decoding** guards against a spurious pull-up edge at the start of the telemetry packet, improving RPM telemetry reliability
-* **Blackbox erase** no longer triggers spuriously before the RX link is up, and a full NOR chip erase no longer blocks MSP -- the app stays responsive while the flash is erased
-* **USB beeper suppression** -- the ON_USB beeper-off condition now reliably silences the beeper (including the boot beep) whenever the USB cable is plugged in, even with a battery connected
-* **OSD battery usage** estimation is now shown when the battery capacity is set to 0
+* **Акселерометр ICM-40609D** показывал 0,5g вместо 1,0g из-за неверных значений регистра полной шкалы
+* **LSM6DSV16X**: исправлена кодировка регистра FS_G_4000DPS
+* **DShot beacon** больше не звучит при подключённом configurator, а также исправлена блокировка армирования на 35 минут из-за переполнения метки времени
+* **Выход моторов** теперь корректно восстанавливается после выхода из ESC passthrough
+* **Кадр subset CRSF**: исправлена гонка, когда данные кадра могли быть прочитаны до завершения копирования
+* **Процент батареи**: исправлено целочисленное переполнение вниз, когда ёмкость задана равной 0
+* **Выравнивание рыскания магнитометра** теперь применяется корректно
+* **Метки мощности в таблице VTX**: исправлено повреждение буфера при метках ровно из 3 символов
+* **RX_MSP**: исправлены отсутствующее имя функции CLI и частота RX, всегда показывавшая 0
+* **Справка CLI**: исправлено падение по NULL-указателю при поиске команд без описания
+* **Послеполётная статистика**: максимальный ток теперь отображается с десятичной точностью
+* **escprog `ki 255` (KISSALL)** больше не сломан в сборках с DShot
+* **Высота** теперь отображается на вкладке sensors даже без армирования
+* **Магнитометр QMC5883P**: исправлена инициализация, теперь датчик обнаруживается и читается корректно
+* **Процедура failsafe** теперь безусловно ограничивается допустимым диапазоном при загрузке, что не даёт неверному сохранённому значению перевести аппарат в неопределённое состояние failsafe
+* **Последовательная обработка MSP**: исправлена гонка, когда кадр MSP, пришедший ровно в момент входа в CLI, мог оставить порт в несогласованном состоянии
+* **busBusy()** теперь проверяет `dev->bus` на NULL, устраняя путь к падению, когда драйвер обращается к частично инициализированному устройству шины
+* **Оценка позиции**: исправлены расчёт расстояния по GPS и знак члена ускорения на восток (включая инверсию восток-запад в вычислении линейного ускорения), что повышает точность удержания позиции и автопилота
+* **Часы OSD**: элементы даты/времени RTC теперь применяют заданное смещение часового пояса и показывают местное время вместо UTC
+* **Двунаправленная телеметрия DShot**: чтение на программном пути (bit-bang) больше не занято ожиданием — DMA прерывается асинхронно, что уменьшает простои полётного цикла на STM32, AT32 и APM32
+* **Синхронизация кадров SBUS** теперь определяет границы кадра по межбайтовому тайм-ауту вместо фиксированного тайминга, что исправляет потерю кадров у приёмников с быстрой частотой обновления (1 мс)
+* **Телеметрия CRSF**: проверки обновления теперь ограничены по частоте, что не даёт потоку телеметрической работы заморить планировщик
+* **Условия активации VTX** теперь применяются все, когда совпадает несколько условий, а не только первое
+* **Декодирование двунаправленного DShot** защищено от ложного фронта подтяжки в начале пакета телеметрии, что повышает надёжность телеметрии RPM
+* **Стирание Blackbox** больше не запускается ложно до установления связи RX, а полное стирание чипа NOR больше не блокирует MSP — приложение остаётся отзывчивым во время стирания flash
+* **Подавление пищалки по USB** — условие выключения пищалки ON_USB теперь надёжно заглушает пищалку (включая писк при загрузке) всякий раз, когда подключён USB-кабель, даже при подключённой батарее
+* **Оценка расхода батареи в OSD** теперь показывается, когда ёмкость батареи задана равной 0
 
-### 2.9 Build System and Developer Notes
+### 2.9 Система сборки и заметки для разработчиков {#29-build-system-and-developer-notes}
 
-This section is for anyone **building Betaflight from source**; it does not affect flashing released firmware.
+Этот раздел для тех, кто **собирает Betaflight из исходников**; на прошивку готовой прошивки он не влияет.
 
-#### Vendor MCU SDKs Moved to Submodules (`lib/modules/`)
+#### Вендорские SDK MCU перенесены в сабмодули (`lib/modules/`) {#vendor-mcu-sdks-moved-to-submodules-libmodules}
 
-The submodule-backed **vendor MCU/SDK source** -- APM32F4, GD32H7, STM32C5, STM32H5, STM32N6, X32M7, ESP-IDF, pico-sdk, and DroneCAN's libcanard -- has moved out of `lib/main/` into a dedicated **`lib/modules/`** directory. The embedded (in-tree) vendor sources that are *not* submodules stay under `lib/main/` as before.
+**Вендорские исходники MCU/SDK**, подключённые как сабмодули, — APM32F4, GD32H7, STM32C5, STM32H5, STM32N6, X32M7, ESP-IDF, pico-sdk и libcanard из DroneCAN — перенесены из `lib/main/` в отдельный каталог **`lib/modules/`**. Встроенные (находящиеся в дереве) вендорские исходники, которые *не* являются сабмодулями, остаются в `lib/main/` как и раньше.
 
-The motivation is to cleanly separate hydrated git submodules from embedded vendor trees. Previously a path could be embedded files on one branch and a populated submodule on another, which caused collisions and stray files when switching branches.
+Причина — чисто разделить развёрнутые git-сабмодули и встроенные вендорские деревья. Раньше один и тот же путь на одной ветке мог быть встроенными файлами, а на другой — заполненным сабмодулем, что вызывало конфликты и лишние файлы при переключении ветвей.
 
-What this means for contributors:
+Что это значит для контрибьюторов:
 
-* After pulling this change (or switching branches across it), refresh your submodules -- e.g. `git submodule update --init --recursive --checkout`. The `--recursive` flag matters because some SDKs (pico-sdk, STM32Cube H5/N6) contain nested submodules of their own
-* A new **`check-stale-submodule-paths`** target is wired into the `checks` goal, so CI (and `make checks` locally) flags any submodule path left holding stray files -- the usual symptom of crossing the move without cleaning the worktree. The check output includes the recovery command
-* If you build a platform from a clean checkout, the platform SDK cache key now includes the submodule path, so the move correctly invalidates any pre-existing build caches rooted at the old `lib/main/` location
+* После получения этого изменения (или переключения ветвей через него) обновите сабмодули — например, `git submodule update --init --recursive --checkout`. Флаг `--recursive` важен, поскольку некоторые SDK (pico-sdk, STM32Cube H5/N6) содержат собственные вложенные сабмодули
+* Новая цель **`check-stale-submodule-paths`** подключена к цели `checks`, поэтому CI (и `make checks` локально) сообщает о любом пути сабмодуля, где остались лишние файлы — обычный симптом перехода через это перемещение без очистки рабочего дерева. Вывод проверки включает команду восстановления
+* Если вы собираете платформу из чистого клона, ключ кэша SDK платформы теперь включает путь сабмодуля, поэтому перемещение корректно сбрасывает любые ранее существовавшие кэши сборки, привязанные к старому расположению `lib/main/`
 
-## 3. Betaflight Bridge (Experimental)
+## 3. Betaflight Bridge (экспериментально) {#3-betaflight-bridge-experimental}
 
-Betaflight 2026.6 introduces **[Betaflight Bridge](https://github.com/betaflight/bridge)**, a brand-new companion product that turns an inexpensive **ESP32-S3** board into a **USB-host-to-Wi-Fi bridge**. The ESP32-S3 acts as a USB host, connects to a flight controller's USB **virtual COM port (VCP)**, and bridges that serial link over **TCP/IP** -- so any Wi-Fi-capable device can talk to the flight controller wirelessly.
+Betaflight 2026.6 представляет **[Betaflight Bridge](https://github.com/betaflight/bridge)** — совершенно новый сопутствующий продукт, превращающий недорогую плату **ESP32-S3** в **мост USB-хост — Wi-Fi**. ESP32-S3 работает как USB-хост, подключается к USB **виртуальному COM-порту (VCP)** полётного контроллера и передаёт эту последовательную линию через **TCP/IP** — так что любое устройство с Wi-Fi может связываться с полётным контроллером по беспроводной сети.
 
-The main motivation is **iOS and other devices that cannot use USB serial**. iPhones and iPads (and many other platforms) have no practical way to open a flight controller's USB VCP directly, which has long kept them away from the Betaflight App. Betaflight Bridge removes that barrier: the bridge handles the USB side, and the device connects over the network instead.
+Основная причина — **iOS и другие устройства, которые не могут использовать последовательный USB**. У iPhone и iPad (и многих других платформ) нет практического способа напрямую открыть USB VCP полётного контроллера, из-за чего они долго оставались в стороне от приложения Betaflight. Betaflight Bridge убирает этот барьер: мост берёт на себя USB-сторону, а устройство подключается по сети.
 
-How it works:
+Как это работает:
 
-* **Plug the flight controller into the ESP32-S3** -- the bridge enumerates the FC's VCP as a USB host
-* **Connect over Wi-Fi** -- the bridge can either host its **own access point (AP)** or join an **existing Wi-Fi network (station/STA)** mode, so it fits both field use (no infrastructure) and bench use (your home network)
-* **The Betaflight app connects over TCP/IP** -- the bridge listens on **port 5761**, the same TCP port the app already uses to connect to SITL today, so no new app support is required. Point the app's TCP connection at the bridge's address and the flight controller's VCP is presented transparently, exactly as if it were connected by cable. The bridge serves **one app client at a time**
-* **Built-in web UI** -- the bridge also hosts a small web interface on **port 80** for checking status, scanning for and joining a Wi-Fi network, and uploading bridge firmware
+* **Подключите полётный контроллер к ESP32-S3** — мост перечисляет VCP полётного контроллера как USB-хост
+* **Подключение по Wi-Fi** — мост может либо поднять **собственную точку доступа (AP)**, либо подключиться к **существующей сети Wi-Fi (режим станции/STA)**, поэтому он подходит и для поля (без инфраструктуры), и для работы на столе (ваша домашняя сеть)
+* **Приложение Betaflight подключается по TCP/IP** — мост слушает **порт 5761**, тот же TCP-порт, который приложение уже использует для подключения к SITL, так что новой поддержки в приложении не требуется. Направьте TCP-подключение приложения на адрес моста, и VCP полётного контроллера будет представлен прозрачно, точно как если бы он был подключён кабелем. Мост обслуживает **одного клиента приложения за раз**
+* **Встроенный веб-интерфейс** — мост также размещает небольшой веб-интерфейс на **порту 80** для проверки состояния, поиска и подключения к сети Wi-Fi и загрузки прошивки моста
 
-Because the bridge is fully transparent, everything that normally runs over the VCP -- such as MSP and the CLI -- works through it.
+Поскольку мост полностью прозрачен, через него работает всё, что обычно идёт через VCP, — например MSP и CLI.
 
 :::warning
-Betaflight Bridge is **experimental** and new in this release. Expect ongoing development and possible breaking changes. See the **[Betaflight Bridge repository](https://github.com/betaflight/bridge)** for supported boards, build/flash instructions, and setup.
+Betaflight Bridge **экспериментален** и нов в этом выпуске. Ожидайте продолжающейся разработки и возможных несовместимых изменений. Список поддерживаемых плат, инструкции по сборке и прошивке и настройку см. в **[репозитории Betaflight Bridge](https://github.com/betaflight/bridge)**.
 :::
 
-## Thank You
+## Спасибо {#thank-you}
 
-Betaflight 2026.6 is the work of a passionate community. We want to thank every contributor who made this release possible.
+Betaflight 2026.6 — результат работы увлечённого сообщества. Мы хотим поблагодарить каждого контрибьютора, сделавшего этот выпуск возможным.
 
-### Firmware Contributors
+### Контрибьюторы прошивки {#firmware-contributors}
 
 Andy Piper, A. Pelicho, blckmn, Bryan Mayland, ctzsnooze, Dominic Clifton, gintaris, Hannes Kaufler, HGLRC, Jacob Dahl, jianpingwu1, Jim Florrick, Jozef Woloch, Jury D'Ambros, katerica, ke deng, Kevin Plaizier, luckk, LYNHQQ, Manwe, Mark Haslinghuis, MatviiG, Michael De Backer, mjs1441, nerdCopter, Osiris Inferi, Oskars Selis, PD45-46, qqqlab, Radu, Remenby31, Robolightning, Sergey Tsypanov, Steve Evans, Thomas Stibor, UAV Tech, Vladimir Demidov, VoodooChild99, zebulon-86
 
-### App Contributors
+### Контрибьюторы приложения {#app-contributors}
 
 blckmn, ChrisRosser, Eric, Hannes Kaufler, jikanos, Jury D'Ambros, ke deng, Mark Haslinghuis, MikeNomatter, nerdCopter, Nicholas Young, ot0tot, UAV Tech, Vitroid, Vlad, Yaros
 
-### And Everyone Else
+### И все остальные {#and-everyone-else}
 
-From the core developers who write the code, to the tireless testers who ensure stability, and to everyone who provides documentation, translations, and support -- your efforts have made this release possible.
+От основных разработчиков, которые пишут код, до неутомимых тестировщиков, обеспечивающих стабильность, и до всех, кто занимается документацией, переводами и поддержкой, — ваши усилия сделали этот выпуск возможным.
 
-Happy flying!
+Хороших полётов!

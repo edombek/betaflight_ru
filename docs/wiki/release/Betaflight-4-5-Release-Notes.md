@@ -1,578 +1,578 @@
 ---
 sidebar_position: 3
-sidebar_label: 4.5 Release Notes
+sidebar_label: Заметки о выпуске 4.5
 ---
 
-# 4.5 Release Notes
+# Заметки о выпуске 4.5 {#45-release-notes}
 
-Betaflight 4.5 is an incremental release. The basic flight parameters have not changed from 4.4 to 4.5, although iTerm is slightly better suppressed.  Previous filters, PID settings, and other tuning values should not need to change.
+Betaflight 4.5 — промежуточный выпуск. Базовые полётные параметры не изменились с 4.4 до 4.5, хотя iTerm подавляется немного лучше. Прежние фильтры, настройки PID и другие значения настройки менять не требуется.
 
 :::note
-IMPORTANT: use Configurator 10.10!  The most recent release version is available [here](https://github.com/betaflight/betaflight-configurator/tags), or use the [online app](https://app.betaflight.com).
+ВАЖНО: используйте Configurator 10.10! Последняя версия доступна [здесь](https://github.com/betaflight/betaflight-configurator/tags) или в [онлайн-приложении](https://app.betaflight.com).
 :::
 
-As usual, Full Chip Erase is mandatory when flashing. Re-configuring from scratch is safer than importing a CLI dump or a saved Preset.  Users of GPS Rescue, Angle and Horizon modes shold NOT use their old values.  Otherwise, most flight, Rx, Mode, OSD, and GPS parameters have not changed since 4.4.  Any new or re-named parameters will get default values, so importing a 4.4 save file (Presets>Save) is, in most cases, OK.
+Как обычно, при прошивке обязательно выполнять Full Chip Erase. Настроить всё с нуля безопаснее, чем импортировать дамп CLI или сохранённый пресет. Пользователям GPS Rescue, режимов Angle и Horizon НЕ следует использовать свои старые значения. В остальном большинство параметров полёта, Rx, режимов, OSD и GPS не изменились с 4.4. Любые новые или переименованные параметры получат значения по умолчанию, поэтому импорт файла сохранения 4.4 (Presets>Save) в большинстве случаев допустим.
 
-If the `OSD_HD` option is included in the build, after a clean flash, all relevant OSD setups values will suit HD video.  Analog users should visit Configurator's OSD tab and change the Video Format to either Auto, NTSC or PAL, and save.  If only `OSD_SD` is included in the build, a clean flash will default to Analog OSD settings.
+Если в сборку включена опция `OSD_HD`, после чистой прошивки все соответствующие настройки OSD будут подходить для HD-видео. Пользователям аналогового видео следует зайти на вкладку OSD в Configurator, изменить Video Format на Auto, NTSC или PAL и сохранить. Если в сборку включена только `OSD_SD`, после чистой прошивки по умолчанию будут аналоговые настройки OSD.
 
 :::note
-If you are using a digital VTX with HD OSD and are having issues with OSD elements or the entire OSD not showing up, enter `set displayport_msp_fonts = 0,0,0,0` in the CLI followed by `save` to disable multi-page fonts until support is added for your VTX.
+Если вы используете цифровой VTX с HD OSD и у вас проблемы с элементами OSD или OSD вообще не отображается, введите в CLI `set displayport_msp_fonts = 0,0,0,0`, затем `save`, чтобы отключить многостраничные шрифты, пока не появится поддержка вашего VTX.
 :::
 
 :::warning
-Angle, Horizon and GPS Rescue users should NOT use previous values in 4.5.  Start out with the new 4.5 defaults!
-Do not use 4.3 or earlier dumps or Presets in 4.5!
-Always test new firmware carefully and in a controlled environment!
+Пользователям Angle, Horizon и GPS Rescue НЕ следует использовать прежние значения в 4.5. Начинайте со значений по умолчанию 4.5!
+Не используйте дампы и пресеты 4.3 и более ранних версий в 4.5!
+Всегда тщательно тестируйте новую прошивку в контролируемых условиях!
 :::
  
-## Contents
+## Содержание {#contents}
 
-- [Cloud build](#1-cloud-build) is simpler, more reliable, and more polished.
-- [GPS Hardware connections](#2-gps) are far better, with rock solid M10 support.
-- [GPS Return to Home](#3-gps-return-to-home-improvements) has been made more reliable, smoother, can be initiated earlier, is more tolerant of user error, and uses Mag data more effectively.
-- [Magnetometers](#4-magnetometer-update) now work much better than before, with improved information in the wiki, better calibration methods, declination support, and improved display in Configurator.  It now contributes effectively during climb, rotate and descent phases of a GPS Rescue.
-- [GPS Mapping in Blackbox](#5-mapping-of-gps-flights-within-blackbox-explorer-and-with-export-gpx) Map your GPS flights directly within the BlackBox application, or by exporting the flight data into a GPX file for use in online mapping software.
-- [Colour font support for HD VTx](#6-colour-fonts-in-supported-hd-vx) This applies to Walksnail HD Vtx only at present
-- [LED Strip improvements](#7-led-strip-improvements) including automatic colour selection based on the VTx channel, more Rainbow options, and more efficient use of CPU time for complex LED options.
-- [Angle and Horizon updates](#8-angle-and-horizon-mode-update) Really big changes here.  Angle mode is now much more responsive. The new 'Earth referencing' option keeps automatically adds just the right amount of 'co-ordinated' roll to keep the image stable while yawing. Horizon mode is a lot more fun to fly, and is an excellent introduction to Acro.
-- [Failsafe changes](#9-failsafe-changes) Minor changes only, mostly to improve safety in edge cases, with a minor change to the `RX_LOSS` message and with `NOT_DISARMED` replacing `BADRX` when the radio link becomes active while the arm switch is enabled.
-- [Dimmable RPM harmonics](#10-dimmable-rpm-harmonics) Allows attenuation of individual RPM harmonics if one of the three RPM filters isn't needed as much as the other two.  This can slightly reduce overall filter lag, especially in triblade setups.
-- [Adjustable initial dynamic idle value](#11-customisable-initial-dynamic-idle-percentage) This allows the user to modify the initial motor drive percentage when dynamic idle is enabled but you haven't yet taken off, in case the default of 5% is too low or too high.
-- [EzLanding](#12-ezlanding) Limit PID response when throttle is low and sticks are centered, calming aggressive reactions when landing.
-- [Low throttle TPA](#13-low-throttle-tpa) Allows TPA mediated inhibition at the very low end of the throttle range, for quads that are really excitable while waiting on the ground.  Optionally can be applied throughout the flight.
-- [CLI binding for TBS Rx](#14-crsf-binding-via-cli-for-tbs-receivers) - Useful when you can't get to the Bind button easily.
-- [Improved landings for wings](#19-other-changes-and-fixes) iTerm is now kept active for wings while gliding into land, at zero throttle.
-- [Changed Soft Serial pin assignment command](#15-changed-soft-serial-pin-assignment-cli-command) Use `RESOURCE SOFTSERIALTX 1 <pin>` instead of `RESOURCE SERIALTX11 <pin>`.
-- [Custom Build Options](#16-custom-build-options):
-	- [RACE_PRO](#161-race-pro-build-option) Includes RPM Limiter, Quick OSD, RC Stats, Pre-arm page, and changes a few default settings.
-    - [RPM Limiter](#162-rpm-limiter-build-option) Limits the maximum average RPM, for Spec racing.
-    - [Quick OSD](#163-quick-osd-menu-build-option) Adds an OSD page that allows the user to make most race-related changes in one place.
-    - [RC Stats](#164-rc-stats-osd-build-option) Modified Stats screen including throttle summary data. 
-    - [Pre-Arm page](#165-pre-arm-spec-race-settings-osd-build-option) Pre-arm screen that displays values of relevance to spec racing
-    - [GPS Lap Timer](#166-gps-lap-timer) Ever wanted to fly laps at a park and time yourself, without complicated extra hardware?  Add a GPS module and you can do exactly that.
-- [Blackbox Updates](#17-blackbox-and-logging-updates) RPM and pre-filter gyro included by default, 8 channels of debug data, awesome GPS mapping options.
-- [Other changes](#19-other-changes-and-fixes) RSSI now shows `dBm:channel` in diversity setups, Launch Control included always, DShot Telemetry independent of RPM filtering, Extended DShot Telementry, kaaak, many other small changes and fixes.
+- [Облачная сборка](#1-cloud-build) стала проще, надёжнее и аккуратнее.
+- [Подключение GPS-оборудования](#2-gps) стало гораздо лучше, с железобетонной поддержкой M10.
+- [Возврат домой по GPS](#3-gps-return-to-home-improvements) стал надёжнее и плавнее, может запускаться раньше, терпимее к ошибкам пользователя и эффективнее использует данные магнитометра.
+- [Магнитометры](#4-magnetometer-update) теперь работают гораздо лучше, чем раньше: улучшена информация в wiki, методы калибровки, добавлена поддержка магнитного склонения и улучшено отображение в Configurator. Теперь магнитометр эффективно помогает на этапах набора высоты, разворота и снижения в GPS Rescue.
+- [Отображение GPS-полётов в Blackbox](#5-mapping-of-gps-flights-within-blackbox-explorer-and-with-export-gpx) Стройте карту GPS-полётов прямо в приложении BlackBox или экспортируйте данные полёта в файл GPX для использования в онлайн-картах.
+- [Поддержка цветных шрифтов для HD VTx](#6-colour-fonts-in-supported-hd-vx) Пока это относится только к HD VTx Walksnail
+- [Улучшения светодиодной ленты](#7-led-strip-improvements), включая автоматический выбор цвета по каналу VTx, больше вариантов Rainbow и более эффективное использование времени CPU для сложных LED-эффектов.
+- [Обновления Angle и Horizon](#8-angle-and-horizon-mode-update) Здесь действительно большие изменения. Режим Angle теперь гораздо отзывчивее. Новая опция «Earth referencing» автоматически добавляет ровно столько «координированного» крена, чтобы изображение оставалось стабильным при рыскании. В режиме Horizon летать гораздо интереснее, и это отличное введение в Acro.
+- [Изменения failsafe](#9-failsafe-changes) Только небольшие изменения, в основном для повышения безопасности в граничных случаях: немного изменено сообщение `RX_LOSS`, а `BADRX` заменено на `NOT_DISARMED`, когда радиосвязь восстанавливается при включённом переключателе армирования.
+- [Регулируемые гармоники RPM](#10-dimmable-rpm-harmonics) Позволяет ослаблять отдельные гармоники RPM, если один из трёх RPM-фильтров нужен меньше двух других. Это может немного снизить общую задержку фильтрации, особенно на трёхлопастных пропеллерах.
+- [Настраиваемое начальное значение dynamic idle](#11-customisable-initial-dynamic-idle-percentage) Позволяет изменить начальный процент привода моторов, когда dynamic idle включён, но вы ещё не взлетели, если значение по умолчанию 5 % слишком мало или слишком велико.
+- [EzLanding](#12-ezlanding) Ограничивает реакцию PID при низком газе и стиках в центре, успокаивая резкие реакции при посадке.
+- [TPA на малом газу](#13-low-throttle-tpa) Позволяет подавление через TPA в самом низу диапазона газа для квадов, которые сильно возбуждаются, пока ждут на земле. Опционально может применяться на протяжении всего полёта.
+- [Привязка TBS Rx через CLI](#14-crsf-binding-via-cli-for-tbs-receivers) — полезно, когда трудно добраться до кнопки Bind.
+- [Улучшенные посадки для крыльев](#19-other-changes-and-fixes) Теперь у крылатых аппаратов iTerm остаётся активным при планировании на посадку на нулевом газу.
+- [Изменена команда назначения пинов Soft Serial](#15-changed-soft-serial-pin-assignment-cli-command) Используйте `RESOURCE SOFTSERIALTX 1 <pin>` вместо `RESOURCE SERIALTX11 <pin>`.
+- [Пользовательские параметры сборки](#16-custom-build-options):
+	- [RACE_PRO](#161-race-pro-build-option) Включает RPM Limiter, Quick OSD, RC Stats, экран Pre-arm и меняет несколько настроек по умолчанию.
+    - [RPM Limiter](#162-rpm-limiter-build-option) Ограничивает максимальные средние RPM для Spec-гонок.
+    - [Quick OSD](#163-quick-osd-menu-build-option) Добавляет страницу OSD, где можно в одном месте сделать большинство гоночных изменений.
+    - [RC Stats](#164-rc-stats-osd-build-option) Изменённый экран статистики, включающий сводку по газу. 
+    - [Экран Pre-Arm](#165-pre-arm-spec-race-settings-osd-build-option) Экран pre-arm, показывающий значения, важные для spec-гонок
+    - [GPS Lap Timer](#166-gps-lap-timer) Хотели когда-нибудь летать круги в парке и замерять время без сложного дополнительного оборудования? Добавьте GPS-модуль — и можно делать именно это.
+- [Обновления Blackbox](#17-blackbox-and-logging-updates) RPM и гироскоп до фильтрации теперь включены по умолчанию, 8 каналов отладочных данных, отличные возможности картографии GPS.
+- [Прочие изменения](#19-other-changes-and-fixes) RSSI теперь показывает `dBm:channel` в конфигурациях с diversity, Launch Control всегда включён, телеметрия DShot не зависит от фильтрации RPM, расширенная телеметрия DShot, kaaak, множество других мелких изменений и исправлений.
 
-## 1. Cloud Build
+## 1. Облачная сборка {#1-cloud-build}
 
-The cloud build system [introduced in 4.4](/docs/wiki/release/Betaflight-4-4-Release-Notes#1-cloud-build) retains the same user interface, but with lots of improvements.  Updates to board configurations should result in more reliable functionality after flashing.
+Система облачной сборки, [появившаяся в 4.4](/docs/wiki/release/Betaflight-4-4-Release-Notes#1-cloud-build), сохранила тот же интерфейс, но получила множество улучшений. Обновления конфигураций плат должны обеспечить более надёжную работу после прошивки.
 
-Most basic build options are included in the default group in the `Other Options box`, including AcroTrainer and both HD and SD OSD setups.
+Большинство базовых параметров сборки входят в группу по умолчанию в поле `Other Options box`, включая AcroTrainer и настройки OSD как для HD, так и для SD.
 
-The default Radio Protocol is CRSF, which automatically includes RF telementry (even though the Telemetry drop-down says 'none').
+Протокол радио по умолчанию — CRSF, который автоматически включает телеметрию RF (хотя в выпадающем списке Telemetry указано «none»).
 
-Typically a user would de-select the SD OSD option if they used only HD, and vice versa.
+Обычно пользователь снимает выбор опции SD OSD, если использует только HD, и наоборот.
 
-Most users will not require Acro Trainer or Pin IO, so these can be de-selected.
+Большинству пользователей не нужны Acro Trainer или Pin IO, поэтому их можно снять.
 
-To add other build options, such as other radio protocols, LED Strip, Magnetometers, etc, click somewhere in the `Other Options` box and choose from the drop-down.
+Чтобы добавить другие параметры сборки — другие протоколы радио, LED Strip, магнитометры и т. п., — щёлкните в поле `Other Options` и выберите из выпадающего списка.
 
-Thanks to: @blckmn, unit, haslinghuis, many others
+Спасибо: @blckmn, unit, haslinghuis, многим другим
 
-## 2. GPS
+## 2. GPS {#2-gps}
 
-The code connecting Betaflight to a GPS Module has been thoroughly overhauled.  For the majority of users, the data from the module will be more reliable, because we reconfigure the module to send exactly what we want, when we want it, and nothing else.  This loads the MPU less and improves reliability.
+Код подключения Betaflight к GPS-модулю полностью переработан. Для большинства пользователей данные от модуля станут надёжнее, поскольку мы перенастраиваем модуль так, чтобы он отправлял именно то, что нужно, когда нужно, и ничего лишнего. Это меньше нагружает MPU и повышает надёжность.
 
 :::note
 
-Some GPS modules that 'worked' in 4.4 may not work at all in 4.5.  This is typically because the module is not responding to standard UBLox auto-configuration requests.  Such a module may 'work' in 4.5 if auto-configuration is disabled, but is not likely to be as reliable as a configurable module.  We recommend either getting a newer (and better) M10 GPS module, or using uCenter or pyGpsClient to reset the module to defaults (which should accept external configuration requests).
+Некоторые GPS-модули, которые «работали» в 4.4, могут вообще не работать в 4.5. Обычно это связано с тем, что модуль не отвечает на стандартные запросы автоконфигурации UBlox. Такой модуль может «работать» в 4.5, если отключить автоконфигурацию, но вряд ли будет таким же надёжным, как настраиваемый модуль. Рекомендуем либо взять более новый (и лучший) GPS-модуль M10, либо использовать uCenter или pyGpsClient, чтобы сбросить модуль к значениям по умолчанию (он должен принимать внешние запросы конфигурации).
 
 :::
 
-When the FC boots, the auto-configuration code cycles the GPS Serial Port through the allowed baud rates until a successful connection is made.  Then we instruct the module to change its baud rate to match the user-requested baud rate, which defaults to 57600, and we re-connect at that baud rate.  We then detect the 'class' of GPS module (M10, M8 etc) so that we know what kind of configuration requests it will respond to, and re-configure it to send only the values we need (nav_pvt messages), and to not send any other data. This ensures that the traffic on the serial port is the absolute minimum required for our purposes.
+При загрузке FC код автоконфигурации перебирает допустимые скорости последовательного порта GPS, пока не установится успешное соединение. Затем мы даём модулю команду изменить скорость на запрошенную пользователем (по умолчанию 57600) и переподключаемся на этой скорости. После этого мы определяем «класс» GPS-модуля (M10, M8 и т. д.), чтобы знать, на какие запросы конфигурации он отвечает, и перенастраиваем его так, чтобы он отправлял только нужные нам значения (сообщения nav_pvt) и никаких других данных. Это гарантирует, что трафик на последовательном порту минимально необходим для наших целей.
 
-If the FC is connected to Configurator, the full satellite information list is also requested, so that we can populate the detailed satellite information list on the left side of Configurator's GPS tab.  Otherwise this information is not requested, because we do not require it while in flight, and it adds a lot of serial port traffic when enabled.
+Если FC подключён к Configurator, дополнительно запрашивается полный список информации о спутниках, чтобы заполнить подробный список спутников в левой части вкладки GPS в Configurator. В остальное время эта информация не запрашивается, поскольку в полёте она не нужна, а при включении создаёт много трафика на последовательном порту.
 
-The CPU cost and task timing for GPS data has been extensively reviewed and optimised.  Even so, GPS Rescue puts a huge load on a CPU.  For reliability it is best to use a 4k PID loop on most processors, especially at 57600 baud.  More information about CPU load vs Baud Rate is available in the [GPS Rescue documentation](/docs/wiki/guides/current/GPS-Rescue).  The CLI `tasks` command may be used to check CPU usage and task over-runs when evaluating the impact of baud rate in relation to PID loop frequency.
+Стоимость по CPU и тайминг задач для данных GPS тщательно проверены и оптимизированы. И всё же GPS Rescue создаёт огромную нагрузку на CPU. Для надёжности на большинстве процессоров лучше использовать цикл PID 4k, особенно на 57600 бод. Подробнее о нагрузке CPU в зависимости от скорости передачи см. в [документации GPS Rescue](/docs/wiki/guides/current/GPS-Rescue). Команда CLI `tasks` позволяет проверить загрузку CPU и переполнения задач при оценке влияния скорости передачи в связи с частотой цикла PID.
 
-The UBlox module 'class', and the baud rate it is actually connected at, may be checked with the CLI `status` command.
+«Класс» модуля UBlox и фактическую скорость соединения можно проверить командой CLI `status`.
 
-The `GPS_CONNECTION` debug has been added, including a number of fields to help debug GPS task baud rates during the connection process, CPU cost, and ongoing execution times and intervals.
+Добавлена отладка `GPS_CONNECTION`, включающая ряд полей для отладки скоростей задачи GPS в процессе соединения, стоимости CPU, а также текущих времён выполнения и интервалов.
 
-Note that the GPS module must be powered up at the same time as the FC for it to be correctly configured.
+Учтите, что GPS-модуль должен включаться одновременно с FC, чтобы он корректно настраивался.
 
-NMEA support is now very limited.  Using NMEA is not recommended.  Modern M10 GPS modules with a backup battery are highly recommended.
+Поддержка NMEA теперь очень ограничена. Использовать NMEA не рекомендуется. Настоятельно рекомендуются современные GPS-модули M10 с резервной батареей.
 
-There should be no need for a user with an M8 or higher UBlox module to customise it in any way, e.g. with uCenter, unless it is somehow strangely locked and unresponsive to normal UBlox configuration commands.  They should essentially all work 'out of the box'.
+Пользователю модуля UBlox M8 или выше не должно быть нужды как-либо его настраивать, например через uCenter, если только он не заблокирован странным образом и не реагирует на обычные команды конфигурации UBlox. По сути все они должны работать «из коробки».
 
-The Configurator GPS has been improved a lot with a much more clear map, and a simplified and more relevant satellite information display.
+GPS в Configurator сильно улучшен: карта стала намного понятнее, а отображение информации о спутниках — проще и полезнее.
 
-Thanks to: unit(freasy), ctzsnooze, ledvinap, SteveCEvans, rabbitAmbulance, haslinghuis
+Спасибо: unit(freasy), ctzsnooze, ledvinap, SteveCEvans, rabbitAmbulance, haslinghuis
 
-## 3. GPS Return to Home Improvements
+## 3. Улучшения возврата домой по GPS {#3-gps-return-to-home-improvements}
 
-In 4.5 there was a determined effort to make GPS Rescue even more reliable and precise than in 4.4.  Many significant changes and improvements were implemented.
+В 4.5 была целенаправленная работа над тем, чтобы сделать GPS Rescue ещё надёжнее и точнее, чем в 4.4. Реализовано много значительных изменений и улучшений.
 
-Task timing was carefully optimised.
+Тайминг задач тщательно оптимизирован.
 
-Note: for most standard F4xx GPS Rescue builds, looptime should not exceed 4k, to provide enough clock cycles for all the required sensor data to be analyzed and handled properly.
+Примечание: для большинства стандартных сборок GPS Rescue на F4xx looptime не должен превышать 4k, чтобы хватало тактов для анализа и корректной обработки всех необходимых данных датчиков.
 
-In 4.4, if there was significant drift, due to wind, when initiating GPS Rescue, and a long climb period, the quad could think that it was flying nose-forward in the direction of the drift.  This caused the initial yaw correction to be wrong, and the quad would then fly off in the wrong direction, often at high speed.  After a few seconds, it would correct, but take a wide arc to return to the correct heading.  4.5 improves this considerably, with special code to avoid drift-based errors.
+В 4.4, если при запуске GPS Rescue был значительный снос из-за ветра и долгий период набора высоты, квад мог решить, что летит носом вперёд в направлении сноса. Это приводило к неверной начальной коррекции рыскания, и квад улетал не в ту сторону, часто на высокой скорости. Через несколько секунд он исправлялся, но возвращался к правильному курсу по широкой дуге. В 4.5 это значительно улучшено: есть специальный код, избегающий ошибок из-за сноса.
 
-In 4.4, wings would have difficulty determining the correct arrow position, and this has been considerably improved in 4.5.
+В 4.4 у крылатых аппаратов были трудности с определением правильного положения стрелки; в 4.5 это значительно улучшено.
 
-A lot of checking and optimising the Mag code has been done (see later), and it now integrates really well with GPS Rescue.
+Проведено много проверок и оптимизаций кода магнитометра (см. ниже), и теперь он очень хорошо интегрируется с GPS Rescue.
 
-In 4.5, if Mag is properly oriented, configured, and calibrated, and is confirmed to return reliable heading information, the quad should rotate correctly at the start of a rescue, and point directly to home every time, regardless of drift.  This significantly improves safety of a rescue on windy days.
+В 4.5, если магнитометр правильно ориентирован, настроен и откалиброван и подтверждено, что он выдаёт надёжную информацию о курсе, квад должен правильно разворачиваться в начале rescue и каждый раз указывать прямо на дом независимо от сноса. Это значительно повышает безопасность rescue в ветреные дни.
 
-In 4.4, if there was a long descent phase on windy day, the quad could overshoot home and then need to turn 180 degrees to get back against the wind, which could result in a fast spiral descent with a rough landing.  In 4.5, this should be much less of a problem, because we don't start to pitch forward after an overshoot until the yaw heading is largely corrected.  In 4.5, a properly oriented, configured and validated Mag will improve heading control on windy days during the descent phase.
+В 4.4, если в ветреный день был долгий этап снижения, квад мог проскочить домашнюю точку и затем должен был развернуться на 180 градусов, чтобы вернуться против ветра, что могло привести к быстрому спиральному снижению с жёсткой посадкой. В 4.5 это должно быть гораздо меньшей проблемой, поскольку после проскакивания мы не начинаем наклоняться вперёд, пока курс рыскания в основном не скорректирован. В 4.5 правильно ориентированный, настроенный и проверенный магнитометр улучшит управление курсом в ветреные дни на этапе снижения.
 
-GPS Rescue can now be initiated directly overhead, in an emergency, eg when flying LOS, so long as the machine is more than the minimum allowed initiation height.  In this situation, the quad will climb, fly out to the minimum distance, turn back to home, and enter a normal rescue at that point.  This should only be used in an emergency, because the heading the quad will initially take is quite unpredictable, depending mostly on prior drift direction and velocity.
+Теперь GPS Rescue можно запустить прямо над головой в аварийной ситуации, например при полётах LOS, если аппарат находится выше минимально допустимой высоты запуска. В этой ситуации квад наберёт высоту, отлетит на минимальную дистанцию, развернётся к дому и в этой точке войдёт в обычный rescue. Использовать это следует только в аварийной ситуации, поскольку начальный курс квада довольно непредсказуем и в основном зависит от прежнего направления и скорости сноса.
 
-The sanity checks are now a bit less intrusive and should be less likely to trigger except when they absolutely are required.  In particular, initiating too close will let it descend slowly in 'do nothing' mode until it lands or the user regains control.
+Проверки корректности теперь чуть менее навязчивы и должны срабатывать реже — только когда это абсолютно необходимо. В частности, при слишком близком запуске квад медленно снизится в режиме «ничего не делать», пока не сядет или пока пользователь не вернёт контроль.
 
-The GPS tab in Configurator has been updated to include a more useful satellite list and to show the Mag heading information.
+Вкладка GPS в Configurator обновлена: добавлен более полезный список спутников и отображение курса по магнитометру.
 
-An edge case issue where the motors could spin up if the Rx link initiated at a vulnerable time, and when GPS Rescue was set to ignore home point, was fixed.
+Исправлена редкая проблема, когда моторы могли раскрутиться, если связь Rx устанавливалась в уязвимый момент, а GPS Rescue был настроен игнорировать домашнюю точку.
 
-Please carefully read the [GPS Rescue 4.5 documentation](/docs/wiki/guides/current/GPS-Rescue) for more information.
+Подробнее читайте [документацию GPS Rescue 4.5](/docs/wiki/guides/current/GPS-Rescue).
 
-Thanks to: ctzsnooze, ledvinap, SteveCEvans, Zzyzx, haslinghuis
+Спасибо: ctzsnooze, ledvinap, SteveCEvans, Zzyzx, haslinghuis
 
-## 4. Magnetometer update
+## 4. Обновление магнитометра {#4-magnetometer-update}
 
-Magentometers now work really well.  However, it's fair to say that they are absolutely NOT plug and play.  The user will need to carefully read the documentation and absolutely must get the orientation and calibration of the mag right, and must validate that correct headings are returned (eg by comparing to a compass on a phone), regardless of the orientation of the quad.  It is quite challenging to do, but rewarding when completed.
+Магнитометры теперь работают действительно хорошо. Однако справедливо сказать, что они абсолютно НЕ работают по принципу plug and play. Пользователю нужно внимательно прочитать документацию, обязательно правильно задать ориентацию и калибровку магнитометра и убедиться, что он выдаёт правильный курс (например, сравнив с компасом в телефоне) при любой ориентации квада. Это довольно сложно, но результат того стоит.
 
-This code was extensively revised, with a lot of improvement in compass task scheduling and driver support.
+Этот код был существенно переработан: сильно улучшены планирование задачи компаса и поддержка драйверов.
 
-Previously, the compass task ran at 10Hz, but its state engine meant that new mag data arrived at half or a third of that rate.
+Раньше задача компаса работала на 10 Гц, но из-за её конечного автомата новые данные магнитометра поступали с вдвое или втрое меньшей частотой.
 
-In 4.5 we receive compass data values at the highest rate supported by the chip.  In the case of the QMC5883L, this is 200Hz, and for the older HMC5883L, it is 80Hz.  This greatly improves the accuracy of the calibration process, and reduces data lag issues.
+В 4.5 мы получаем данные компаса с максимальной частотой, которую поддерживает микросхема. Для QMC5883L это 200 Гц, а для более старого HMC5883L — 80 Гц. Это значительно повышает точность калибровки и уменьшает проблемы с задержкой данных.
 
-The biggest improvement is in our calibration process.  It now works much better, giving consistent results, when the previous code was almost a random number generator.
+Самое большое улучшение — в процессе калибровки. Теперь он работает гораздо лучше и даёт стабильные результаты, тогда как прежний код был почти генератором случайных чисел.
 
-We can now use `set mag_declination` in the CLI to enter our local Magnetic Declination value and better correct Magnetic to True North.
+Теперь можно использовать `set mag_declination` в CLI, чтобы ввести местное значение магнитного склонения и точнее пересчитывать магнитный курс в истинный север.
 
-The Configurator now displays Mag Heading in the GPS Rescue tab, and rotates the icon in the map to reflect the Mag Heading (note that the map only appears after we get a 3D fix).
+Configurator теперь отображает курс по магнитометру на вкладке GPS Rescue и поворачивает значок на карте в соответствии с этим курсом (учтите, что карта появляется только после получения 3D-фикса).
 
-A [detailed note](https://betaflight.com/docs/wiki/guides/current/Magnetometer) now explains how magnetometers work, how to orient the mag and check that the orientation is correct, how to calibrate the mag and how to check the calibration, how to set the correct declination value in the CLI etc.
+[Подробная заметка](https://betaflight.com/docs/wiki/guides/current/Magnetometer) теперь объясняет, как работают магнитометры, как ориентировать магнитометр и проверить правильность ориентации, как его калибровать и проверять калибровку, как задать правильное значение склонения в CLI и т. д.
 
-Users can now set up a Mag and be sure that it works.
+Теперь пользователи могут настроить магнитометр и быть уверены, что он работает.
 
-Note that Mag units must be mounted as far as possible away from motors and high-current wires or the data will be extremely noisy, almost unusably so.  Getting clean data from a Mag on a 5in quad is quite difficult.
+Учтите, что модуль магнитометра нужно устанавливать как можно дальше от моторов и силовых проводов, иначе данные будут крайне шумными, почти непригодными. Получить чистые данные с магнитометра на 5-дюймовом кваде довольно трудно.
 
-Important: note that after initiating a calibration, the frame of the quad must be 
-'tapped' hard to start the 30s data acquisition period.  This was introduced to give the user time to get ready to start collecting data.  This tap must be done within 15s of initiating the calibration.  If no tap is detected, the old values will not be updated.
+Важно: учтите, что после запуска калибровки нужно сильно 
+«постучать» по раме квада, чтобы начать 30-секундный период сбора данных. Это сделано, чтобы дать пользователю время подготовиться к сбору данных. Постучать нужно в течение 15 с после запуска калибровки. Если стук не обнаружен, старые значения не обновятся.
 
-The `MAG_CALIB` and `MAG_TASK_RATE` debugs have been added to investigate calibration and scheduling issues.
+Добавлены отладки `MAG_CALIB` и `MAG_TASK_RATE` для исследования проблем калибровки и планирования.
 
-Please read the [note](/docs/wiki/guides/current/Magnetometer) carefully, and test it thoroughly, before using the Mag in a GPS Rescue.  Note that the current default for GPS Rescue is to use the Mag.  If you are not 100% sure that your Mag is working, don't use it.
+Пожалуйста, внимательно прочитайте [заметку](/docs/wiki/guides/current/Magnetometer) и thoroughly протестируйте магнитометр, прежде чем использовать его в GPS Rescue. Учтите, что текущее значение по умолчанию для GPS Rescue — использовать магнитометр. Если вы не уверены на 100 %, что магнитометр работает, не используйте его.
 
-Thanks to: pichim, ctzsnooze, SteveCEvans, ledvinap
+Спасибо: pichim, ctzsnooze, SteveCEvans, ledvinap
 
-## 5. Mapping of GPS flights within Blackbox Explorer and with Export GPX
+## 5. Карта GPS-полётов в Blackbox Explorer и экспорт GPX {#5-mapping-of-gps-flights-within-blackbox-explorer-and-with-export-gpx}
 
-Two awesome mapping features for GPS users who have made a log file that contains GPS data.
+Две отличные функции картографии для GPS-пользователей, у которых есть лог-файл с данными GPS.
 
-`Export GPX` enables the `Export GPX` button at the top of the BBE window when a log file with GPS data is opened.  The exported `.gpx` file can be imported into online mapping software, such as [gpxStudio](https://gpx.studio), drawing your flights over a map.
+`Export GPX` активирует кнопку `Export GPX` в верхней части окна BBE, когда открыт лог-файл с данными GPS. Экспортированный файл `.gpx` можно импортировать в онлайн-карты, например [gpxStudio](https://gpx.studio), и нарисовать свои полёты на карте.
 
-Detailed explanatory video [here](https://www.youtube.com/watch?v=dhgQ8aPUq_U).
-For more information see [PR 614](https://github.com/betaflight/blackbox-log-viewer/pull/614)
+Подробное видео с объяснением [здесь](https://www.youtube.com/watch?v=dhgQ8aPUq_U).
+Подробнее см. [PR 614](https://github.com/betaflight/blackbox-log-viewer/pull/614)
 
-`Within BBE GPS Mapping` shows a smaller, simple map within Blackbox explorer itself.  To open the map, user only has to click the view/hide map icon from the `Overlay` group of menu icons (at the top of the normal blackbox screen).
+`Within BBE GPS Mapping` показывает небольшую простую карту прямо в Blackbox explorer. Чтобы открыть карту, достаточно нажать значок показа/скрытия карты в группе значков меню `Overlay` (в верхней части обычного экрана blackbox).
 
-The position of the quad moves over the map as the cursor moves through the file.  The colour trail can show altitude (see the 'cog' for BBE settings to configure this).
+Положение квада перемещается по карте по мере перемещения курсора по файлу. Цветной след может показывать высоту (см. «шестерёнку» настроек BBE, чтобы это настроить).
 
-For more information see [PR 613](https://github.com/betaflight/blackbox-log-viewer/pull/613)
+Подробнее см. [PR 613](https://github.com/betaflight/blackbox-log-viewer/pull/613)
 
-Thanks for both to: bonchan
+Спасибо за обе: bonchan
 
-## 6. Colour fonts in supported HD Vx
+## 6. Цветные шрифты в поддерживаемых HD VTx {#6-colour-fonts-in-supported-hd-vx}
 
-White, green, orange or red colours can now be used for text and symbols are now supported for compatible HD Vtx modules, eg Walksnail.
+Белый, зелёный, оранжевый и красный цвета теперь можно использовать для текста и символов на совместимых модулях HD VTx, например Walksnail.
 
-See: [PR 13005](https://github.com/betaflight/betaflight/pull/13005)
+См.: [PR 13005](https://github.com/betaflight/betaflight/pull/13005)
 
-Thanks to: SteveCEvans
+Спасибо: SteveCEvans
 
-## 7. LED Strip improvements
+## 7. Улучшения светодиодной ленты {#7-led-strip-improvements}
 
-### 7.1 Set RACE mode LED Strip colour automatically, based on VTx channel
+### 7.1 Автоматическая установка цвета LED-ленты в режиме RACE по каналу VTx {#71-set-race-mode-led-strip-colour-automatically-based-on-vtx-channel}
 
-The RACE LED Strip mode is a simple way to set all LEDs to a set colour.
+Режим RACE светодиодной ленты — простой способ задать всем светодиодам один цвет.
 
-In 4.5 the LED Strip colour can now be automatically set according to the user's VTx channel. Enter `set ledstrip_profile = RACE` and `set ledstrip_race_color = BLACK` (disabled) to activate.  The VTx should use RaceBand frequencies.  Resulting colours should be Whilte, Red, Orange, Yellow, Green, Blue, Violet, Pink for R1-R8 respectively.
+В 4.5 цвет светодиодной ленты теперь можно автоматически задавать по каналу VTx пользователя. Для активации введите `set ledstrip_profile = RACE` и `set ledstrip_race_color = BLACK` (отключено). VTx должен использовать частоты RaceBand. Получаемые цвета для R1–R8: белый, красный, оранжевый, жёлтый, зелёный, синий, фиолетовый, розовый соответственно.
 
-The LED control page settings are ignored when the RACE `ledstrip_profile` is active.  Normal functionality is returned with `set ledstrip_profile = STATUS`.
+Когда активен профиль `ledstrip_profile` RACE, настройки страницы управления LED игнорируются. Обычная функциональность возвращается командой `set ledstrip_profile = STATUS`.
 
-For more information see [PR 13096](https://github.com/betaflight/betaflight/pull/13096)
+Подробнее см. [PR 13096](https://github.com/betaflight/betaflight/pull/13096)
 
-Thanks to: cruwaller
+Спасибо: cruwaller
 
-### 7.2. LED Strip rainbow colour effect updates
+### 7.2. Обновления эффекта радуги светодиодной ленты {#72-led-strip-rainbow-colour-effect-updates}
 
-Configurator support were added for Rainbow LED Strip effect. It can be used now at the same time with the Larson/Blink effect.
-Brightness of the strip, colour delta and frequency of the Rainbow effect can be changed with sliders now.
+Добавлена поддержка эффекта радуги светодиодной ленты в Configurator. Теперь его можно использовать одновременно с эффектом Larson/Blink.
+Яркость ленты, дельта цвета и частота эффекта радуги теперь изменяются ползунками.
 
-See: [PR 12323](https://github.com/betaflight/betaflight/pull/12323), [PR 12995](https://github.com/betaflight/betaflight/pull/12995)
+См.: [PR 12323](https://github.com/betaflight/betaflight/pull/12323), [PR 12995](https://github.com/betaflight/betaflight/pull/12995)
 
-Thanks to: ASDosjani
+Спасибо: ASDosjani
 
-### 7.3. Reduced CPU impact when using complex LED Strip effects
+### 7.3. Снижение нагрузки на CPU при использовании сложных эффектов светодиодной ленты {#73-reduced-cpu-impact-when-using-complex-led-strip-effects}
 
-Complex effects like Rainbow and Larson scanner effects can require a lot of CPU time, especially when may LEDs are involved.  Mr. Steve C Evans has again helped out by limiting the task time per CPU cycle to a max of approximately 20uS.  Previously, the Rainbow effect could cost more than 100uS, causing issues at 8k8k and some 8k4k builds.
+Сложные эффекты, такие как Rainbow и эффекты сканирования Larson, могут требовать много времени CPU, особенно когда задействовано много светодиодов. Steve C Evans снова помог, ограничив время задачи на цикл CPU максимум примерно 20 мкс. Раньше эффект Rainbow мог стоить более 100 мкс, вызывая проблемы на сборках 8k8k и некоторых 8k4k.
 
-Always check your `Tasks` command in the CLI before, and after, enabling complex LED modes, to confirm that they do not require too much CPU or cause task over-runs.
+Всегда проверяйте команду CLI `Tasks` до и после включения сложных режимов LED, чтобы убедиться, что они не требуют слишком много CPU и не вызывают переполнения задач.
 
-Simple LED Strip functions like RACE or BEACON modes require only 5-6uS.
+Простые функции светодиодной ленты, такие как режимы RACE или BEACON, требуют всего 5–6 мкс.
 
-See: [PR 13218](https://github.com/betaflight/betaflight/pull/13218)
+См.: [PR 13218](https://github.com/betaflight/betaflight/pull/13218)
 
-Thanks to: Mr. Steve
+Спасибо: Mr. Steve
 
-## 8. Angle and Horizon Mode update
+## 8. Обновление режимов Angle и Horizon {#8-angle-and-horizon-mode-update}
 
-Angle and Horizon modes are completely different from 4.4.
+Режимы Angle и Horizon полностью отличаются от 4.4.
 
-Angle mode is a lot snappier, due to `angle_feedforward`.  High angle P values, which used to cause oscillation, are no longer needed.  At P values which do not oscillate, the responsiveness to stick inputs is much quicker, so there's no need for high angle P anymore.
+Режим Angle стал гораздо отзывчивее благодаря `angle_feedforward`. Высокие значения angle P, которые раньше вызывали колебания, больше не нужны. При значениях P, не вызывающих колебаний, реакция на отклонения стиков гораздо быстрее, так что необходимость в высоком angle P отпала.
 
-Angle mode now uses the user's RC Rate settings to determine stick feel, facilitating the transition to Acro or Horizon.  Angle no longer has its own specific stick configuration via the old angle expo commands.  Angle mode users can use Rates Profiles to store up to four different Rates configurations for use in angle mode, and swap in-flight.  The center sensitivity value in Angle Mode is shown in the lower right corner of Configurator's  Rates Graph. For more information about setting Rates, see [PR 12231](https://github.com/betaflight/betaflight/pull/12231).
+Теперь режим Angle использует настройки RC Rate пользователя для определения ощущения стиков, что облегчает переход к Acro или Horizon. У Angle больше нет собственной конфигурации стиков через старые команды angle expo. Пользователи режима Angle могут использовать профили rates, чтобы хранить до четырёх разных конфигураций rates для режима Angle и переключать их в полёте. Значение центральной чувствительности в режиме Angle отображается в правом нижнем углу графика rates в Configurator. Подробнее о настройке rates см. [PR 12231](https://github.com/betaflight/betaflight/pull/12231).
 
-Angle Mode will feel very different from before, partly because the stick response is so much quicker, and partly because the rates curve method is very different.  Once re-configured, the new method makes the transition to Horizon and Acro much smoother.
+Режим Angle будет ощущаться совсем иначе: отчасти потому, что реакция на стики гораздо быстрее, отчасти потому, что метод кривой rates совсем другой. После перенастройки новый метод делает переход к Horizon и Acro гораздо плавнее.
 
-Angle Mode is now 'earth referenced' by default.  This means that a pure yaw stick input, while pitched forward, will result in a perfectly coordinated turn.  This code, by Chris Rosser, mixes in exactly the right amount of roll so that the horizon stays 'level' in the camera.  It also helps stabilise the quad during fast yaw inputs in Angle mode and improves GPS Rescue.
+Теперь режим Angle по умолчанию «привязан к земле» (earth referenced). Это значит, что чистое отклонение стика рыскания при наклоне вперёд даёт идеально координированный разворот. Этот код от Chris Rosser подмешивает ровно нужное количество крена, чтобы горизонт оставался «ровным» в камере. Он также помогает стабилизировать квад при быстрых отклонениях рыскания в режиме Angle и улучшает GPS Rescue.
 
-Roll inputs in angle mode will always add extra roll, and the 'horizon' in the camera will respond accordingly, if that's what the pilot wants to achieve.
+Отклонения крена в режиме Angle всегда добавляют дополнительный крен, и «горизонт» в камере отреагирует соответственно, если пилот этого хочет.
 
-The earth referencing behavior can be disabled with `set angle_earth_ref = 0`, or its strength halved with `set angle_earth_ref = 50`.  Whoop racers may well prefer to disable it, however most beginners, and anyone doing cinematic shooting in Angle mode, should find it really nice.
+Поведение earth referencing можно отключить командой `set angle_earth_ref = 0` или вдвое уменьшить его силу командой `set angle_earth_ref = 50`. Гонщики на whoop вполне могут предпочесть отключить его, однако большинству новичков и всем, кто снимает кинематографичное видео в режиме Angle, оно должно очень понравиться.
 
-Angle and Horizon mode motor control is now significantly smoother, due to filtering refactoring and optimisation.  This reduces motor heat and camera jello.
+Управление моторами в режимах Angle и Horizon теперь значительно плавнее благодаря рефакторингу и оптимизации фильтрации. Это снижает нагрев моторов и «желе» в камере (jello).
 
-Horizon mode has been changed a lot.  Horizon mode provides self-levelling when the sticks are centered and the quad is close to being flat, but flies like acro at higher stick angles or when the quad is steeply angled.  The 'self-levelling' strength, when the sticks are in the center region and the quad is nearly flat, can be as strong, or as gentle, as the pilot likes.  The angle of the frame at which there is no self-levelling can als be adjusted.  With the default settings, flips and rolls to be performed, and even inverted hangs, because by default there is a 'null' or 'no-levelling' zone while fully inverted (just like acro).  Take care... and have fun!
+Режим Horizon сильно изменился. Horizon обеспечивает самовыравнивание, когда стики в центре, а квад близок к горизонтали, но летает как acro при больших отклонениях стиков или сильном наклоне квада. Сила «самовыравнивания», когда стики в центральной зоне и квад почти горизонтален, может быть такой сильной или мягкой, как нравится пилоту. Также можно настроить угол рамы, при котором самовыравнивание отсутствует. Со значениями по умолчанию можно выполнять сальто и бочки и даже висеть вверх ногами, поскольку по умолчанию при полном перевороте есть «нулевая» зона без выравнивания (как в acro). Осторожно... и получайте удовольствие!
 
-For more information, and sample configuration snippets, see [PR 12231](https://github.com/betaflight/betaflight/pull/12231)
+Подробнее и примеры фрагментов конфигурации см. [PR 12231](https://github.com/betaflight/betaflight/pull/12231)
 
-Thanks to: ChrisRosser, ctzsnooze, ledvinap, haslinghuis
+Спасибо: ChrisRosser, ctzsnooze, ledvinap, haslinghuis
 
-## 9. Failsafe changes
+## 9. Изменения failsafe {#9-failsafe-changes}
 
-Failsafe indicators at the time on Rx loss are slightly different, and some safety related issues have been fixed.
+Индикаторы failsafe при потере Rx немного отличаются, а некоторые вопросы безопасности исправлены.
 
-If `RXLOSS` is triggered by 100ms of no valid data, the message will appear in the OSD for a minimum period of 1.0s, instead of clearing immediately.  This is consistent with the arming block after Rx loss, which persists for 1.0s by default, even a brief loss of signal.
+Если `RXLOSS` срабатывает из-за 100 мс без корректных данных, сообщение отображается в OSD минимум 1,0 с, вместо того чтобы сразу исчезнуть. Это согласуется с блокировкой армирования после потери Rx, которая по умолчанию сохраняется 1,0 с даже при кратковременной потере сигнала.
 
-The change prevents a potentially dangerous arming conditions which could arise if GPS Rescue was active and the Rx signal at arm time was unreliable, or the user armed then quickly disarmed.
+Это изменение предотвращает потенциально опасные условия армирования, которые могли возникнуть, если GPS Rescue был активен, а сигнал Rx в момент армирования был ненадёжным, или если пользователь заarmировался и быстро разarmировался.
 
-Additionally, on restoration of signal, the `failsafe_recovery_delay` period is now 500ms, recovering twice as fast as before after signal is restored.
+Кроме того, при восстановлении сигнала период `failsafe_recovery_delay` теперь составляет 500 мс, то есть восстановление происходит вдвое быстрее, чем раньше.
 
-Finally, the `BADRX` OSD message now says `NOT_DISARMED`.  This occurs when the Rx signal has recovered, or has just been detected, but the arming switch has been left in the Armed position.  The new message provides a better explanation to the user that they must Disarm before attempting to re-arm after signal loss.
+Наконец, сообщение OSD `BADRX` теперь называется `NOT_DISARMED`. Оно появляется, когда сигнал Rx восстановился или только что обнаружен, но переключатель армирования оставлен в положении Armed. Новое сообщение лучше объясняет пользователю, что перед повторным армированием после потери сигнала нужно разarmироваться.
 
-For more information, see [PR 13033](https://github.com/betaflight/betaflight/pull/13033).
+Подробнее см. [PR 13033](https://github.com/betaflight/betaflight/pull/13033).
 
 Thanks to: ctzsnooze
 
-## 10. Dimmable RPM Harmonics
+## 10. Регулируемые гармоники RPM {#10-dimmable-rpm-harmonics}
 
-With this feature, the user can adjust the 'strength' or 'weight' of each of the three RPM filters, individually.  A weight of 100 applies the filter at full strength, while 0 means 'completely off'.  The Q factor of the RPM filter still sets the 'width' of each filter.
+С помощью этой функции пользователь может настраивать «силу» или «вес» каждого из трёх RPM-фильтров по отдельности. Вес 100 применяет фильтр на полную силу, а 0 означает «полностью выключен». Q-фактор RPM-фильтра по-прежнему задаёт «ширину» каждого фильтра.
 
-With a triblade prop, there are typically three harmonics of the motor frequency that generate RPM-dependent noise:
-- the first harmonic of the motor frequency is at the same frequency as the motors, in Hz, and typically is the strongest,
-- the second harmonic, which is at twice the motor frequency, and
-- the third harmonic, which is at three times the motor frequency.
+С трёхлопастным пропеллером обычно есть три гармоники частоты моторов, создающие зависящий от RPM шум:
+- первая гармоника частоты моторов совпадает по частоте с моторами в Гц и обычно самая сильная,
+- вторая гармоника — на удвоенной частоте моторов, и
+- третья гармоника — на утроенной частоте моторов.
 
-In many tri-blade situations, we usually see three harmonics.  Typically the first is strongest, the second almost invisible, and the third is a bit less than the first.
+Во многих конфигурациях с трёхлопастными пропеллерами мы обычно видим три гармоники. Как правило, первая самая сильная, вторая почти невидима, а третья немного слабее первой.
 
-The relative strength of each harmonic may be visualised if a blackbox log is recorded.  A throttle vs frequency or rpm vs frequency spectrum graph, from un-filtered gyro, can be compared to 'filtered' gyro.  Typically, with the default filtering, we see very strong attenuation of all three harmonics.
+Относительную силу каждой гармоники можно увидеть, если записать лог blackbox. График спектра «газ — частота» или «RPM — частота» по нефильтрованному гироскопу можно сравнить с «отфильтрованным» гироскопом. Обычно при фильтрации по умолчанию мы видим очень сильное ослабление всех трёх гармоник.
 
-With tri-blade pops, the second harmonic often needs very little filtering to reduce its noise contribution to acceptable levels.  The third harmonic may need less filtering than the first.
+С трёхлопастными пропеллерами второй гармонике часто нужно очень мало фильтрации, чтобы снизить её вклад в шум до приемлемого уровня. Третьей гармонике может требоваться меньше фильтрации, чем первой.
 
-With this feature, we could, for example, use `set rpm_filter_weights = 100, 0, 80`.  This effectively disables the second harmonic and applies 80% of the normal filter strength to the third harmonic.  Previously it was not possible to selectively remove the second harmonic filter, but now we can.  By checking the end result in a log, we can now use only just as much RPM filtering as we need.
+С этой функцией мы можем, например, использовать `set rpm_filter_weights = 100, 0, 80`. Это фактически отключает вторую гармонику и применяет 80 % обычной силы фильтра к третьей гармонике. Раньше нельзя было выборочно убрать фильтр второй гармоники, а теперь можно. Проверяя итог по логу, теперь можно применять ровно столько RPM-фильтрации, сколько нужно.
 
-The main benefit of this is reduced filter delay, compared to running all three filters at full strength, and this may improve propwash.
+Главная выгода — снижение задержки фильтрации по сравнению с работой всех трёх фильтров на полную силу, что может улучшить поведение в propwash.
 
-With bi-blade props, we typically only see a first harmonic and a weaker second harmonic.  We may find that `set rpm_filter_weights = 100, 80, 0` gives acceptable results.
+С двухлопастными пропеллерами обычно видна только первая гармоника и более слабая вторая. Может оказаться, что `set rpm_filter_weights = 100, 80, 0` даёт приемлемые результаты.
 
-Note that the Q factor sets the 'width' of the RPM filter, with the same value being applied to each filter.
+Учтите, что Q-фактор задаёт «ширину» RPM-фильтра, и одно и то же значение применяется ко всем фильтрам.
 
-This is an advanced tuning option because sometimes the motor noise in a spectrum from un-filtered gyro can seem acceptable, but those small amounts of residual motor noise in the post filter gyro can cause a large effect downstream in Dterm. Hence we recommend using the frequency PSD spectrogram in PID toolbox, or making a spectrum from the D value or a motor trace in Blackbox Log viewer.  It's best to have only just enough RPM filtering that the motor harmonic lines are only just not visible in a D or motor trace spectrum.
+Это продвинутая опция настройки: иногда шум моторов в спектре нефильтрованного гироскопа кажется приемлемым, но небольшие остатки шума моторов в гироскопе после фильтра могут дать большой эффект далее в D-составляющей. Поэтому рекомендуем использовать спектрограмму PSD частот в PID toolbox или строить спектр по значению D либо по трейсу моторов в Blackbox Log viewer. Лучше иметь ровно столько RPM-фильтрации, чтобы линии гармоник моторов были едва не видны в спектре D или трейса моторов.
 
-If in doubt, when fine-tuning RPM filters with tri-blades, we recommend enabling all 3 RPM RPM filters, and start by making all three RPM filters narrower, by stepwise increasing the Q from the default of 500 up to a max of 1000, and checking the noise at each step. After this we can use this feature to reduce the weight of the 2nd and 3rd harmonic individually, and assess the impact on overall noise.
+Если сомневаетесь при тонкой настройке RPM-фильтров с трёхлопастными пропеллерами, рекомендуем включить все 3 RPM-фильтра и начать с сужения всех трёх, пошагово увеличивая Q с 500 по умолчанию до максимума 1000 и проверяя шум на каждом шаге. После этого можно с помощью этой функции по отдельности уменьшить вес 2-й и 3-й гармоник и оценить влияние на общий шум.
 
-For more information, see [PR 12838](https://github.com/betaflight/betaflight/pull/12838).
+Подробнее см. [PR 12838](https://github.com/betaflight/betaflight/pull/12838).
 
-Thanks to: karatebrot, mikeNomatter, SupaflyFPV, bw1129
+Спасибо: karatebrot, mikeNomatter, SupaflyFPV, bw1129
 
-## 11. Customisable initial Dynamic Idle percentage
+## 11. Настраиваемый начальный процент Dynamic Idle {#11-customisable-initial-dynamic-idle-percentage}
 
-After arming, but before airmode activates, dynamic idle is active but the maximum allowed throttle increase is limited.  Previously that limit was 5%.  In 4.5 we still default to the original 5%, but the limit can now be customised in the CLI, to a higher or lower value, using the `dyn_idle_start_increase` parameter.  A value of 50 means 5%.
+После армирования, но до активации airmode, dynamic idle активен, но максимально допустимое увеличение газа ограничено. Раньше этот предел составлял 5 %. В 4.5 по умолчанию по-прежнему 5 %, но теперь предел можно настроить в CLI на большее или меньшее значение с помощью параметра `dyn_idle_start_increase`. Значение 50 означает 5 %.
 
-A higher value can be useful if the motors need a higher idle value to spin properly on arming when Dynamic Idle is active, and conversely if large motors spin well at low idle percentage, it can be reduced.
+Большее значение может быть полезно, если моторам нужен более высокий холостой ход, чтобы нормально раскрутиться при армировании с активным Dynamic Idle; и наоборот, если крупные моторы хорошо крутятся при низком проценте холостого хода, его можно уменьшить.
 
-For more information, see [PR 12432](https://github.com/betaflight/betaflight/pull/12432).
+Подробнее см. [PR 12432](https://github.com/betaflight/betaflight/pull/12432).
 
-Thanks to: tbolin
+Спасибо: tbolin
 
-## 12. EzLanding
+## 12. EzLanding {#12-ezlanding}
 
-This is a newly developed feature, CLI only, that makes landings less bouncy, even when airmode is on.  This is achieved by restricting the amount to which airmode can increase throttle, and by attenuating iTerm, when throttle is low and sticks are centered.
+Это новая функция, доступная только через CLI, которая делает посадки менее прыгучими, даже когда airmode включён. Это достигается ограничением того, насколько airmode может увеличивать газ, и ослаблением iTerm, когда газ низкий, а стики в центре.
 
-EzLanding is disabled by default.
+EzLanding отключён по умолчанию.
 
-- To enable, go `set mixer_type = EZLANDING` in CLI.
-- To return to normal behavior, go `set mixer_type = LEGACY` in CLI.
+- Чтобы включить, выполните `set mixer_type = EZLANDING` в CLI.
+- Чтобы вернуться к обычному поведению, выполните `set mixer_type = LEGACY` в CLI.
 
-There are two tuning parameters:
-- `ez_landing_limit`: Default: 5, Range: 0-75. Allowed maximum percentage throttle increase via airmode, with sticks centered and throttle at zero. Higher values provide a bit more stability when perching or in flat drops. Lower values make landings less bouncy.
-- `ez_landing_threshold`: Default: 25, Range: 0-200. Percentage stick deflection at which airmode is given full authority to adjust the throttle, with linear attenuation towards the center
+Есть два параметра настройки:
+- `ez_landing_limit`: по умолчанию 5, диапазон 0–75. Максимально допустимое увеличение газа в процентах через airmode при стиках в центре и нулевом газе. Большие значения дают чуть больше стабильности при зависании на объекте или плоском падении. Меньшие значения делают посадки менее прыгучими.
+- `ez_landing_threshold`: по умолчанию 25, диапазон 0–200. Отклонение стика в процентах, при котором airmode получает полные права на корректировку газа, с линейным ослаблением к центру
 
-The EzLanding effect is strongest when the sticks are centered and throttle is at zero.  Under these conditions there will be a small reduction in PID stabilisation. To retain a bit more stability, eg when trying to 'perch' on an object, or during flat or inverted zero throttle drops, retain a tiny bit of throttle during the move.
+Эффект EzLanding сильнее всего, когда стики в центре и газ на нуле. В этих условиях будет небольшое снижение стабилизации PID. Чтобы сохранить немного больше стабильности, например при попытке «сесть» на объект или при плоском либо перевёрнутом падении на нулевом газу, оставьте чуть-чуть газа во время манёвра.
 
-For more information, see [PR 12094](https://github.com/betaflight/betaflight/pull/12094).
-Debug: `set debug_mode = EZLANDING`
+Подробнее см. [PR 12094](https://github.com/betaflight/betaflight/pull/12094).
+Отладка: `set debug_mode = EZLANDING`
 
-Thanks to: : tbolin
+Спасибо: tbolin
 
-## 13. Low throttle TPA
+## 13. TPA на малом газу {#13-low-throttle-tpa}
 
-Allows the user to apply TPA attenuation in the low end of the throttle range.  In highly tuned quads, this may help avoid excessive D shaking at low throttle values.
+Позволяет пользователю применять ослабление TPA в нижней части диапазона газа. На тщательно настроенных квадах это может помочь избежать чрезмерного дрожания D на малых значениях газа.
 
-The threshold or break point is set by `tpa_low_breakpoint`, and the magnitude of the attenuation at zero throttle is set by `tpa_low_rate`.  The default value for `tpa_low_rate` is 20, which means a reduction in D of 20%, or that the D effect in the PIDs  will be 80% of normal, at zero throttle.
+Порог, или точку излома, задаёт `tpa_low_breakpoint`, а величину ослабления на нулевом газу задаёт `tpa_low_rate`. Значение `tpa_low_rate` по умолчанию — 20, что означает снижение D на 20 %, то есть на нулевом газу эффект D в PID составит 80 % от обычного.
 
-By default, the default behavior is to apply the reduction only briefly after arming.  Once until the throttle is raised above `tpa_low_breakpoint`, TPA lower is inactivated for the rest of the armed period.
+По умолчанию снижение применяется только ненадолго после армирования. Как только газ поднимается выше `tpa_low_breakpoint`, нижний TPA отключается до конца периода армирования.
 
-Hence, by default, there will be only a minimal effect on arming, and no effect in flight..
+Поэтому по умолчанию влияние будет минимальным при армировании и никаким в полёте..
 
-If the user wants TPA reduction to be active at low throttle during the flight, use `set tpa_low_always = ON`.  TPA will now attenuate whenever throttle is low.
+Если пользователь хочет, чтобы снижение TPA действовало на малом газу во время полёта, используйте `set tpa_low_always = ON`. Тогда TPA будет ослаблять всякий раз, когда газ низкий.
 
-For more information, see [PR 13006](https://github.com/betaflight/betaflight/pull/13006).
+Подробнее см. [PR 13006](https://github.com/betaflight/betaflight/pull/13006).
 
-Renaming of the TPA low CLI variables [PR 13206](https://github.com/betaflight/betaflight/pull/13206).
+Переименование переменных CLI нижнего TPA [PR 13206](https://github.com/betaflight/betaflight/pull/13206).
 
-Thanks to: pichim
+Спасибо: pichim
 
-## 14. CRSF binding via CLI for TBS Receivers
+## 14. Привязка CRSF через CLI для приёмников TBS {#14-crsf-binding-via-cli-for-tbs-receivers}
 
-Allows the user to initiate binding on their TBS receiver by entering `bind_rx` in the CLI, rather than pulling the quad apart to get to the bind button.  If successful, the CLI outputs `binding...` and the Rx starts blinking a green LED, indicating that has entered binding mode
+Позволяет пользователю запустить привязку приёмника TBS, введя `bind_rx` в CLI, вместо того чтобы разбирать квад, чтобы добраться до кнопки bind. В случае успеха CLI выводит `binding...`, и Rx начинает мигать зелёным светодиодом, показывая, что перешёл в режим привязки
 
-For more information see [PR 13119](https://github.com/betaflight/betaflight/pull/13119).
+Подробнее см. [PR 13119](https://github.com/betaflight/betaflight/pull/13119).
 
-Thanks to: @Auster
+Спасибо: @Auster
 
-## 15. Changed Soft Serial Pin assignment CLI command
+## 15. Изменена команда CLI назначения пинов Soft Serial {#15-changed-soft-serial-pin-assignment-cli-command}
 
-For Betaflight 4.5 and higher, Soft Serial pin assignment must be made using CLI commands in the form `RESOURCE SOFTSERIALTX 1 <pin>`
+В Betaflight 4.5 и новее назначение пинов Soft Serial выполняется командами CLI вида `RESOURCE SOFTSERIALTX 1 <pin>`
 
-| New Command | Old Command |
+| Новая команда | Старая команда |
 | ------- | -------- |
 | `RESOURCE SOFTSERIALRX 1 <pin>` | `RESOURCE SERIALRX11 <pin>` |
 | `RESOURCE SOFTSERIALTX 1 <pin>` | `RESOURCE SERIALTX11 <pin>` |
 | `RESOURCE SOFTSERIALRX 2 <pin>` | `RESOURCE SERIALRX12 <pin>` |
 | `RESOURCE SOFTSERIALTX 2 <pin>` | `RESOURCE SERIALTX12 <pin>` |
 
-A maximum of two Soft Serial ports can be enabled. For more information, see the [SoftSerial guide](/docs/wiki/guides/current/SoftSerial).
+Можно включить максимум два порта Soft Serial. Подробнее см. в [руководстве по SoftSerial](/docs/wiki/guides/current/SoftSerial).
 
 :::note
 
-Copying a diff file from 4.4 or earlier into 4.5, with defined Soft Serial pins, will generate an error.  You'll need to re-define those pins in the CLI with the new commands.
+Копирование diff-файла из 4.4 или более ранней версии в 4.5 с заданными пинами Soft Serial вызовет ошибку. Эти пины нужно будет заново определить в CLI новыми командами.
 
 :::
 
-Thanks to: DieHertz
+Спасибо: DieHertz
 
-## 16. Custom build options
+## 16. Пользовательские параметры сборки {#16-custom-build-options}
 
-These are additional code blocks that will only be available if they are built into the firmware that is flashed onto the FC. They are optional because either they are still in development, or cater for the requirements of a small group of users.  At some point, if they become popular, we may merge them into the master code; for now, they are custom build options.
+Это дополнительные блоки кода, которые доступны только если они встроены в прошивку, записываемую в FC. Они необязательны: либо ещё находятся в разработке, либо рассчитаны на требования небольшой группы пользователей. Когда-нибудь, если они станут популярными, мы можем включить их в основной код; пока же это пользовательские параметры сборки.
 
-When making an online build, the user includes the name of the build option in the Custom Defines field.  More than one such option can be included, separated by spaces, eg `OSD_QUICK_MENU RC_STATS`.
+При онлайн-сборке пользователь указывает имя параметра сборки в поле Custom Defines. Можно указать несколько таких параметров через пробел, например `OSD_QUICK_MENU RC_STATS`.
 
 :::note
-When making a build in a Terminal on your local computer, the build option must be preceded by `DUSE_`.  This is not necessary for a cloud build.
+При сборке в терминале на локальном компьютере перед параметром сборки нужно ставить `DUSE_`. Для облачной сборки это не требуется.
 :::
 
-The following build options were added in 4.5: 
+В 4.5 добавлены следующие параметры сборки: 
 
-### 16.1 RACE PRO build option
+### 16.1 Параметр сборки RACE PRO {#161-race-pro-build-option}
 
-The `RACE_PRO` option can be selected from the "Other Options" dropdown or typed into the "Custom Defines" field on the Firmware Flasher tab. This option includes the following features (described in details further in this document):
+Опцию `RACE_PRO` можно выбрать из выпадающего списка «Other Options» или ввести в поле «Custom Defines» на вкладке Firmware Flasher. Эта опция включает следующие функции (подробно описанные далее в этом документе):
 - RPM Limiter
 - Quick OSD Menu
 - RC Stats
 - Pre-Arm Spec Screen
-- Some firmware default settings changes
+- Некоторые изменения настроек прошивки по умолчанию
 
 ![RACE_PRO option](/img/race_pro.png)
 
-`RACE_PRO` modifies some default settings, making it more convenient for racers by eliminating the need for manual adjustments:
-- `small_angle` is set to 180 (instead of the default 25), allowing a drone to be armed at any angle or orientation.
-- Activates the DShot motor beeper when set on a switch.
-- `failsafe_recovery_delay` is reduced to 1 (from the default 5), enabling quicker recovery after a failsafe (100ms), which is particularly useful in team racing scenarios.
-- Alters the post-flight statistics screen defaults.
+`RACE_PRO` изменяет некоторые настройки по умолчанию, делая их удобнее для гонщиков и избавляя от необходимости ручной подстройки:
+- `small_angle` устанавливается в 180 (вместо 25 по умолчанию), что позволяет армировать дрон под любым углом или в любой ориентации.
+- Активирует пищалку моторов DShot, когда она назначена на переключатель.
+- `failsafe_recovery_delay` уменьшается до 1 (с 5 по умолчанию), что ускоряет восстановление после failsafe (100 мс); это особенно полезно в командных гонках.
+- Изменяет значения по умолчанию экрана послеполётной статистики.
 
 :::warning
-`RACE_PRO` is not recommended for beginners, as some of the `RACE_PRO` default settings are generally less safe. It is advised to fully understand all the `RACE_PRO` changes before including in the firmware build.
+`RACE_PRO` не рекомендуется новичкам, поскольку некоторые настройки `RACE_PRO` по умолчанию в целом менее безопасны. Прежде чем включать их в сборку прошивки, стоит полностью разобраться во всех изменениях `RACE_PRO`.
 :::
 
-### 16.2 RPM Limiter build option
+### 16.2 Параметр сборки RPM Limiter {#162-rpm-limiter-build-option}
 
-This limits the max average RPM to a user-specified value, and is primarily intended to help standardise quad behavior for Spec Racing.  
+Ограничивает максимальные средние RPM заданным пользователем значением и в первую очередь предназначен для стандартизации поведения квадов в Spec-гонках.  
 
-RPM Limiter actively limits the average rpms across all active motors.  For example, `set rpm_limit_value = 13000` will limit average RPM to 13000.
+RPM Limiter активно ограничивает средние RPM по всем активным моторам. Например, `set rpm_limit_value = 13000` ограничит средние RPM до 13000.
 
-When racing with matching props and weight, the rpm limiter is designed to level the playing field. 
+При гонках с одинаковыми пропеллерами и весом rpm limiter создан, чтобы уравнять шансы. 
 
-It can also be used to compare propellers and current consumption, e.g. by checking GPS speed at full throttle, or lap time (for expert racers).
+Его также можно использовать для сравнения пропеллеров и потребления тока, например проверяя скорость по GPS на полном газу или время круга (для опытных гонщиков).
 
 :::note
-RPM_LIMIT is *not* a substitute for motor limit, because it does not limit motors individually. But RPM limit can be combined with motor limit for high KV high voltage builds.
+RPM_LIMIT — *не* замена ограничению моторов, поскольку он не ограничивает моторы по отдельности. Но лимит RPM можно комбинировать с ограничением моторов для сборок с высоким KV и высоким напряжением.
 :::
 
-To use:
-- include `RPM_LIMIT` to Custom Defines when building
-- set `motor_kv` correctly.
-- ensure the motor magnet count is correct
-- ensure that DShot telemetry is active
-- set a suitable rpm limit value in CLI
-- enable or disable with `set RPM_LIMIT` to on or off, in CLI, or with Quick menu
+Как использовать:
+- добавьте `RPM_LIMIT` в Custom Defines при сборке
+- правильно задайте `motor_kv`.
+- убедитесь, что число магнитов моторов верное
+- убедитесь, что телеметрия DShot активна
+- задайте подходящее значение лимита rpm в CLI
+- включайте или отключайте командой `set RPM_LIMIT` в CLI или через Quick menu
 
-The accuracy of the RPM limit control function can be modified by tuning the RPM_LIMIT PIDs (advanced users only).
+Точность функции ограничения RPM можно изменить, настроив PID RPM_LIMIT (только для продвинутых пользователей).
 
-For more information see [PR 12977](https://github.com/betaflight/betaflight/pull/12054)
+Подробнее см. [PR 12977](https://github.com/betaflight/betaflight/pull/12054)
 
-This feature is included with `RACE_PRO` option.
+Эта функция входит в опцию `RACE_PRO`.
 
-Thanks to: Tdogb, Limonspb, karatebrot
+Спасибо: Tdogb, Limonspb, karatebrot
 
-### 16.3 Quick OSD Menu build option
+### 16.3 Параметр сборки Quick OSD Menu {#163-quick-osd-menu-build-option}
  
-This is a custom build option which adds a 'quick menu' to the OSD.  It is particularly useful for spec racers who need to easily configure and display throttle and RPM limits.
+Это пользовательский параметр сборки, добавляющий в OSD «быстрое меню». Он особенно полезен гонщикам в spec-классе, которым нужно легко настраивать и отображать лимиты газа и RPM.
 
-To use: include `OSD_QUICK_MENU` in Custom Defines when building, and enter `set osd_use_quick_menu = ON` in the CLI
+Как использовать: добавьте `OSD_QUICK_MENU` в Custom Defines при сборке и введите `set osd_use_quick_menu = ON` в CLI
 
-For more information see [PR 12977](https://github.com/betaflight/betaflight/pull/12977)
+Подробнее см. [PR 12977](https://github.com/betaflight/betaflight/pull/12977)
 
-This feature is included with `RACE_PRO` option.
+Эта функция входит в опцию `RACE_PRO`.
 
-Thanks to: limonspb
+Спасибо: limonspb
 
-### 16.4 RC Stats OSD build option
+### 16.4 Параметр сборки RC Stats OSD {#164-rc-stats-osd-build-option}
  
-This is a custom build option which adds flight throttle statistics, such as time on 100% throttle and average throttle, to the post-flight stats pages.
+Это пользовательский параметр сборки, добавляющий на страницы послеполётной статистики статистику газа, например время на 100 % газа и средний газ.
 
-To use: include `RC_STATS` in Custom Defines, when building.
+Как использовать: добавьте `RC_STATS` в Custom Defines при сборке.
 
-For more information, see [PR 12978](https://github.com/betaflight/betaflight/pull/12978)
+Подробнее см. [PR 12978](https://github.com/betaflight/betaflight/pull/12978)
 
-This feature is included with `RACE_PRO` option.
+Эта функция входит в опцию `RACE_PRO`.
 
-Thanks to: limonspb
+Спасибо: limonspb
 
-### 16.5 Pre-arm Spec Race settings OSD build option
+### 16.5 Параметр сборки OSD экрана Pre-arm для Spec-гонок {#165-pre-arm-spec-race-settings-osd-build-option}
  
-This is a custom build option which adds a special "prearm" OSD screen for racers, particularly spec class racers, where both pilot and race organisers can verify the settings. 
+Это пользовательский параметр сборки, добавляющий гонщикам, особенно в spec-классе, специальный экран OSD «prearm», где и пилот, и организаторы гонки могут проверить настройки. 
 
-The OSD will show:
-- RPM limit settings, 
-- throttle limit, 
-- motor limit, 
-- current &voltage, and
-- Betaflight version.
+OSD покажет:
+- настройки лимита RPM, 
+- лимит газа, 
+- лимит моторов, 
+- ток и напряжение, и
+- версию Betaflight.
 
-The screen disappears upon arming. It is helpful especially for spec racers and race organizers to verify the settings.
+Экран исчезает при армировании. Он особенно полезен гонщикам в spec-классе и организаторам гонок для проверки настроек.
 
-To use: include `SPEC_PREARM_SCREEN` in Custom Defines, when building, and then enable with `set osd_show_spec_prearm = ON`.
+Как использовать: добавьте `SPEC_PREARM_SCREEN` в Custom Defines при сборке, затем включите командой `set osd_show_spec_prearm = ON`.
 
-For more information, see [PR 13210](https://github.com/betaflight/betaflight/pull/13210)
+Подробнее см. [PR 13210](https://github.com/betaflight/betaflight/pull/13210)
 
-This feature is included with `RACE_PRO` option.
+Эта функция входит в опцию `RACE_PRO`.
 
-Thanks to: limonspb
+Спасибо: limonspb
 
-### 16.6 GPS Lap Timer
+### 16.6 GPS Lap Timer {#166-gps-lap-timer}
 
-This is a custom build option that allows the user to define a starting gate, fly a 'track' and return through the 'gate' and see the current lap time, the previous lap, and fastest three, in the OSD.  At the end of the flight, the best lap and time of the best three laps is shown in the OSD.  See this [video](https://www.youtube.com/watch?v=TA5cWwFafY4).
+Это пользовательский параметр сборки, который позволяет задать стартовые ворота, пролететь «трассу» и вернуться через «ворота», видя в OSD текущее время круга, предыдущий круг и три самых быстрых. В конце полёта в OSD показывается лучший круг и время трёх лучших кругов. См. это [видео](https://www.youtube.com/watch?v=TA5cWwFafY4).
 
-Requires GPS in the firmware build, and a GPS module with good enough signal reception to track location even when the quad at a steep angle.  Basic configuration is to add the relevant fields to the OSD display, and in Modes, enable 'Lap Timer Reset' on a switch.  At the field, the quad is placed at the start/finish gate, and `MISC/GPS LAP TIMER/SET POSITION` is activated until the gate is known.  The gate 'tolerance' or 'size' can be adjusted, and the minimum lap time can be used to avoid false triggers when some other gate is close to the main start-finish gate.  Go `Save Exit` to store the settings and do some laps!  
+Требует GPS в сборке прошивки и GPS-модуль с достаточно хорошим приёмом сигнала, чтобы отслеживать местоположение даже при сильном наклоне квада. Базовая настройка: добавить нужные поля в отображение OSD и в Modes включить «Lap Timer Reset» на переключатель. На поле квад ставят у стартовых/финишных ворот и активируют `MISC/GPS LAP TIMER/SET POSITION`, пока ворота не будут известны. «Допуск» или «размер» ворот можно настроить, а минимальное время круга помогает избежать ложных срабатываний, когда другие ворота находятся близко к главным стартовым/финишным воротам. Нажмите `Save Exit`, чтобы сохранить настройки, и летайте круги!  
 
-The minimum lap time and the gate size are saved between batteries (?), but the start/finish gate must be re-set each battery(?).  With M10 battery-backed up GPS the new location should be detected quickly, but for best results wait a while until the GPS position is stable before locking in the gate position.  
+Минимальное время круга и размер ворот сохраняются между батареями (?), но стартовые/финишные ворота нужно задавать заново для каждой батареи (?). С GPS M10 с резервной батареей новое местоположение должно определяться быстро, но для лучшего результата подождите, пока положение GPS не стабилизируется, прежде чем фиксировать положение ворот.  
 
-To use: include `GPS_LAP_TIMER` in Custom Defines, when building, and watch the [video](https://www.youtube.com/watch?v=TA5cWwFafY4). for detailed setup and usage instructions and tips.
+Как использовать: добавьте `GPS_LAP_TIMER` в Custom Defines при сборке и посмотрите [видео](https://www.youtube.com/watch?v=TA5cWwFafY4) с подробными инструкциями по настройке и использованию и советами.
 
-For more information see [PR 11856](https://github.com/betaflight/betaflight/pull/11856)
+Подробнее см. [PR 11856](https://github.com/betaflight/betaflight/pull/11856)
 
-Thanks to: SpencerGraffunder
+Спасибо: SpencerGraffunder
 
-## 17. Blackbox and logging updates
+## 17. Обновления Blackbox и логирования {#17-blackbox-and-logging-updates}
 
-Un-filtered gyro and RPM data are now logged by default.  Enabling the `gyro_scaled` debug isn't needed any more for basic spectral analysis of pre- and post- filter noise in Blackbox Log Explorer.  The latest version of PID Toolbox can read this un-filtered gyro directly, but if you're using software that expects `gyro_scaled`, then set it as usual.
+Нефильтрованные данные гироскопа и RPM теперь логируются по умолчанию. Для базового спектрального анализа шума до и после фильтрации в Blackbox Log Explorer больше не нужно включать отладку `gyro_scaled`. Последняя версия PID Toolbox умеет читать этот нефильтрованный гироскоп напрямую, но если вы используете ПО, ожидающее `gyro_scaled`, задайте его как обычно.
 
-Blackbox now supports 8 channels of data per debug.  Not all debugs have been updated to take advantage of this, but it is extremely helpful when developing.
+Теперь Blackbox поддерживает 8 каналов данных на одну отладку. Не все отладки обновлены, чтобы этим пользоваться, но при разработке это чрезвычайно полезно.
 
-All eight Debug values also can be shown graphically, and named correctly, in Configurator's Sensors Tab.
+Все восемь значений Debug также можно отображать графически и правильно называть на вкладке Sensors в Configurator.
 
-A number of new debugs have been added, and their display in Blackbox should be correct.
+Добавлен ряд новых отладок, и их отображение в Blackbox должно быть корректным.
 
-Blackbox GPS Map display, and GPX export to enable external GPS mapping, provide awesome mapping options.
+Отображение карты GPS в Blackbox и экспорт GPX для внешней картографии дают отличные возможности построения карт.
 
-Thanks to: Zoggbarr (tbolin), bw1129, ctzsnooze, karatebrot, McGiverGim, bonchan
+Спасибо: Zoggbarr (tbolin), bw1129, ctzsnooze, karatebrot, McGiverGim, bonchan
 
-## 18. Hardware support
+## 18. Поддержка оборудования {#18-hardware-support}
 
-As a result of our improving engagement with manufacturers, we were able to respond to user feedback and improve the target configs for many boards.  We are actively encouraging good design principles and working to ensure that new configurations will work reliably.
+Благодаря налаживающемуся взаимодействию с производителями мы смогли отреагировать на отзывы пользователей и улучшить конфигурации таргетов для многих плат. Мы активно поощряем хорошие принципы проектирования и стараемся, чтобы новые конфигурации работали надёжно.
 
-Support for the following hardware has been added:
-- AT32 CPU : note only one ADC pin can be defined at present, other minor bugs may exist
+Добавлена поддержка следующего оборудования:
+- CPU AT32: учтите, что сейчас можно задать только один пин ADC, возможны другие мелкие баги
 - ICM-42688-P IMU
 - LSM6DSV16X IMU
-- LPS22DF Baro
-- H725 CPU (test with caution)
+- Барометр LPS22DF
+- CPU H725 (тестируйте осторожно)
 
-ICM-42688-P and ICM-42605 were added to the list of gyros with overflow detection.
+ICM-42688-P и ICM-42605 добавлены в список гироскопов с обнаружением переполнения.
 
-A number of H7 improvements and fixes were implemented.
+Реализован ряд улучшений и исправлений для H7.
 
-Thanks to: SteveCEvans, unit(freasy), blckmn, karatebrot, sugark, haslinghuis, tbolin, belrik, bkleiner
+Спасибо: SteveCEvans, unit(freasy), blckmn, karatebrot, sugark, haslinghuis, tbolin, belrik, bkleiner
 
-## 19. Other Changes and fixes
+## 19. Прочие изменения и исправления {#19-other-changes-and-fixes}
 
-- configurator: haslinghuis (our Configurator guru), nerdCopter, HThuren,  VitroidFPV, McGiverGim, chmelevskij, ASDosjani, stoneman, flaviopinzarrone, lipskij, blckmn, limonspb, asizon, atomgomba, andygfpv, Benky, shanggl, benlumley, rumpelst1lzk1n
-- liaison with manufacturers: sugark, unit
+- configurator: haslinghuis (наш гуру Configurator), nerdCopter, HThuren,  VitroidFPV, McGiverGim, chmelevskij, ASDosjani, stoneman, flaviopinzarrone, lipskij, blckmn, limonspb, asizon, atomgomba, andygfpv, Benky, shanggl, benlumley, rumpelst1lzk1n
+- взаимодействие с производителями: sugark, unit
 - discord: unit, rabbitAmbulance, vitroid, limonspb
-- user support: Vitroid, nerdCopter, BrandonBakedBeans, V-22, HRoll, hypOdermic, TechNinja, Darkmann, ctzsnooze, Sek101, Zoggbarr (tbolin), Steve Fisher, PIDToolBoxGuy, ASDojani, haslinghuis
-- documentation: ctzsnooze, Vitroid, SupaflyFPV, haslinghuis, belrik
-- extra testing: rabbitAmbulance, xxXyz, sek101
-- all the really tough stuff: SteveCEvans, ledvinap, karatebrot
+- поддержка пользователей: Vitroid, nerdCopter, BrandonBakedBeans, V-22, HRoll, hypOdermic, TechNinja, Darkmann, ctzsnooze, Sek101, Zoggbarr (tbolin), Steve Fisher, PIDToolBoxGuy, ASDojani, haslinghuis
+- документация: ctzsnooze, Vitroid, SupaflyFPV, haslinghuis, belrik
+- дополнительное тестирование: rabbitAmbulance, xxXyz, sek101
+- всё самое сложное: SteveCEvans, ledvinap, karatebrot
 
-- RSSI for diversity setups now appears as `<dBm>:<channel>`.  eg -33:2 means -33dBm signal strength on diversity channel 2.
-- User can now configure HD OSD reliably from Configurator
-- if `OSD_HD` is defined in the build, the OSD configuration will default to HD
-- Launch Control is now a standard option.
-- fixed an issue where a sensor that was not enabled on power was incorrectly saved as not being enabled by the user
-- DShot Telemetry is now independent of RPM Filtering, fixing minor related issues including dynamic idle: ctzsnooze, 
-- Extended DShot telemetry: danielMosquera, belrik, haslinghuis
-- ICM42605 added to list of gyros with overflow protection: tbolin
-- DShot code stability improvements and fixes: many people
+- RSSI для конфигураций с diversity теперь отображается как `<dBm>:<channel>`. Например, -33:2 означает уровень сигнала -33 dBm на канале diversity 2.
+- Теперь пользователь может надёжно настраивать HD OSD из Configurator
+- если в сборке определён `OSD_HD`, конфигурация OSD по умолчанию будет HD
+- Launch Control теперь стандартная опция.
+- исправлена проблема, когда датчик, не включённый при подаче питания, некорректно сохранялся как отключённый пользователем
+- Телеметрия DShot теперь не зависит от фильтрации RPM, что исправляет мелкие связанные проблемы, включая dynamic idle: ctzsnooze, 
+- Расширенная телеметрия DShot: danielMosquera, belrik, haslinghuis
+- ICM42605 добавлен в список гироскопов с защитой от переполнения: tbolin
+- Улучшения стабильности и исправления кода DShot: многие люди
 - kaaak: Limonspb
-- improved support for higher ESC telemetry voltage readings
-- less likely to have issues where a connected radio Tx could affect DFU
-- stops softSerial adversely affecting USB on F411
-- target defines updated for many boards
-- best of 3 laps in the GPS lap timer fixed
-- OSD VTx band/channel info fix when direct frequency is used
-- Accelerometer scaling in MSP could sometimes be incorrect
-- improved F7 UART behavior on boot, LED Strip fixes, 
-- improved F4xx UART enable/disable
-- ESC Serial fixes for HAL targets
-- Improved USART pull-down behavior
-- Fix for sag compensation when RPM limiting is active
-- Improved at32 support: UARTs, i2c code, SITL port number, SRAM configuration, camera control, evaluation order. additional timers
-- fix for USB comp port failures on some hosts
-- code optimisation: karatebrot, SteveCEvans,ctzsnooze, tbolin, haslinghuis
-- RPM limiter bugfixes
-- sending commands to motors improved
-- improved handling of invalid baro readings
-- Ghost Rx code fixed on F4xx
-- fixes to many board config files
-- improved filter code efficiency
-- refactoring of feedforward and RC smoothing to improve efficiency
-- fixes for DShot beacon, ensuring DSHot 0 between beacon commands
-- default the F411 to DShot300 and 4k if DShot Telemetry is enabled
-- multiple cloud build fixes
-- improved FF smoothing for 1000Hz Rx rates
-- cleaner MPU6000 reset
-- dynamic idle won't now fail if RPM filtering is turned off
-- RPM Limiter fixes
-- Keep i-term at zero throttle for fixed wings: Limonspb
-- many other bugfixes, target updates, driver updates and fixes: valeriyvan
+- улучшена поддержка более высоких значений напряжения в телеметрии ESC
+- меньше вероятность проблем, когда подключённый передатчик радио может влиять на DFU
+- softSerial больше не влияет негативно на USB на F411
+- обновлены defines таргетов для многих плат
+- исправлен лучший из 3 кругов в GPS lap timer
+- исправлено отображение band/channel VTx в OSD при использовании прямой частоты
+- Масштабирование акселерометра в MSP иногда могло быть неверным
+- улучшено поведение UART F7 при загрузке, исправления LED Strip, 
+- улучшено включение/отключение UART на F4xx
+- Исправления ESC Serial для таргетов HAL
+- Улучшено поведение подтяжки USART
+- Исправление компенсации просадки при активном ограничении RPM
+- Улучшена поддержка at32: UART, код i2c, номер порта SITL, конфигурация SRAM, управление камерой, порядок вычислений. дополнительные таймеры
+- исправление сбоев композитного USB-порта на некоторых хостах
+- оптимизация кода: karatebrot, SteveCEvans,ctzsnooze, tbolin, haslinghuis
+- исправления ошибок RPM limiter
+- улучшена отправка команд моторам
+- улучшена обработка неверных показаний баро
+- исправлен код Ghost Rx на F4xx
+- исправления во многих файлах конфигурации плат
+- повышена эффективность кода фильтров
+- рефакторинг feedforward и сглаживания RC для повышения эффективности
+- исправления для DShot beacon: гарантируется DSHot 0 между командами beacon
+- F411 по умолчанию получает DShot300 и 4k при включённой телеметрии DShot
+- множественные исправления облачной сборки
+- улучшено сглаживание FF для частот Rx 1000 Гц
+- более чистая перезагрузка MPU6000
+- dynamic idle теперь не сбоит при отключённой фильтрации RPM
+- Исправления RPM Limiter
+- Сохранение i-term на нулевом газу для крылатых аппаратов: Limonspb
+- множество других исправлений ошибок, обновлений таргетов, обновлений и исправлений драйверов: valeriyvan
 
-This is the [full list](https://github.com/betaflight/betaflight/pulls?q=is%3Apr+milestone%3A4.5) of every firmware PR considered during the development of 4.5.
+Это [полный список](https://github.com/betaflight/betaflight/pulls?q=is%3Apr+milestone%3A4.5) всех PR прошивки, рассмотренных при разработке 4.5.
 
-Wow!  A huge THANK YOU to all our developers, testers and support people!
+Ого! ОГРОМНОЕ СПАСИБО всем нашим разработчикам, тестировщикам и людям, занимающимся поддержкой!
