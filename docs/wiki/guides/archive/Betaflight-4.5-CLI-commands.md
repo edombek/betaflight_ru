@@ -1,10 +1,10 @@
-# 4.5 CLI Command Line Reference
+# Справочник командной строки CLI 4.5 {#45-cli-command-line-reference}
 
-**For best results, in your web browser, use Ctrl-F to find CLI command in question.**
+**Для лучшего результата используйте Ctrl-F в браузере, чтобы найти нужную команду CLI.**
 
-## HELP Command
+## Команда HELP {#help-command}
 
-Betaflight CLI displays useful commands when the `help` command is entered.
+CLI Betaflight показывает полезные команды при вводе команды `help`.
 
 ```
 # help
@@ -111,20 +111,20 @@ vtxtable - vtx frequency table
     <band> <bandname> <bandletter> [FACTORY|CUSTOM] <freq> ... <freq>
 ```
 
-## GET and SET Commands
+## Команды GET и SET {#get-and-set-commands}
 
-Type a `get` and part of a CLI parameter name (example: `get acc`). The CLI will return all commands that have the name part with the current value plus what the valid value range or valid Names. This is a very handy feature and allows easy to find variable names that can then be copy/pasted from the CLI display to the command line entry box.
+Введите `get` и часть имени параметра CLI (пример: `get acc`). CLI вернёт все команды, в имени которых есть эта часть, с текущим значением, а также допустимый диапазон значений или допустимые имена. Это очень удобная функция, она позволяет легко находить имена переменных, которые затем можно скопировать из вывода CLI и вставить в поле ввода командной строки.
 
-Type `set` along with parameter names and values configure your settings. Be sure to enter a `save` command.
+Введите `set` вместе с именами параметров и значениями, чтобы настроить параметры. Не забудьте ввести команду `save`.
 
-Example:
+Пример:
 
 ```
 set dyn_notch_min_hz = 150
 save
 ```
 
-## Betaflight 4.5 CLI Parameters
+## Параметры CLI Betaflight 4.5 {#betaflight-45-cli-parameters}
 
 ```
 3d_deadband_high = 1514

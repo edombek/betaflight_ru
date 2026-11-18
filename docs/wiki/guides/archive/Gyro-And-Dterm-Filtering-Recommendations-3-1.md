@@ -1,555 +1,555 @@
-# Gyro and Dterm Filtering Recommendations 3.1
+# Рекомендации по фильтрации гироскопа и Dterm 3.1 {#gyro-and-dterm-filtering-recommendations-31}
 
 :::caution
-These notes apply to betaflight 3.1. There are some interesting filter discussions at the end.
+Эти заметки относятся к betaflight 3.1. В конце есть несколько интересных обсуждений фильтров.
 :::
 
-## Changes in Default Filter settings
+## Изменения в настройках фильтров по умолчанию {#changes-in-default-filter-settings}
 
-From version 2.7 onward, the default filtering strength settings are _reduced_ in order to provide the best possible flight characteristics. You may find that after upgrading, your aircraft becomes very twitchy or uncontrollable. This can be caused if you have a noisy quad because the vibrations are now making it past the filter into the PID loop.
+Начиная с версии 2.7 настройки силы фильтрации по умолчанию _уменьшены_, чтобы обеспечить наилучшие возможные лётные характеристики. Вы можете обнаружить, что после обновления ваш аппарат стал очень дёрганым или неуправляемым. Это может быть вызвано шумным квадом, поскольку вибрации теперь проходят через фильтр в контур PID.
 
-##### Note: Defaults values can be different across minor and major firmware versions. Always do a CLI DUMP (or a get 'partial name') to see what the default values are before making changes.
+##### Примечание: значения по умолчанию могут различаться между минорными и мажорными версиями прошивки. Всегда делайте CLI DUMP (или get 'partial name'), чтобы увидеть значения по умолчанию, прежде чем что-то менять. {#note-defaults-values-can-be-different-across-minor-and-major-firmware-versions-always-do-a-cli-dump-or-a-get-partial-name-to-see-what-the-default-values-are-before-making-changes}
 
-### From Boris:
+### От Boris: {#from-boris}
 
-In case your setup is too noisy you need to adjust the filters. Here are some of the recommendations. The more filtering you use the less noise will be let into the system, but that will reduce the overall responsitivity of the pid controller and provide less stability in prop wash scenarios for example. Using as low as possible Dterm can help too.
+Если ваша сборка слишком шумная, вам нужно настроить фильтры. Вот некоторые из рекомендаций. Чем больше фильтрации вы используете, тем меньше шума попадёт в систему, но это снизит общую отзывчивость PID-контроллера и даст меньшую стабильность, например, в сценариях prop wash. Использование как можно меньшего Dterm тоже может помочь.
 
-- Default / Optimal flight performance:
+- По умолчанию / оптимальные лётные характеристики:
   - gyro_lowpass = 100
   - dterm_lowpass = 110
   - gyro_lpf = OFF
-- Slightly noisy setup:
+- Слегка шумная сборка:
   - gyro_lowpass = 80
   - dterm_lowpass = 100
   - gyro_lpf = OFF
-- Very noisy setup
+- Очень шумная сборка
   - gyro_lowpass = 50
   - dterm_lowpass = 100
   - gyro_lpf = 188HZ
-- 2.6.1 defaults:
+- Значения по умолчанию 2.6.1:
   - gyro_lowpass = 80
   - dterm_lowpass = 70
   - gyro_lpf = OFF
 
-### Example
+### Пример {#example}
 
-Below is a snapshot of the Gyros (top) and PID sum (bottom) using default betaflight 2.8 PID settings. The Blackbox log viewer is zoomed out to 10% which helps to visualize the noise (thick gyro lines = noisy). Before changing the filter settings the quad was nearly unflyable.
+Ниже приведён снимок гироскопов (сверху) и суммы PID (снизу) с настройками PID betaflight 2.8 по умолчанию. Просмотрщик логов Blackbox уменьшен до 10%, что помогает визуализировать шум (толстые линии гироскопа = шум). Перед изменением настроек фильтров квад был почти неуправляемым.
 
-Blackbox Gyro reading with Default 2.8 settings
-![No filter](http://i.imgur.com/mMkDETV.png)
+Показания гироскопа Blackbox с настройками 2.8 по умолчанию
+![Без фильтра](http://i.imgur.com/mMkDETV.png)
 
-Blackbox Gyro reading with _Very Noisy_ settings from above
-![Filtered](http://i.imgur.com/oOlGGtv.png)
+Показания гироскопа Blackbox с настройками _Very Noisy_ из приведённых выше
+![С фильтром](http://i.imgur.com/oOlGGtv.png)
 
-### From ctzsnooze's posts:
+### Из сообщений ctzsnooze: {#from-ctzsnoozes-posts}
 
-The ideal value for filters is as high as you can go without getting hot motors etc. I don't think anyone can tell you how high you can go.
+Идеальное значение для фильтров — как можно выше, насколько можно, без перегрева моторов и т. п. Не думаю, что кто-то может сказать вам, насколько высоко можно подняться.
 
-But your particular concern was that your motors still felt a bit warm. So I'd map out what dterm cut does while leaving gyro cut where it is. The only way to find out is to do the testing. Once you know the best value for Dterm cut, ie the value where motors are coolest, keep dterm cut and gyro cut in the same proportion from then on. If, despite finding the coolest value for dterm cut, they are still warmer than you'd like, try say reducing both by 20%. If they are cool and you want crisper performance, try increasing both by 20%, and keep going up until they become clearly warmer than with a lower value.
+Но ваша конкретная проблема была в том, что моторы всё ещё казались немного тёплыми. Так что я бы определил, что делает dterm cut, оставив gyro cut на месте. Единственный способ узнать — это тестирование. Как только вы узнаете лучшее значение для Dterm cut, то есть значение, при котором моторы холоднее всего, с этого момента держите dterm cut и gyro cut в той же пропорции. Если, несмотря на нахождение самого холодного значения для dterm cut, они всё ещё теплее, чем вам хотелось бы, попробуйте уменьшить оба, скажем, на 20%. Если они холодные, а вы хотите более чёткую работу, попробуйте увеличить оба на 20% и продолжайте поднимать, пока они не станут явно теплее, чем с более низким значением.
 
-If you really want to optimise things you need blackbox. Your motors might just be warm because you fly hard! :-) There may be no PID oscillation at all. If that's the case, and you don't have blackbox, you can keep going up on the filters, both in a fixed proportion, keeping dterm cut above gyro cut to the same percentage - until the motors get obviously hotter or noisier, then back off a step. Then if you could be bothered, repeat the dterm cut optimisation until you have the filters set as best they can be.
+Если вы действительно хотите всё оптимизировать, вам нужен blackbox. Ваши моторы могут быть просто тёплыми, потому что вы жёстко летаете! :-) Возможно, никаких колебаний PID вообще нет. Если это так, и у вас нет blackbox, вы можете продолжать поднимать фильтры оба в фиксированной пропорции, держа dterm cut выше gyro cut на тот же процент — пока моторы не станут заметно горячее или шумнее, а затем отступите на шаг. Затем, если вам не лень, повторите оптимизацию dterm cut, пока фильтры не будут настроены наилучшим образом.
 
-Note that if you change P or D upwards or change props you may have to modify the settings.
+Учтите, что если вы увеличите P или D или смените пропеллеры, вам, возможно, придётся изменить настройки.
 
-On my setups 70 for gyro and 90 for dterm keep motors cool even with the most beat up props, flexy frames and oldest motors.
+На моих сборках 70 для гироскопа и 90 для dterm держат моторы холодными даже с самыми убитыми пропеллерами, гибкими рамами и старейшими моторами.
 
-See [BB logging page](/docs/wiki/guides/current/Black-Box-logging-and-usage) for measuring noise and filter.
+См. [страницу логирования BB](/docs/wiki/guides/current/Black-Box-logging-and-usage) для измерения шума и работы фильтра.
 
-The sequence in disabling notch filters isn't certain.
+Последовательность отключения notch-фильтров не является однозначной.
 
-The best approach is to blackbox the quad with both gyro notch filters off and look at the spectrum of the gyro trace. If there is a big peak there, and that peak is resulting in noise that is visible in the motors trace, then it should be filtered out by a gyro notch. If there is diffusely too much gyro noise, but no specific peak, then either use the biquad filter or lower the gyro cut low pass filter.
+Лучший подход — записать blackbox квада с обоими выключенными notch-фильтрами гироскопа и посмотреть на спектр трассы гироскопа. Если там есть большой пик и этот пик создаёт шум, видимый в трассе моторов, его следует отфильтровать notch-фильтром гироскопа. Если шум гироскопа в целом слишком большой, но конкретного пика нет, то либо используйте biquad-фильтр, либо понизьте фильтр низких частот gyro cut.
 
-Not removing a prominent spike in gyro noise will just not be a good idea.
+Не удалять заметный всплеск шума гироскопа — просто плохая идея.
 
-Once the gyro trace is relatively clean, then look at Dterm noise spectrum to decide how much filtering it needs; if it has a spike that is causing problems, it should have a notch. But if you already have controlled the same spike in the gyro trace, you may need no notch on D.
+Как только трасса гироскопа относительно чистая, посмотрите на спектр шума Dterm, чтобы решить, сколько фильтрации ему нужно; если в нём есть пик, вызывающий проблемы, ему нужен notch. Но если вы уже контролировали тот же пик в трассе гироскопа, notch на D может и не понадобиться.
 
-If you can control a spike with a notch in either the gyro trace or the D trace, which approach is better?
+Если вы можете контролировать пик notch-фильтром либо в трассе гироскопа, либо в трассе D, какой подход лучше?
 
-Well, it depends. A big spike in gyro that is not filtered out will cause noise on the P trace that will get into the motors. Notches on D will not get this out of P. The only way is a notch on gyro. On the other hand, if the spike is not very prominent in the gyro spectrum, but Dterm exaggerates it and makes it a problem only in D, then put the notch in D and don't worry about a gyro notch for that particular problem.
+Ну, зависит от ситуации. Большой пик в гироскопе, который не отфильтрован, создаст шум в трассе P, который попадёт в моторы. Notch-фильтры на D этого из P не уберут. Единственный способ — notch на гироскопе. С другой стороны, если пик не очень заметен в спектре гироскопа, но Dterm его преувеличивает и делает проблемой только в D, тогда поставьте notch на D и не беспокойтесь о notch гироскопа для этой конкретной проблемы.
 
-Without a black box there is no reliable way to know what to do. Certainly you can just disable the notches randomly, listen to the sound of the motors, see that they don't get hot, etc, and keep only the filters that are needed. But as to setting the ideal values, you need to get a black box log for that.
+Без blackbox нет надёжного способа узнать, что делать. Конечно, вы можете просто отключать notch-фильтры наугад, слушать звук моторов, проверять, что они не греются, и оставлять только нужные фильтры. Но что касается установки идеальных значений, для этого нужен лог blackbox.
 
-Recently helped review a noisy log. Quad had PT1 on both gyro and D, and only one single notch, on Dterm.
-Log showed _no_ peak in noise at the center point of the Dterm notch when looking at debug notch or the incoming gyro data! That notch was achieving absolutely nothing! :-)
+Недавно помогал разбирать шумный лог. У квада был PT1 и на гироскопе, и на D, и только один-единственный notch, на Dterm.
+Лог показал _отсутствие_ пика шума в центральной точке notch Dterm при просмотре debug notch или входящих данных гироскопа! Этот notch не давал абсолютно ничего! :-)
 
-Take home message: you cannot guess where to put notch filters!
-Notch filters really need a black box log to get them focused exactly on a peak. Otherwise they are useless and counterproductive.
-If you are going to blindly remove a notch to 'see how it goes', try removing the _lowest_ frequency notch before any others.
-That's the one that is most likely to mess with frequencies relevant to flight dynamics.
+Вывод: вы не можете угадать, куда ставить notch-фильтры!
+Notch-фильтры действительно нуждаются в логе blackbox, чтобы точно нацелиться на пик. Иначе они бесполезны и контрпродуктивны.
+Если вы собираетесь вслепую удалить notch, чтобы «посмотреть, как пойдёт», попробуйте сначала удалить notch с _самой низкой_ частотой.
+Именно он с наибольшей вероятностью будет мешать частотам, важным для динамики полёта.
 
-A notch filter set very high up (eg 300 center 200 cut) will have much less effect on flight dynamics than a lower notch filter (eg 200 center 140 cut).
+Notch-фильтр, установленный очень высоко (например, 300 центр, 200 cut), будет оказывать гораздо меньшее влияние на динамику полёта, чем более низкий notch (например, 200 центр, 140 cut).
 
-Did a heap of testing today... interesting stuff.
+Сегодня провёл кучу тестов... интересные штуки.
 
-I realized that if you put P, I and D all to 2 (ie, almost totally off), what you the blackbox the gyro trace (quad safely hand held or in a restraint) shows gyro data without amplification by PIDs. If you zoom in on gyro (say 1000 times, with no expo on the trace), you can see the 'input' noise as would go into the PID loop.
+Я понял, что если установить P, I и D все в 2 (то есть почти полностью выключить), то blackbox трассы гироскопа (квад безопасно в руках или в креплении) показывает данные гироскопа без усиления PID. Если увеличить масштаб гироскопа (скажем, в 1000 раз, без expo на трассе), можно увидеть «входной» шум, который поступил бы в контур PID.
 
-If we then add P alone, and test while (safely) hand held, it becomes apparent that the amount of noise added by the 'P' part of the PID calculations is small. Even with PT1 and no notch filters, P itself doesn't seem to be much affected by motor noise, nor contribute to feedback resonance in a big way. If it wasn't for D, all we'd need is a PT1 on gyro.
+Если затем добавить только P и тестировать (безопасно) в руках, становится очевидно, что количество шума, добавляемого «P»-частью расчётов PID, невелико. Даже с PT1 и без notch-фильтров сам P, похоже, не сильно подвержен шуму моторов и не вносит большой вклад в резонанс обратной связи. Если бы не D, нам был бы нужен только PT1 на гироскопе.
 
-But when you add D - that's when it gets interesting. With only a PT1 on gyro, D carries a heap of amplified noise back to the motors - even if D lowpass is a biquad.
+Но когда вы добавляете D — вот тут становится интересно. С одним только PT1 на гироскопе D несёт кучу усиленного шума обратно в моторы — даже если D lowpass — это biquad.
 
-This is a cunning way to identify what P or D individually add to the noise sent back to the motors.
+Это хитрый способ определить, что P или D по отдельности добавляют к шуму, отправляемому обратно в моторы.
 
-Overall I get the impression that we need more D filtering than Gyro filtering. We can drop back on gyro, but when we do, more noise gets through to D, making a worse overall noise picture. A but more D filtering would allow less gyro filtering, and probably better handling.
+В целом у меня складывается впечатление, что нам нужно больше фильтрации D, чем фильтрации гироскопа. Мы можем ослабить гироскоп, но когда делаем это, больше шума проходит в D, ухудшая общую картину шума. Немного больше фильтрации D позволило бы меньше фильтровать гироскоп и, вероятно, лучше управлять аппаратом.
 
-PS - I too had many occurrences of 'prop resonance' where the frame shakes and the prop blades flex like crazy, starting really abruptly at just above idle throttle, and easing off with more throttle. It starts abruptly, sounds really bad, the quad shakes violently, and if you're on the ground it adds thrust and tries to fly away. If you throttle past it, all comes good again. Motors quickly get hot! I recorded it. In my case it was a very narrow peak at exactly 145 Hz, put a single gyro notch filter there and it disappeared. Interestingly this shaking was entirely in pitch and roll, yaw was flat and smooth. Also the D component was three times larger than the P component. Once a carefully placed notch filter eliminated the problem, flight was entirely normal all the time. I don't really understand what's causing this, it is definitely a feedback process driven mostly by D, but why it should be so powerful at such low rpm has me beat.
+PS — у меня тоже было много случаев «резонанса пропеллера», когда рама трясётся, а лопасти пропеллера гнутся как сумасшедшие, начинаясь очень резко чуть выше холостого газа и стихая при большем газе. Это начинается резко, звучит действительно плохо, квад сильно трясётся, а если вы на земле, он добавляет тягу и пытается улететь. Если пройти газом дальше, всё снова становится хорошо. Моторы быстро нагреваются! Я это записал. В моём случае это был очень узкий пик ровно на 145 Гц, поставил туда один notch-фильтр гироскопа, и он исчез. Интересно, что эта тряска была полностью в тангаже и крене, рыскание было ровным и гладким. Кроме того, компонент D был в три раза больше компонента P. Как только аккуратно размещённый notch-фильтр устранил проблему, полёт всё время был совершенно нормальным. Я не совсем понимаю, что это вызывает, это определённо процесс обратной связи, в основном движимый D, но почему он так силён на таких низких оборотах — для меня загадка.
 
-[NO MORE PROPWASH OSCILLATION ](https://www.youtube.com/watch?v=PHkofDq_JxU) A Joshua Bardwell Video.
+[БОЛЬШЕ НИКАКИХ КОЛЕБАНИЙ PROP WASH](https://www.youtube.com/watch?v=PHkofDq_JxU) Видео Joshua Bardwell.
 
-## Version 3.2.X filter\debug sequence:
+## Последовательность фильтров\отладки версии 3.2.X: {#version-32x-filterdebug-sequence}
 
 ![](https://static.rcgroups.net/forums/attachments/6/8/2/3/6/4/a10687440-175-Debug_Mode%20Process%20Flow%20Diagram_1.png)
 
-## Filters were changed in Version 3.0
+## Фильтры были изменены в версии 3.0 {#filters-were-changed-in-version-30}
 
-### What Defaults changed in 3.1.7?
+### Какие значения по умолчанию изменились в 3.1.7? {#what-defaults-changed-in-317}
 
-Boris's answer:
-Basically people kept complaining that betaflight default D was too conservative and therefore changed.
-Setpoint transition has been disabled (1.0) to give more linearity over the entire stick.
-I still recommend that you slowly remove default filtering as well if your setup allows you for best results. Nowadays most do softmounting so removing of filters can easily improve performance. The defaults are optimized for hard mounted medium noisy environment for safety. The best tuning performance is achieved with as less Du.
+Ответ Boris:
+В основном люди продолжали жаловаться, что D по умолчанию в betaflight слишком консервативен, поэтому его изменили.
+Переход уставки отключён (1.0), чтобы обеспечить больше линейности по всему ходу стика.
+Я по-прежнему рекомендую постепенно убирать и фильтрацию по умолчанию, если ваша сборка позволяет, для лучших результатов. Сегодня большинство делает softmounting, так что удаление фильтров может легко улучшить производительность. Значения по умолчанию оптимизированы для жёстко закреплённой среды со средним уровнем шума ради безопасности. Лучшая производительность настройки достигается при как можно меньшем Du.
 
-#### I think best filter removal steps would be.
+#### Думаю, лучшие шаги по удалению фильтров будут такими. {#i-think-best-filter-removal-steps-would-be}
 
-set d_lowpass_type = PT1 (in the CLI) should always be done first and I think possible on every setup.
-If it is still fine than:
-Remove notch 1 (set Gyro Notch Filter 1 Frequency[Hz] = 0 in the config GUI or in CLI type "set gyro_notch1_hz = 0" to disable Notch filter)
-Then if its still fine
-Remove notch 2 (set Gyro Notch Filter 2 Frequency[Hz] = 0 in the config GUI or in CLI type "set gyro_notch2_hz = 0" to disable Notch filter)
-Now if your setup is still clean you could even remove the dterm notch (set D Term Notch Filter Frequency[Hz] = 0 in the config GUI or in CLI type "set d_notch_hz = 0" to disable Notch filter).
-That will give you the best results. Sharpest response, easiest tuning and literally no prop wash on good setups.
+set d_lowpass_type = PT1 (в CLI) следует всегда делать первым, и, думаю, это возможно на любой сборке.
+Если всё ещё нормально, то:
+Удалите notch 1 (установите Gyro Notch Filter 1 Frequency[Hz] = 0 в GUI конфигуратора или в CLI введите "set gyro_notch1_hz = 0", чтобы отключить notch-фильтр)
+Затем, если всё ещё нормально
+Удалите notch 2 (установите Gyro Notch Filter 2 Frequency[Hz] = 0 в GUI конфигуратора или в CLI введите "set gyro_notch2_hz = 0", чтобы отключить notch-фильтр)
+Теперь, если ваша сборка всё ещё чистая, вы можете даже удалить dterm notch (установите D Term Notch Filter Frequency[Hz] = 0 в GUI конфигуратора или в CLI введите "set d_notch_hz = 0", чтобы отключить notch-фильтр).
+Это даст вам лучшие результаты. Самая резкая реакция, самая простая настройка и буквально никакого prop wash на хороших сборках.
 
-Note that default betaflight filters are made so every beginner can put a quad in air without burning his gear.
+Учтите, что фильтры betaflight по умолчанию сделаны так, чтобы каждый новичок мог поднять квад в воздух, не сжигая своё железо.
 
-Dterm lowpass is always needed. Never remove that! Even on the cleanest setup.
+Dterm lowpass нужен всегда. Никогда его не удаляйте! Даже на самой чистой сборке.
 
-I think if you really put some effort to build a clean setup you easily can get away without most of other filter settings.
-To test that I was able to repeat it on 3 of my builds. Hardware softmounting is always filtering without extra penalty.
+Думаю, если вы действительно приложите усилия к созданию чистой сборки, вы легко обойдётесь без большинства других настроек фильтров.
+Чтобы проверить это, я смог повторить это на 3 своих сборках. Аппаратный softmounting всегда фильтрует без дополнительной платы за это.
 
-The most difference with and with filtering comes from the steep gyro changes. The more filtering there is the slower P will react on high gyro changes and translates itself to more prop wash and less direct feel.
-As I said defaults are meant to be safe and protect against most common vibrations shown across many hardmounted 4 / 5inch setups. But more and more people care about clean setup nowadays than lets say 1 year ago and that means you may get much better running setup with some filter removals.
+Наибольшая разница с фильтрацией и без неё возникает при резких изменениях гироскопа. Чем больше фильтрации, тем медленнее P реагирует на большие изменения гироскопа, что выливается в больший prop wash и меньшую непосредственность ощущений.
+Как я сказал, значения по умолчанию призваны быть безопасными и защищать от наиболее распространённых вибраций, встречающихся на множестве жёстко закреплённых сборок 4 / 5 дюймов. Но сегодня всё больше людей заботится о чистой сборке, чем, скажем, год назад, а значит, вы можете получить гораздо лучшую работающую сборку, убрав некоторые фильтры.
 
-#### question from linklemming:
+#### вопрос от linklemming: {#question-from-linklemming}
 
-From BB analysis with debug notch on, I have determined that D lowpass of PT1 is fine and that I only really 1 notch filter (300Hz center, 200Hz low). I have a softmounted FC.
-I can see the spike in the frequency range both in P and D.
+Из анализа BB с включённым debug notch я определил, что D lowpass в режиме PT1 — это нормально, и что мне действительно нужен 1 notch-фильтр (300 Гц центр, 200 Гц низ). У меня FC на softmount.
+Я вижу пик в диапазоне частот как в P, так и в D.
 
-Boris mentions removing gyro notches first, I'm wondering what the trade-offs would be in selecting gyro notch vs D notch. Obviously if using only gyro notch, I get noise reductions in P and D and it seems to me this is better than using D notch unless there is some flight behaviors that would be better suited to using D notch only. The noise I believe is low enough that any P noise from using just D notch would be minimal.
+Boris упоминает, что сначала нужно убирать notch-фильтры гироскопа, и мне интересно, каковы будут компромиссы при выборе notch гироскопа против notch D. Очевидно, что при использовании только notch гироскопа я получаю снижение шума в P и D, и мне кажется, это лучше, чем использовать notch D, если только нет каких-то особенностей полёта, для которых лучше подошёл бы только notch D. Полагаю, шум достаточно низкий, чтобы любой шум P от использования только notch D был минимальным.
 
-Interestingly all the quads I did testing on this weekend show the same noise spike around 300Hz (+/- 30Hz).
-This includes:
-F1-4B 3mm with DYS 1806-2700kv motors, dal 4045V2 tri blades on 4s
-My own design sub250g 180 quad(3mm) with rcx1306-3100kv, dal 4045 dual blades on 4s
-My own design sub250g 150 quad(3mm) with dys1306-4000kv, dal 4045 dual blades cut to 3" on 4s
+Интересно, что все квады, на которых я тестировал в эти выходные, показывают одинаковый пик шума около 300 Гц (+/- 30 Гц).
+Это включает:
+F1-4B 3 мм с моторами DYS 1806-2700kv, трёхлопастными dal 4045V2 на 4s
+Мой собственный дизайн sub250g 180 квад (3 мм) с rcx1306-3100kv, двухлопастными dal 4045 на 4s
+Мой собственный дизайн sub250g 150 квад (3 мм) с dys1306-4000kv, двухлопастными dal 4045, обрезанными до 3", на 4s
 
-Im guessing this is just frame resonance? All are 3mm single baseplate designs.
+Предполагаю, это просто резонанс рамы? Все — 3-мм конструкции с одной базовой пластиной.
 
-Answer from ctzsnooze:
-To be honest, no-one really knows.
+Ответ ctzsnooze:
+Честно говоря, никто на самом деле не знает.
 
-If you compare D trace (zoom in, smoothing off, expo off) to P trace (same zoom), and if most of the noise is in D, then there are two ways of dealing with it.
-First way of thinking about it, just filter what is bad - ie just filter D only. This fixes the noise problem and delays P the least.
-Second, put the notch on gyro, that's where the noise is coming, this way both P and D will have less noise, and the relative phase lag between P and D won't change.
+Если сравнить трассу D (увеличить масштаб, сглаживание выключено, expo выключено) с трассой P (то же увеличение), и если большая часть шума в D, то есть два способа с этим справиться.
+Первый способ мышления: просто отфильтровать то, что плохо — то есть фильтровать только D. Это решает проблему шума и меньше всего задерживает P.
+Второй: поставить notch на гироскоп, откуда приходит шум, так и P, и D получат меньше шума, а относительное запаздывание фазы между P и D не изменится.
 
-Frankly I doubt it makes any difference..
-I do like the idea of only adding filtering where it is necessary; in this case, just putting the notch on D. Sure there will be slightly more phase delay between P and D, but D is already phase delayed because of the D lowpass filter, and the extra phase delay from a 300/200 notch filter on D alone may have no adverse effect.
-If you had time to try both and compare logs, that would be great. If possible make your flight testing 'blind', ie get someone else to make the change in the firmware so you don't know which you are flying.
-Be surprised if it makes the slightest difference. If you had to enable the notch filter lower down, eg center 145 cut 90, for example, it might matter a lot. But high up probably either way is fine, gyro should end up slightly smoother and fly just as well.
+Честно говоря, сомневаюсь, что это имеет какое-то значение..
+Мне нравится идея добавлять фильтрацию только там, где это необходимо; в этом случае — просто поставить notch на D. Конечно, между P и D будет немного больше фазовой задержки, но D уже запаздывает по фазе из-за фильтра низких частот D, и дополнительная фазовая задержка от notch-фильтра 300/200 только на D может не иметь никакого негативного эффекта.
+Если у вас будет время попробовать оба варианта и сравнить логи, это было бы здорово. Если возможно, сделайте свои лётные тесты «слепыми», то есть попросите кого-нибудь другого внести изменение в прошивку, чтобы вы не знали, на каком варианте летаете.
+Буду удивлён, если это даст хоть малейшую разницу. Если бы вам пришлось включить notch-фильтр ниже, например центр 145 cut 90, это могло бы иметь большое значение. Но на высоких частотах, вероятно, подойдёт любой вариант, гироскоп должен стать немного глаже и летать так же хорошо.
 
-#### Testimonials
+#### Отзывы {#testimonials}
 
 Redtail2426:
-So I ended up switching to pt1, removing both notch filters, and removed the d term notch filter, and the prop wash is pretty much 99% gone, much much better than it was with the default 3.1.7 filtering. Awesome job guys
+В итоге я перешёл на pt1, убрал оба notch-фильтра и убрал notch-фильтр d term, и prop wash практически на 99% исчез, гораздо, гораздо лучше, чем было с фильтрацией 3.1.7 по умолчанию. Отличная работа, ребята
 
 kevinpratt823:
-I got rid of the Dterm notch and went PT1 yesterday as well, and it was a considerable improvement on a high power to weight build that was struggling with that last bit of oscillation, opened my tuning window up, raised PIDs a bit.
+Вчера я тоже избавился от notch Dterm и перешёл на PT1, и это было значительное улучшение на сборке с высоким соотношением мощности к весу, которая боролась с последней каплей колебаний, открыло мне окно настройки, немного поднял PID.
 
 Hattrickmwf:
-Going to PT1 and removing all the notch filters made a huge difference in my quad too. Almost Zero prop wash. I also noticed it handles impacts with gates or ground touches much better too. No Tasmanian Devil quad after impact. May be placebo effect, but it seems to handle a lot better too.
+Переход на PT1 и удаление всех notch-фильтров дали огромную разницу и на моём кваде. Почти нулевой prop wash. Я также заметил, что он гораздо лучше справляется с ударами о ворота или касаниями земли. Никакого квада-«Тасманского дьявола» после удара. Возможно, эффект плацебо, но, кажется, он и управляется намного лучше.
 
 Cheredanine:
-Some interesting stuff:
-I removed filters on f3 flight controller, by the time I removed first notch filter flight performance was much improved (perceptively) when I removed second notch didn't make much difference (or none that I noticed subjectively) although bb gyro traces remained clean, clearly there was a sort of milestone I passed in terms of latency.
+Несколько интересных вещей:
+Я убрал фильтры на полётном контроллере f3, к моменту, когда я убрал первый notch-фильтр, лётные характеристики заметно (субъективно) улучшились, когда я убрал второй notch, это не дало большой разницы (или совсем никакой, которую я бы заметил субъективно), хотя трассы гироскопа bb оставались чистыми, очевидно, я прошёл некий рубеж с точки зрения задержки.
 
-I repeated on an almost identical quad running f4, this is where it got interesting, the improvement was similar but les marked, subjectively the most noticeable thing was prop wash vanished.
-BUT,
-On a whim I switched from 8khz/4khz to 32khz/16khz the change in speed had a dramatic effect, gyro traces were noisy as hell, but motor noise was at values like 400kz which 8khz should find easily. Front two motors got warm and audibly screamed over about 15-20% throttle. Quad actually flew quite well.
-Got both set of bb logs and not particularly worried as I usually fly8/4 but thought the result was quite interesting.
+Я повторил это на почти идентичном кваде с f4, вот тут стало интересно, улучшение было похожим, но менее выраженным, субъективно самым заметным было исчезновение prop wash.
+НО,
+по прихоти я переключился с 8khz/4khz на 32khz/16khz, изменение скорости оказало кардинальный эффект, трассы гироскопа были шумными как чёрт знает что, но шум моторов был на значениях вроде 400kz, которые 8khz должен легко находить. Передние два мотора нагрелись и слышимо визжали примерно выше 15-20% газа. Квад на самом деле летал довольно хорошо.
+Получил оба набора логов bb и не особо беспокоюсь, так как обычно летаю на 8/4, но подумал, что результат довольно интересный.
 
-Oz asked:
-You find 8/4 flies better than 32/16? (Properly soft mounted)
-Cheredanine's answer:
-Subjective but I don't find improvement over 8/4, probably less than that. I have 5 quads with bluejay f4s in them, i gave 32/16 a good test since it became available. Provided you tune it properly, 8/4 is as good as 32/16 as far as I can tell, I am 100% sure I would not be able to tell the difference in a blind test. (The quads I mentioned above are both dquad obsessions with returner r4, 25a blheli_s 16.6 escs, one uses an rg-ssd, the other has a bluejay., no noticeable difference in flight apart from:
-Normally (with filters) 32/16khz has motor noise above 4khz, this is not apparent on spectrographs at 8/4 but then given the scale of the graph and Nyquist limit I wouldn't expect it to.
-But strip back the filtering and 32/16 is far messier, flies ok, but the heat and noise from the motor was worrying.
-All quads have vibration isolation on the fc, where possible using rubber standoffs (exceptions being shrike and tokio-x prototype, the former has to use rubber o rings and the latter has a unique vibrations isolation mount).
-32/16 has so far not flown any better than 8/4 and in some cases flown considerably worse.
+Oz спросил:
+Ты считаешь, что 8/4 летает лучше, чем 32/16? (С нормальным soft mount)
+Ответ Cheredanine:
+Субъективно, но я не нахожу улучшения по сравнению с 8/4, вероятно, меньше этого. У меня 5 квадов с bluejay f4, я хорошо протестировал 32/16, как только оно стало доступно. При условии правильной настройки 8/4 так же хорошо, как 32/16, насколько я могу судить, я на 100% уверен, что не смог бы отличить их в слепом тесте. (Квады, о которых я говорил выше, — оба dquad obsessions с returner r4, ESC 25a blheli_s 16.6, на одном стоит rg-ssd, на другом bluejay., в полёте нет заметной разницы, кроме:
+Обычно (с фильтрами) у 32/16 шум моторов выше 4khz, его не видно на спектрографах при 8/4, но, учитывая масштаб графика и предел Найквиста, я бы этого и не ожидал.
+Но если убрать фильтрацию, 32/16 гораздо грязнее, летает нормально, но нагрев и шум от моторов вызывали беспокойство.
+На всех квадах есть виброизоляция на fc, где возможно — с использованием резиновых стоек (исключения — прототипы shrike и tokio-x, первый вынужден использовать резиновые o-кольца, а у второго уникальное крепление виброизоляции).
+32/16 пока что не летал лучше 8/4, а в некоторых случаях летал значительно хуже.
 
-Boris provided the following info:
-There is additional filtering present when running at 8khz gyro or lower, this is not present when running 32khz. Therefore changing d low-pass to pt1 and removing notch filters when running 32khz will produce much messier gyros.
-In summary I found quad flew fantastic on 8khz gyro with filters stripped back but on 32khz gryo I had to leave them in place to get similar performance and no heat in motors.
+Boris предоставил следующую информацию:
+При работе на 8khz гироскопа или ниже присутствует дополнительная фильтрация, которой нет при работе на 32khz. Поэтому смена d low-pass на pt1 и удаление notch-фильтров при работе на 32khz дадут гораздо более грязные гироскопы.
+В итоге я обнаружил, что квад летал фантастически на 8khz гироскопе с убранными фильтрами, но на 32khz гироскопе мне пришлось оставить их на месте, чтобы получить похожую производительность и отсутствие нагрева моторов.
 
-Posted by QuadMcFly:
-So here's my experience with PT1 and the notch filters, as well as some other general thoughts. I gave RF1 a shot for about a month, because I like to try things so I can actually speak from experience. Something about my rig really hated RF1. I had some pretty significant issues with low throttle noise, and the stick handling never felt right. Kind of felt unpredictable like I was having to fight it instead of flowing with it. I don't necessarily think that is reflective of everyone's experience on RF1, I just think there are some setups that it doesn't like at all, and mine happened to be one of them. Anyway I got tired of fighting it, so I put BF 3.1.7 on the revolt, 8k/8k PT1 Dterm, lower gyro notch removed. Got it flying a few days ago and I have been totally blown away. The difference was stunning. Like going from PPM to S.Bus all over again. I don't think I've ever flown anything that flew this well, and I've flown a lot of stuff! It still needs a bit of adjustment to clean up that last bit of prop wash, but man alive! Amazing for a totally blind tune, just thrown in based on the power train. The stick feel is utterly amazing in terms of precision and crispness.
+Сообщение от QuadMcFly:
+Итак, вот мой опыт с PT1 и notch-фильтрами, а также некоторые другие общие мысли. Я дал RF1 шанс примерно на месяц, потому что мне нравится пробовать вещи, чтобы я мог говорить из опыта. Что-то в моей сборке действительно невзлюбило RF1. У меня были довольно значительные проблемы с шумом на низком газе, и управление стиками никогда не ощущалось правильным. Как-то непредсказуемо, будто мне приходилось с ним бороться, а не плыть вместе с ним. Я не думаю, что это обязательно отражает опыт всех на RF1, просто есть сборки, которым он совсем не нравится, и моя оказалась одной из них. Так или иначе, мне надоело бороться, поэтому я поставил BF 3.1.7 на revolt, 8k/8k PT1 Dterm, нижний notch гироскопа удалён. На днях полетел, и я был совершенно ошеломлён. Разница была потрясающей. Как переход с PPM на S.Bus заново. Не думаю, что когда-либо летал на чём-то, что летало настолько хорошо, а я летал на многом! Ещё нужна небольшая подстройка, чтобы убрать последнюю каплю prop wash, но, боже мой! Потрясающе для полностью слепой настройки, просто вкинутой на основе силовой установки. Ощущение стиков совершенно потрясающее с точки зрения точности и чёткости.
 
-As I mentioned a few days ago, DO NOT run PT1 dterm on 32khz! It is quite likely to launch your quad at full throttle! Found that out on my first attempt 8k/8k on the other hand is absolutely stunning! 10/10 would recommend!
+Как я упоминал несколько дней назад, НЕ запускайте PT1 dterm на 32khz! Весьма вероятно, что он запустит ваш квад на полном газу! Выяснил это при первой попытке, 8k/8k, с другой стороны, абсолютно потрясающе! 10/10 рекомендую!
 
-Here's a boring few clips from about the only spot I really get a chance to fly, feel free to skip it:
+Вот скучные несколько клипов с, наверное, единственного места, где у меня реально есть шанс полетать, не стесняйтесь пропустить:
 https://youtu.be/3KZlI8F0ER8
 
-Boris' response:
-Looking great indeed!
+Ответ Boris:
+Выглядит действительно отлично!
 
-It basically all comes down to filter interaction. There is no 32k magic at all.
-Any kind of bench test didn't show any performance gain going to 32khz update speed for motors.
-But 32k mode fully disables any kind of internal gyro filtering, while 8k mode still has a 256hz lo-wpass active.
-The 256hz low-pass is kind of just not enough filtering by itself so it needs a tiny bit of software assistance like pt1 ans you get the best balance of filtering without much signal damage.
-32k mode, which essentially only has internal 3600hz low-pass active needs a lot of software assistance to make it useful.
-The betaflight philosophy has been more to make every-bodies quad fly without damaging their gear and that meant filter protection against any common oscillation scenarios.
-So with all default soft filters on top of it you were still able to fly 32k mode and it felt a bit better than 8k modes as there was simply less filtering.
-It is not just delays we are here talking about. What is more important is the amount of signal deformation on sharp changes like what you can get in propwash cases or other very quick changing frequencies.
+Всё сводится к взаимодействию фильтров. Никакой магии 32k нет вообще.
+Никакие стендовые тесты не показали прироста производительности при переходе на скорость обновления 32khz для моторов.
+Но режим 32k полностью отключает любую внутреннюю фильтрацию гироскопа, тогда как в режиме 8k всё ещё активен low-pass 256hz.
+Low-pass 256hz сам по себе как бы недостаточен, поэтому ему нужна небольшая программная помощь вроде pt1, и вы получаете лучший баланс фильтрации без большого повреждения сигнала.
+Режим 32k, в котором по сути активен только внутренний low-pass 3600hz, требует много программной помощи, чтобы быть полезным.
+Философия betaflight была больше в том, чтобы квад каждого летал, не повреждая его железо, а это означало защиту фильтрами от любых распространённых сценариев колебаний.
+Так что со всеми программными фильтрами по умолчанию поверх этого вы всё ещё могли летать в режиме 32k, и он ощущался немного лучше, чем режимы 8k, просто потому что фильтрации было меньше.
+Речь здесь не только о задержках. Важнее величина деформации сигнала при резких изменениях, как в случаях propwash или других очень быстро меняющихся частотах.
 
-#### What is the difference between PT1 vs BIQUAD filters
+#### В чём разница между фильтрами PT1 и BIQUAD {#what-is-the-difference-between-pt1-vs-biquad-filters}
 
-Answer by pete_oz:
-A biquad filter is more aggressive (it can filter the noise better at the cost of extra delay). I have no technical expertise to explain how each filter works (perhaps others can explain it for us) but basically based on latest Boris's recommendation we should be using PT1 unless there is too much noise on your copter.
+Ответ pete_oz:
+Biquad-фильтр более агрессивный (он может лучше отфильтровать шум ценой дополнительной задержки). У меня нет технических знаний, чтобы объяснить, как работает каждый фильтр (возможно, другие смогут объяснить нам это), но в основном, исходя из последних рекомендаций Boris, нам следует использовать PT1, если на вашем коптере не слишком много шума.
 
-Answer by ctzsnooze:
-PT1 is a standard -6db/octave 'infinite impluse type' IIR type low pass filter. Signal amplitude is halved at the set frequency and then is reduced by a factor of four times each time frequency doubles above that. Delay is approximately 1ms at 100Hz (2ms at 50Hz etc). Phase shift is 45 degrees at cutoff frequency. This filter is the digital equivalent of a simple analog low pass RC filter.
+Ответ ctzsnooze:
+PT1 — это стандартный фильтр низких частот типа IIR «infinite impluse type» с наклоном -6db/октаву. Амплитуда сигнала уменьшается вдвое на заданной частоте, а затем уменьшается в четыре раза каждый раз, когда частота выше этой удваивается. Задержка составляет примерно 1 мс на 100 Гц (2 мс на 50 Гц и т. д.). Фазовый сдвиг — 45 градусов на частоте среза. Этот фильтр — цифровой эквивалент простого аналогового RC-фильтра низких частот.
 
-BiQuad is a steeper -12dB/octave low pass filter. Signal amplitude is halved at the set frequency and then is reduced by a factor of 8 times each time frequency doubles above that. The 'cost' is that delay and phase shift is doubled. Delay is approximately 2ms at 100Hz (4ms at 50Hz etc). Phase shift is 90 degrees at cutoff frequency (I think that's correct). Basically twice as steep a cut, but more delay.
+BiQuad — это более крутой фильтр низких частот с наклоном -12dB/октаву. Амплитуда сигнала уменьшается вдвое на заданной частоте, а затем уменьшается в 8 раз каждый раз, когда частота выше этой удваивается. «Цена» — задержка и фазовый сдвиг удваиваются. Задержка составляет примерно 2 мс на 100 Гц (4 мс на 50 Гц и т. д.). Фазовый сдвиг — 90 градусов на частоте среза (думаю, это верно). В основном вдвое более крутой срез, но больше задержки.
 
-Answer by Boris:
-Ctznooze explained it already, but here a very easy explanation for those who don't understand how filters work.
-PT1 is a less good filter, but therefore much faster than BIQUAD. Dterm speed of reaction gets greatly improved with PT1 therefore and the pid controller gets a faster reaction in quick disturbance cases.
-The main performance difference comes into play during very rapid accelerations and decelerations of gyro changes.
-You could say that rising and falling edge scenarios from gyro changes are better followed with PT1 than with any other higher order filter.
-Though BIQUAD coefficients also can be modified to be same to PT1.
+Ответ Boris:
+Ctznooze уже объяснил это, но вот очень простое объяснение для тех, кто не понимает, как работают фильтры.
+PT1 — фильтр похуже, но поэтому гораздо быстрее, чем BIQUAD. Скорость реакции Dterm сильно улучшается с PT1, и поэтому PID-контроллер получает более быструю реакцию в случаях быстрых возмущений.
+Основная разница в производительности проявляется при очень быстрых ускорениях и замедлениях изменений гироскопа.
+Можно сказать, что сценарии нарастающего и спадающего фронта от изменений гироскопа лучше отслеживаются с PT1, чем с любым другим фильтром более высокого порядка.
+Хотя коэффициенты BIQUAD тоже можно изменить так, чтобы они совпадали с PT1.
 
-#### What is the difference between the gyro notch and the D-term notch?
+#### В чём разница между notch-фильтром гироскопа и notch-фильтром D-term? {#what-is-the-difference-between-the-gyro-notch-and-the-d-term-notch}
 
-Answer by Boris:
-Gyro notch is applies to gyro input and dterm notch on dterm output.
-But those are in line. Gyro noise at 300hz will also result to dterm noise at 300hz
-Loop:
-Gyro->PID->motors
-And again
+Ответ Boris:
+Notch гироскопа применяется к входу гироскопа, а notch dterm — к выходу dterm.
+Но они последовательны. Шум гироскопа на 300hz также приведёт к шуму dterm на 300hz
+Контур:
+Гироскоп->PID->моторы
+И снова
 
-#### How should I set Dterm Notch Filter? Do I set it to the same value as Gyro Notch Filter e.g. 285Hz?
+#### Как мне настроить Dterm Notch Filter? Ставить ли его на то же значение, что и Gyro Notch Filter, например 285Hz? {#how-should-i-set-dterm-notch-filter-do-i-set-it-to-the-same-value-as-gyro-notch-filter-eg-285hz}
 
-Answer by pete_oz:
-It's difficult to answer this question because in BB spectro analysis we are unable to produce spectro graph that would show us state of noise after gyro notch filters were applied but before D notch filter is applied.
-We can see spectro graph before gyro notches are removed ("pre-notch") and can only compare it gyro spectrum graph after all filters (incl. D notch) are applied.
-In order to be able to identify this better the developers would have to implement debug mode that would allow us to see state of noise after gyro notch filters but before d notch filter is applied.
-I remember someone was requesting this functionality on Github but the request was dismissed with explanation given (please don't quote me this) that D term noise pattern is identical to that of gyro noise except for the magnitude of the noise.
+Ответ pete_oz:
+На этот вопрос трудно ответить, потому что в спектроанализе BB мы не можем построить спектрограф, который показал бы состояние шума после применения notch-фильтров гироскопа, но до применения notch-фильтра D.
+Мы можем видеть спектрограф до удаления notch-фильтров гироскопа («pre-notch») и можем сравнивать его только со спектром гироскопа после всех фильтров (включая notch D).
+Чтобы лучше это выявить, разработчикам пришлось бы реализовать режим отладки, который позволил бы нам видеть состояние шума после notch-фильтров гироскопа, но до применения notch-фильтра d.
+Я помню, кто-то запрашивал эту функциональность на Github, но запрос был отклонён с объяснением (пожалуйста, не цитируйте меня), что картина шума D term идентична картине шума гироскопа, за исключением величины шума.
 
-When asking same question in the past (how to set my D notch filtering) I believe I was given the answer to set my D notch filtering for example between my 2 gyro notches (if I have a gap there) or otherwise set it to where I have most noise.
+Когда я задавал тот же вопрос в прошлом (как настроить мой notch-фильтр D), полагаю, мне ответили, что нужно установить notch-фильтр D, например, между моими двумя notch-фильтрами гироскопа (если там есть зазор), или иначе установить его туда, где больше всего шума.
 
-Answer by ctzsnooze:
-Well, first get the noise level under control with basic filtering (no notch filters at all). By that I mean, configure the basic gyro filter appropriately, either BiQuad or PT1, until your P trace on blackbox is 'smooth enough'.
+Ответ ctzsnooze:
+Ну, сначала приведите уровень шума под контроль базовой фильтрацией (без notch-фильтров вообще). То есть настройте базовый фильтр гироскопа соответствующим образом, либо BiQuad, либо PT1, пока ваша трасса P на blackbox не станет «достаточно гладкой».
 
-If the P trace has a prominent noise peak, apply a gyro notch filter to specifically block that out - but only if the amplitude is big enough that you can see it in the P trace itself. If the noise is less than 1% of signal, like if you can't really see it in P trace compared to signal, ignore the spectrum and don't use any notch.
+Если в трассе P есть заметный пик шума, примените notch-фильтр гироскопа, чтобы конкретно его заблокировать — но только если амплитуда достаточно велика, чтобы вы могли видеть его в самой трассе P. Если шум меньше 1% сигнала, то есть если вы действительно не видите его в трассе P по сравнению с сигналом, игнорируйте спектр и не используйте notch.
 
-If you need two gyro notch filters for specific gyro peaks, use them.
+Если вам нужны два notch-фильтра гироскопа для конкретных пиков гироскопа, используйте их.
 
-After doing all this, then look at the Dterm trace. You must have some basic Dterm filtering. If the Dterm trace appears to have less than a few percent noise, you don't need to do anything, you could conceivably use less filtering an get better performance. If you have a broad band of noise on D, then you may need to lower the overall D lowpass or use a BiQuad on D.
+После всего этого посмотрите на трассу Dterm. У вас должна быть какая-то базовая фильтрация Dterm. Если в трассе Dterm, кажется, меньше нескольких процентов шума, вам не нужно ничего делать, вы вполне можете использовать меньше фильтрации и получить лучшую производительность. Если у вас широкий диапазон шума на D, вам может понадобиться понизить общий D lowpass или использовать BiQuad на D.
 
-Only then would you think about adding a D notch filter, and only to deal with a very specific peak that had got through the gyro notch filters.
+Только тогда вы подумаете о добавлении notch-фильтра D, и только чтобы справиться с очень конкретным пиком, который прошёл через notch-фильтры гироскопа.
 
-Finally check the motor traces at different stages in a typical flight. Provided that oscillations are less than a couple of percent, they can basically be ignored. We are not trying to get a flat spectrum, just to make it so that signal to motors is 'clean enough'. If we filter super hard, we may get rid of high frequency noise, but may end up exaggerating low frequency wobbles. There is some 'sweet spot', and it differs according to what you want to achieve.
+Наконец, проверьте трассы моторов на разных этапах типичного полёта. При условии, что колебания составляют менее пары процентов, их в основном можно игнорировать. Мы не пытаемся получить плоский спектр, мы просто хотим, чтобы сигнал к моторам был «достаточно чистым». Если фильтровать слишком сильно, мы можем избавиться от высокочастотного шума, но в итоге можем преувеличить низкочастотные колебания. Есть некая «золотая середина», и она различается в зависимости от того, чего вы хотите достичь.
 
-Full optimization simply can't be done without a blackbox, quite a lot of time, and knowing what you're doing. Think of it like you are reprogramming the ECU of your car.
+Полная оптимизация просто невозможна без blackbox, довольно большого количества времени и понимания того, что вы делаете. Представьте, что вы перепрограммируете ЭБУ своего автомобиля.
 
-Also be aware that if you change your props, if they get some nicks or bends, or if you get a little bearing wear, or even if you just change ESCs, all your careful optimizations done with clean new original gear won't work so well.
+Также учтите, что если вы смените пропеллеры, если на них появятся зазубрины или изгибы, или если у вас появится небольшой износ подшипников, или даже если вы просто смените ESC, все ваши тщательные оптимизации, сделанные с чистым новым оригинальным железом, будут работать не так хорошо.
 
-Reducing filtering to the bare minimum, keeping motors perfect, and only flying clean props = fantastic performance and hardly any propwash wobble (assuming light props, low rotational mass, and free-revving powerful motors).
+Минимальная фильтрация, идеальные моторы и полёты только с чистыми пропеллерами = фантастическая производительность и почти никаких колебаний propwash (при условии лёгких пропеллеров, малой вращающейся массы и мощных моторов со свободным раскрутом).
 
-For me, I'd rather fly. I set my filters relatively quite low, and don't care much about a little propwash. Motors stay cool, tolerate bent props really well, don't get burning hot at the drop of the hat. Turn P down on more powerful setups. But yeah, I get propwash on hard 180 stops, so I just live with it and learn to fly smoother arcs :-)
+Что касается меня, я предпочитаю летать. Я устанавливаю фильтры относительно низко и не особо беспокоюсь о небольшом propwash. Моторы остаются холодными, хорошо переносят погнутые пропеллеры, не нагреваются до предела в любой момент. Уменьшите P на более мощных сборках. Но да, у меня есть propwash на жёстких остановках на 180, так что я просто живу с этим и учусь летать более плавными дугами :-)
 
-No one should use motor signal as the input source in blackbox when modifying filters.
+Никто не должен использовать сигнал моторов в качестве источника входных данных в blackbox при изменении фильтров.
 
-Pterm noise is the same as gyro noise multiplied by your P factor. In BlackBox, gyro or P traces should be used as the input source for tuning gyro filters.
+Шум Pterm — это тот же шум гироскопа, умноженный на ваш коэффициент P. В BlackBox трассы гироскопа или P должны использоваться как источник входных данных для настройки фильтров гироскопа.
 
-Dterm noise can only be evaluated using the Dterm trace in BlackBox logs. Be aware that Dterm is calculated _after_ all the gyro filtering, so always first optimise the gyro filters, then worry about Dterm filtering independently. A Dterm notch should only be used when there remains a peak in Dterm _and_ where that peak is of such magnitude to be a significant contributor in terms of your final result. Otherwise don't use it at all. Just randomly setting the Dterm notch in-between the gyro notches is not likely to work well.
+Шум Dterm можно оценить только по трассе Dterm в логах BlackBox. Учтите, что Dterm рассчитывается _после_ всей фильтрации гироскопа, поэтому всегда сначала оптимизируйте фильтры гироскопа, а затем уже отдельно занимайтесь фильтрацией Dterm. Notch D следует использовать только тогда, когда в Dterm остаётся пик _и_ когда этот пик имеет такую величину, что является значительным вкладчиком в ваш конечный результат. Иначе не используйте его вообще. Просто случайная установка notch Dterm между notch-фильтрами гироскопа вряд ли будет хорошо работать.
 
-By comparing noise levels and spectrum between P and D in blackbox, it's actually quite easy to visualise what the Dterm filtering is doing. And of course you can turn it off and do a short test run :-) just not for long or you may overheat.
+Сравнивая уровни шума и спектр между P и D в blackbox, на самом деле довольно легко визуализировать, что делает фильтрация Dterm. И, конечно, вы можете её отключить и сделать короткий тестовый прогон :-) только недолго, иначе можете перегреться.
 
-The only role that the motor traces have is to look at your overall 'end result' - to visually quantify the amount of energy in oscillations of any kind, with the goal of keeping the total oscillation energy low enough to be not a practical issue. They should not be used as a blackbox input when tuning filters.
+Единственная роль трасс моторов — смотреть на ваш общий «конечный результат» — визуально оценить количество энергии в колебаниях любого рода, с целью держать общую энергию колебаний достаточно низкой, чтобы это не было практической проблемой. Их не следует использовать в качестве входных данных blackbox при настройке фильтров.
 
-Comment by zenkinsw:
-I'm not too technical but once I switched D lowpass to Pt1 it does handle windy days much better, P hunts much less, and less prop wash too, basically less bumpy fly, but trade off with some more D noises motor get hotter.
-I think people want to try PT1 need to lower down D back to around 24 first, tune it like the old days, actually I found much better as I know when to stop adding numbers lol, also with dshot much easy to see over Dgains symptoms so you know when to back down.
-For racing I think Biquad still best if don't mind a touch of prop wash but benefits will more efficient and faster motors.
+Комментарий zenkinsw:
+Я не слишком технический, но как только я переключил D lowpass на Pt1, он гораздо лучше справляется с ветреными днями, P «рыщет» гораздо меньше, и prop wash тоже меньше, в общем, полёт менее тряский, но в обмен на это немного больше шума D, моторы греются сильнее.
+Думаю, людям, которые хотят попробовать PT1, нужно сначала снизить D обратно примерно до 24, настроить всё как в старые времена, на самом деле я нахожу это гораздо лучше, так как я знаю, когда прекратить добавлять числа, лол, к тому же с dshot гораздо легче увидеть симптомы превышения Dgains, так что вы знаете, когда отступать.
+Для гонок, думаю, Biquad всё ещё лучший, если вы не против лёгкого prop wash, но преимущества — более эффективные и быстрые моторы.
 
-#### How do I see the dterm trace? Roll/pitch D graph in BB log??
+#### Как мне увидеть трассу dterm? График Roll/pitch D в логе BB?? {#how-do-i-see-the-dterm-trace-rollpitch-d-graph-in-bb-log}
 
-Answer by ctzsnooze:
-Yep, click on the icon at the right near the parameter to select that one.
-For Dterm just graph it, select either roll or pitch (they can be different).
-Remember that you can scroll to a 'start' point in the log, press 'i' on the keyboard, then scroll a bit further on, press 'o' on the keyboard... now your graph only shows that region of the log.
-Very, very useful. Allows you to look at hover throttle, mid throttle, high throttle independently, often the peaks are different at different RPM. Looking at noise throughout the entire trace is OK but it can be more productive to focus on the throttle range you care about most (or the range with the most noise).
-Be sure to edit your BBLog settings to disable all expo and set all gains to 100% in the first instance. Expo on BBLog traces is very confusing, much better disabled. (S & X keys)
+Ответ ctzsnooze:
+Ага, нажмите на иконку справа рядом с параметром, чтобы выбрать его.
+Для Dterm просто постройте график, выберите roll или pitch (они могут различаться).
+Помните, что вы можете прокрутить до «начальной» точки в логе, нажать «i» на клавиатуре, затем прокрутить немного дальше, нажать «o» на клавиатуре... теперь ваш график показывает только этот участок лога.
+Очень, очень полезно. Позволяет независимо смотреть на газ висения, средний газ, высокий газ, часто пики различаются при разных оборотах. Смотреть на шум по всей трассе — это нормально, но может быть продуктивнее сосредоточиться на диапазоне газа, который вас больше всего интересует (или на диапазоне с наибольшим шумом).
+Обязательно отредактируйте настройки BBLog, чтобы в первую очередь отключить весь expo и установить все усиления на 100%. Expo на трассах BBLog очень сбивает с толку, гораздо лучше его отключить. (клавиши S и X)
 
-Finally, use the spectrum only to determine the _relative_ distribution of the frequencies, not the absolute magnitude of the noise. In other words, do not worry about the absolute 'height' of the spectrum. It is always bigger if you include more data. For the same included amount of time, a bigger spectrum means more noise, but you must select the same length range to do valid comparisons.
-To evaluate the overall magnitude of noise, look at the Motors traces - the wiggly lines themselves - with no expo and 100% scale. Eyeball how much noise you reckon there is, as a proportion of the total motor signal itself.
+Наконец, используйте спектр только для определения _относительного_ распределения частот, а не абсолютной величины шума. Иными словами, не беспокойтесь об абсолютной «высоте» спектра. Он всегда больше, если включить больше данных. При одинаковом включённом времени больший спектр означает больше шума, но для корректных сравнений нужно выбирать диапазон одинаковой длины.
+Чтобы оценить общую величину шума, смотрите на трассы моторов — сами волнистые линии — без expo и с масштабом 100%. Прикиньте на глаз, сколько, по вашему мнению, там шума как доли общего сигнала моторов.
 
-Post by ctzsnooze on using the Filters available in 3.x
+Сообщение ctzsnooze об использовании фильтров, доступных в 3.x
 http://www.rcgroups.com/forums/showpost.php?p=35764414&postcount=38600
 
-### Additional discussion on Filter Usage
+### Дополнительное обсуждение использования фильтров {#additional-discussion-on-filter-usage}
 
-#### Post by Boris
+#### Сообщение Boris {#post-by-boris}
 
-I still recommend that you slowly remove default filtering as well if your setup allows you for best results. Nowadays most do soft mounting so removing of filters can easily improve performance. The defaults are optimized for hard mounted medium noisy environment for safety. The best tuning performance is achieved with as less Du.
+Я по-прежнему рекомендую постепенно убирать и фильтрацию по умолчанию, если ваша сборка позволяет, для лучших результатов. Сегодня большинство делает soft mount, так что удаление фильтров может легко улучшить производительность. Значения по умолчанию оптимизированы для жёстко закреплённой среды со средним уровнем шума ради безопасности. Лучшая производительность настройки достигается при как можно меньшем Du.
 
-I think best filter removal steps would be.
-set d_lowpass_type = PT1 should always be done first and I think possible on every setup.
+Думаю, лучшие шаги по удалению фильтров будут такими.
+set d_lowpass_type = PT1 следует всегда делать первым, и, думаю, это возможно на любой сборке.
 
-If it is still fine then:
-Remove notch 1
-Than if still fine remove notch 2
+Если всё ещё нормально, то:
+Удалите notch 1
+Затем, если всё ещё нормально, удалите notch 2
 
-Now if your setup is still clean you could even remove dterm notch.
-That will give you the best results. Sharpest response, easiest tuning and literally no prop wash on good setups.
-Note that default betaflight filters are made so every beginner can put a quad in air without burning his gear.
+Теперь, если ваша сборка всё ещё чистая, вы можете даже удалить dterm notch.
+Это даст вам лучшие результаты. Самая резкая реакция, самая простая настройка и буквально никакого prop wash на хороших сборках.
+Учтите, что фильтры betaflight по умолчанию сделаны так, чтобы каждый новичок мог поднять квад в воздух, не сжигая своё железо.
 
-Post by ctzsnooze
-When Boris was first putting notch filters into betaflight they were intended as narrow, specific point filters, to block tight peaks of noise - and for this they are really, really good.
-However, when set wide, and particularly if set wide with a low cutoff, they do have a 'tail' that causes both delay and phase shift. Those negative effects can extend some way below the lower cutoff point, especially if the filter is 'wide', ie there is a big difference between center point and low point.
-For example, setting a notch center point to 200 and its low point at 100 will have significant effects below 100, whereas setting it to center of 200 and low point of 160 won't be nearly as much of a problem.
-Notch filters should be used primarily to control tall, discrete 'peaks' of noise, and only made just wide enough to control the peak.
+Сообщение ctzsnooze
+Когда Boris впервые вводил notch-фильтры в betaflight, они задумывались как узкие, точечные фильтры для блокировки узких пиков шума — и для этого они действительно очень, очень хороши.
+Однако при широкой настройке, и особенно при широкой настройке с низкой частотой среза, у них есть «хвост», вызывающий и задержку, и фазовый сдвиг. Эти негативные эффекты могут простираться довольно далеко ниже нижней точки среза, особенно если фильтр «широкий», то есть большая разница между центральной точкой и нижней точкой.
+Например, установка центральной точки notch на 200 и нижней точки на 100 будет иметь значительные эффекты ниже 100, тогда как установка центра 200 и нижней точки 160 не будет такой уж большой проблемой.
+Notch-фильтры следует использовать в первую очередь для контроля высоких, дискретных «пиков» шума, и делать их ровно настолько широкими, чтобы контролировать пик.
 
-#### post by r.a.v.
+#### сообщение r.a.v. {#post-by-rav}
 
-As explained earlier PT1 is a first order filter and biquad is a second order filter.
+Как объяснялось ранее, PT1 — фильтр первого порядка, а biquad — фильтр второго порядка.
 
-A main difference is also how steep the cutoff of the filter is.
-Here's a graph that shows the difference between the two. (X is frequency in Hz, Y is magnitude in dB).
-You can see that the biquad does not influence frequencies below the cutoff as much as the pt1 filter, but much stronger above.
-Keep in mind that changes in rx input come in at 9ms = 111Hz and influence the D-term based on setpoint rate which is calculated before the filter is applied, so that could explain why pt1 feels better than biquad.
+Основное различие также в том, насколько крутой срез у фильтра.
+Вот график, показывающий разницу между ними. (X — частота в Гц, Y — величина в дБ).
+Вы можете видеть, что biquad не так сильно влияет на частоты ниже среза, как фильтр pt1, но гораздо сильнее — выше.
+Имейте в виду, что изменения на входе rx приходят каждые 9 мс = 111 Гц и влияют на D-term в зависимости от скорости уставки, которая рассчитывается до применения фильтра, так что это может объяснять, почему pt1 ощущается лучше, чем biquad.
 
-If we combine the filters on gyro with the filters on D, we get something like a 2-3 order filter but with weird behavior on magnitude below the cutoff value. (The coefficients should be changed to get a proper behavior when cascading filters.)
-So there is not only a phase shift between P and D, but also a large difference in magnitude.
+Если мы объединим фильтры на гироскопе с фильтрами на D, мы получим что-то вроде фильтра 2-3 порядка, но со странным поведением величины ниже значения среза. (Коэффициенты следует изменить, чтобы получить правильное поведение при каскадировании фильтров.)
+Так что существует не только фазовый сдвиг между P и D, но и большая разница в величине.
 
-Instead of disabling notch filters. I'd recommend raising the cutoff of the D low pass filter.
-By moving the pt1 cutoff higher and using notches, noise is reduced a lot without influencing lower frequencies.
+Вместо отключения notch-фильтров я бы рекомендовал поднять частоту среза фильтра низких частот D.
+Перемещая срез pt1 выше и используя notch-фильтры, шум значительно снижается без влияния на более низкие частоты.
 
-As an example this is what I use on my super noisy noise-o-copter and get cool motors:
-gyro filter: biquad at 110Hz
-gyro notch1: 330, cut 250
-gyro notch2: 250, cut 170
+В качестве примера, вот что я использую на своём супершумном noise-o-copter, и моторы остаются холодными:
+фильтр гироскопа: biquad на 110Hz
+notch1 гироскопа: 330, cut 250
+notch2 гироскопа: 250, cut 170
 dterm: pt1 170Hz
-dterm notch: 280, cut 160
-![PT1 vs BiQuad](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9947852-19-pt1-biquad.png)
+notch dterm: 280, cut 160
+![PT1 против BiQuad](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9947852-19-pt1-biquad.png)
 
-All the filters and signal sources interact with each other and it's difficult to find the perfect setting.
-Here's my point of view.
+Все фильтры и источники сигнала взаимодействуют друг с другом, и найти идеальную настройку сложно.
+Вот моя точка зрения.
 
-We have:
+У нас есть:
 `< 110Hz: Useful, important signals `
 `> 200Hz: Motor noise / frame resonance / unwanted signals `
 
-Gyro filters:
+Фильтры гироскопа:
 lpf, notch1, notch2
 
-Dterm filters:
+Фильтры Dterm:
 lpfD, notchD
 
-Signal path is like this:
+Путь сигнала такой:
 
 gyro -> lpf -> notch1 -> notch2 -> P term -> motor
 gyro -> lpf -> notch1 -> notch2 -> D term -> lpfD -> notchD -> motor
 
-Each filter creates more delay the stronger it is.
+Каждый фильтр создаёт тем больше задержки, чем он сильнее.
 
-We want to:
-keep total delay as low as possible
-keep delay between P->motor and D->motor as low as possible
-filter out as much noise as possible
+Мы хотим:
+держать общую задержку как можно ниже
+держать задержку между P->мотор и D->мотор как можно ниже
+отфильтровать как можно больше шума
 
-lpf of second order (biquad) creates most delay but has a steep curve and does not influence frequencies below cutoff too much.
-lpf of first order (PT1) creates less delay than biquad, but has a strong influence on lower frequencies.
-Notches are great to remove certain frequencies created by motors and have a delay based on filter width but less than lpf.
+lpf второго порядка (biquad) создаёт больше всего задержки, но имеет крутую кривую и не слишком влияет на частоты ниже среза.
+lpf первого порядка (PT1) создаёт меньше задержки, чем biquad, но сильно влияет на более низкие частоты.
+Notch-фильтры отлично убирают определённые частоты, создаваемые моторами, и имеют задержку, зависящую от ширины фильтра, но меньшую, чем lpf.
 
-In my opinion it's best to use biquad and notches for gyro. This does a great job at removing noise but keeping the useful data.
-The dterm needs still additional filtering so a PT1 at high cutoff and another notch take care of noise without touching low frequency data. This also keeps the delay between D and P low.
+По моему мнению, для гироскопа лучше всего использовать biquad и notch-фильтры. Это отлично убирает шум, но сохраняет полезные данные.
+Dterm всё ещё нуждается в дополнительной фильтрации, поэтому PT1 на высокой частоте среза и ещё один notch справляются с шумом, не трогая низкочастотные данные. Это также сохраняет задержку между D и P низкой.
 
-The default setting of a biquad for D with quite low cutoff creates a lot of delay and also lower magnitude of useful data.
+Настройка по умолчанию biquad для D с довольно низкой частотой среза создаёт много задержки, а также меньшую величину полезных данных.
 
-post by ctzsnooze on Evaluating and setting Filter:
-Summary:
+сообщение ctzsnooze об оценке и настройке фильтра:
+Резюме:
 
-- Raw gyro spectrum shows what is happening without any filtering at all.
-- Normal gyro spectrum shows what happens after gyro LPF and the gyro notch filters.
-- Spectrum from D trace shows how the D calculation adds noise on top of the filtered gyro data. To see what D is 'adding', we compare the spectrum from the D trace (in any given axis) with the gyro spectrum on that axis. We look to see what the D calculation 'adds on'. It usually amplifies noise, progressively more at higher frequencies. That's why D MUST have at least a PT1 low pass filter, and why if there is any high frequency peak creeping through gyro, it will be even bigger in D. The D notch should be applied to that final remaining notch after your gyro notches, or if you have no gyro notches, to deal with whatever is the biggest notch getting through the gyro filtering into D. That's why I say, _always, always always get the gyro filters right first, then look at the D filters_.
-- finally, PIDsum and motor trace spectrums shows what the motors finally receive; this is the sum of the gyro->P and gyro->D pathways added together and modified by your P and D weightings.
+- Спектр сырого гироскопа показывает, что происходит совсем без фильтрации.
+- Обычный спектр гироскопа показывает, что происходит после gyro LPF и notch-фильтров гироскопа.
+- Спектр трассы D показывает, как расчёт D добавляет шум поверх отфильтрованных данных гироскопа. Чтобы увидеть, что «добавляет» D, мы сравниваем спектр трассы D (на любой заданной оси) со спектром гироскопа на этой оси. Мы смотрим, что «добавляет» расчёт D. Обычно он усиливает шум, всё сильнее на более высоких частотах. Вот почему D ДОЛЖЕН иметь как минимум фильтр низких частот PT1, и почему если какой-либо высокочастотный пик просачивается через гироскоп, в D он будет ещё больше. Notch D следует применять к тому последнему оставшемуся пику после ваших notch-фильтров гироскопа, или, если у вас нет notch-фильтров гироскопа, к тому, что является самым большим пиком, проходящим через фильтрацию гироскопа в D. Вот почему я говорю: _всегда, всегда всегда сначала настраивайте фильтры гироскопа, а затем смотрите на фильтры D_.
+- наконец, спектры PIDsum и трассы моторов показывают, что в конечном итоге получают моторы; это сумма путей гироскоп->P и гироскоп->D, сложенных вместе и изменённых вашими весами P и D.
 
-Remember that we are not 'trying to fix a spectrum'.
-Our goal is to reduce the relative amount of noise in the signal going to the motors - say as a percentage of total signal to the motors - to a reasonable level.
+Помните, что мы не «пытаемся исправить спектр».
+Наша цель — снизить относительное количество шума в сигнале, идущем к моторам, — скажем, как процент от общего сигнала к моторам, — до разумного уровня.
 
-Therefore the final step is to visually examine the motors trace (with scaling at 100% and no expo in the blackbox config), and check that overall the noise contribution is small. It does not have to be zero, just small enough to not be more than say a few percent, ideally. 5% noise costs 5% power and gives you 5% heat. The less noise, the better, all things being equal.
+Поэтому последний шаг — визуально изучить трассу моторов (с масштабом 100% и без expo в конфигурации blackbox) и проверить, что в целом вклад шума невелик. Он не обязательно должен быть нулевым, просто достаточно малым, чтобы, скажем, не превышать нескольких процентов, в идеале. 5% шума стоят 5% мощности и дают 5% нагрева. Чем меньше шума, тем лучше, при прочих равных.
 
-You can look at the motors spectrum to see, if there remains a bit more noise present than you want, what its frequency range is. Then you can go back through the pathway to find where best to deal with it.
+Вы можете посмотреть на спектр моторов, чтобы увидеть, если шума всё ещё больше, чем вам хотелось бы, каков его частотный диапазон. Затем вы можете пройти обратно по пути, чтобы найти, где лучше с этим справиться.
 
-The purpose of the spectrum and the filtering options is to identify the frequencies that contribute to the noise, so that you can then then to set the cut points on the LPF's to get rid of most of it, then add, if needed, the notch filters to remove any stubborn remaining peaks. But you don't need to put a notch on a peak if the actual amount of noise from that peak that is actually present on the motor trace - the waveform itself - is so small as to be irrelevant. We aren't fixing a spectrum!
+Цель спектра и параметров фильтрации — определить частоты, которые вносят вклад в шум, чтобы затем установить точки среза LPF и избавиться от большей его части, а затем, если нужно, добавить notch-фильтры, чтобы убрать любые упрямые оставшиеся пики. Но вам не нужно ставить notch на пик, если фактическое количество шума от этого пика, реально присутствующее в трассе моторов — самой осциллограмме — настолько мало, что не имеет значения. Мы не исправляем спектр!
 
-Note that as you reduce filtering, the quad will become 'twitchier'. Reducing filtering means that P and D now are active in higher frequencies that they never 'saw' before. So the quad may fly a bit better perhaps, but may also resonate or go insane from feedback when it didn't used to.
+Учтите, что по мере уменьшения фильтрации квад станет «дёрганее». Уменьшение фильтрации означает, что P и D теперь активны на более высоких частотах, которые они раньше «не видели». Так что квад, возможно, будет летать немного лучше, но также может резонировать или сходить с ума от обратной связи, чего раньше не было.
 
-The whole goal of filtering is to allow more P and more D than you other wise could use without filtering. And we want more P and more D, if possible, because they are good for propwash. We want the highest P and D possible without overheating motors.
+Вся цель фильтрации — позволить использовать больше P и больше D, чем вы могли бы без фильтрации. И мы хотим больше P и больше D, если возможно, потому что они хороши для propwash. Мы хотим максимально высокие P и D, при которых моторы не перегреваются.
 
-But, reducing filtering may limit how much P and D you can safely run without overheating.
+Но уменьшение фильтрации может ограничить, сколько P и D вы можете безопасно использовать без перегрева.
 
-It's just not true to suggest that 'less filtering means better performance', especially if it limits how much P and D you can run. If you have beat up old machines and dodgy props, you will be able to safely run them on quite high P and D with solid filtering.
+Просто неправда утверждать, что «меньше фильтрации означает лучшую производительность», особенно если это ограничивает то, сколько P и D вы можете использовать. Если у вас убитые старые машины и сомнительные пропеллеры, вы сможете безопасно использовать их с довольно высокими P и D при солидной фильтрации.
 
-Somewhere there is a good balance between too much and not enough filtering. Finding the balance that works best for you is what its about.
+Где-то есть хороший баланс между слишком большой и недостаточной фильтрацией. Найти баланс, который работает лучше всего для вас, — вот в чём суть.
 
-### Frame and Prop Resonance
+### Резонанс рамы и пропеллера {#frame-and-prop-resonance}
 
-Posted by ctzsnooze:
-There is a lot of confusion about resonance.
+Сообщение ctzsnooze:
+Вокруг резонанса много путаницы.
 
-Frame resonance is completely independent of props. It’s an intrinsic characteristic of the frame.
+Резонанс рамы полностью независим от пропеллеров. Это внутренняя характеристика рамы.
 
-All frames have a natural resonant frequency. At that point, the frame starts to exaggerate how much it shakes in response to the input.
+У всех рам есть собственная резонансная частота. В этой точке рама начинает преувеличивать, насколько сильно она трясётся в ответ на входное воздействие.
 
-Let's say you have a source of shaking that varies in frequency - for instance, an out of balance prop. As the motors go faster, the frequency of the shaking gets higher. That’s our ‘input’. At the frame’s resonant frequency, the frame will shake much more than at any other rpm. Even though the ‘input’ itself hasn’t changed in magnitude, the frame resonance makes it seem like it has.
+Допустим, у вас есть источник тряски, который меняется по частоте — например, несбалансированный пропеллер. По мере того как моторы работают быстрее, частота тряски растёт. Это наш «вход». На резонансной частоте рамы рама будет трястись гораздо сильнее, чем при любых других оборотах. Хотя сам «вход» по величине не изменился, резонанс рамы создаёт впечатление, что он изменился.
 
-A very hard frame won't resonate until the frequencies are very high, but a softer frame with heavier motors will have a lower resonant frequency.
+Очень жёсткая рама не будет резонировать, пока частоты не станут очень высокими, а более мягкая рама с более тяжёлыми моторами будет иметь более низкую резонансную частоту.
 
-Resonant frame problems will be exaggerated if the arm can flex, ie it is loose at the bolts, or is beginning to fail, or is thin.
+Проблемы резонанса рамы будут усиливаться, если рычаг может изгибаться, то есть он ослаблен в болтах, или начинает разрушаться, или тонкий.
 
-However you get real issues when the resonant point of the frame coincides with the resonant point of the prop - and then when the PID loop amplifies the whole thing even more.
+Однако настоящие проблемы возникают, когда точка резонанса рамы совпадает с точкой резонанса пропеллера — и когда контур PID усиливает всё это ещё сильнее.
 
-That’s because prop blades have their own resonant frequency, independent of the frame. Hold a prop hard on a table-top and 'pluck' the blade, and you will hear it. Stiffer props make a higher pitched sound, the frequency you hear is approximately the resonant frequency of the prop. You can also pluck the arms of the quad in the same way to hear their natural resonant frequency.
+Это потому, что лопасти пропеллера имеют свою собственную резонансную частоту, независимую от рамы. Прижмите пропеллер крепко к столешнице и «щипните» лопасть, и вы это услышите. Более жёсткие пропеллеры дают более высокий звук, слышимая частота — это примерно резонансная частота пропеллера. Вы также можете аналогичным образом «щипнуть» рычаги квада, чтобы услышать их собственную резонансную частоту.
 
-If the prop resonant frequency and the frame resonant frequency happen to be very similar, then you can get sudden severe resonance problems.
+Если резонансная частота пропеллера и резонансная частота рамы оказываются очень близки, вы можете получить внезапные серьёзные проблемы резонанса.
 
-A good way to determine if this is happening is to hand hold the quad and run the motors with props on in the motors tab. Take care. You can then feel (and hear and see if the accelerometer is on) how each motor individually shakes the frame, and if there is some point where the whole thing shakes much more than any other, that’s the resonant point of the system. By testing individual motors you can tell which motor or motors are providing the greatest input stimulus (i.e. has the biggest problem. You can also test with all motors on at once, which tells you the overall smoothness of the whole frame. Note that in the motors tab the PID loop will not amplify anything; what you feel there is purely mechanical without PID amplification.
+Хороший способ определить, происходит ли это, — взять квад в руки и запустить моторы с пропеллерами на вкладке motors. Будьте осторожны. Затем вы сможете почувствовать (а также услышать и увидеть, если включён акселерометр), как каждый мотор по отдельности трясёт раму, и если есть какая-то точка, где всё трясётся гораздо сильнее, чем в любой другой, это резонансная точка системы. Тестируя отдельные моторы, вы можете определить, какой мотор или моторы дают наибольшее входное воздействие (то есть имеют самую большую проблему. Вы также можете тестировать со всеми моторами сразу, что говорит об общей гладкости всей рамы. Учтите, что на вкладке motors контур PID ничего не усиливает; то, что вы чувствуете там, — чисто механическое, без усиления PID.
 
-The whole idea of notch filtering is to precisely match the center of the notch filter exactly to a specific resonant point, and make it only wide enough to cover the width of the resonant peak.
+Вся идея notch-фильтрации состоит в том, чтобы точно совместить центр notch-фильтра точно с конкретной резонансной точкой и сделать его ровно настолько широким, чтобы покрыть ширину резонансного пика.
 
-To do this we have to precisely know what the resonant points are, so we need a blackbox, and to look at the various traces carefully. As I explained before, a resonant peak on P needs a gyro notch, then re-log and check if D is still a problem.
+Чтобы сделать это, нам нужно точно знать, каковы резонансные точки, поэтому нам нужен blackbox и внимательный просмотр различных трасс. Как я объяснял раньше, резонансный пик на P требует notch гироскопа, затем повторного логирования и проверки, остаётся ли D проблемой.
 
-Usually D is the main resonance amplifier. Without blackbox or notches, it is simpler to just put a steeper low pass on D i.e. biquad at a low frequency (70) rather than worrying about D notches. Also, If gyro is filtered properly with suitable gyro notches, you won’t need a D notch since nothing is coming into D at the resonant point.
+Обычно D — главный усилитель резонанса. Без blackbox или notch-фильтров проще просто поставить более крутой low pass на D, то есть biquad на низкой частоте (70), чем беспокоиться о notch-фильтрах D. Кроме того, если гироскоп правильно отфильтрован подходящими notch-фильтрами гироскопа, notch на D вам не понадобится, так как в D на резонансной точке ничего не приходит.
 
-Unfortunately there is no way to predict the resonant points for your frame, since they differ from prop to prop and frame to frame. The only way is to blackbox it and individualize the filters.
+К сожалению, нет способа предсказать резонансные точки для вашей рамы, поскольку они различаются от пропеллера к пропеллеру и от рамы к раме. Единственный способ — записать blackbox и индивидуализировать фильтры.
 
-In the case we are discussing, the only notch filter that was in use was a D filter, and it was achieving nothing because there was no resonant point at its center frequency.
+В обсуждаемом случае единственным используемым notch-фильтром был фильтр D, и он ничего не давал, потому что на его центральной частоте не было резонансной точки.
 
-Notch filters have to be tuned specifically prop by prop and frame by frame.
+Notch-фильтры должны настраиваться конкретно для каждого пропеллера и каждой рамы.
 
-Note that the notch filters do not stop the shaking or the resonance. What they do is stop the PID loop from positively feeding back and amplifying that resonance. The result is less overall shaking. When done properly, the quad itself will shake just as much as it did when driven from the motors tab, but not more.
+Учтите, что notch-фильтры не останавливают тряску или резонанс. Они не дают контуру PID положительно подхватывать обратную связь и усиливать этот резонанс. В результате общая тряска уменьшается. При правильной настройке сам квад будет трястись ровно так же, как при работе с вкладки motors, но не сильнее.
 
-Then if you have a minor prop imbalance, the frame will still shake and resonate, maybe badly, but you should be able to keep flying and your motors won't get hot or sound bad. It would still be good to fix the bearings or replace the bent prop, but at least you can keep flying in the meantime.
+Затем, если у вас есть небольшой дисбаланс пропеллера, рама всё равно будет трястись и резонировать, возможно, сильно, но вы должны смочь продолжать летать, а ваши моторы не будут греться или плохо звучать. Всё равно было бы хорошо исправить подшипники или заменить погнутый пропеллер, но, по крайней мере, вы можете продолжать летать тем временем.
 
-That’s the whole idea behind notch filtering; blackbox logs are the only way to do them properly, the defaults most likely are wrong, and it absolutely must be individualized per prop and per frame.
+Вот вся идея notch-фильтрации; логи blackbox — единственный способ сделать её правильно, значения по умолчанию, скорее всего, неверны, и она абсолютно должна индивидуализироваться для каждого пропеллера и каждой рамы.
 
-PS - also there are certain points in BLHeli where the motors are not controlled as smoothly as other points. If you spool motors slowly up without props in the motors tab you will hear them - it just sounds gritty. You can feel it (and see it if the accelerometer is enabled). Sometimes these points provide another trigger for resonance. If the rotational speed of the motors at these points coincides with other resonances you then get issues at those throttle points that aren't apparent elsewhere.
+PS — также есть определённые точки в BLHeli, где моторы контролируются не так плавно, как в других точках. Если вы медленно раскрутите моторы без пропеллеров на вкладке motors, вы их услышите — это просто звучит скрипуче. Вы можете это почувствовать (и увидеть, если включён акселерометр). Иногда эти точки дают ещё один триггер для резонанса. Если скорость вращения моторов в этих точках совпадает с другими резонансами, вы получаете проблемы на этих точках газа, которых нет в других местах.
 
-#### continued experiments and discussion from ctzsnooze:
+#### продолжение экспериментов и обсуждение от ctzsnooze: {#continued-experiments-and-discussion-from-ctzsnooze}
 
-Spent half the day messing with filters and logging stuff. Bluejay F4 board, O ring mounted with beveled overdrilled holes (not a super soft mount, but not hard either), Tornado T2's.
+Потратил полдня, возясь с фильтрами и логированием. Плата Bluejay F4, крепление на O-кольцах с фаской и рассверленными отверстиями (не супермягкий soft mount, но и не жёсткий), Tornado T2.
 
-I'd previously optimised P and D, was trying a 'from the very basics' test of a range of filter strategies.
+Я ранее оптимизировал P и D, пробовал тест «с самых основ» для ряда стратегий фильтрации.
 
-I tried arming with only PT1 both at 130 on Gyro and D, and with no notches at all. Terrible grinding noise at idle! Log shows massive but really tightly defined sine wave peak at 180Hz. Looking at the props I can see them flexing like crazy, with so much energy that the frame flex makes the prop nuts are a little blurry. At slightly lower lowpass settings, but still with no notches at all, I can throttle up past this and the motors run smoothly...
+Я попробовал арминг только с PT1 на 130 и на гироскопе, и на D, и совсем без notch-фильтров. Ужасный скрежещущий шум на холостом ходу! Лог показывает массивный, но очень узко очерченный синусоидальный пик на 180Hz. Глядя на пропеллеры, я вижу, как они бешено гнутся, с таким количеством энергии, что изгиб рамы делает гайки пропеллеров немного размытыми. При немного более низких настройках lowpass, но всё ещё без notch-фильтров, я могу пройти газом дальше, и моторы работают гладко...
 
-So I was sitting there, wondering what to try next, flicking the ends of the props (stiff 50403's), and I noticed that they have a musical 'note'. A fundamental frequency. I wondered what frequency that was? Recorded the plucked prop sound, checked its frequency - guess what, nearly exactly 180Hz. Hmm!
+Итак, я сидел там, размышляя, что попробовать дальше, пощёлкивая по концам пропеллеров (жёсткие 50403), и заметил, что у них есть музыкальная «нота». Основная частота. Мне стало интересно, какая это частота? Записал звук щипка пропеллера, проверил его частоту — угадайте что, почти ровно 180Hz. Хм!
 
-Got some cyclones, which I use sometimes, they 'pluck' at 300Hz (stiffer).
+Взял несколько cyclones, которые я иногда использую, они «щипаются» на 300Hz (жёстче).
 
-So I stuck a gyro filter with midpoint 180 and low point at 140 and _bingo_ no more shaking - able to bring the lowpass values up quite high now. So I made another profile for cyclones with the notch centered around 300. Same outcome!
+Так что я поставил фильтр гироскопа со серединой 180 и нижней точкой 140, и _бинго_ — больше никакой тряски — теперь можно поднять значения lowpass довольно высоко. Так что я сделал ещё один профиль для cyclones с notch с центром около 300. Тот же результат!
 
-I also noticed that with PT1 on both gyro and D, the proportion of noise on D compared to P becomes progressively greater as frequency increases. To keep the two in a constant relationship, a biquad on D works much better. Once the amplitudes of P and D sort of are the same, we only need to put notches in the right place on gyro, and none are needed on D.
+Я также заметил, что с PT1 и на гироскопе, и на D доля шума на D по сравнению с P прогрессивно растёт с увеличением частоты. Чтобы поддерживать постоянное соотношение между ними, biquad на D работает гораздо лучше. Как только амплитуды P и D становятся примерно одинаковыми, нам нужно только поставить notch-фильтры в нужных местах на гироскопе, и на D они не нужны.
 
-So I ended up with PT1 on gyro, biquad on D, and just a single gyro notch to suit the exact prop resonance point, nothing else. Flew great!
+Так что я остановился на PT1 на гироскопе, biquad на D и всего одном notch гироскопа под точную точку резонанса пропеллера, ничего больше. Летал отлично!
 
-I set both lowpass points at the same frequency, and tested higher and lower. Too high (with high PIDs), and the shakes would reappear either side of the gyro notch! Clearly there was some upper value where there was so little filtering that even good props would feedback and shake, and there also was a lower bound were bad props were happily tolerated.
+Я установил обе точки lowpass на одну и ту же частоту и тестировал выше и ниже. Слишком высоко (с высокими PID) — и тряска возвращалась по обе стороны от notch гироскопа! Очевидно, было некоторое верхнее значение, где фильтрации было настолько мало, что даже хорошие пропеллеры давали обратную связь и тряску, а также была нижняя граница, где плохие пропеллеры спокойно переносились.
 
-Since I often re-use not so great props, and 'fly home' with bent ones often enough, I went for lower filters. I ended up with both lowpass filters cutting from 80, PT1 on gyro and biquad on Dterm, a single gyro notch at 140/180 (for light but stiff 50403's), P around 40-50 and D around 25. I'd recommend this as a basic starting 'recipe' from which one could lift the lowpass values later.
+Поскольку я часто использую не самые лучшие пропеллеры и достаточно часто «долетаю домой» на погнутых, я выбрал более низкие фильтры. В итоге у меня оба фильтра низких частот срезают с 80, PT1 на гироскопе и biquad на Dterm, один notch гироскопа на 140/180 (для лёгких, но жёстких 50403), P около 40-50 и D около 25. Я бы рекомендовал это как базовый стартовый «рецепт», от которого позже можно поднять значения lowpass.
 
-At least one notch needs to match the prop resonance, so go pluck your prop! :-)
+Как минимум один notch должен соответствовать резонансу пропеллера, так что идите и щипните свой пропеллер! :-)
 
-Quick description by ctzsnooze of measuring Prop Resonance:
-Get a representative prop, hold the hub hard onto a firm table, with one blade poking out over the edge. Try to dull the other blades so they don't rattle.
-Plucking the blade itself takes some practice to get a good sound, a clean flick up from below should make a smooth clean tone.
-There are quite a few Audio FFT apps that record a short sample and present a 3D FFT with the noise peak highlighted; ideally one where you can scroll back looking for the peak. Usually quite easy to identify, there will be one big sine wave peak that fades out like a guitar string being plucked.
-iAnalyzer Lite on iOS for example.
-The predominant sine-wave like frequency is the fundamental resonant frequency of the prop, and works really well as the main notch filter value. Completely stops grinding on idle on all my quads that had it, first time.
+Краткое описание ctzsnooze измерения резонанса пропеллера:
+Возьмите типичный пропеллер, крепко прижмите ступицу к твёрдому столу так, чтобы одна лопасть свисала за край. Постарайтесь приглушить другие лопасти, чтобы они не дребезжали.
+Щипок самой лопасти требует некоторой практики, чтобы получить хороший звук, чистый щелчок снизу должен дать гладкий чистый тон.
+Есть довольно много приложений Audio FFT, которые записывают короткий образец и показывают 3D FFT с выделенным пиком шума; в идеале такое, где можно прокрутить назад в поисках пика. Обычно его довольно легко определить, будет один большой синусоидальный пик, который затухает, как щипнутая струна гитары.
+iAnalyzer Lite на iOS, например.
+Преобладающая синусоидальная частота — это основная резонансная частота пропеллера, и она отлично работает как основное значение notch-фильтра. Полностью останавливает скрежет на холостом ходу на всех моих квадах, где он был, с первого раза.
 
-#### [Video- How to Quickly Find Natural Resonant Frequency of a Propeller. Uses the app: FFT spectrum analyzer ](https://www.youtube.com/watch?v=xFcfES2qAB8)
+#### [Видео — как быстро найти собственную резонансную частоту пропеллера. Используется приложение: анализатор спектра FFT ](https://www.youtube.com/watch?v=xFcfES2qAB8) {#video--how-to-quickly-find-natural-resonant-frequency-of-a-propeller-uses-the-app-fft-spectrum-analyzer}
 
-#### More from ctzsnooze:
+#### Ещё от ctzsnooze: {#more-from-ctzsnooze}
 
-True motor noise (bearings, out of balance bells, loose bolts, out of balance props, etc) is typically a sort of random junk broadly spread over a range of frequencies from low to high, occasionally with some small peaks, but basically a smooth spread. The actual frequency of this noise at any point in time correlates with motor rpm. A single out of balance bell or prop will induce sine wave shaking of the frame and the frequency will increase as rpm increases. Obviously all motors make some shaking and noise, and the frequency obviously changes during the flight. The key thing is that noise from bearings or out of balance props / motor bells will be rpm dependent and will vary in frequency. Low pass filters deal very well with noise over a broad spread of frequencies going from low to high. A notch only takes out a tiny piece of it, leaving the rest untouched. If out of balance motor noise coincides with the natural resonant frequency of a prop, arm or other frame component, it will become greatly exaggerated...
+Настоящий шум моторов (подшипники, несбалансированные колокола, ослабленные болты, несбалансированные пропеллеры и т. п.) обычно представляет собой некий случайный мусор, широко разбросанный по диапазону частот от низких до высоких, иногда с небольшими пиками, но в основном плавный разброс. Фактическая частота этого шума в любой момент времени коррелирует с оборотами моторов. Один несбалансированный колокол или пропеллер вызовет синусоидальную тряску рамы, и частота будет расти с оборотами. Очевидно, все моторы создают некоторую тряску и шум, и частота, очевидно, меняется во время полёта. Ключевой момент: шум от подшипников или несбалансированных пропеллеров / колоколов моторов будет зависеть от оборотов и меняться по частоте. Фильтры низких частот отлично справляются с шумом в широком диапазоне частот от низких до высоких. Notch убирает лишь крошечную часть его, оставляя остальное нетронутым. Если шум несбалансированного мотора совпадает с собственной резонансной частотой пропеллера, рычага или другого компонента рамы, он сильно преувеличится...
 
-Resonance is a definite 'noise' peak at a specific frequency. It really isn't random noise at all, it's a sine wave type pattern in the black box traces, and a definite tall peak in the spectrum. Generally it is at prop resonance frequency, or less commonly at the natural resonant frequency of (say) a loose or flexy arm or excessively soft motor mount. The resonant frequency does not change much with motor rpm, but may be triggered at specific rpm. The more aggressive your PIDs, the faster responding the ESCs and motors, the flexier the frame and the motor mounts, the bigger and stronger this resonance will be.
+Резонанс — это определённый «шумовой» пик на конкретной частоте. Это вовсе не случайный шум, это синусоидальный паттерн в трассах black box и определённый высокий пик в спектре. Обычно он на частоте резонанса пропеллера или, реже, на собственной резонансной частоте (скажем) ослабленного или гибкого рычага или чрезмерно мягкого крепления мотора. Резонансная частота не сильно меняется с оборотами моторов, но может запускаться на определённых оборотах. Чем агрессивнее ваши PID, чем быстрее реагируют ESC и моторы, чем гибче рама и крепления моторов, тем больше и сильнее будет этот резонанс.
 
-Resonant peaks are best dealt with using a notch filter at the exact resonant point. When prop resonance is triggered, the frequency is relatively focused around the natural resonant frequency of the props. This can happen at idle, or at certain rpm points, or just be there all the time randomly. The props can resonate at nearby frequencies too, just not as well as the dead center of their resonant point, so the peak can be wide or narrow.
+Резонансные пики лучше всего устранять notch-фильтром точно в резонансной точке. Когда запускается резонанс пропеллера, частота относительно сосредоточена вокруг собственной резонансной частоты пропеллеров. Это может происходить на холостом ходу, на определённых оборотах или просто быть там всё время случайным образом. Пропеллеры могут резонировать и на близких частотах, просто не так хорошо, как в самом центре своей резонансной точки, поэтому пик может быть широким или узким.
 
-If there is a dominant peak, the auto setting filters being developed for 3.2 may be able to find that automatically.
+Если есть доминирующий пик, автонастройка фильтров, разрабатываемая для 3.2, возможно, сможет найти его автоматически.
 
-In the meantime, for people without blackbox, a single gyro notch set at your prop resonant point (with the low point about 25% lower) is a very good starting point for a single notch / PT1 setup.
+Тем временем для людей без blackbox один notch гироскопа, установленный на точку резонанса вашего пропеллера (с нижней точкой примерно на 25% ниже), — очень хорошая отправная точка для схемы с одним notch / PT1.
 
-If you are experimenting with PT1 only low pass and minimal notch setups, this is what I would do:
+Если вы экспериментируете со схемами только с low pass PT1 и минимальными notch-фильтрами, вот что я бы сделал:
 
-Set both gyro and D to PT1 at about 100, disable all notch filters except just one. Measure your prop resonance, and set that single gyro notch at the prop resonance point, low side 25% below center point, and check that the quad flies OK.
+Установите и гироскоп, и D на PT1 примерно на 100, отключите все notch-фильтры, кроме одного. Измерьте резонанс пропеллера и установите этот единственный notch гироскопа в точке резонанса пропеллера, нижняя сторона на 25% ниже центральной точки, и проверьте, что квад летает нормально.
 
-If the motors are too hot, my next step, rather than adding notches, would be to shift to biquad on D, since in nearly every log I've seen with broad motor noise, heat is mostly generated by D amplification at higher frequencies, and a biquad on D is the most effective method for dealing with this problem.
+Если моторы слишком горячие, моим следующим шагом, вместо добавления notch-фильтров, был бы переход на biquad на D, поскольку почти в каждом логе, который я видел с широким шумом моторов, нагрев в основном создаётся усилением D на более высоких частотах, и biquad на D — самый эффективный метод решения этой проблемы.
 
-That's my starting point, anyway.
+Это моя отправная точка, во всяком случае.
 
-#### Posted by ctzsnooze
+#### Сообщение ctzsnooze {#posted-by-ctzsnooze}
 
-There are a number of formulas that calculate phase shift vs frequency for various filters, including notches.
+Есть ряд формул, которые вычисляют фазовый сдвиг в зависимости от частоты для различных фильтров, включая notch-фильтры.
 
-For lowpass filters, the delay in ms is intrinsically linked to the cutoff frequency and is more commonly expressed in terms of phase shift.
+Для фильтров низких частот задержка в мс по своей сути связана с частотой среза и чаще выражается через фазовый сдвиг.
 
-For our PT1 (one pole) type lowpass filters, phase shift is 45 degrees or 1/8th of the wavelength at cutoff frequency. If we set the cutoff frequency to 125Hz, where the wavelength is 8ms, our delay will be 1ms; if we set a PT1 to 62.5Hz, delay will be 2ms.
+Для наших фильтров низких частот типа PT1 (один полюс) фазовый сдвиг составляет 45 градусов или 1/8 длины волны на частоте среза. Если установить частоту среза 125Hz, где длина волны 8 мс, наша задержка будет 1 мс; если установить PT1 на 62.5Hz, задержка будет 2 мс.
 
-For biquads we just double the delay, ie 2ms at 125Hz and 4ms at 62.5Hz.
+Для biquad мы просто удваиваем задержку, то есть 2 мс на 125Hz и 4 мс на 62.5Hz.
 
-For notch filters, the delay is more complex, and is especially troublesome if set wide and low. I think that our notch filters cause phase shift of 45 degrees at their -3dB low point and 90 degrees at center. Because the center is not always twice the low point, there is no simple numerical 'delay' equivalent. However, if we have the low point of a notch at 125hz and center at 250, the implied delay for both points is 1ms. But if the center point is closer to the low point, the delay is no longer a simple time but is frequency dependent. Notch filters carry their phase shift / delay effect lower and deeper than simple low pass filters.
+Для notch-фильтров задержка сложнее и особенно проблематична при широкой и низкой настройке. Думаю, наши notch-фильтры вызывают фазовый сдвиг 45 градусов в их нижней точке -3dB и 90 градусов в центре. Поскольку центр не всегда вдвое больше нижней точки, простого числового эквивалента «задержки» нет. Однако если у нас нижняя точка notch на 125hz и центр на 250, подразумеваемая задержка для обеих точек — 1 мс. Но если центральная точка ближе к нижней, задержка уже не простое время, а зависит от частоты. Notch-фильтры несут свой фазовый сдвиг / эффект задержки ниже и глубже, чем простые фильтры низких частот.
 
-Note that in both cases, the higher the filter frequencies can go, the less delay we get. And that each filter adds its own delay, in series; they add up.
+Учтите, что в обоих случаях чем выше могут быть частоты фильтров, тем меньше задержка. И что каждый фильтр добавляет свою собственную задержку, последовательно; они складываются.
 
-We can very easily accumulate 7-8ms delay from strong filtering (especially on D). That delay is simply massive when compared to gyro update and PID recalculation rates happening more than 50 times faster, ie every 0.125ms at 8k/8k. It's why a machine with lots of filtering has problems with propwash, and in terms of propwash actually won't handle any better than 2k2k. For D to work properly, the phase relationship between P and D must be preserved. When we filter D with a biquad + notch we offset D significantly and wreck those phase relationships.
+Мы можем очень легко накопить 7-8 мс задержки от сильной фильтрации (особенно на D). Эта задержка просто огромна по сравнению с частотой обновления гироскопа и пересчёта PID, которые происходят более чем в 50 раз быстрее, то есть каждые 0.125 мс при 8k/8k. Вот почему машина с большой фильтрацией имеет проблемы с propwash и с точки зрения propwash на самом деле не будет управляться лучше, чем 2k2k. Чтобы D работал правильно, фазовое соотношение между P и D должно сохраняться. Когда мы фильтруем D с помощью biquad + notch, мы существенно смещаем D и разрушаем эти фазовые соотношения.
 
-Softmounting the FC will make it harder for noise to be transmitted via the bolts to the gyro chip, hopefully so that less software filtering is required. For this to work, a mechanical equivalent of whatever electronic filtering you took away is needed, and that's difficult to achieve in a controllable fashion. In any case, if the FC mounting was soft enough to cut high frequencies as effectively as our low pass filters, it will inevitably incur delays of comparable magnitude.
+Softmounting FC затруднит передачу шума через болты к чипу гироскопа, надеясь, что потребуется меньше программной фильтрации. Чтобы это работало, нужен механический эквивалент той электронной фильтрации, которую вы убрали, а этого трудно достичь контролируемым образом. В любом случае, если крепление FC было достаточно мягким, чтобы эффективно срезать высокие частоты, как наши фильтры низких частот, оно неизбежно внесёт задержки сопоставимой величины.
 
-Soft mounting motors if done effectively can result in reduced noise transmission into the frame without significantly negatively impacting the time taken for the motor to generate thrust. In principle this is very appealing. However if too soft the motor can process and wobble in the mounts, causing larger scale low frequency shaking than would otherwise happen. This limits how soft they can be. And the entire bolt needs to be isolated from the frame to be effective.
+Soft mount моторов, если он выполнен эффективно, может привести к снижению передачи шума в раму без существенного негативного влияния на время, необходимое мотору для создания тяги. В принципе, это очень привлекательно. Однако если слишком мягко, мотор может смещаться и качаться в креплениях, вызывая тряску низкой частоты большего масштаба, чем было бы иначе. Это ограничивает, насколько мягкими они могут быть. И весь болт должен быть изолирован от рамы, чтобы это было эффективно.
 
-If most of the noise can pushed upwards into a range well above the frequencies we care about, the filtering we apply can be less intensive, causing less delay.
+Если большую часть шума можно поднять вверх в диапазон, значительно превышающий интересующие нас частоты, применяемая нами фильтрация может быть менее интенсивной, вызывая меньше задержки.
 
-Super stiff frames, effective motor soft mounts, stiff props, high rpm setups, tight bearings, no shaft travel, perfectly balanced props, exactly equal thrust per blade, and perfect ESCs all play a part in shifting the noise spectrum higher and higher and reducing the amount of noise to be filtered.
+Очень жёсткие рамы, эффективные soft mount моторов, жёсткие пропеллеры, сборки с высокими оборотами, плотные подшипники, отсутствие люфта вала, идеально сбалансированные пропеллеры, точно равная тяга каждой лопасти и идеальные ESC — всё это играет роль в смещении спектра шума всё выше и выше и снижении количества шума, подлежащего фильтрации.
 
-For my race quads I've largely given up on getting rid of propwash. I filter heavily so I can fly with beat up props and smashed up motors and light-weight arms that have a bit of flex, that gives me heaps of propwash. But if I wanted a super smooth freestyle quad, or spent more money on new props and motors all the time, I'd set up a stiff quad as above and would get a very different propwash experience.
+Для своих гоночных квадов я в значительной степени отказался от попыток избавиться от propwash. Я фильтрую сильно, чтобы мочь летать с убитыми пропеллерами, разбитыми моторами и лёгкими рычагами, которые немного гнутся, это даёт мне кучу propwash. Но если бы я хотел супергладкий фристайл-квад или тратил больше денег на новые пропеллеры и моторы всё время, я бы собрал жёсткий квад, как выше, и получил бы совершенно другой опыт с propwash.
 
-### Filter Delays
+### Задержки фильтров {#filter-delays}
 
-Post by ctzsnooze
-All filters add delay. Doubling slope on an IIR LPF doubles delay since the same 1st order filter is simply applied twice. None currently are FIR. FIR were evaluated and not as good as simple IIR. Dterm is IIR, gyro cut was biquad (i think it still is). There is a recent post about the notch filter that linked to the GitHub page where the Notch was discussed before implementation. Diagrams there show delay for different filter combinations. Lots of thought has gone into current filter design.
+Сообщение ctzsnooze
+Все фильтры добавляют задержку. Удвоение наклона на IIR LPF удваивает задержку, так как один и тот же фильтр 1-го порядка просто применяется дважды. Сейчас ни один не является FIR. FIR оценивали, и они не так хороши, как простой IIR. Dterm — IIR, gyro cut был biquad (думаю, и остаётся). Недавно было сообщение о notch-фильтре, которое ссылалось на страницу GitHub, где Notch обсуждался до реализации. Диаграммы там показывают задержку для разных комбинаций фильтров. В текущий дизайн фильтров вложено много размышлений.
 
-Posted by ctzsnooze:
-Switching from biquad to PT1 , while leaving frequency the same, say at 100Hz, will do the following:
-Twice as much noise at 200hz
-Four times as much noise at 400hz
-Almost no change in phase delay at 10hz
-About 15 degrees _less_ phase delay at 50hz
-45 degrees _less_ phase delay at 100hz
+Сообщение ctzsnooze:
+Переход с biquad на PT1 при сохранении частоты, скажем, на 100Hz, сделает следующее:
+Вдвое больше шума на 200hz
+Вчетверо больше шума на 400hz
+Почти никакого изменения фазовой задержки на 10hz
+Примерно на 15 градусов _меньше_ фазовой задержки на 50hz
+На 45 градусов _меньше_ фазовой задержки на 100hz
 
-The improvement in phase delay at 100hz can be thought of as about 1.5ms less absolute delay.
+Улучшение фазовой задержки на 100hz можно рассматривать как примерно на 1.5 мс меньше абсолютной задержки.
 
-#### Post by r.a.v. showing Filter delays:
+#### Сообщение r.a.v. с задержками фильтров: {#post-by-rav-showing-filter-delays}
 
-Here's an overview of the delay between 90Hz and 170Hz:
-biquad: 2.75ms vs 2.5ms at 100Hz
-pt1: 0.88ms vs 0.8ms
-![BiQuad Delay verse Cut-off frequency](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950155-145-phasedelayBiquad90-170.png)
+Вот обзор задержки между 90Hz и 170Hz:
+biquad: 2.75 мс против 2.5 мс на 100Hz
+pt1: 0.88 мс против 0.8 мс
+![Задержка BiQuad в зависимости от частоты среза](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950155-145-phasedelayBiquad90-170.png)
 
-![PT1 Delay verse Cut-off frequency](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950156-96-phasedelayPT190-170.png)
+![Задержка PT1 в зависимости от частоты среза](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950156-96-phasedelayPT190-170.png)
 
-I'll just throw in some notch delays for notches with cutoff 80Hz below each center.
-As you can see the delay is very low but the strong filtering allows higher cutoff for lpf filters.
-So total delay of notch + high cutoff lpf is lower than lpf alone with low cutoff while the noise is still reduced significantly.
+Я просто добавлю несколько задержек notch-фильтров для notch с срезом 80Hz ниже каждого центра.
+Как видите, задержка очень мала, но сильная фильтрация позволяет использовать более высокий срез для фильтров lpf.
+Так что общая задержка notch + lpf с высоким срезом ниже, чем только lpf с низким срезом, при этом шум всё ещё значительно снижается.
 
-![Notch Delay verse Cut-off frequency](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950217-164-notch220Hz-300Hz-80cut.png)
+![Задержка Notch в зависимости от частоты среза](https://static.rcgroups.net/forums/attachments/6/5/0/4/8/6/a9950217-164-notch220Hz-300Hz-80cut.png)
