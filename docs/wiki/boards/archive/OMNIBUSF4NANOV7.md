@@ -2,7 +2,7 @@
 
 This is the new Nano FC from Airbot! With added features in comparison to the predecessor.
 
-## Features
+## Возможности
 
 - ICM20602 Gyro connected via SPI
 - FPC port for FrSky RX
@@ -15,9 +15,9 @@ This is the new Nano FC from Airbot! With added features in comparison to the pr
 - Solderpads for SmartAudio and CamControl
 - Motor outputs at each corner of the board
 
-## Resources
+## Ресурсы
 
-|   Function    | SolderPad/SilkScreen | Resource | MCU Pin |            Notes            |
+|    Функция    | SolderPad/SilkScreen | Resource | MCU Pin |         Примечания          |
 | :-----------: | :------------------: | :------: | :-----: | :-------------------------: |
 |     SBUS      |         SBUS         |   RX1    |  PA10   |      Buildin-Inverter       |
 |     DSM2      |         TX1          |   TX1    |   PA9   | CLI serialrx_halduplex = ON |
@@ -32,12 +32,12 @@ This is the new Nano FC from Airbot! With added features in comparison to the pr
 |    Buzzer     |       BZ-/BZ+        |          |   PC5   |                             |
 |     UART3     |       RX3/TX3        |          | PC11/10 |                             |
 
-## Revisions
+## Ревизии
 
 - Revision 1.0 UART4 and UART6 are swapped
 - Revision 1.1 use table above
 
-## Pinmap
+## Карта контактов
 
 ![O4N7 Top](images/OMNIBUSF4NANOV7-TopSide.png)
 ![O4N7 Bottom](images/OMNIBUSF4NANOV7-BottomSide.png)

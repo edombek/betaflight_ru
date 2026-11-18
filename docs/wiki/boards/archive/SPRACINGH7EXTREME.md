@@ -13,14 +13,14 @@ Purchasing boards directly from SeriouslyPro / SP Racing and official retailers 
 
 Shop here: https://shop.seriouslypro.com/sp-racing-h7-extreme
 
-## Background
+## Предыстория
 
 The SPRacingH7EXTREME FC is the first STM32H750 based FC to ship with Betaflight. It is unique among Cleanflight/Betaflight based FCs as it is the first
 to use the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from either external flash or via SD card.
 
 See the EXST documentation for more details on the EXST system.
 
-## Hardware Features
+## Аппаратные возможности
 
 The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows fitting of TBS Unify Pro or FX578-2-SPI VTX modules.
 
@@ -122,13 +122,13 @@ The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows f
 - 1x set of SOIC-8 209mil pads for user-installable SPI Flash Chip (e.g. 25Q064A
 - 2x SmartAudio enable jumpers (UART8 TX when using TBS Unify)
 
-## Connection Diagrams
+## Схемы подключения
 
 Connection diagrams can be found on the website, here:
 
 http://seriouslypro.com/spracingh7extreme#diagrams
 
-## Manual
+## Руководство
 
 The manual can be downloaded from the website, here:
 

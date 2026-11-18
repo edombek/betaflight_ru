@@ -1,12 +1,12 @@
 # SPEDIX F4
 
-## Description
+## Описание
 
 One of the main considerations while designing the SPEDIX F4 was to provide users the maximum amount of UARTs, as well as motor outputs, while retaining maximum efficiency, a careful choice of pinmap allowed to run 6-8 DSHOT motors off just 2 timers, while breaking out all the 6 UARTs that the STM32F405 provides.
 Timer design favors running multirotor and fixed wing alike.
 Plug & play connectivity to SPEDIX and AIKON 4in1 ESCs,
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -20,12 +20,12 @@ Plug & play connectivity to SPEDIX and AIKON 4in1 ESCs,
 - External I2C port
 - JST-SH 10 pin 4in1 ESC plug
 
-## Designers
+## Разработчики
 
 Kyle Lee (SPEDIX)
 Andrey Mironov (@DieHertz)
 
-## Maintainers
+## Сопровождающие
 
 Andrey Mironov (@DieHertz)
 

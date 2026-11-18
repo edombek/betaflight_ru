@@ -1,6 +1,6 @@
 # OMNIBUSF4SD
 
-## Description
+## Описание
 
 This is a variant of the other [OmnibusF4](/docs/wiki/boards/archive/OMNIBUSF4) boards with a slightly different configuration.
 

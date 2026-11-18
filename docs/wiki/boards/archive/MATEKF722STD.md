@@ -1,10 +1,10 @@
 # MATEKSYS F722-STD
 
-## Description
+## Описание
 
 STM32F722RET6, ICM20602, BMP280, BF OSD, SD Card Slot, VCP+5x UARTs, 6x PWM / DShot outputs
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -14,7 +14,7 @@ STM32F722RET6, ICM20602, BMP280, BF OSD, SD Card Slot, VCP+5x UARTs, 6x PWM / DS
 - OSD: BetaFlight OSD w/ AT7456E chip
 - Blackbox: MicroSD card slot (SD/SDHC)
 - VCP, UART1, UART2, UART3, UART4, UART5
-- PPM/UART Shared: UART2-RX
+- PPM/UART общий: UART2-RX
 - Battery Voltage Sensor: 1:10 (Max.36.3V supported)
 - Current Sensor: No (FCHUB-6S, FCHUB-VTX option)
 - BEC 5V: No (FCHUB-6S, FCHUB-VTX option)
@@ -22,8 +22,8 @@ STM32F722RET6, ICM20602, BMP280, BF OSD, SD Card Slot, VCP+5x UARTs, 6x PWM / DS
 - I2C1 SDA & SCL: Yes
 - Camera control: Yes
 - DAC: Yes
-- WS2812 Led Strip : Yes
-- Beeper : Yes
+- LED-лента WS2812: Да
+- Бипер: Да
 - RSSI: Yes
 
 ### Features
@@ -40,24 +40,24 @@ STM32F722RET6, ICM20602, BMP280, BF OSD, SD Card Slot, VCP+5x UARTs, 6x PWM / DS
 
 Ships with 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 - Matek Systems
   - [F722-STD (NEW)](http://www.mateksys.com/?portfolio=f722-std)
 
-## Designers
+## Разработчики
 
 Matek Systems www.mateksys.com
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Matek Systems
 
-## Tips
+## Советы
 
 - Included rubber anti-vibration standoffs are necessary to avoid vibration issues.
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 Setup Guide Matek F722-STD: http://www.mateksys.com/?portfolio=f722-std#tab-id-3
 

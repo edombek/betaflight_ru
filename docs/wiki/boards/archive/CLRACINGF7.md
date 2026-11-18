@@ -15,18 +15,18 @@ Integrated Voltage Regulator: 1.5A 5v/v1 2A 5v/v2
 
 CLRACINGF7
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F722RE
 - IMU: MPU-6000
 - IMU Interrupt: YES
-- BARO: NO
-- VCP: YES
-- Hardware UARTS:
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART:
 - OSD: uses a AT7456 chip
 - Blackbox: SD Card
 - PPM/UART NOT Shared: YES
@@ -37,7 +37,7 @@ CLRACINGF7
 - Sbus/Sat/etc (UART 6)
 - Telemetry ( UART 1 )
 
-### Software
+### Программное обеспечение
 
 - Firmware target: CLRACINGF7
 
@@ -47,30 +47,30 @@ CLRACINGF7
 - build in PDB
 - build in Filter for camera and VTX
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.clrpowered.com
 
-## Designers
+## Разработчики
 
 bnn1044
 
-## Maintainers
+## Сопровождающие
 
 bnn1044
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
 Differences:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guides:
+Руководства по настройке:
 
-## Image
+## Изображение

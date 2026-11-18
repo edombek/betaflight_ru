@@ -1,26 +1,26 @@
 # Demon Soul F4
 
-## Description
+## Описание
 
 Derived from REVO, has inverters for SBUS and SPORT, only one full-fledged UART3 broken out.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405
 - IMU: MPU-6000
 - Motor outputs: 4
-- IMU Interrupt:
-- BARO: No
-- VCP: Yes
+- Прерывание IMU:
+- BARO: Нет
+- VCP: Да
 - Hardware UARTS: UART1 for SBUS with Rx only, UART6 for SPORT, UART3 available for general use
-- OSD: No
+- OSD: Нет
 - Blackbox: SPI 2MB
 - PPM/UART Shared: Yes
-- Battery Voltage Sensor: Yes
+- Датчик напряжения батареи: да
 - Integrated Voltage Regulator: No
-- Brushed Motor Mosfets: No
+- Мосфеты коллекторных моторов: Нет
 - Buttons: No
 
 ### Features
@@ -39,29 +39,29 @@ save
 
 Don't forget to enable SmartPort telemetry feature for UART6 (3rd UART on the **Ports** tab).
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 http://demonrc.eu/product/demon-soul-f4-high-performance-flight-controller/
 
-## Designers
+## Разработчики
 
 Adam Tusk (?)
 
-## Maintainers
+## Сопровождающие
 
 Andrey Mironov (@DieHertz)
 
-## Similar Targets
+## Похожие таргеты
 
 REVO F4
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 - PB2/BOOT1 pin is not grounded on this board (with gratitude to [Dominic Clifton aka hydra](https://github.com/hydra) for pointing this out!), therefore it may refuse to go into DFU mode even with the boot pads shorted. You can solve this issue by running a small jumper wire from PB2 to GND like shown in the image below.
   ![Ground BOOT1](/img/boards/soulf4/soulf4-dfu-boot1-fix.png)
 - SWD connector pinout: GND SWCLK SWD NRST VDD
 
-## Image
+## Изображение
 
 ![Front Face](http://demonrc.eu/wp-content/uploads/2017/01/Demon-Soul-F4-Flight-Controller-Connection-Diagram.jpg)
 ![Back Face](/img/boards/soulf4/soulf4-back-face.png)

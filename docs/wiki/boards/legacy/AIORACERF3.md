@@ -4,19 +4,19 @@
 
 ![AIORACERF3 Back](/img/boards/aioracerf3/aioracerf3_back.jpg)
 
-## Hardware
+## Аппаратное обеспечение
 
 - MCU: STM32F303CCT6
 - IMU: MPU9250(SPI)
 - IMU interrupt: Yes
 - BARO: BMP280(I2C)
-- VCP: Yes
-- Hardware UARTS: 3
+- VCP: Да
+- Аппаратные UART: 3
 - PWM input: No
 - PWM outputs: 8
 - OSD: Yes, Minim-OSD, connected to UART1
 - Blackbox: MicroSD card slot (SD/SDHC, upto 64GB)
-- PPM/UART Shared: UART2
+- PPM/UART общий: UART2
 - Serial-RX: selectable UART2/UART3
 - Battery Voltage Sensor: Yes, onboard voltage divider
 - Current Sensor: Provided by ARPDB (optional)
@@ -27,7 +27,7 @@
 - RSSI Analog/PWM port: Yes
 - SWD port: Yes
 
-## Features
+## Возможности
 
 - The PWM solder pads close to the four corners, making it easier to connect the ESC signal lines.
 - Gyro via SPI and 8K ready.
@@ -72,25 +72,25 @@
 - PWM7:PA3
 - PWM8:PA0
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 - CRIUS
 - [Available here](https://www.aliexpress.com/store/product/Crius-AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-Power-Distribution-Board-Output/604349_32729982152.html?spm=2114.12010608.0.0.TuYtnD)
 - [And here](http://www.ebay.com/itm/AIO-RACER-F3-Flight-Controller-with-OSD-for-Betaflight-firmware-ARPDB-B-Board-/322266398060)
 
-## Designers
+## Разработчики
 
 CRIUS
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Eric Liang
 - Software: tianbin4279 / lijingwei0710 / Michael Keller
 
-## Similar Targets
+## Похожие таргеты
 
 - SPRACINGF3EVO
 
-## Other Resources
+## Другие ресурсы
 
 - [Manual](https://dl.dropboxusercontent.com/u/584481/AIO_RACER_F3_Manual_D20160909.pdf)

@@ -4,9 +4,9 @@
 
 ![TinyBee F3 Back](/img/boards/tinybeef3/tinybeef3_back.jpg)
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -15,24 +15,24 @@
 - BARO: BMP280
 - VCP:
 - Hardware UARTS: 1, 2, 3
-- Battery Voltage Sensor:
-- Brushed Motor Mosfets:
+- Датчик напряжения батареи:
+- Мосфеты коллекторных моторов:
 
 ### Features
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 RCTimer: http://rctimer.com/product-1731.html
 
-## Designers
+## Разработчики
 
 RCTimer: http://rctimer.com/
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Eric Liang
 - Software: Michael Keller
 
-## Similar Targets
+## Похожие таргеты
 
 SPRACINGF3MINI

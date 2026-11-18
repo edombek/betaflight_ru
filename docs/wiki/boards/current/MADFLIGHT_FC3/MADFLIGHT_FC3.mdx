@@ -13,160 +13,160 @@ sidebar_custom_props:
     weight: 6.3g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# Madflight FC3 RP2350B
+# Madflight FC3 RP2350B {#madflight-fc3-rp2350b}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![MADFLIGHT_FC3 Top Photo](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-top.png)
+![Фото MADFLIGHT_FC3 сверху](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-top.png)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: Yes
-- Onboard Receiver: No
-- Hardware Inverter: No
-- Bluetooth: No
-- WiFi: No
-- Onboard RGB LED: Yes
+- Слот SD-карты: Да
+- Встроенный приёмник: Нет
+- Аппаратный инвертор: Нет
+- Bluetooth: Нет
+- WiFi: Нет
+- Встроенный RGB LED: Да
 
-## Information
+## Информация {#information}
 
 :::info
 
-[madflight FC3 Website](https://madflight.com/Board-FC3-BF/)
+[Сайт madflight FC3](https://madflight.com/Board-FC3-BF/)
 
 :::
 
 :::info
 
-[madflight FC3 Store](https://www.tindie.com/products/madflight/flight-controller-raspberry-pi-rp2350b/)
+[Магазин madflight FC3](https://www.tindie.com/products/madflight/flight-controller-raspberry-pi-rp2350b/)
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
-  4x (2x hardware, 2x PIO)
+  4x (2 аппаратных, 2 PIO)
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes
+  Да
 - SPI:
-  Yes
-- 3.3V Output:
-  Yes
-- 4.5V (VBUS) Output:
-  No
-- 5V Output:
+  Да
+- Выход 3.3V:
+  Да
+- Выход 4.5V (VBUS):
+  Нет
+- Выход 5V:
   2A
-- 12V Output:
-  No
-- Current Sensor:
-  Yes
-- Analog RSSI Input:
-  Yes
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Выход 12V:
+  Нет
+- Датчик тока:
+  Да
+- Аналоговый вход RSSI:
+  Да
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name     | Notes                |
-| -------- | -------------------- |
-| USB VCP  |                      |
-| UART0    | RC Input             |
-| UART1    | GPS                  |
-| PIOUART0 | User, ESC Telem, VTX |
-| PIOUART1 | User, ESC Telem, VTX |
+| Название | Примечания                            |
+| -------- | ------------------------------------- |
+| USB VCP  |                                       |
+| UART0    | Вход RC                               |
+| UART1    | GPS                                   |
+| PIOUART0 | Пользовательский, телеметрия ESC, VTX |
+| PIOUART1 | Пользовательский, телеметрия ESC, VTX |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### 2.54mm Pin Header - First Row
+### Штырьковый разъём 2.54 мм — первый ряд {#254mm-pin-header---first-row}
 
-| Pin Number | GPIO | Signal Name |
-| ---------- | ---- | ----------- |
-| 1          | 0    | UART0_TX    |
-| 2          | 1    | UART0_RX    |
-| 3          | 5.0V |             |
-| 4          | GND  |             |
-| 5          | 2    | I2C1_SDA    |
-| 6          | 3    | I2C1_SCL    |
-| 7          | 4    | UART1_TX    |
-| 8          | 5    | UART1_RX    |
-| 9          | 5.0V |             |
-| 10         | GND  |             |
-| 11         | 6    | MOTOR1      |
-| 12         | 7    | MOTOR2      |
-| 13         | 8    | MOTOR3      |
-| 14         | 9    | MOTOR4      |
-| 15         | 3.3V |             |
-| 16         | GND  |             |
+| Номер контакта | GPIO | Имя сигнала |
+| -------------- | ---- | ----------- |
+| 1              | 0    | UART0_TX    |
+| 2              | 1    | UART0_RX    |
+| 3              | 5.0V |             |
+| 4              | GND  |             |
+| 5              | 2    | I2C1_SDA    |
+| 6              | 3    | I2C1_SCL    |
+| 7              | 4    | UART1_TX    |
+| 8              | 5    | UART1_RX    |
+| 9              | 5.0V |             |
+| 10             | GND  |             |
+| 11             | 6    | MOTOR1      |
+| 12             | 7    | MOTOR2      |
+| 13             | 8    | MOTOR3      |
+| 14             | 9    | MOTOR4      |
+| 15             | 3.3V |             |
+| 16             | GND  |             |
 
-### 2.54mm Pin Header - Second Row
+### Штырьковый разъём 2.54 мм — второй ряд {#254mm-pin-header---second-row}
 
-| Pin Number | GPIO | Signal Name |
-| ---------- | ---- | ----------- |
-| 1          | 10   | PIOUART0_TX |
-| 2          | 11   | PIOUART0_RX |
-| 3          | 5.0V |             |
-| 4          | GND  |             |
-| 5          | 12   | LED1_PIN    |
-| 6          | 13   | LED2_PIN    |
-| 7          | 14   | PIOUART1_TX |
-| 8          | 15   | PIOUART1_RX |
-| 9          | 5.0V |             |
-| 10         | GND  |             |
-| 11         | 16   | MOTOR5      |
-| 12         | 17   | MOTOR6      |
-| 13         | 18   | MOTOR7      |
-| 14         | 19   | MOTOR8      |
-| 15         | 3.3V |             |
-| 16         | GND  |             |
+| Номер контакта | GPIO | Имя сигнала |
+| -------------- | ---- | ----------- |
+| 1              | 10   | PIOUART0_TX |
+| 2              | 11   | PIOUART0_RX |
+| 3              | 5.0V |             |
+| 4              | GND  |             |
+| 5              | 12   | LED1_PIN    |
+| 6              | 13   | LED2_PIN    |
+| 7              | 14   | PIOUART1_TX |
+| 8              | 15   | PIOUART1_RX |
+| 9              | 5.0V |             |
+| 10             | GND  |             |
+| 11             | 16   | MOTOR5      |
+| 12             | 17   | MOTOR6      |
+| 13             | 18   | MOTOR7      |
+| 14             | 19   | MOTOR8      |
+| 15             | 3.3V |             |
+| 16             | GND  |             |
 
-### 2.54mm Pin Header - Third Row
+### Штырьковый разъём 2.54 мм — третий ряд {#254mm-pin-header---third-row}
 
-| Pin Number | GPIO | Signal Name       |
-| ---------- | ---- | ----------------- |
-| 1          | 20   | unused            |
-| 2          | 21   | unused            |
-| 3          | 5.0V |                   |
-| 4          | GND  |                   |
-| 5          | 22   | PINIO1_PIN        |
-| 6          | 23   | PINIO2_PIN        |
-| 7          | 24   | PINIO3_PIN        |
-| 8          | 25   | PINIO4_PIN        |
-| 9          | 5.0V |                   |
-| 10         | GND  |                   |
-| 11         | 40   | ADC_RSSI_PIN      |
-| 12         | 41   | ADC_CURR_PIN      |
-| 13         | 42   | ADC_EXTERNAL1_PIN |
-| 14         | 43   | unused            |
-| 15         | 3.3V |                   |
-| 16         | GND  |                   |
+| Номер контакта | GPIO | Имя сигнала       |
+| -------------- | ---- | ----------------- |
+| 1              | 20   | unused            |
+| 2              | 21   | unused            |
+| 3              | 5.0V |                   |
+| 4              | GND  |                   |
+| 5              | 22   | PINIO1_PIN        |
+| 6              | 23   | PINIO2_PIN        |
+| 7              | 24   | PINIO3_PIN        |
+| 8              | 25   | PINIO4_PIN        |
+| 9              | 5.0V |                   |
+| 10             | GND  |                   |
+| 11             | 40   | ADC_RSSI_PIN      |
+| 12             | 41   | ADC_CURR_PIN      |
+| 13             | 42   | ADC_EXTERNAL1_PIN |
+| 14             | 43   | unused            |
+| 15             | 3.3V |                   |
+| 16             | GND  |                   |
 
 </TabItem>
 
-<TabItem value="photos" label="Photos">
+<TabItem value="photos" label="Фотографии">
 
-![MADFLIGHT_FC3 Top Photo](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-top.png)
+![Фото MADFLIGHT_FC3 сверху](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-top.png)
 
-![MADFLIGHT_FC3 Bottom Photo](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-bottom.png)
+![Фото MADFLIGHT_FC3 снизу](./MADFLIGHT_FC3-images/MADFLIGHT_FC3-bottom.png)
 
 </TabItem>
 

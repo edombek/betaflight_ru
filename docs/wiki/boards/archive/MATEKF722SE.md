@@ -2,7 +2,7 @@
 
 Full details on the MATEKSYS F722-SE can be found on the Matek Website: [mateksys.com/?portfolio=f722-se](http://www.mateksys.com/?portfolio=f722-se). Betaflight Target: `MATEKF722SE`
 
-## Hardware Specs
+## Характеристики аппаратного обеспечения
 
 - _Mass:_ ~10g
 - _PCB Size:_ 36x46mm
@@ -31,7 +31,7 @@ Full details on the MATEKSYS F722-SE can be found on the Matek Website: [mateksy
   - _Current Sensor:_ Rated for 184A (_Suggested scale value `179`_)
   - _Voltage Sensor:_ 1:10 signal output ratio (_Suggested scale value `110`_)
 
-## Status LEDs
+## Светодиоды состояния
 
 |    LED | Color | Color Codes |
 | -----: | ----- | :---------- |
@@ -39,7 +39,7 @@ Full details on the MATEKSYS F722-SE can be found on the Matek Website: [mateksy
 |   LED1 | Green | FC Status   |
 | LED3.3 | Red   | 3v3 Status  |
 
-## Pinout
+## Распиновка
 
 Pads are organised into two large banks of pads on left and right sides of board with a couple sets of pads on the underside of the board and ESC related connections near the board corners.
 
@@ -60,7 +60,7 @@ Pads are organised into two large banks of pads on left and right sides of board
 \------------[USB]------------/
 ```
 
-| Pad Silkscreen Label | Function      | Notes                                                                                         |
+| Pad Silkscreen Label | Функция       | Примечания                                                                                    |
 | -------------------: | ------------- | :-------------------------------------------------------------------------------------------- |
 |              `+ / -` | Battery In    | 6-36vDC LiPo Power input (_Battery +/- and 4-in-1 ESC +/- pads_)                              |
 |              `S1-S8` | ESC Out       | (_1-4 near ESC power connections, 5-8 on right side_) Supports PWM, Oneshot, Multishot, DSHOT |

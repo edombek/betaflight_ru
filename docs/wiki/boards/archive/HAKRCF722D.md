@@ -19,10 +19,10 @@ The HAKRC F722D is somewhat unique due to the use of an external USB-C plug and 
 
 ![HAKRC F722D bottom and USB](images/HAKRCF722D_bottom.png)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 HAKRC Loopur
 
-## Designers
+## Разработчики
 
 HAKRC Loopur

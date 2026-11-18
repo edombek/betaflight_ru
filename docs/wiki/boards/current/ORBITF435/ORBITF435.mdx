@@ -13,205 +13,205 @@ sidebar_custom_props:
     weight: 8.8g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# Orbit F435
+# Orbit F435 {#orbit-f435}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![ORBITF435 Top Photo](./ORBITF435-images/ORBITF435_1.jpg)
+![Фото ORBITF435 сверху](./ORBITF435-images/ORBITF435_1.jpg)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: Up to 4GB
-- Hardware Inverter: Yes
-- Power input: 2S - 6S LiPo (note: output will be lower than 10V when using 2S).
-- Power output: 3.3V/500mA, 4.5V-5V/2.5A, 10V/3A
-- RSSI input: RSSI input solder pad
-- I2C: Used for external magnetometer (GPS module), Barometer module
-- ESC: 8 pwm pins for motors
-- Buzzer: Buz+ (5V) and Buz- pad used for 5V Buzzer
+- Слот SD-карты: до 4 ГБ
+- Аппаратный инвертор: Да
+- Вход питания: 2S - 6S LiPo (примечание: при использовании 2S выход будет ниже 10V).
+- Выход питания: 3.3V/500 мА, 4.5V-5V/2.5A, 10V/3A
+- Вход RSSI: контактная площадка для пайки входа RSSI
+- I2C: для внешнего магнитометра (GPS-модуль), модуля барометра
+- ESC: 8 выходов PWM для моторов
+- Бипер: площадки Buz+ (5V) и Buz- для 5V бипера
 
-## Information
+## Информация {#information}
 
 :::info
 
-[Orbit Website](https://orbitteknoloji.com.tr/)
+[Сайт Orbit](https://orbitteknoloji.com.tr/)
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
   6x
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes
+  Да
 - SPI:
-  No
-- 3.3V Output:
-  Yes
-- 4.5V (VBUS) Output:
-  Yes
-- 5V Output:
+  Нет
+- Выход 3.3V:
+  Да
+- Выход 4.5V (VBUS):
+  Да
+- Выход 5V:
   2.5A
-- 10V Output:
+- Выход 10V:
   3A
-- Current Sensor:
-  No
-- Analog RSSI Input:
-  Yes
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Датчик тока:
+  Нет
+- Аналоговый вход RSSI:
+  Да
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name   | Label | Notes                 |
-| ------ | ----- | --------------------- |
-| UART 1 | T1/R1 | Digital VTX Telemetry |
-| UART 2 | T2/R2 | Inverted - SBUS       |
-| UART 3 | R3    | ESC Telemetry         |
-| UART 4 | T4/R4 |                       |
-| UART 5 | T5/R5 |                       |
-| UART 6 | T6/R6 | GPS                   |
+| Название | Метка | Примечания               |
+| -------- | ----- | ------------------------ |
+| UART 1   | T1/R1 | Телеметрия цифрового VTX |
+| UART 2   | T2/R2 | Инвертированный — SBUS   |
+| UART 3   | R3    | Телеметрия ESC           |
+| UART 4   | T4/R4 |                          |
+| UART 5   | T5/R5 |                          |
+| UART 6   | T6/R6 | GPS                      |
 
-### RECEIVER (SBUS + ELRS)
+### Приёмник (SBUS + ELRS) {#receiver-sbus--elrs}
 
-| Name      | Label     | Notes                                         |
-| --------- | --------- | --------------------------------------------- |
-| SBUS      | SBUS (R2) | SBUS/F.port (serialrx_inverted should be OFF) |
-| USART2_TX | T2        |                                               |
-| USART2_RX | R2        |                                               |
-| 4V5       | 4V5       |                                               |
-| GND       | G         |                                               |
-| 3V3       | 3V3       |                                               |
-| RSSI      | RS        | Analog Channel for RSSI                       |
+| Название  | Метка     | Примечания                                      |
+| --------- | --------- | ----------------------------------------------- |
+| SBUS      | SBUS (R2) | SBUS/F.port (serialrx_inverted должен быть OFF) |
+| USART2_TX | T2        |                                                 |
+| USART2_RX | R2        |                                                 |
+| 4V5       | 4V5       |                                                 |
+| GND       | G         |                                                 |
+| 3V3       | 3V3       |                                                 |
+| RSSI      | RS        | Аналоговый канал для RSSI                       |
 
-### Power
+### Питание {#power}
 
-| Name    | Label | Count | Notes      |
-| ------- | ----- | ----- | ---------- |
-| 3.3V    | 3V3   | 1x    | 500mA max. |
-| 4.5V    | 4V5   | 3x    | 2.5A max.  |
-| 5V      | 5V    | 2x    | 2.5A max.  |
-| 10V     | 10V   | 1x    | 3A max.    |
-| Battery | BAT   | 2x    | 2-6S Input |
+| Название | Метка | Кол-во | Примечания   |
+| -------- | ----- | ------ | ------------ |
+| 3.3V     | 3V3   | 1x     | макс. 500 мА |
+| 4.5V     | 4V5   | 3x     | макс. 2.5A   |
+| 5V       | 5V    | 2x     | макс. 2.5A   |
+| 10V      | 10V   | 1x     | макс. 3A     |
+| Батарея  | BAT   | 2x     | Вход 2-6S    |
 
-### ESC Signal
+### Сигнал ESC {#esc-signal}
 
-| Name      | Label | Notes         |
-| --------- | ----- | ------------- |
-| Battery   | BAT   | 2-6S Input    |
-| GND       | G     |               |
-| Current   | C     |               |
-| USART3_RX | T     | ESC Telemetry |
-| Signal 1  | M1    |               |
-| Signal 2  | M2    |               |
-| Signal 3  | M3    |               |
-| Signal 4  | M4    |               |
-| Signal 5  | M5    |               |
-| Signal 6  | M6    |               |
-| Signal 7  | M7    |               |
-| Signal 8  | M8    |               |
+| Название  | Метка | Примечания     |
+| --------- | ----- | -------------- |
+| Батарея   | BAT   | Вход 2-6S      |
+| GND       | G     |                |
+| Ток       | C     |                |
+| USART3_RX | T     | Телеметрия ESC |
+| Сигнал 1  | M1    |                |
+| Сигнал 2  | M2    |                |
+| Сигнал 3  | M3    |                |
+| Сигнал 4  | M4    |                |
+| Сигнал 5  | M5    |                |
+| Сигнал 6  | M6    |                |
+| Сигнал 7  | M7    |                |
+| Сигнал 8  | M8    |                |
 
-### Analog Video
+### Аналоговое видео {#analog-video}
 
-| Name           | Label | Notes          |
-| -------------- | ----- | -------------- |
-| Video In       | CAM   | Camera Input   |
-| Camera Control | CC    | Camera Control |
-| Video Out      | VTX   | OSD output     |
+| Название           | Метка | Примечания         |
+| ------------------ | ----- | ------------------ |
+| Видеовход          | CAM   | Вход камеры        |
+| Управление камерой | CC    | Управление камерой |
+| Видеовыход         | VTX   | Выход OSD          |
 
-### Buzzer
+### Бипер {#buzzer}
 
-| Name     | Label | Notes |
-| -------- | ----- | ----- |
-| Buzzer + | BZ+   |       |
-| Buzzer - | BZ-   |       |
+| Название | Метка | Примечания |
+| -------- | ----- | ---------- |
+| Бипер +  | BZ+   |            |
+| Бипер -  | BZ-   |            |
 
-### LED Strip Output (WS2882)
+### Выход LED-ленты (WS2882) {#led-strip-output-ws2882}
 
-| Name | Label | Count | Notes                       |
-| ---- | ----- | ----- | --------------------------- |
-| LED  | LED   | 1x    | Strip LED output for WS2882 |
+| Название | Метка | Кол-во | Примечания             |
+| -------- | ----- | ------ | ---------------------- |
+| LED      | LED   | 1x     | Выход LED-ленты WS2882 |
 
-### I2C
+### I2C {#i2c}
 
-| Name  | Label | Notes |
-| ----- | ----- | ----- |
-| Clock | SCL   |       |
-| Data  | SDA   |       |
+| Название     | Метка | Примечания |
+| ------------ | ----- | ---------- |
+| Тактирование | SCL   |            |
+| Данные       | SDA   |            |
 
-### SWD
+### SWD {#swd}
 
-| Name | Label | Notes |
-| ---- | ----- | ----- |
-| SWC  | SWC   |       |
-| SWD  | SWD   |       |
-| GND  | G     |       |
-| 3.3V | 3V3   |       |
+| Название | Метка | Примечания |
+| -------- | ----- | ---------- |
+| SWC      | SWC   |            |
+| SWD      | SWD   |            |
+| GND      | G     |            |
+| 3.3V     | 3V3   |            |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC 1-4 (JST-SH 8 pins)
+### ESC 1-4 (JST-SH, 8 контактов) {#esc-1-4-jst-sh-8-pins}
 
-| Pin # | Name      | Label | Notes |
-| ----- | --------- | ----- | ----- |
-| 1     | Battery   | BAT   |       |
-| 2     | Ground    | G     |       |
-| 3     | Current   | C     |       |
-| 4     | Telemetry | T     |       |
-| 5     | Signal 1  | M1    |       |
-| 6     | Signal 2  | M2    |       |
-| 7     | Signal 3  | M3    |       |
-| 8     | Signal 4  | M4    |       |
+| Контакт № | Название   | Метка | Примечания |
+| --------- | ---------- | ----- | ---------- |
+| 1         | Battery    | BAT   |            |
+| 2         | Земля      | G     |            |
+| 3         | Ток        | C     |            |
+| 4         | Телеметрия | T     |            |
+| 5         | Сигнал 1   | M1    |            |
+| 6         | Сигнал 2   | M2    |            |
+| 7         | Сигнал 3   | M3    |            |
+| 8         | Сигнал 4   | M4    |            |
 
-### Digital VTX (JST-SH 6 pins)
+### Цифровой VTX (JST-SH, 6 контактов) {#digital-vtx-jst-sh-6-pins}
 
-| Pin # | Name      | Label     | Notes |
-| ----- | --------- | --------- | ----- |
-| 1     | 10V       | 10V       |       |
-| 2     | GND       | G         |       |
-| 3     | USART1_TX | T1        |       |
-| 4     | USART2_RX | R1        |       |
-| 5     | GND       | G         |       |
-| 6     | SBUS      | SBUS (R2) |       |
-
-</TabItem>
-<TabItem value="wiring" label="Wiring Diagrams">
-
-![ORBITF435 Layout](./ORBITF435-images/ORBITF435_Layout.jpg)
+| Контакт № | Название  | Метка     | Примечания |
+| --------- | --------- | --------- | ---------- |
+| 1         | 10V       | 10V       |            |
+| 2         | GND       | G         |            |
+| 3         | USART1_TX | T1        |            |
+| 4         | USART2_RX | R1        |            |
+| 5         | GND       | G         |            |
+| 6         | SBUS      | SBUS (R2) |            |
 
 </TabItem>
+<TabItem value="wiring" label="Схемы подключения">
 
-<TabItem value="photos" label="Photos">
-  ![ORBITF435 Top and Bottom Photo](./ORBITF435-images/ORBITF435_Top_Bottom.jpg)
+![Компоновка ORBITF435](./ORBITF435-images/ORBITF435_Layout.jpg)
+
 </TabItem>
 
-<TabItem value="notes" label="Notes">
+<TabItem value="photos" label="Фотографии">
+  ![Фото ORBITF435 сверху и снизу](./ORBITF435-images/ORBITF435_Top_Bottom.jpg)
+</TabItem>
+
+<TabItem value="notes" label="Примечания">
 
 :::info
 
-**SBUS Inverter**
+**Инвертор SBUS**
 
-The SBUS pad is connected to USART2_RX (R2) through an inverter circuit, which can be toggled ON or OFF via CLI commands in Betaflight. To use R2 as an SBUS receiver, ensure that `serialrx_inverted` is set to OFF:
+Площадка SBUS подключена к USART2_RX (R2) через инвертор, который можно включать и выключать командами CLI в Betaflight. Чтобы использовать R2 как вход приёмника SBUS, убедитесь, что `serialrx_inverted` установлен в OFF:
 
 > set serialrx_inverted=OFF
 
@@ -221,7 +221,7 @@ The SBUS pad is connected to USART2_RX (R2) through an inverter circuit, which c
 
 :::danger
 
-When using individual ESCs with integrated BECs, please do not connect the 5V OUT of the ESC to the FC, it will cause the FC/ESC to burn.
+При использовании отдельных ESC со встроенными BEC не подключайте выход 5V от ESC к FC — это приведёт к сгоранию FC/ESC.
 
 :::
 

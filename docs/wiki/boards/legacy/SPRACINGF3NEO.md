@@ -8,7 +8,7 @@ Full details available on the website, here:
 
 http://seriouslypro.com/spracingf3neo
 
-## Hardware Features
+## Аппаратные возможности
 
 The NEO comprises of two boards.
 
@@ -90,7 +90,7 @@ The height of the combined stack is just 15mm high.
 - Cleanflight logos.
 - SPRacing logo.
 
-## Pinouts
+## Распиновка
 
 Full pinout details are available in the manual, here:
 
@@ -98,40 +98,40 @@ http://seriouslypro.com/files/SPRacingF3NEO-Manual-latest.pdf
 
 ### Spektrum Satellite
 
-| Pin | Function | Notes |
-| --- | -------- | ----- |
-| 3   | 3.3V     |       |
-| 2   | Ground   |       |
-| 1   | RXD      |       |
+| Контакт | Функция | Примечания |
+| ------- | ------- | ---------- |
+| 3       | 3.3V    |            |
+| 2       | Земля   |            |
+| 1       | RXD     |            |
 
-### Receiver
+### Приёмник
 
-| Pin | Function | Notes                                        |
-| --- | -------- | -------------------------------------------- |
-| 1   | UART2 RX | Serial RX or PPM                             |
-| 2   | UART2 TX | FrSky Telemetry                              |
-| 3   | UART5 TX | SmartPort/S.PORT telemetry                   |
-| 4   | 5.0v     | Voltage as-supplied by BEC or USB, always on |
-| 5   | Ground   |                                              |
+| Контакт | Функция  | Примечания                                   |
+| ------- | -------- | -------------------------------------------- |
+| 1       | UART2 RX | Serial RX or PPM                             |
+| 2       | UART2 TX | FrSky Telemetry                              |
+| 3       | UART5 TX | SmartPort/S.PORT telemetry                   |
+| 4       | 5.0v     | Voltage as-supplied by BEC or USB, always on |
+| 5       | Земля    |                                              |
 
 ### I2C/UART3/UART4
 
-| Pin | Function  | Notes                                        |
-| --- | --------- | -------------------------------------------- |
-| 1   | Ground    |                                              |
-| 2   | 5.0v      | Voltage as-supplied by BEC OR USB, always on |
-| 3   | SCL       | 3.3V signals only                            |
-| 4   | SDA       | 3.3V signals only                            |
-| 5   | UART3 RXD | 3.3V signals only                            |
-| 6   | UART3 TXD | 3.3V signals only                            |
-| 7   | UART4 RXD | 3.3V or 5V signals OK                        |
-| 8   | UART4 TXD | 3.3V or 5V signals OK                        |
+| Контакт | Функция   | Примечания                                   |
+| ------- | --------- | -------------------------------------------- |
+| 1       | Земля     |                                              |
+| 2       | 5.0v      | Voltage as-supplied by BEC OR USB, always on |
+| 3       | SCL       | 3.3V signals only                            |
+| 4       | SDA       | 3.3V signals only                            |
+| 5       | UART3 RXD | 3.3V signals only                            |
+| 6       | UART3 TXD | 3.3V signals only                            |
+| 7       | UART4 RXD | 3.3V or 5V signals OK                        |
+| 8       | UART4 TXD | 3.3V or 5V signals OK                        |
 
 ### SWD
 
-| Pin | Function | Notes |
-| --- | -------- | ----- |
-| 1   | Ground   |       |
-| 2   | NRST     |       |
-| 3   | SWDIO    |       |
-| 4   | SWDCLK   |       |
+| Контакт | Функция | Примечания |
+| ------- | ------- | ---------- |
+| 1       | Земля   |            |
+| 2       | NRST    |            |
+| 3       | SWDIO   |            |
+| 4       | SWDCLK  |            |

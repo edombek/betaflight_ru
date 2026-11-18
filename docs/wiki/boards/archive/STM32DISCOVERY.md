@@ -6,7 +6,7 @@ They come with different MCUs and in different sizes, however pin-outs are very 
 
 Solid documentation is provided by STMicroelectronics.
 
-## Targets
+## Таргеты
 
 | Target               | MCU           | Documentation                                                                                                                                                                                                                                                             |
 | -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ _Note: Not all pin-outs seem to be listed in the User Manual, double-checking in
 
 ### Pins
 
-| Function       | F3   | F4   | F411 |
+| Функция        | F3   | F4   | F411 |
 | -------------- | ---- | ---- | ---- |
 | PPM Receiver   | PB8  | PB9  | PB8  |
 | Motor 1        | PA8  | PB1  | PD12 |
@@ -47,7 +47,7 @@ _Note: Not all pin-outs seem to be listed in the User Manual, double-checking in
 
 _Note: `/` means not supported or configured._
 
-## Setup
+## Настройка
 
 ### Flash
 
@@ -74,7 +74,7 @@ It is based on `STM32F3DISCOVERY` target, required changes in Configurator are n
 
 **Configurator:**
 
-| Setting  | Value        |
+| Setting  | Значение     |
 | -------- | ------------ |
 | Mixer    | Quad X 1234  |
 | Receiver | PPM RX input |

@@ -1,21 +1,21 @@
 # CL_RACING AIO F4
 
-## Description
+## Описание
 
 - F4 chip+ OSD + PDB + SD card adapter
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
-_(Fill in hardware specs and add any not listed)_
+_(заполните характеристики аппаратного обеспечения и добавьте всё, чего нет в списке)_
 
 - MCU: STM32F4
 - IMU: MPU-6000
 - IMU Interrupt:YES
-- BARO: NO
-- VCP: YES
-- Hardware UARTS: 4
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART: 4
 - OSD: uses a AB7456 chip
 - Blackbox: SD Card
 - PPM/UART NOT Shared: Yes
@@ -35,27 +35,27 @@ _(Fill in hardware specs and add any not listed)_
 - Build in Sbus inverter
 - 120A Continues current rated PDB. 160A burst for 10s
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 - www.clrpowered.com (website under construction at this moment)
 
-## Designers
+## Разработчики
 
 - bnn1044
 
-## Maintainers
+## Сопровождающие
 
 - bnn1044
 
-## Similar Targets
+## Похожие таргеты
 
 - 99% identical to OmnibusF4SD, Same input and output, but in PDB style motor layout
 - Function and features are the same as OmnibusF4SD, added more uarts and sepreate PPM from the uart
 
-## Variants
+## Варианты
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guide:
+Руководство по настройке:
 
-## Image
+## Изображение

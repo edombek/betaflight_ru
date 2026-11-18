@@ -1,51 +1,51 @@
 # KIWI F4
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
-_(Fill in hardware specs and add any not listed)_
+_(заполните характеристики аппаратного обеспечения и добавьте всё, чего нет в списке)_
 
 - MCU: STM32F405RGT6
 - IMU: MPU6000
-- IMU Interrupt:
+- Прерывание IMU:
 - BARO: no
-- VCP: yes
-- Hardware UARTS: 4
+- VCP: Да
+- Аппаратные UART: 4
 - OSD: yes
 - Blackbox: flash chip
-- PPM/UART Shared:
-- Battery Voltage Sensor: yes
+- PPM/UART общий:
+- Датчик напряжения батареи: да
 - Integrated Voltage Regulator: yes
 - Brushed Motor Mosfets: no
 - Buttons: BOOT
 
 ### Features
 
-_(add list of features)_
+_(добавьте список возможностей)_
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Designers
+## Разработчики
 
 - JohnLemon
 - Flyinglemon
 
-## Maintainers
+## Сопровождающие
 
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
 Differences:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 _(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
 
@@ -75,8 +75,8 @@ voltage 57, current 320. If this reads reverse current at idle and reads way too
 
 For KIWIF4V2 with PDB: set ibata_scale = 411 and set ibata_offset = -7
 
-## Other Resources
+## Другие ресурсы
 
 Rcgroups Thread:
 
-## Image
+## Изображение

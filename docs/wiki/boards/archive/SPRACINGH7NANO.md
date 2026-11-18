@@ -14,14 +14,14 @@ Purchasing boards directly from SeriouslyPro / SP Racing and official retailers 
 
 Shop here: https://shop.seriouslypro.com/sp-racing-h7-nano
 
-## Background
+## Предыстория
 
 The SPRacingH7NANO FC is the second STM32H750 based FC to ship with Betaflight. Like the SPRacingH7EXTREME before it, it too uses
 the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from external flash.
 
 See the EXST documentation for more details on the EXST system.
 
-## Hardware Features
+## Аппаратные возможности
 
 The SPRacingH7NANO is available in two versions, the NANO-S (solder-pads only) or NANO-E (with connectors for 4in1 ESC + RX + IO)
 
@@ -73,13 +73,13 @@ The SPRacingH7NANO is available in two versions, the NANO-S (solder-pads only) o
 - SP Racing logo
 - 1x Additional easter egg!
 
-## Connection Diagrams
+## Схемы подключения
 
 Connection diagrams can be found on the website, here:
 
 http://seriouslypro.com/spracingh7nano#diagrams
 
-## Manual
+## Руководство
 
 The manual can be downloaded from the website, here:
 

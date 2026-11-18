@@ -13,222 +13,222 @@ sidebar_custom_props:
     weight: 15g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# SKYSAKURA H743
+# SKYSAKURA H743 {#skysakura-h743}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![SAKURAH743 Top Photo](./SAKURAH743-images/SkySakuraH743_top.png)
+![Фото SAKURAH743 сверху](./SAKURAH743-images/SkySakuraH743_top.png)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: Yes
-- Onboard Receiver: No
-- Hardware Inverter: No
-- Bluetooth: No
-- WiFi: No
-- Onboard RGB LED: 3
+- Слот SD-карты: Да
+- Встроенный приёмник: Нет
+- Аппаратный инвертор: Нет
+- Bluetooth: Нет
+- WiFi: Нет
+- Встроенный RGB LED: 3
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   12x
 - UARTs:
   7x
 - I2C:
-  Yes
+  Да
 - SWD:
-  No
+  Нет
 - SPI:
-  Yes
-- 3.3V Output:
-  No
-- 4.5V (VBUS) Output:
-  Yes
-- 5V Output:
+  Да
+- Выход 3.3V:
+  Нет
+- Выход 4.5V (VBUS):
+  Да
+- Выход 5V:
   5A
-- 12V Output:
+- Выход 12V:
   5A
-- Current Sensor:
-  Yes
-- Analog RSSI Input:
-  Yes
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Датчик тока:
+  Да
+- Аналоговый вход RSSI:
+  Да
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name   | Label   | Notes       |
-| ------ | ------- | ----------- |
-| UART 1 | TX1/RX1 | MSP         |
-| UART 2 | TX2/RX2 |             |
-| UART 3 | TX3/RX3 | GPS         |
-| UART 4 | TX4/RX4 | RX          |
-| UART 6 | TX6/RX6 | DISPLAYPORT |
-| UART 7 | TX7/RX7 |             |
-| UART 8 | TX8/RX8 | ESC         |
+| Название | Метка   | Примечания  |
+| -------- | ------- | ----------- |
+| UART 1   | TX1/RX1 | MSP         |
+| UART 2   | TX2/RX2 |             |
+| UART 3   | TX3/RX3 | GPS         |
+| UART 4   | TX4/RX4 | RX          |
+| UART 6   | TX6/RX6 | DISPLAYPORT |
+| UART 7   | TX7/RX7 |             |
+| UART 8   | TX8/RX8 | ESC         |
 
-### Power
+### Питание {#power}
 
-| Name            | Label | Count | Notes                                                                                                            |
-| --------------- | ----- | ----- | ---------------------------------------------------------------------------------------------------------------- |
-| VBAT5V          | 5V    | 3x    | Only available when battery power used, 1 in LED connector, 2 on pads                                            |
-| 5V              | 5V    | 12x   |                                                                                                                  |
-| 12V             | 12V   | 5x    | 2 regular output on pads, 1 switched output on pad, 1 switched output on pad, 1 regular output on SFSW connector |
-| Battery Voltage | VBAT  | 2x    |                                                                                                                  |
+| Название           | Метка | Кол-во | Примечания                                                                                                                           |
+| ------------------ | ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| VBAT5V             | 5V    | 3x     | Доступно только при питании от батареи: 1 в разъёме LED, 2 на площадках                                                              |
+| 5V                 | 5V    | 12x    |                                                                                                                                      |
+| 12V                | 12V   | 5x     | 2 обычных выхода на площадках, 1 коммутируемый выход на площадке, 1 коммутируемый выход на площадке, 1 обычный выход на разъёме SFSW |
+| Напряжение батареи | VBAT  | 2x     |                                                                                                                                      |
 
-### ESC Signal
+### Сигнал ESC {#esc-signal}
 
-| Name      | Label | Notes |
-| --------- | ----- | ----- |
-| Current   | CURR  |       |
-| Signal 1  | M1    |       |
-| Signal 2  | M2    |       |
-| Signal 3  | M3    |       |
-| Signal 4  | M4    |       |
-| Signal 5  | M5    |       |
-| Signal 6  | M6    |       |
-| Signal 7  | M7    |       |
-| Signal 8  | M8    |       |
-| Signal 9  | PWM9  |       |
-| Signal 10 | PWM10 |       |
-| Signal 11 | PWM11 |       |
-| Signal 12 | PWM12 |       |
+| Название  | Метка | Примечания |
+| --------- | ----- | ---------- |
+| Ток       | CURR  |            |
+| Сигнал 1  | M1    |            |
+| Сигнал 2  | M2    |            |
+| Сигнал 3  | M3    |            |
+| Сигнал 4  | M4    |            |
+| Сигнал 5  | M5    |            |
+| Сигнал 6  | M6    |            |
+| Сигнал 7  | M7    |            |
+| Сигнал 8  | M8    |            |
+| Сигнал 9  | PWM9  |            |
+| Сигнал 10 | PWM10 |            |
+| Сигнал 11 | PWM11 |            |
+| Сигнал 12 | PWM12 |            |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC 1-4
+### ESC 1-4 {#esc-1-4}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Battery Voltage | VBAT  |       |
-| 2     | Ground          | GND   |       |
-| 3     | Current         | CURR  |       |
-| 4     | Telemetry       | RX8   |       |
-| 5     | Signal 1        | M1    |       |
-| 6     | Signal 2        | M2    |       |
-| 7     | Signal 3        | M3    |       |
-| 8     | Signal 4        | M4    |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Напряжение батареи | VBAT  |            |
+| 2         | Земля              | GND   |            |
+| 3         | Ток                | CURR  |            |
+| 4         | Телеметрия         | RX8   |            |
+| 5         | Сигнал 1           | M1    |            |
+| 6         | Сигнал 2           | M2    |            |
+| 7         | Сигнал 3           | M3    |            |
+| 8         | Сигнал 4           | M4    |            |
 
-### ESC 5-8
+### ESC 5-8 {#esc-5-8}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Battery Voltage | VBAT  |       |
-| 2     | Ground          | GND   |       |
-| 3     | Current         | CURR  |       |
-| 4     | Telemetry       | RX8   |       |
-| 5     | Signal 5        | M5    |       |
-| 6     | Signal 6        | M6    |       |
-| 7     | Signal 7        | M7    |       |
-| 8     | Signal 8        | M8    |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Напряжение батареи | VBAT  |            |
+| 2         | Земля              | GND   |            |
+| 3         | Ток                | CURR  |            |
+| 4         | Телеметрия         | RX8   |            |
+| 5         | Сигнал 5           | M5    |            |
+| 6         | Сигнал 6           | M6    |            |
+| 7         | Сигнал 7           | M7    |            |
+| 8         | Сигнал 8           | M8    |            |
 
-### UART
+### UART {#uart}
 
-| Pin # | Name   | Label | Notes |
-| ----- | ------ | ----- | ----- |
-| 1     | 5V     | 5V    |       |
-| 2     | Ground | GND   |       |
-| 3     | TX     | TX    |       |
-| 4     | RX     | RX    |       |
+| Контакт № | Название | Метка | Примечания |
+| --------- | -------- | ----- | ---------- |
+| 1         | 5V       | 5V    |            |
+| 2         | Земля    | GND   |            |
+| 3         | TX       | TX    |            |
+| 4         | RX       | RX    |            |
 
-### GPS
+### GPS {#gps}
 
-| Pin # | Name   | Label | Notes |
-| ----- | ------ | ----- | ----- |
-| 1     | 5V     | 5V    |       |
-| 2     | Ground | GND   |       |
-| 3     | TX6    | TX6   |       |
-| 4     | RX6    | RX6   |       |
-| 5     | SDA    | SDA   |       |
-| 6     | SCL    | SCL   |       |
+| Контакт № | Название | Метка | Примечания |
+| --------- | -------- | ----- | ---------- |
+| 1         | 5V       | 5V    |            |
+| 2         | Земля    | GND   |            |
+| 3         | TX6      | TX6   |            |
+| 4         | RX6      | RX6   |            |
+| 5         | SDA      | SDA   |            |
+| 6         | SCL      | SCL   |            |
 
-### SFSW
+### SFSW {#sfsw}
 
-| Pin # | Name           | Label | Notes |
-| ----- | -------------- | ----- | ----- |
-| 1     | 12V            | 12V   |       |
-| 2     | Ground         | GND   |       |
-| 3     | NOT USED IN BF | BUT   |       |
-| 4     | NOT USED IN BF | LED   |       |
-| 5     | 5V             | 5V    |       |
-| 6     | BUZZ-          | BUZZ- |       |
+| Контакт № | Название             | Метка | Примечания |
+| --------- | -------------------- | ----- | ---------- |
+| 1         | 12V                  | 12V   |            |
+| 2         | Земля                | GND   |            |
+| 3         | НЕ ИСПОЛЬЗУЕТСЯ В BF | BUT   |            |
+| 4         | НЕ ИСПОЛЬЗУЕТСЯ В BF | LED   |            |
+| 5         | 5V                   | 5V    |            |
+| 6         | BUZZ-                | BUZZ- |            |
 
-### BATT
+### BATT {#batt}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Battery Voltage | VBAT  |       |
-| 2     | Battery Voltage | VBAT  |       |
-| 3     | Battery Voltage | VBAT  |       |
-| 4     | Ground          | GND   |       |
-| 5     | Ground          | GND   |       |
-| 6     | Ground          | GND   |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Напряжение батареи | VBAT  |            |
+| 2         | Напряжение батареи | VBAT  |            |
+| 3         | Напряжение батареи | VBAT  |            |
+| 4         | Земля              | GND   |            |
+| 5         | Земля              | GND   |            |
+| 6         | Земля              | GND   |            |
 
-### CAN
+### CAN {#can}
 
-| Pin # | Name           | Label | Notes |
-| ----- | -------------- | ----- | ----- |
-| 1     | 5V             | 5V    |       |
-| 2     | GND            | GND   |       |
-| 3     | NOT USED IN BF | CAN-H |       |
-| 4     | NOT USED IN BF | CAN-L |       |
-
-</TabItem>
-
-<TabItem value="wiring" label="Wiring Diagrams">
-
-![SAKURAH743 Wiring Diagram](./SAKURAH743-images/Wiring_diagram.png)
+| Контакт № | Название             | Метка | Примечания |
+| --------- | -------------------- | ----- | ---------- |
+| 1         | 5V                   | 5V    |            |
+| 2         | GND                  | GND   |            |
+| 3         | НЕ ИСПОЛЬЗУЕТСЯ В BF | CAN-H |            |
+| 4         | НЕ ИСПОЛЬЗУЕТСЯ В BF | CAN-L |            |
 
 </TabItem>
 
-<TabItem value="photos" label="Photos">
+<TabItem value="wiring" label="Схемы подключения">
 
-![SAKURAH743 Top Photo](./SAKURAH743-images/SkySakuraH743_top.png)
-
-![SAKURAH743 Bottom Photo](./SAKURAH743-images/SkySakuraH743_bottom.png)
-
-![SAKURAH743 Top Installed](./SAKURAH743-images/SkySakuraH743_TOP.jpg)
-
-![SAKURAH743 Bottom Installed with Power](./SAKURAH743-images/SkySakuraH743_bot_P.jpg)
-
-![SAKURAH743 Bottom Installed](./SAKURAH743-images/SkySakuraH743_bot.jpg)
-
-![SAKURAH743 Power Board Bottom](./SAKURAH743-images/SkySakuraH743_powerB.jpg)
-
-![SAKURAH743 Power Board Top](./SAKURAH743-images/SkySakuraH743_powerT.jpg)
+![Схема подключения SAKURAH743](./SAKURAH743-images/Wiring_diagram.png)
 
 </TabItem>
 
-<TabItem value="notes" label="Notes">
+<TabItem value="photos" label="Фотографии">
+
+![Фото SAKURAH743 сверху](./SAKURAH743-images/SkySakuraH743_top.png)
+
+![Фото SAKURAH743 снизу](./SAKURAH743-images/SkySakuraH743_bottom.png)
+
+![SAKURAH743 установлена, вид сверху](./SAKURAH743-images/SkySakuraH743_TOP.jpg)
+
+![SAKURAH743 установлена с питанием, вид снизу](./SAKURAH743-images/SkySakuraH743_bot_P.jpg)
+
+![SAKURAH743 установлена, вид снизу](./SAKURAH743-images/SkySakuraH743_bot.jpg)
+
+![Плата питания SAKURAH743, вид снизу](./SAKURAH743-images/SkySakuraH743_powerB.jpg)
+
+![Плата питания SAKURAH743, вид сверху](./SAKURAH743-images/SkySakuraH743_powerT.jpg)
+
+</TabItem>
+
+<TabItem value="notes" label="Примечания">
 
 :::info
 
-**DJI SBUS support**
+**Поддержка DJI SBUS**
 
-SBUS is supported on VTX connector for DJI air unit.
-Bridge SBUS pad then use UART4 as serial receiver.
+SBUS поддерживается на разъёме VTX для DJI Air Unit.
+Замкните площадку SBUS и используйте UART4 как последовательный вход приёмника.
 
 :::
 
 :::caution
 
-12V and 5V bec maximum allowed output is 60W total. Operation above 22w(6s) or 44w(12s) requires BATT connection.
+Максимальная суммарная мощность выходов BEC 12V и 5V — 60 Вт. Работа выше 22 Вт (6S) или 44 Вт (12S) требует подключения BATT.
 
 :::
 

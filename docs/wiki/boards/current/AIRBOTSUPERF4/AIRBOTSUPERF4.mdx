@@ -13,232 +13,232 @@ sidebar_custom_props:
     weight: 7.8g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# Airbot Fenix Super F4
+# Airbot Fenix Super F4 {#airbot-fenix-super-f4}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![AIRBOTSUPERF4 Top Angle Photo](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top-angle.webp)
+![Фото AIRBOTSUPERF4 сверху под углом](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top-angle.webp)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: None
-- Onboard Receiver: No
-- Hardware Inverter: Yes
-- Bluetooth: No
-- WiFi: No
-- Onboard RGB LED: 28x
+- Слот SD-карты: Нет
+- Встроенный приёмник: Нет
+- Аппаратный инвертор: Да
+- Bluetooth: Нет
+- WiFi: Нет
+- Встроенный RGB LED: 28x
 
-## Information
+## Информация {#information}
 
 :::info
 
-[Airbot Website](https://store.myairbot.com)
+[Сайт Airbot](https://store.myairbot.com)
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
   8x
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes
+  Да
 - SPI:
-  No (present on developer versions)
-- 3.3V Output:
-  Yes
-- 4.5V (VBUS) Output:
-  Yes
-- 5V Output:
+  Нет (есть в версиях для разработчиков)
+- Выход 3.3V:
+  Да
+- Выход 4.5V (VBUS):
+  Да
+- Выход 5V:
   3A
-- 10V Output:
+- Выход 10V:
   3A
-- Current Sensor:
-  Yes
-- Analog RSSI Input:
-  No
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Датчик тока:
+  Да
+- Аналоговый вход RSSI:
+  Нет
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name   | Label   | Notes                          |
-| ------ | ------- | ------------------------------ |
-| UART 1 | TX1/RX1 |                                |
-| UART 2 | RX2     | ESC Telemetry                  |
-| UART 3 | TX3/RX3 | Inverted - SBUS/F.Port         |
-| UART 4 | TX4/RX4 |                                |
-| UART 5 | TX5/RX5 |                                |
-| UART 7 | TX7/RX7 |                                |
-| UART 8 | TX8/RX8 | Smaller pads on the other side |
+| Название | Метка   | Примечания                        |
+| -------- | ------- | --------------------------------- |
+| UART 1   | TX1/RX1 |                                   |
+| UART 2   | RX2     | Телеметрия ESC                    |
+| UART 3   | TX3/RX3 | Инвертированный — SBUS/F.Port     |
+| UART 4   | TX4/RX4 |                                   |
+| UART 5   | TX5/RX5 |                                   |
+| UART 7   | TX7/RX7 |                                   |
+| UART 8   | TX8/RX8 | Меньшие площадки с другой стороны |
 
-### Power
+### Питание {#power}
 
-| Name            | Label | Count | Notes         |
-| --------------- | ----- | ----- | ------------- |
-| 3.3V            |       | 1x    | In SWD pinout |
-| 5V              | 5V    | 3x    |               |
-| 10V             | 10V   | 1x    |               |
-| Battery Voltage | VBAT  | 1x    |               |
+| Название           | Метка | Кол-во | Примечания       |
+| ------------------ | ----- | ------ | ---------------- |
+| 3.3V               |       | 1x     | В распиновке SWD |
+| 5V                 | 5V    | 3x     |                  |
+| 10V                | 10V   | 1x     |                  |
+| Напряжение батареи | VBAT  | 1x     |                  |
 
-### ESC Signal
+### Сигнал ESC {#esc-signal}
 
-| Name     | Label | Notes |
-| -------- | ----- | ----- |
-| Current  | CURR  |       |
-| Signal 1 | M1    |       |
-| Signal 2 | M2    |       |
-| Signal 3 | M3    |       |
-| Signal 4 | M4    |       |
-| Signal 5 | M5    |       |
-| Signal 6 | M6    |       |
-| Signal 7 | M7    |       |
-| Signal 8 | M8    |       |
+| Название | Метка | Примечания |
+| -------- | ----- | ---------- |
+| Ток      | CURR  |            |
+| Сигнал 1 | M1    |            |
+| Сигнал 2 | M2    |            |
+| Сигнал 3 | M3    |            |
+| Сигнал 4 | M4    |            |
+| Сигнал 5 | M5    |            |
+| Сигнал 6 | M6    |            |
+| Сигнал 7 | M7    |            |
+| Сигнал 8 | M8    |            |
 
-### Analog Video
+### Аналоговое видео {#analog-video}
 
-| Name           | Label | Notes |
-| -------------- | ----- | ----- |
-| Video In       | CAM   |       |
-| Camera Control | CC    |       |
-| Video Out      | VTX   |       |
+| Название           | Метка | Примечания |
+| ------------------ | ----- | ---------- |
+| Видеовход          | CAM   |            |
+| Управление камерой | CC    |            |
+| Видеовыход         | VTX   |            |
 
-### Buzzer
+### Бипер {#buzzer}
 
-| Name     | Label | Notes |
-| -------- | ----- | ----- |
-| Buzzer + | BZ+   |       |
-| Buzzer - | BZ-   |       |
+| Название | Метка | Примечания |
+| -------- | ----- | ---------- |
+| Бипер +  | BZ+   |            |
+| Бипер -  | BZ-   |            |
 
-### RGB LEDs
+### RGB-светодиоды {#rgb-leds}
 
-| Name | Label  | Count | Notes                              |
-| ---- | ------ | ----- | ---------------------------------- |
-| LED  | LED    | 1x    |                                    |
-|      | LED_EN | 1x    | Bridge pads to enable onboard LEDs |
+| Название | Метка  | Кол-во | Примечания                                              |
+| -------- | ------ | ------ | ------------------------------------------------------- |
+| LED      | LED    | 1x     |                                                         |
+|          | LED_EN | 1x     | Замкните площадки, чтобы включить встроенные светодиоды |
 
-### USB Breakout
+### Вывод USB {#usb-breakout}
 
-| Name      | Label | Notes |
-| --------- | ----- | ----- |
-| Ground    | GND   |       |
-| USB Power | VBUS  |       |
-| Data -    | DN    |       |
-| Data +    | DP    |       |
+| Название    | Метка | Примечания |
+| ----------- | ----- | ---------- |
+| Земля       | GND   |            |
+| Питание USB | VBUS  |            |
+| Данные -    | DN    |            |
+| Данные +    | DP    |            |
 
-### I2C
+### I2C {#i2c}
 
-| Name  | Label | Notes |
-| ----- | ----- | ----- |
-| Clock | SCL   |       |
-| Data  | SDA   |       |
+| Название     | Метка | Примечания |
+| ------------ | ----- | ---------- |
+| Тактирование | SCL   |            |
+| Данные       | SDA   |            |
 
-### SWD
+### SWD {#swd}
 
-| Name   | Label | Notes |
-| ------ | ----- | ----- |
-| SWC    |       |       |
-| SWD    |       |       |
-| 3.3V   |       |       |
-| Ground |       |       |
+| Название | Метка | Примечания |
+| -------- | ----- | ---------- |
+| SWC      |       |            |
+| SWD      |       |            |
+| 3.3V     |       |            |
+| Земля    |       |            |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC 1-4
+### ESC 1-4 {#esc-1-4}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Ground          | GND   |       |
-| 2     | Battery Voltage | VBAT  |       |
-| 3     | Current         | CURR  |       |
-| 4     | Telemetry       | RX2   |       |
-| 5     | Signal 1        | M1    |       |
-| 6     | Signal 2        | M2    |       |
-| 7     | Signal 3        | M3    |       |
-| 8     | Signal 4        | M4    |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Земля              | GND   |            |
+| 2         | Напряжение батареи | VBAT  |            |
+| 3         | Ток                | CURR  |            |
+| 4         | Телеметрия         | RX2   |            |
+| 5         | Сигнал 1           | M1    |            |
+| 6         | Сигнал 2           | M2    |            |
+| 7         | Сигнал 3           | M3    |            |
+| 8         | Сигнал 4           | M4    |            |
 
-### ESC 5-8
+### ESC 5-8 {#esc-5-8}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Ground          | GND   |       |
-| 2     | Battery Voltage | VBAT  |       |
-| 3     | Telemetry       | RX2   |       |
-| 4     | Signal 5        | M5    |       |
-| 5     | Signal 6        | M6    |       |
-| 6     | Signal 7        | M7    |       |
-| 7     | Signal 8        | M8    |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Земля              | GND   |            |
+| 2         | Напряжение батареи | VBAT  |            |
+| 3         | Телеметрия         | RX2   |            |
+| 4         | Сигнал 5           | M5    |            |
+| 5         | Сигнал 6           | M6    |            |
+| 6         | Сигнал 7           | M7    |            |
+| 7         | Сигнал 8           | M8    |            |
 
-### Camera
+### Камера {#camera}
 
-| Pin # | Name           | Label | Notes |
-| ----- | -------------- | ----- | ----- |
-| 1     | Ground         | GND   |       |
-| 2     | 5V             | 5V    |       |
-| 3     | Video In       | CAM   |       |
-| 4     | Camera Control | CC    |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Земля              | GND   |            |
+| 2         | 5V                 | 5V    |            |
+| 3         | Видеовход          | CAM   |            |
+| 4         | Управление камерой | CC    |            |
 
-### Digital VTX
+### Цифровой VTX {#digital-vtx}
 
-| Pin # | Name     | Label | Notes |
-| ----- | -------- | ----- | ----- |
-| 1     | 10V      | 10V   |       |
-| 2     | Ground   | GND   |       |
-| 3     | UART5 TX | TX5   |       |
-| 4     | UART5 RX | RX5   |       |
-| 5     | Ground   | GND   |       |
-| 6     | SBUS     | RX3   |       |
-
-</TabItem>
-
-<TabItem value="wiring" label="Wiring Diagrams">
-
-![AIRBOTSUPERF4 Wiring Diagram](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-diagram.png)
+| Контакт № | Название | Метка | Примечания |
+| --------- | -------- | ----- | ---------- |
+| 1         | 10V      | 10V   |            |
+| 2         | Земля    | GND   |            |
+| 3         | UART5 TX | TX5   |            |
+| 4         | UART5 RX | RX5   |            |
+| 5         | Земля    | GND   |            |
+| 6         | SBUS     | RX3   |            |
 
 </TabItem>
 
-<TabItem value="photos" label="Photos">
+<TabItem value="wiring" label="Схемы подключения">
 
-![AIRBOTSUPERF4 Top Angle Photo](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top-angle.webp)
-
-![AIRBOTSUPERF4 Top Photo](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top.png)
-
-![AIRBOTSUPERF4 Bottom Photo](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-bottom.png)
+![Схема подключения AIRBOTSUPERF4](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-diagram.png)
 
 </TabItem>
 
-<TabItem value="notes" label="Notes">
+<TabItem value="photos" label="Фотографии">
+
+![Фото AIRBOTSUPERF4 сверху под углом](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top-angle.webp)
+
+![Фото AIRBOTSUPERF4 сверху](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-top.png)
+
+![Фото AIRBOTSUPERF4 снизу](./AIRBOTSUPERF4-images/AIRBOTSUPERF4-bottom.png)
+
+</TabItem>
+
+<TabItem value="notes" label="Примечания">
 
 :::caution
 
 **AT32F435 MCU**
 
-The AT32F435 MCUs are only supported in Betaflight versions 4.5 and newer. Older versions of Betaflight do not have a target for it, and do not work on this platform.
+Микроконтроллеры AT32F435 поддерживаются только в Betaflight версии 4.5 и новее. В более старых версиях Betaflight для них нет таргета, и на этой платформе они не работают.
 
 :::
 
-**Onboard LEDs**
+**Встроенные светодиоды**
 
-The flight controller has 28 RGB LEDs onboard, connected in parallel to the LED signal connection, and powered from the onboard regulator. Bridging the LED_EN pads will connect the signal line to the LEDs, enabling full control of the LEDs from the flight controller.
+На полётном контроллере 28 встроенных RGB-светодиодов, подключённых параллельно к линии сигнала LED и питающихся от встроенного стабилизатора. Замыкание площадок LED_EN соединит сигнальную линию со светодиодами, что позволит полностью управлять ими с полётного контроллера.
 
 </TabItem>
 

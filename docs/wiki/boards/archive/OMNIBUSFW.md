@@ -2,7 +2,7 @@
 
 ![Flight Controller](https://image.ibb.co/gxmWGd/fireworksv2_1.jpg)
 
-## Description
+## Описание
 
 The Omnibus Fireworks flight controller uses the ICM20608
 over SPI mounted inside of an onboard damping box.
@@ -10,11 +10,11 @@ Also on-board is a barometer, an AB7456 OSD chip for the BetaFlight integrated O
 
 Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effect Current Sensor, and provides on board power filtering.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
-| Hardware | Part Number                                                           | Notes                 |
+| Hardware | Part Number                                                           | Примечания            |
 | -------- | --------------------------------------------------------------------- | --------------------- |
 | MCU      | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) |                       |
 | IMU      | ICM-20608                                                             |                       |
@@ -31,15 +31,15 @@ Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effe
 | Current Sensor | Yes    |
 | Boot Button    | Yes    |
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 [Airbot](https://store.myairbot.com/omnibusfireworksv2.html)
 
-## Contributors
+## Участники
 
 [MiddleMan5](https://github.com/MiddleMan5) - Documentation
 
-## Variants
+## Варианты
 
 ### Fireworks V1
 
@@ -65,13 +65,13 @@ Features:
 - SPI Sensor MPU6000
 - Flash
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 ### Troubles Entering Bootloader Mode (DFU):
 
 Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
 
-## Voltage and Current Scaling:
+## Масштабирование напряжения и тока:
 
 ** From Betaflight 3.3 **
 
@@ -86,9 +86,9 @@ Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to
 - Scale: 176
 - Offset: -18500
 
-## Resource mapping
+## Сопоставление ресурсов
 
-## Other Resources
+## Другие ресурсы
 
 ### Note on Capacitors
 

@@ -1,17 +1,17 @@
 #KroozX
 
-## Description
+## Описание
 
 The KroozX combo is a combination of flight controller and 4in1 Blheli_S(BB2) ESC boards with a lot of useful features, like onboard OSD with 2 video channel switch, micro-SD card slot, 2 powerful BECs, LC filter for clear picture transmission and many more. It utilizes powerful SMT32F4 processor and two inertial sensors: MPU6000 (SPI bus) and ICM20608 (I2C bus), which gives an opportunity to build a highly responsible quadcopter with redundand IMU for more safety in flight. Proper wiring and schematics decreases the GYRO and GPS noise level, increasing the flight performance. An optional onboard HM-TRP or HC-12 (2 different board versions) transceiver enables wireless setup and control during flight.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F4RGT6
 - IMU: MPU6000 (SPI bus), ICM20608 (I2C bus)
 - BARO: MS5611
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: 5 (RX6, RX1/TX1 with onboard inverter)
 - PWM outputs: 10
 - OSD: MAX7456 with a switch for 2 video channel
@@ -36,15 +36,15 @@ The KroozX combo is a combination of flight controller and 4in1 Blheli_S(BB2) ES
 - Dimension: 85x28x20mm / fixing hole spacing 32x18mm.
 - Supports DShot.
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 softsr (softsr@yahoo.de)
 
-## Designers
+## Разработчики
 
 softsr (softsr@yahoo.de)
 
-## Maintainers
+## Сопровождающие
 
 softsr
 

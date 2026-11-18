@@ -42,7 +42,7 @@ http://www.rcgroups.com/forums/showthread.php?t=2537379
 
 ## CONTENT FROM SAME FILE IN OTHER FOLDER
 
-## Description
+## Описание
 
 Four FCs that all use the same Target HEX
 
@@ -52,49 +52,49 @@ Four FCs that all use the same Target HEX
 - Cyclone - Like the Tornado but supports BLHeli pass-through and has the 5V regulator built onto the board.
 - Tempest (F3 version) - Has PDB built into the board as well as a 5V regulator to power accessories.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F3
 - IMU: MPU6000, SPI (Cyclone, Tempest)
   : MPU6050, IIC (MotoF3, Tornado)
-- IMU Interrupt:
-- BARO: No
-- VCP: Yes
-- Hardware UARTS: 3
-- OSD: No
+- Прерывание IMU:
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART: 3
+- OSD: Нет
 - Blackbox: Serial
-- PPM/UART Shared: UART2
-- Battery Voltage Sensor: Yes
+- PPM/UART общий: UART2
+- Датчик напряжения батареи: да
 - Integrated Voltage Regulator: Yes (MotoF3, Cyclone, Tempest)
   : Pololu 5V (Tornado)
-- Brushed Motor Mosfets: No
-- Buttons: None. Solder BOOT pads
+- Мосфеты коллекторных моторов: Нет
+- Кнопки: нет. Замкните площадки BOOT
 
 ### Features
 
-_(add list of features)_
+_(добавьте список возможностей)_
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-_(add links to Manufacturers and Distributors)_
+_(добавьте ссылки на производителей и дистрибьюторов)_
 
-## Designers
+## Разработчики
 
-## Maintainers
+## Сопровождающие
 
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
 Differences:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 - The BF developers removed flash support from the MotoLab target in 3.1.x. The other MotoLab boards use the same target but don't have flash, so apparently they overlooked the MotoF3 and thought the flash code wasn't needed.
 
@@ -166,9 +166,9 @@ Re-map motor 5 to Servo 1 with the following CLI commands (servo on output 5):
 
 This did not seem to work. No DSHOT output on motor 1 (No DMA assignment) and bad output on motor 6.
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guides:
+Руководства по настройке:
 
 Tornado and Cyclone
 https://www.rcgroups.com/forums/showthread.php?t=2537379
@@ -176,4 +176,4 @@ https://www.rcgroups.com/forums/showthread.php?t=2537379
 Tempest
 https://www.rcgroups.com/forums/showthread.php?t=2715556
 
-## Image
+## Изображение

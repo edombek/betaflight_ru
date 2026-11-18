@@ -2,9 +2,9 @@
 
 ## Target Hex code: SPRACINGF3
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -47,30 +47,30 @@ resource led 1 none
 resource serial_tx 12 A08
 save
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 https://www.nextfpv.com.au/products/full-metal-racing-kakute-f3-flight-controller-v1-0
 
-## Manual
+## Руководство
 
 https://cdn.shopify.com/s/files/1/0412/2761/files/FMR_Kakute_Flight_Controller_Manual_v2.pdf?2155904968756041300
 
-## Maintainers
+## Сопровождающие
 
-## Similar Targets
+## Похожие таргеты
 
-## Variants
+## Варианты
 
 Differences:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guide:
+Руководство по настройке:
 
 Rcgroups Thread:
 
-## Image
+## Изображение
 
 ![](http://www.fpvwarehouse.com.au/image/cache/product_images/fmr/kakute/KAKUTE-BOT_large-1008x800.png)

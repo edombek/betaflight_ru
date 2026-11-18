@@ -1,11 +1,11 @@
 # TMOTOR F7
 
-## Description
+## Описание
 
 An evolution of TMOTOR F4, solves the inability to run bidir DSHOT on first 4 motors without remapping.
 Plug & play connectivity with most popular 4in1 ESCs.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -19,7 +19,7 @@ Plug & play connectivity with most popular 4in1 ESCs.
 - External I2C port
 - JST-SH 10 pin 4in1 ESC plug
 
-## Designers & Maintainers
+## Разработчики и сопровождающие
 
 T-Motor FPV (https://www.facebook.com/rctigermotor/)
 

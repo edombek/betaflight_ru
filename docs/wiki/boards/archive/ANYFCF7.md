@@ -1,18 +1,18 @@
-## Description
+## Описание
 
 Opensource (CC BY-SA 3.0) STM32F7 based flightcontroller designed for BetaFlight and InavFlight usage.
 Source: https://github.com/sambas/hw/tree/master/AnyFCF7
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - Size: 36x36mm (30.5x30.5 mounting holes)
 - MCU: STM32F745VGT 100pin lqfp
 - IMU: MPU6000 SPI
-- IMU Interrupt: Yes
+- Прерывание IMU: Да
 - Baro: MS5611
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: 8
 - 10-pwm outputs (DSHOT supported six of them)
 - 6-pwm inputs (PPM on input 1 and UART6 on input 3/4)
@@ -27,10 +27,10 @@ Source: https://github.com/sambas/hw/tree/master/AnyFCF7
 
 ### Features
 
-- BlHeli passthrough: Yes
+- Passthrough BLHeli: Да
 - WS2811 Led Strip: Yes (mapped to output 4)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 MXK? started to produce these, but used cheaply sourced parts. Currently known sources for these boards:
 
@@ -38,15 +38,15 @@ MXK? started to produce these, but used cheaply sourced parts. Currently known s
 - http://www.buzzhobbies.com.au/anyfc-f7-flight-controller
 - http://www.readytoflyquads.com/anyf7-fc
 
-## Designers
+## Разработчики
 
 Sambas
 
-## Maintainers
+## Сопровождающие
 
 Sambas
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 SDcard detect not working correctly on chinaboards
 
@@ -65,6 +65,6 @@ SDcard detect not working correctly on chinaboards
 | 9             |   B04   |               | YES DMA1_ST4 |                  |
 | 10            |   B08   |       1       | YES DMA1_ST7 |                  |
 
-## Other Resources
+## Другие ресурсы
 
 RC Groups Thread: https://www.rcgroups.com/forums/showthread.php?2847666-Next-generation-flight-controller-AnyFC-F7

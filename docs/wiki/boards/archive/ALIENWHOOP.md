@@ -16,9 +16,9 @@ AlienWhoop flight controller for Tiny Whoop, Blade Inductrix, Eachine, BetaFPV, 
 - UART4 solder pads for programmable LED strip (SUPER COOL) using WS2812B RGB or RX/TX for Micro MinimOSD
 - Supports most serial external receivers. Officially supporting FrSky XM, XM+, R-XSR (SBUS/Fport), LemonRX DSM2 and DSMX (SBUS), and FlySky FS-A8S (iBUS) satellites.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
-## Hardware
+## Аппаратное обеспечение
 
 - MCU: STM32F405RGT6 or STM32F722RET6
 - Brushed Motor Mosfets: Fairchild Semiconductor FDMA410NZ (9.5A/23A pulsed), FDMA410NZT (9.5A/63A pulsed), or Infineon IRFHS8342 MOSFET up to 75A pulsed
@@ -34,7 +34,7 @@ AlienWhoop flight controller for Tiny Whoop, Blade Inductrix, Eachine, BetaFPV, 
 - Integrated Voltage Regulator: 3.3V
 - Buttons: 2 jumpers (1: DFU, 2:Receiver Bind)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 AlienWhoop (Manufacturers)
 
@@ -42,14 +42,14 @@ AlienWhoop (Manufacturers)
 - TinyWhoop: https://www.tinywhoop.com/collections/electronics/products/alien-whoop-v2-1-f4-brushed-flight-controller
 - DIY files here: [https://oshpark.com/shared_projects/p4hs6DbI](https://oshpark.com/shared_projects/p4hs6DbI)
 
-## Designers
+## Разработчики
 
 AlienWhoop
 
-## Maintainers
+## Сопровождающие
 
 @brucesdad13 (https://github.com/brucesdad13)
 
-## Acknowledgements
+## Благодарности
 
 \*Acknowledgements: AlienWhoop V2 and 2.1 are remixes of [AlienFlight F3 Quad Brushed V1](https://github.com/brucesdad13/AlienFlightArchive/tree/master/Flight-Controllers/F3-V1/F3-Quad)

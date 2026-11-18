@@ -62,11 +62,11 @@ The theory behind this operation is depicted by this drawing.
 
 Revolt V1 and V2
 
-## Description
+## Описание
 
 FC designed to run RaceFlight 'closed source' firmware, but has a target called REVOLT in Betaflight.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -80,16 +80,16 @@ FC designed to run RaceFlight 'closed source' firmware, but has a target called 
 
 ### Features
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Designers
+## Разработчики
 
-## Maintainers
+## Сопровождающие
 
-## Similar Targets
+## Похожие таргеты
 
 This is a variant of the REVO, but is a cut down version, many of the pin outs of the STM MCU are the same.
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-## Other Resources
+## Другие ресурсы

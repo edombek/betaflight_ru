@@ -1,6 +1,6 @@
 # KakuteH7V2
 
-## Description
+## Описание
 
 The Holybro Kakute H7 v2 Flight Controller is full of features including integrated Bluetooth, HD camera plug, dual plug-and-play 4in1 ESC ports, 9V VTX ON/OFF Pit Switch, barometer, OSD, 6x UARTs, 128MB Flash for Logging, 5V and 9V BEC, and bigger soldering pad with easy layout and much more.
 
@@ -14,15 +14,15 @@ The integrated BetaFlight OSD makes it easy to display important information on 
 • Onboard flash
 • VTX ON/OFF Pit Switch
 
-## Image
+## Изображение
 
-Top View
+Вид сверху
 ![](/img/boards/kakuteh7v2/kakuteh7v2_top.jpg?raw=true)
 
-Bottom View
+Вид снизу
 ![](/img/boards/kakuteh7v2/kakuteh7v2_bottom.jpg?raw=true)
 
-## Specifications
+## Спецификации
 
 • MCU - STM32H743 32-bit processor running at 480 MHz
 • IMU – BMI270
@@ -42,29 +42,29 @@ Bottom View
 • 2x JST-SH1.0_8pin port (4in1 ESCs, x8/Octocopter compatible)
 • 1x JST-GH1.5_6pin port (For HD System like Caddx Vista, Air Unit, or other VTX)
 
-## Pinout Diagram
+## Схема распиновки
 
-Top View
+Вид сверху
 ![](/img/boards/kakuteh7v2/kakuteh7v2_pinout.jpg?raw=true)
 
 Pin
 ![](https://docs.holybro.com/fpv-flight-controller/kakute-h7-v2/pinout?raw=true)
 
-## Target Code
+## Код таргета
 
 `KAKUTEH7V2`
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.holybro.com (Manufacturer & Designer)
 
-Distributors:
+Дистрибьюторы:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 `“Board Align” Feature Documentation`
 
-## Other Resources
+## Другие ресурсы
 
 `Contact us at:`
 

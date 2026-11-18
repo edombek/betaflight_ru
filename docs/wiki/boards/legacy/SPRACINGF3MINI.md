@@ -10,7 +10,7 @@ Full details available on the website, here:
 
 http://seriouslypro.com/spracingf3mini
 
-## Hardware Features
+## Аппаратные возможности
 
 - Next-generation STM32 F3 processor with hardware floating point unit for efficient flight calculations and faster ARM-Cortex M4 core.
 - MicroSD-Card socket for black box flight log recorder - optimize your tuning and see the results of your setup without guesswork.
@@ -45,7 +45,7 @@ http://seriouslypro.com/spracingf3mini
 
 \*1 - PWM receiver must use 3.3v outputs. Works only in multirotor mode. Uses motor outputs 5-8 and PPM pin as RC 1-5 inputs.
 
-## Pinouts
+## Распиновка
 
 Full pinout details are available in the manual, here:
 
@@ -57,30 +57,30 @@ The main section is the square part of the board with the 30.5mm mounting holes.
 
 ### Left Side IO (Front to Back)
 
-| Pin | Function                     | Notes      |
-| --- | ---------------------------- | ---------- |
-| 1   | RX3                          | Square Pad |
-| 2   | TX3                          | Round Pad  |
-| 3   | PWM8 / SoftSerial 1 RX / RC4 | Square Pad |
-| 4   | PWM7 / SoftSerial 1 TX / RC3 | Square Pad |
+| Контакт | Функция                      | Примечания       |
+| ------- | ---------------------------- | ---------------- |
+| 1       | RX3                          | Square Pad       |
+| 2       | TX3                          | Круглая площадка |
+| 3       | PWM8 / SoftSerial 1 RX / RC4 | Square Pad       |
+| 4       | PWM7 / SoftSerial 1 TX / RC3 | Square Pad       |
 
 To the left of both PWM7 and PWM8 there are 2 more pins - left to right: GND, VIN, PWM7/8.
 To the right of RX3 there are two more though holes. Use RX3 and the 2 holes to attach a JST-ZH connector for a Spektrum Satellite 3v receiver.
 
 ### Right Side IO (Front to Back)
 
-| Pin | Function   | Notes           |
-| --- | ---------- | --------------- |
-| 1   | RSSI       | Round Pad / PWM |
-| 2   | CURRENT    | Round Pad       |
-| 3   | PWM6 / RC2 | Square Pad      |
-| 4   | PWM5 / RC1 | Square Pad      |
-| 5   | T1         | Round Pad       |
-| 6   | R1         | Round Pad       |
-| 7   | 5v         | Round Pad       |
-| 8   | GND        | Round Pad       |
-| 9   | 5v         | Round Pad       |
-| 10  | PPM        | Square Pad      |
+| Контакт | Функция    | Примечания       |
+| ------- | ---------- | ---------------- |
+| 1       | RSSI       | Round Pad / PWM  |
+| 2       | CURRENT    | Круглая площадка |
+| 3       | PWM6 / RC2 | Square Pad       |
+| 4       | PWM5 / RC1 | Square Pad       |
+| 5       | T1         | Круглая площадка |
+| 6       | R1         | Круглая площадка |
+| 7       | 5v         | Круглая площадка |
+| 8       | GND        | Круглая площадка |
+| 9       | 5v         | Круглая площадка |
+| 10      | PPM        | Square Pad       |
 
 To the right of both PWM5 and PWM6 there are 2 more pins - left to right: PWM5/6, VIN, GND.
 
@@ -89,10 +89,10 @@ Pins 8/7/6 allow a standard 3 pin cable to be attached for SBus/SerialRX receive
 
 ### Top IO (Left to Right)
 
-| Pin | Function  | Notes      |
-| --- | --------- | ---------- |
-| 1   | BATTERY - | Round Pad  |
-| 2   | BATTERY + | Square Pad |
+| Контакт | Функция   | Примечания       |
+| ------- | --------- | ---------------- |
+| 1       | BATTERY - | Круглая площадка |
+| 2       | BATTERY + | Square Pad       |
 
 25V Absolute Maximum. No reverse polarity protection!
 
@@ -100,88 +100,88 @@ Pins 8/7/6 allow a standard 3 pin cable to be attached for SBus/SerialRX receive
 
 For Telemetry / LED / IR.
 
-A - Bottom Row (Towards board edge)
-B - Top Row (Towards board center)
+A — нижний ряд (к краю платы)
+B — верхний ряд (к центру платы)
 
-| Pin | Row | Function       | Notes               |
-| --- | --- | -------------- | ------------------- |
-| 1   | A   | TELEMETRY / T2 | Square Pad          |
-| 2   | A   | GND            | Round Pad           |
-| 3   | B   | VIN            | Square Pad (Suface) |
-| 4   | B   | LED_STRIP/IR   | Round Pad           |
+| Контакт | Row | Функция        | Примечания          |
+| ------- | --- | -------------- | ------------------- |
+| 1       | A   | TELEMETRY / T2 | Square Pad          |
+| 2       | A   | GND            | Круглая площадка    |
+| 3       | B   | VIN            | Square Pad (Suface) |
+| 4       | B   | LED_STRIP/IR   | Круглая площадка    |
 
 ### Bottom Right IO (Left to Right)
 
 For Buzzer.
 
-A - Bottom Row (Towards board edge)
-B - Top Row (Towards board center)
+A — нижний ряд (к краю платы)
+B — верхний ряд (к центру платы)
 
-| Pin | Row | Function | Notes                  |
-| --- | --- | -------- | ---------------------- |
-| 1   | A   | BUZZER - | Round Pad              |
-| 2   | A   | GND      | Square Pad             |
-| 3   | B   | 5v       | Round Pad (For Buzzer) |
-| 4   | B   | 3.3v     | Square Pad (Surface)   |
+| Контакт | Row | Функция  | Примечания             |
+| ------- | --- | -------- | ---------------------- |
+| 1       | A   | BUZZER - | Круглая площадка       |
+| 2       | A   | GND      | Square Pad             |
+| 3       | B   | 5v       | Round Pad (For Buzzer) |
+| 4       | B   | 3.3v     | Square Pad (Surface)   |
 
 ### Bottom Center IO (Left to Right)
 
 For ESC / Servos.
 
-A - Bottom Row (Towards board edge)
+A — нижний ряд (к краю платы)
 B - Middle Row
 C - Top Row (Towards board center)
 
-| Pin | Row | Function | Notes               |
-| --- | --- | -------- | ------------------- |
-| 1   | A   | GND      | Round Pad           |
-| 2   | A   | GND      | Round Pad           |
-| 3   | A   | GND      | Round Pad           |
-| 4   | A   | GND      | Round Pad           |
-| 1   | B   | VIN      | Round Pad           |
-| 2   | B   | VIN      | Round Pad           |
-| 3   | B   | VIN      | Round Pad           |
-| 4   | B   | VIN      | Round Pad           |
-| 1   | C   | PWM1     | Square Pad (Suface) |
-| 2   | C   | PWM2     | Round Pad           |
-| 3   | C   | PWM3     | Round Pad           |
-| 4   | C   | PWM4     | Round Pad           |
+| Контакт | Row | Функция | Примечания          |
+| ------- | --- | ------- | ------------------- |
+| 1       | A   | GND     | Круглая площадка    |
+| 2       | A   | GND     | Круглая площадка    |
+| 3       | A   | GND     | Круглая площадка    |
+| 4       | A   | GND     | Круглая площадка    |
+| 1       | B   | VIN     | Круглая площадка    |
+| 2       | B   | VIN     | Круглая площадка    |
+| 3       | B   | VIN     | Круглая площадка    |
+| 4       | B   | VIN     | Круглая площадка    |
+| 1       | C   | PWM1    | Square Pad (Suface) |
+| 2       | C   | PWM2    | Круглая площадка    |
+| 3       | C   | PWM3    | Круглая площадка    |
+| 4       | C   | PWM4    | Круглая площадка    |
 
 ### Bottom IO (Underside, left to right)
 
-| Pad  | Function      | Notes                           |
+| Pad  | Функция       | Примечания                      |
 | ---- | ------------- | ------------------------------- |
 | TRIG | SONAR TRIGGER | Also Switch B, 3.3v signal only |
 | ECHO | SONAR ECHO    | Also Switch A, 3.3v signal only |
 
 ### UART2
 
-| Pin | Function | Notes                                        |
-| --- | -------- | -------------------------------------------- |
-| 1   | Ground   |                                              |
-| 2   | 5v       | Voltage as-supplied by BEC OR USB, always on |
-| 3   | TXD      |                                              |
-| 4   | RXD      |                                              |
+| Контакт | Функция | Примечания                                   |
+| ------- | ------- | -------------------------------------------- |
+| 1       | Земля   |                                              |
+| 2       | 5v      | Voltage as-supplied by BEC OR USB, always on |
+| 3       | TXD     |                                              |
+| 4       | RXD     |                                              |
 
 ### I2C
 
-| Pin | Function | Notes                                        |
-| --- | -------- | -------------------------------------------- |
-| 1   | Ground   |                                              |
-| 2   | 5v       | Voltage as-supplied by BEC OR USB, always on |
-| 3   | SCL      |                                              |
-| 4   | SDA      |                                              |
+| Контакт | Функция | Примечания                                   |
+| ------- | ------- | -------------------------------------------- |
+| 1       | Земля   |                                              |
+| 2       | 5v      | Voltage as-supplied by BEC OR USB, always on |
+| 3       | SCL     |                                              |
+| 4       | SDA     |                                              |
 
 ### SWD
 
 The port cannot be used at the same time as UART2.
 
-| Pin | Function | Notes |
-| --- | -------- | ----- |
-| 1   | Ground   |       |
-| 2   | NRST     |       |
-| 3   | SWDIO    |       |
-| 4   | SWDCLK   |       |
+| Контакт | Функция | Примечания |
+| ------- | ------- | ---------- |
+| 1       | Земля   |            |
+| 2       | NRST    |            |
+| 3       | SWDIO   |            |
+| 4       | SWDCLK  |            |
 
 ### Transponder Section.
 
@@ -193,26 +193,26 @@ The transponder section has a small enable jumper which must be bridged with sol
 
 For LED / IR. The 4 pins arranged in a square by the mounting holes of the transponder board have the same pinouts on the left and right hand sides of the board. They are the same so that a 4 pin cable can be attached either side when relocating the transponder section.
 
-A - Bottom Row (Towards board edge)
-B - Top Row (Towards board center)
+A — нижний ряд (к краю платы)
+B — верхний ряд (к центру платы)
 
-| Pin | Row | Function     | Notes      |
-| --- | --- | ------------ | ---------- |
-| 1   | A   | N/C          | Square Pad |
-| 2   | A   | GND          | Round Pad  |
-| 3   | B   | 5v           | Round Pad  |
-| 4   | B   | LED_STRIP/IR | Round Pad  |
+| Контакт | Row | Функция      | Примечания       |
+| ------- | --- | ------------ | ---------------- |
+| 1       | A   | N/C          | Square Pad       |
+| 2       | A   | GND          | Круглая площадка |
+| 3       | B   | 5v           | Круглая площадка |
+| 4       | B   | LED_STRIP/IR | Круглая площадка |
 
 ### Bottom Left and Bottom Right IR
 
 There are two, two pin holes on the left and right of the transponder section either side of some surface mount components. They are for connecting up to two IR leds.
-A - Bottom Row (Towards board edge)
-B - Top Row (Towards board center)
+A — нижний ряд (к краю платы)
+B — верхний ряд (к центру платы)
 
-| Pin | Row | Function | Notes      |
-| --- | --- | -------- | ---------- |
-| 1   | A   | IR+      | Round Pad  |
-| 2   | B   | IR-      | Square Pad |
+| Контакт | Row | Функция | Примечания       |
+| ------- | --- | ------- | ---------------- |
+| 1       | A   | IR+     | Круглая площадка |
+| 2       | B   | IR-     | Square Pad       |
 
 Note: The silk screen on early boards have IR+ and IR- transposed. Connect as above regardless of silkscreen.
 

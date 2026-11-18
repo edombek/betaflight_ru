@@ -2,11 +2,11 @@
 
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a10242740-88-Angle.jpg)
 
-## Description
+## Описание
 
 An F4 flight controller with integrated PDB, OSD, MicroSD, and current sensor
 
-## Specifications:
+## Спецификации:
 
 - 168MHz STM32F4 version of Tempest
 - 100+A PDB with 200A motor current sensor
@@ -41,7 +41,7 @@ https://www.rcgroups.com/forums/showthread.php?2715556-MotoLab-Typhoon-F4-Flight
 - [RocketCityFPV](http://www.rocketcityfpv.com/MotoLab-Tempest-F4-Flight-Controller-FC_p_111.html)
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-tempest-f4-flight-controller)
 
-### Firmware
+### Прошивка
 
 - Board target: MLTEMPF4
 
@@ -55,19 +55,19 @@ https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-T
 
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a14563873-224-TempestF4-PinOut.jpg)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 Manufactured by MotoLab.
 
-## Designers
+## Разработчики
 
 Moto Moto
 
-## Maintainers
+## Сопровождающие
 
 Moto Moto
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
 [MLTYPHF4](MLTYPHF4)

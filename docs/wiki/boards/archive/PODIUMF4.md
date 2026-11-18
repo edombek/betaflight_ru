@@ -4,29 +4,29 @@
 
 An incredible, beautifully designed racing flight controller.
 
-## Description
+## Описание
 
 This flight controller was designed for performance and features an integrated 12V/5V regulated power distribution board (PDB). Simply connect power to the board and fly!
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405RTG6
 - IMU: ICM-20608-G (SPI).
-- IMU Interrupt: Yes
-- BARO: No
-- VCP: Yes
-- Hardware UARTS: 3
-- OSD: No
+- Прерывание IMU: Да
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART: 3
+- OSD: Нет
 - Blackbox: Optional
-- PPM/UART Shared: UART6
+- PPM/UART общий: UART6
 - Battery Voltage Sensor: Yes, Onboard Voltage sensor.
-- Integrated Voltage Regulator: Yes
-- Brushed Motor Mosfets: No
-- Buttons: 1 - DFU
+- Встроенный стабилизатор напряжения: Да
+- Мосфеты коллекторных моторов: Нет
+- Кнопки: 1 — DFU
 
-## Features
+## Возможности
 
 - Micro USB for STMicro VCP
 - Serial or PPM input
@@ -38,15 +38,15 @@ This flight controller was designed for performance and features an integrated 1
 - Supports WS2812 Led Strips
 - Supports 12V and 5V output
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 This board is currently in development and can be preordered at [Thrust-UAV](https://Thrust-uav.com).
 
-## Hardware
+## Аппаратное обеспечение
 
 This hardware is currently closed source, previous iterations may become open source.
 
-## Images
+## Изображения
 
 ![Podium Top](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Top.png)
 

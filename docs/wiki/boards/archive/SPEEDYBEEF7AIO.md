@@ -1,6 +1,6 @@
 # Speedy Bee F7 AIO
 
-## Description
+## Описание
 
 The Speedy Bee F7 AIO is an AIO flight controller that integrates PDB, Bluetooth chip, Barometer, 32MB OnBoard Flash (Used for BlackBox),
 and users can adjust the parameters of the flight controller using the Speedy Bee App with an integrated Bluetooth chip.

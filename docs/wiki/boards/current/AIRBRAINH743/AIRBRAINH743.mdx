@@ -14,315 +14,315 @@ sidebar_custom_props:
     weight: 7.4g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# Gear Up AirBrain H743
+# Gear Up AirBrain H743 {#gear-up-airbrain-h743}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![AIRBRAINH743 Diagram](./AIRBRAINH743-images/AIRBRAINH743-diagram.png)
+![Схема AIRBRAINH743](./AIRBRAINH743-images/AIRBRAINH743-diagram.png)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- 3-10s LiPo support
-- Magnetometer (Compass): LIS2MDL
-- Hardware Inverter: Yes
-- Onboard RGB LED:
-  Betaflight controlled LEDs, 1x Red, 1x Green, 1x Blue
-- 2 x Power LED
-- Built in voltage monitoring
-- Made in Europe 🇪🇺
-- SD Card Slot: No
-- Onboard Receiver: No
-- Bluetooth: No
-- WiFi: No
+- Поддержка LiPo 3-10S
+- Магнитометр (компас): LIS2MDL
+- Аппаратный инвертор: Да
+- Встроенный RGB LED:
+  Светодиоды под управлением Betaflight: 1x красный, 1x зелёный, 1x синий
+- 2 светодиода питания
+- Встроенный контроль напряжения
+- Произведено в Европе 🇪🇺
+- Слот SD-карты: Нет
+- Встроенный приёмник: Нет
+- Bluetooth: Нет
+- WiFi: Нет
 
-## Information
+## Информация {#information}
 
 :::info
 
-[Gear Up Website](https://takeyourgear.com/pages/products/airbrain)
+[Сайт Gear Up](https://takeyourgear.com/pages/products/airbrain)
 
 :::
 
 :::info
 
-[Buy in Europe](https://droneshop.nl/gearup-airbrain-h743-fc)
+[Купить в Европе](https://droneshop.nl/gearup-airbrain-h743-fc)
 :::
 
 :::info
 
-[Buy International](https://www.rotorama.de/product/AirBrain-H743)
+[Купить на международном рынке](https://www.rotorama.de/product/AirBrain-H743)
 
 :::
 
 :::info
 
-Gear Up AirBrain H743 is made in Europe and NDAA compliant
+Gear Up AirBrain H743 производится в Европе и соответствует NDAA
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
   7
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes
+  Да
 - SPI:
-  Yes
-- 3.3V Output:
-  Yes, MAX 0.5A
-- 5V (VBUS) Output:
-  Yes, when powered from USB, only UART2 connector gets 5V
-- 5V Output:
-  Yes, MAX 2A
-- 10V Output:
-  Yes, MAX 2.5A
-- Current Sensor:
-  Yes
-- Analog RSSI Input:
-  No
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+  Да
+- Выход 3.3V:
+  Да, макс. 0.5A
+- Выход 5V (VBUS):
+  Да, при питании от USB 5V подаётся только на разъём UART2
+- Выход 5V:
+  Да, макс. 2A
+- Выход 10V:
+  Да, макс. 2.5A
+- Датчик тока:
+  Да
+- Аналоговый вход RSSI:
+  Нет
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC (Motor 1-4)
+### ESC (моторы 1-4) {#esc-motor-1-4}
 
-The pin configuration for the JST SH connector is as follows:
+Распиновка разъёма JST SH следующая:
 
-| Pin # | Name               | Label | Notes                |
-| :---- | :----------------- | :---- | :------------------- |
-| 1     | V+ (VBAT)          | +BAT  | Power input (10-42V) |
-| 2     | GND                | G     | Ground               |
-| 3     | Current            | CU    | Current (PC5)        |
-| 4     | UART 7 (Telemetry) | RX    | UART 7 RX            |
-| 5     | Signal 1           | 1     | Motor 1              |
-| 6     | Signal 2           | 2     | Motor 2              |
-| 7     | Signal 3           | 3     | Motor 3              |
-| 8     | Signal 4           | 4     | Motor 4              |
-
-<div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-
-![ESC Connector Schematic](/img/connector_standard/esc_connector_schematic.png)
-
-![ESC Connector Board Render](/img/connector_standard/esc_connector_render.png)
-
-</div>
-
-### UARTs
-
-#### UART 2
-
-The pin configuration for the 4-pin JST SH connector is as follows:
-
-| Pin # | Name      | Label | Notes        |
-| :---- | :-------- | :---- | :----------- |
-| 1     | V+ (5V)   | 5V    | Power output |
-| 2     | GND       | G     | Ground       |
-| 3     | UART 2 RX | RX    | UART 2 RX    |
-| 4     | UART 2 TX | TX    | UART 2 TX    |
-
-The '5V' from UART2 connector is also powered when connected via USB.
-All other 5V outputs only work when powered through battery.
-
-#### UART 4
-
-The pin configuration for the 4-pin JST SH connector is as follows:
-
-| Pin # | Name      | Label | Notes        |
-| :---- | :-------- | :---- | :----------- |
-| 1     | V+ (5V)   | 5V    | Power output |
-| 2     | GND       | G     | Ground       |
-| 3     | UART 4 RX | RX    | UART 4 RX    |
-| 4     | UART 4 TX | TX    | UART 4 TX    |
+| Контакт № | Название            | Метка | Примечания            |
+| :-------- | :------------------ | :---- | :-------------------- |
+| 1         | V+ (VBAT)           | +BAT  | Вход питания (10-42V) |
+| 2         | GND                 | G     | Земля                 |
+| 3         | Ток                 | CU    | Ток (PC5)             |
+| 4         | UART 7 (телеметрия) | RX    | UART 7 RX             |
+| 5         | Сигнал 1            | 1     | Мотор 1               |
+| 6         | Сигнал 2            | 2     | Мотор 2               |
+| 7         | Сигнал 3            | 3     | Мотор 3               |
+| 8         | Сигнал 4            | 4     | Мотор 4               |
 
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
 
-![UART Connector Schematic](/img/connector_standard/uart_connector_schematic.png)
+![Схема разъёма ESC](/img/connector_standard/esc_connector_schematic.png)
 
-![UART Connector Board Render](/img/connector_standard/uart_connector_render.png)
+![Рендер платы с разъёмом ESC](/img/connector_standard/esc_connector_render.png)
 
 </div>
 
-### Video Transmitter
+### UART {#uarts}
 
-The current pin configuration for the JST SH connector is as follows:
+#### UART 2 {#uart-2}
 
-| Pin # | Name      | Label | Notes        |
-| :---- | :-------- | :---- | :----------- |
-| 1     | V+ (10V)  | 10V   | Power output |
-| 2     | GND       | G     | Ground       |
-| 3     | UART 3 TX | TX    | UART 3 TX    |
-| 4     | UART 3 RX | RX    | UART 3 RX    |
-| 5     | GND       | G     | Ground       |
-| 6     | UART 5 RX | RX    | UART 5 RX    |
+Распиновка 4-контактного разъёма JST SH следующая:
+
+| Контакт № | Название  | Метка | Примечания |
+| :-------- | :-------- | :---- | :--------- |
+| 1         | V+ (5V)   | 5V    | Питание    |
+| 2         | GND       | G     | Земля      |
+| 3         | UART 2 RX | RX    | UART 2 RX  |
+| 4         | UART 2 TX | TX    | UART 2 TX  |
+
+5V на разъёме UART2 также подаётся при подключении по USB.
+Все остальные выходы 5V работают только при питании от батареи.
+
+#### UART 4 {#uart-4}
+
+Распиновка 4-контактного разъёма JST SH следующая:
+
+| Контакт № | Название  | Метка | Примечания |
+| :-------- | :-------- | :---- | :--------- |
+| 1         | V+ (5V)   | 5V    | Питание    |
+| 2         | GND       | G     | Земля      |
+| 3         | UART 4 RX | RX    | UART 4 RX  |
+| 4         | UART 4 TX | TX    | UART 4 TX  |
 
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
 
-![Digital VTX Connector Schematic](/img/connector_standard/digital_vtx_connector_schematic.png)
+![Схема разъёма UART](/img/connector_standard/uart_connector_schematic.png)
 
-![Digital VTX Connector Board Render](/img/connector_standard/digital_vtx_connector_render.png)
+![Рендер платы с разъёмом UART](/img/connector_standard/uart_connector_render.png)
 
 </div>
 
-### GPS
+### Видеопередатчик {#video-transmitter}
 
-The pin configuration for the 6-pin JST SH connector is as follows:
+Текущая распиновка разъёма JST SH следующая:
 
-| Pin # | Name      | Label | Notes        |
-| :---- | :-------- | :---- | :----------- |
-| 1     | V+ (5V)   | 5V    | Power output |
-| 2     | GND       | G     | Ground       |
-| 3     | UART 8 RX | RX    | UART 8 RX    |
-| 4     | UART 8 TX | TX    | UART 8 TX    |
-| 5     | I2C SDA   | SDA   | I2C SDA      |
-| 6     | I2C SCL   | SCL   | I2C SCL      |
+| Контакт № | Название  | Метка | Примечания |
+| :-------- | :-------- | :---- | :--------- |
+| 1         | V+ (10V)  | 10V   | Питание    |
+| 2         | GND       | G     | Земля      |
+| 3         | UART 3 TX | TX    | UART 3 TX  |
+| 4         | UART 3 RX | RX    | UART 3 RX  |
+| 5         | GND       | G     | Земля      |
+| 6         | UART 5 RX | RX    | UART 5 RX  |
 
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
 
-![UART + I2C Connector Schematic](/img/connector_standard/uart_i2c_connector_schematic.png)
+![Схема разъёма цифрового VTX](/img/connector_standard/digital_vtx_connector_schematic.png)
 
-![UART + I2C Connector Board Render](/img/connector_standard/uart_i2c_connector_render.png)
+![Рендер платы с разъёмом цифрового VTX](/img/connector_standard/digital_vtx_connector_render.png)
 
 </div>
 
-### Motor 5 - 8
+### GPS {#gps}
 
-The current pin configuration for the JST SH connector is as follows:
+Распиновка 6-контактного разъёма JST SH следующая:
 
-| Pin # | Name     | Label | Notes   |
-| :---- | :------- | :---- | :------ |
-| 1     | GND      | G     | Ground  |
-| 2     | Signal 5 | 5     | Motor 5 |
-| 3     | Signal 6 | 6     | Motor 6 |
-| 4     | Signal 7 | 7     | Motor 7 |
-| 5     | Signal 8 | 8     | Motor 8 |
+| Контакт № | Название  | Метка | Примечания |
+| :-------- | :-------- | :---- | :--------- |
+| 1         | V+ (5V)   | 5V    | Питание    |
+| 2         | GND       | G     | Земля      |
+| 3         | UART 8 RX | RX    | UART 8 RX  |
+| 4         | UART 8 TX | TX    | UART 8 TX  |
+| 5         | I2C SDA   | SDA   | I2C SDA    |
+| 6         | I2C SCL   | SCL   | I2C SCL    |
 
-### Auxiliary
+<div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
 
-The current pin configuration for the JST SH connector is as follows:
+![Схема разъёма UART + I2C](/img/connector_standard/uart_i2c_connector_schematic.png)
 
-| Pin # | Name      | Label | Notes                   |
-| :---- | :-------- | :---- | :---------------------- |
-| 1     | V+ (5V)   | 5V    | Power output            |
-| 2     | GND       | G     | Ground                  |
-| 3     | LED STRIP |       | LED STRIP               |
-| 4     | BUZZER -  |       | BUZZER - (Buzzer minus) |
-| 5     | USER1     |       | USER1 (PB3)             |
-| 6     | SPI MOSI  |       | SPI MOSI (PE6)          |
-| 7     | SPI MISO  |       | SPI MISO (PE5)          |
-| 8     | SPI SCK   |       | SPI SCK (PE12)          |
+![Рендер платы с разъёмом UART + I2C](/img/connector_standard/uart_i2c_connector_render.png)
 
-### Debug
+</div>
 
-The current pin configuration for the JST SH connector is as follows:
+### Моторы 5 - 8 {#motor-5---8}
 
-| Pin # | Name      | Label | Notes                                       |
-| :---- | :-------- | :---- | :------------------------------------------ |
-| 1     | V+ (3.3V) | 3.3   | Power output                                |
-| 2     | GND       | G     | Ground                                      |
-| 3     | SWDIO     | DIO   | SWDIO                                       |
-| 4     | SWCLK     | CLK   | SWCLK                                       |
-| 5     | UART 1 RX | RX    | UART 1 RX (do not use for other than debug) |
-| 6     | UART 1 TX | TX    | UART 1 TX (do not use for other then debug) |
+Текущая распиновка разъёма JST SH следующая:
 
-### PX 4
+| Контакт № | Название | Метка | Примечания |
+| :-------- | :------- | :---- | :--------- |
+| 1         | GND      | G     | Земля      |
+| 2         | Сигнал 5 | 5     | Мотор 5    |
+| 3         | Сигнал 6 | 6     | Мотор 6    |
+| 4         | Сигнал 7 | 7     | Мотор 7    |
+| 5         | Сигнал 8 | 8     | Мотор 8    |
 
-The current pin configuration for the JST SH connector is as follows:
+### Вспомогательный разъём {#auxiliary}
 
-| Pin # | Name        | Label | Notes        |
-| :---- | :---------- | :---- | :----------- |
-| 1     | V+ (5V)     | 5V    | Power output |
-| 2     | GND         | G     | Ground       |
-| 3     | Non connect | NC    | Non connect  |
-| 4     | UART 5 TX   | TX    | UART 5 TX    |
+Текущая распиновка разъёма JST SH следующая:
 
-## Pads
+| Контакт № | Название  | Метка | Примечания             |
+| :-------- | :-------- | :---- | :--------------------- |
+| 1         | V+ (5V)   | 5V    | Питание                |
+| 2         | GND       | G     | Земля                  |
+| 3         | LED-лента |       | LED-лента              |
+| 4         | БИПЕР -   |       | БИПЕР - (минус бипера) |
+| 5         | USER1     |       | USER1 (PB3)            |
+| 6         | SPI MOSI  |       | SPI MOSI (PE6)         |
+| 7         | SPI MISO  |       | SPI MISO (PE5)         |
+| 8         | SPI SCK   |       | SPI SCK (PE12)         |
 
-### ESC
+### Отладка {#debug}
 
-There are pads in parallel with the ESC JST SH connector
+Текущая распиновка разъёма JST SH следующая:
 
-| Pin # | Name               | Label | Notes                |
-| :---- | :----------------- | :---- | :------------------- |
-| 1     | V+ (VBAT)          | +BAT  | Power input (10-42V) |
-| 2     | GND                | G     | Ground               |
-| 3     | Current            | CU    | Current (PC5)        |
-| 4     | UART 7 (Telemetry) | RX    | UART 7 RX            |
-| 5     | Signal 1           | 1     | Motor 1              |
-| 6     | Signal 2           | 2     | Motor 2              |
-| 7     | Signal 3           | 3     | Motor 3              |
-| 8     | Signal 4           | 4     | Motor 4              |
+| Контакт № | Название  | Метка | Примечания                                 |
+| :-------- | :-------- | :---- | :----------------------------------------- |
+| 1         | V+ (3.3V) | 3.3   | Питание                                    |
+| 2         | GND       | G     | Земля                                      |
+| 3         | SWDIO     | DIO   | SWDIO                                      |
+| 4         | SWCLK     | CLK   | SWCLK                                      |
+| 5         | UART 1 RX | RX    | UART 1 RX (не использовать, кроме отладки) |
+| 6         | UART 1 TX | TX    | UART 1 TX (не использовать, кроме отладки) |
 
-### UART 2
+### PX 4 {#px-4}
 
-There are pads in parallel with the JST SH connector for UART2
+Текущая распиновка разъёма JST SH следующая:
 
-| Pin # | Name      | Label | Notes        |
-| :---- | :-------- | :---- | :----------- |
-| 1     | V+ (5V)   | 5V    | Power output |
-| 2     | GND       | G     | Ground       |
-| 3     | UART 2 RX | RX    | UART 2 RX    |
-| 4     | UART 2 TX | TX    | UART 2 TX    |
+| Контакт № | Название      | Метка | Примечания    |
+| :-------- | :------------ | :---- | :------------ |
+| 1         | V+ (5V)       | 5V    | Питание       |
+| 2         | GND           | G     | Земля         |
+| 3         | Не подключено | NC    | Не подключено |
+| 4         | UART 5 TX     | TX    | UART 5 TX     |
+
+## Контактные площадки {#pads}
+
+### ESC {#esc}
+
+Есть площадки, подключённые параллельно разъёму ESC JST SH
+
+| Контакт № | Название            | Метка | Примечания            |
+| :-------- | :------------------ | :---- | :-------------------- |
+| 1         | V+ (VBAT)           | +BAT  | Вход питания (10-42V) |
+| 2         | GND                 | G     | Земля                 |
+| 3         | Ток                 | CU    | Ток (PC5)             |
+| 4         | UART 7 (телеметрия) | RX    | UART 7 RX             |
+| 5         | Сигнал 1            | 1     | Мотор 1               |
+| 6         | Сигнал 2            | 2     | Мотор 2               |
+| 7         | Сигнал 3            | 3     | Мотор 3               |
+| 8         | Сигнал 4            | 4     | Мотор 4               |
+
+### UART 2 {#uart-2-1}
+
+Есть площадки, подключённые параллельно разъёму JST SH для UART2
+
+| Контакт № | Название  | Метка | Примечания |
+| :-------- | :-------- | :---- | :--------- |
+| 1         | V+ (5V)   | 5V    | Питание    |
+| 2         | GND       | G     | Земля      |
+| 3         | UART 2 RX | RX    | UART 2 RX  |
+| 4         | UART 2 TX | TX    | UART 2 TX  |
 
 </TabItem>
 
-<TabItem value="wiring" label="Wiring Diagrams">
+<TabItem value="wiring" label="Схемы подключения">
 
-![AIRBRAINH743 Top Pinout](./AIRBRAINH743-images/AIRBRAINH743-pinout.png)
+![Распиновка AIRBRAINH743 сверху](./AIRBRAINH743-images/AIRBRAINH743-pinout.png)
 
-![AIRBRAINH743 Bottom Pinout](./AIRBRAINH743-images/AIRBRAINH743-pinout-bottom.png)
-
-</TabItem>
-
-<TabItem value="photos" label="Photos">
-
-![AIRBRAINH743 Top Angle Photo](./AIRBRAINH743-images/AIRBRAINH743-top-angle.png)
-
-![AIRBRAINH743 Diagram](./AIRBRAINH743-images/AIRBRAINH743-diagram.png)
-
-![AIRBRAINH743 Top Photo](./AIRBRAINH743-images/AIRBRAINH743-top.png)
-
-![AIRBRAINH743 Bottom Photo](./AIRBRAINH743-images/AIRBRAINH743-bottom.png)
+![Распиновка AIRBRAINH743 снизу](./AIRBRAINH743-images/AIRBRAINH743-pinout-bottom.png)
 
 </TabItem>
 
-<TabItem value="datasheet" label="Datasheet">
+<TabItem value="photos" label="Фотографии">
+
+![Фото AIRBRAINH743 сверху под углом](./AIRBRAINH743-images/AIRBRAINH743-top-angle.png)
+
+![Схема AIRBRAINH743](./AIRBRAINH743-images/AIRBRAINH743-diagram.png)
+
+![Фото AIRBRAINH743 сверху](./AIRBRAINH743-images/AIRBRAINH743-top.png)
+
+![Фото AIRBRAINH743 снизу](./AIRBRAINH743-images/AIRBRAINH743-bottom.png)
+
+</TabItem>
+
+<TabItem value="datasheet" label="Даташит">
 
 :::info
 
-[Gear Up AirBrain H743 Datasheet](https://raw.githubusercontent.com/GearUp-Company/AirBrainH743/main/datasheet/Datasheet_AirBrain.pdf)
+[Даташит Gear Up AirBrain H743](https://raw.githubusercontent.com/GearUp-Company/AirBrainH743/main/datasheet/Datasheet_AirBrain.pdf)
 
 :::
 
 </TabItem>
 
-<TabItem value="buy" label="Buy">
+<TabItem value="buy" label="Купить">
 :::info
 
-[Buy in Europe](https://droneshop.nl/gearup-airbrain-h743-fc)
+[Купить в Европе](https://droneshop.nl/gearup-airbrain-h743-fc)
 :::
 
 :::info
 
-[Buy International](https://www.rotorama.de/product/AirBrain-H743)
+[Купить на международном рынке](https://www.rotorama.de/product/AirBrain-H743)
 
 :::
 

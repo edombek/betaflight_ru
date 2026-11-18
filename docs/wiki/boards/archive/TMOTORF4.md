@@ -1,11 +1,11 @@
 # TMOTOR F4
 
-## Description
+## Описание
 
 One of the main considerations while designing the TMOTOR F4 was to provide users the maximum amount of UARTs, as well as motor outputs, while retaining maximum efficiency, a careful choice of pinmap allowed to run 6-8 DSHOT motors off just 2 timers, while breaking out all the 6 UARTs that the STM32F405 provides.
 Plug & play connectivity with most popular 4in1 ESCs.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -19,7 +19,7 @@ Plug & play connectivity with most popular 4in1 ESCs.
 - External I2C port
 - JST-SH 10 pin 4in1 ESC plug
 
-## Designers & Maintainers
+## Разработчики и сопровождающие
 
 T-Motor FPV (https://www.facebook.com/rctigermotor/)
 

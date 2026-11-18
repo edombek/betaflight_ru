@@ -7,18 +7,18 @@
 - Barometer: BMP280 (SPI3)
 - Blackbox: Micron M25P16VP (SPI3)
 
-### Feature
+### Особенности
 
 - High-performance and DSP with FPU, ARM Cortex-M7 MCU with 512 Kbytes Flash.
 - DUAL gyro ICM20689_A and ICM20689_B, they can work together to show you better performance.
 - The 16M byte SPI flash for data logging
-- USB VCP and boot select button on board(for DFU)
-- Serial LED interface(LED_STRIP)
+- USB VCP и кнопка выбора загрузчика на плате (для DFU)
+- Последовательный интерфейс LED (LED_STRIP)
 - VBAT/CURR/RSSI sensors input
 - Suppose IRC Tramp/SmartAudio/FPV Camera Control/FPORT/telemetry
 - Supports SBus, Spektrum1024/2048, PPM. No external inverters required (built-in).
-- Supports I2C device extend(baro/compass/OLED etc)(socket)
-- Supports GPS (socket)
+- Поддержка подключения устройств I2C (баро/компас/OLED и т. п.) (разъём)
+- Поддержка GPS (разъём)
 
 ### Photos
 

@@ -7,7 +7,7 @@ This board does not have an onboard USB-Serial converter, so an external adapter
 
 # Hardware Revisions
 
-| Revision | Notes                                                                                 |
+| Revision | Примечания                                                                            |
 | -------- | ------------------------------------------------------------------------------------- |
 | 1        | No boot jumper pads by LED1. Uses blue and red LEDs                                   |
 | 2        | Boot jumper pads presoldered with pins and a jumper by LED1. Uses green and red LEDs. |
@@ -18,14 +18,14 @@ Version 2 boards are supported from firmware v1.4.0 onwards, do NOT flash earlie
 
 ## RX Connections
 
-| Pin Label | Description              |
+| Pin Label | Описание                 |
 | --------- | ------------------------ |
 | PA0       | RC Channel 1             |
 | PA1       | RC Channel 2             |
 | PA2       | RC Channel 3 / USART2 TX |
 | PA3       | RC Channel 4 / USART2 RX |
 | VCC       | Power (See note)         |
-| GND       | Ground                   |
+| GND       | Земля                    |
 
 NOTE: The VCC RX Pin is not regulated and will supply what ever voltage is provided to the board, this will mean it'll provide 5v if a 5v serial connection is used. Be careful if you are using a voltage sensitive RX. A regulated 3.3v supply can be found on the top pin of column 1, just below the RX GND pin.
 
@@ -33,27 +33,27 @@ NOTE: The VCC RX Pin is not regulated and will supply what ever voltage is provi
 
 USART1 (along with power) is on the following pins.
 
-| Pin Label | Description |
+| Pin Label | Описание    |
 | --------- | ----------- |
 | TX1       | UART1 TX    |
 | RX1       | UART2 RX    |
-| GND       | Ground      |
+| GND       | Земля       |
 | 3V3       | Power +3.3v |
 | 5V        | Power +5v   |
 
 USART2 is the following pins.
 
-| Pin Label | Description |
-| --------- | ----------- |
-| PA2       | USART2 TX   |
-| PA3       | USART2 RX   |
+| Pin Label | Описание  |
+| --------- | --------- |
+| PA2       | USART2 TX |
+| PA3       | USART2 RX |
 
 ## Power Connections
 
-| Pin Label | Description             |
+| Pin Label | Описание                |
 | --------- | ----------------------- |
 | Power +   | Power - 1 Cell 3.7v Max |
-| Power -   | Ground                  |
+| Power -   | Земля                   |
 
 ## Motor Connections
 

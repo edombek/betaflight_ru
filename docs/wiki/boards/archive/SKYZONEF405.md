@@ -1,6 +1,6 @@
 # SKYZONEF405
 
-## Description
+## Описание
 
 The SKYZONEF405 has been designed as a versatile flight controller, to allow efficient control of craft with 4, 6 or 8 motors.
 
@@ -20,9 +20,9 @@ Standard 30 \* 30 mm size
 ![SKYZONEF405_PDB top](images/skyzonef405_pdb_front.jpg)
 ![SKYZONEF405_PDB bottom](images/skyzonef405_pdb_back.jpg)
 
-## Hardware
+## Аппаратное обеспечение
 
-| Type                                | Description                         |
+| Тип                                 | Описание                            |
 | ----------------------------------- | ----------------------------------- |
 | MCU                                 | STM32F405                           |
 | IMU                                 | available with MPU6000 or ICM-20689 |
@@ -44,20 +44,20 @@ Standard 30 \* 30 mm size
 | Buttons                             | boot                                |
 | LEDs                                | power, activity                     |
 
-## Features
+## Возможности
 
 Plenty of connectivity options, including 5 UARTs, most of them with through-hole solder points, minimising the risk of ripped off solder pads.
 
 ESC signal / telemetry solder points next to the corners for motors 1 - 4 (SKYZONEF405_PDB only).
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 skyzone Hobbies
 
-## Designers
+## Разработчики
 
 skyzone Hobbies
 
-## Maintainers
+## Сопровождающие
 
 [Daniel Zhou](mailto:daniel@skyzonehobbies.com)

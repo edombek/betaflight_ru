@@ -37,8 +37,8 @@ The FishDroneTeam F4 Tower Flight Controller is an integrated flight controller 
 - Current Sensor : Not implemented
 - BlHeli passthrough : Yes
 - WS2811 Led Strip : Yes
-- Beeper : Yes
-- Transponder: No
+- Бипер: Да
+- Транспондер: Нет
 
 ---
 

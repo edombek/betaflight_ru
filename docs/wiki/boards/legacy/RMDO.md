@@ -4,7 +4,7 @@ The RMRC Dodo board is made and sold by Ready Made RC. In terms of CPU pin mappi
 
 The revision 3 board changed the CPU from one with 128KB to one with 256KB however, for compatibility reasons, Cleanflight only supports and uses 128KB of it. The same binary can be used on all DODO boards.
 
-## Hardware Features
+## Аппаратные возможности
 
 - STM32 F3 ARM Cortex-M processor with 128KB or 256KB flash program memory (Rev. 1 and 2: 128KB flash, Rev 3 256K).
 - 2MB external flash memory for storage.
@@ -18,19 +18,19 @@ The revision 3 board changed the CPU from one with 128KB to one with 256KB howev
 
 Note: Earlier revisions had issues with the buzzer circuit.
 
-## Serial Ports
+## Последовательные порты
 
-| Name  | RX (Board) | TX (Board) | RX (MCU) | TX (MCU) | Notes                                        |
-| :---: | :--------: | :--------: | :------: | :------: | -------------------------------------------- |
-| UART1 |    U1RX    |    U1TX    |   PA10   |   PA9    | Shared with USB connection                   |
-| UART2 |    U2RX    | U2TX/SWCLK |   PA15   |   PA14   | Shared with SWD                              |
-| UART3 |   U3RX/3   |   U3TX/4   |   PB11   |   PB10   | RX also connected to Spektrum satellite port |
+| Название | RX (Board) | TX (Board) | RX (MCU) | TX (MCU) | Примечания                                   |
+| :------: | :--------: | :--------: | :------: | :------: | -------------------------------------------- |
+|  UART1   |    U1RX    |    U1TX    |   PA10   |   PA9    | Shared with USB connection                   |
+|  UART2   |    U2RX    | U2TX/SWCLK |   PA15   |   PA14   | Shared with SWD                              |
+|  UART3   |   U3RX/3   |   U3TX/4   |   PB11   |   PB10   | RX also connected to Spektrum satellite port |
 
-## Pinouts
+## Распиновка
 
 ### Starboard (Front to back)
 
-|         Label          |                  Notes                  |
+|         Метка          |               Примечания                |
 | :--------------------: | :-------------------------------------: |
 | RC_IN_8/SOFTSERIAL2_TX | RC8 ppm input or soft-serial 2 transmit |
 | RC_IN_7/SOFTSERIAL2_RX | RC7 ppm input or soft-serial 2 receive  |
@@ -41,14 +41,14 @@ Note: Earlier revisions had issues with the buzzer circuit.
 |        RC_IN_2         |              RC2 ppm input              |
 |     RC_IN_1/PPM IN     |        RC1 ppm input or SUM/CPPM        |
 |           5V           |                 5V bus                  |
-|          GND           |                 Ground                  |
+|          GND           |                  Земля                  |
 
 ### Back (Left to right)
 
-|       Label        |                Notes                 |
+|       Метка        |              Примечания              |
 | :----------------: | :----------------------------------: |
 |  SPEKTRUM_VCC/3V3  |             3.3V output              |
-|  SPEKTRUM_GND/GND  |                Ground                |
+|  SPEKTRUM_GND/GND  |                Земля                 |
 | SPEKTRUM_DATA/U3RX |            UART3 receive             |
 |        USB         |           Micro USB socket           |
 |        BAT+        | Main battery (2S - 6S) positive lead |
@@ -56,7 +56,7 @@ Note: Earlier revisions had issues with the buzzer circuit.
 
 ### Front (Left to right)
 
-|    Label    |                               Notes                               |
+|    Метка    |                            Примечания                             |
 | :---------: | :---------------------------------------------------------------: |
 |  BZ_5V/BZ+  |          5V, connect to positive (+) terminal of buzzer           |
 |  BZ_OC/BZ-  | Open-collector output, connect to negative (-) terminal of buzzer |
@@ -69,18 +69,18 @@ Note: Earlier revisions had issues with the buzzer circuit.
 |  RC_OUT_7   |                           PPM output 7                            |
 |  RC_OUT_8   |                           PPM output 8                            |
 |   LED_OUT   |                         WS2811 led output                         |
-| LED_GND/GND |                              Ground                               |
+| LED_GND/GND |                               Земля                               |
 
 ### Starboard (Front to back)
 
-|   Label    | Column  |                          Notes                          |
+|   Метка    | Column  |                       Примечания                        |
 | :--------: | :-----: | :-----------------------------------------------------: |
-|    GND     | Outside |                         Ground                          |
+|    GND     | Outside |                          Земля                          |
 |    U1TX    | Outside |                   UART1 transmit (1)                    |
 |    U1RX    | Outside |                    UART1 receive (1)                    |
 |     5V     | Outside |                         5V bus                          |
 |    3V3     | Outside |                     3.3V output (2)                     |
-|    GND     | Inside  |                         Ground                          |
+|    GND     | Inside  |                          Земля                          |
 |    SDA     | Inside  |                        I2C data                         |
 |    SCL     | Inside  |                        I2C clock                        |
 |    3V3     | Inside  |                       3.3V output                       |
@@ -88,14 +88,14 @@ Note: Earlier revisions had issues with the buzzer circuit.
 |    U2RX    | Outside |                      UART2 receive                      |
 | U2TX/SWCLK | Outside |               UART2 transmit or SWD clock               |
 |   SWDIO    | Outside |                    SWD input/output                     |
-|    GND     | Outside |                         Ground                          |
+|    GND     | Outside |                          Земля                          |
 
 1. Shared with USB.
 2. Can be used to power external low-power devices like Spektrum satellite receiver.
 
 ### Top pads
 
-| Label |                            Notes                             |
+| Метка |                          Примечания                          |
 | :---: | :----------------------------------------------------------: |
 | CURR  |             Current sensor ADC input, unbuffered             |
 | RSSI  | RSSI ADC input, unbuffered. Use PPM_RSSI for filtered input. |
@@ -103,7 +103,7 @@ Note: Earlier revisions had issues with the buzzer circuit.
 
 ### Bottom pads
 
-| Label | Notes                                                                   |
+| Метка | Примечания                                                              |
 | :---: | :---------------------------------------------------------------------- |
 | TRIG  | Trigger for sonar (on-board 1kOhm series resistor for 5V compatibility) |
 | ECHO  | Echo for sonar (on-board 1kOhm series resistor for 5V compatibility)    |

@@ -4,24 +4,24 @@
 
 ![BeeRotor F4 back](/img/boards/beerotorf4/beerotorf4_back.jpg)
 
-## Description
+## Описание
 
 F4 board with integrated Betaflight OSD.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405
 - IMU: MPU6050A (SPI)
-- IMU Interrupt: yes
+- Прерывание IMU: Да
 - BARO: BMP280 (I2C)
-- VCP: yes
+- VCP: Да
 - Hardware UARTS: 1, 2, 3
 - OSD: Betaflight OSD
 - Blackbox: serial / SD Card
-- PPM/UART Shared: UART2
-- Battery Voltage Sensor: yes
+- PPM/UART общий: UART2
+- Датчик напряжения батареи: да
 - Integrated Voltage Regulator: no
 - Brushed Motor Mosfets: no
 - Buttons: BOOT
@@ -37,20 +37,20 @@ F4 board with integrated Betaflight OSD.
 - integrated Betaflight OSD
 - blackbox logging to SD Card
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 RCTimer: http://rctimer.com/product-1730.html
 
-## Designers
+## Разработчики
 
 RCTimer: http://rctimer.com/
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Eric Liang
 - Software: Michael Keller
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 - Enabling DShot for motor 6: [Instructions](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)
 - The _SI_ pin on the _PDB_ connector does not have a voltage divider. **If the _PDB_ connector is used as input for the battery voltag measurement, the PDB has to have a voltage divider, or the MCU on the board will be immediately and permanently destroyed by the battery voltage!**

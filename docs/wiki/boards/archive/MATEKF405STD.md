@@ -4,11 +4,11 @@ id: MATEKF405STD
 
 # MATEKSYS F405-STD
 
-## Description
+## Описание
 
 F405+ICM20602, w/ Betaflight OSD & SD Card Slot
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -19,7 +19,7 @@ F405+ICM20602, w/ Betaflight OSD & SD Card Slot
 - Blackbox: MicroSD card slot (SD/SDHC)
 - VCP, UART1, UART2, UART3, UART4, UART5
 - Built in inverter for SBUS input (UART2-RX)
-- PPM/UART Shared: UART2-RX
+- PPM/UART общий: UART2-RX
 - SoftSerial on TX2, S5 or S6 optional
 - Camera control on S6 or DAC optional
 - SmartAudio & Tramp VTX protocol supported
@@ -28,8 +28,8 @@ F405+ICM20602, w/ Betaflight OSD & SD Card Slot
 - BEC 5V: No (FCHUB-6S, FCHUB-VTX, FCHUB-W option)
 - LDO 3.3V: Max.300mA
 - I2C1 SDA & SCL: Yes
-- WS2812 Led Strip : Yes
-- Beeper : Yes
+- LED-лента WS2812: Да
+- Бипер: Да
 - RSSI: Yes
 
 ### Features
@@ -47,7 +47,7 @@ F405+ICM20602, w/ Betaflight OSD & SD Card Slot
 
 w/ 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 - Matek Systems
   - [F405-STD (NEW)](http://www.mateksys.com/?portfolio=f405-std)
@@ -59,22 +59,22 @@ w/ 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
   - [F405-STD (NEW)](https://www.banggood.com/Matek-F405-OSD-BetaFlight-STM32F405-Flight-Controller-Built-in-OSD-Inverter-for-RC-Multirotor-FPV-Racing-Drone-p-1141282.html)
   - [F405-CTR](http://www.banggood.com/Matek-Systems-BetaFlight-F405-AIO-STM32F405-Flight-Controller-Built-in-PDB-5V2A-9V2A-Dual-BEC-p-1165338.html)
 
-## Designers
+## Разработчики
 
 Matek Systems www.mateksys.com
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Matek Systems
 
-## Tips
+## Советы
 
 - Included rubber anti-vibration standoffs are necessary to avoid vibration issues.
 - 2812LED_Strip share I2C1_SCL pad as default. Either enable LED_Strip, or enable Baro.
 - 2812LED can be resourced to S7 (PB8) if using Baro the same time.
 - Put a piece of sponge on the barometer to reduce the impact of airflow.
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 Setup Guide Matek F405-STD: http://www.mateksys.com/?portfolio=f405-std
 

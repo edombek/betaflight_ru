@@ -1,20 +1,20 @@
 # VGOODDHF4
 
-## Description
+## Описание
 
 - F4chip+ OSD + 16MB Flash
 - Beautifully simple STM32F4 based flightcontroller.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F4
 - IMU: MPU6000 (SPI)
-- IMU Interrupt: Yes
+- Прерывание IMU: Да
 - BARO: NO BARO
-- VCP: Yes
-- Hardware UARTS: 3
+- VCP: Да
+- Аппаратные UART: 3
 - OSD: Yes
 - Blackbox: Yes(128Mbit on board flash)
 - PPM/UART Shared: UART1
@@ -32,28 +32,28 @@
 - Current Sensor Interface
 - Button for putting board into DFU mode
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Designers
+## Разработчики
 
-## Maintainers
+## Сопровождающие
 
 VGOODDHF4
 
-## Similar Targets
+## Похожие таргеты
 
-## Variants
+## Варианты
 
 - 99% identical to OmnibusF4
 - Differences:
   with a 16MB flash on board for blackbox
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guide:
+Руководство по настройке:
 
 Rcgroups Thread:
 
-## Image
+## Изображение

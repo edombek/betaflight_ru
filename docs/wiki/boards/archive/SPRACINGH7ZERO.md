@@ -15,14 +15,14 @@ Purchasing boards directly from SeriouslyPro / SP Racing and official retailers 
 
 Shop here: https://shop.seriouslypro.com/sp-racing-h7-zero
 
-## Background
+## Предыстория
 
 The SPRacingH7ZERO FC is the third STM32H750 based FC to ship with Betaflight. Like the SPRacingH7NANO and SPRacingH7EXTREME before it, it too uses
 the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from external flash.
 
 See the EXST documentation for more details on the EXST system.
 
-## Design Goals
+## Цели дизайна
 
 - Easy connection for 2 \* 4in1 ESCs for 8 motor outputs.
 - No premium hardware features like Microphone, Audio Mixer, Transponder Circuit, Current Sensor or Dual Gyro - See SPRacingH7EXTREME
@@ -30,7 +30,7 @@ See the EXST documentation for more details on the EXST system.
 - No integrated PDB.
 - Single sided PCB.
 
-## Hardware Features
+## Аппаратные возможности
 
 ![SPRacingH7ZERO top](images/spracingh7zero-pcb-top.jpg)
 ![SPRacingH7ZERO bottom](images/spracingh7zero-pcb-bottom.jpg)
@@ -63,13 +63,13 @@ See the EXST documentation for more details on the EXST system.
 - SP Racing logo
 - Additional easter-eggs!
 
-## Connection Diagrams
+## Схемы подключения
 
 Connection diagrams can be found on the website, here:
 
 http://seriouslypro.com/spracingh7zero#diagrams
 
-## Manual
+## Руководство
 
 The manual can be downloaded from the website, here:
 

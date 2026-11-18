@@ -13,155 +13,155 @@ sidebar_custom_props:
     weight: 9g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# Darkmatter Brahma F4 MK II
+# Darkmatter Brahma F4 MK II {#darkmatter-brahma-f4-mk-ii}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![BRAHMA_F405 Top Photo](./BRAHMA_F405-images/BRAHMA_F405-top.jpg)
+![Фото BRAHMA_F405 сверху](./BRAHMA_F405-images/BRAHMA_F405-top.jpg)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: No
-- Onboard Receiver: No
-- Hardware Inverter: Yes
-- Bluetooth: No
-- WiFi: No
-- Onboard RGB LED: No
+- Слот SD-карты: Нет
+- Встроенный приёмник: Нет
+- Аппаратный инвертор: Да
+- Bluetooth: Нет
+- WiFi: Нет
+- Встроенный RGB LED: Нет
 
-## Information
+## Информация {#information}
 
 :::info
 
-[Darkmatter Website](https://thedarkmatter.in/)
+[Сайт Darkmatter](https://thedarkmatter.in/)
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
   4x
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes
+  Да
 - SPI:
-  Yes
-- 3.3V Output:
-  Yes
-- 4.5V (VBUS) Output:
-  No
-- 5V Output:
+  Да
+- Выход 3.3V:
+  Да
+- Выход 4.5V (VBUS):
+  Нет
+- Выход 5V:
   2A
-- 9V Output:
+- Выход 9V:
   2A
-- Current Sensor:
-  No
-- Analog RSSI Input:
-  Yes
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Датчик тока:
+  Нет
+- Аналоговый вход RSSI:
+  Да
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name   | Label   | Notes         |
-| ------ | ------- | ------------- |
-| UART 1 | TX1/RX1 | SBUS          |
-| UART 2 | RX2     |               |
-| UART 3 | RX3     | ESC Telemetry |
-| UART 4 | TX4/RX4 |               |
+| Название | Метка   | Примечания     |
+| -------- | ------- | -------------- |
+| UART 1   | TX1/RX1 | SBUS           |
+| UART 2   | RX2     |                |
+| UART 3   | RX3     | Телеметрия ESC |
+| UART 4   | TX4/RX4 |                |
 
-### Power
+### Питание {#power}
 
-| Name            | Label | Count | Notes         |
-| --------------- | ----- | ----- | ------------- |
-| 3.3V            |       | 1x    | In SWD pinout |
-| 5V              | 5V    | 5x    |               |
-| 9V              | 9V    | 1x    |               |
-| Battery Voltage | VBAT  | 1x    |               |
+| Название           | Метка | Кол-во | Примечания       |
+| ------------------ | ----- | ------ | ---------------- |
+| 3.3V               |       | 1x     | В распиновке SWD |
+| 5V                 | 5V    | 5x     |                  |
+| 9V                 | 9V    | 1x     |                  |
+| Напряжение батареи | VBAT  | 1x     |                  |
 
-### ESC Signal
+### Сигнал ESC {#esc-signal}
 
-| Name      | Label | Notes |
-| --------- | ----- | ----- |
-| VBAT+     | V     |       |
-| Ground    | G     |       |
-| Current   | C     |       |
-| Telemetry | T     |       |
-| Signal 1  | 1     |       |
-| Signal 2  | 2     |       |
-| Signal 3  | 3     |       |
-| Signal 4  | 4     |       |
-| Signal 5  | M5    |       |
-| Signal 6  | M6    |       |
-| Signal 7  | M7    |       |
-| Signal 8  | M8    |       |
+| Название   | Метка | Примечания |
+| ---------- | ----- | ---------- |
+| VBAT+      | V     |            |
+| Земля      | G     |            |
+| Ток        | C     |            |
+| Телеметрия | T     |            |
+| Сигнал 1   | 1     |            |
+| Сигнал 2   | 2     |            |
+| Сигнал 3   | 3     |            |
+| Сигнал 4   | 4     |            |
+| Сигнал 5   | M5    |            |
+| Сигнал 6   | M6    |            |
+| Сигнал 7   | M7    |            |
+| Сигнал 8   | M8    |            |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC 1-4
+### ESC 1-4 {#esc-1-4}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Battery Voltage | V     |       |
-| 2     | Ground          | G     |       |
-| 3     | Current         | C     |       |
-| 4     | Telemetry       | T     |       |
-| 5     | Signal 1        | M1    |       |
-| 6     | Signal 2        | M2    |       |
-| 7     | Signal 3        | M3    |       |
-| 8     | Signal 4        | M4    |       |
-
-</TabItem>
-
-<TabItem value="wiring" label="Wiring Diagrams">
-
-![BRAHMA_F405 Layout](./BRAHMA_F405-images/BRAHMA_F405-layout.jpg)
-
-![BRAHMA_F405 Connection Diagram](./BRAHMA_F405-images/BRAHMA_F405-diagram.jpg)
-
-![BRAHMA_F405 4in1 ESC Connection - Connector](./BRAHMA_F405-images/BRAHMA_F405-4in1-ESC-connector-diagram.jpg)
-
-![BRAHMA_F405 4in1 ESC Connection - Pads](./BRAHMA_F405-images/BRAHMA_F405-4in1-ESC-soldering-diagram.jpg)
-
-![BRAHMA_F405 2x 4in1 ESC Connection](./BRAHMA_F405-images/BRAHMA_F405-2x-4in1-ESC-diagram.jpg)
-
-![BRAHMA_F405 8x ESC Connection](./BRAHMA_F405-images/BRAHMA_F405-8x-ESC-diagram.jpg)
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Напряжение батареи | V     |            |
+| 2         | Земля              | G     |            |
+| 3         | Ток                | C     |            |
+| 4         | Телеметрия         | T     |            |
+| 5         | Сигнал 1           | M1    |            |
+| 6         | Сигнал 2           | M2    |            |
+| 7         | Сигнал 3           | M3    |            |
+| 8         | Сигнал 4           | M4    |            |
 
 </TabItem>
 
-<TabItem value="photos" label="Photos">
+<TabItem value="wiring" label="Схемы подключения">
 
-![BRAHMA_F405 Poster](./BRAHMA_F405-images/BRAHMA_F405-poster.jpg)
+![Компоновка BRAHMA_F405](./BRAHMA_F405-images/BRAHMA_F405-layout.jpg)
 
-![BRAHMA_F405 Top Photo](./BRAHMA_F405-images/BRAHMA_F405-top.jpg)
+![Схема подключения BRAHMA_F405](./BRAHMA_F405-images/BRAHMA_F405-diagram.jpg)
 
-![BRAHMA_F405 Bottom Photo](./BRAHMA_F405-images/BRAHMA_F405-bottom.jpg)
+![Подключение 4in1 ESC к BRAHMA_F405 — разъём](./BRAHMA_F405-images/BRAHMA_F405-4in1-ESC-connector-diagram.jpg)
+
+![Подключение 4in1 ESC к BRAHMA_F405 — пайка](./BRAHMA_F405-images/BRAHMA_F405-4in1-ESC-soldering-diagram.jpg)
+
+![Подключение 2x 4in1 ESC к BRAHMA_F405](./BRAHMA_F405-images/BRAHMA_F405-2x-4in1-ESC-diagram.jpg)
+
+![Подключение 8x ESC к BRAHMA_F405](./BRAHMA_F405-images/BRAHMA_F405-8x-ESC-diagram.jpg)
 
 </TabItem>
 
-<TabItem value="notes" label="Notes">
+<TabItem value="photos" label="Фотографии">
+
+![Постер BRAHMA_F405](./BRAHMA_F405-images/BRAHMA_F405-poster.jpg)
+
+![Фото BRAHMA_F405 сверху](./BRAHMA_F405-images/BRAHMA_F405-top.jpg)
+
+![Фото BRAHMA_F405 снизу](./BRAHMA_F405-images/BRAHMA_F405-bottom.jpg)
+
+</TabItem>
+
+<TabItem value="notes" label="Примечания">
 
 :::danger
 
-When using individual ESCs with integrated BECs, please do not connect the 5V OUT of the ESC to the FC, it will cause the FC/ESC to burn.
+При использовании отдельных ESC со встроенными BEC не подключайте выход 5V от ESC к FC — это приведёт к сгоранию FC/ESC.
 
 :::
 

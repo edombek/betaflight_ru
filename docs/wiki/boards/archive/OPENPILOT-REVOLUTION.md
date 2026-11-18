@@ -1,4 +1,4 @@
-## Hardware overview
+## Обзор аппаратного обеспечения
 
 - STM32F405RGT6 ARM Cortex-M4 microcontroller.
 - Invensense MPU6000 digital MEMS Gyro/Accelerometer
@@ -10,11 +10,11 @@
 
 [See the OpenPilot Revolution wiki page.](https://librepilot.atlassian.net/wiki/display/LPDOC/OpenPilot+Revolution)
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 - No support for integrated HopeRF RFM22B 100mW 433MHz radio.
 
-## Configuration
+## Конфигурация
 
 In the **Hardware Configuration** tab you can enable the Accelerometer, Barometer and Magnetometer under System Configuration.
 
@@ -32,6 +32,6 @@ Assuming you have physically connected a voltage divider (Basic voltage sensor) 
 
 This configuration is suitable for 3/4S
 
-## Other Resources
+## Другие ресурсы
 
 Rcgroups Thread: _couldn't find a link! I'm sure there is one somewhere._

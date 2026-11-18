@@ -4,27 +4,27 @@ id: AIKONF4
 
 # Aikon F4
 
-## Description
+## Описание
 
 FC with no PDB aimed at multi-rotor and fixed wing use, Aikon F4 features a carefully-chosen timer design which allowed to run 4-6 motors with burst DSHOT with maximum efficiency. On board are dedicated pads for ESC telemetry, VTX and camera control. Board also features an 11-pin connector for plug-and-play connection with Aikon AK32 4in1 ESC, providing voltage, current and ESC telemetry reading with no additional wires.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405
 - IMU: ICM-20602
 - Motor outputs: 4-6
-- IMU Interrupt: Yes
+- Прерывание IMU: Да
 - BARO: Optionally
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: UART1 for SerialRX, UART3 for Inverted SmartPort, UART2 and UART4 available for general use
 - Software serial: SOFTSERIAL1 for VTX control (shared with UART1TX), SOFTSERIAL2 for ESC telemetry (shared with UART4RX)
 - OSD: Yes
 - Blackbox: SPI 16MB
 - PPM/LED_STRIP Shared: Yes
-- Battery Voltage Sensor: Yes
-- Integrated Voltage Regulator: Yes
+- Датчик напряжения батареи: да
+- Встроенный стабилизатор напряжения: Да
 - Buttons: Boot
 
 ### Features
@@ -33,18 +33,18 @@ UART3 inverter is controllable by software, you can use the SBUS pad for any uni
 
 Software serial is preconfigured by default, all you have to do is enable SOFTSERIAL1 for VTX control and SOFTSERIAL2 for ESC sensor on the Ports tab in Configurator.
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Designers
+## Разработчики
 
 AIKON Electronics
 Avi Jang
 
-## Maintainers
+## Сопровождающие
 
 Andrey Mironov (@DieHertz)
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 - First revision has no diode protecting the 5V input on the 11-pin ESC connector, make sure to pull the 5V wire coming from our ESC in order to avoid two regulators fighting against each other
 - First revision has RX4 (ESC Telemetry) and GND pad silkscreen swapped near motor outputs

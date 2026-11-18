@@ -1,51 +1,51 @@
 #Templet
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU:
 - IMU:
-- IMU Interrupt:
+- Прерывание IMU:
 - BARO:
 - VCP:
-- Hardware UARTS:
+- Аппаратные UART:
 - OSD:
 - Blackbox:
-- PPM/UART Shared:
-- Battery Voltage Sensor:
-- Integrated Voltage Regulator:
-- Brushed Motor Mosfets:
-- Buttons: None. Solder BOOT pads
+- PPM/UART общий:
+- Датчик напряжения батареи:
+- Встроенный стабилизатор напряжения:
+- Мосфеты коллекторных моторов:
+- Кнопки: нет. Замкните площадки BOOT
 
 ### Features
 
-_(add list of features)_
+_(добавьте список возможностей)_
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-_(add links to Manufacturers and Distributors)_
+_(добавьте ссылки на производителей и дистрибьюторов)_
 
-## Designers
+## Разработчики
 
-## Maintainers
+## Сопровождающие
 
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
 Differences:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guides:
+Руководства по настройке:
 
-## Image
+## Изображение

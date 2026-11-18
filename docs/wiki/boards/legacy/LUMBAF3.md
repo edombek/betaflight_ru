@@ -2,11 +2,11 @@
 
 Affordable basic Flight Controller based on F3 and MPU-6000.
 
-## Description
+## Описание
 
 LUMBAF3 is a Flight Controller designed with basic necessity of a good flight controller for pilots that wants to experience awesome flight performance.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -17,7 +17,7 @@ LUMBAF3 is a Flight Controller designed with basic necessity of a good flight co
 - Software UARTS: 1
 - Blackbox: On-board flash memory
 - PPM/UART Shared: No
-- Battery Voltage Sensor: Yes
+- Датчик напряжения батареи: да
 - Buttons: Yes for boot
 - Number of ESC/Motor outputs: 5 (1 shared with LED)
 - Unbuffered Bidirectional ESC out/in-puts: Yes
@@ -25,7 +25,7 @@ LUMBAF3 is a Flight Controller designed with basic necessity of a good flight co
 - LED-strip output: Yes
 - Sbus inverter: Configurable, UARTx
 
-### Software
+### Программное обеспечение
 
 - Firmware target: Betaflight
 
@@ -35,27 +35,27 @@ LUMBAF3 is a Flight Controller designed with basic necessity of a good flight co
 - Buzzer: Yes
 - Telemetry port: Yes
 - Spektrum Satellite Receivers: Yes
-- BlHeli passthrough: Yes
+- Passthrough BLHeli: Да
 - WS2811 Led Strip: Yes\*\*
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 [EMCEE TECHNOLOGIES](http://www.emceetech.com)
 
-## Designers
+## Разработчики
 
 Muzakkir aka miskol
 
-## Maintainers
+## Сопровождающие
 
 Muzakkir aka miskol
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guides:
+Руководства по настройке:
 
 ![LUMBAF3 Diagram](https://www.dropbox.com/s/u5hwf2yf6vngtek/LumbaF3%20DiagramV2.jpg)
 
-## Image
+## Изображение
 
 ![LUMBAF3](https://instagram.fkul8-1.fna.fbcdn.net/t51.2885-15/e35/18013960_2105744329565129_7425440925079306240_n.jpg)

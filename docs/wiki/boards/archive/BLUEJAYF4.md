@@ -1,6 +1,6 @@
 # BlueJay F4
 
-## Description
+## Описание
 
 Beautifully simple STM32F4 based flightcontroller. An F4 replacement for the Naze.
 
@@ -8,19 +8,19 @@ Beautifully simple STM32F4 based flightcontroller. An F4 replacement for the Naz
 
 Two variants (in multiple revisions). The full size, 36x36mm (30.5x30.5 mounting holes) and a 25x25mm (20x20 mounting holes) mini version.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405RTG6
 - IMU: ICM-20602 (SPI) rev4, ICM-20608-G (SPI) rev3 (and mini), and MPU9250 (SPI) rev1 and rev2
-- IMU Interrupt: Yes
+- Прерывание IMU: Да
 - BARO: Optional on full size, not available on mini.
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: 3 (4 on full size with Quad motor remapping)
 - OSD: Compatible pinouts for MinimOSD on UART3 (stackable) on full size board
 - Blackbox: Yes (16mb rev3, 2mb rev1), SD card for rev2 and rev3 full size (no SD card on mini)
-- PPM/UART Shared: UART6
+- PPM/UART общий: UART6
 - Battery Voltage Sensor: Yes, directly connected, no wiring necessary (if using pololu on full size), wiring required to vbat supply on PDB if using mini
 - Integrated Voltage Regulator: Pololu piggy back option on full size rev3 and rev4
 - Button for putting board into DFU mode
@@ -28,21 +28,21 @@ Two variants (in multiple revisions). The full size, 36x36mm (30.5x30.5 mounting
 ### Features
 
 - Current Sensor: available as ADC input, but requires shunt circuit on PDB or battery cable.
-- BlHeli passthrough: Yes
-- WS2811 Led Strip: Yes (on motor output Pin 5)
-- Transponder: No
+- Passthrough BLHeli: Да
+- LED-лента WS2811: Да (на выходе мотора 5)
+- Транспондер: Нет
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 These boards (full and mini) are available at some online RC stores, and directly from the manufacturer BlueJayRC.
 
 Available here: [BlueJayRC.com](https://bluejayrc.com)
 
-## Hardware Designs (if available)
+## Аппаратные проекты (если доступны)
 
 The hardware is currently closed source. It may be in the future that older revisions will be made publicly available.
 
-## Variants
+## Варианты
 
 BlueJayF4 rev1, 2 and 3 - including mini.
 
@@ -57,7 +57,7 @@ Rev3 (Full Size)
 Rev2 (Full Size)
 ![BlueJayF4 - rev2](https://cloud.githubusercontent.com/assets/6168871/21573437/6458d622-cf38-11e6-9195-baab4166d8d4.jpg)
 
-## Configuration Information
+## Информация о конфигурации
 
 ### Wiring Diagrams
 

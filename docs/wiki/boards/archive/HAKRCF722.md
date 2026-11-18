@@ -5,11 +5,11 @@
 - STM32CubeMX
 - MCU STM32F722RET6
 - IMU: MPU6000 (SPI)
-- VCP: yes
+- VCP: Да
 - OSD: Betaflight OSD
-- Battery Voltage Sensor: yes
+- Датчик напряжения батареи: да
 - Stable voltage regulation,9V/2A DCDC BEC for VTX/camera etc.And could select 5v/9v with pad
-- Serial LED interface(LED_STRIP)
+- Последовательный интерфейс LED (LED_STRIP)
 - 5 UART
 - BARO: QMP6988/BMP280(I2C_1)
 - GPS
@@ -105,10 +105,10 @@ Pin Nb PINs FUNCTIONs LABELs
 61 PB8 I2C1_SCL
 62 PB9 I2C1_SDA
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 HAKRC Loopur
 
-## Designers
+## Разработчики
 
 HAKRC Loopur

@@ -34,7 +34,7 @@ id: APEXF7
 
 ### Connections
 
-|   Function    | SolderPad/SilkScreen | Resource  |   MCU Pin    |                 Notes                  |
+|    Функция    | SolderPad/SilkScreen | Resource  |   MCU Pin    |               Примечания               |
 | :-----------: | :------------------: | :-------: | :----------: | :------------------------------------: |
 |     SBUS      |         SBUS         |    RX1    |     PA10     |              No Inverter               |
 |     DSM2      |         TX1          |    TX1    |     PA9      |       CLI serial_halfduplex = ON       |
@@ -50,7 +50,7 @@ id: APEXF7
 |     UART4     |       TX4/RX4        |  TX4/RX4  |   PA0/PA1    |                                        |
 |     UART6     |       TX6/RX6        |  TX6/RX6  |   PC6/PC7    |                                        |
 |    VBAT in    |         BAT          |     -     |      -       |              3S-6S input               |
-|    Current    |         CURR         |     -     |     PC1      |               on bottom                |
+|      Ток      |         CURR         |     -     |     PC1      |               on bottom                |
 |      SDA      |         SDA          | I2C1_SDA  |     PB9      |                                        |
 |      SCL      |         SCL          | I2C1_SCL  |     PB8      |                                        |
 

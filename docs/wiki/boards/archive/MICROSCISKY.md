@@ -2,43 +2,43 @@
 
 F1 brushed flight controller with a variety of integrated receivers.
 
-## Description
+## Описание
 
 The Micro Scisky is a compact flightcontroller with integrated RC receiver.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F1
 - IMU: MPU6050
 - IMU Interrupt: No
-- BARO: No
+- BARO: Нет
 - VCP: CP210x (Silicon Labs)
-- Hardware UARTS: 3
-- OSD: No
-- Blackbox: No
-- PPM/UART Shared: UART2
-- Battery Voltage Sensor: No
+- Аппаратные UART: 3
+- OSD: Нет
+- Blackbox: Нет
+- PPM/UART общий: UART2
+- Датчик напряжения батареи: нет
 - Integrated Voltage Regulator: Integrated 5V DC/DC converter
-- Brushed Motor Mosfets: Yes
+- Мосфеты коллекторных моторов: Да
 - Buttons: Depending on variant/revision there can be a bind-button
 
 ### Features
 
-## Hardware Designs (if available)
+## Аппаратные проекты (если доступны)
 
-None
+Нет
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 See _Variants_ section down below for specific distributors.
 
-## Similar Targets
+## Похожие таргеты
 
-None
+Нет
 
-## Variants
+## Варианты
 
 There are currently (as of Jan 2017) three variants available sporting different receivers. Also, the board layout varies slightly among them.
 

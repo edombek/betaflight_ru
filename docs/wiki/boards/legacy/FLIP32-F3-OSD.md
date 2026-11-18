@@ -1,8 +1,8 @@
 # Flip32 F3 OSD
 
-## Description
+## Описание
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -12,8 +12,8 @@
 - Hardware UARTS: 1 (USB), 2, 3
 - OSD: MWOSD
 - Blackbox:
-- Battery Voltage Sensor:
-- Integrated Voltage Regulator:
+- Датчик напряжения батареи:
+- Встроенный стабилизатор напряжения:
 
 ### Features
 
@@ -41,16 +41,16 @@ Built-in inverter for SBUS
 easy bootloader pins
 compact size
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 http://www.readytoflyquads.com/flip-32-f3-osd
 
-## Designers
+## Разработчики
 
-## Maintainers
+## Сопровождающие
 
 Michael Keller
 
-## Similar Targets
+## Похожие таргеты
 
 95 % identical to SPRACINGF3

@@ -1,19 +1,19 @@
-## Description
+## Описание
 
 Opensource (CC BY-SA 3.0) STM32F7 based flightcontroller designed for BetaFlight and InavFlight usage.
 Source: https://github.com/sambas/hw/tree/master/AnyFCM7
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - Size: 36x36mm (30.5x30.5 mounting holes)
 - MCU: STM32F722RET6 64lqfp 216MHz
 - IMU: MPU6000 SPI
-- IMU Interrupt: Yes
+- Прерывание IMU: Да
 - Baro: MS5611
-- VCP: Yes
-- Hardware UARTS: 4
+- VCP: Да
+- Аппаратные UART: 4
 - 10-pwm outputs
 - 6-pwm inputs (PPM on input 1 and UART6 on input 3/4)
 - Blackbox: 128MB DataFlash
@@ -24,21 +24,21 @@ Source: https://github.com/sambas/hw/tree/master/AnyFCM7
 
 ### Features
 
-- BlHeli passthrough: Yes
+- Passthrough BLHeli: Да
 - WS2811 Led Strip: Yes (mapped to output 4)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Designers
-
-Sambas
-
-## Maintainers
+## Разработчики
 
 Sambas
 
-## FAQ & Known Issues
+## Сопровождающие
 
-## Other Resources
+Sambas
+
+## FAQ и известные проблемы
+
+## Другие ресурсы
 
 RC Groups Thread: https://www.rcgroups.com/forums/showpost.php?p=37189186&postcount=2

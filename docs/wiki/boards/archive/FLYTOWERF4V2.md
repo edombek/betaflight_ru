@@ -1,23 +1,23 @@
 # Flytower F4 V2
 
-## Description
+## Описание
 
 All in one created by Exuav (https://www.facebook.com/EXUAV/), includes: FC (F4), VTX (25mw - 400mW), OSD (Betaflight), PDB, DShot ESC (40A), BlackBox (SD).
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405
 - IMU: ICM-20608
 - IMU Interrupt: SPI
-- VCP: YES
+- VCP: Да
 - Hardware UARTS: 1
 - OSD: YES, BetaFlight OSD (STM32 controls OSD chip over SPI in DMA mode).
 - Blackbox: Yes (32GB SD Card Support)
 - PPM/UART Shared: UART1, UART3, UART6, SOFTSERIAL x 2
-- Battery Voltage Sensor: Yes
-- Integrated Voltage Regulator: Yes
+- Датчик напряжения батареи: да
+- Встроенный стабилизатор напряжения: Да
 - Buttons: F4 Boot mode
 - Size: 36x36mm board with 30.5mm mounting holes.
 
@@ -45,44 +45,44 @@ All in one created by Exuav (https://www.facebook.com/EXUAV/), includes: FC (F4)
 ★4x 3 Pads for motor output
 ★1x2 Pads for batter in easy solde
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.exuavrc.com
 http://www.banggood.com/F4-Tower-Flight-Controller-Build-In-Accelerometer-Gyroscope-with-PDB-Buzzer-For-RC-Racer-p-1108717.html
 
-## Designers
+## Разработчики
 
 Exuav
 
-## Maintainers
+## Сопровождающие
 
 Exuav
 Francisco Perea (fncisco)
 
-## Similar Targets
+## Похожие таргеты
 
 [FishDroneF4](FISHDRONEF4)
 
-## Variants
+## Варианты
 
 Differences:
 
 - Esc 4 in 1
 - More options to adjust VTX.
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 None.
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guide:
+Руководство по настройке:
 https://www.dropbox.com/s/0jjxp2tivvswze1/Fly%20FishTower%20F4%20Instructions%20V1.2.pdf?dl=0
 
 Rcgroups Thread:
 
 https://www.rcgroups.com/forums/showthread.php?2813391-Flytower-F4-Flight-Controller-25-200-400mW-Switchable-FPV-VTX-OSD-DShot-40A-4in1-ESC
 
-## Image
+## Изображение
 
 http://www.banggood.com/F4-Tower-Flight-Controller-Build-In-Accelerometer-Gyroscope-with-PDB-Buzzer-For-RC-Racer-p-1108717.html?p=3T212374947582016110

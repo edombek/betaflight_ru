@@ -13,156 +13,156 @@ sidebar_custom_props:
     weight: 10.5g
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import SpecGrid from '@site/src/components/SpecGrid'
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import SpecGrid from '@site/src/components/SpecGrid';
 
-# FlySpark F4 V1
+# FlySpark F4 V1 {#flyspark-f4-v1}
 
 <Tabs>
 
-<TabItem value="specifications" label="Specifications" default>
+<TabItem value="specifications" label="Спецификации" default>
 
 <SpecGrid>
 
-![FLYSPARKF4 Top Angle Photo](./FLYSPARKF4-images/FLYSPARKF4-top-angle.png)
+![Фото FLYSPARKF4 сверху под углом](./FLYSPARKF4-images/FLYSPARKF4-top-angle.png)
 
 </SpecGrid>
 
-## Other Features
+## Другие особенности {#other-features}
 
-- SD Card Slot: Yes
-- Onboard Receiver: No
-- Hardware Inverter: Yes
-- Bluetooth: Yes
-- WiFi: No
-- Onboard RGB LED: No
+- Слот SD-карты: Да
+- Встроенный приёмник: Нет
+- Аппаратный инвертор: Да
+- Bluetooth: Да
+- WiFi: Нет
+- Встроенный RGB LED: Нет
 
-## Information
+## Информация {#information}
 
 :::info
 
-[FlySpark Website](https://flyspark.in/)
+[Сайт FlySpark](https://flyspark.in/)
 
 :::
 
-## Input/Output
+## Входы/выходы {#inputoutput}
 
-- USB Connector:
+- Разъём USB:
   USB Type-C
-- Motor Outputs:
+- Выходы моторов:
   8x
 - UARTs:
   4x
 - I2C:
-  Yes
+  Да
 - SWD:
-  Yes (SWD - TP5, SWC - TP6)
+  Да (SWD — TP5, SWC — TP6)
 - SPI:
-  No
-- 3.3V Output:
-  Yes
-- 4.5V (VBUS) Output:
-  Yes
-- 5V Output:
+  Нет
+- Выход 3.3V:
+  Да
+- Выход 4.5V (VBUS):
+  Да
+- Выход 5V:
   3A
-- 9V Output:
+- Выход 9V:
   3A
-- Current Sensor:
-  Yes
-- Analog RSSI Input:
-  Yes
-- LED Strip Output:
-  Yes
-- Buzzer Output:
-  Yes
+- Датчик тока:
+  Да
+- Аналоговый вход RSSI:
+  Да
+- Выход LED-ленты:
+  Да
+- Выход бипера:
+  Да
 
-## Pads
+## Контактные площадки {#pads}
 
-### UARTs
+### UART {#uarts}
 
-| Name   | Label | Notes         |
-| ------ | ----- | ------------- |
-| UART 1 | T1/R1 |               |
-| UART 2 | T2/R2 | SBUS          |
-| UART 3 | T3/R3 |               |
-| UART 5 | TEL   | ESC Telemetry |
-| UART 6 | T6/R6 |               |
+| Название | Метка | Примечания     |
+| -------- | ----- | -------------- |
+| UART 1   | T1/R1 |                |
+| UART 2   | T2/R2 | SBUS           |
+| UART 3   | T3/R3 |                |
+| UART 5   | TEL   | Телеметрия ESC |
+| UART 6   | T6/R6 |                |
 
-### Power
+### Питание {#power}
 
-| Name            | Label | Count | Notes |
-| --------------- | ----- | ----- | ----- |
-| 3.3V            |       | 1x    |       |
-| 5V              | 5V    | 8x    |       |
-| 9V              | 9V    | 1x    |       |
-| Battery Voltage | BAT   | 1x    |       |
+| Название           | Метка | Кол-во | Примечания |
+| ------------------ | ----- | ------ | ---------- |
+| 3.3V               |       | 1x     |            |
+| 5V                 | 5V    | 8x     |            |
+| 9V                 | 9V    | 1x     |            |
+| Напряжение батареи | BAT   | 1x     |            |
 
-### ESC Signal
+### Сигнал ESC {#esc-signal}
 
-| Name            | Label | Notes |
-| --------------- | ----- | ----- |
-| Battery Voltage | BAT   |       |
-| Ground          | GND   |       |
-| Telemetry       | TEL   |       |
-| Signal 1        | M1    |       |
-| Signal 2        | M2    |       |
-| Signal 3        | M3    |       |
-| Signal 4        | M4    |       |
-| Signal 5        | M5    |       |
-| Signal 6        | M6    |       |
-| Signal 7        | M7    |       |
-| Signal 8        | M8    |       |
+| Название           | Метка | Примечания |
+| ------------------ | ----- | ---------- |
+| Напряжение батареи | BAT   |            |
+| Земля              | GND   |            |
+| Телеметрия         | TEL   |            |
+| Сигнал 1           | M1    |            |
+| Сигнал 2           | M2    |            |
+| Сигнал 3           | M3    |            |
+| Сигнал 4           | M4    |            |
+| Сигнал 5           | M5    |            |
+| Сигнал 6           | M6    |            |
+| Сигнал 7           | M7    |            |
+| Сигнал 8           | M8    |            |
 
-## Connectors
+## Разъёмы {#connectors}
 
-### ESC 1-4
+### ESC 1-4 {#esc-1-4}
 
-| Pin # | Name            | Label | Notes |
-| ----- | --------------- | ----- | ----- |
-| 1     | Telemetry       | TEL   |       |
-| 2     | Current         | CUR   |       |
-| 3     | Signal 4        | M4    |       |
-| 4     | Signal 3        | M3    |       |
-| 5     | Signal 2        | M2    |       |
-| 6     | Signal 1        | M1    |       |
-| 7     | Battery Voltage | BAT   |       |
-| 8     | GND             | G     |       |
+| Контакт № | Название           | Метка | Примечания |
+| --------- | ------------------ | ----- | ---------- |
+| 1         | Телеметрия         | TEL   |            |
+| 2         | Ток                | CUR   |            |
+| 3         | Сигнал 4           | M4    |            |
+| 4         | Сигнал 3           | M3    |            |
+| 5         | Сигнал 2           | M2    |            |
+| 6         | Сигнал 1           | M1    |            |
+| 7         | Напряжение батареи | BAT   |            |
+| 8         | GND                | G     |            |
 
-### Digital VTX
+### Цифровой VTX {#digital-vtx}
 
-| Pin # | Name     | Label     | Notes |
-| ----- | -------- | --------- | ----- |
-| 1     | 9V       | 9V        |       |
-| 2     | Ground   | G         |       |
-| 3     | UART1 TX | T1        |       |
-| 4     | UART1 RX | R1        |       |
-| 5     | Ground   | G         |       |
-| 6     | SBUS     | Sbus (R2) |       |
-
-</TabItem>
-
-<TabItem value="wiring" label="Wiring Diagrams">
-
-![FLYSPARKF4 Soldering Diagram](./FLYSPARKF4-images/FLYSPARKF4-wiring-diagram.png)
-
-![FLYSPARKF4 Connector Diagram](./FLYSPARKF4-images/FLYSPARKF4-wiring-diagram-2.png)
+| Контакт № | Название | Метка     | Примечания |
+| --------- | -------- | --------- | ---------- |
+| 1         | 9V       | 9V        |            |
+| 2         | Земля    | G         |            |
+| 3         | UART1 TX | T1        |            |
+| 4         | UART1 RX | R1        |            |
+| 5         | Земля    | G         |            |
+| 6         | SBUS     | Sbus (R2) |            |
 
 </TabItem>
 
-<TabItem value="photos" label="Photos">
+<TabItem value="wiring" label="Схемы подключения">
 
-![FLYSPARKF4 Top Photo](./FLYSPARKF4-images/FLYSPARKF4-top.png)
+![Схема пайки FLYSPARKF4](./FLYSPARKF4-images/FLYSPARKF4-wiring-diagram.png)
 
-![FLYSPARKF4 Top Angle Photo](./FLYSPARKF4-images/FLYSPARKF4-top-angle.png)
+![Схема разъёмов FLYSPARKF4](./FLYSPARKF4-images/FLYSPARKF4-wiring-diagram-2.png)
 
 </TabItem>
 
-<TabItem value="notes" label="Notes">
+<TabItem value="photos" label="Фотографии">
+
+![Фото FLYSPARKF4 сверху](./FLYSPARKF4-images/FLYSPARKF4-top.png)
+
+![Фото FLYSPARKF4 сверху под углом](./FLYSPARKF4-images/FLYSPARKF4-top-angle.png)
+
+</TabItem>
+
+<TabItem value="notes" label="Примечания">
 
 :::info
 
-Bluetooth is available for wireless configuration via the FlySpark app
+Bluetooth доступен для беспроводной настройки через приложение FlySpark
 
 :::
 

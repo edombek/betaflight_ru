@@ -1,11 +1,11 @@
 # TRANSTEC F411 Series
 
-## Description
+## Описание
 
 TransTECF411 was designed for easily use.
 There will have three version of TRANSTECF411 30x30(Normal) / 20x20(Normal) / 20x20(HD).
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -19,14 +19,14 @@ There will have three version of TRANSTECF411 30x30(Normal) / 20x20(Normal) / 20
 - JST-SH 5 pin plug for Cam and Vtx (Normal Version)
 - GH-1.25 6 pin HD plug for Dji FPV System (HD Version)
 
-### Feature
+### Особенности
 
 - Easy connect for peripherals(CAM/Vtx/Receiver)
 - Built in inverter for SBUS
 - Rubber damping ring
 - Vtx power switch support
 
-## Designers & Maintainers
+## Разработчики и сопровождающие
 
 TransTEC Hobby (https://www.transtechobby.com)
 TransTEC Facebook (https://www.facebook.com/TransTechobby/)

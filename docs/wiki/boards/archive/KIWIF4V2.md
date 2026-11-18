@@ -2,15 +2,15 @@
 
 ![Flight Controller](http://i.imgur.com/1XKRUdq.jpg)
 
-## Description
+## Описание
 
 MPU-6000 F4 flight controller with stackable PDB. Integrated 12V and 5V regulators. Built-in OSD, S.Port inverter, SD Card slot.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
-| Hardware      | Part Number                                                           | Notes                                  |
+| Hardware      | Part Number                                                           | Примечания                             |
 | ------------- | --------------------------------------------------------------------- | -------------------------------------- |
 | MCU           | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) | 4 Hardware UARTS - Shared PPM/UART TBD |
 | IMU           | MPU-6000                                                              | Interrupt TBD                          |
@@ -28,14 +28,14 @@ MPU-6000 F4 flight controller with stackable PDB. Integrated 12V and 5V regulato
 | Current Sensor | Yes    |
 | Boot Button    | Yes    |
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
-## Contributors
+## Участники
 
 [FlyingLemonFPV](https://github.com/flyinglemonfpv) - Board Designer
 [MiddleMan5](https://github.com/MiddleMan5) - Documentation
 
-## Variants
+## Варианты
 
 [Kiwi F4](KIWIF4)
 
@@ -45,7 +45,7 @@ V2 improved upon the Kiwi F4 by adding an SD Card slot, moving the IMU closer to
 
 A cheaper variant of the Kiwi F4 V2 that removes the PDB socket, the OSD, and the video line filters.
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 ### Troubles Entering Bootloader Mode (DFU):
 
@@ -56,50 +56,50 @@ Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to
 Flying Lemon said to use the following for scale:
 voltage 57, current 444 offset 11.
 
-## Resource mapping
+## Сопоставление ресурсов
 
 **BF 3.2.5**
 
-| Label                 | Pin  | Timer | DMA | Default | Note |
-| --------------------- | ---- | ----- | --- | ------- | ---- |
-| LED0_PIN              | PB4  |       |     |         |      |
-| BEEPER                | PA8  |       |     |         |      |
-| INVERTER_PIN_UART1    | PC0  |       |     |         |      |
-| MPU6000_INT_EXTI      | PC4  |       |     |         |      |
-| MPU6000_CS_PIN        | PA4  |       |     |         |      |
-| MAX7456_SPI_CS_PIN    | PA15 |       |     |         |      |
-| SDCARD_DETECT_PIN     | PB9  |       |     |         |      |
-| SDCARD_SPI_CS_PIN     | PB12 |       |     |         |      |
-| VBUS_SENSING_PIN      | PC5  |       |     |         |      |
-| UART1 TX              | PA9  |       |     |         |      |
-| UART1 RX              | PA10 |       |     |         |      |
-| UART3 TX              | PB10 |       |     |         |      |
-| UART3 RX              | PB11 |       |     |         |      |
-| UART6 TX              | PC6  |       |     |         |      |
-| UART6 RX              | PC7  |       |     |         |      |
-| VBAT_ADC_PIN          | PC1  |       |     |         |      |
-| RSSI_ADC_PIN          | PC2  |       |     |         |      |
-| CURRENT_METER_ADC_PIN | PC3  |       |     |         |      |
-|                       |      |       |     |         |      |
-|                       |      |       |     |         |      |
+| Метка                 | Контакт | Timer | DMA | По умолчанию | Note |
+| --------------------- | ------- | ----- | --- | ------------ | ---- |
+| LED0_PIN              | PB4     |       |     |              |      |
+| BEEPER                | PA8     |       |     |              |      |
+| INVERTER_PIN_UART1    | PC0     |       |     |              |      |
+| MPU6000_INT_EXTI      | PC4     |       |     |              |      |
+| MPU6000_CS_PIN        | PA4     |       |     |              |      |
+| MAX7456_SPI_CS_PIN    | PA15    |       |     |              |      |
+| SDCARD_DETECT_PIN     | PB9     |       |     |              |      |
+| SDCARD_SPI_CS_PIN     | PB12    |       |     |              |      |
+| VBUS_SENSING_PIN      | PC5     |       |     |              |      |
+| UART1 TX              | PA9     |       |     |              |      |
+| UART1 RX              | PA10    |       |     |              |      |
+| UART3 TX              | PB10    |       |     |              |      |
+| UART3 RX              | PB11    |       |     |              |      |
+| UART6 TX              | PC6     |       |     |              |      |
+| UART6 RX              | PC7     |       |     |              |      |
+| VBAT_ADC_PIN          | PC1     |       |     |              |      |
+| RSSI_ADC_PIN          | PC2     |       |     |              |      |
+| CURRENT_METER_ADC_PIN | PC3     |       |     |              |      |
+|                       |         |       |     |              |      |
+|                       |         |       |     |              |      |
 
 ### SPI3 (MAX7456)
 
-| Label         | Pin  | Timer | DMA | Default | Note |
-| ------------- | ---- | ----- | --- | ------- | ---- |
-| SPI3_NSS_PIN  | PA15 |       |     |         |      |
-| SPI3_SCK_PIN  | PC10 |       |     |         |      |
-| SPI3_MISO_PIN | PC11 |       |     |         |      |
-| SPI3_MOSI_PIN | PC12 |       |     |         |      |
+| Метка         | Контакт | Timer | DMA | По умолчанию | Note |
+| ------------- | ------- | ----- | --- | ------------ | ---- |
+| SPI3_NSS_PIN  | PA15    |       |     |              |      |
+| SPI3_SCK_PIN  | PC10    |       |     |              |      |
+| SPI3_MISO_PIN | PC11    |       |     |              |      |
+| SPI3_MOSI_PIN | PC12    |       |     |              |      |
 
 ### I2C (Disabled by Default)
 
-| Label      | Pin | Timer | DMA | Default | Note |
-| ---------- | --- | ----- | --- | ------- | ---- |
-| I2C_C1_SCL | PB6 |       |     |         |      |
-| I2C_C1_SDA | PB7 |       |     |         |      |
+| Метка      | Контакт | Timer | DMA | По умолчанию | Note |
+| ---------- | ------- | ----- | --- | ------------ | ---- |
+| I2C_C1_SCL | PB6     |       |     |              |      |
+| I2C_C1_SDA | PB7     |       |     |              |      |
 
-## Other Resources
+## Другие ресурсы
 
 ### Enable Camera Control:
 

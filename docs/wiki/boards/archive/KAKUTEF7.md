@@ -1,6 +1,6 @@
 # KakuteF7
 
-## Features
+## Возможности
 
 The Holybro Kakute F7 flight controller integrates flight controller (FC) and on-screen display (OSD) in one. The Kakute F7’s layout makes it easy to wire up the other components of the multirotor while keeping the build neat and tidy.
 IMU updated to MPU6000,Re-designed and more reliable damping structure
@@ -17,15 +17,15 @@ IMU updated to MPU6000,Re-designed and more reliable damping structure
 • Filtered voltage output for clean, noise-free video. On-board regulators output 5v at up to 2 amps and 3.3v at up to 200 mA to power peripherals such as receiver, video transmitter, FPV camera, or LED strip.
 • Supports BLHeli pass-through for easy ESC upgrade and configuration.
 
-## Image
+## Изображение
 
-Top View
+Вид сверху
 ![](/img/boards/kakutef7/kakutef7_top.jpg?raw=true)
 
-Bottom View
+Вид снизу
 ![](/img/boards/kakutef7/kakutef7_bottom.jpg?raw=true)
 
-## Specifications
+## Спецификации
 
 • MCU: STM32F745 32-bit processor
 • IMU: MPU6000 (SPI)
@@ -40,26 +40,26 @@ Bottom View
 • Mounting Holes: Standard 30.5mm square to center of holes
 • Weight: 8g
 
-## Pinout Diagram
+## Схема распиновки
 
 `Top View`
 ![](/img/boards/kakutef7/kakutef7_pin_diagram.jpg?raw=true)
 
-## Target Code
+## Код таргета
 
 `KAKUTEF7`
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.holybro.com (Manufacturer & Designer)
 
-Distributors:
+Дистрибьюторы:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 `“Board Align” Feature Documentation`
 
-## Other Resources
+## Другие ресурсы
 
 `Contact us at:`
 

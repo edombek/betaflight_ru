@@ -1,23 +1,23 @@
-## Description
+## Описание
 
 Beautifully simple STM32F7 based flightcontroller. A F7 replacement for the Naze.
 
 ![NERO (TOP) - rev1](/img/boards/nero/nero-rev1-top.jpg)
 ![NERO (BOTTOM) - rev1](/img/boards/nero/nero-rev1-bottom.jpg)
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - Size: 36x36mm (30.5x30.5 mounting holes)
 - MCU: STM32F722RET6
 - IMU: ICM-20602 (SPI)
-- IMU Interrupt: Yes
-- VCP: Yes
-- Hardware UARTS: 3
+- Прерывание IMU: Да
+- VCP: Да
+- Аппаратные UART: 3
 - OSD: Compatible pin-outs for MinimOSD on UART3 (stackable)
 - Blackbox: SD card
-- PPM/UART Shared: UART6
+- PPM/UART общий: UART6
 - Battery Voltage Sensor: Yes, directly connected, no wiring necessary (if using pololu on full size)
 - Integrated Voltage Regulator: Pololu piggy back option
 - Button for putting board into DFU mode
@@ -25,12 +25,12 @@ Beautifully simple STM32F7 based flightcontroller. A F7 replacement for the Naze
 ### Features
 
 - Current Sensor: available as ADC input, but requires shunt circuit on PDB or battery cable.
-- BlHeli passthrough: Yes
-- WS2811 Led Strip: Yes (on motor output Pin 5)
-- Transponder: No
+- Passthrough BLHeli: Да
+- LED-лента WS2811: Да (на выходе мотора 5)
+- Транспондер: Нет
 - SPI (2) is broken out for adding an SPI peripheral, e.g. another GYRO.
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 These boards are now currently available. Shipping of pre-orders is occurring now.
 
@@ -39,7 +39,7 @@ Available here:
 - [electricwingman.com](https://www.electricwingman.com/nero-f7-flight-controller)
 - [readytoflyquads.com](http://www.readytoflyquads.com/nero-f7-flight-controller)
 
-## Configuration Information
+## Информация о конфигурации
 
 ### Wiring Diagrams
 

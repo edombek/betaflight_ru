@@ -1,6 +1,6 @@
 # KakuteH7
 
-## Description
+## Описание
 
 The Holybro Kakute H7 Flight Controller is full of features including integrated Bluetooth, dual plug-and-play 4in1 ESC ports, HD camera plug, barometer, OSD, 6x UARTs, full Blackbox MicroSD card slot, 5V and 9V BEC, easy soldering layout and much more.
 
@@ -24,15 +24,15 @@ It has 6x dedicated UART ports with built-in inversion for peripherals (UART2 is
 
 `•I2C1 Pads for external compass connection`
 
-## Image
+## Изображение
 
-Top View
+Вид сверху
 ![](/img/boards/kakuteh7/kakuteh7_top.jpg?raw=true)
 
-Bottom View
+Вид снизу
 ![](/img/boards/kakuteh7/kakuteh7_bottom.jpg?raw=true)
 
-## Specifications
+## Спецификации
 
 • MCU - STM32H743 32-bit processor running at 480 MHz
 • IMU - MPU6000
@@ -52,26 +52,26 @@ o Note: The Bluetooth onboard is set to automatically turn off when the flight c
 • Dimension - 35x35mm
 • Weight - 8g
 
-## Pinout Diagram
+## Схема распиновки
 
 `Top View`
 ![](/img/boards/kakuteh7/kakuteh7_pin_diagram.jpg?raw=true)
 
-## Target Code
+## Код таргета
 
 `KAKUTEH7`
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.holybro.com (Manufacturer & Designer)
 
-Distributors:
+Дистрибьюторы:
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 `“Board Align” Feature Documentation`
 
-## Other Resources
+## Другие ресурсы
 
 `Contact us at:`
 

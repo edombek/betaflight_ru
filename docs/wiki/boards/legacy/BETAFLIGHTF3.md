@@ -1,6 +1,6 @@
 # AIO Betaflight F3 Flight Controller
 
-## Updates
+## Обновления
 
 ### Timer mapping is modified (3.2) 2017-07-16
 
@@ -8,57 +8,57 @@
 - Software serial pads/TH can be used for motors 5-6 (dshot enabled; hexa-dshot).
 - In the hexa-dshot configuration, LED strip has DMA conflict with motor 5. Use of other timer resource, presumably PPM, is advised.
 
-## Description
+## Описание
 
 - OSD + PDB + SD card adapter
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
-_(Fill in hardware specs and add any not listed)_
+_(заполните характеристики аппаратного обеспечения и добавьте всё, чего нет в списке)_
 
 - MCU: STM32F303CCT6
 - IMU: MPU-6000
-- IMU Interrupt:
+- Прерывание IMU:
 - BARO: no
 - USB: STM32 VCP
-- Hardware UARTS: 3
+- Аппаратные UART: 3
 - OSD: uses a AB7456 chip
 - Blackbox: SD Card
-- PPM/UART Shared:
-- Battery Voltage Sensor: Yes
+- PPM/UART общий:
+- Датчик напряжения батареи: да
 - Current sensor: 0.5 mOhm
 - Integrated Voltage Regulator: 3A, 5V or 3V for RX and VBAT or 5V for VTX/camera with filtered AGND
-- Buttons: BOOT button
+- Кнопки: кнопка BOOT
 - Software Serial broken out
 - Weight: 5.4 grams
 
 ### Features
 
-_(add list of features)_
+_(добавьте список возможностей)_
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 http://www.fpvmodel.com/-pre-order-betaflight-f3-flight-controller_g1231.html
 https://strictlyracingdrones.com/shop/electronics/betaflightf3-flight-controller/
 
-## Designers
+## Разработчики
 
 - FPVModel
 - Boris B
 
-## Maintainers
+## Сопровождающие
 
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 _(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
 
@@ -74,7 +74,7 @@ _format is reporter [name], (status): issue contents_
 - USB 5V power is connected to main 5V rail. If you have a lot of devices connected, e.g. buzzer, LED strip, Rx etc, USB might shut down. Power up on battery before connecting to USB in such cases.
 - Status LED is inverted and connected in parallel with the beeper (PC15). So the light is on when beeper is quiet, and visa verse. A bit odd.
 
-## Other Resources
+## Другие ресурсы
 
 ## Issue fixes
 
@@ -114,7 +114,7 @@ This is in no way special or specific for this board. All FC's with a STM USB-VC
 
 http://i.imgur.com/Mh41SmG.jpg
 
-## Setup Guide:
+## Руководство по настройке:
 
 Example:
 Tramp HV or Unify Pro HV:
@@ -139,6 +139,6 @@ helpful for someone who is starting a build with the Betaflight F3 FC...(Note: t
 
 https://www.rcgroups.com/forums/showthread.php?2795213-NEW-Betaflight-F3-Flight-Controller-OSD-PDB-SD-card-BEC-current-sensor
 
-## Image
+## Изображение
 
 http://www.fpvmodel.com/-pre-order-betaflight-f3-flight-controller_g1231.html

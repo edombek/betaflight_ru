@@ -6,7 +6,7 @@ id: MATEKF405CTR
 
 Full details on the Matek Sys F405-CTR can be found on the Matek Website: [mateksys.com/?portfolio=f405-ctr](http://www.mateksys.com/?portfolio=f405-ctr). Betaflight Target: `MATEKF405`
 
-## Hardware Specs
+## Характеристики аппаратного обеспечения
 
 - _Mass:_ ~10g
 - _PCB Size:_ 36x46mm
@@ -33,7 +33,7 @@ Full details on the Matek Sys F405-CTR can be found on the Matek Website: [matek
   - _Current Sensor:_ Rated for 184A (_Suggested scale value `179`_)
   - _Voltage Sensor:_ 1:10 signal output ratio (_Suggested scale value `110`_)
 
-## Status LEDs
+## Светодиоды состояния
 
 |           LED | Color | Color Codes                                                                                                                                                                                                             |
 | ------------: | ----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ Full details on the Matek Sys F405-CTR can be found on the Matek Website: [matek
 | Accelerometer | Red   | Accelerometer status (Lit: active, Unlit: inactive)                                                                                                                                                                     |
 |    3v3 Status | Red   | Red: active, Unlit: inactive                                                                                                                                                                                            |
 
-## Pinout
+## Распиновка
 
 Pads are organised into two large banks of pads on left and right sides of board with a couple sets of pads on the underside of the board and ESC related connections near the board corners.
 
@@ -68,7 +68,7 @@ Pads are organised into two large banks of pads on left and right sides of board
 >
 > _I.e._ Type `resource LED_STRIP 1 A15` into the CLI.
 
-| Pad Silkscreen Label | Function      | Notes                                                                                         |
+| Pad Silkscreen Label | Функция       | Примечания                                                                                    |
 | -------------------: | ------------- | :-------------------------------------------------------------------------------------------- |
 |              `+ / -` | Battery In    | 6-30vDC LiPo Power input (_Battery +/- and 4-in-1 ESC +/- pads_)                              |
 |              `S1-S6` | ESC Out       | (_1-4 near ESC power connections, 5-6 on front_) Supports PWM, Oneshot, Multishot, DSHOT      |

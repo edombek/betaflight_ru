@@ -1,47 +1,47 @@
 #AIR32
 
-## Description
+## Описание
 
 The AIR32 flight controller uses SMT32F3 processor and low noise MPU6000 gyro on SPI bus for faster acquisition of gyro data. Board have 3 fully usable UART ports without interference in USB port (VCP) but it still compatible with BLHELI passtrough.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F3
 - IMU: MPU6000
-- BARO: No
-- VCP: Yes
-- Hardware UARTS: 3
-- OSD: No
-- Blackbox: No
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART: 3
+- OSD: Нет
+- Blackbox: Нет
 - PPM: Yes
-- Battery Voltage Sensor: Yes
+- Датчик напряжения батареи: да
 - Integrated Voltage Regulator: 5V 600mA (up to 6S input)
-- Brushed Motor Mosfets: No
-- Buttons: BOOT button
+- Мосфеты коллекторных моторов: Нет
+- Кнопки: кнопка BOOT
 
 ### Features
 
 (add list of features)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 Flyinglemon
 
-## Designers
+## Разработчики
 
 Flyinglemon
 
-## Maintainers
+## Сопровождающие
 
 (add your name here if you help test or contribute code for this board)
 
-## Similar Targets
+## Похожие таргеты
 
 (add links board descriptions here that are similar in features or function, but have a separate target)
 
-## Variants
+## Варианты
 
 Differences:
 

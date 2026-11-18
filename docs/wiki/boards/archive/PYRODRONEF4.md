@@ -10,18 +10,18 @@ The PYRODRONEF4 target is new board developed by http://pirofliprc.com/
 - With uart RX pin layout inside the 4 IN 1 ESC plug for use ESC telemetry.
 - USB -VCP
 
-## Serial Ports
+## Последовательные порты
 
-| Value | Identifier | RX   | TX   | Notes |
-| ----- | ---------- | ---- | ---- | ----- |
-| 1     | USART1     | PA10 | PA9  |       |
-| 2     | USART2     | PA3  | PA2  |       |
-| 3     | USART3     | PB11 | PB10 |       |
-| 4     | USART4     | PA1  | PA0  |       |
-| 6     | USART5     | PD2  | PC12 |       |
-| 6     | USART6     | PC7  | PC6  |       |
+| Значение | Идентификатор | RX   | TX   | Примечания |
+| -------- | ------------- | ---- | ---- | ---------- |
+| 1        | USART1        | PA10 | PA9  |            |
+| 2        | USART2        | PA3  | PA2  |            |
+| 3        | USART3        | PB11 | PB10 |            |
+| 4        | USART4        | PA1  | PA0  |            |
+| 6        | USART5        | PD2  | PC12 |            |
+| 6        | USART6        | PC7  | PC6  |            |
 
-## Pinout
+## Распиновка
 
 TX1, RX1 -> UART1 sbus pad (RX1 Use for Sbus has inverter build in)
 TX2, RX2 -> UART2 Esc Telemetry (use for esc telemetery)

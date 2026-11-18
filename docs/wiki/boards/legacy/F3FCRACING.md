@@ -6,7 +6,7 @@ Full details available on the website, here:
 
 http://rcexplorer.se/product/f3fc-racing/
 
-## Hardware Features
+## Аппаратные возможности
 
 - STM32F303CC Processor
 - MPU6000 connected via SPI (With interrupt pin connected)
@@ -23,16 +23,16 @@ http://rcexplorer.se/product/f3fc-racing/
 - Push button for entering DFU mode
 - 3.3V pad available for spectrum satellite receivers.
 
-## Serial Ports
+## Последовательные порты
 
-| Value | Identifier | RX   | TX   | Notes                            |
-| ----- | ---------- | ---- | ---- | -------------------------------- |
-| 1     | VCP        | PA11 | PA12 | Mini USB connector               |
-| 2     | USART1     | PB7  | PB6  | Marked as R1 and T1 on the board |
-| 3     | USART2     | PA3  | PA2  | Marked as R2 and T2 on the board |
-| 4     | USART3     | PB11 | PB10 | Marked as R3 and T3 on the board |
+| Значение | Идентификатор | RX   | TX   | Примечания                       |
+| -------- | ------------- | ---- | ---- | -------------------------------- |
+| 1        | VCP           | PA11 | PA12 | Mini USB connector               |
+| 2        | USART1        | PB7  | PB6  | Marked as R1 and T1 on the board |
+| 3        | USART2        | PA3  | PA2  | Marked as R2 and T2 on the board |
+| 4        | USART3        | PB11 | PB10 | Marked as R3 and T3 on the board |
 
-## Pinouts
+## Распиновка
 
 Full pinout details are available in the manual, here:
 
@@ -40,7 +40,7 @@ http://rcexplorer.se/product/f3fc-racing/
 
 ### IOs
 
-| Pad    | Signal | Notes                                |
+| Pad    | Сигнал | Примечания                           |
 | ------ | ------ | ------------------------------------ |
 | Isense | PB2    | Analog sensor                        |
 | Vbat   | PA5    | Voltage supplied to the built in BEC |

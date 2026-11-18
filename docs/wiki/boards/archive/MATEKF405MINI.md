@@ -2,11 +2,11 @@
 
 ![Matek F411-MINI](http://www.mateksys.com/downloads/FC/MATEK_F411-MINI.jpg)
 
-## Description
+## Описание
 
 F411+MPU6000, w/ BFOSD, No blackbox
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -14,18 +14,18 @@ F411+MPU6000, w/ BFOSD, No blackbox
 - IMU: MPU6000(SPI)
 - OSD: BetaFlight OSD w/ AT7456E chip
 - Compass & Baro: no
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: 1, 2
 - Blackbox: no
-- PPM/UART Shared: UART2-RX
+- PPM/UART общий: UART2-RX
 - Battery Voltage Sensor: Yes 1:10
 - Currsnt Sensor: No (FCHUB-A option)
 - Integrated Voltage Regulator: 5V/2A
-- Brushed Motor Mosfets: No
-- Buttons: BOOT button
+- Мосфеты коллекторных моторов: Нет
+- Кнопки: кнопка BOOT
 - 6 PWM / DShot outputs
-- WS2812 Led Strip : Yes
-- Beeper : Yes
+- LED-лента WS2812: Да
+- Бипер: Да
 
 ### Features
 
@@ -33,20 +33,20 @@ F411+MPU6000, w/ BFOSD, No blackbox
 - 6x DShot outputs without conflict
 - VCP, UART1, UART2
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 - Matek Systems
   - [F411-MINI](http://www.mateksys.com/?portfolio=f411-MINI)
 
-## Designers
+## Разработчики
 
 Matek Systems www.mateksys.com
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Matek Systems
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 Setup Guide http://www.mateksys.com/?portfolio=f411-MINI
 
@@ -72,7 +72,7 @@ To enter bootloader mode in CLI:
 
 In CLI
 
-Type
+Тип
 
 bl
 
@@ -133,7 +133,7 @@ I chose to use pin 6 in my setup for tail servo, as pin 5 in my setup is used fo
 
 In the CLI:
 
-Type
+Тип
 
 resource motor 6 none
 
@@ -143,7 +143,7 @@ Then the pin will be free.
 
 Pin on board is S6, and B10 is the location of the pin.
 
-Type:
+Тип:
 
 resource servo 1 B10.
 
@@ -159,7 +159,7 @@ The yellow or white wire, signal wire can be connected to motor pin 5, motor pin
 
 IF you want to disable the tail servo when it`s not armed, go to the CLI.
 
-Type:
+Тип:
 
 set tri_unarmed_servo = OFF
 
@@ -167,7 +167,7 @@ save
 
 Or if you want it on.
 
-Type:
+Тип:
 
 set tri_unarmed_servo = ON
 
@@ -179,7 +179,7 @@ If you move your yaw stick to the left, the motor must tilt to the right. If not
 
 In CLI:
 
-Type
+Тип
 
 Set yaw_control_direction = -1
 

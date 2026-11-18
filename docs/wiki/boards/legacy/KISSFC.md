@@ -2,35 +2,35 @@
 
 _Keep It Simple Stupid._
 
-## Description
+## Описание
 
 KISSFC is a STM32F3 based flight controller with integrated voltage regulator, brushed motor drivers and a shared PPM/UART RX input pin.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F3
 - IMU: MPU6050
-- IMU Interrupt: Yes
-- BARO: No
-- VCP: Yes
-- Hardware UARTS: 3
+- Прерывание IMU: Да
+- BARO: Нет
+- VCP: Да
+- Аппаратные UART: 3
 - Soft-serials: 2
-- OSD: No
+- OSD: Нет
 - Blackbox: Yes, External blackbox device connected to UART1 (use PORT2 connector or TX/RX pads)
-- PPM/UART Shared: UART2
+- PPM/UART общий: UART2
 - Battery Voltage Sensor: Yes, directly connected, no wiring necessary
 - Integrated Voltage Regulator: Yes, unknown voltage limit
-- Brushed Motor Mosfets: Yes
-- Buttons: 1 - DFU
+- Мосфеты коллекторных моторов: Да
+- Кнопки: 1 — DFU
 
 ### Features
 
 - Current Sensor: Yes (as of BF 3.1.6)
 - BlHeli passthrough: No (due to buffered outputs)
 - WS2811 Led Strip: Yes (as of BF 3.1)
-- Transponder: No
+- Транспондер: Нет
 
 ### KISS FC Betaflight additional features pad assigments
 
@@ -60,33 +60,33 @@ Assign resources for soft-serial:
 
 `resource SERIAL_TX 12 A15`
 
-## Hardware Designs (if available)
+## Аппаратные проекты (если доступны)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 [Flyduino.net](https://flyduino.net)
 
 Available here: http://flyduino.net/KISS-FC-32bit-Flight-Controller-V103_1
 
-## Designers
+## Разработчики
 
 _(add your name here if you conributed to the design of this board)_
 
 [fedorcomander](https://github.com/fedorcomander)
 
-## Maintainers
+## Сопровождающие
 
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
-_(add links board descriptions here that are similar in features or function, but have a separate target)_
+_(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Variants
+## Варианты
 
-_(add links to boards here that are similar in features or function, but use this target when flashing)_
+_(добавьте здесь ссылки на платы, похожие по возможностям или функциям, но прошиваемые этим таргетом)_
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 _(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
 
@@ -116,7 +116,7 @@ How to enable/use ESC Telemetry:
 
 KISS original firmware uses another motor layout pattern than Betaflight uses. There is no need to resolder the motors anymore. Betaflight has an build-in mixer to assign the right motor to the right pad, just solder the motors to the correspondig pads (Motor 1 -> PWM1, Motor 2 -> PWM2, ...). Betaflight will do the rest.
 
-## Other Resources
+## Другие ресурсы
 
 Pinouts, schematics and RX wiring: http://nathan.vertile.com/blog/2016/07/29/betaflight-kiss-flight-controller/#pinout
 

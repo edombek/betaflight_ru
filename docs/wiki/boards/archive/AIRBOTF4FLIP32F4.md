@@ -6,7 +6,7 @@ id: AIRBOTF4
 
 Flip32F4 and AirBotF4 are essentially the same. Both are based on the OP Revolution design, with some changes and addons.
 
-## Firmware targets
+## Таргеты прошивки
 
 For boards with a SDCARD holder, use AIRBOTF4SD. Otherwise, use AIRBOTF4.
 

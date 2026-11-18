@@ -16,7 +16,7 @@ For OMNIBUS F7 V2, please use **OMNIBUSF7V2** target, available in 3.2RC-4 and l
 
 ---
 
-## Features
+## Возможности
 
 F7 + OSD
 

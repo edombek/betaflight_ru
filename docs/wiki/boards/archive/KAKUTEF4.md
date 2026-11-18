@@ -1,12 +1,12 @@
 # KakuteF4-AIO
 
-## Description
+## Описание
 
 The Holybro Kakute F4 All-In-One flight controller makes it easy to build your multirotor. It integrates flight controller (FC), power distribution board (PDB), and on-screen display (OSD) in one. The Kakute F4 AIO’s layout makes it easy to wire up the other components of the multirotor while keeping the build neat and tidy.
 
 ![](https://github.com/jamming/image/blob/master/kakuteF4-package1.jpg?raw=true)
 
-## Features
+## Возможности
 
 •Supports Betaflight and Cleanflight.
 
@@ -30,7 +30,7 @@ The Holybro Kakute F4 All-In-One flight controller makes it easy to build your m
 
 •Supports BLHeli passthrough for easy ESC upgrade and configuration.
 
-## Image
+## Изображение
 
 ![Top View](https://github.com/jamming/image/blob/master/kakuteF4aio-top.jpg?raw=true)
 
@@ -41,7 +41,7 @@ The Holybro Kakute F4 All-In-One flight controller makes it easy to build your m
 ![Package1](https://github.com/jamming/image/blob/master/kakuteF4-package2.jpg?raw=true)
 ![Package2](https://github.com/jamming/image/blob/master/kakuteF4-package3.jpg?raw=true)
 
-## Specifications
+## Спецификации
 
 •MCU: STM32F405RGT6 32-bit processor
 
@@ -61,7 +61,7 @@ The Holybro Kakute F4 All-In-One flight controller makes it easy to build your m
 
 •Weight: 7g
 
-## Pinout Diagram
+## Схема распиновки
 
 ![Pinout diagram](https://github.com/jamming/image/blob/master/kakuteF4-size.jpg?raw=true)
 
@@ -101,19 +101,19 @@ B+        : Battery positive voltage (2S-6S)
 -         : Main battery lead negative
 ```
 
-## Target Code
+## Код таргета
 
 KAKUTEF4
 
-## Hardware Designs (if available)
+## Аппаратные проекты (если доступны)
 
 The hardware is currently closed source.
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 www.holybro.com (Manufacturer & Designer)
 
-Distributors:
+Дистрибьюторы:
 
 www.hobbyking.com;
 
@@ -125,7 +125,7 @@ www.unmannedtechshop.co.uk;
 
 www.gearbest.com;
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 “Board Align” Feature Documentation
 
@@ -153,7 +153,7 @@ If the SmartPort don't work stable, please try this way. If you don't have a SMD
 
 And we have changed this resistor from 4.53K to 2.2K at the secondary produce.
 
-## Other Resources
+## Другие ресурсы
 
 Manual:
 http://www.holybro.com/manual/Holybro_Kakute_F4_AIO_Manual_v1.4.pdf

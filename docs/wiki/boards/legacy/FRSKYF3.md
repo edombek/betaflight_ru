@@ -3,9 +3,9 @@
 The FrSky F3 flight controller integrated FrSky's X8R Receiver,OSD and SD Card in one board. This board can select to use MPU6050 or MPU6000(Now the board is mounted with MPU6050).This board has no problem running fast loop times and ESC protocols. There is an On Screen Display (OSD) chip directly connected to the main processor (MCU). And the FC connect to the Receiver with SBUS and S.Port inner. You no longer need to mount another Reciver,and you can transimit FC's messages to Remote by Betaflight.
 For maximum ease of use, some FrSkyF3's board has an onboard PDB up to 6s with a battery XT60 JACK.Just plug your battery straight into the flight controller and you're ready to go!
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
-## Hardware
+## Аппаратное обеспечение
 
 MCU: STM32F3
 IMU: MPU6050(I2C) [--MPU6000 (SPI)]
@@ -19,7 +19,7 @@ Integrated Voltage Regulator: Yes, supports up to 6S, 1AMP
 Brushed Motor Mosfets: No
 Buttons: 2 (1: DFU, 2:Receiver Bind)
 
-## Features
+## Возможности
 
 Current Sensor: PB2
 BlHeli passthrough: Yes
@@ -29,20 +29,20 @@ Beeper: Inverted
 Receiver: FrSky X8R
 RSSI:SBUS channel 8
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 FrSky(Manufacturers)
 
 Available here soon:http://www.frsky-rc.com
 
-## Designers
+## Разработчики
 
 FrSky Co.Lt
 
-## Maintainers
+## Сопровождающие
 
 shang2017
 
-## Differences:
+## Различия:
 
 add Receiver with FC on one board

@@ -2,11 +2,11 @@
 
 ![MATEKF722](/img/boards/matekf722/MATEKF722-OSD.JPG)
 
-## Description
+## Описание
 
 F722+ICM20602, w/ Betaflight OSD & SD Card Slot
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
@@ -14,18 +14,18 @@ F722+ICM20602, w/ Betaflight OSD & SD Card Slot
 - IMU: ICM-20602(SPI)
 - OSD: BetaFlight OSD w/ AT7456E chip
 - Compass & Baro: no
-- VCP: Yes
+- VCP: Да
 - Hardware UARTS: 1, 2, 3, 4
 - Blackbox: Micro SD Card
-- PPM/UART Shared: UART2-RX
+- PPM/UART общий: UART2-RX
 - Battery Voltage Sensor: Yes 1:10
 - Currsnt Sensor: No (FCHUB-6S option)
 - Integrated Voltage Regulator: No (FCHUB-6S option)
-- Brushed Motor Mosfets: No
-- Buttons: BOOT button
+- Мосфеты коллекторных моторов: Нет
+- Кнопки: кнопка BOOT
 - 6 PWM / DShot outputs
-- WS2812 Led Strip : Yes
-- Beeper : Yes
+- LED-лента WS2812: Да
+- Бипер: Да
 
 ### Features
 
@@ -35,20 +35,20 @@ F722+ICM20602, w/ Betaflight OSD & SD Card Slot
 - VCP, UART1, UART2, UART3 & UART4
 - w/ Anti-vibration Standoffs
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 Matek Systems http://www.mateksys.com/?portfolio=f722-osd
 
-## Designers
+## Разработчики
 
 Matek Systems www.mateksys.com
 
-## Maintainers
+## Сопровождающие
 
 - Hardware: Matek Systems
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
-Setup Guide:
+Руководство по настройке:
 
 Rcgroups Thread:

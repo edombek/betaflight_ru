@@ -1,6 +1,6 @@
 # Lux Mini F7
 
-## Features
+## Возможности
 
 - ICM20602 Gyro connected via SPI
 - STM32F722
@@ -9,9 +9,9 @@
 - 20x20mm mounting holes
 - PowerSwitch via PinIO (User1)
 
-## Resources
+## Ресурсы
 
-|   Function    | SolderPad/SilkScreen | Resource |   MCU Pin    |            Notes            |
+|    Функция    | SolderPad/SilkScreen | Resource |   MCU Pin    |         Примечания          |
 | :-----------: | :------------------: | :------: | :----------: | :-------------------------: |
 |     SBUS      |         SBUS         |   RX1    |     PA10     |         No Inverter         |
 |     DSM2      |         DSM          |   TX1    |     PA9      | CLI serialrx_halduplex = ON |
@@ -27,7 +27,7 @@
 |     UART3     |       RX3/TX3        |          |   PC11/10    |                             |
 |  PowerSwitch  |         PWR          |  USER1   |     PB10     |                             |
 |    S1 - S4    |        S1-S4         |  M1-M4   | PB6/C8/B7/C9 |   Motor Outputs on bottom   |
-|    Current    |         CRNT         |          |     PC1      |          on bottom          |
+|      Ток      |         CRNT         |          |     PC1      |          on bottom          |
 
 ## Picture
 

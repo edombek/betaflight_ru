@@ -18,7 +18,7 @@ For the MCU to run the firmware from RAM after a reset, the boot address has to 
 
 - click 'Apply'.
 
-## Installation
+## Установка
 
 Since the firmware image is only stored in RAM, this has to be done after every power cycle of the board.
 

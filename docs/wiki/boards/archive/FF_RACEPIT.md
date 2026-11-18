@@ -6,7 +6,7 @@ id: FF_RACEPIT
 
 Applies to RacePIT (v1.x)
 
-## Features
+## Возможности
 
 - Built-in RealPIT for VTX power.
 - More UARTS (Full 6 Uart) for Simultaneous Connections of USB, Runcam Device, GPS, CRFS Rx, Black-box, Bluetooth
@@ -23,7 +23,7 @@ Applies to RacePIT (v1.x)
 - Separate Power Supply for Gyro w/ LDO for Low Noise & High Accuracy
 - Clean and easy to connect VTX have telemetry (Stealth race, Tramp, Unify)
 
-## Hardware
+## Аппаратное обеспечение
 
 - STM32F405 main chip
 - Built-in REALPIT for VTX power supply

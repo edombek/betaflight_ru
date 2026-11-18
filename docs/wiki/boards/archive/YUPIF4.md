@@ -2,43 +2,43 @@
 
 An high quality flight controller for the most demanding pilots by Copperyu.
 
-## Description
+## Описание
 
 The YuPiF4 is a 36x36mm (30.5x30.5 mounting holes) board with an F4 microcontroller.
 
-## MCU, Sensors and Features
+## MCU, датчики и возможности
 
 ### Hardware
 
 - MCU: STM32F405RTG6
 - IMU: ICM-20689 (SPI)
-- IMU Interrupt: Yes
-- BARO: No
-- VCP: Yes
+- Прерывание IMU: Да
+- BARO: Нет
+- VCP: Да
 - Hardware UARTS: 3 with an inverter for SBus
 - Blackbox: SD card slot
 - PPM : A specific pad is available for PPM input
 - Battery Voltage Sensor: Yes, directly connected, no wiring necessary
 - Integrated Voltage Regulator: the board can be powered by your lipo (2S to 6S)
-- Brushed Motor Mosfets: No
+- Мосфеты коллекторных моторов: Нет
 - Motor outputs : can drive up to 6 motors
 - Buttons: Boot0 to enter in DFU mode
 
 ### Features
 
 - Current Sensor: Not implemented
-- BlHeli passthrough: Yes
-- WS2811 Led Strip: Yes (on motor output Pin 5)
-- Transponder: No
+- Passthrough BLHeli: Да
+- LED-лента WS2811: Да (на выходе мотора 5)
+- Транспондер: Нет
 
-## Designers and Maintainers
+## Разработчики и сопровождающие
 
 [RcNet](https://github.com/ted-rcnet) and [FaduF](https://github.com/Faduf)
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 This board is currently in the prototype phase. Only small batches were manufactured for testing.
 
-## Hardware Designs (if available)
+## Аппаратные проекты (если доступны)
 
 The hardware is currently closed source.

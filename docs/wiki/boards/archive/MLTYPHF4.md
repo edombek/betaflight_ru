@@ -6,11 +6,11 @@
 
 [MotoLab Typhoon F4 & VTX Video](https://www.youtube.com/watch?v=h0VcUPcgi8A)
 
-## Description
+## Описание
 
 A complete FC, PDB, VTX, OSD and MicroSD system with F4 CPU on two boards with minimal cabling.
 
-## Hardware
+## Аппаратное обеспечение
 
 ### Typhoon F4 Flight Controller:
 
@@ -69,7 +69,7 @@ vtx_channel values are 1-8 for channel 1-8.
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-typhoon-f4-flight-controller-vtx-combo)
 - [65Drones](https://www.65drones.com/products/motolab-typhoon-f4-flight-controller-and-typhoon-vtx)
 
-### Firmware
+### Прошивка
 
 - Firmware target: MLTYPHF4
 
@@ -79,24 +79,24 @@ The MLTYPHF4 target is included in Betaflight 3.2 and later releases.
 
 https://www.rcgroups.com/forums/showatt.php?attachmentid=10039116&d=1494799003
 
-## Manufacturers and Distributors
+## Производители и дистрибьюторы
 
 Manufactured by MotoLab.
 
-## Designers
+## Разработчики
 
 Moto Moto
 
-## Maintainers
+## Сопровождающие
 
 Moto Moto
-_(add your name here if you help test or contribute code for this board)_
+_(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Similar Targets
+## Похожие таргеты
 
 [MotoLab Tempest F4](MLTEMPF4)
 
-## FAQ & Known Issues
+## FAQ и известные проблемы
 
 #### I can't get it to connect properly in DFU mode!
 
@@ -116,9 +116,9 @@ The Typhoon band and channel can be selected through the Betaflight OSD or CLI. 
 
 The Typhoon FC is intended for use with the VTX specifically. It won't connect easily to other VTXs. The Tempest F4 is designed specifically for use with a Unify Pro and comes with a custom cable for that. The Tempest has the OSD and SD card on the FC board also. If you want to use a Unify, get the Tempest F4.
 
-## Other Resources
+## Другие ресурсы
 
-Setup Guides:
+Руководства по настройке:
 See Post #2 of this thread:
 https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-Troubleshooting
 More in this thread:
