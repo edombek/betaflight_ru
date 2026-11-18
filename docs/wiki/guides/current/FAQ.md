@@ -1,75 +1,75 @@
-# FAQ
+# Частые вопросы (FAQ) {#faq}
 
-The following FAQs are common questions that were asked in Boris' ßF or other RCG threads.
-Many of these do cover Basics but be Aware that some cover specific Versions of ßF Firmware and may be Obsolete for the later Versions of the firmware.
-Therefore be sure to Read the Release Notes to know what commands or features are currently supported.
+Приведённые ниже вопросы часто задавались в ветках Boris' ßF и других ветках RCG.
+Многие из них касаются основ, но учтите: некоторые относятся к конкретным версиям прошивки ßF и могут устареть для более поздних версий.
+Поэтому обязательно читайте Release Notes, чтобы знать, какие команды и функции поддерживаются сейчас.
 
-## Contents
+## Содержание {#contents}
 
-1. [I'm a Newbie, how do I start ?](#im-a-newbie-how-do-i-start-)
-1. [How do I install Betaflight ?](#how-do-i-install-betaflight-)
-1. [What's the history of Betaflight and it's relationship to Cleanflight ?](#whats-the-history-of-betaflight-and-its-relationship-to-cleanflight-)
-1. [What is the difference between Min_check Min_command and Min_throttle and stick inputs ?](#what-is-the-difference-between-min_check-min_command-and-min_throttle-and-stick-inputs-)
-1. [Why wont my FC board arm after upgrading the firmware ?](#why-wont-my-fc-board-arm-after-upgrading-the-firmware-)
-1. [Why is the Gyro light turned off and the 3D Model not moving ?](#why-is-the-gyro-light-turned-off-and-the-3d-model-not-moving-)
-1. [What is Air Mode ?](#what-is-air-mode-)
-1. [How do I enable Air Mode ?](#how-do-i-enable-air-mode-)
-1. [What is Acro Plus ?](#what-is-acro-plus-)
-1. [What is 2khz mode ?](#what-is-2khz-mode-)
-1. [How do I activate 2khz mode ?](#how-do-i-activate-2khz-mode-)
-1. [What Flight Controllers are recommended to get the best out of BetaFlight ?](#what-flight-controllers-are-recommended-to-get-the-best-out-of-betaflight-)
-1. [What are the differences between LuxFloat and Rewrite PID Controllers ?](#what-are-the-differences-between-luxfloat-and-rewrite-pid-controllers-)
-1. [What PIDs do and how do they do it ?](#what-pids-do-and-how-do-they-do-it-)
-1. [Is there a good resource for learning how to tune using Black Box ?](#is-there-a-good-resource-for-learning-how-to-tune-using-black-box-)
-1. [Why does my copter behave erratic after a crash ?](#why-does-my-copter-behave-erratic-after-a-crash-)
-1. [How does yaw_jump_prevention_limit work ?](#how-does-yaw_jump_prevention_limit-work-)
-1. [How should I configure the FailSafe system ?](#how-should-i-configure-the-failsafe-system-)
-1. [What is the best practice for configuring the Throttle end points ?](#what-is-the-best-practice-for-configuring-the-throttle-end-points-)
-1. [How do I configure BLHeli ESCs via BetaFlight ?](#how-do-i-configure-blheli-escs-via-betaflight-)
-1. [Why does my copter flip when trying to takeoff ?](#why-does-my-copter-flip-when-trying-to-takeoff-)
-1. [Will the PIDs change significantly when switching from two-blades to tri-blades ?](#will-the-pids-change-significantly-when-switching-from-two-blades-to-tri-blades-)
-1. [Why do I have issues flashing my new F3 Flight Controller ?](#why-do-i-have-issues-flashing-my-new-f3-flight-controller-)
-1. [Will Betaflight code be merged back into Cleanflight ?](#will-betaflight-code-be-merged-back-into-cleanflight-)
-1. [When I update to the latest version of BetaFlight do I need to recalibrate my ESCs ?](#when-i-update-to-the-latest-version-of-betaflight-do-i-need-to-recalibrate-my-escs-)
-1. [Why do my motors keep accelerating on the bench when I arm without props ?](#why-do-my-motors-keep-accelerating-on-the-bench-when-i-arm-without-props-)
-1. [Why do my motors spin briefly when rebooting the Flight Controller ?](#why-do-my-motors-spin-briefly-when-rebooting-the-flight-controller-)
-1. [If the accelerometer is disabled and FailSafe Activates what happens to the copter ?](#if-the-accelerometer-is-disabled-and-failsafe-activates-what-happens-to-the-copter-)
-1. [Why does my Flight Controller blink/beep lots of times when powering up ?](#why-does-my-flight-controller-blinkbeep-lots-of-times-when-powering-up-)
-1. [My PID D gain value is small after tuning in 2khz mode is that normal ?](#my-pid-d-gain-value-is-small-after-tuning-in-2khz-mode-is-that-normal-)
-1. [Why are the accelerometer Black Box traces so bad in 2KHz mode ?](#why-are-the-accelerometer-black-box-traces-so-bad-in-2khz-mode-)
-1. [How do I get vbat_pid_compensation system working ?](#how-do-i-get-vbat_pid_compensation-system-working-)
-1. [With vbat_pid_compensation are there issues moving from 3S to 4S batteries ?](#with-vbat_pid_compensation-are-there-issues-moving-from-3s-to-4s-batteries-)
-1. [How can I run the PID controller faster than 2kHz ?](#how-can-i-run-the-pid-controller-faster-than-2khz-)
-1. [What is OneShot125, OneShot42 and MultiShot and how do these relate to max_throttle and Looptime ?](#what-is-oneshot125-oneshot42-and-multishot-and-how-do-these-relate-to-max_throttle-and-looptime-)
-1. [How do I go about suggesting Betaflight App enhancements ?](#how-do-i-go-about-suggesting-betaflight-app-enhancements-)
-1. [How do I lower the chance of my copter producing Magic Smoke when powering on ?](#how-do-i-lower-the-chance-of-my-copter-producing-magic-smoke-when-powering-on-)
-1. [Why do we have RC Rate and also Yaw Pitch Roll Rates ?](#why-do-we-have-rc-rate-and-also-yaw-pitch-roll-rates-)
-1. [Why does it matter to prevent motor jitter ?](#why-does-it-matter-to-prevent-motor-jitter-)
-1. [Why when I change something using CLI board crashes ?](#why-when-i-change-something-using-cli-board-crashes-)
-1. [Will MW2.3 PID controller work on default PIDS ?](#will-mw23-pid-controller-work-on-default-pids-)
-1. [How do I keep and then restore my Betaflight Settings each time I upgrade ?](#how-do-i-keep-and-then-restore-my-betaflight-settings-each-time-i-upgrade-)
-1. [What is yaw_jump_prevention_limit and what does it do ?](#what-is-yaw_jump_prevention_limit-and-what-does-it-do-)
-1. [What is yaw_iterm_reset_degrees and what does it do ?](#what-is-yaw_iterm_reset_degrees-and-what-does-it-do-)
-1. [How does Super Expo work ?](#how-does-super-expo-work-)
-1. [How do rates relate to pitch roll & yaw degrees/s ?](#how-do-rates-relate-to-pitch-roll--yaw-degreess-)
-1. [Which Flight Controllers currently use SPI ?](#which-flight-controllers-currently-use-spi-)
-1. [Which HEX target do I download and flash to my Flight Controller ?](#which-hex-target-do-i-download-and-flash-to-my-flight-controller-)
-1. [How do I setup for reversed prop rotation ?](#how-do-i-setup-for-reversed-prop-rotation-)
-1. [What is a recommended FC and esc setup to run at 8khz, also i see reference to 4/4 or 4/4/32 or 8/8, what are these referring to?](#what-is-a-recommended-fc-and-esc-setup-to-run-at-8khz-also-i-see-reference-to-44-or-4432-or-88-what-are-these-referring-to-)
-1. [Is PID tuning any different at different PIDC rates ?](#is-pid-tuning-any-different-at-different-pidc-rates-)
-1. [What is the difference in PIDC Iterm in bF versions ?](#what-is-the-difference-in-pidc-iterm-in-bf-versions-)
-1. [How to setup blackbox record rate with onboard dataflash ?](#how-to-setup-blackbox-record-rate-with-onboard-dataflash-)
-1. [How to setup the rates and SuperExpo ?](#how-to-setup-the-rates-and-superexpo-)
-1. [What is the story on the different Rates and Expos ?](#what-is-the-story-on-the-different-rates-and-expos-)
-1. [How do I solve Yaw twitches or mid throttle oscillations ?](#how-do-i-solve-yaw-twitches-or-mid-throttle-oscillations-)
-1. [Is there a way to download blackbox logs through a terminal client ?](#is-there-a-way-to-download-blackbox-logs-through-a-terminal-client-)
-1. [Why do LED strips not work ?](#why-do-led-strips-not-work-)
-1. [Recently with the temps dropping, my quad has started to develop a random twitch. Anyone else experience random issues when it's 20'ish degree's F outside ?](#recently-with-the-temps-dropping-my-quad-has-started-to-develop-a-random-twitch-anyone-else-experience-random-issues-when-its-20ish-degrees-f-outside-)
-1. [Why can't I connect to my flight controller using MSP over UART1?](#why-cant-i-connect-to-my-flight-controller-using-msp-over-uart1-broken-usb)
-1. [Is it possible that we can flash the FrSky receivers thru the flight controller like we now flash the ESC?](#is-it-possible-that-we-can-flash-the-frsky-receivers-thru-the-flight-controller-like-we-now-flash-the-esc)
-1. [Is there a way to dismiss the OSD post flight statistics screen?](#is-there-a-way-to-dismiss-the-osd-post-flight-statistics-screen)
+1. [Я новичок, с чего начать?](#im-a-newbie-how-do-i-start-)
+1. [Как установить Betaflight?](#how-do-i-install-betaflight-)
+1. [Какова история Betaflight и его связь с Cleanflight?](#whats-the-history-of-betaflight-and-its-relationship-to-cleanflight-)
+1. [В чём разница между Min_check, Min_command, Min_throttle и входами стиков?](#what-is-the-difference-between-min_check-min_command-and-min_throttle-and-stick-inputs-)
+1. [Почему плата FC не армируется после обновления прошивки?](#why-wont-my-fc-board-arm-after-upgrading-the-firmware-)
+1. [Почему индикатор гироскопа выключен и 3D-модель не двигается?](#why-is-the-gyro-light-turned-off-and-the-3d-model-not-moving-)
+1. [Что такое Air Mode?](#what-is-air-mode-)
+1. [Как включить Air Mode?](#how-do-i-enable-air-mode-)
+1. [Что такое Acro Plus?](#what-is-acro-plus-)
+1. [Что такое режим 2 кГц?](#what-is-2khz-mode-)
+1. [Как активировать режим 2 кГц?](#how-do-i-activate-2khz-mode-)
+1. [Какие полётные контроллеры рекомендуются для максимальной отдачи от Betaflight?](#what-flight-controllers-are-recommended-to-get-the-best-out-of-betaflight-)
+1. [В чём различия между PID-контроллерами LuxFloat и Rewrite?](#what-are-the-differences-between-luxfloat-and-rewrite-pid-controllers-)
+1. [Что делают PID и как они это делают?](#what-pids-do-and-how-do-they-do-it-)
+1. [Есть ли хороший ресурс для обучения настройке с помощью Blackbox?](#is-there-a-good-resource-for-learning-how-to-tune-using-black-box-)
+1. [Почему коптер ведёт себя нестабильно после краша?](#why-does-my-copter-behave-erratic-after-a-crash-)
+1. [Как работает yaw_jump_prevention_limit?](#how-does-yaw_jump_prevention_limit-work-)
+1. [Как настроить систему failsafe?](#how-should-i-configure-the-failsafe-system-)
+1. [Как правильно настраивать конечные точки газа?](#what-is-the-best-practice-for-configuring-the-throttle-end-points-)
+1. [Как настроить ESC BLHeli через Betaflight?](#how-do-i-configure-blheli-escs-via-betaflight-)
+1. [Почему коптер переворачивается при взлёте?](#why-does-my-copter-flip-when-trying-to-takeoff-)
+1. [Сильно ли изменятся PID при переходе с двухлопастных на трёхлопастные пропеллеры?](#will-the-pids-change-significantly-when-switching-from-two-blades-to-tri-blades-)
+1. [Почему возникают проблемы с прошивкой нового полётного контроллера F3?](#why-do-i-have-issues-flashing-my-new-f3-flight-controller-)
+1. [Будет ли код Betaflight объединён обратно с Cleanflight?](#will-betaflight-code-be-merged-back-into-cleanflight-)
+1. [Нужно ли перекалибровывать ESC при обновлении до последней версии Betaflight?](#when-i-update-to-the-latest-version-of-betaflight-do-i-need-to-recalibrate-my-escs-)
+1. [Почему моторы продолжают раскручиваться на стенде при армировании без пропеллеров?](#why-do-my-motors-keep-accelerating-on-the-bench-when-i-arm-without-props-)
+1. [Почему моторы кратковременно крутятся при перезагрузке полётного контроллера?](#why-do-my-motors-spin-briefly-when-rebooting-the-flight-controller-)
+1. [Что произойдёт с коптером, если акселерометр отключён и сработает failsafe?](#if-the-accelerometer-is-disabled-and-failsafe-activates-what-happens-to-the-copter-)
+1. [Почему полётный контроллер много раз мигает и пищит при включении?](#why-does-my-flight-controller-blinkbeep-lots-of-times-when-powering-up-)
+1. [После настройки в режиме 2 кГц значение D-усиления PID маленькое — это нормально?](#my-pid-d-gain-value-is-small-after-tuning-in-2khz-mode-is-that-normal-)
+1. [Почему графики акселерометра в Blackbox так плохи в режиме 2 кГц?](#why-are-the-accelerometer-black-box-traces-so-bad-in-2khz-mode-)
+1. [Как заставить работать систему vbat_pid_compensation?](#how-do-i-get-vbat_pid_compensation-system-working-)
+1. [Возникают ли проблемы с vbat_pid_compensation при переходе с батарей 3S на 4S?](#with-vbat_pid_compensation-are-there-issues-moving-from-3s-to-4s-batteries-)
+1. [Как запустить PID-контроллер быстрее 2 кГц?](#how-can-i-run-the-pid-controller-faster-than-2khz-)
+1. [Что такое OneShot125, OneShot42 и MultiShot и как они связаны с max_throttle и looptime?](#what-is-oneshot125-oneshot42-and-multishot-and-how-do-these-relate-to-max_throttle-and-looptime-)
+1. [Как предложить улучшения для Betaflight App?](#how-do-i-go-about-suggesting-betaflight-app-enhancements-)
+1. [Как снизить вероятность появления «волшебного дыма» при включении коптера?](#how-do-i-lower-the-chance-of-my-copter-producing-magic-smoke-when-powering-on-)
+1. [Почему есть RC Rate, а также Yaw, Pitch и Roll Rates?](#why-do-we-have-rc-rate-and-also-yaw-pitch-roll-rates-)
+1. [Почему важно предотвращать дрожание моторов?](#why-does-it-matter-to-prevent-motor-jitter-)
+1. [Почему плата зависает, когда я что-то меняю через CLI?](#why-when-i-change-something-using-cli-board-crashes-)
+1. [Будет ли PID-контроллер MW2.3 работать с PID по умолчанию?](#will-mw23-pid-controller-work-on-default-pids-)
+1. [Как сохранять и затем восстанавливать настройки Betaflight при каждом обновлении?](#how-do-i-keep-and-then-restore-my-betaflight-settings-each-time-i-upgrade-)
+1. [Что такое yaw_jump_prevention_limit и что он делает?](#what-is-yaw_jump_prevention_limit-and-what-does-it-do-)
+1. [Что такое yaw_iterm_reset_degrees и что он делает?](#what-is-yaw_iterm_reset_degrees-and-what-does-it-do-)
+1. [Как работает Super Expo?](#how-does-super-expo-work-)
+1. [Как rates соотносятся с градусами/с по тангажу, крену и рысканию?](#how-do-rates-relate-to-pitch-roll--yaw-degreess-)
+1. [Какие полётные контроллеры сейчас используют SPI?](#which-flight-controllers-currently-use-spi-)
+1. [Какой HEX-таргет скачивать и прошивать в полётный контроллер?](#which-hex-target-do-i-download-and-flash-to-my-flight-controller-)
+1. [Как настроить обратное вращение пропеллеров?](#how-do-i-setup-for-reversed-prop-rotation-)
+1. [Какая рекомендуемая связка FC и ESC для работы на 8 кГц, и что означают 4/4, 4/4/32 или 8/8?](#what-is-a-recommended-fc-and-esc-setup-to-run-at-8khz-also-i-see-reference-to-44-or-4432-or-88-what-are-these-referring-to-)
+1. [Отличается ли настройка PID при разных частотах PIDC?](#is-pid-tuning-any-different-at-different-pidc-rates-)
+1. [В чём разница в I-составляющей PIDC между версиями BF?](#what-is-the-difference-in-pidc-iterm-in-bf-versions-)
+1. [Как настроить частоту записи blackbox при встроенной dataflash?](#how-to-setup-blackbox-record-rate-with-onboard-dataflash-)
+1. [Как настроить rates и SuperExpo?](#how-to-setup-the-rates-and-superexpo-)
+1. [Какова история различных Rates и Expo?](#what-is-the-story-on-the-different-rates-and-expos-)
+1. [Как устранить дёргание по рысканию или колебания на среднем газу?](#how-do-i-solve-yaw-twitches-or-mid-throttle-oscillations-)
+1. [Можно ли скачать логи blackbox через терминальный клиент?](#is-there-a-way-to-download-blackbox-logs-through-a-terminal-client-)
+1. [Почему светодиодные ленты не работают?](#why-do-led-strips-not-work-)
+1. [С похолоданием мой квад начал случайно дёргаться. У кого-то ещё есть случайные проблемы при температуре около 20 °F на улице?](#recently-with-the-temps-dropping-my-quad-has-started-to-develop-a-random-twitch-anyone-else-experience-random-issues-when-its-20ish-degrees-f-outside-)
+1. [Почему не удаётся подключиться к полётному контроллеру через MSP по UART1?](#why-cant-i-connect-to-my-flight-controller-using-msp-over-uart1-broken-usb)
+1. [Можно ли прошивать приёмники FrSky через полётный контроллер, как мы теперь прошиваем ESC?](#is-it-possible-that-we-can-flash-the-frsky-receivers-thru-the-flight-controller-like-we-now-flash-the-esc)
+1. [Можно ли закрыть экран послеполётной статистики OSD?](#is-there-a-way-to-dismiss-the-osd-post-flight-statistics-screen)
 
-**If your question is not listed above then please check the following pages:**
+**Если вашего вопроса нет в списке, проверьте следующие страницы:**
 
 http://github.com/borisbstyle/betaflight/wiki/Betaflight-specific-CLI-commands
 
@@ -77,100 +77,100 @@ http://github.com/borisbstyle/betaflight/wiki/BetaFlight-Deep-Dive
 
 ---
 
-## Im a Newbie how do I start ?
+## Я новичок, как начать? {#im-a-newbie-how-do-i-start-}
 
-Start with the following video that gives a very comprehensive guide on Betaflight and the best practice approach for it's configuration:
+Начните со следующего видео — в нём дан очень подробный обзор Betaflight и лучших практик его настройки:
 http://www.youtube.com/watch?v=xSzO6HP6yzs
 
-Also take a look at the **[MultiWii Wiki](http://www.multiwii.com/wiki/?title=Main_Page)**, then the **[Naze32 Manual](http://www.abusemark.com/downloads/naze32_rev2.pdf)**, the CF docs in Github an finally the ßF Github docs and this Wiki.
+Также загляните в **[MultiWii Wiki](http://www.multiwii.com/wiki/?title=Main_Page)**, затем в **[руководство Naze32](http://www.abusemark.com/downloads/naze32_rev2.pdf)**, документацию CF на Github и, наконец, документацию ßF на Github и эту Wiki.
 
-Fast and easy configuration tutorial: https://youtu.be/tlfBlgcpink
+Быстрый и простой урок по настройке: https://youtu.be/tlfBlgcpink
 
-Videos on Cleanflight throttle parameter configuration (RC input verse outputs to ESCs):
+Видео о настройке параметров газа Cleanflight (вход RC и выходы на ESC):
 http://www.rcgroups.com/forums/showpost.php?p=34144329&postcount=20469
 
-See the next FAQ topic ("How do I install Betaflight") when you are ready.
+Когда будете готовы, переходите к следующей теме FAQ — «Как установить Betaflight».
 
-## How do I install Betaflight ?
+## Как установить Betaflight? {#how-do-i-install-betaflight-}
 
-Read the [Firmware Installation](/docs/wiki/getting-started/firmware-installation) support page.
+Прочитайте страницу поддержки [Установка прошивки](/docs/wiki/getting-started/firmware-installation).
 
-## What's the history of Betaflight and it's relationship to Cleanflight ?
+## История Betaflight и его связь с Cleanflight {#whats-the-history-of-betaflight-and-its-relationship-to-cleanflight-}
 
-A little history. This all started with OpenSource MultiWii code based on Arduino 8-bit boards. When the 32-bit STM32 processors become available the MultiWii code was ported to the STM32 and was called BaseFlight. Due to politics others forked the BaseFlight code to CleanFlight. More recently Boris decided that he could possibly make improvements on the way the PID control loop works and forked an Experimental version as BetaFlight.
-Therefore documentation on ßF and CF tends to only show what is new or changed and the documentation of previous Firmware must be read.
+Немного истории. Всё началось с открытого кода MultiWii для 8-битных плат Arduino. Когда появились 32-битные процессоры STM32, код MultiWii был портирован на STM32 и получил название BaseFlight. Из-за разногласий в сообществе код BaseFlight был отделён и назван CleanFlight. Позже Boris решил, что сможет улучшить работу цикла PID-регулирования, и создал экспериментальную ветку — BetaFlight.
+Поэтому документация по ßF и CF обычно показывает только новое или изменённое, а документацию предыдущих версий прошивки приходится читать отдельно.
 
-## What is the difference between Min_Check Min_command and Min_throttle and stick inputs ?
+## В чём разница между Min_Check, Min_command, Min_throttle и входами стиков? {#what-is-the-difference-between-min_check-min_command-and-min_throttle-and-stick-inputs-}
 
-From MasterZap
+От MasterZap
 
-min_check has nothing to do with ESC's ....
+min_check не имеет никакого отношения к ESC....
 
-min_command is the value sent when disarmed (or when armed and motor stop is on, i.e. when we want the motors not to spin).
-min_throttle is the value sent when armed (with motor stop off)
+min_command — это значение, отправляемое при разarmировании (или при армировании с включённым motor stop, то есть когда мы хотим, чтобы моторы не вращались).
+min_throttle — это значение, отправляемое при армировании (с выключенным motor stop).
 
-min_check is about stick command and only matters towards your actual throttle stick. It has no effect on what is sent to the ESC.
+min_check относится к командам стиками и важен только для вашего реального стика газа. На то, что отправляется в ESC, он не влияет.
 
-The misunderstanding of this comes from the fact that your throttle stick doesn't even begin "working" until you are above min_check. People try explaining this with sentences like "the FC will map min_check to min_throttle", which while true, makes people believe there is this relation. There is no relation. All that is being said is "the flight controller only cares about the range above min_check up to full throttle, and will remap that range into the 0%-100% input to the flight controller, which then outputs whatever it wants to the motors"
+Непонимание возникает из-за того, что ваш стик газа начинает «работать» только когда вы поднимаетесь выше min_check. Люди объясняют это фразами вроде «FC отображает min_check на min_throttle» — и хотя это верно, у людей создаётся впечатление, что такая связь есть. Никакой связи нет. На самом деле имеется в виду вот что: «полётный контроллер учитывает только диапазон от min_check до полного газа и переносит этот диапазон на вход 0–100 %, а затем выдаёт моторам то, что считает нужным».
 
-From waltr
+От waltr
 
-In general (all channels) min_check & max_check are only for Stick commands. then ONLY on throttle channel min_check is used in the code for Arming and PID controller depending on other settings (pid_at_min_throttle, AirMode, etc).
-mid_rc (Note: this is incorrectly label throttle middle in the CF config GUI) is telling the FC what your Stick Center value is, typically 1500 but may be 1520 on some radios. mid_rc is NOT used on throttle channel.
+В целом (для всех каналов) min_check и max_check нужны только для команд стиками. Затем ТОЛЬКО на канале газа min_check используется в коде для армирования и PID-контроллера в зависимости от других настроек (pid_at_min_throttle, AirMode и т. п.).
+mid_rc (примечание: в GUI CF configurator эта настройка ошибочно подписана как середина газа) сообщает FC значение центра ваших стиков — обычно 1500, но на некоторых аппаратурах 1520. mid_rc НЕ используется на канале газа.
 
-The default max_throttle of 1850 comes from MultiWii and is a SAFE max value for ALL ESCs.
-Code from MW2.3 config.h file
+Значение max_throttle по умолчанию, 1850, пришло из MultiWii и является БЕЗОПАСНЫМ максимумом для ВСЕХ ESC.
+Код из файла config.h MW2.3
 
 /\***\*\*\*\*\*\*\***\*\*\*\*\***\*\*\*\*\*\*\*** Motor maxthrottle **\*\***\*\***\*\***\*\*\***\*\***\*\***\*\***/
 /_ this is the maximum value for the ESCs at full power, this value can be increased up to 2000 _/
 #define MAXTHROTTLE 1850
 
-DEADBAND is only removing stick center value (all channels except throttle) to eliminate stick center jitter and non-returning to exactly 1500. no more, no less. Do not use this term for anything else.
+DEADBAND лишь убирает значения в центре стиков (все каналы, кроме газа), чтобы исключить дрожание в центре и неточный возврат ровно к 1500. Не больше и не меньше. Не используйте этот термин для чего-либо ещё.
 
-Reading the MultiWii WIKI and even the MultiWii code config.h file will help to understand what these values are. A link is in the ßF Wiki, FAQ: getting started.
+Чтение WIKI MultiWii и даже файла config.h кода MultiWii поможет понять, что это за значения. Ссылка есть в Wiki ßF, в разделе FAQ: начало работы.
 
-In CF and ßF the expected stick end point values are set with (I don't know in what versions these came about but were not in the original port of MW to BF code):
-Code:
+В CF и ßF ожидаемые конечные точки стиков задаются так (не знаю, в каких версиях они появились, но в исходном порте кода MW в BF их не было):
+Код:
 
-## rxrange
+## rxrange {#rxrange}
 
 rxrange 0 1000 2000
 rxrange 1 1000 2000
 rxrange 2 1000 2000
 rxrange 3 1000 2000
 
-These can be adjusted for radios that can not meet the standard values. These can also be used to Reverse a Stick's direction by swapping the End Point values: Example- rxrange 0 2000 1000 reverses the Roll stick.
-The FC firmware uses the mid_rc and these to calculate a stick value to hand off to the PIDC code. max_check is NOT used here.
+Их можно скорректировать для аппаратур, которые не выдают стандартные значения. Также их можно использовать для реверса направления стика, поменяв конечные точки местами. Пример: rxrange 0 2000 1000 меняет направление стика крена.
+Прошивка FC использует mid_rc и эти значения, чтобы вычислить значение стика и передать его в код PIDC. max_check здесь НЕ используется.
 
-If a channel does not get to these end points then the FC will simply not see full movement, either on one side or both. This is one reason I and others and the MW Wiki and CF docs state to adjust the radios stick end points to these defaults. The other is ensuring the stick exceed the min_check, max_check thresholds so stick commands work.
+Если канал не доходит до этих конечных точек, FC просто не увидит полного отклонения — с одной стороны или с обеих. Именно поэтому я, другие авторы, WIKI MW и документация CF советуют подгонять конечные точки стиков аппаратуры к этим значениям по умолчанию. Второй аргумент — стик должен выходить за пороги min_check и max_check, чтобы работали команды стиками.
 
-Another explanation from Joshua Bardwell:
-Max and min channel values are determined by the rxrange command. They default to 1000 and 2000. Max_check and min_check are used to decide if you are entering a stick command. Here is the kicker--how do you disarm the copter if yaw is active? You would have to go full deflection and the copter would yaw like crazy. In order to address this, when the throttle is below min_check, and when stick arming is used (vs. switch arming), the yaw input is disabled. If you are using motor_stop, the motors also stop running when the throttle is below min_check. Sometimes, this behavior is referred to as a deadzone at the bottom of the throttle stick travel. Many people refer to this as Deadband but causes much confusion with stick center DEADBAND CLI settings, therefore DEADZONE is preferred
+Ещё одно объяснение от Joshua Bardwell:
+Максимальное и минимальное значения каналов определяются командой rxrange. По умолчанию это 1000 и 2000. max_check и min_check используются, чтобы определить, вводите ли вы команду стиками. А теперь главное: как разarmироваться, если активно рыскание? Пришлось бы отклонить стик до упора, и коптер закрутился бы как сумасшедший. Чтобы этого избежать, когда газ ниже min_check и используется армирование стиками (а не переключателем), вход рыскания отключается. Если вы используете motor_stop, моторы также останавливаются, когда газ ниже min_check. Иногда такое поведение называют мёртвой зоной в нижней части хода стика газа. Многие называют это Deadband, но это путает с CLI-настройкой DEADBAND для центра стиков, поэтому предпочтителен термин DEADZONE.
 
-You can see that there is no need for a corresponding disabling of inputs at the top of the throttle range, because you never input any stick commands that require the top of the range when you are flying. The only stick command that is input when you are flying is disarm, and that is low yaw and low throttle. So there is a dead space at the bottom of the throttle range (below min_check) but no dead space at the top of any channel range.
+Как видите, отключать входы в верхней части диапазона газа не нужно: в полёте вы никогда не вводите команды стиками, требующие верхней части диапазона. Единственная команда стиками в полёте — разarmирование, а это низкое рыскание и низкий газ. Так что мёртвая зона есть в нижней части диапазона газа (ниже min_check), но в верхней части диапазона любого канала её нет.
 
-Videos by Joshua Bardwell:
-Cleanflight throttle parameter configuration -
-Part 1: http://www.youtube.com/watch?v=WFU3VewGbbA
-Part 2: http://www.youtube.com/watch?v=YNRl0OTKRGA
+Видео Joshua Bardwell:
+Настройка параметров газа Cleanflight —
+Часть 1: http://www.youtube.com/watch?v=WFU3VewGbbA
+Часть 2: http://www.youtube.com/watch?v=YNRl0OTKRGA
 
-## Why wont my FC board arm after upgrading the firmware ?
+## Почему плата FC не армируется после обновления прошивки? {#why-wont-my-fc-board-arm-after-upgrading-the-firmware-}
 
-Check the following:
+Проверьте следующее:
 
-- Perform a full chip erase while flashing the firmware.
-- You can't arm the FC while in the CLI. The status light flashes rapidly.
-- Try calibrating the accelerometer.
-- Check RX basics (see below)
-- Reduce the amount of aux channels to reduce time for task RX
-- If the status light flashes slowly then the CPU could be over-taxed (see below).
-- Gyro didn't CAL upon FC boot-up due to the copter moving. Copter MUST NOT move to cal gyro. An LED (and beeper if connected) will flash three times when Gyro Cals. If it did not cal then do a Gyro CAL stick command or increase the Moron_threshold or enable cal gyro upon Arming (new is 3.0).
-- Copter Tilted more than the 'small_angle' setting. Increase small_angle. To Arm at any angle set this to 180.
+- Выполните полное стирание чипа при прошивке.
+- Нельзя армировать FC, находясь в CLI. Светодиод статуса быстро мигает.
+- Попробуйте откалибровать акселерометр.
+- Проверьте основы RX (см. ниже).
+- Уменьшите количество каналов AUX, чтобы сократить время задачи RX.
+- Если светодиод статуса мигает медленно, процессор может быть перегружен (см. ниже).
+- Гироскоп не откалибровался при загрузке FC из-за движения коптера. При калибровке гироскопа коптер НЕ ДОЛЖЕН двигаться. Когда гироскоп калибруется, светодиод (и бипер, если подключён) мигает три раза. Если калибровка не прошла, выполните команду калибровки гироскопа стиками, либо увеличьте Moron_threshold, либо включите калибровку гироскопа при армировании (новое в 3.0).
+- Коптер наклонён сильнее, чем допускает настройка small_angle. Увеличьте small_angle. Чтобы армироваться при любом угле, установите 180.
 
-There is a new task scheduler present in firmware versions greater than 2.2.0 If upgrading from a version prior to this, then check to see if the FC status light is flashing. If it is then this indicates that there is not enough processing time to complete all the features that have been enabled.
-On newer versions on the ßF Configurator the CPU loading is displayed in the Status bar and MUST be less then 100%, preferably less than 50%. If at 100% then decrease the LOOP Rates (Gyro and/or PID), click Save and Reboot and recheck CPU loading.
+В прошивках новее 2.2.0 появился новый планировщик задач. Если вы обновляетесь с более старой версии, проверьте, мигает ли светодиод статуса FC. Если мигает, это означает, что времени обработки не хватает на все включённые функции.
+В новых версиях ßF Configurator загрузка CPU отображается в строке состояния и ДОЛЖНА быть меньше 100 %, желательно меньше 50 %. Если она 100 %, уменьшите частоты цикла (гироскопа и/или PID), нажмите Save and Reboot и снова проверьте загрузку CPU.
 
-In the CLI type the _tasks_ command and check the results:
+В CLI введите команду tasks и проверьте результат:
 
 ```
 # tasks
@@ -188,10 +188,10 @@ Task list:
 11 - DISPLAY, max = 130302 us, avg = 26263 us, total = 5115 ms
 ```
 
-This shows that the copter has Display, Magnetometer, Barometer & Accelerometer systems enabled.
-Try disabling **each one in turn** until the CPU loading is under 100%.
+Здесь видно, что на коптере включены Display, магнитометр, барометр и акселерометр.
+Попробуйте отключать **их по очереди**, пока загрузка CPU не опустится ниже 100 %.
 
-The list of CLI commands to achieve this are (this can be done in the newer Configurator):
+Список команд CLI для этого (в новом Configurator это можно сделать через интерфейс):
 
 ```
 feature -DISPLAY
@@ -200,24 +200,24 @@ set baro_hardware = NONE
 set acc_hardware = NONE
 ```
 
-Disabling the Accelerometer will force the copter into Acro mode (no self-leveling in Level and Horizon modes).
+Отключение акселерометра переводит коптер в режим Acro (без самовыравнивания в режимах Level и Horizon).
 
-**Important:** Remember to save the CLI settings and exit the CLI (otherwise the board will not arm!)
+**Важно:** не забудьте сохранить настройки CLI и выйти из CLI (иначе плата не армируется!).
 
-One other method to free-up the CPU is to:
+Ещё один способ освободить CPU:
 
-- Move from PID controller LuxFloat to MWREWRITE (Pre-ßF3.0)as the later requires less CPU power.
-- Move from PID controller BetaFlight to Legacy (ßF3.0)as the later requires less CPU power.
-- Disable soft serial.
+- Перейти с PID-контроллера LuxFloat на MWREWRITE (до ßF3.0), так как последний требует меньше ресурсов CPU.
+- Перейти с PID-контроллера BetaFlight на Legacy (ßF3.0), так как последний требует меньше ресурсов CPU.
+- Отключить soft serial.
 
-Do not forget to check the Basics.
-Use the Receiver Tab and check that each stick moves the correct channel slider and the slider moves in the correct direction. If the wrong channel slider moves, then check the channel MAP (eg AETR instead of TAER).
-Also check that the stick End Point values are still correct. Min/max stick ends points should be 1000/2000. For more information take a look at the Question called "What is the best practice for configuring the Throttle end points".
-Make sure your throttle stick's minimum value is lower than min_check! If in the modes tab you see that the quad should be arming but isn't, use "set min_check" and make sure that it is greater than the lowest throttle value in the receiver tab.
+Не забывайте проверять основы.
+Откройте вкладку Receiver и убедитесь, что каждый стик двигает нужный ползунок канала и ползунок движется в правильном направлении. Если двигается не тот канал, проверьте карту каналов (например, AETR вместо TAER).
+Также проверьте, что конечные точки стиков по-прежнему верны. Минимум и максимум стиков должны быть 1000/2000. Подробнее см. вопрос «Как правильно настраивать конечные точки газа».
+Убедитесь, что минимальное значение стика газа ниже min_check! Если на вкладке Modes видно, что квад должен армироваться, но этого не происходит, используйте set min_check и убедитесь, что значение больше минимального газа на вкладке Receiver.
 
-Is the Accelerometer Calibrated? Needs to be done once to allow arming.
+Акселерометр откалиброван? Это нужно сделать один раз, чтобы разрешить армирование.
 
-To determine if the ACC or other sensor enabled is causing problems use the "status" command in the CLI. The "System load" must be less than 100%. If greater than 100% then the processor has too many things to do.
+Чтобы понять, вызывает ли проблемы акселерометр или другой включённый датчик, используйте команду status в CLI. «System load» должно быть меньше 100 %. Если больше 100 %, процессор перегружен задачами.
 
 ```
 	# status
@@ -226,42 +226,42 @@ To determine if the ACC or other sensor enabled is causing problems use the "sta
 	Cycle Time: 491, I2C Errors: 0, config size: 1308
 ```
 
-## Why is the Gyro light turned off and the 3D Model not moving ?
+## Почему индикатор гироскопа выключен и 3D-модель не двигается? {#why-is-the-gyro-light-turned-off-and-the-3d-model-not-moving-}
 
-This is a side effect of the accelerometer being disabled. When connected to the Flight Controller via USB, the 3D model in Cleanflight Configurator depends on the accelerometer to rotate properly when the multirotor is moved around. The gyro light being off is just a glitch in the Configurator. Neither of these are anything to worry about, it is perfectly normal.
+Это побочный эффект отключения акселерометра. При подключении к полётному контроллеру по USB 3D-модель в Cleanflight Configurator использует акселерометр, чтобы правильно поворачиваться при перемещении мультикоптера. Выключенный индикатор гироскопа — просто глюк Configurator. Ни то, ни другое не повод для беспокойства, это совершенно нормально.
 
-When you change your looptime in the Configurator (or via CLI command) to a faster speed than the defaults, Betaflight will automatically disable the accelerometer on some targets to free up processing power and allow the faster looptime.
+Когда вы уменьшаете looptime в Configurator (или командой CLI) до более высокой частоты, чем по умолчанию, Betaflight на некоторых таргетах автоматически отключает акселерометр, чтобы освободить ресурсы процессора и обеспечить более быстрый цикл.
 
-## What is Air Mode ?
+## Что такое Air Mode? {#what-is-air-mode-}
 
-Some users were mailing Boris about the fact their radios couldn't be configured to have Idle up switch and asking him to implement something similar in the software. Boris initially thought that this could simply just be achieved with activating the "Iterm" from zero throttle together with P and D which were already done with "pid_at_min_throttle" feature. Somehow this wasn't giving the satisfying results. It still felt weak and unresponsive. Boris was trying to wrap his head around why this was the case ! We got our P, I and D on the ground....so why isn't fully stabilizing?
+Некоторые пользователи писали Boris о том, что их аппаратуры не позволяют настроить переключатель Idle up, и просили реализовать что-то подобное в прошивке. Сначала Boris думал, что этого можно добиться простой активацией «Iterm» с нулевого газа вместе с P и D, что уже делала функция «pid_at_min_throttle». Но почему-то это не давало удовлетворительного результата. Всё равно ощущалось вяло и неотзывчиво. Boris пытался понять, почему так! У нас есть P, I и D на земле....так почему же аппарат не стабилизируется полностью?
 
-After some readings in other open source projects and some of the older discussions, he realized that the key for this was in the mixer logic as someone already had a proof of concept code to improve it, which is pretty much scaling the PID's to our throttle level and stopping the stabilization when one motor reaches min throttle. Now Boris understood why folks always preferred this Idle up switch as it was automatically gaining a little bit more stabilization. But this is just a workaround where you loose some throttle below! The current mixer logic sounds reasonable as the early developers were always considering the low throttle values as a NON flying situation. Guess what? In 2015 we fly a lot with 0 or low throttle and especially in the mini quad scene! This has to be changed! The real answer lies in smarter mixer approach where the calculated PID output would always consider the maximum available motor output range to be able to get the desired correction.
+Почитав другие открытые проекты и старые обсуждения, он понял, что ключ кроется в логике микшера: у кого-то уже был прототип кода для её улучшения — по сути, масштабирование PID под уровень газа и прекращение стабилизации, когда один мотор доходит до минимального газа. Теперь Boris понял, почему люди всегда предпочитали этот переключатель Idle up: он автоматически добавлял немного стабилизации. Но это лишь обходной путь, при котором вы теряете часть газа снизу! Текущая логика микшера кажется разумной, ведь ранние разработчики всегда считали низкие значения газа неполётной ситуацией. А знаете что? В 2015 году мы много летаем на нулевом или низком газу, особенно в среде мини-квадов! Это нужно менять! Настоящий ответ — в более умном подходе к микшеру, где рассчитанный выход PID всегда учитывает максимально доступный диапазон выходов моторов, чтобы получить нужную коррекцию.
 
-With AIR mode the copter will always think it's in the "AIR" and will always try to correct as fast as possible and never become weak. We of course need this stabilization once in AIR! This has it's consequences for our ground situations which you have to be aware of. With Air mode it would mean that the motors could be spooling up after arming, but there is some protection built for that. When you arm and keep throttle stick low (below min check) it will know it is on the ground and the motors will not spool up. Once you move your throttle to higher position for more than 1 second and pitch and roll are not centered anymore it will fully activate the stabilization with 0 throttle! So you have to be aware that if you would land very quickly after first take off that the motors now are able to spool up as the copter thinks its flying and has max ability to correct. Don't worry you can disarm now or you can keep throttle low with roll + pitch stick centered and it will still spool down or at least it will not spool up anymore.
+С AIR mode коптер всегда считает, что он в «воздухе», и всегда старается корректироваться как можно быстрее, никогда не становясь вялым. Разумеется, в воздухе такая стабилизация нужна! Но это имеет последствия для ситуаций на земле, о которых надо знать. С Air mode моторы могут раскручиваться после армирования, но для этого предусмотрена защита. Когда вы армируетесь и держите стик газа низко (ниже min check), контроллер понимает, что аппарат на земле, и моторы не раскручиваются. Как только вы поднимете газ выше и продержите так больше 1 секунды, а тангаж и крен уже не в центре, стабилизация полностью включится даже при нулевом газе! Поэтому учтите: если вы сядете очень быстро после первого взлёта, моторы теперь могут раскрутиться, так как коптер считает, что летит, и имеет максимальные возможности для коррекции. Не волнуйтесь: можно разarmироваться, либо держать газ низко, а стики крена и тангажа в центре — тогда моторы всё равно сбросят обороты или, по крайней мере, перестанут раскручиваться.
 
-### A quicky explanation from ctzsnooze:
+### Короткое объяснение от ctzsnooze: {#a-quicky-explanation-from-ctzsnooze}
 
-Let's say you have PID_at_min_throttle enabled, pull throttle back to zero, so that all motors are at min_throttle, and pull the roll stick to the right quickly. The left two motors will speed up, but the right two can't go any slower. So only the left two, in speeding up, contribute to getting the roll going.
-Contrast this to a right roll at hover throttle. The PID requested is the same as for the roll above, and the left two motors speed up to the same extent. But the right two can go slower than hover rpm, and they do.
-That's why, before airmode, even if idle up was enabled, or PID_at_min_throttle enabled, a roll at hover throttle would always be quicker than a roll at zero throttle.
-What airmode does is to compensate for the motors that can't slow down. With airmode enabled, as soon as the mixer determines that some motors have to go to min_throttle, the other motors are sped up accordingly, so that the differential required to generate the turn is the same as it would be hat hover throttle.
-Hence airmode maintains roll rate when any of the contributing motors hit zero (or max) throttle. It ensures consistency of roll rate at extreme throttle values.
-That's how airmode is different from pId-at-min-throttle.
+Допустим, у вас включён PID_at_min_throttle, вы убрали газ в ноль, так что все моторы на min_throttle, и резко отклонили стик крена вправо. Левые два мотора ускорятся, а правые два медленнее уже не могут. Значит, в раскрутку крена вносят вклад только левые два мотора за счёт ускорения.
+Сравните с креном вправо на газе висения. Запрошенный PID такой же, как в предыдущем случае, и левые два мотора ускоряются на столько же. Но правые два могут вращаться медленнее, чем на висении, и действительно замедляются.
+Вот почему до появления airmode даже при включённом idle up или PID_at_min_throttle крен на газе висения всегда был быстрее крена на нулевом газу.
+Air mode компенсирует моторы, которые не могут замедлиться. Когда airmode включён, как только микшер определяет, что часть моторов должна уйти на min_throttle, остальные моторы ускоряются соответственно, чтобы дифференциал, создающий вращение, был таким же, как на газе висения.
+Таким образом, airmode сохраняет скорость крена, когда любой из участвующих моторов упирается в нулевой (или максимальный) газ. Это обеспечивает постоянство скорости крена на крайних значениях газа.
+Вот чем airmode отличается от pid_at_min_throttle.
 
-The feature might still be optimized based on experiences of the Beta Testers, but is looking good already.
+Функция может ещё дорабатываться по опыту бета-тестеров, но уже выглядит хорошо.
 
-### Visual demonstrations of how to use air mode and enjoy more in air
+### Наглядные демонстрации использования air mode и большего удовольствия в воздухе {#visual-demonstrations-of-how-to-use-air-mode-and-enjoy-more-in-air}
 
 http://www.youtube.com/watch?v=mlEJFMNWyvQ
 
 http://www.youtube.com/watch?v=b0qVUa4AeDQ
 
-### A Joshua Bardwell video on Air mode
+### Видео Joshua Bardwell об Air mode {#a-joshua-bardwell-video-on-air-mode}
 
 https://www.youtube.com/watch?v=d2nRrVENEYM
 
-### Black Box analysis video of Air Mode
+### Видео разбора Air Mode по Blackbox {#black-box-analysis-video-of-air-mode}
 
 Part 1: http://www.youtube.com/watch?v=PP_De47io18
 
@@ -269,108 +269,108 @@ Part 2: http://www.youtube.com/watch?v=goYT3PcA-dE
 
 Part 3: http://www.youtube.com/watch?v=z0ZUsdUD9iw
 
-## How do I enable Air Mode ?
+## Как включить Air Mode? {#how-do-i-enable-air-mode-}
 
-One method is to use a 3 way switch as follows:
-Pos 1: Disarm (motors do not spin)
-Pos 2: Arm (motors start spinning at **min_throttle** value)
-Pos 3: Arm + Air Mode (motors keep spinning at **min_throttle** value but use the new Air Mode Mixer)
+Один из способов — использовать трёхпозиционный переключатель:
+Поз. 1: Disarm (моторы не вращаются)
+Поз. 2: Arm (моторы начинают вращаться на значении **min_throttle**)
+Поз. 3: Arm + Air Mode (моторы продолжают вращаться на значении **min_throttle**, но используется новый микшер Air Mode)
 
-The Motor Stop Feature can be enabled or disabled, and it will behave as it normally does when Air Mode is not active. However, once Air Mode is activated, Motor Stop will be overridden, and the motors will spin at min_throttle or above.
+Функцию Motor Stop можно включать и выключать, и она ведёт себя как обычно, пока Air Mode не активен. Однако при активации Air Mode Motor Stop игнорируется, и моторы вращаются на min_throttle или выше.
 
-Air Mode min_throttle value recommendation: "As low as possible min_throttle where motors do not stop spinning at all times is the most recommended one. I do recommend using as high as possible range for throttle like 1000-2000." - Boris comment
+Рекомендация по значению min_throttle для Air Mode: «Наиболее рекомендуется как можно более низкий min_throttle, при котором моторы никогда не останавливаются. И я рекомендую использовать как можно более широкий диапазон газа, например 1000–2000». — комментарий Boris
 
-\*\*You do want min_throttle as low as possible, but a good rule of thumb is to find the throttle value (in the motors tab) at which all 4 motors spin reliably and without twitches. Then add 10 to that number and set that as min_throttle. For smaller motors (1306 3100kv motors for example), you may need to add 15 or 20 because they have less torque at very low throttle values. As you do a low throttle flip or drop, you DON'T want the air resistance on your props to overcome the power provided at min throttle and cause the motor to bog down and stop.
-Note: some ESCs can desync on very low min_throttle values when throttle is raised from zero rapidly. If this occurs then increase the min_throttle value another 20-40sec or until the ESCs do not desync on rapid throttle increase from zero.
+\*\*Вам действительно нужен как можно более низкий min_throttle, но хорошее практическое правило — найти на вкладке Motors значение газа, при котором все 4 мотора стабильно вращаются без дёрганий. Затем прибавьте к этому числу 10 и задайте как min_throttle. Для небольших моторов (например, 1306 3100kv) может понадобиться прибавить 15 или 20, поскольку на очень малом газу у них меньше момента. При флипе или сбросе на малом газу вы НЕ хотите, чтобы сопротивление воздуха на пропеллерах превысило тягу на минимальном газу и мотор захлебнулся и остановился.
+Примечание: некоторые ESC могут терять синхронизацию при очень низком min_throttle, если газ резко поднимают с нуля. В этом случае увеличьте min_throttle ещё на 20–40 или пока ESC не перестанут терять синхронизацию при резком повышении газа с нуля.
 
-From a Post by teracis:
-To get airmode working all you need to do is go to the modes tab in configurator and set it to activate the same way you would with an arming switch. This is something you will need to learn so check out a tutorial rather than one of us spelling it out for you here, it will be quicker.
-I suggest arming on a switch, if you want to stick arm you do so at your own peril.
+Из поста teracis:
+Чтобы airmode заработал, достаточно открыть вкладку Modes в configurator и настроить его активацию так же, как для переключателя армирования. Это то, чему вам придётся научиться, так что посмотрите руководство, а не ждите, что кто-то распишет всё здесь — так будет быстрее.
+Советую армироваться переключателем; если хотите армироваться стиками — делайте это на свой страх и риск.
 
-If you want Airmode on permanently, tick the box and then drag the slider so it covers all the way from 1000 to 2000 and it will be on permanently.
+Если хотите, чтобы Airmode был включён постоянно, поставьте галочку и растяните ползунок от 1000 до 2000 — тогда он будет активен всегда.
 
-**Using a 3-position switch, the flight procedure could be:**
+**При использовании трёхпозиционного переключателя порядок полёта может быть таким:**
 
-1. Connect Battery and ensure the copter DOES NO MOVE while the FC boots and does a Gyro Cal. The beeper will beep three times once the Gyro is cal'ed.
-2. Arm motors (motors start spinning)
-3. Enable AirMode (no 'I' windup on ground)
-4. Lift off & fly around (motors will never stop in flight even at lowest throttle)
-5. Land and disarm motors
+1. Подключите батарею и убедитесь, что коптер НЕ ДВИГАЕТСЯ, пока FC загружается и калибрует гироскоп. После калибровки гироскопа бипер пикнет три раза.
+2. Армируйте моторы (моторы начинают вращаться).
+3. Включите AirMode (на земле не будет накопления 'I').
+4. Взлетите и летайте (в полёте моторы никогда не остановятся даже на минимальном газу).
+5. Сядьте и разarmируйте моторы.
 
-There are some people saying or complaining about their minimum throttle in airmode.
+Некоторые жалуются на минимальный газ в airmode.
 
-Your min_check determines your lowest possible throttle value out of your TX! The lower your min_check is configured the lower throttle you can get out of your quad in air mode.
+Ваш min_check определяет минимально возможный газ, который вы можете подать с аппаратуры! Чем ниже настроен min_check, тем ниже газ, который можно получить от квада в air mode.
 
-If your min_check is set to 1100 and your TX goes down to 1000 that would mean that it is already giving some throttle. I use min_check a bit higher than 1000. I believe something like 1015 or 1020
+Если min_check установлен на 1100, а аппаратура выдаёт до 1000, это значит, что газ уже подаётся. Я использую min_check чуть выше 1000 — что-то вроде 1015 или 1020.
 
-## What is Acro Plus ?
+## Что такое Acro Plus? {#what-is-acro-plus-}
 
-1. Any value of AcroPlus above 0 causes any accumulated iTerm to be reset to zero (and kept at zero) whenever your sticks are at more than 70% of full throw. When restored to less than 70% of full stick travel, iTerm is only allowed to return to 'normal' slowly, actually at 0.1% per processor loop. ITerm therefore takes about 0.5s to return to 'normal' after a flip or roll on 2kHz targets. This improves immediate post-roll/flip stability.
+1. Любое значение AcroPlus больше 0 приводит к сбросу накопленной I-составляющей в ноль (и удержанию её на нуле), когда стики отклонены более чем на 70 % полного хода. Когда отклонение возвращается ниже 70 % полного хода, I-составляющей разрешено возвращаться к «нормальному» значению медленно — на 0,1 % за итерацию процессора. Поэтому на таргетах 2 кГц после флипа или ролла I-составляющей нужно около 0,5 с, чтобы вернуться к «норме». Это улучшает стабильность сразу после ролла или флипа.
 
-2. AcroPlus changes stick responsiveness by modifying the way in which the PIDs affect the motors, more so at the extreme of stick movement.
+2. AcroPlus меняет отзывчивость стиков, изменяя то, как PID влияют на моторы, — тем сильнее, чем ближе стик к крайнему положению.
 
-Individual PID values are calculated as usual, so the PID sum value (the sum of pTerm, dTerm and iTerm) is calculated exactly the same. The maximum possible allowed limit for PID sum is unchanged at 1000.
+Отдельные значения PID вычисляются как обычно, поэтому сумма PID (сумма pTerm, dTerm и iTerm) считается точно так же. Максимально допустимый предел суммы PID остаётся неизменным — 1000.
 
-The actual PID sum value can be thought of as the actual final value sent to drive the motors.
+Фактическую сумму PID можно рассматривать как итоговое значение, отправляемое на моторы.
 
-Acro Plus modifies the PID sum value, essentially in linear proportion to acroPlus/100, and in square proportion to the angle of the sticks, up to the maximum possible total PID value of 1000.
+Acro Plus изменяет сумму PID — по сути, линейно пропорционально acroPlus/100 и квадратично пропорционально отклонению стиков, вплоть до максимально возможной суммы PID, равной 1000.
 
-If the AcroPlus value is low, i.e. 1, there is almost no change in PID sum, regardless of stick angle. Basically the PIDs work like normal, its just that the iTerm effects described above are now fully active. As usual, stick sensitivity at 100% stick travel (i.e. maximum roll rate) is set by RC and pitch/roll rates, while center sensitivity is set by these and the amount of applied expo.
+Если значение AcroPlus мало, например 1, сумма PID почти не меняется независимо от отклонения стиков. По сути, PID работают как обычно, просто эффекты I-составляющей, описанные выше, теперь полностью активны. Как и прежде, чувствительность при 100 % хода стика (то есть максимальная скорость крена) задаётся RC и rates по тангажу/крену, а чувствительность в центре — ими же и величиной expo.
 
-As AcroPlus values are increased, two things happen. First, the PIDsum values that normally control the motors get progressively reduced in linear proportion to stick angle. Second, and in place of the lost PIDsum values, a simple squared multiple of stick angle goes direct to the motors.
+При увеличении AcroPlus происходят две вещи. Во-первых, значения суммы PID, которые обычно управляют моторами, постепенно уменьшаются линейно пропорционально отклонению стиков. Во-вторых, вместо потерянной части суммы PID на моторы напрямую идёт простое значение, пропорциональное квадрату отклонения стика.
 
-Lets consider the numeric outcomes of the current code - I hope I've got this right:
+Рассмотрим численные результаты текущего кода — надеюсь, я всё понял правильно:
 
-If AcroPlus is 100, and you are at 100% stick travel, you PID calculations keep happening but are completely ignored. Output to motors is simply set to the maximum allowed value for PID sum, i.e. 1000. So if you held your stick full right like this, the two left motors would basically go full on and the two right would go to min_throttle. PID loop would not constrain or control this at all. Your quad will rotate as fast as it possibly can. i.e. basically direct motor control around full sticks.
+Если AcroPlus равен 100 и стик отклонён на 100 %, расчёты PID продолжаются, но полностью игнорируются. Выход на моторы просто устанавливается в максимально допустимое значение суммы PID, то есть 1000. Так что если держать стик полностью вправо, два левых мотора практически выйдут на полную, а два правых уйдут на min_throttle. Цикл PID вообще не будет это ограничивать или контролировать. Квад будет вращаться максимально быстро — по сути, прямое управление моторами при полном отклонении стиков.
 
-If AcroPlus is 100, and you are at 50% sticks, it's a curious combination of the two. The normal PID sum calculation is still active, but the amount driving the motors is halved, while 25% of the maximum allowed output to the motors is added. So if your PID sum calculation at some instant was 350, the amount going to the motors would be 350 + 250 = 600, or 60% of maximum possible. The '250' part is fixed by the stick angle but the PID part will vary according to usual PID processes.
+Если AcroPlus равен 100 и стики отклонены на 50 %, получается любопытная комбинация обоих механизмов. Обычный расчёт суммы PID по-прежнему активен, но величина, управляющая моторами, уменьшается вдвое, а к ней добавляется 25 % максимально допустимого выхода на моторы. Так что если сумма PID в какой-то момент была 350, на моторы пойдёт 350 + 250 = 600, то есть 60 % от максимума. Часть «250» определяется отклонением стика, а часть PID будет меняться по обычным законам PID.
 
-If AcroPlus is 100, and you are at 10% sticks, it's again a combination of the two, but at lower stick values the normal PID control mechanisms very much dominate. The drive to motors will be 90% from normal PID calculations, and only 1% of the maximum allowed output to the motors will be added to that (i.e. basically normal PID operation around center sticks).
+Если AcroPlus равен 100 и стики отклонены на 10 %, это снова комбинация обоих механизмов, но при малых отклонениях обычные механизмы PID сильно преобладают. Вклад в моторы будет на 90 % от обычного расчёта PID, и лишь 1 % максимально допустимого выхода добавится сверху (то есть у центра стиков — по сути обычная работа PID).
 
-The amount of the 'direct' motor control to stick angle is stick angle % squared. Since 0.1 \* 0.1 = 0.01, 10% stick angle generates only 1% of the 'direct stick control' proportion available at full stick angle. 20% stick angle generates 4% direct control, 30% -> 9%, 40% -> 16%, 50% -> 25%. Basically exponentially greater proportion of direct vs PID control.
+Величина «прямого» управления моторами от отклонения стика пропорциональна квадрату процента отклонения. Поскольку 0,1 \* 0,1 = 0,01, при 10 % отклонения генерируется лишь 1 % той доли «прямого управления стиком», что доступна при полном отклонении. 20 % дают 4 % прямого управления, 30 % -> 9 %, 40 % -> 16 %, 50 % -> 25 %. То есть доля прямого управления растёт по сравнению с PID экспоненциально.
 
-When AcroPlus is at a number less than 100, the 'direct control' effects are linearly proportionally reduced, though you always get the full iTerm benefit.
+Когда AcroPlus меньше 100, эффекты «прямого управления» линейно пропорционально уменьшаются, но полный эффект по I-составляющей сохраняется всегда.
 
-For example, if you set AcroPlus to 10, you get 10% of the maximum possible AcroPlus effect. That means, at 100% stick, PID sum will only get a stick angle related contribution of 100, and the rest will be determined as 90% of the normal PID sum value. At 10% stick, the stick angle related contribution to PID sum will be only 1 (1/1000th of the maximum possible) and 99% will come from normal PID processes.
+Например, если задать AcroPlus = 10, вы получите 10 % максимально возможного эффекта AcroPlus. Это значит, что при 100 % отклонения стика вклад в сумму PID, связанный с отклонением, составит лишь 100, а остальное будет определяться как 90 % обычной суммы PID. При 10 % отклонения вклад в сумму PID, связанный с отклонением стика, составит всего 1 (1/1000 от максимума), а 99 % придут от обычных процессов PID.
 
-Therefore you can see at higher AcroPlus values and higher stick angles, the PIDs themselves become a bit less relevant because the motors are being more directly controlled by the angles of the sticks alone. This makes motor control more direct but also much more extreme.
+Отсюда видно, что при больших значениях AcroPlus и больших отклонениях стиков сами PID становятся немного менее значимы, поскольку моторами всё больше управляет непосредственно положение стиков. Это делает управление моторами более прямым, но и гораздо более экстремальным.
 
-Note that near or very near center sticks, AcroPlus has markedly less effect on normal PID control outputs. Hence, AcroPlus values in the 20's will have relatively little effect on center stick sensitivity, but most likely will significantly increase full stick roll rates over and above your rate settings.
+Учтите, что у центра стиков и совсем рядом с ним AcroPlus заметно меньше влияет на обычный выход PID. Поэтому значения AcroPlus около 20 относительно слабо влияют на чувствительность в центре, но, скорее всего, заметно увеличат скорость крена при полном отклонении стика сверх заданных rates.
 
-Hence Acro Plus can be considered a form of exponential rate multiplier, outside of the normal PID mechanisms, that should, in most quads, increase roll rates at high stick angles quite significantly. The iTerm coding changes prevent iTerm windup problems that would otherwise inevitably cause loss of control or serious bounce-back at the end of such extremely high rate rolls or flips.
+Таким образом, Acro Plus можно считать своего рода экспоненциальным множителем rates вне обычных механизмов PID, который на большинстве квадов весьма заметно повышает скорость крена при больших отклонениях стика. Изменения в коде I-составляющей предотвращают накопление I-term, которое иначе неизбежно привело бы к потере управления или серьёзному отскоку в конце таких экстремально быстрых роллов или флипов.
 
-### Note: Acro Plus was removed in V3.0 and replaced by Srates. Read the 3.0.x Wiki page.
+### Примечание: Acro Plus удалён в V3.0 и заменён Srates. Читайте страницу Wiki для 3.0.x. {#note-acro-plus-was-removed-in-v30-and-replaced-by-srates-read-the-30x-wiki-page}
 
-## What is 2kHz mode ?
+## Что такое режим 2 кГц? {#what-is-2khz-mode-}
 
-See the "Gyro based loop implementation" description on the support page.
-2kHz mode is simply a faster Gyro based loop that runs at an update rate of 2000 times a second or every 500usec.
+См. описание «Gyro based loop implementation» на странице поддержки.
+Режим 2 кГц — это просто более быстрый цикл на основе гироскопа с частотой обновления 2000 раз в секунду, то есть каждые 500 мкс.
 
-Here is a great analogy:
-You are driving a car. You run on 1khz so you are only allowed to open your eyes once per second. In this time you must not only look at the road ahead but also the wheel, speedo, RPM, radio, and so on. Now close your eyes until the next time.
-2khz lets you open your eyes and make decisions twice in the same timeframe as 1khz.
+Хорошая аналогия:
+Вы ведёте машину. У вас 1 кГц, поэтому открывать глаза можно лишь раз в секунду. За это время надо посмотреть не только на дорогу впереди, но и на руль, спидометр, тахометр, радио и так далее. А теперь закройте глаза до следующего раза.
+2 кГц позволяют открывать глаза и принимать решения дважды за тот же промежуток времени, что и 1 кГц.
 
-So you are heading for a collision at 60kph. 1khz will let you adjust over that distance by a factor of one. 2khz let's you adjust by a factor of two (Yea I know, but I am explaining basics). So to make a one meter horizontal adjustment in 1K would take you 6 meters the equivalent in 2k would take you 3 meters.
-This is not gospel, just a way to explain the difference.
+И вот вы несётесь к столкновению на 60 км/ч. 1 кГц позволит скорректироваться на этом отрезке с коэффициентом один. 2 кГц — с коэффициентом два (да, я знаю, но я объясняю основы). Чтобы сместиться по горизонтали на один метр при 1 кГц, потребуется 6 метров, а при 2 кГц — 3 метра.
+Это не истина в последней инстанции, просто способ объяснить разницу.
 
-1KHz mode equals a LoopTime of 1000uSec
-2KHz mode equals a LoopTime of 500uSec
+Режим 1 кГц соответствует LoopTime 1000 мкс
+Режим 2 кГц соответствует LoopTime 500 мкс
 
-Have a look at this video form more information: http://www.youtube.com/watch?v=j2YtpeHGafs
+Посмотрите это видео для дополнительной информации: http://www.youtube.com/watch?v=j2YtpeHGafs
 
-## How do I activate 2kHz mode ?
+## Как активировать режим 2 кГц? {#how-do-i-activate-2khz-mode-}
 
-For Betaflight 2.4.0 and later you should NOT use CLI; set looptime to 500 in the Configuration tab. Note: on legacy firmware/configurator versions, UI labels may differ from the current Betaflight App. CAUTION: Appropriate sensors will automatically be disabled on F1 boards.
+В Betaflight 2.4.0 и новее НЕ используйте CLI: задайте looptime 500 на вкладке Configuration. Примечание: в старых версиях прошивки и configurator подписи в интерфейсе могут отличаться от текущего Betaflight App. ВНИМАНИЕ: на платах F1 соответствующие датчики будут автоматически отключены.
 
-For Betaflight versions prior to 2.4.0 you can use the CLI and execute the following commands, dependent on the Flight Controller type:
+В версиях Betaflight до 2.4.0 можно использовать CLI и выполнить следующие команды в зависимости от типа полётного контроллера:
 
-**For F3 boards**
+**Для плат F3**
 
 ```shell
 set gyro_lpf = OFF
 ```
 
-**For F1 boards**
+**Для плат F1**
 
 ```shell
 set acc_hardware = 1
@@ -379,57 +379,57 @@ set mag_hardware = 1
 set gyro_lpf = OFF
 ```
 
-### NOTE: 2k mode was removed in V3.0 and up.
+### ПРИМЕЧАНИЕ: режим 2 кГц удалён начиная с V3.0. {#note-2k-mode-was-removed-in-v30-and-up}
 
-## Limitations of 2kHz mode
+## Ограничения режима 2 кГц {#limitations-of-2khz-mode}
 
-Note that there is a restriction on the number of available AUX channels in 2kHz mode (actually on any loop frequency greater than 1kHz).
+Учтите, что в режиме 2 кГц (а на самом деле на любой частоте цикла выше 1 кГц) есть ограничение на количество доступных каналов AUX.
 
-**For F3 boards**
+**Для плат F3**
 
-6 AUX channels are available
+Доступны 6 каналов AUX
 
-**For F1 boards**
+**Для плат F1**
 
-4 AUX channels are available
+Доступны 4 канала AUX
 
-For Betaflight 2.4.1 onwards the number of Aux channels is selectable with the set max_aux_channels (see the CLI commands section).
+Начиная с Betaflight 2.4.1 количество каналов AUX выбирается настройкой set max_aux_channels (см. раздел команд CLI).
 
-**Note:**
-Some ESCs will not calibrate at 2kHz and faster Loop Rates, KISS ESCs have been reported to have this issue. The fix is to simply set Loop rate to 1kHz (1000usec looptime) then calibrate the ESCs and change back to the desired looptime.
+**Примечание:**
+Некоторые ESC не калибруются на частоте 2 кГц и выше; сообщалось о такой проблеме с ESC KISS. Решение — просто задать частоту цикла 1 кГц (looptime 1000 мкс), откалибровать ESC и вернуть нужный looptime.
 
-## What Flight Controllers are recommended to get the best out of BetaFlight ?
+## Какие полётные контроллеры рекомендуются для максимальной отдачи от Betaflight? {#what-flight-controllers-are-recommended-to-get-the-best-out-of-betaflight-}
 
-Look for boards marked Betaflight Supported in the [firmware flasher](/docs/wiki/app/firmware-flasher-tab#board-status). The Betaflight team has reviewed their design, and their manufacturer has committed to support them. The hardware we prefer for new designs is listed under Preferred in the [Hardware Policy](/docs/development/manufacturer/hardware-policy#preferred).
+Ищите платы с отметкой Betaflight Supported в [прошивальщике](/docs/wiki/app/firmware-flasher-tab#board-status). Команда Betaflight проверила их конструкцию, а производитель обязался их поддерживать. Оборудование, которое мы предпочитаем для новых разработок, перечислено в разделе Preferred [политики оборудования](/docs/development/manufacturer/hardware-policy#preferred).
 
-Whichever board you choose, support for the board itself comes from its manufacturer, see [Hardware Support and Getting Help](/docs/wiki/getting-started/hardware-support).
+Какую бы плату вы ни выбрали, поддержку самой платы обеспечивает её производитель — см. [Поддержка оборудования и получение помощи](/docs/wiki/getting-started/hardware-support).
 
-## What are the differences between LuxFloat and Rewrite PID Controllers ?
+## В чём различия между PID-контроллерами LuxFloat и Rewrite? {#what-are-the-differences-between-luxfloat-and-rewrite-pid-controllers-}
 
-### NOTE: Both of these PIDCs have been removed in V3.0 and up.
+### ПРИМЕЧАНИЕ: оба этих PIDC удалены начиная с V3.0. {#note-both-of-these-pidcs-have-been-removed-in-v30-and-up}
 
-According to Boris, there is literally no difference between Lux and Rewrite any more (from a flight characteristics point of view), except that they scale the numbers differently. So the actual PID gains and rates will vary between them, but the processing of gyro data is identical. The main problem with Luxfloat is that the CleanFlight Configurator GUI by default only gives you 0.1 precision, which is too big of a step for Luxfloat. It would be like trying to tune Rewrite, and only being able to use whole integers like 4.0, 5.0, 6.0.
+По словам Boris, с точки зрения лётных характеристик разницы между Lux и Rewrite больше буквально нет — кроме того, что они по-разному масштабируют числа. Поэтому фактические усиления PID и rates у них различаются, но обработка данных гироскопа одинакова. Главная проблема Luxfloat в том, что GUI CleanFlight Configurator по умолчанию даёт точность лишь 0,1 — слишком крупный шаг для Luxfloat. Это как настраивать Rewrite, имея возможность использовать только целые числа вроде 4.0, 5.0, 6.0.
 
-LuxFloat uses Floating Point maths whereas Rewrite uses Integer maths. What does this mean ? Floating Point maths needs more processing power from the Flight Controller, and so F3 (and above) CPU based FCs will have a much easier time calculating the values in the PID loop since it has a dedicated Floating Point Unit (FPU) for these calculations.
-Why should this matter ? The longer the PID controller takes to process the Gyro/Accelerometer data the slower the "loop time". Faster loop times are desirable as it makes the copter more responsive to pilot commands, and also (more importantly) the ability to correct to external disturbances to the copter (like wind and propwash).
+LuxFloat использует математику с плавающей точкой, а Rewrite — целочисленную. Что это значит? Математика с плавающей точкой требует от полётного контроллера больше вычислительных ресурсов, поэтому FC на процессорах F3 (и выше) гораздо легче считают значения в цикле PID — у них есть выделенный блок вычислений с плавающей точкой (FPU).
+Почему это важно? Чем дольше PID-контроллер обрабатывает данные гироскопа и акселерометра, тем медленнее «время цикла». Быстрые циклы желательны: коптер отзывчивее реагирует на команды пилота и, что важнее, лучше противостоит внешним возмущениям (ветер, propwash).
 
-From a development point of view, LuxFloat is easier to understand since ReWrite has to emulate mathematical functions using complicated routines rather than simple commands that a dedicated FPU can handle.
+С точки зрения разработки LuxFloat проще для понимания, поскольку ReWrite вынужден эмулировать математические функции сложными процедурами вместо простых команд, которые умеет выполнять выделенный FPU.
 
-People like Rewrite nowadays simply because it is easier to tune because it offers more functional precision in the gains. The days when Luxfloat and Rewrite flew differently (like before Luxfloat had error-seeking D term, or whatever) are gone.
+Сейчас люди любят Rewrite просто потому, что его проще настраивать: он даёт более удобную точность усилений. Времена, когда Luxfloat и Rewrite летали по-разному (например, до появления у Luxfloat D-составляющей, ищущей ошибку, или что-то в этом роде), прошли.
 
-Level mode angle control and stick sensitivity is different in Luxfloat from Rewrite in BetaFlight
+В Betaflight управление углом и чувствительность стиков в режиме Level у Luxfloat отличаются от Rewrite
 
-In Luxfloat level/horizon modes, full max angle is reached at full stick. This means very low stick sensitivity in level/horizon modes at rates that are quite snappy in acro, especially if max_angle is set to a low value, like 45 degrees. The stick sensitivity does not change with changing rates. I personally can't fly level/horizon like this.
+В режимах level/horizon Luxfloat максимальный угол достигается при полном отклонении стика. Это означает очень низкую чувствительность стиков в режимах level/horizon при rates, которые в acro довольно резкие, особенно если max_angle задан малым, например 45 градусов. Чувствительность стиков не меняется при изменении rates. Лично я не могу летать в level/horizon в таком виде.
 
-In rewrite, stick sensitivity is managed differently; sensitivity depends on rates and is closer to acro sensitivity. This may result in reaching max angle before the sticks reach their full travel. I personally prefer this (it was my coding hack, I think, that made it like this). It's good both for teaching and for experienced pilots.
+В rewrite чувствительность стиков управляется иначе: она зависит от rates и ближе к чувствительности в acro. В результате максимальный угол может достигаться раньше, чем стики дойдут до упора. Лично мне это нравится (думаю, это мой хак в коде сделал так). Это хорошо и для обучения, и для опытных пилотов.
 
-Boris posted this in the thread about Tuning Rewrite to feel the same as Luxfloat:
+Boris написал это в ветке о настройке Rewrite, чтобы он ощущался как Luxfloat:
 
-I was saying that if you would take some time and work out the math that you could produce same numbers with both
-Just an example to show you. You don't have to understand the code to understand this part.
+Я говорил, что если потратить время и посчитать, можно получить одинаковые числа на обоих вариантах.
+Просто пример, чтобы показать. Чтобы понять эту часть, не нужно разбираться в коде.
 
 Luxfloat P
-Code:
+Код:
 
 ```
 	// -----calculate P component
@@ -437,45 +437,45 @@ Code:
 ```
 
 rewrite P
-Code:
+Код:
 
 ```
 	// -----calculate P component
 	PTerm = (RateError * P * TPA) / 128;
 ```
 
-The difference above is that P gain number on rewrite is higher, but is being divided by 128 in the PTerm calculation, while Luxfloat uses directly the number you entered from cli. Note that RateError number is using degrees/sec in Luxfloat and in rewrite its abstraction from the original gyro output, but both can produce same PTerm when right P is selected.
+Разница выше в том, что число усиления P у rewrite больше, но в расчёте PTerm оно делится на 128, тогда как Luxfloat использует напрямую число, введённое в CLI. Учтите, что RateError у Luxfloat выражается в градусах/с, а у rewrite — в абстрактных единицах от исходного выхода гироскопа, но при правильно выбранном P оба дают одинаковый PTerm.
 
-So if you can find P component what can produce the same PTerm result you will get same behavior.
+Так что если подобрать P, дающий такой же PTerm, поведение будет одинаковым.
 
-Practical translation:
-1.0 in Luxfloat means exactly 4.0 in rewrite just for Pterm.
+Практический пересчёт:
+1.0 в Luxfloat означает ровно 4.0 в rewrite — только для PTerm.
 
-This same translation formula can be done on all numbers like rates, Dterm and Iterm.
+Та же формула пересчёта работает для всех чисел: rates, Dterm и Iterm.
 
-New in V2.5.4
+Новое в V2.5.4
 
-The 'P' and 'D' Terms in Luxfloat are now shown as 4 times higher to allow better resolution when tuning. The actual PID scaling stays the same and can be seen in the CLI.
+Теперь термины 'P' и 'D' в Luxfloat отображаются в 4 раза больше, чтобы обеспечить лучшее разрешение при настройке. Фактическое масштабирование PID не изменилось и видно в CLI.
 
-Additional comment from Boris on MW-rewrite verse Luxfloat:
-There should not be any difference between both in terms of PID's and rates. Well there is one slight difference actually, which I forgot to mention and even I forgot about it.
-rewrite still has a bit higher D range. To be exact rewrite has 2x higher delta for Dterm due to averaging summing instead of average dividing the sum. I would rather like to remove this, but don't want to cause people having to retune their rewrite. But even though with this Dterm rewrite should in theory handle bounces better....right? But that isn't the case.
+Дополнительный комментарий Boris о MW-rewrite и Luxfloat:
+По PID и rates между ними не должно быть разницы. Ну, на самом деле есть одно небольшое отличие, о котором я забыл упомянуть, да и сам о нём забыл.
+У rewrite всё ещё немного выше диапазон D. Точнее, у rewrite в 2 раза больше дельта Dterm из-за суммирования при усреднении вместо деления суммы на среднее. Я бы охотно это убрал, но не хочу заставлять людей перенастраивать rewrite. Хотя с таким Dterm rewrite в теории должен лучше справляться с отскоками....так ведь? Но это не так.
 
-I know why. Rewrite has a Dterm deadband integrated in the integer logic, which helps keeping some noise away. But the lower numbers can cause some aliasing in Dterm and some lower frequencies which aren't there may be thrown into pid controller.
-There will be some more data about this soon to confirm, but Luxfloat may now become a winner certainly now where it became better tunable.
+И я знаю почему. В rewrite в целочисленную логику встроена мёртвая зона Dterm, которая помогает отсекать часть шума. Но меньшие числа могут вызывать алиасинг в Dterm, и в PID-контроллер могут попасть низкие частоты, которых на самом деле нет.
+Скоро будет больше данных, чтобы это подтвердить, но Luxfloat теперь может стать победителем — тем более что его стало проще настраивать.
 
-New in ßF 2.8 and above: the PIDC names LUXFLOAT & MWREWRITE are no longer used since Boris has rewritten the code and they not longer use the same algorithm as before. The new names are FLOAT & INTEGER.
+Новое в ßF 2.8 и выше: названия PIDC LUXFLOAT и MWREWRITE больше не используются, поскольку Boris переписал код и они больше не применяют тот же алгоритм, что раньше. Новые названия — FLOAT и INTEGER.
 
-## What PIDs do and how do they do it ?
+## Что делают PID и как они это делают? {#what-pids-do-and-how-do-they-do-it-}
 
-Here a good basic PID explanation by Bruce for those who want to learn about it.
+Хорошее базовое объяснение PID от Bruce для тех, кто хочет в этом разобраться.
 https://www.youtube.com/watch?v=0vqWyramGy8
 
-## Is there a good resource for learning how to tune using Black Box ?
+## Есть ли хороший ресурс для обучения настройке с помощью Blackbox? {#is-there-a-good-resource-for-learning-how-to-tune-using-black-box-}
 
-a. "I would check out Joshua Bardwell's youtube channel. I haven't watched all these videos... I just picked them from his channel.
+а. «Я бы посмотрел канал Joshua Bardwell на YouTube. Я не смотрел все эти видео... просто выбрал их с его канала.
 
-Quote:
+Цитата:
 http://www.youtube.com/watch?v=FH_m5rI6MKY
 
 http://www.youtube.com/watch?v=hzm6H9WnCgQ
@@ -484,415 +484,415 @@ http://www.youtube.com/watch?v=Neqzeh9f-uk
 
 http://www.youtube.com/watch?v=7UNg8fkV6zQ
 
-Also he has at least 100 blackbox log analysis videos where he was gracious enough to help other people out. Check out those and you can learn a lot just from him reviewing peoples footage and pointing things out. There is kind of an 'art' to it so to speak ... (and goes on to mention he doesn't really use Black Box to tune) " - from powdermnky007 reply
+Кроме того, у него есть как минимум 100 видео с разбором логов blackbox, где он любезно помогает другим. Посмотрите их — можно многому научиться, просто наблюдая, как он разбирает чужие записи и указывает на детали. В этом есть своего рода «искусство»... (далее он упоминает, что сам почти не использует Blackbox для настройки)». — из ответа powdermnky007
 
-b. More info: Joshua Bardwells's Blackbox Log Video Responses link: http://www.rcgroups.com/forums/showthread.php?t=2484202
+б. Подробнее: ссылка на видеоразборы логов Blackbox от Joshua Bardwell: http://www.rcgroups.com/forums/showthread.php?t=2484202
 
-c. But: "I think that even without blackbox you can get a great tune.
+в. Но: «Думаю, даже без blackbox можно получить отличную настройку.
 
-People don't realize that there are 2 separate things. There are rates and there are pids. The rates is something we feel even more than PIDs. There is no auto-tuning what can know what rates your brains like.
-The rates are actually directly being interpreted in our brains to certain stick feel.
+Люди не понимают, что это две разные вещи. Есть rates и есть PID. Rates мы ощущаем даже сильнее, чем PID. Не существует автонастройки, которая знает, какие rates нравятся вашему мозгу.
+Rates на самом деле напрямую воспринимаются нашим мозгом как определённое ощущение стиков.
 
-Good tuning just makes that feel tighter and helps removing unnecessary oscillations. But even with oscillations it doesn't mean that it will feel bad." - Boris comment
+Хорошая настройка лишь делает это ощущение более собранным и помогает убрать лишние колебания. Но даже при колебаниях это не значит, что ощущение будет плохим». — комментарий Boris
 
-"This is the same as my experience. PIDs Parameters are one thing, and Rate Parameters are another. Take a car as an analogy. "PID" would be like tuning the engine, so that fuel, air, timing are correct (things in the Flight Controller). "Rates" are like tuning the steering wheel, pedals, gear (stuff you directly touch like the Transmitter Sticks) so that the 'feel' is correct. And adjustment of the Rates itself made a huge difference on how 'sensitive' the aircraft feels, especially to a noob like me"- Kuson comment
+«У меня тот же опыт. Параметры PID — одно, параметры rates — другое. Аналогия с машиной: «PID» — это как настройка двигателя, чтобы топливо, воздух и зажигание были правильными (то, что находится в полётном контроллере). «Rates» — это как настройка руля, педалей, передач (то, к чему вы прикасаетесь напрямую, например стики аппаратуры), чтобы «ощущение» было правильным. И сама подстройка rates сильно влияет на то, насколько «чувствительным» кажется аппарат, особенно для такого новичка, как я». — комментарий Kuson
 
-d. Battery Factor: "A while ago someone took over my pids to his quad with same setup and he said it didn't feel good. So I flew his setup and it indeed felt like PIDs were twice as low as they should be! It appeared he was using almost 2 years old (Turnigy) Nanotechs completely lost their power. Even I feel huge difference between different batteries I have." - Boris comment
+г. Фактор батареи: «Однажды кто-то перенёс мои PID на свой квад с такой же конфигурацией и сказал, что ощущения плохие. Я полетал на его настройке, и действительно показалось, что PID вдвое ниже, чем должны быть! Оказалось, он использовал почти двухлетние (Turnigy) Nanotech, полностью потерявшие мощность. Даже я чувствую огромную разницу между разными своими батареями». — комментарий Boris
 
-Also Read the [PID Tuning Guide](PID-Tuning-Guide) the [Black Box logging and usage](/docs/wiki/guides/current/Black-Box-logging-and-usage) support pages.
+Также прочитайте страницы поддержки [Руководство по настройке PID](PID-Tuning-Guide) и [Логирование Blackbox и его использование](/docs/wiki/guides/current/Black-Box-logging-and-usage).
 
-## Why does my copter behave erratic after a crash ?
+## Почему коптер ведёт себя нестабильно после краша? {#why-does-my-copter-behave-erratic-after-a-crash-}
 
-Some people have experienced erratic behavior (jitters etc) after a crash, as if P went up significantly.
+Некоторые замечали нестабильное поведение (дрожание и т. п.) после краша, будто P значительно вырос.
 
-"When you crash your gyro can get upset. It has always been like that even from Baseflight days.
-Some gyros are more sensitive than others.
-To Recalibrate Gyros: " Disarm. Perform gyro calibration (left stick down left....right stick down) and it will be fine. You will see leds blinking and it will beep. Also when plugging your lipo in your quad, _ your quad should not be moved_." - Boris comment
+«При краше гироскоп может сбиться. Так было всегда, ещё со времён Baseflight.
+Некоторые гироскопы чувствительнее других.
+Чтобы перекалибровать гироскопы: разarmируйтесь. Выполните калибровку гироскопа (левый стик вниз-влево....правый стик вниз) — и всё будет хорошо. Вы увидите мигание светодиодов и услышите писк. Кроме того, при подключении липо-батареи к кваду _коптер нельзя двигать_». — комментарий Boris
 
-If you fly in Auto-level modes (Angle or Horizon) then the Accelerometer can easily get upset and gives False readings. The Accelerometer can also get upset if there are excessive vibrations or during fast Aerobatic moves.
-Not much you can do except wait for the accelerometer readings to settle down. This is easily seen if you raun a minimOSD with the Artificial Horizon displayed.
+Если вы летаете в режимах самовыравнивания (Angle или Horizon), акселерометр легко сбивается и даёт ложные показания. Акселерометр также может сбиваться при чрезмерных вибрациях или во время быстрых фигур пилотажа.
+Тут мало что можно сделать, кроме как дождаться, пока показания акселерометра успокоятся. Это хорошо видно, если у вас запущен minimOSD с отображением искусственного горизонта.
 
-## How does yaw_jump_prevention_limit work ?
+## Как работает yaw_jump_prevention_limit? {#how-does-yaw_jump_prevention_limit-work-}
 
-"First you need to know the basics of a mixer function on multirotors.
-Mixer gets PIDsum of all 3 axis and translates that into motor output.
-There is obviously a certain power available there, which is a range of max_throttle - min_throttle for each motor.
-Lets say it is typically a range of 1000 (2000-1000).
+«Сначала нужно понять основы работы микшера на мультикоптерах.
+Микшер получает сумму PID по всем трём осям и преобразует её в выход моторов.
+Очевидно, что доступна определённая мощность — диапазон от max_throttle до min_throttle для каждого мотора.
+Скажем, обычно это диапазон 1000 (2000–1000).
 
-So we have 4 motors determining the behavior of quadcopter with power range of 1000 for all 3 axis mixed up scaled to the throttle.
-The yaw axis is the one what requires quite a lot of power on quadcopters but also depends of setup used. The ratio of power used for yaw to get the same rotational rate is more than one for pitch and roll.
-This means that hard yaw corrections could use too much of the entire available throttle range in each motor so the roll and pitch would not have enough of it. But also the way of how yaw works can create a lot of thrust where the quad would gain height to get a desired yaw correction during yaw stops what generate the most power.
+Итак, у нас 4 мотора, определяющих поведение квадрокоптера, с диапазоном мощности 1000 по всем трём осям, смешанным и масштабированным по газу.
+Ось рыскания — та, что требует на квадрокоптерах довольно много мощности, но это также зависит от конфигурации. Отношение мощности, используемой для рыскания, к мощности для той же скорости вращения по тангажу и крену больше единицы.
+Это значит, что резкие коррекции рыскания могут забирать слишком большую часть всего доступного диапазона газа каждого мотора, и крену с тангажом не хватит. Кроме того, сам принцип работы рыскания может создавать большую тягу, из-за чего квад набирает высоту, чтобы получить нужную коррекцию рыскания при остановках рыскания, которые генерируют наибольшую мощность.
 
-Therefore the yaw_jump_prevention_limit was introduced to give a maximum of yaw PIDsum with centered sticks. That means that during yaw correction, the yaw is not able to use too much of available motor power so the roll and pitch would not be affected as much and that also the hard yaw stops would not create a lot of jump.
+Поэтому и ввели yaw_jump_prevention_limit, чтобы ограничить максимум суммы PID рыскания при стиках в центре. Это значит, что при коррекции рыскания оно не может забрать слишком много доступной мощности моторов, поэтому крен и тангаж пострадают меньше, а резкие остановки рыскания не будут вызывать сильный подскок.
 
-Lowering yaw_jump_prevention_limit will result in less motor power spilled for yaw during gate clipping for example as well.
+Снижение yaw_jump_prevention_limit приведёт к тому, что меньше мощности моторов будет тратиться на рыскание, например при задевании ворот.
 
-You still have the full yaw control when using stick input.
+При управлении стиком у вас по-прежнему полный контроль рыскания.
 
-But anyway I am still surprised that your gear suffers from jump. I would say that small...and powerful x quads would typically not suffer from jumps." - Boris B
+Но всё же я удивлён, что ваша техника страдает от подскоков. Я бы сказал, что небольшие...и мощные X-квады обычно от подскоков не страдают». — Boris B
 
-## How should I configure the FailSafe system ?
+## Как настроить систему failsafe? {#how-should-i-configure-the-failsafe-system-}
 
-FailSafe is something that needs to be configured in the radio receiver and the Flight Controller.
-Take a look at this overview as it describes how this should be done: http://www.youtube.com/watch?v=dikr9oDzQqc
+Failsafe нужно настраивать и в приёмнике аппаратуры, и в полётном контроллере.
+Посмотрите этот обзор, в нём описано, как это делать: http://www.youtube.com/watch?v=dikr9oDzQqc
 
-Some additional information can be found from 6:20 onwards in this video: http://www.youtube.com/watch?v=htkw7d97bOo
+Дополнительную информацию можно найти с 6:20 в этом видео: http://www.youtube.com/watch?v=htkw7d97bOo
 
-NOTE: Failsafe configuration has changed in Betaflight 2.4.0 onwards and CF Configurator 1.2.0. The relevant documentation can be found [here](/docs/wiki/guides/current/Failsafe).
+ПРИМЕЧАНИЕ: начиная с Betaflight 2.4.0 и CF Configurator 1.2.0 настройка failsafe изменилась. Соответствующую документацию можно найти [здесь](/docs/wiki/guides/current/Failsafe).
 
-A good method for RX's that do NOT have a FailSafe output (no Pulses):
-[Setting Up Failsafe on FrSky BeeBrain](https://web.archive.org/web/20200429000455/http://fpvobsession.com/setting-up-failsafe-on-frsky-beebrain/)
+Хороший метод для приёмников, у которых НЕТ выхода failsafe (нет импульсов):
+[Настройка failsafe на FrSky BeeBrain](https://web.archive.org/web/20200429000455/http://fpvobsession.com/setting-up-failsafe-on-frsky-beebrain/)
 
-## What is the best practice for configuring the Throttle end points ?
+## Как правильно настраивать конечные точки газа? {#what-is-the-best-practice-for-configuring-the-throttle-end-points-}
 
-For KISS ESCs:
-Just cal with max_throttle at 2000 and min_command at 1000 from the CF config Motor tabs.
+Для ESC KISS:
+Просто откалибруйте с max_throttle = 2000 и min_command = 1000 на вкладке Motor в CF configurator.
 
-Joshua's method for BLHeli 14.4 and lower.
-This can be a difficult and confusing concept to grasp at first. The best way to describe the correct method is by way of the following tutorial video.
+Метод Joshua для BLHeli 14.4 и ниже.
+Сначала эту концепцию бывает трудно понять. Лучше всего правильный метод описан в следующем обучающем видео.
 
 Part 1: http://www.youtube.com/watch?v=WFU3VewGbbA
 
 Part 2: http://www.youtube.com/watch?v=YNRl0OTKRGA
 
-New information concerning BLHeli Max_throttle calibration.
+Новая информация о калибровке Max_throttle в BLHeli.
 
-Watch these Videos from Joshua Bardwell
-Cleanflight BLHeli Top-End Throttle Calibration : https://www.youtube.com/watch?v=spegUYF8Dxk
-The Effect of Top-End CleanFlight BLHeli Throttle Calibration : https://www.youtube.com/watch?v=RW2XalNPpQk
+Посмотрите эти видео Joshua Bardwell:
+Калибровка верхней точки газа Cleanflight BLHeli: https://www.youtube.com/watch?v=spegUYF8Dxk
+Эффект калибровки верхней точки газа CleanFlight BLHeli: https://www.youtube.com/watch?v=RW2XalNPpQk
 
-The new BLHeli Firmware v14.5 has some differences in calibration from 14.4. Joshua B recommends:
-Calibration procedure I currently recommend for BLHeli 14.5 is min_command=1000, max_throttle=1980, run calibration. Done. Top-end calibration may not be needed since BLHeli 14.5 seems to have much less or almost no dead band at the top.
+Новая прошивка BLHeli v14.5 имеет некоторые отличия в калибровке от 14.4. Joshua B рекомендует:
+Процедура калибровки, которую я сейчас рекомендую для BLHeli 14.5: min_command=1000, max_throttle=1980, запустить калибровку. Готово. Калибровка верхней точки может не понадобиться, поскольку у BLHeli 14.5, похоже, гораздо меньшая или почти отсутствующая мёртвая зона сверху.
 
-Using max_throttle=1980 is because everybody seems to be getting 2020 as the calibrated value if they use max_throttle=2000. So the goal of using 1980 is to ensure that you calibrate below the top of the scale.
+Использование max_throttle=1980 связано с тем, что у всех, похоже, получается 2020 как калиброванное значение, если использовать max_throttle=2000. Цель значения 1980 — убедиться, что калибровка проходит ниже верхней границы шкалы.
 
-Another approach I have seen suggested is to set min_command=1000, max_throttle=2000, and then manually use the Motors tab to determine the spin-up point and max rpm point for each motor, then manually set those values into the ESCs. This is a fine approach too, but a little more intensive.
-Then compudaze posted:
-I've had some ESCs still hit 2020 using 1980. Been using 1970 as it doesn't hit the max. Tested with LB20, RG20, UBAD30, XM20.
+Ещё один предлагавшийся подход: задать min_command=1000, max_throttle=2000, затем вручную на вкладке Motors определить точку начала вращения и точку максимальных оборотов для каждого мотора и вручную вписать эти значения в ESC. Тоже хороший подход, но немного более трудоёмкий.
+Затем compudaze написал:
+У меня некоторые ESC всё равно доходили до 2020 при использовании 1980. Использую 1970 — так до максимума не доходит. Проверял на LB20, RG20, UBAD30, XM20.
 
-New Video from Joshua Bardwell titled "BLHeli - 100% Explained".
+Новое видео Joshua Bardwell под названием «BLHeli — объяснение на 100 %».
 https://www.youtube.com/watch?v=0Bi1XcdpnQI
 
-## How do I configure BLHeli ESCs via BetaFlight ?
+## Как настроить ESC BLHeli через Betaflight? {#how-do-i-configure-blheli-escs-via-betaflight-}
 
-If running at 1kHz and faster BLHeli 14.2 or later is required and disable PWM in the BLHeli configuration. This is to ensure the BLHeli Firmware recognizes the OneShot125 pulses properly.
+Для работы на 1 кГц и быстрее требуется BLHeli 14.2 или новее, а в конфигурации BLHeli нужно отключить PWM. Это нужно, чтобы прошивка BLHeli правильно распознавала импульсы OneShot125.
 
-If you are running BetaFlight, you can program and flash your BLHeli ESCs (that have BLHeli bootloader only!) directly through the flight controller, without disconnecting the signal wires or disassembling the copter at all.
+Если вы используете Betaflight, можно программировать и прошивать ESC BLHeli (только с загрузчиком BLHeli!) напрямую через полётный контроллер, не отключая сигнальные провода и вообще не разбирая коптер.
 
-As a rough guide to determine if your ESCs can be flashed via BetaFlight:
+Примерная таблица, позволяющая определить, можно ли прошивать ваши ESC через Betaflight:
 
-| ESC MCU manufacturer | ESC Firmware | Bootloader Type | Flash via BetaFlight |
-| -------------------- | ------------ | --------------- | -------------------- |
-| ATMEL                | SimonK       | SimonK          | N                    |
-| ATMEL                | BLHeli       | SimonK          | N                    |
-| ATMEL                | BLHeli       | BLHeli          | Y                    |
-| Silabs               | SimonK       | SimonK          | N                    |
-| Silabs               | BLHeli       | SimonK          | N                    |
-| Silabs               | BLHeli       | BLHeli          | Y                    |
+| Производитель MCU ESC | Прошивка ESC | Тип загрузчика | Прошивка через Betaflight |
+| --------------------- | ------------ | -------------- | ------------------------- |
+| ATMEL                 | SimonK       | SimonK         | N                         |
+| ATMEL                 | BLHeli       | SimonK         | N                         |
+| ATMEL                 | BLHeli       | BLHeli         | Y                         |
+| Silabs                | SimonK       | SimonK         | N                         |
+| Silabs                | BLHeli       | SimonK         | N                         |
+| Silabs                | BLHeli       | BLHeli         | Y                         |
 
-In general, it's all down to the ESC having BLHeli Bootloader so that ESC flashing can be done via Betaflight.
+В целом всё сводится к тому, есть ли у ESC загрузчик BLHeli — тогда прошивку можно выполнять через Betaflight.
 
-Follow this guide to learn more: http://www.youtube.com/watch?v=YWLk4qcQcvw
+Больше узнаете из этого руководства: http://www.youtube.com/watch?v=YWLk4qcQcvw
 
-PLEASE NOTE: This does not work on the following boards:
+ОБРАТИТЕ ВНИМАНИЕ: это не работает на следующих платах:
 
-| Flight Controller | Failure Reason                                                                                                                                                                                                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Moto Tornado      | Since the 5v buffers on the motor outputs are uni-directional and do not support bi-directional communication. These buffers make the motor outputs more stable, but prevent passthrough. There is no software fix for this. The only fix would be a re-design of the board to remove the buffers or change them to bi-directional buffers. |
-| Naze32 **Rev6**   | The Naze back-fed the ESCs from the USB port. So the ESCs would power up, see the throttle signal, initialize, and then they wouldn't go into programming mode after that. The Rev6a has fixed this issue since it was released in November 2015                                                                                            |
+| Полётный контроллер | Причина неудачи                                                                                                                                                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Moto Tornado        | Потому что буферы 5 В на выходах моторов однонаправленные и не поддерживают двунаправленную связь. Эти буферы делают выходы моторов стабильнее, но блокируют passthrough. Программного решения нет. Единственное решение — перепроектировать плату, убрав буферы или заменив их на двунаправленные. |
+| Naze32 **Rev6**     | Naze подавала питание на ESC с USB-порта. Поэтому ESC включались, видели сигнал газа, инициализировались, но после этого не переходили в режим программирования. В Rev6a эта проблема исправлена с момента выпуска в ноябре 2015 года.                                                              |
 
-## Why does my copter flip when trying to takeoff ?
+## Почему коптер переворачивается при взлёте? {#why-does-my-copter-flip-when-trying-to-takeoff-}
 
-Here are the most common causes:
+Вот самые частые причины:
 
-- Motors plugged in to the wrong FC headers.
-- Custom mix is incorrect.
-- Motor spinning the wrong direction.
-- Props on the wrong motor.
-- Flight control board mounted facing the wrong direction (e.g. yaw 90 degrees left but the board_align has not been configured to reflect this).
+- Моторы подключены не к тем разъёмам FC.
+- Пользовательский микшер задан неверно.
+- Мотор вращается в неправильном направлении.
+- Пропеллеры установлены не на те моторы.
+- Плата полётного контроллера установлена не в том направлении (например, повёрнута на 90 градусов влево, а board_align не настроен под это).
 
-## Will the PIDs change significantly when switching from two-blades to tri-blades ?
+## Сильно ли изменятся PID при переходе с двухлопастных на трёхлопастные пропеллеры? {#will-the-pids-change-significantly-when-switching-from-two-blades-to-tri-blades-}
 
-Some have found they need a small reduction in P gains when going from two-blade to tris.
-The copter was still flyable with no changes, but some have experiences increased prop-wash oscillation.
+Некоторые обнаружили, что при переходе с двухлопастных на трёхлопастные нужно немного уменьшить усиление P.
+Коптер оставался управляемым и без изменений, но у некоторых усиливались колебания от propwash.
 
-## Why do I have issues flashing my new F3 Flight Controller ?
+## Почему возникают проблемы с прошивкой нового полётного контроллера F3? {#why-do-i-have-issues-flashing-my-new-f3-flight-controller-}
 
-Some of the new F3 boards come with a Virtual COM Port (VCP) that is used to communicate with a PC or MAC over the USB interface. Take a look at this video that talks about flashing the Lumenier LUX board that has a VCP port:
+Некоторые новые платы F3 имеют виртуальный COM-порт (VCP) для связи с ПК или Mac через USB. Посмотрите это видео о прошивке платы Lumenier LUX с портом VCP:
 http://www.youtube.com/watch?v=b8fMsazyxDw
 
-The [Firmware Installation](/docs/wiki/getting-started/firmware-installation) has more details on USB Drivers, etc.
+В разделе [Установка прошивки](/docs/wiki/getting-started/firmware-installation) есть подробности о драйверах USB и т. п.
 
-## Will Betaflight code be merged back into Cleanflight ?
+## Будет ли код Betaflight объединён обратно с Cleanflight? {#will-betaflight-code-be-merged-back-into-cleanflight-}
 
-Yes, it is the intention that this will happen gradually over time. Sometimes features from CleanFlight also get merged into BetaFlight too. This code merge (in both directions) has already started happening from BetaFlight V2.4.0 and CleanFlight V1.12 onwards.
+Да, предполагается, что это будет происходить постепенно. Иногда функции из CleanFlight тоже переносятся в BetaFlight. Объединение кода (в обе стороны) уже началось начиная с BetaFlight V2.4.0 и CleanFlight V1.12.
 
-#### Question posted and Boris' answer after the 3.0.0 Released:
+#### Вопрос и ответ Boris после выпуска 3.0.0: {#question-posted-and-boris-answer-after-the-300-released}
 
-Q by Ede2016- Does this mean from now on BetaFlight and CleanFlight are independent from each other?
-I thought the idea was that BetaFlight is for all the Beta testers (a lot by now) and CleanFlight should be for "normal" pilots who can wait a few months for updates - after they are beta tested and stable.
-A from Boris- That was the initial scope of this project, but you can understand that this all is done in free time. And maintaining multiple versions is really time consuming and not efficient....well actually impossible.
+Вопрос от Ede2016: Значит ли это, что с этого момента BetaFlight и CleanFlight независимы друг от друга?
+Я думал, идея была в том, что BetaFlight — для всех бета-тестеров (которых теперь много), а CleanFlight — для «обычных» пилотов, которые могут подождать несколько месяцев обновлений, пока те пройдут бета-тестирование и станут стабильными.
+Ответ Boris: Это была первоначальная идея проекта, но вы же понимаете, что всё это делается в свободное время. А поддержка нескольких версий отнимает много времени и неэффективна....вообще-то невозможна.
 
-Due to a lot of changes in betaflight it is not that easy to just merge things back easily. Betaflight is completaly open source and all code is available for other open source projects like cleanflight. There are actually some developers who are continuously working on merging things back and forth, but even those are struggling as divergion is getting bigger and bigger.
+Из-за множества изменений в Betaflight просто так взять и перенести всё обратно нелегко. Betaflight полностью открыт, и весь код доступен для других открытых проектов вроде Cleanflight. Есть даже разработчики, которые постоянно переносят изменения туда-обратно, но и им тяжело, поскольку расхождения становятся всё больше.
 
-Also the scope of cleanflight is very wide and betaflight primary only focuses on acro and level performance.
+Кроме того, охват Cleanflight очень широк, а Betaflight в первую очередь сосредоточен на acro и level-производительности.
 
-Three main open source branches and their focus:
+Три основных открытых ветки и их направленность:
 
-- Cleanflight (wide focus area)
-- iNav (Autonomous modes like GPS etc)
-- Betaflight (Mainly Acro and level performance)
+- Cleanflight (широкий охват)
+- iNav (автономные режимы, такие как GPS, и т. п.)
+- Betaflight (в основном acro и level-производительность)
 
-But they all work together and share things.
+Но все они работают вместе и делятся наработками.
 
-But you can imagine also other aspects of merging things back is that you cant simply tell the users after upgrade "your multirotor will fly completaly different and you have to fully change your rates / pids"
+Но можно представить и другие стороны переноса изменений обратно: нельзя просто сказать пользователям после обновления «ваш мультикоптер будет летать совершенно иначе, и вам придётся полностью поменять rates / PID».
 
-## When I update to the latest version of BetaFlight do I need to recalibrate my ESCs ?
+## Нужно ли перекалибровывать ESC при обновлении до последней версии Betaflight? {#when-i-update-to-the-latest-version-of-betaflight-do-i-need-to-recalibrate-my-escs-}
 
-ESCs shouldn't need recalibration unless you changed the min/max throttle values in BetaFlight.
-For more information about ESC Calibration see this video: http://www.youtube.com/watch?v=o3Mg-9M0l24
+ESC не должны требовать повторной калибровки, если вы не меняли минимальное и максимальное значения газа в Betaflight.
+Подробнее о калибровке ESC см. это видео: http://www.youtube.com/watch?v=o3Mg-9M0l24
 
-## Why do my motors keep accelerating on the bench when I arm without props ?
+## Почему моторы продолжают раскручиваться на стенде при армировании без пропеллеров? {#why-do-my-motors-keep-accelerating-on-the-bench-when-i-arm-without-props-}
 
-With props off on the bench, I arm the quad and the motors start. After increasing throttle a small amount then back to minimum I notice the motors keep increasing in speed. They don't go to max or anything, but they climb noticeably. Now if I was in Angle/Horizon with the accelerometer enabled I could understand that the quad was tying to level itself. But in Acro mode why should the throttle change on its own ? I'm guessing this is an Airmode effect. But just wanted to understand a little more about why.
+Со снятыми пропеллерами на стенде я армирую квад, и моторы запускаются. После небольшого повышения газа и возврата к минимуму замечаю, что моторы продолжают наращивать обороты. До максимума они не доходят, но заметно раскручиваются. Если бы я был в Angle/Horizon с включённым акселерометром, я бы понял, что квад пытается выровняться. Но в режиме Acro почему газ должен меняться сам? Предполагаю, что это эффект Airmode. Но хотелось бы понять чуть подробнее, почему так происходит.
 
-Answer: That is the flight controller trying to correct for changes in aspect, mainly due to fact your quad shakes slightly when the motors spin, the sensors pick it up and then the flight controller tries to correct, it can't because you don't have props on. All perfectly normal.
+Ответ: это полётный контроллер пытается корректировать изменение ориентации — в основном потому, что квад слегка дрожит при вращении моторов, датчики это улавливают, и FC пытается скорректироваться, но не может, поскольку пропеллеров нет. Всё совершенно нормально.
 
-Additional explanation:
+Дополнительное объяснение:
 
-Originally Posted by MasterZap View Post
-Sorry, but this sounds like a fundamental misunderstanding of how the I term works.
+Оригинальное сообщение MasterZap
+Извините, но это похоже на фундаментальное непонимание того, как работает I-составляющая.
 
-Or conversely, the behavior you see on the bench is exactly expected of the I term.
+Или наоборот: поведение, которое вы видите на стенде, как раз и ожидается от I-составляющей.
 
-Why? Because the copter isn't moving. If there is no movement, you have no gyro input. With no gyro input, there will be no positive (or negative) error signal to add to the I term.
+Почему? Потому что коптер не движется. Если движения нет, нет и входных данных гироскопа. Без данных гироскопа не будет положительного (или отрицательного) сигнала ошибки, который добавлялся бы к I-составляющей.
 
-The I term is additive. As error is measured, that error is added to I. If error persists, I grows. If error STOPS, I STAYS. Only at NEGATIVE error does I shrink back down again.
+I-составляющая аддитивна. Когда измеряется ошибка, она добавляется к I. Если ошибка сохраняется, I растёт. Если ошибка ПРЕКРАЩАЕТСЯ, I ОСТАЁТСЯ. Уменьшается I только при ОТРИЦАТЕЛЬНОЙ ошибке.
 
-Since your copter isn't flying, you are only giving it half of the error (your stick input tells the copter to rotate x degrees a second, the copter is rotating no degrees per second at all, hence you have an x degrees per second "error" measurement) and I will grow. In the air, the copter would start rotating, error would shrink, and eventually become negative and decrease the I term back.
+Поскольку ваш коптер не летит, вы даёте ему лишь половину ошибки (вход со стика велит коптеру вращаться со скоростью x градусов в секунду, а коптер не вращается вообще, отсюда измерение «ошибки» в x градусов в секунду), и I будет расти. В воздухе коптер начал бы вращаться, ошибка уменьшилась бы и в конце концов стала отрицательной, снижая I-составляющую обратно.
 
-So perfectly normal.
+Так что всё совершенно нормально.
 
-You simply cannot make judgments on an I terms behavior without letting that I term act the way it wants. With props off, on the bench, you just get meaninglessness.
+Вы просто не можете судить о поведении I-составляющей, не позволяя ей действовать так, как она хочет. Без пропеллеров на стенде вы получаете бессмыслицу.
 
 /Z
 
-A quick way to test that there isn't some other issue causing it is use the motor test page to remove the PIDs from the equation.
+Быстрый способ проверить, что причина не в чём-то другом, — использовать страницу теста моторов, чтобы исключить PID из уравнения.
 
-## Why do my motors spin briefly when rebooting the Flight Controller ?
+## Почему моторы кратковременно крутятся при перезагрузке полётного контроллера? {#why-do-my-motors-spin-briefly-when-rebooting-the-flight-controller-}
 
-Since flashing 2.4.0 and rebooting from Configurator with a battery plugged in spins up the motors briefly. I'm fairly sure that didn't happen in 2.1.6, not sure about 2.3.5.
+После прошивки 2.4.0 и перезагрузки из Configurator с подключённой батареей моторы кратковременно раскручиваются. Почти уверен, что в 2.1.6 такого не было, насчёт 2.3.5 не знаю.
 
-Answer: This can happen in any firmware with battery plugged in. It can happen in 1 out of 100 times or every time. That's not a bug....that's how OneShot works. The ESC would interpret a small pulse during power up and down as a signal and spin motors. It is really a short pulse what couldn't really harm anything but still can scare the s\*\*t out of you !
+Ответ: такое может случиться в любой прошивке при подключённой батарее. Это может происходить 1 раз из 100 или каждый раз. Это не ошибка....так работает OneShot. ESC воспринимает небольшой импульс при включении и выключении питания как сигнал и раскручивает моторы. Это действительно короткий импульс, который вряд ли чему-то навредит, но всё равно может напугать до чёртиков!
 
-It is also highly recommended to always use a Current Limiter when the LiPo is connected and the Config Gui is opened. This can prevent burning ESCs and motors. See: http://www.rcgroups.com/forums/showthread.php?t=2327875
+Также настоятельно рекомендуется всегда использовать ограничитель тока, когда подключён LiPo и открыт GUI конфигуратора. Это поможет не сжечь ESC и моторы. См.: http://www.rcgroups.com/forums/showthread.php?t=2327875
 
-## If the accelerometer is disabled and FailSafe Activates what happens to the copter ?
+## Что произойдёт с коптером, если акселерометр отключён и сработает failsafe? {#if-the-accelerometer-is-disabled-and-failsafe-activates-what-happens-to-the-copter-}
 
-It cannot do self-leveling without the accelerometer sensor activated, so it won't Self-Level it will just tumble to the ground.
+Без акселерометра он не может самовыравниваться, поэтому не будет выравниваться, а просто упадёт на землю.
 
-It is recommended to setup Fail Safe to disarm (shut off motors) immediately upon entering Stage 2 and allow copter to Drop if the Accelerometer is disabled.
+Если акселерометр отключён, рекомендуется настроить failsafe так, чтобы он сразу при переходе на этап 2 разarmировался (выключал моторы) и позволял коптеру упасть.
 
-## Why does my Flight Controller blink/beep lots of times when powering up ?
+## Почему полётный контроллер много раз мигает и пищит при включении? {#why-does-my-flight-controller-blinkbeep-lots-of-times-when-powering-up-}
 
-During Firmware Boot-up the Gyro is Calibrated and should give three Beeps/Blinks. This indicates the Firmware is ready.
-Upon Arming there is one Beep which is from Syncing Video to a BB log.
+При загрузке прошивки гироскоп калибруется и должен дать три писка/мигания. Это означает, что прошивка готова.
+При армировании раздаётся один писк — это синхронизация видео с логом BB.
 
-If gives repeated 2 Beeps this means NO Valid RX - This could be a bad wire to RX, or RX not binding to TX, or TX not yet sending data.
+Если повторяются 2 писка, это означает ОТСУТСТВИЕ действительного сигнала RX. Возможные причины: плохой провод к RX, RX не привязан к TX или TX ещё не передаёт данные.
 
-5 short blink/beeps followed by any number of long blinks/beeps indicates an error code.
-Number of long blinks indicates the following error:
+5 коротких миганий/писков, за которыми следует любое число длинных миганий/писков, обозначают код ошибки.
+Число длинных миганий указывает на следующую ошибку:
 
-1. **_FAILURE_DEVELOPER_**: External interrupt of sensor failed to initialize.
-2. **_FAILURE_MISSING_ACC_**: Accelerometer/gyro sensor is missing
-3. **_FAILURE_ACC_INIT_**: Accelerometer/gyro sensor failed to initialize
-4. **_FAILURE_ACC_INCOMPATIBLE_**: The found accelerometer/gyro sensor is not compatible/not the expected one
-5. **_FAILURE_INVALID_EEPROM_CONTENTS_**: EEPROM/FLASH configuration content is invalid
-6. **_FAILURE_FLASH_WRITE_FAILED_**: Write of configuration to EEPROM/FLASH failed
-7. **_FAILURE_GYRO_INIT_FAILED_**: Gyro initialization of SPI MPU6000 accelerometer/gyro failed
+1. **_FAILURE_DEVELOPER_**: не удалось инициализировать внешнее прерывание датчика.
+2. **_FAILURE_MISSING_ACC_**: акселерометр или гироскоп отсутствует.
+3. **_FAILURE_ACC_INIT_**: не удалось инициализировать акселерометр или гироскоп.
+4. **_FAILURE_ACC_INCOMPATIBLE_**: найденный акселерометр или гироскоп несовместим или не является ожидаемым.
+5. **_FAILURE_INVALID_EEPROM_CONTENTS_**: содержимое конфигурации в EEPROM/FLASH некорректно.
+6. **_FAILURE_FLASH_WRITE_FAILED_**: не удалось записать конфигурацию в EEPROM/FLASH.
+7. **_FAILURE_GYRO_INIT_FAILED_**: не удалось инициализировать SPI-гироскоп MPU6000 (акселерометр/гироскоп).
 
-The most common one seem to be error 2 where the accelerometer/gyro sensor can't be found, this is caused by a bad sensor or bad connections to the sensor, could happen because of a bad crash. On most boards gyro and accelerometer is the same chip so acro flying isn't possible when the accelerometer isn't found, it's not just the accelerometer that's bad but the whole chip.
+Чаще всего встречается ошибка 2, когда акселерометр или гироскоп не найден. Причина — неисправный датчик или плохие соединения с ним, что может случиться после сильного краша. На большинстве плат гироскоп и акселерометр — одна микросхема, поэтому при отсутствии акселерометра полёты в acro невозможны: неисправен не только акселерометр, а вся микросхема.
 
-Error 3, 4 and 7 could also be caused by a bad accelerometer/gyro sensor.
-Error 5 and 6 indicates memory read/write problem of the MCU (main processor).
-In most cases a new flight controller board will be needed if the user isn't for example able to re-solder the sensor.
+Ошибки 3, 4 и 7 также могут быть вызваны неисправным акселерометром или гироскопом.
+Ошибки 5 и 6 указывают на проблему чтения/записи памяти MCU (основного процессора).
+В большинстве случаев потребуется новая плата полётного контроллера, если пользователь, например, не может перепаять датчик.
 
-Above are Hard Faults the Processor detects upon boot-up and initialization. Additional reasons for flashing LED and/or beeping are:
-No signal from RX. This could be simply the TX is off or the wrong Model/binding selected or a hard fault of the RX like no power or bad cable.
-Accelerometer Not calibrated if the ACC is enabled (check the CLI). If acc is enabled then it must be cal'ed once and typically done in the config GUI.
-Copter titled too far if the Acc is enabled.
+Выше приведены аппаратные сбои, которые процессор обнаруживает при загрузке и инициализации. Дополнительные причины мигания светодиода и/или писка:
+Нет сигнала от RX. Причина может быть простой: TX выключена, выбран не тот профиль/модель или привязка, либо аппаратный сбой RX — нет питания или плохой кабель.
+Акселерометр не откалиброван, если ACC включён (проверьте в CLI). Если acc включён, его нужно один раз откалибровать — обычно в GUI конфигуратора.
+Коптер наклонён слишком сильно, если включён Acc.
 
-## My PID D gain value is small after tuning in 2khz mode is that normal ?
+## После настройки в режиме 2 кГц значение D-усиления PID маленькое — это нормально? {#my-pid-d-gain-value-is-small-after-tuning-in-2khz-mode-is-that-normal-}
 
-The latest 2KHz versions of Betaflight seem to be enhancing the influence of P, to the point where you can fly with good P gains and very little D. It's also good practice to keep the D gains low so that the motors don't get too hot with all the rapid speed changes.
+Похоже, последние версии Betaflight для 2 кГц усиливают влияние P настолько, что можно летать с хорошими усилениями P и очень малым D. Кроме того, полезно держать усиления D низкими, чтобы моторы не перегревались от всех этих быстрых изменений скорости.
 
-## Why are the accelerometer Black Box traces so bad in 2KHz mode ?
+## Почему графики акселерометра в Blackbox так плохи в режиме 2 кГц? {#why-are-the-accelerometer-black-box-traces-so-bad-in-2khz-mode-}
 
-With my quad on the ground, 1Khz, no props, motor-stop, the accelerometer traces are smooth x=0 y=0 z=1. There is just the tiny amount of noise you would expect from the chip itself.
-On 2Khz, the data in BlackBox is nonsense, eratic X=7G, 3G, 5G all over the place. The quad is stationary on the ground, the motors aren't spinning, is this aliasing ?
+Когда мой квад стоит на земле, 1 кГц, без пропеллеров, motor-stop, графики акселерометра гладкие: x=0, y=0, z=1. Лишь крошечный шум, который и ожидаешь от самой микросхемы.
+На 2 кГц данные в Blackbox — бессмыслица: хаотичные X=7G, 3G, 5G повсюду. Квад неподвижен на земле, моторы не вращаются — это алиасинг?
 
-Answer: Yes, this is really effects of aliasing what you are seeing there. Acc has nothing to do with 2khz....it is same with any gyro rate. We are just undersampling it on 2khz.
-If you use Level/Horizon modes then just stick with 1khz or get some very fast F3 target....one that will do full sampled acc even on faster rates.
+Ответ: да, вы видите именно эффекты алиасинга. Acc не имеет отношения к 2 кГц....всё то же самое при любой частоте гироскопа. Мы просто недо-дискретизируем его на 2 кГц.
+Если используете режимы Level/Horizon, оставайтесь на 1 кГц или возьмите очень быстрый таргет F3....такой, который обеспечит полную дискретизацию acc даже на высоких частотах.
 
-## How do I get vbat_pid_compensation system working ?
+## Как заставить работать систему vbat_pid_compensation? {#how-do-i-get-vbat_pid_compensation-system-working-}
 
 ```
 set vbat_pid_compensation = ON
 ```
 
-Tune your quad with a full lipo....your PIDs will then be scaled to that reference voltage.
-Voltage scaling from full lipo to empty is limited to 25%. Should be enough as we fly to 3.3v usually.
+Настройте квад на полностью заряженном липо....после этого PID будут масштабироваться относительно этого опорного напряжения.
+Масштабирование напряжения от полного липо до разряженного ограничено 25 %. Этого должно хватить, так как обычно мы летаем до 3,3 В.
 
-Also good when you have old and new lipos. The old ones with more voltage droop will automatically get more PID adjustments.
-It also disables itself when voltage completely drops below 2 cells
+Также удобно, когда у вас есть старые и новые липо. Старые, с большей просадкой напряжения, автоматически получат больше корректировок PID.
+Кроме того, функция отключается, когда напряжение полностью опускается ниже 2 ячеек.
 
-Forum Question from eL_Verde:
+Вопрос с форума от eL_Verde:
 
-I tried your PID voltage compensation. It felt good, but I think for me, and my setup, that 25% plus over gain when the voltage is low is a little high.. Can I mod this value for 20% or 15%??
-Boris' Answer:
+Попробовал вашу компенсацию PID по напряжению. Ощущения хорошие, но, думаю, для меня и моей конфигурации эти более чем 25 % дополнительного усиления при низком напряжении — многовато.. Можно изменить это значение на 20 % или 15 %??
+Ответ Boris:
 
-voltage gain is adjustable
+усиление по напряжению настраивается
 
-- max voltage = 1
-- min voltage (default 3,3) = min adjustment. It is even more than 25%!
-- When you raise min voltage up you will get less compensation
-  I also think that vbat compensations helps against prop wash as the motor gives more constant power during power dips. Those are the main reason of prop wash weird oscillations besides air effect
+- максимальное напряжение = 1
+- минимальное напряжение (по умолчанию 3,3) = минимальная корректировка. Это даже больше 25 %!
+- Если поднять минимальное напряжение, компенсация станет меньше
+  Ещё я думаю, что компенсация vbat помогает против propwash, поскольку мотор выдаёт более постоянную мощность при просадках. Это главная причина странных колебаний propwash помимо влияния воздуха
 
-**Note:** This requires VBAT connection on the FC (LiPo pack voltage) and VBAT Feature Enabled.
+**Примечание:** для этого требуется подключение VBAT к FC (напряжение липо-батареи) и включённая функция VBAT.
 
-## With vbat_pid_compensation are there issues moving from 3S to 4S batteries ?
+## Возникают ли проблемы с vbat_pid_compensation при переходе с батарей 3S на 4S? {#with-vbat_pid_compensation-are-there-issues-moving-from-3s-to-4s-batteries-}
 
-There won't be a problem, the cell count is calculated and the PID adjustments are based on the Cell voltage.
+Проблем не будет: количество ячеек вычисляется, а корректировки PID основаны на напряжении ячейки.
 
-## How can I run the PID controller faster than 2kHz ?
+## Как запустить PID-контроллер быстрее 2 кГц? {#how-can-i-run-the-pid-controller-faster-than-2khz-}
 
-### Instructions for ßF V2.5.0 RC6 and later but before V3.0
+### Инструкции для ßF V2.5.0 RC6 и новее, но до V3.0 {#instructions-for-ßf-v250-rc6-and-later-but-before-v30}
 
-Set looptime (microSeconds) in config GUI.
-OneShot42 and MultiShot now supported
+Задайте looptime (в микросекундах) в GUI конфигуратора.
+Теперь поддерживаются OneShot42 и MultiShot.
 
-2 examples of auto config
+2 примера автоконфигурации
 
 looptime 125
 
-- always 8khz gyro sampling (gyro_sync_denom = 1)
-- when just oneshot125:
-- pid_process_denom =3
-- when use_oneshot42 or use_multishot
+- всегда дискретизация гироскопа 8 кГц (gyro_sync_denom = 1)
+- если используется только oneshot125:
+- pid_process_denom = 3
+- если используется oneshot42 или multishot:
 - pid_process_denom = 2
 
 looptime 250
 
-- always 4k gyro sampling (gyro_sync_denom = 2)
+- всегда дискретизация гироскопа 4 кГц (gyro_sync_denom = 2)
 - pid_process_denom = 2
-- on f1 boards with luxfloat
+- на платах F1 с luxfloat
 - pid_process_denom = 3
 
-etc....
+и т. д....
 
-motor update speed = pid speed
-calculation of motor speed: motor update interval us= 125 _ gyro_sync_denom _ pid_process_denom
+скорость обновления моторов = скорость PID
+расчёт скорости моторов: интервал обновления моторов, мкс = 125 _ gyro_sync_denom _ pid_process_denom
 
-PID is always synced to motors! PID speed is immediately your motor update speed. Gyro can run faster than PID. The benefit of that is the higher sampling reduces filtering delays and helps catching up all higher frequencies that may fold down into lower frequencies when undersampled. Even when GYRO runs faster than PID it is still in sync, but every (pid_process_denom)th sample.
+PID всегда синхронизирован с моторами! Скорость PID — это сразу и скорость обновления моторов. Гироскоп может работать быстрее PID. Преимущество в том, что более высокая дискретизация уменьшает задержки фильтрации и помогает уловить все высокие частоты, которые при недостаточной дискретизации могут «сложиться» в низкие. Даже когда гироскоп работает быстрее PID, он всё равно синхронизирован, но берётся каждый (pid_process_denom)-й отсчёт.
 
-### Instructions for ßF versions up to 2.4.1
+### Инструкции для версий ßF до 2.4.1 {#instructions-for-ßf-versions-up-to-241}
 
-TODO
+TODO (раздел не заполнен)
 
-- FC Settings?
-  to change the refresh rate, one way is go into the CLI and change the Gyro denominator setting.
-  For 2khz (500usec), set it = 4
-  for 2.6khz (375usec), set it = 3
-  for 4 khz (250usec), set it = 2 (iffy depending on ESCs)
-  for 8 khz (125usec) set it = 1 (not recommended)
-  Or just set the Looptime in the Config GUI. Note that only 5 looptimes are supported, 1000, 500, 375, 250 & 125usec.
+- Настройки FC?
+  чтобы изменить частоту обновления, можно войти в CLI и изменить настройку знаменателя гироскопа.
+  Для 2 кГц (500 мкс) задайте 4.
+  Для 2,6 кГц (375 мкс) задайте 3.
+  Для 4 кГц (250 мкс) задайте 2 (ненадёжно, зависит от ESC).
+  Для 8 кГц (125 мкс) задайте 1 (не рекомендуется).
+  Либо просто задайте looptime в GUI конфигуратора. Учтите, что поддерживается только 5 значений: 1000, 500, 375, 250 и 125 мкс.
 
-- Which FCs does this work on and how fast can they run the PID controller/Gyro readings?
+- На каких FC это работает и насколько быстро они могут выполнять PID-контроль и читать гироскоп?
 
-- Which ESCs and on which Motors?
+- Какие ESC и на каких моторах?
 
-Not all ESCs can accept a faster refresh rate. This can also depend on the motor kv rating. Since not many have run looptimes this fast it is best to read threads in RCG on the ESCs you are using to see what refresh rates and motor kv may work.
+Не все ESC принимают более высокую частоту обновления. Это также может зависеть от KV моторов. Поскольку мало кто запускал такие быстрые looptime, лучше почитать ветки на RCG о ваших ESC, чтобы узнать, какие частоты и KV моторов работают.
 
-- Running Looptime at 250usec (4kHz loop rate) and OneShot125. How to prevent 'no pulses' at max throttle.
+- Работа с looptime 250 мкс (частота цикла 4 кГц) и OneShot125. Как избежать «нет импульсов» на полном газу.
 
-Since OneShot125 has a maximum pulse width or 250usec this will not work if the looptime is also 250usec. The FC will never set a logic low to have a gap between pulses if max_throttle = 2000usec (OneShot pulse width = throttle output/8). One way to get around this is set the max_throttle to a lower value and Cal the ESCs to this value. Max_throttle = 1850usec should work (one person used this and it works). This allows 150/8 = 18.75usec gap between pulse at max_throttle. This is being called the "Short Cal" of ESCs in the forum threads.
+Поскольку максимальная длительность импульса OneShot125 — 250 мкс, это не сработает, если looptime тоже 250 мкс. FC никогда не установит логический низкий уровень, чтобы был промежуток между импульсами, если max_throttle = 2000usec (длительность импульса OneShot = выход газа / 8). Один из способов обойти это — задать max_throttle ниже и откалибровать ESC под это значение. max_throttle = 1850usec должно работать (кто-то так делал, и это работает). Тогда при полном газу остаётся промежуток 150/8 = 18,75 мкс между импульсами. В ветках форума это называют «Short Cal» ESC.
 
-So far OneShot42 is not supported in ßF YET but would allow 4kHz refresh rates. Check MultiShot, RaceFlight & BLHeli_S firmware.
+Пока OneShot42 в ßF ещё НЕ поддерживается, но он позволил бы частоту обновления 4 кГц. Смотрите прошивки MultiShot, RaceFlight и BLHeli_S.
 
-**Important Note: With fast Loop rates there have been reports of the Gyro Caling during Bootup much sooner and the copter could be moving due to connecting the battery. If the copter is moving during Gyro Cal then the bad things can happen. Do observe the LEDs for very fast blinking or the three beeps. If you think the copter was moving during the Gyro Cal then just do a manual gyro cal with the Stick command, Hold minimum throttle and YAW then cent Roll and minimum Pitch.**
+**Важное замечание: при быстрых частотах цикла сообщалось, что калибровка гироскопа при загрузке происходит гораздо раньше, и коптер может двигаться из-за подключения батареи. Если коптер движется во время калибровки гироскопа, могут случиться неприятности. Следите за очень быстрым миганием светодиодов или тремя писками. Если думаете, что коптер двигался во время калибровки гироскопа, просто выполните ручную калибровку гироскопа командой стиками: держите минимальный газ и рыскание, затем центрируйте крен и минимальный тангаж.**
 
-## What is OneShot125 OneShot42 and MultiShot and how do these relate to max_throttle and Looptime ?
+## Что такое OneShot125, OneShot42 и MultiShot и как они связаны с max_throttle и looptime? {#what-is-oneshot125-oneshot42-and-multishot-and-how-do-these-relate-to-max_throttle-and-looptime-}
 
-TODO
-With the Standard ESC calibration to min_command = 1000 and max_throttle = 2000.
-OneShot125 will send pulses to the ESCs that are 1/8th the Standard values of 1000 to 2000 or 125 to 250usec.
+TODO (раздел не заполнен)
+При стандартной калибровке ESC min_command = 1000 и max_throttle = 2000.
+OneShot125 отправляет в ESC импульсы, составляющие 1/8 стандартных значений от 1000 до 2000, то есть от 125 до 250 мкс.
 
-Originally Posted by HIGHOCTANE32
-Once you wrap your head around and think about looptimes and ESC pulses(whether the be 1000-2000us pwm, or 125-250uS oneshot or whatever as time(which they are) it all makes a lot more sense. Trying to sync a gyro rate that updates every 125us (8khz) or even 250uS with a ESC signal pulse that can be 250uS long..you can see the problem. Oneshot 42 and multi shot further shorten the ESC signal pulses, like oneshot 125 did, but even shorter, so the signal pulse can be completed faster than the gyro/PID update. Not a scientific explanation but hopefully that makes sense.
-But I agree if josh doesn't already have a video on it he needs one
+Оригинальное сообщение HIGHOCTANE32
+Как только вы разберётесь и начнёте думать о looptime и импульсах ESC (будь то ШИМ 1000–2000 мкс, oneshot 125–250 мкс или что угодно ещё — всё это время, которым они и являются), всё станет гораздо понятнее. Попробуйте синхронизировать частоту гироскопа, обновляющуюся каждые 125 мкс (8 кГц) или хотя бы 250 мкс, с импульсом сигнала ESC длиной до 250 мкс..сами видите проблему. Oneshot 42 и multishot ещё сильнее укорачивают импульсы сигнала ESC, как когда-то oneshot 125, но ещё короче, так что импульс успевает завершиться быстрее, чем происходит обновление гироскопа/PID. Объяснение не научное, но надеюсь, что понятно.
+Но согласен: если у josh ещё нет об этом видео, оно ему нужно.
 
-Some info here on Oscar Liang's excellent Blog site regarding MultiShot technique:
+Немного информации о технике MultiShot в отличном блоге Oscar Liang:
 https://web.archive.org/web/20250915042747/http://blog.oscarliang.net/raceflight-multishot/
 
-## How do I go about suggesting Betaflight App enhancements ?
+## Как предложить улучшения для Betaflight App? {#how-do-i-go-about-suggesting-betaflight-app-enhancements-}
 
-1. On GitHub, open the Betaflight App repository.
-2. Click “Issues” and search for existing requests first.
-3. If none match, open a new issue using the feature request template with a clear, concise summary.
-4. Describe the enhancement, user benefit, and any screenshots/mockups.
+1. На GitHub откройте репозиторий Betaflight App.
+2. Нажмите «Issues» и сначала поищите уже существующие запросы.
+3. Если ничего не найдено, создайте новый issue по шаблону запроса функции с ясным и кратким описанием.
+4. Опишите улучшение, пользу для пользователей и приложите скриншоты или макеты, если есть.
 
-## How do I lower the chance of my copter producing Magic Smoke when powering on ?
+## Как снизить вероятность появления «волшебного дыма» при включении коптера? {#how-do-i-lower-the-chance-of-my-copter-producing-magic-smoke-when-powering-on-}
 
-Start by doing a continuity check with a multimeter if you have one. A quick test for a short between the negative and positive pads on your power distribution board can save a lot of headaches.
+Начните с проверки целостности мультиметром, если он у вас есть. Быстрая проверка на короткое замыкание между отрицательной и положительной площадками платы распределения питания может избавить от многих головных болей.
 
-But ALWAYS use a Current Limiter when having the LiPo connected on the bench and Testing new setups. This has saved a few ESCs and Motors for many people. Build and use this Limiter with a Switch in-line for easy powering On/OFF.
+Но ВСЕГДА используйте ограничитель тока, когда липо подключена на стенде и вы тестируете новые конфигурации. Многим это спасло не один ESC и мотор. Соберите и используйте такой ограничитель с последовательно включённым выключателем для удобного включения и выключения питания.
 http://www.rcgroups.com/forums/showthread.php?t=2327875
 
-## Why do we have RC Rate and also Yaw Pitch Roll Rates ?
+## Почему есть RC Rate, а также Yaw, Pitch и Roll Rates? {#why-do-we-have-rc-rate-and-also-yaw-pitch-roll-rates-}
 
-Deeper Question: There is still some confusion about RC rate, Pitch, Roll, Yaw rate, and Expo. I understand that P/R/Y rates are how fast the quadcopter will rotate, and i know about expos too, but what is really RC rate? I can't really gain a full understanding of it. Some say it does the same as P/R/Y, some say it's different from it, some say it's stick sensitivity. But what is stick sensitivity really? Is it like expo?
+Углублённый вопрос: до сих пор есть путаница с RC rate, Pitch, Roll, Yaw rate и Expo. Я понимаю, что rates P/R/Y определяют, насколько быстро вращается квадрокоптер, и про expo тоже знаю, но что такое на самом деле RC rate? Никак не могу до конца понять. Одни говорят, что он делает то же, что P/R/Y, другие — что это другое, третьи — что это чувствительность стиков. Но что такое чувствительность стиков на самом деле? Это как expo?
 
-Answer: Think of it as fine tuning for RC Rate. It does the same thing just smaller increments and splits the axis up.
+Ответ: считайте это тонкой настройкой RC Rate. Он делает то же самое, только меньшими шагами и раздельно по осям.
 
-Some people leave the RC Rate set to 1.0 and adjust the P/R/Y rates until the quad handles how they like (speed of flips/rolls etc). Once this has been set, the Expo values should be increased to allow for less sensitivity of the sticks nearer their center positions. This will make for smoother flight experience, and have the ability to perform fast rolls etc when the sticks move further away from the center. This is the best way to do it at the moment.
+Некоторые оставляют RC Rate = 1.0 и подстраивают rates P/R/Y, пока квад не станет управляться так, как им нравится (скорость флипов и роллов и т. п.). После этого следует увеличить значения Expo, чтобы снизить чувствительность стиков ближе к центру. Это даст более плавный полёт и возможность выполнять быстрые роллы, когда стики отклонены дальше от центра. Сейчас это лучший способ.
 
-## Why does it matter to prevent motor jitter ?
+## Почему важно предотвращать дрожание моторов? {#why-does-it-matter-to-prevent-motor-jitter-}
 
-Two reasons:
+Две причины:
 
-- The motor is stop starting, this will generate heat and potentially damage/wear out components.
-- As above your motor is stop starting, it isn't providing the thrust it is supposed to, your quad will shake/oscillate/crash and generally be unflyable. See the Deep Dive page for a more in-depth explanation.
+- Мотор то останавливается, то запускается — это создаёт тепло и потенциально повреждает или изнашивает компоненты.
+- Как следствие, мотор останавливается и запускается, не даёт нужной тяги, ваш квад трясётся, колеблется, падает и в целом неуправляем. Более подробное объяснение см. на странице Deep Dive.
 
-## Why when I change something using CLI board crashes ?
+## Почему плата зависает, когда я что-то меняю через CLI? {#why-when-i-change-something-using-cli-board-crashes-}
 
-If the FC uses the STM32's VCP then when leaving the CLI the config GUI does a "save" which re-boots the FC. Then Windows does not reestablish the USB. Check in the Device Manager to see if the Port has returned. If not then a work around is to disconnect and reconnect the USB. On some PCs/FCs this doesn't work so plug the USB into a different USB port on the PC. I keep two USB cables plugged into a Powered USB hub and just swap the USB cable to the FC and the Port comes back in the Device Manger and the Config GUI now sees to port.
-This is NOT and FC or Firmware issue but a Windows USB issues.
+Если FC использует VCP STM32, то при выходе из CLI GUI конфигуратора выполняет «save», что перезагружает FC. После этого Windows не восстанавливает USB. Проверьте в диспетчере устройств, вернулся ли порт. Если нет, обходной путь — отключить и снова подключить USB. На некоторых ПК и FC это не помогает, тогда подключите USB в другой порт на ПК. У меня два USB-кабеля подключены к USB-хабу с питанием, и я просто переключаю кабель к FC — порт возвращается в диспетчере устройств, и GUI конфигуратора снова его видит.
+Это НЕ проблема FC или прошивки, а проблема USB в Windows.
 
-## Will MW23 PID controller work on default PIDS ?
+## Будет ли PID-контроллер MW2.3 работать с PID по умолчанию? {#will-mw23-pid-controller-work-on-default-pids-}
 
-No! Even though Boris believes this is now the best flying PID controller, it will not fly correctly on default PIDs much like rewrite and Lux will. You need to manually tune this like the good old days.
-In BorisB's words from Regroups
+Нет! Хотя Boris считает, что сейчас это лучший по лётным качествам PID-контроллер, он не будет правильно летать на PID по умолчанию — так же, как rewrite и Lux. Его нужно настраивать вручную, как в старые добрые времена.
+Слова BorisB с RCGroups
 
-"Guys I read a lot of comments about bad defaults for MW23 pid controller. I will say it once more......there are NO defaults for MW23. The defaults are made for rewrite actually. It is not possible to have defaults for both....rewrite and MW23.
-You really have to tune that one by yourself."
+«Ребята, я читал много комментариев о плохих значениях по умолчанию для PID-контроллера MW23. Скажу ещё раз......для MW23 НЕТ значений по умолчанию. Значения по умолчанию на самом деле сделаны для rewrite. Невозможно иметь значения по умолчанию для обоих....rewrite и MW23.
+Этот контроллер вам действительно придётся настраивать самому».
 
-Reports show that default PIDS are too high. Be careful when first arming as it might have serious oscillations.
+Сообщения показывают, что PID по умолчанию слишком высоки. Будьте осторожны при первом армировании — возможны серьёзные колебания.
 
-The key takeaway is:
+Главное:
 
-- P gains need to be less than on MWREWRITE
-- YAW Rate needs to be lower than on MWREWRITE
-- Roll & Pitch Rates needs to be higher than on MWREWRITE
+- усиления P должны быть меньше, чем на MWREWRITE;
+- YAW Rate должен быть ниже, чем на MWREWRITE;
+- Roll и Pitch Rates должны быть выше, чем на MWREWRITE.
 
-**Originally Posted by Boris B**
+**Оригинальное сообщение Boris B**
 
-D is quite tolerant it appears. I scaled it to the looptime which wasn't there in the first place.
+D, как оказалось, довольно терпим. Я масштабировал его под looptime, которого изначально не было.
 
-The first time I started testing the lower looptime was getting the lower I and D was needed. Now it is normalized to looptime ~2000 to give values close to original multiwii..
+Когда я впервые начал тестировать более низкий looptime, понадобились более низкие I и D. Теперь всё нормировано к looptime ~2000, чтобы значения были близки к исходным multiwii..
 
-Iterm is more aggressive though. It can even cause oscillations, which finally makes Iterm tuning easier.
+Iterm при этом агрессивнее. Он может даже вызывать колебания, что в итоге делает настройку Iterm проще.
 
-These are my PIDs. Not fully tuned though as I focused more on firmware testing:
+Вот мои PID. Хотя настроены не до конца, так как я больше занимался тестированием прошивки:
 Roll 3.0 0.025 22
 Pitch 3.5 0.035 35
 Yaw 5.8 0.045 0
@@ -901,829 +901,829 @@ Rates 0.7 0.8 0.8
 RC Expo 0.2
 Rc Yaw expo 0.3
 
-Level (I don't really fly level but had to test it as level also has I and D):
+Level (я почти не летаю в level, но пришлось протестировать, так как в level тоже есть I и D):
 Level P 9.0 I 0.005 D 0
 
-Additionally:
-Rates about .7 as a start
+Дополнительно:
+Rates около .7 для начала
 yaw rate 0.8
 RC Rate 1
 rc yaw expo 0.3
 rc expo 0.3
 
-Angle and Horizon modes still need some work
+Режимы Angle и Horizon ещё требуют доработки
 
-Don't forget to follow this good approach to tuning your multi-rotor:
+Не забудьте воспользоваться этим хорошим подходом к настройке мультикоптера:
 http://github.com/borisbstyle/betaflight/wiki/PID-Tuning-Guide
 
-## How do I keep and then restore my Betaflight Settings each time I upgrade ?
+## Как сохранять и затем восстанавливать настройки Betaflight при каждом обновлении? {#how-do-i-keep-and-then-restore-my-betaflight-settings-each-time-i-upgrade-}
 
-First of all it is important to note that uploading a **full** settings Dump from a previous Betaflight version will likely result in your copter not flying properly, not flying at all or even damage to the components.
+Прежде всего важно отметить, что загрузка **полного** дампа настроек из предыдущей версии Betaflight, скорее всего, приведёт к тому, что коптер будет летать неправильно, вообще не полетит или даже повредит компоненты.
 
-It's also worth noting that the method of flashing Betaflight **can** be dependent of the FC board. So best to refer to the thread on the FC board you are using. The list of Boards in the FAQ have links to these threads.
-Any issues/differences in updating are typically listed in the Release Notes which are a MUST READ.
+Стоит также отметить, что способ прошивки Betaflight **может** зависеть от платы FC. Поэтому лучше обратиться к ветке о вашей плате FC. Список плат в FAQ содержит ссылки на такие ветки.
+Все проблемы и отличия при обновлении обычно перечислены в Release Notes, которые ОБЯЗАТЕЛЬНЫ к прочтению.
 
-Having said all this, one approach worth considering for ensuring your settings are migrated from one Betaflight version to another is described in these videos:
+С учётом сказанного, один подход к переносу настроек из одной версии Betaflight в другую описан в этих видео:
 
 http://www.youtube.com/watch?v=HsxTqp76Brs
 http://www.youtube.com/watch?v=F1sjC5l0ywM
 
-In summary, the key takeaways from this video are:
+Вкратце главное из этого видео:
 
-- Keep a separate custom config file that just has the settings that you have invested time in getting correct for the flying experience you want (PIDs, rates, AUX switch settings etc).
-- Upgrade the FC to the desired Betaflight version then uploaded your custom config file.
-- Ensure the custom config file is up-to-date with PID & Rate values during and after tuning. This way you can compare tuning and/or restore a tune if you changed firmware versions and need to go back.
+- Держите отдельный файл пользовательской конфигурации, в котором только те настройки, над которыми вы потратили время, добиваясь нужного ощущения полёта (PID, rates, настройки AUX-переключателей и т. п.).
+- Обновите FC до нужной версии Betaflight, затем загрузите свой файл конфигурации.
+- Следите, чтобы файл конфигурации был актуален по значениям PID и rates во время и после настройки. Так вы сможете сравнивать настройки и/или восстанавливать их, если сменили версию прошивки и нужно вернуться назад.
 
-Here are a few tools that are useful for making comparisons between config files:
+Вот несколько инструментов для сравнения файлов конфигурации:
 
-1. Notepad++ with the Compare PlugIn
+1. Notepad++ с плагином Compare.
 1. https://www.diffchecker.com/
 
-## What is yaw_jump_prevention_limit and what does it do ?
+## Что такое yaw_jump_prevention_limit и что он делает? {#what-is-yaw_jump_prevention_limit-and-what-does-it-do-}
 
-From Joshua Bardwell
+От Joshua Bardwell
 
-Yaw jump prevention limit puts an upper cap on the yaw P term when the yaw stick is centered. There is a problem when you do a big yaw move and then suddenly snap to a stop where the copter has low yaw authority, so the copter cannot respond as quick as it wants to, so error grows large and the P term grows large and the motors surge like crazy at the end of the sharp yaw move. Lowering yaw_jump_prevention_limit will soften the end of sharp yaw moves, but will prevent the motors from surging and the copter from jumping. Raising yaw_jump_prevention_limit will sharpen the end of yaw moves, but will result in the motors surging if you don't have enough yaw authority. If you have a high-performance copter with great yaw authority, and if you want snappier endings to your yaw moves, raise this value as high as 500 (disabled). Remember that this only affects the end of yaw moves, because it only applies when the stick is centered.
+Ограничитель подскока при рыскании задаёт верхний предел P-составляющей рыскания, когда стик рыскания в центре. Проблема возникает, когда вы делаете большое движение рысканием, а затем резко останавливаетесь, и при этом у коптера низкий авторитет рыскания: коптер не может ответить так быстро, как хотелось бы, ошибка растёт, P-составляющая растёт, и моторы в конце резкого движения рысканием бешено взлетают по оборотам. Снижение yaw_jump_prevention_limit смягчит окончание резких движений рысканием, но предотвратит взлёт моторов по оборотам и подскок коптера. Повышение yaw_jump_prevention_limit сделает окончание движений рысканием резче, но приведёт к взлёту моторов по оборотам, если авторитета рыскания недостаточно. Если у вас высокопроизводительный коптер с отличным авторитетом рыскания и вы хотите более резкое окончание движений рысканием, поднимите это значение вплоть до 500 (отключено). Помните, что это влияет только на окончание движений рысканием, поскольку применяется только при стике в центре.
 
-Addition from Adam Pyschny
+Дополнение от Adam Pyschny
 
-A to low yaw_jump_prevention_limit can prevent yaw P from getting enough authority to prevent the quad from breaking out in tight, high speed, roll-only turns.
+Слишком низкий yaw_jump_prevention_limit может не давать P-составляющей рыскания достаточно авторитета, чтобы квад не срывался в плотных скоростных поворотах только по крену.
 
-## What is yaw_iterm_reset_degrees and what does it do ?
+## Что такое yaw_iterm_reset_degrees и что он делает? {#what-is-yaw_iterm_reset_degrees-and-what-does-it-do-}
 
-From Joshua Bardwell
+От Joshua Bardwell
 
-yaw_iterm_reset_degrees determines the number of degrees above which the Iterm will reset to zero and stay there. the units are degrees per second rotation and they go from 25 to 1000. The issue here is that, on extreme acro moves like flips and rolls, the I term can accrue error, and then at the end of the move, the I term trying to unwind that error can result in rebound or overshoot, instead of sharply stopping the move. This parameter causes the I term to zero out when the rotational rate goes over a certain value. The idea is that, in a flip or roll, you don't care about correcting for persistent bias on that axis. You just want to flip or roll close to the targeted angular rate.
+yaw_iterm_reset_degrees определяет число градусов, выше которого I-составляющая сбрасывается в ноль и остаётся там. Единицы — градусы в секунду вращения, диапазон от 25 до 1000. Проблема в том, что при экстремальных фигурах acro, таких как флипы и роллы, I-составляющая может накапливать ошибку, и затем в конце фигуры попытка I-составляющей скомпенсировать эту ошибку приводит к отскоку или перерегулированию вместо резкой остановки. Этот параметр обнуляет I-составляющую, когда скорость вращения превышает определённое значение. Смысл в том, что при флипе или ролле вам не важно корректировать постоянное смещение по этой оси. Вам нужно лишь выполнить флип или ролл близко к целевой угловой скорости.
 
-## How does Super Expo work ?
+## Как работает Super Expo? {#how-does-super-expo-work-}
 
-From BorisB
+От BorisB
 
-Super expo is similar to acro plus, but acro plus was adding more rotation rate outside the pid controller and the pid controller would fight against that. That didnt really feel natural somehow.
-Super expo manipulates the pid controller so it does expo for you.
-It actually works as an acceleration to P based on higher stick input and deacceleration with lower stick input. That also provides more clean acro and less need for D in general.
-If you have your quad tuned for mid stick you have now....that pretty much stays the same and maybe even a bit softer, but it accelerates towards the full stick.
-Its like multiwii implementation but with your current rates so you still can have snappy mid stick that what multiwii is lacking a bit.
+Super expo похож на acro plus, но acro plus добавлял больше скорости вращения вне PID-контроллера, и PID-контроллер боролся с этим. Как-то это не ощущалось естественно.
+Super expo управляет самим PID-контроллером, так что он делает expo за вас.
+По сути это работает как ускорение P при большем отклонении стика и замедление при меньшем. Это также даёт более чистый acro и в целом меньше потребности в D.
+Если ваш квад настроен под среднее положение стика, как сейчас....это в основном остаётся прежним и, может, даже чуть мягче, но ускоряется к полному отклонению стика.
+Это похоже на реализацию multiwii, но с вашими текущими rates, так что вы по-прежнему получаете резкость в середине хода, которой multiwii немного не хватает.
 
-Besides that, betaflight 2.6 allows much higher D without noise so you can get it smooth easier anyway.
+Кроме того, betaflight 2.6 допускает гораздо более высокий D без шума, так что гладкости всё равно легче добиться.
 
-Another explanation from Joshua Bardwell
+Ещё одно объяснение от Joshua Bardwell
 
-super_expo_factor works like this. Normally, the way the PID controller works is that the stick position commands a certain angular rate, and then the difference between the actual angular rate and the target angular rate is used to calculate an error value. The P term is proportional to the error value. The larger the P term, the stronger the motors' output to achieve the commanded change in angular rate. Got all that?
-But with super expo, the way it works is that, the more deflected your stick is, the more the P term is directly proportional to the stick position, instead of the error value. So as you deflect the stick, the PID controller says, "I don't care what the current angular rate is, or what the error is, just push so hard."
-Here is an analogy. Normally when you drive a car, you are looking at your target speed. Say it is 55 mph. And if you are going faster than that, you back off the gas pedal, and if you are going slower than that, you push on the gas pedal. That's the way the PID controller works. But super expo is like saying, "I don't care how fast I'm going. Push the throttle to 75% and just keep it there."
-As with the I term reset, the idea here is that, when you're commanding extreme maneuvers, you don't care about hitting an EXACT angular rate, like 1234 degrees per second. As long as the copter's behavior is reasonably predictable, you would rather let it "loosen up" a bit and just spin. If you look at Blackbox during a flip or roll, the P term is often switching signs several times. So it is trying to slow down the roll and then speed it up and then slow it down, and that's a bit silly to all be happening in the course of 0.2 seconds while you're flipping around.
+super_expo_factor работает так. Обычно PID-контроллер действует следующим образом: положение стика задаёт определённую угловую скорость, затем разница между фактической и целевой угловой скоростью используется для вычисления ошибки. P-составляющая пропорциональна ошибке. Чем больше P-составляющая, тем сильнее выход моторов для достижения заданного изменения угловой скорости. Всё поняли?
+А с super expo работает так: чем сильнее отклонён стик, тем больше P-составляющая пропорциональна положению стика, а не ошибке. То есть при отклонении стика PID-контроллер как бы говорит: «Мне всё равно, какая сейчас угловая скорость и какая ошибка, просто дави сильнее».
+Вот аналогия. Обычно за рулём машины вы смотрите на целевую скорость. Скажем, 55 миль/ч. Если едете быстрее — отпускаете педаль газа, если медленнее — нажимаете. Так работает PID-контроллер. А super expo — это как сказать: «Мне всё равно, как быстро я еду. Нажми газ на 75 % и держи».
+Как и в случае со сбросом I-составляющей, смысл в том, что при выполнении экстремальных фигур вам не важно попасть в ТОЧНУЮ угловую скорость, например 1234 градуса в секунду. Пока поведение коптера достаточно предсказуемо, лучше дать ему немного «расслабиться» и просто вращаться. Если посмотреть в Blackbox во время флипа или ролла, P-составляющая часто несколько раз меняет знак. То есть она пытается замедлить вращение, потом ускорить, потом снова замедлить — и всё это, что довольно странно, происходит за 0,2 секунды во время вращения.
 
-A Boris comment:
-Just one additional thing about iterm reset.
-In super expo mode the iterm is also being reset on roll and pitch above certain deg/sec (default 200)
-That is really necessary as super expo gives some P acceleration and Iterm would start to windup even more as it would think that Pterm is doing a bad job.
-The iterm again becomes active below the threshold rate and gets to normal levels in time without you notice anything.
-Removal of iterm during faster acro manouvres provides more connected feel as all stickyness from Iterm is removed.
+Комментарий Boris:
+Ещё одна вещь насчёт сброса iterm.
+В режиме super expo iterm также сбрасывается по крену и тангажу выше определённой скорости в град/с (по умолчанию 200).
+Это действительно необходимо, потому что super expo даёт некоторое ускорение P, и Iterm начал бы накапливаться ещё сильнее, считая, что Pterm работает плохо.
+Ниже пороговой скорости iterm снова становится активным и своевременно приходит к нормальному уровню — вы ничего не заметите.
+Отключение iterm при более быстрых фигурах acro даёт более цельное ощущение, поскольку вся «липкость» от Iterm исчезает.
 
-Video explanation:
+Видео с объяснением:
 https://www.youtube.com/watch?v=HGAa8J1Ihac
 
-## How do rates relate to pitch roll & yaw degrees/s ?
+## Как rates соотносятся с градусами/с по тангажу, крену и рысканию? {#how-do-rates-relate-to-pitch-roll--yaw-degreess-}
 
-MadmanK has written a spreadsheet to show you pitch roll and yaw rate in Rewrite and Luxfloat to show how it relates to your rates in degrees per second.
-Only change the values in the grey boxes, and it will adjust the graphs and tables.
+MadmanK сделал таблицу, которая показывает rates по тангажу, крену и рысканию в Rewrite и Luxfloat и их связь с вашими rates в градусах в секунду.
+Меняйте только значения в серых ячейках — графики и таблицы подстроятся.
 
-[Rewrite/Lux rates](https://dl.dropboxusercontent.com/u/31537757/Betaflight%20Rates%20v1_4.xlsx)
+[Rates Rewrite/Lux](https://dl.dropboxusercontent.com/u/31537757/Betaflight%20Rates%20v1_4.xlsx)
 
-## Which Flight Controllers currently use SPI ?
+## Какие полётные контроллеры сейчас используют SPI? {#which-flight-controllers-currently-use-spi-}
 
-As of 11th Oct 2016
+По состоянию на 11 октября 2016 года:
 Colibri Race
 Lux Race
-Motolab Cyclone & Tempest
+Motolab Cyclone и Tempest
 SPRACINGF3EVO
 DOGE
-CC3D (this is F1 board though......performs slightly better than i2c F3 board on rewrite)
+CC3D (хотя это плата F1......на rewrite работает чуть лучше, чем плата F3 с i2c)
 Alienflight F3 V2, F4
-XRacer F303 (v3.1 only, prior versions use I2C)
+XRacer F303 (только v3.1; более ранние версии используют I2C)
 
-Note: there are many more new FC's on the market. Check the Seller's specs.
+Примечание: на рынке гораздо больше новых FC. Смотрите характеристики у продавца.
 
-## Which HEX target do I download and flash to my Flight Controller ?
+## Какой HEX-таргет скачивать и прошивать в полётный контроллер? {#which-hex-target-do-i-download-and-flash-to-my-flight-controller-}
 
-The cloud build is now available to assist all our users. You either compile your own firmware or use cloud build for its simplicity.
+Теперь доступна облачная сборка, которая помогает всем нашим пользователям. Вы либо собираете прошивку сами, либо используете облачную сборку за её простоту.
 
-## How do I setup for reversed prop rotation ?
+## Как настроить обратное вращение пропеллеров? {#how-do-i-setup-for-reversed-prop-rotation-}
 
-Just change props and motor rotation in your ESC management tool. Then in the CLI: `set yaw_motors_reversed = ON`; `save`. Power-cycle the FC to ensure the setting takes effect.
+Просто поменяйте пропеллеры и направление вращения моторов в инструменте управления ESC. Затем в CLI: `set yaw_motors_reversed = ON`; `save`. Передёрните питание FC, чтобы настройка вступила в силу.
 
-## What is a recommended FC and esc setup to run at 8khz also i see reference to 4/4 or 4/4/32 or 8/8, what are these referring to ?
+## Какая рекомендуемая связка FC и ESC для работы на 8 кГц, и что означают 4/4, 4/4/32 или 8/8? {#what-is-a-recommended-fc-and-esc-setup-to-run-at-8khz-also-i-see-reference-to-44-or-4432-or-88-what-are-these-referring-to-}
 
-First number is gyro freq (set by looptime, 1000=1K, 500=2K, 250=4K, 125=8K),
+Первое число — частота гироскопа (задаётся looptime: 1000 = 1K, 500 = 2K, 250 = 4K, 125 = 8K),
 
-Second number is PID calc freq, this is set with regards to looptime, pid denom 1=same freq as gyro,
-pid denom 2=half speed of gyro,
-and so on.
+Второе число — частота расчёта PID. Она задаётся относительно looptime: pid denom 1 = та же частота, что у гироскопа,
+pid denom 2 = половина частоты гироскопа
+и так далее.
 
-Third number, its esc update rate, if no number, its the same as pid calc freq (in sync).
+Третье число — частота обновления ESC; если числа нет, она совпадает с частотой расчёта PID (синхронно).
 
-In BF v2.7.0, you need to:
+В BF v2.7.0 нужно:
 set unsynced_fast_pwm=ON
 set fast_pwm_protocol = MULTISHOT
 Set motor_pwm_rate = 32000
 
-With the New BF Configurator 1.6.4, you can make the above changes in the "Configuration Tab" and in the "ESC/Motor Features" section. You can still use the CLI commands as well.
+В новом BF Configurator 1.6.4 эти изменения можно внести на «вкладке Configuration» в разделе «ESC/Motor Features». Команды CLI тоже по-прежнему доступны.
 
-Oneshot125 up to 4K (125-250μs)
-Oneshot42 up to 12K (42-84μs)
-Multishot up to 32K (5-25μs)
+Oneshot125 до 4K (125–250 мкс)
+Oneshot42 до 12K (42–84 мкс)
+Multishot до 32K (5–25 мкс)
 
-Generally, depending on pidc, serial ports used, number of Rx aux channels, etc. The acc is disabled in most scenarios below.
-F1's mostly run between 2.6K - 2K, if you get a $9 cc3d they run 4K/4K, ccd3d-F3 run 8K/8K.
-F3's mostly run 4K/2K but can run lux pidc and has more serial ports.
-F3's with spi gyro (LUX, etc) can run 8K/8K.
-F4's (revo/etc) on raceflight can run 8K/8K, if using the 6500 or 9250 gyro(sparky2/etc), they are just now starting to run 32K/32K/32K.
+В целом всё зависит от PIDC, используемых последовательных портов, числа каналов AUX приёмника и т. п. В большинстве описанных ниже сценариев acc отключён.
+Платы F1 в основном работают на 2,6K–2K; если взять cc3d за $9, они работают на 4K/4K, а ccd3d-F3 — на 8K/8K.
+Платы F3 в основном работают на 4K/2K, но могут использовать PIDC lux и имеют больше последовательных портов.
+Платы F3 со SPI-гироскопом (LUX и др.) могут работать на 8K/8K.
+Платы F4 (revo и др.) на raceflight могут работать на 8K/8K; с гироскопом 6500 или 9250 (sparky2 и др.) они только сейчас начинают работать на 32K/32K/32K.
 
-All these FC can run esc up to 32K esc update rate at no extra penalty. Always check cpu usage via cli command "status", I prefer to stay under 30% cpu on BF, some get away with more.
+Все эти FC могут работать с частотой обновления ESC до 32K без дополнительных потерь. Всегда проверяйте загрузку CPU командой CLI status; я предпочитаю держаться ниже 30 % CPU на BF, некоторым удаётся и больше.
 
-## Is PID tuning any different at different PIDC rates ?
+## Отличается ли настройка PID при разных частотах PIDC? {#is-pid-tuning-any-different-at-different-pidc-rates-}
 
-#### From Boris (31 July 2016)
+#### От Boris (31 июля 2016 года) {#from-boris-31-july-2016}
 
-But here is the thing. There was a discussion before about whether P needs to be readjusted on higher looptimes. Some claimed to feel the difference 1k vs 8k for example and claimed retuning was needed. Were those feeling a placebo?
-The answer is not conclusive yet, but from my tests there seems to be a difference what can be explained.
+Но вот в чём дело. Раньше обсуждали, нужно ли перенастраивать P при более высоких looptime. Некоторые утверждали, что чувствуют разницу, например, между 1k и 8k, и что требуется перенастройка. Было ли это эффектом плацебо?
+Окончательного ответа пока нет, но по моим тестам разница, похоже, есть, и её можно объяснить.
 
-We already saw improved response between 1k and 8k for example. Exactly the difference you would expect around 800-1000us. Of course PID loop faster means seeing change in rotation faster.
-How does this translate to different feel or even tune?
-I was surprised to see that 8k tests showed slightly slower setpoint times vs 1k tests, while the acceleration times were pretty much same. I literally felt more loose quad on 8k.
-This can be explained by following. Due to faster PID loop the PID controller can see faster that setpoint is being reached and it will start "slowing down" slightly earlier. That's exactly why the setpoint time was faster on 1k. Is this good or bad?
-Well yes it is an advantage that 8k can start slowing down earlier and therefore you would possibly be able to increase P more with less overshoot like on 1k.
-Just wanted to point out that some who experienced slightly higher P were not crazy after all .
+Мы уже видели улучшенную реакцию, например, между 1k и 8k. Как раз такая разница, которую ожидаешь в районе 800–1000 мкс. Конечно, более быстрый цикл PID означает, что изменение вращения замечается быстрее.
+Как это переводится в другие ощущения или даже в другую настройку?
+Я был удивлён, что тесты на 8k показали чуть более медленное время достижения уставки по сравнению с 1k, тогда как время ускорения было практически одинаковым. Я буквально ощущал квад более расхлябанным на 8k.
+Это можно объяснить так. Из-за более быстрого цикла PID контроллер раньше замечает, что уставка достигается, и начинает «замедляться» чуть раньше. Именно поэтому время достижения уставки на 1k было меньше. Хорошо это или плохо?
+Да, это преимущество: 8k может начать замедляться раньше, и поэтому, возможно, удастся увеличить P сильнее с меньшим перерегулированием, как на 1k.
+Просто хотел отметить, что те, кто ощущал чуть более высокий P, вовсе не сошли с ума.
 
-But still these differences were extremely marginal and still nothing compared to different props or motors on same PID loop speed.
+Но всё же эти различия были крайне незначительными и всё равно несравнимы с разницей от других пропеллеров или моторов при той же частоте цикла PID.
 
-Next tests would be synced vs unsynced and also 32k as some wanted to know that and also blheli tests. I think from what I have seen i can expect synced winning, but lets wait the results.
+Следующие тесты — синхронный против несинхронного режима, а также 32k, поскольку некоторым это интересно, плюс тесты blheli. Судя по тому, что я видел, думаю, синхронный режим победит, но подождём результатов.
 
-## What is the difference in PIDC Iterm in bF versions ?
+## В чём разница в I-составляющей PIDC между версиями BF? {#what-is-the-difference-in-pidc-iterm-in-bf-versions-}
 
-By ctzsnooze:
-Any slow pitch back type thing is iTerm related. Pitching back means that P alone was unable to retain the intended angle in FFF, and iTerm accumulated in an attempt to get there. When dropping throttle, the need for that amount of iTerm changes, and it takes a short time for the iTerm to drop back. In that sense this is a symptom of P not being quite enough, or I being too much.
+От ctzsnooze:
+Любое медленное возвращение по тангажу связано с iTerm. Возврат по тангажу означает, что одного P не хватило, чтобы удержать нужный угол в FFF, и iTerm накопился в попытке это сделать. При сбросе газа потребность в таком количестве iTerm меняется, и iTerm нужно немного времени, чтобы снизиться. В этом смысле это симптом того, что P недостаточно, или I слишком много.
 
-However in some situations ITerm accumulation is inevitable and the challenge is how best to deal with it.
+Однако в некоторых ситуациях накопления ITerm не избежать, и задача в том, как лучше с ним справиться.
 
-In 2.6 code was introduced that set iTerm to zero once gyros indicated a certain level of rotation. ITerm didn't start accumulating again until gyro rate fell back below the threshold. This controlled excessive iTerm gain but caused a small but unwanted step change in pitch at the time of returning back past the threshold.
+В 2.6 появился код, обнулявший iTerm, как только гироскопы показывали определённый уровень вращения. ITerm не начинал накапливаться снова, пока скорость гироскопа не падала ниже порога. Это сдерживало чрезмерное усиление iTerm, но вызывало небольшое нежелательное ступенчатое изменение по тангажу в момент возврата через порог.
 
-In 2.7 this was changed to not reset to zero but to hold the value iTerm was at when the threshold was crossed. That also caused similar issues on return to normal as it abruptly changed whatever the newly required iTerm value would be.
-Boris: No in 2.6 and 2.7 there was still iterm reset like in 2.6 actually, but only in super expo mode or when forced in cli. It wasn't in the normal scenario!
+В 2.7 это изменили: вместо сброса в ноль iTerm удерживался на значении, которое было при пересечении порога. Это тоже вызвало похожие проблемы при возврате к норме, поскольку резко менялось на то, каким должно быть новое требуемое значение iTerm.
+Boris: Нет, в 2.6 и 2.7 фактически всё ещё был сброс iterm, как в 2.6, но только в режиме super expo или при принудительном включении в CLI. В обычном сценарии его не было!
 
-2.8 has code that reduces iTerm accumulation the higher the roll rate, but never arbitrarily cuts it to zero. If the threshold is lowered, high roll rate events have less impact on iTerm, but iTerm keeps working normally at low roll rate periods eg in FFF.
+В 2.8 есть код, который уменьшает накопление iTerm с ростом скорости крена, но никогда не обнуляет его произвольно. Если порог снизить, события с высокой скоростью крена меньше влияют на iTerm, но в периоды низкой скорости крена, например в FFF, iTerm продолжает работать нормально.
 
-Could I suggest that people with this issue first try a bit more P, if that's possible, but if more P isn't ideal, maybe try reducing the iTerm ignore threshold to say 50 or maybe even 25. This has the effect of reducing iTerm during high roll events and may improve the situation without reducing iTerm's ability to otherwise keep the quad stable. If dropping the threshold means an overall inadequate I level, try increasing I at the same time.
+Могу предложить людям с этой проблемой сначала попробовать немного увеличить P, если это возможно; а если больше P не идеально, попробовать снизить порог игнорирования iTerm, скажем, до 50 или даже 25. Это уменьшит iTerm во время событий с высоким креном и может улучшить ситуацию, не снижая способность iTerm удерживать квад стабильным в остальное время. Если снижение порога приводит к общему недостаточному уровню I, попробуйте одновременно увеличить I.
 
-These parameters can be varied quite a lot in attempting to find the best value. But the best solution is to have a quad where P is enough to get the angle you want mostly by itself.
+Эти параметры можно менять в широких пределах, подбирая лучшее значение. Но лучшее решение — иметь квад, где P в основном достаточно, чтобы получить нужный угол самостоятельно.
 
-## How to setup blackbox record rate with onboard dataflash ?
+## Как настроить частоту записи blackbox при встроенной dataflash? {#how-to-setup-blackbox-record-rate-with-onboard-dataflash-}
 
-Be carefull when setting up blackbox record rate with onboard dataflash.
-When running at the edge of the board (like 4khz/4khz/4khz on sp3 board), there is a risk of overunning the cpu with too high rate like 1/1, even 1/2.
-You need to test on the ground without props and check cpu usage, so just arm, activate blackbox, and check status on the cli command.
-Keep a safe value and leave some room for cpu usage.
-1/4 should be a correct value for sp3 board at 4khz/4khz/4khz.
+Будьте осторожны, настраивая частоту записи blackbox при встроенной dataflash.
+Когда плата работает на пределе (например, 4khz/4khz/4khz на плате sp3), есть риск перегрузить CPU слишком высокой частотой вроде 1/1 и даже 1/2.
+Нужно проверить на земле без пропеллеров и посмотреть загрузку CPU: просто армируйтесь, включите blackbox и проверьте статус командой CLI.
+Держите безопасное значение и оставляйте запас по загрузке CPU.
+Для платы sp3 на 4khz/4khz/4khz правильным значением должно быть 1/4.
 
-## How to setup the rates and SuperExpo ?
+## Как настроить rates и SuperExpo? {#how-to-setup-the-rates-and-superexpo-}
 
-- First see the Rate calculator in the 2.8.1 Release notes and Watch Joshia's video on ßF 2.8
+- Сначала посмотрите калькулятор rates в Release notes 2.8.1 и видео Joshua о ßF 2.8.
 
-Originally Posted by Boris B View Post
-I have explained it many times in this thread.
-RC Rate / RC yaw rate = Mid stick feel
-Rates = Far stick feel
-Rc expo / yaw expo is actually not necessary at all.
-Just adjust till it feels good.
+Оригинальное сообщение Boris B
+Я объяснял это много раз в этой ветке.
+RC Rate / RC yaw rate = ощущение в середине хода
+Rates = ощущение на краях хода
+Rc expo / yaw expo на самом деле вовсе не обязательны.
+Просто настраивайте, пока не станет хорошо.
 
-#### Boris:
+#### Boris: {#boris}
 
-Didn't I explain already 3 times that he just needs to enter one command to disable the feature and have old fashioned linear rate between 0 to 2000deg/sec
-The choice is there for everybody and different styles. There are no assumptions.
+Разве я уже трижды не объяснял, что ему достаточно ввести одну команду, чтобы отключить функцию и получить старую линейную характеристику rates от 0 до 2000 град/с?
+Выбор есть для всех и под разные стили. Никаких предположений нет.
 
-Note: Super Expo uses floating point math and when enabled uses much more CPU cycles. This mean on F1 and F3 with IIC gyros targets the looptime might need to be reduced.
-Boris states: There is more than just super expo.
-Just lower the looptime on F1 boards. 4k doesn't make it fly better.
+Примечание: Super Expo использует математику с плавающей точкой и при включении тратит гораздо больше циклов CPU. Это значит, что на таргетах F1 и F3 с гироскопами IIC может понадобиться увеличить looptime.
+Boris заявляет: Дело не только в super expo.
+Просто увеличьте looptime на платах F1. 4k не заставят его летать лучше.
 
-#### compudaze's method:
+#### Метод compudaze: {#compudazes-method}
 
-what I did for 2.8 was adjust rates until my deg/sec at 2000us matched what it was for 2.7 with super expo. Then I adjusted rc rate until my deg/sec at 1750us matched what it was for 2.7 with super expo. It's not that simple though as you'll need to keep playing with the number to get it exact. just keep in mind rates more effects end stick while rc rare more effects center stick.
+что я сделал для 2.8: подстраивал rates, пока мои град/с при 2000 мкс не совпали с тем, что было в 2.7 с super expo. Затем подстраивал rc rate, пока град/с при 1750 мкс не совпали с 2.7 с super expo. Но это не так просто: придётся продолжать играть с числами, чтобы попасть точно. Просто помните, что rates сильнее влияют на край хода стика, а rc rate — на середину.
 
-#### More from Boris:
+#### Ещё от Boris: {#more-from-boris}
 
-Those steps really depend on chosen rc rate. Smaller rc rate = smaller rate steps.
+Эти шаги действительно зависят от выбранного rc rate. Меньший rc rate = меньшие шаги rates.
 
-Besides that do you really feel difference of 20-50deg/sec that much?
+Кроме того, неужели вы правда так сильно чувствуете разницу в 20–50 град/с?
 
-Actually everything you ask is in there.
-Rc rate + rc expo added keeps the top rates, but only changes curve
-On top of that there are rates what act as super rates where you tune mid stick and than the top rates.
-I prefer the last one. It is the mid stick what is most important. That is what you tune / configure and use mostly. The top rates are not a "regular" flying scenario.
+На самом деле всё, о чём вы спрашиваете, там есть.
+Rc rate + rc expo сохраняют максимальные rates, но меняют только кривую.
+Поверх этого есть rates, которые действуют как super rates: вы настраиваете середину хода, а затем максимальные rates.
+Я предпочитаю последний вариант. Важнее всего середина хода. Именно её вы настраиваете и в основном используете. Максимальные rates — это не «обычный» полётный сценарий.
 
-The configurator is the limit at the moment as it is not all clear.
-Eventually in the Betaflight App or next cleanflight configurator each axis will have 3 parameters. Rc rate, super rate and rc expo. That will make all scenarios possible for anyone.
+Сейчас ограничением является configurator, поскольку там не всё очевидно.
+В конце концов в Betaflight App или следующем cleanflight configurator у каждой оси будет 3 параметра: rc rate, super rate и rc expo. Это сделает возможными все сценарии для кого угодно.
 
-Quick summary:
-Rc rate: linear increase of rates
-rc expo: add expo curve to existing rate
-(sexpo) rate: Keep same liniearity on mid stick as it is now, but curve the extremes.
+Краткое резюме:
+Rc rate: линейное увеличение rates
+rc expo: добавление expo-кривой к существующим rates
+(sexpo) rate: сохранение той же линейности в середине хода, что сейчас, но с искривлением краёв.
 
-Old rates:
-rc rate and rates = equal....bot liniear. How confusing was that?
+Старые rates:
+rc rate и rates = равнозначны....оба линейны. Ну и запутанно же было?
 
-#### Another explanation from RC Slater:
+#### Ещё одно объяснение от RC Slater: {#another-explanation-from-rc-slater}
 
-Everyone should set everything that has the word Expo in it to 0. I know by default it is set to .10, but Boris himself has said it's unnecessary, and you should remove it.
+Всем следует обнулить всё, где в названии есть слово Expo. Я знаю, что по умолчанию стоит .10, но сам Boris говорил, что это не нужно, и это стоит убрать.
 
-ONE caveat: if you disable superexpo_rates to get the old linear control back, then you may still want to use some expo parameters to change the curve. Other than that, leave all expos at 0 when using super expo rates. (super expo is active by default)
+ОДНА оговорка: если вы отключите superexpo_rates, чтобы вернуть старое линейное управление, возможно, вам всё же понадобятся некоторые параметры expo для изменения кривой. В остальном при использовании super expo rates оставляйте все expo на 0. (super expo активен по умолчанию)
 
-With superexpo_rates, the rotation rate at extreme or full stick deflection is controlled by Pitch rate, roll rate, yaw rate. If you want your max flip/roll rate faster, then adjust those accordingly.
+При superexpo_rates скорость вращения при крайнем или полном отклонении стика управляется pitch rate, roll rate и yaw rate. Если хотите быстрее максимальную скорость флипов и роллов — соответственно их и настраивайте.
 
-If you want to adjust how sensitive your copter feels on small corrections (around mid stick) then just adjust RC Rate. NOTE that Yaw has it's own RC rate because we sometimes want to adjust that mid stick feel on yaw separately from pitch and roll.
+Если хотите изменить чувствительность коптера при небольших коррекциях (около середины хода) — настраивайте RC Rate. УЧТИТЕ, что у рыскания свой RC rate, поскольку иногда хочется настраивать ощущение в середине хода по рысканию отдельно от тангажа и крена.
 
-Example:
-Stock Rates are :
-Pitch Roll and Yaw Rates = .7
+Пример:
+Стоковые rates:
+Pitch, Roll и Yaw Rates = .7
 RC Rate = 1.0
 RC Rate Yaw = 1.0
 
-I decide I want to roughly keep maximum rotation rate the same but make mid stick more sensitive on ALL axes (including yaw)
+Я решаю примерно сохранить максимальную скорость вращения, но сделать середину хода чувствительнее по ВСЕМ осям (включая рыскание)
 
-Pitch Roll and Yaw Rates = .7
+Pitch Roll и Yaw Rates = .7
 RC Rate = 1.10
 RC Yaw Rate = 1.10
 
-Now I like my mid-stick sensitivity on pitch and roll, but want more on yaw. So...
+Теперь меня устраивает чувствительность в середине хода по тангажу и крену, но хочется больше по рысканию. Итак...
 
-Pitch Roll and Yaw Rates = .7
+Pitch Roll и Yaw Rates = .7
 RC Rate = 1.10
 RC Rate Yaw = 1.20
 
-Now I just want to increase the maximum pitch and roll rate, but leave Yaw and all my mid-stick feel the same:
+Теперь я хочу лишь увеличить максимальную скорость тангажа и крена, оставив рыскание и все ощущения в середине хода прежними:
 
 Pitch Rate = .8
 Roll Rate = .8
 Yaw Rate = .7
 RC Rate = 1.10
 RC Rate Yaw = 1.20
-RC Slater is online now Send a private message to RC Slater Find More Posts by RC Slater
+RC Slater сейчас в сети. Отправить личное сообщение RC Slater. Найти другие сообщения RC Slater.
 
-Video from Joshua Bardwell:
+Видео Joshua Bardwell:
 https://www.youtube.com/watch?v=cttFDHkec0c
 
-## What is the story on the different Rates and Expos ?
+## Какова история различных Rates и Expo? {#what-is-the-story-on-the-different-rates-and-expos-}
 
-Thanks to joshuabardwell for this write up.
+Спасибо joshuabardwell за этот текст.
 
-Let's have a little history lesson.
+Немного истории.
 
-There used to be MultiWii. MultiWii had RC rate and Expo. That was it. RC rate set the speed of rotation for stick travel. Expo adjusted the center-stick softeness vs. full-stick speed.
+Когда-то был MultiWii. В MultiWii были RC rate и Expo. И всё. RC rate задавал скорость вращения для хода стика. Expo регулировал мягкость в центре стика относительно скорости при полном отклонении.
 
-MultiWii didn't spin fast enough at full stick deflection for the new breed of crazy LOS Aerobatic pilots (Warthox), so the Pitch/Roll rate was added. In MW2.3 PID controller, the P/R rate relaxed the PIDs as stick deflection increased, allowing the copter to spin much faster. So P/R rates were kind of like a "super expo" on top of the normal RC and Expo functions. The effect of P/R rates was to increase the maximum rotation rate at extreme stick deflection.
+MultiWii вращался недостаточно быстро при полном отклонении стика для нового поколения отчаянных пилотов LOS-аэробатики (Warthox), поэтому добавили Pitch/Roll rate. В PID-контроллере MW2.3 параметр P/R rate ослаблял PID по мере роста отклонения стика, позволяя коптеру вращаться гораздо быстрее. Так что P/R rates были чем-то вроде «super expo» поверх обычных функций RC и Expo. Эффект P/R rates заключался в повышении максимальной скорости вращения при крайнем отклонении стика.
 
-Fast forward to CleanFlight. Cleanflight had several PID controllers. It had the MW2.3 PID controller, so Cleanflight also had the RC Rate, P/R rate, and Expo functions. But Cleanflight also had Luxfloat and Rewrite, and those PID controllers didn't have the "super expo" like function. They simply used a linear rate curve with expo function, like the original MW PID controller. So what are they supposed to do with the P/R rate parameter in the Betaflight App? Well... they just added it to RC rate, basically. The actual effect was not quite linear, because the scaling factor for P/R rate was not the same as RC rate. So adding, say, 0.5 of P/R rate did not result in the same degrees per second as adding 0.5 of RC rate. But the key thing to know is that, in Luxfloat and Rewrite, the P/R rate parameters had no special "super expo" like effect. They simply linearly increased the rate "curve", which was actually a line. And then the expo curve was applied on top of that.
+Перейдём к CleanFlight. В Cleanflight было несколько PID-контроллеров. Был PID-контроллер MW2.3, поэтому в Cleanflight тоже были функции RC Rate, P/R rate и Expo. Но в Cleanflight были и Luxfloat, и Rewrite, а у этих PID-контроллеров не было функции вроде «super expo». Они просто использовали линейную кривую rates с функцией expo, как исходный PID-контроллер MW. И что же им делать с параметром P/R rate в Betaflight App? Ну... по сути, его просто прибавили к RC rate. Фактический эффект был не совсем линейным, поскольку коэффициент масштабирования P/R rate отличался от RC rate. Так что добавление, скажем, 0.5 P/R rate не давало столько же градусов в секунду, сколько добавление 0.5 RC rate. Но главное знать: в Luxfloat и Rewrite параметры P/R rate не давали особого эффекта вроде «super expo». Они просто линейно увеличивали «кривую» rates, которая на самом деле была прямой. А затем поверх неё применялась кривая expo.
 
-Now we move to Betaflight. Betaflight continued to play with the PID controllers, as Boris' attention shifted around. For a while, Luxfloat was Boris' favorite, and then Rewrite. Eventually, Boris realized that the "super expo" effect of MW2.3 was actually pretty cool in some circumstances. Possibly this realization was the result of Boris playing with KISS--the timing would be correct for that. That's when Boris implemented "super expo" in Betaflight.
+Теперь перейдём к Betaflight. Betaflight продолжал эксперименты с PID-контроллерами, пока внимание Boris переключалось. Некоторое время любимым был Luxfloat, затем Rewrite. В конце концов Boris понял, что эффект «super expo» из MW2.3 на самом деле довольно крут в некоторых ситуациях. Возможно, это осознание пришло в результате экспериментов Boris с KISS — по времени это сходится. Тогда Boris и реализовал «super expo» в Betaflight.
 
-At this time, there was some inconsistency in the Betaflight App parameters. If you were using feature super-expo, then the P/R rate parameters worked like in MW2.3, with a big increase in full-stick rate. If you were NOT using feature super-expo, then the P/R parameters worked like in Luxfloat and Rewrite, with a linear increase in rates. And all of this was still interacting with the original Expo function of course.
+В то время в параметрах Betaflight App была некоторая несогласованность. Если вы использовали функцию super-expo, параметры P/R rate работали как в MW2.3 — с большим приростом скорости при полном отклонении. Если вы НЕ использовали super-expo, параметры P/R работали как в Luxfloat и Rewrite — с линейным увеличением rates. И всё это, конечно, по-прежнему взаимодействовало с исходной функцией Expo.
 
-You can see that this arrangement is both confusing and unnecessary. If you want a linear rate function, there is no need to have two parameters (RC and P/R). You can just use RC and Expo and be done. The only reason why both RC and P/R ever affected the linear rate function is because Cleanflight had several PID controllers, and some of them (Luxfloat and Rewrite) had a linear rate function and others (MW2.3) had a super-expo rate function. But in Betaflight 3.0, MW2.3 PID controller is now gone, so there is no need for a duplicate, conflicting definition of the P/R rate function.
+Как видите, такая схема и запутанна, и излишня. Если вам нужна линейная функция rates, нет необходимости в двух параметрах (RC и P/R). Достаточно RC и Expo. Единственная причина, по которой и RC, и P/R когда-либо влияли на линейную функцию rates, — в Cleanflight было несколько PID-контроллеров, и у некоторых (Luxfloat и Rewrite) функция rates была линейной, а у других (MW2.3) — в стиле super-expo. Но в Betaflight 3.0 PID-контроллер MW2.3 исчез, так что нет нужды в дублирующем и конфликтующем определении функции P/R rate.
 
-So the Betaflight 3.0 RC12 rates really represents the ultimate resolution of all this nonsense. There is no more "super expo" function. There is just three parameters.
+Так что rates в Betaflight 3.0 RC12 — это окончательное разрешение всей этой неразберихи. Функции «super expo» больше нет. Есть всего три параметра.
 
-1. RC rate affects the linear rate multiplier. The rate "curve" is a straight line, and the slope of the line is determined by RC rate. RC rate makes the base line steeper.
+1. RC rate влияет на линейный множитель rates. «Кривая» rates — это прямая, и наклон этой прямой определяется RC rate. RC rate делает базовую линию круче.
 
-2. Expo applies a bicubic (standard expo curve) function to the rate curve.
-   Expo changes the line by making the center-stick less responsive, but leaves the end-points alone.
+2. Expo применяет к кривой rates бикубическую функцию (стандартную кривую expo).
+   Expo изменяет линию, делая центр стика менее отзывчивым, но не трогая крайние точки.
 
-3. P/R rate (now known as S.Rate) performs the "super expo" function similar to how MW2.3 did it, although a lot has changed under the hood in the way the rates are actually implemented.
-   S.Rates changes the line by leaving the center-stick alone, and makes the end-points steeper.
+3. P/R rate (теперь известный как S.Rate) выполняет функцию «super expo» примерно так, как это делал MW2.3, хотя внутри многое изменилось в самой реализации rates.
+   S.Rates изменяет линию, не трогая центр стика и делая крайние точки круче.
 
-You can achieve more or less the same curve with both expo and s.rates, it just depends whether you would prefer to think about tuning the center-stick first, and then pushing out the full-deflection rates from there, or whether you would prefer to think about tuning the full-deflection rates, and then softening the center-stick from there.
+Примерно одну и ту же кривую можно получить и с expo, и с s.rates. Разница лишь в том, как вам удобнее думать: сначала настроить центр стика, а затем от него выстраивать скорости при полном отклонении, или сначала настроить скорости при полном отклонении, а затем от них смягчать центр стика.
 
-## How do I solve Yaw twitches or mid throttle oscillations ?
+## Как устранить дёргание по рысканию или колебания на среднем газу? {#how-do-i-solve-yaw-twitches-or-mid-throttle-oscillations-}
 
-#### A Very Short Overview of the issue and cures:
+#### Очень краткий обзор проблемы и способов решения: {#a-very-short-overview-of-the-issue-and-cures}
 
-- Gyro issues can happen on any of the Gyro chips used. If you see either Yaw Twitches or excessive noise on any axis (A BlackBox Log is a definitive method to see these) then first try proper Soft Mounting of the FC.
-- Soft mounting the FC must be done properly to ensure No vibrations get to the FC board (Gyro) through the mounting.
-- Modern ESCs (active Braking) and modern high power motors can put a lot of noise into the electrical system. Adding a high value (1000uF seems common), low ESR capacitor helps to prevent this noise from getting into the Gyro chip on the FC (also helps with cleaner video and preventing damaging other electronics from high Voltage spikes).
-- There is NO one cure for any copter. Each copter build is different and requires trying the various solutions. Some only need a large cap added, other only soft mounting the FC while some require both.
+- Проблемы с гироскопом могут возникнуть на любой используемой микросхеме гироскопа. Если вы видите дёргание по рысканию или чрезмерный шум по любой оси (лог Blackbox — надёжный способ это увидеть), сначала попробуйте правильно развязать FC от вибраций (soft mounting).
+- Мягкое крепление FC нужно выполнять правильно, чтобы через крепление к плате FC (гироскопу) не передавались вибрации.
+- Современные ESC (с активным торможением) и современные мощные моторы могут вносить много шума в электрическую систему. Установка конденсатора с большой ёмкостью (обычно 1000 мкФ) и низким ESR помогает не пропустить этот шум в микросхему гироскопа на FC (а также даёт более чистое видео и защищает другую электронику от выбросов напряжения).
+- НЕТ одного универсального решения для любого коптера. Каждая сборка отличается, и нужно пробовать разные варианты. Кому-то достаточно добавить большой конденсатор, кому-то — только мягко закрепить FC, а некоторым нужно и то, и другое.
 
-- There is a NEW [Soft Mounting and Noise Reduction](Soft-Mounting-and-Noise-Reduction) support page. Details on Soft Mounting will be moved to this new page so check back.
+- Есть НОВАЯ страница поддержки [Мягкое крепление и снижение шума](Soft-Mounting-and-Noise-Reduction). Подробности о мягком креплении будут перенесены туда, так что заглядывайте.
 
-The following are extracted from posts about this issues with Observations, Theories, Discussions and suggested solutions. Read through all the discussion and follow the links to learn almost all there is about the issue and solutions.
+Ниже приведены выдержки из постов об этой проблеме: наблюдения, теории, обсуждения и предложенные решения. Прочитайте всё обсуждение и пройдите по ссылкам, чтобы узнать почти всё об этой проблеме и её решениях.
 
-##### First reports of issue:
+##### Первые сообщения о проблеме: {#first-reports-of-issue}
 
-Many people have yaw twitches or oscillations at mid-throttle and many do not. All that have this issue seem to be running FCs that use the MPU6500 gyro chip (Naze32 rev6, LUX, others) and newer motors. Boris B was one that did not have this issue with the 6500 gyro until he upgraded to newer, stronger motors. Many have cured this by soft mounting the FC board but this has not worked in all cases.
+У многих людей есть дёргание по рысканию или колебания на среднем газу, а у многих нет. У всех, у кого эта проблема есть, похоже, используются FC с гироскопом MPU6500 (Naze32 rev6, LUX и другие) и более новые моторы. Boris B был одним из тех, у кого не было этой проблемы с гироскопом 6500, пока он не перешёл на более новые и мощные моторы. Многие вылечили это мягким креплением платы FC, но это помогало не во всех случаях.
 
-Link to a thread with data on the MPU9250 gyro:
+Ссылка на ветку с данными о гироскопе MPU9250:
 http://www.rcgroups.com/forums/showthread.php?t=2718308#post35460394
 
-Much discussion and experimenting is showing that this is an issue with both mechanical and electrical noise getting into the gyro and effecting the Yaw. Following is some of the discussion.
+Многие обсуждения и эксперименты показывают, что проблема в механическом и электрическом шуме, который попадает в гироскоп и влияет на рыскание. Ниже приведена часть обсуждения.
 
-#### Post from Boris
+#### Пост от Boris {#post-from-boris}
 
-Anyway something I want to share with you. As you all know I have been flying MPU6500 on several quads without any significant issues for a while. I knew those were a bit more sensitive, but didnt really bother me. I never had any twitches and problems like some had....until this week!
-So what happened. I was flying with my trusty CM2204 2300kv cobras on pretty much all my setups till recently. Since I swapped to 5S I experienced that those motors were not ideal for that power so I went searching for new alternative motors. That's exactly where the issues started.
-Once I replaced the motors my 2 MPU6500 quads and even my DOGE fc went completaly nuts. Totally untunable and twitchy as hell. Exact the issues that have been reported in the past. I had to detune my quads to mask the vibrations and twitches.
-Than I swapped them by cyclone (mpu6000) board and boom.....double as high pids and smooth and locked in as butter.
+В общем, хочу поделиться с вами. Как вы все знаете, я довольно долго летал на MPU6500 на нескольких квадах без каких-либо серьёзных проблем. Я знал, что они немного чувствительнее, но меня это особо не беспокоило. У меня никогда не было дёрганий и проблем, как у некоторых....до этой недели!
+И вот что случилось. До недавнего времени я летал на своих верных Cobra CM2204 2300kv почти на всех своих сборках. Когда я перешёл на 5S, то обнаружил, что эти моторы не идеальны для такой мощности, и начал искать новые альтернативные моторы. Именно здесь и начались проблемы.
+Как только я заменил моторы, мои 2 квада на MPU6500 и даже FC DOGE совершенно сошли с ума. Совершенно ненастраиваемые и дёрганые до ужаса. Ровно те проблемы, о которых сообщали в прошлом. Мне пришлось перенастроить квады, чтобы замаскировать вибрации и дёргания.
+Потом я заменил их на плату cyclone (mpu6000) и бум.....вдвое более высокие PID, гладко и зафиксировано как по маслу.
 
-No news. But really funny to experience these issues by myself for once the first time.
+Ничего нового. Но действительно забавно было впервые самому столкнуться с этими проблемами.
 
-#### Originally Posted by Cheredanine
+#### Оригинальное сообщение Cheredanine {#originally-posted-by-cheredanine}
 
-Interesting it happened on all three FC,
-Assume you didn't try soft mounting, what motors were you using?
+Интересно, что это случилось на всех трёх FC.
+Полагаю, вы не пробовали мягкое крепление; какие моторы вы использовали?
 
-#### Originally Posted by Boris
+#### Оригинальное сообщение Boris {#originally-posted-by-boris}
 
-2 of them were soft mounted my DOGE was not. The new cobra motors I was trying out were absolutely smooth on the bench. But somehow at certain RPM the gyro would go nuts. Would love to understand that better. Just random yaw twitches etc like we have seen many times reported on those gyros.
-After putting cyclone on the exact same quads above with everything else just same absolutely smooth like on the bench. O yeah and cyclone was hardmounted!
-I actually even tried 2 different motors. Cobra Champion serie 2205 2300kv and Brotherhobby 2205 2300 kv. There is certainly nothing wrong with the motors. There is just some kind of resonant frequency what upsets the MPU6500. And yes I switched back and fourth between my old CM2204's and CM2206 motors, which were smooth at all times.
+2 из них были с мягким креплением, а мой DOGE — нет. Новые моторы Cobra, которые я пробовал, были абсолютно гладкими на стенде. Но почему-то на определённых оборотах гироскоп сходил с ума. Хотел бы понять это лучше. Просто случайные дёргания по рысканию и т. п., как много раз сообщали об этих гироскопах.
+После установки cyclone на те же самые квады, со всем остальным без изменений, — абсолютно гладко, как на стенде. О да, и cyclone был жёстко закреплён!
+Я даже пробовал 2 разных мотора: Cobra Champion серии 2205 2300kv и Brotherhobby 2205 2300 kv. С моторами точно всё в порядке. Просто есть какая-то резонансная частота, которая выводит MPU6500 из строя. И да, я переключался туда-обратно между старыми CM2204 и CM2206, которые всегда были гладкими.
 
-#### Originally Posted by prokreat
+#### Оригинальное сообщение prokreat {#originally-posted-by-prokreat}
 
-My money is on the stronger magnets messing with the 6500.
+Ставлю на то, что более сильные магниты мешают 6500.
 
-#### Originally Posted by Boris
+#### Оригинальное сообщение Boris {#originally-posted-by-boris-1}
 
-It really seems like that! The better the motor quality it seems to affect it more. I really wonder if this is all related to electric noise rather than vibration noise.
+Похоже, именно так! Чем лучше качество моторов, тем сильнее это влияет. Правда интересно, не связано ли всё это с электрическим шумом, а не с вибрационным.
 
-Perhaps due to smaller factor of mpu6500 it is missing some crucial power filtering circuit.
-I know invenesense was under pressure few years ago to produce gyros with smaller form factor due to the constant huge demand from mobile phone manufacturers
+Возможно, из-за меньшего форм-фактора MPU6500 в нём отсутствует какая-то важная цепь фильтрации питания.
+Я знаю, что несколько лет назад InvenSense испытывала давление с требованием выпускать гироскопы меньшего размера из-за постоянного огромного спроса производителей мобильных телефонов.
 
-#### Originally Posted by waltr
+#### Оригинальное сообщение waltr {#originally-posted-by-waltr}
 
-There was a very short discussion about this twitch issue and adding low ESR caps and while ago in this thread. Theory here is that it is the Noise Spikes from the motors/ESCs disturbing the Gyro readings.
+Некоторое время назад в этой ветке было очень короткое обсуждение этой проблемы с дёрганием и добавления конденсаторов с низким ESR. Теория в том, что это шумовые выбросы от моторов и ESC искажают показания гироскопа.
 
-We know soft mounting can help a lot but what about added caps to the ESC power.
-Maybe this would be good for you to try Boris now that you have a setup that causes this issue
+Мы знаем, что мягкое крепление может сильно помочь, но как насчёт добавления конденсаторов в питание ESC?
+Может, тебе стоит попробовать, Boris, раз у тебя теперь есть конфигурация, вызывающая эту проблему.
 
-Another may be adding good caps right on the MPU6500 power/ground pins. From what I have seen on the schematics and PCB layout these de-coupling caps do not seem to be properly designed on many FC boards.
-They don't seem important but actually are very important for modern electronic devices to operate.
-It could be not a direct issue with the MPU6500 chip but with schematic and PCB layout design not done properly.
+Ещё вариант — поставить хорошие конденсаторы прямо на выводы питания и земли MPU6500. Судя по тому, что я видел в схемах и разводке плат, эти развязывающие конденсаторы на многих платах FC спроектированы неправильно.
+Они кажутся неважными, но на самом деле очень важны для работы современных электронных устройств.
+Возможно, проблема не в самой микросхеме MPU6500, а в неправильно выполненной схеме и разводке платы.
 
-#### Originally Posted by joshuabardwell
+#### Оригинальное сообщение joshuabardwell {#originally-posted-by-joshuabardwell}
 
-I hate to say this because I know vendors with good products who have a 6500 or a 9250, but I personally would not recommend that anyone buy an FC with a 6500 or 9250, because it is just a crap-shoot whether you are going to run into these problems. Many people fly with no problem at all. Many people who have problems are able to soft mount and fix them. But some people have problems and simply cannot fix them, and that just seems like a chance that nobody should have to take, in a world where there are very good FC's using the 6000 or 6050. If there is a "glitchy" FC that you absolutely love, such as the DTFc because of its built in PDB, or the SP3 Evo because of its transponder and built in SD card reader, then buy it with the knowledge that you might be unlucky and have glitching that you can't fix. But if you are just searching around for an FC, and you have no particular love for any board, then absolutely buy one with a 6000 or 6050 chip only.
+Не хочется это говорить, потому что я знаю продавцов с хорошими продуктами на 6500 или 9250, но лично я бы не советовал никому покупать FC с 6500 или 9250: это чистая лотерея — попадёте вы на эти проблемы или нет. Многие летают вообще без проблем. Многие из тех, у кого проблемы есть, могут вылечить их мягким креплением. Но у некоторых проблемы есть, и они просто не могут их устранить, а это шанс, на который никому не стоит идти в мире, где есть очень хорошие FC на 6000 или 6050. Если есть «глючная» плата FC, которую вы абсолютно любите, например DTFc из-за встроенной PDB или SP3 Evo из-за транспондера и встроенного считывателя SD-карт, покупайте её, зная, что можете оказаться неудачливы и получить глюки, которые не исправить. Но если вы просто ищете FC и не привязаны к конкретной плате, однозначно берите только на чипе 6000 или 6050.
 
-#### Post from QuadMcFly
+#### Пост от QuadMcFly {#post-from-quadmcfly}
 
-To chime in on the 6500/9250 issue, there appears to be a couple things going on here. As Boris mentioned, there seems to be an electrical noise issue here that compounds things. The MPU 6500 is extremely sensitive to voltage fluctuations on the 3.3v supply line, which raises the noise floor of the IMU. Extra power filtering will definitely help with the problem.
+В дополнение к вопросу о 6500/9250: здесь, похоже, есть несколько факторов. Как упоминал Boris, похоже, присутствует проблема электрического шума, которая всё усугубляет. MPU 6500 чрезвычайно чувствителен к колебаниям напряжения на линии питания 3,3 В, что повышает уровень шума IMU. Дополнительная фильтрация питания точно поможет.
 
-### A Case:
+### Случай: {#a-case}
 
-#### Originally Posted by gunadeau
+#### Оригинальное сообщение gunadeau {#originally-posted-by-gunadeau}
 
-Maybe my story can help some people. I had very bad twitch issue on the yaw axis. It was untunable. I tried to softmount the FC, it helped but was not perfect. What really cured my issue was putting a 1000uf capacitor 35v 105 deg on the PDB at the battery connector.
-My gyro is now super clean and it fly incredibly well.
+Может, моя история кому-то поможет. У меня была очень сильная проблема с дёрганием по оси рыскания. Настроить было невозможно. Я пробовал мягко закрепить FC — помогло, но не идеально. Что действительно вылечило проблему — конденсатор 1000 мкФ 35 В 105 °C на PDB у разъёма батареи.
+Теперь мой гироскоп очень чистый, и квад летает невероятно хорошо.
 
-Setup:
+Конфигурация:
 Zmx v2 2300kv
 Aikon blheli_s
 Xracer v2.2 multishot sync 4/4
 
-#### RCG thread on Capacitors
+#### Ветка RCG о конденсаторах {#rcg-thread-on-capacitors}
 
 http://www.rcgroups.com/forums/showthread.php?t=2657808
 
-#### Post by Cheredanine
+#### Пост от Cheredanine {#post-by-cheredanine}
 
-General recommendation is a low esr 1000uf with a voltage rating of 35v if you are using on the battery connection, if you put a cap on each esc then a lower spec can be used
+Общая рекомендация — конденсатор 1000 мкФ с низким ESR и напряжением 35 В, если ставить на подключение батареи; если ставить конденсатор на каждый ESC, можно использовать более низкие характеристики.
 
-Soft mounting can be done in a number of ways, traditionally hard mounting means nylon standoffs
-To soft mount one can use rubber or silicon o rings on the standoffs
-Or one can use rubber vibration isolation standoffs
-Or double sided sticky foam
+Мягкое крепление можно сделать несколькими способами; традиционно жёсткое крепление — это нейлоновые стойки.
+Для мягкого крепления можно использовать резиновые или силиконовые O-кольца на стойках,
+либо резиновые виброизолирующие стойки,
+либо двусторонний клейкий пеноматериал.
 
-#### Post by ctzsnooze (30 july 2016)
+#### Пост ctzsnooze (30 июля 2016 года) {#post-by-ctzsnooze-30-july-2016}
 
-Here's my thoughts about gyro issues.
+Вот мои мысли о проблемах с гироскопом.
 
-The characteristic of a primary gyro problem is an anomaly in the gyro data exclusively on one axis that cannot be explained by other means.
+Характерная черта первичной проблемы гироскопа — аномалия в данных гироскопа исключительно по одной оси, которую нельзя объяснить другими причинами.
 
-The original descriptions were of abrupt onset jerks, twitches and spikes on yaw only on 6500 gyros. They were so fast in rise and fall that they could not be generated by the motors. Motors and PIDs respond to these spikes symmetrically and normally, clarifying that they were not the cause. Typically the spikes happened only in a very tight throttle range, like within 100 throttle points. There is no doubt this comes from the gyro.
+В исходных описаниях речь шла о внезапных рывках, дёрганиях и выбросах только по рысканию на гироскопах 6500. Они были настолько быстрыми по нарастанию и спаду, что не могли генерироваться моторами. Моторы и PID реагируют на такие выбросы симметрично и нормально, что подтверждает: причина не в них. Обычно выбросы происходили лишь в очень узком диапазоне газа — в пределах 100 единиц. Нет сомнений, что это от гироскопа.
 
-While these twitches are much more common on the yaw axis, I have seen logs with solitary gyro twitches purely in the pitch axis, and on one occasion the user changed motors, the pitch axis spiking stopped, but then they went to the roll axis!
+Хотя такие дёргания гораздо чаще встречаются по оси рыскания, я видел логи с одиночными дёрганиями гироскопа чисто по оси тангажа, а однажды пользователь поменял моторы — выбросы по тангажу прекратились, но перешли на ось крена!
 
-There is a separate issue with 6000 / 6050 gyros where they get episodes of large amplitude single axis resonant oscillation - pure yaw oscillation, nothing at all on the other axes - at certain throttle points.
+Есть отдельная проблема с гироскопами 6000/6050, когда у них возникают эпизоды резонансных колебаний большой амплитуды по одной оси — чисто колебания рыскания, ничего на других осях — на определённых значениях газа.
 
-I had this happen to me with a quad which was flying perfectly for a long time then suddenly it became unflyable due to out of control yaw oscillation.
+Со мной такое случилось на кваде, который долго летал идеально, а затем внезапно стал неуправляемым из-за вышедших из-под контроля колебаний рыскания.
 
-What made me suspect the gyro was that the oscillation was exclusively in the yaw axis, was absolutely huge, at a frequency very different from the underlying noise of the quad, could not have been yaw P feedback since it remained present even if yaw P was set to zero, did not get better despite changing ESCs and motors, was not present on testing in the motors tab, and was fixed by replacing the gyro chip on the board.
+Заподозрить гироскоп меня заставило то, что колебание было исключительно по оси рыскания, абсолютно огромным, на частоте, сильно отличающейся от собственного шума квада; оно не могло быть обратной связью P по рысканию, поскольку сохранялось даже при P рыскания, равном нулю; не улучшалось при замене ESC и моторов; отсутствовало при тестировании на вкладке Motors и исчезло после замены микросхемы гироскопа на плате.
 
-Until then I would never had believed that a gyro chip could cause oscillation like problems, but now I know for sure that they can, and this has been reported by several people as well as me.
+До этого я никогда бы не поверил, что микросхема гироскопа может вызывать проблемы вроде колебаний, но теперь я точно знаю, что может, и об этом сообщали несколько человек, включая меня.
 
-Whether something like this can happen on _all_ axes, not just yaw, at certain throttle points, I don't know. So far I guess I've always considered that some noise at mid-throttle on all axes is just the gyro's picking up frame vibrations with associated PID response overlay making them worse than they might otherwise be.
+Может ли подобное происходить по _всем_ осям, а не только по рысканию, на определённых значениях газа — не знаю. До сих пор я, пожалуй, всегда считал, что некоторый шум на среднем газу по всем осям — это просто гироскопы, улавливающие вибрации рамы, а наложение реакции PID делает их хуже, чем они могли бы быть.
 
-I never considered the possibility that intrinsic gyro problems may be exaggerating that mid-throttle shake.
+Я никогда не рассматривал возможность, что внутренние проблемы гироскопа могут усиливать эту тряску на среднем газу.
 
-I do a lot of hand held testing in the motors tab, and most frames do shake around mid throttle. Mid-throttle frame shake will be picked up in a normal gyro and the PID system will try to fix it.
+Я много тестирую вручную на вкладке Motors, и большинство рам действительно трясутся в районе среднего газа. Тряску рамы на среднем газу уловит нормальный гироскоп, и система PID попытается её исправить.
 
-But how do we know if mid-throttle oscillation in black box is just the actual frame shake being detected by the gyro and modulated by the PID loop, or if the gyro itself has some tendency to resonate and oscillate and thereby amplify or exaggerate that stuff?
+Но как узнать, колебания на среднем газу в blackbox — это просто фактическая тряска рамы, которую улавливает гироскоп и модулирует цикл PID, или сам гироскоп склонен резонировать и колебаться, тем самым усиливая или преувеличивая это?
 
-A possible approach is to first find out how much shaking there is inherently in the frame. Using the motors tab and hand holding (with care) you can feel what the props and motors do to the frame at certain throttle points. You then know what you get when the gyro and PID are NOT active.
+Возможный подход — сначала выяснить, сколько тряски есть в самой раме. Используя вкладку Motors и удерживая квад в руках (осторожно), можно почувствовать, что пропеллеры и моторы делают с рамой на определённых значениях газа. Так вы узнаете, что получается, когда гироскоп и PID НЕ активны.
 
-You can then throttle up with the Tx, with gyro and PID active. If it feels the same, your shaking is not made much worse by the gyro or the PIDs. If it seems worse, repeating the test with P and D set to 1 on all axes will remove the PID loop and any gyro input from what the motors will do - sort of like running the motors tab via the radio.
+Затем можно поднять газ с аппаратуры при активных гироскопе и PID. Если ощущения те же, значит гироскоп и PID не сильно ухудшают тряску. Если кажется хуже, повторите тест с P и D, равными 1 по всем осям: это уберёт цикл PID и влияние гироскопа на то, что делают моторы, — примерно как управлять вкладкой Motors с аппаратуры.
 
-One could blackbox the quad with all PIDs set to 1 like that and blackbox will record the gyro output. This will show what the gyro determines the shaking to be PLUS any false data generated by the gyro.
+Можно записать blackbox с PID, равными 1, — и blackbox запишет выход гироскопа. Это покажет, какой гироскоп определяет тряску, ПЛЮС любые ложные данные, генерируемые гироскопом.
 
-The problem is that we have no 'reference' gyro to know actually what is really happening. How do we know if our gyro is being faithful in how it reports the quad to the FC, or if it is exaggerating certain things? We'd need to mount a second 'known good' FC above the 'problem' gyro, and log both at the same time....
+Проблема в том, что у нас нет «эталонного» гироскопа, чтобы знать, что происходит на самом деле. Как понять, верно ли наш гироскоп сообщает FC о состоянии квада или преувеличивает некоторые вещи? Понадобилось бы установить второй «заведомо исправный» FC над «проблемным» гироскопом и логировать оба одновременно....
 
-So... unless the log is very characteristic of a gyro problem (e.g. twitches or extreme single axis oscillation) it would be exceptionally difficult to be certain what is going on without comparing gyro to a known good one. If replacing the FC or gyro chip fixes it, then that kind of points the finger at the gyro.
+Так что... если только лог не очень характерен для проблемы гироскопа (например, дёргания или экстремальные колебания по одной оси), крайне трудно быть уверенным в происходящем, не сравнив гироскоп с заведомо исправным. Если замена FC или микросхемы гироскопа устраняет проблему, это вроде бы указывает на гироскоп.
 
-We are flying these things on the basis that the gyro data presented to the FC is a clean and accurate representation of the true movement of the frame. The possibility that gyros have some tendency to falsely resonate and make false oscillation data at certain throttle points is not a nice thing to contemplate.
+Мы летаем на этих аппаратах, исходя из того, что данные гироскопа, передаваемые в FC, — чистое и точное отражение реального движения рамы. Мысль о том, что гироскопы могут ложно резонировать и выдавать ложные данные о колебаниях на определённых значениях газа, не из приятных.
 
-#### A report of fixing this Yaw twitch/oscillation issue:
+#### Сообщение об устранении этой проблемы дёргания/колебания рыскания: {#a-report-of-fixing-this-yaw-twitchoscillation-issue}
 
 http://www.rcgroups.com/forums/showpost.php?p=35385057&postcount=34964
 
-#### Example of Cap:
+#### Пример конденсатора: {#example-of-cap}
 
 http://www.rcgroups.com/forums/showthread.php?t=2464844&page=2332
 
-#### Post by Swing3r
+#### Пост от Swing3r {#post-by-swing3r}
 
-I had issues with yaw oscillation at mid throttle with Aikons + Lumenier 2206-2350KV-motors. Soft mounting helped but not fully so I also added a low ESR 1000uF 63V capacitor to my PDB (cycolone FC is powered by lipo directly) and viola, all traces of the yaw-oscillation is gone.
+У меня были проблемы с колебаниями рыскания на среднем газу с Aikon и моторами Lumenier 2206-2350KV. Мягкое крепление помогло, но не полностью, поэтому я ещё добавил на PDB конденсатор 1000 мкФ 63 В с низким ESR (FC cyclone питается напрямую от липо), и вуаля — все следы колебаний рыскания исчезли.
 
-Logs for hardmount, softmount and softmount + 1000uF cap.
+Логи для жёсткого крепления, мягкого крепления и мягкого крепления + конденсатор 1000 мкФ.
 https://www.dropbox.com/sh/a4kvsilpi...h56ocCO1a?dl=0
 
-#### Post by AliB
+#### Пост от AliB {#post-by-alib}
 
-I'm starting to believe the mid throttle oscillations is on more than the 6500 gyros.
+Я начинаю верить, что колебания на среднем газу бывают не только на гироскопах 6500.
 
-Both me and a friend have both had mid throttle oscillations using an Xracer f303 v3.
-He is using aikon esc, and his was completely unflyable until he soft mounted flight controller.
+И у меня, и у друга были колебания на среднем газу с Xracer f303 v3.
+У него ESC aikon, и квад был совершенно неуправляем, пока он не закрепил полётный контроллер мягко.
 
-I'm using KISS esc and mine is flyable, but there is noticeable mid level oscillations. full throttle is fine. its just around 1300-1400
-get it still even with P's down around 2.
+У меня ESC KISS, и мой квад управляем, но есть заметные колебания на среднем уровне. На полном газу всё хорошо. Проблема лишь в районе 1300–1400.
+Они остаются даже при P около 2.
 
-both of us are running GTINpower 2205. nice motors but powerrrr hungry
+У нас обоих моторы GTINpower 2205. Хорошие моторы, но очень прожорливые.
 
-#### Post by Tony Leyland
+#### Пост от Tony Leyland {#post-by-tony-leyland}
 
-On my Alien build I also experience mid-throttle "vibrations" and have tried extensive tuning on BF 2.9.0 and also soft mounting the FC with no luck.
+На моей сборке Alien я тоже сталкиваюсь с «вибрациями» на среднем газу, пробовал тщательную настройку на BF 2.9.0, а также мягкое крепление FC — безрезультатно.
 
-I run the following:
+У меня следующее:
 EMAX 2205 2300KV
-HQ 5" Tri-blades
-KISS 24A ESCs V1.1
-Dodo V3a FC
-RC filter to the FC & RX
+HQ 5" трёхлопастные
+ESC KISS 24A V1.1
+FC Dodo V3a
+RC-фильтр к FC и RX
 Turnigy Graphene 1300
 
-I see it in the Black Box traces in particular on the Yaw axis.
+Вижу это на графиках Blackbox, в частности на оси рыскания.
 
-At first I wondered if it was the KISS ESC firmware, but have not flashed them yet - awaiting V1.3 to come out.
+Сначала я думал, что дело в прошивке ESC KISS, но пока их не прошивал — ждал выхода V1.3.
 
-People are saying this occurs at mid throttle but in my case I believe it to be when the copter's power system is stressed the most. That is when the copter undergoes rapid acceleration and current consumption is at it's highest amount. I can hover at high altitude at mid throttle but don't see the vibrations in the FPV feed or HD footage.
+Люди говорят, что это происходит на среднем газу, но в моём случае, думаю, это когда система питания коптера нагружена сильнее всего. То есть когда коптер быстро ускоряется и потребление тока максимально. Я могу висеть на большой высоте на среднем газу и не вижу вибраций ни в FPV-картинке, ни в HD-записи.
 
-I'm going to try the capacitor near the batter lead next and update you guys.
+Дальше попробую конденсатор рядом с проводом батареи и расскажу вам.
 
-#### Post by fftunes
+#### Пост от fftunes {#post-by-fftunes}
 
-Just another small report of electrical noise: Friend built another all new quad with naze r6 which produced a weird high frequency hum, no matter what filters/PID etc were set to.
+Ещё одно небольшое сообщение об электрическом шуме: друг собрал ещё один совершенно новый квад на naze r6, который издавал странный высокочастотный гул независимо от настроек фильтров, PID и т. п.
 
-A single cap (35v 470uf) to the pdb fixed it.
+Один конденсатор (35 В, 470 мкФ) на PDB исправил это.
 
-#### Post by jubifly
+#### Пост от jubifly {#post-by-jubifly}
 
-Had similar problems on my build. I tried both, limiting possible electrical noise with capacitors and mechanical vibrations by softmounting the FC with some rubber o-rings. Both with no luck. I then tried to remove the FC completely from fixed parts at the frame and left it hanging in the air (just the motor and rx wires) and the yaw twitches disappeared. My thoughts on that were that the rubber rings were not applicable (maybe too hard?!) for softmounting...
-Maybe try leave the FC dangling in the air and see if it still happens - just to definitely eliminate the possibility of mechaninacal noise being the issue.
+У меня на сборке были похожие проблемы. Я пробовал и то, и другое: ограничивал возможный электрический шум конденсаторами и механические вибрации — мягким креплением FC на резиновых O-кольцах. И то, и другое безрезультатно. Потом я попробовал полностью отсоединить FC от закреплённых частей рамы и оставил его висеть в воздухе (только провода моторов и rx) — и дёргания по рысканию исчезли. Я подумал, что резиновые кольца не подходят (может, слишком жёсткие?!) для мягкого крепления...
+Может, попробуйте оставить FC свободно висеть в воздухе и посмотреть, повторяется ли проблема — чтобы точно исключить механический шум.
 
-#### Here is a post from ctzsnooze on a better soft-mounting method.
+#### Пост ctzsnooze о лучшем способе мягкого крепления. {#here-is-a-post-from-ctzsnooze-on-a-better-soft-mounting-method}
 
 http://www.rcgroups.com/forums/showpost.php?p=35486733&postcount=36111
 
-#### A nice conclusion on this issue from ctzsnooze
+#### Хороший вывод ctzsnooze по этой проблеме {#a-nice-conclusion-on-this-issue-from-ctzsnooze}
 
-Lots of us have seen exactly this behavior. I am surprised that you seem so astonished now that you find it happens to you. It happens randomly. It could happen to anyone. It just happened to happen to you. :-)
+Многие из нас видели именно такое поведение. Удивляюсь, что вы так поражены, обнаружив это у себя. Это происходит случайно. Это может случиться с кем угодно. Просто случилось с вами. :-)
 
-It goes away with replacing the gyro chip, replacing the FC, or soft mounting the FC; these fixes work whether or not capacitors are added. Sometimes it goes away by just adding capacitors.
+Это проходит при замене микросхемы гироскопа, замене FC или мягком креплении FC; эти решения работают независимо от того, добавлены конденсаторы или нет. Иногда проходит от одного лишь добавления конденсаторов.
 
-Since soft mounting is a reliable fix, external vibration seems the likely culprit, difficult otherwise to explain how soft mounting often causes it to just disappear. Blheli-s ESCs are more commonly implicated than non-BLHeli-s ESC's and in some cases capacitors help so there may be an electrical contribution. It is far more common on yaw than the other axes. The yaw sensor within the chip must be physically different from pitch/roll since the axes relative to the layer of silicon for yaw vs pitch/roll are quite different.
+Поскольку мягкое крепление — надёжное решение, вероятная причина — внешняя вибрация; иначе трудно объяснить, почему мягкое крепление часто заставляет проблему просто исчезнуть. ESC Blheli-s замешаны чаще, чем ESC без BLHeli-s, а в некоторых случаях помогают конденсаторы, так что возможен и электрический вклад. По рысканию это встречается гораздо чаще, чем по другим осям. Датчик рыскания внутри микросхемы должен физически отличаться от тангажа и крена, поскольку оси относительно слоя кремния для рыскания и для тангажа/крена сильно различаются.
 
-That's all we know for sure. How these factors actually cause the oscillation, and why it is yaw exclusive, is completely speculative.
+Это всё, что мы знаем наверняка. Как именно эти факторы вызывают колебания и почему только по рысканию — чисто предположения.
 
-When soft mounting doesn't work it's usually because it isn't done in such a way as to effectively isolate the FC.
+Когда мягкое крепление не помогает, обычно оно выполнено так, что не обеспечивает эффективной развязки FC.
 
-I've seen such extreme examples as to render the quad un-flyable, and also much milder examples, so it is not an all or none thing.
+Я видел и настолько крайние случаи, что квад становился неуправляемым, и гораздо более мягкие, так что это не «всё или ничего».
 
-Although the magnitude is increased by higher yaw P it is not simple feedback oscillation, there is no threshold value of P below which it disappears. The actual oscillation frequencies are so low as to not be attenuated by the o-rings. Exactly what the o-rings block is not clear.
+Хотя величина растёт с повышением P по рысканию, это не просто колебания обратной связи: нет порогового значения P, ниже которого они исчезают. Фактические частоты колебаний настолько низкие, что O-кольца их не гасят. Что именно блокируют O-кольца, неясно.
 
-It cannot be eliminated by filtering the gyro data - as has been pointed out before, out the primary oscillation frequency is within the range we need for to fly the quad normally.
+Это нельзя устранить фильтрацией данных гироскопа — как уже отмечали, основная частота колебаний находится в диапазоне, который нужен для нормального управления квадом.
 
-It is not a software issue in blheli or betaflight, we can be sure of that. Replacing the gyro chip doesn't change that software yet it does fix the problem.
+Это не программная проблема в blheli или betaflight — в этом можно быть уверенным. Замена микросхемы гироскопа не меняет эту программу, но решает проблему.
 
-My gut feeling is that this is an inherent issue in these gyro chip themselves, and that some individual examples of these chips get it much worse than others. That's why I recommend replacing the gyro chip or the whole FC if simple soft mounting fails to solve the problem.
+У меня такое ощущение, что это внутренняя проблема самих этих микросхем гироскопов, и что некоторые экземпляры страдают от неё гораздо сильнее других. Поэтому я рекомендую заменить микросхему гироскопа или весь FC, если простое мягкое крепление не решает проблему.
 
-#### another post by ctzsnooze (22 Sept 2016)
+#### Ещё один пост ctzsnooze (22 сентября 2016 года) {#another-post-by-ctzsnooze-22-sept-2016}
 
-When you guys say you are soft mounting, be aware you need to over drill the holes to 4mm and ideally bevel the top and bottom of the hole so that the FC 'floats' in all axes. You need to check for free movement. If you don't drill out the holes the bolt holes will stick on yaw on the bolts and transmit vibrations directly. Also you can't have anything stiff pushing on the FC, ideally all wires to/from it need to be very fine silicone.
+Когда вы говорите о мягком креплении, учтите: нужно рассверлить отверстия до 4 мм и в идеале снять фаску сверху и снизу отверстия, чтобы FC «плавал» по всем осям. Нужно проверить свободу перемещения. Если не рассверлить отверстия, они будут зажиматься на болтах при рыскании и напрямую передавать вибрации. Также ничто жёсткое не должно давить на FC; в идеале все провода к нему и от него должны быть очень тонкими силиконовыми.
 
-You should revisit that mounting and check it does work like you can freely wiggle the board in all three movements. Do that before doing anything else. That is the most likely thing to fix it.
+Стоит пересмотреть это крепление и проверить, что плату действительно можно свободно покачивать во всех трёх направлениях. Сделайте это прежде всего остального. Это самое вероятное решение.
 
-I have seen this problem twice (two separate quads, both 6000's, out of maybe 15 machines) and exhaustively tested solutions on those two with the problem. It is pointless trying to filter it out. It is a hardware gyro issue where it is sensitive to noise generated by motors powered by BLHeli-s ESCs. It will be affected by changing yaw P but typically not eliminated.
+Я видел эту проблему дважды (два разных квада, оба на 6000, из примерно 15 аппаратов) и тщательно перепробовал решения на этих двух. Пытаться отфильтровать это бессмысленно. Это аппаратная проблема гироскопа, который чувствителен к шуму от моторов, питаемых ESC BLHeli-s. На неё влияет изменение P по рысканию, но обычно она не устраняется.
 
-In both cases, proper soft mounting fixed it. Without the soft mounting I also could eliminate it on one by desoldering the gyro chip and replacing it with a brand new one. I didn't try that on the other.
+В обоих случаях правильное мягкое крепление решило проблему. Без мягкого крепления на одном из них я смог устранить её, отпаяв микросхему гироскопа и заменив на новую. На другом не пробовал.
 
-My conceptual model is that the hardware PWM system in BLHeli-S ESCs causes some kind of very specific noise at certain throttle points that deeply affects the yaw sensor part of some gyro chips.
+Моя концептуальная модель: аппаратная система ШИМ в ESC BLHeli-S создаёт на определённых значениях газа специфический шум, который сильно влияет на часть датчика рыскания в некоторых микросхемах гироскопов.
 
-It is also possible that there is an issue in BLHeli-S code that causes the problem. By that I mean there may be a throttle point where output is not linear. I have noticed that by spooling motors in motors tab very slowly and listening carefully there are some throttle points where the motors lose their smoothness. This non smoothness at certain points is also the case on non BLHeli-s ESCs. It could be that all four motors together at these points somehow encourage positive feedback. To rule this out someone needs to thrust test in such a way to validate linear proportional motor output in the affected range. But to date no-one has done that test or identified any specific ESC firmware issue. FWIW, I disable all dithering in BLHeli-S. Maybe give that a try.
+Возможно также, что проблему вызывает код BLHeli-S. Я имею в виду, что может быть точка газа, где выход нелинеен. Я замечал, что при очень медленной раскрутке моторов на вкладке Motors и внимательном прослушивании есть точки газа, где моторы теряют плавность. Такая неплавность в определённых точках бывает и на ESC без BLHeli-s. Может быть, все четыре мотора вместе в этих точках как-то создают положительную обратную связь. Чтобы это исключить, нужно провести тест тяги так, чтобы проверить линейность пропорционального выхода моторов в затронутом диапазоне. Но на сегодня никто такого теста не делал и не выявил конкретной проблемы прошивки ESC. Как бы то ни было, я отключаю весь dithering в BLHeli-S. Может, попробуйте.
 
-#### But the most important thing is a truly functional soft mounting. Not some half-hearted bunch of o rings
+#### Но самое важное — действительно рабочее мягкое крепление. А не жалкая кучка O-колец {#but-the-most-important-thing-is-a-truly-functional-soft-mounting-not-some-half-hearted-bunch-of-o-rings}
 
-MotoLab Cyclone boards have plenty of space around the holes, intentionally, no problem there. It's a totally different situation with a Dodo, which has components very close to the holes. Especially tough if the FC bolts need to keep going up for structural reasons like on many small frames, in which case you have no option but to enlarge the holes.
+У плат MotoLab Cyclone намеренно много места вокруг отверстий, с этим проблем нет. Совсем другое дело Dodo, где компоненты расположены очень близко к отверстиям. Особенно тяжело, если болты FC должны идти вверх по конструктивным причинам, как на многих маленьких рамах; в этом случае ничего не остаётся, кроме как рассверлить отверстия.
 
-I can't stress enough that just over drilling isn't enough. The board can and will slide on the o ring until one hole stops with the edge of that hole wedged on a bolt. Beveling the top and bottom of the hole allows re-centering and is essential with a yaw issue of his kind. I use a cheap conical grinding stone to make the bevel.
+Не устану повторять: просто рассверлить отверстия недостаточно. Плата может и будет скользить по O-кольцу, пока одно из отверстий не остановится, заклинившись краем на болте. Фаска сверху и снизу отверстия позволяет центрироваться и обязательна при такой проблеме с рысканием. Я использую дешёвый конический шлифовальный камень для фаски.
 
-#### A solution by airmaxx23
+#### Решение от airmaxx23 {#a-solution-by-airmaxx23}
 
 http://www.rcgroups.com/forums/showpost.php?p=35785741&postcount=38781
-So, great news, this completely took care of my yaw shake. I didn't change anything else prior to trying it either. Just in case someone wants to print up some of these standoffs I can put them on Thingiverse or if you want to draw them up they're 6mm outer diameter and 2.9mm inner.
-Here you go, 8mm, 10mm and 12mm. I can print them in orange, red, black, blue or clear if anyone needs them.
+Отличные новости: это полностью решило мою тряску по рысканию. И перед этим я ничего другого не менял. На случай, если кто-то захочет напечатать такие стойки, могу выложить их на Thingiverse; если хотите нарисовать сами — внешний диаметр 6 мм, внутренний 2,9 мм.
+Вот они, 8 мм, 10 мм и 12 мм. Могу напечатать оранжевыми, красными, чёрными, синими или прозрачными, если кому нужно.
 http://www.thingiverse.com/thing:1785455
 
-Another possible solution:
+Ещё одно возможное решение:
 http://www.rcgroups.com/forums/showpost.php?p=35786828&postcount=38790
 
-#### Post by scripto23:
+#### Пост от scripto23: {#post-by-scripto23}
 
-I've got another data point to add to the gyro noise/twitching debate. I have the Spracingf3 evo with the 9250 gyro. On a brand new build it was literally unflyable, I don't mean it flew like crap, I mean I couldn't get it off the ground because it was twitching like a stuck pig.
+У меня есть ещё одна точка данных для спора о шуме и дёргании гироскопа. У меня Spracingf3 evo с гироскопом 9250. На совершенно новой сборке квад буквально был неуправляем — я не о том, что он летал отвратительно, а о том, что не мог оторваться от земли, потому что дёргался как резаный.
 
-Read through the relevant part in the amazing wiki (thanks waltr) tried soft mounting (already had a capacitor on the pdb) and managed to get it in the air, but still had very bad micro oscillations at anything above 1/3 throttle on ALL axis; visible on FPV and blackbox logs. I tried every combination of PIDs, nothing helped. I finally changed the FC to the spracingf3 with the 6050 gyro and all traces of micro oscillations were completely gone.
+Прочитал нужную часть в замечательной wiki (спасибо waltr), попробовал мягкое крепление (конденсатор на PDB уже стоял) и сумел поднять его в воздух, но выше 1/3 газа по ВСЕМ осям оставались очень плохие микроколебания; они видны в FPV и логах blackbox. Перепробовал все комбинации PID — ничего не помогло. В конце концов заменил FC на spracingf3 с гироскопом 6050, и все следы микроколебаний полностью исчезли.
 
-It seems some people have no problems, some people have mild problems, and some like me are left with severe issues. The boards with these gyros are completely hit or miss. I sincerely doubt the quality control (or lack thereof) for this part.
+Похоже, у некоторых людей проблем нет, у некоторых — лёгкие, а некоторые, как я, остаются с серьёзными проблемами. Платы с такими гироскопами — полная лотерея. Я искренне сомневаюсь в контроле качества (или его отсутствии) для этой детали.
 
-#### More from Boris's thread (7 Oct 2016):
+#### Ещё из ветки Boris (7 октября 2016 года): {#more-from-boriss-thread-7-oct-2016}
 
-Posted by mikenxzz:
-I have a problem with strong magnet motors (Tornado T2 2206), where straight after arming, at idle, the motors vibrate a lot.
-Reply by ctzsnooze:
-Yeah I have a build that does this exact same thing with Tornado T2 2206 2600 motors, but not with SunnySky 2204 2300's on the same frame. It only happens briefly while waiting for me to take off, then I never see it in flight. Odd, never seen it before. Haven't blackboxed it yet doesn't trouble me enough. Suspect some BLHeli setting like startup power needs to be changed a fraction.
-Boris's reply:
-It happens I have been analyzing several different motor /prop combos and their vibration to determine some better general default filters. I do see a lot of variance in there especially on light and torquee setups.
-The differences are vibrations over different throttle ranges.
-For tornado motor default 3.0 causes some low throttle vibrations between 100hz and 230hz. But the most vibration comes around 400hz on upper throttle section.
-The lowpass filters are not strong enough to completely remove that noise even when cascaded. The only thing what helps is the notch filter on gyro as that one can cut really deep on that specific range.
-I use double gyro notch with really great results with practically almost no delay penalty. Just some information loss.
-Notch 1 180hz and cutoff 80hz
-Notch 2 400hz and cutoff 300hz
+Написал mikenxzz:
+У меня проблема с моторами с сильными магнитами (Tornado T2 2206): сразу после армирования на холостом ходу моторы сильно вибрируют.
+Ответ ctzsnooze:
+Да, у меня есть сборка, которая делает то же самое с моторами Tornado T2 2206 2600, но не с SunnySky 2204 2300 на той же раме. Это происходит лишь кратковременно, пока я жду взлёта, а в полёте я этого не вижу. Странно, раньше такого не встречал. Blackbox ещё не писал, меня это не особо беспокоит. Подозреваю, что какая-то настройка BLHeli вроде startup power требует небольшой корректировки.
+Ответ Boris:
+Бывает. Я анализировал несколько разных комбинаций моторов и пропеллеров и их вибрации, чтобы определить лучшие общие фильтры по умолчанию. Вижу там большой разброс, особенно на лёгких и тяговитых конфигурациях.
+Различия — в вибрациях на разных диапазонах газа.
+Для мотора tornado значение по умолчанию 3.0 вызывает некоторую вибрацию на малом газу между 100 и 230 Гц. Но больше всего вибрации около 400 Гц в верхней части диапазона газа.
+Фильтры низких частот недостаточно сильны, чтобы полностью убрать этот шум даже каскадом. Единственное, что помогает, — notch-фильтр на гироскопе, поскольку он может очень глубоко срезать именно этот диапазон.
+Я использую двойной notch на гироскопе с действительно отличными результатами и практически без штрафа за задержку. Лишь небольшая потеря информации.
+Notch 1 180 Гц и срез 80 Гц
+Notch 2 400 Гц и срез 300 Гц
 
-Dterm notch is default values.
+Dterm notch — значения по умолчанию.
 
-That's why I will add second notch option in 3.0.1 patch.
+Поэтому я добавлю опцию второго notch в патче 3.0.1.
 
-But I also have great success with several different de-noising filters i have been experimenting with.
-Savitzky golay does an excellent job, but its too expensive in terms of cpu.
+Но у меня также есть отличные результаты с несколькими разными фильтрами шумоподавления, с которыми я экспериментировал.
+Savitzky-Golay делает отличную работу, но слишком дорог по нагрузке на CPU.
 
-Its the nowadays motors what really cause more microvibrations than the older ones
-Certain escs will pronounce this noise more.
-Not sure why blheli_s seems most sensitive of all at the moment.
+Именно современные моторы вызывают больше микровибраций, чем старые.
+Некоторые ESC усиливают этот шум сильнее.
+Не уверен, почему blheli_s сейчас кажется самым чувствительным из всех.
 
-#### Another solution by Race Miata (posted in the BLHeli_S thread):
+#### Ещё одно решение от Race Miata (в ветке BLHeli_S): {#another-solution-by-race-miata-posted-in-the-blheli_s-thread}
 
-Regarding mid-throttle twitch, I tried all sorts of tuning, filters, FC mounting methods without much luck because of those super torquey 2306 motors. So far what works best for me is to
+Насчёт дёргания на среднем газу: я пробовал всевозможную настройку, фильтры и способы крепления FC, но без особой удачи из-за этих сверхтяговитых моторов 2306. Пока лучше всего мне помогает следующее.
 
-1. meticulously spin-balance each entire rotor assembly (motor plus prop). I'm talking about less than 0.002g of imbalance with the entire rotor assembly,
+1. тщательно балансировать каждую роторную сборку целиком (мотор плюс пропеллер). Я говорю о дисбалансе менее 0,002 г для всей сборки,
 
-2. hard-mount FC (not surprised because just like for onboard vids soft-mounting the cam never works for me to reduce jello but instead hard-mounting the cam works the best once I balance the props, AND
+2. жёстко крепить FC (не удивлён: как и с бортовым видео, мягкое крепление камеры у меня никогда не уменьшало jello, а вот жёсткое крепление камеры работает лучше всего после балансировки пропеллеров, И
 
-3. sandwich electrical tape between motors and frame to absorb high frequency vibes from the motors after rotor assemblies have been meticulously balanced. The reason for the meticulous balancing is that if motor is not super-hard mounted to the frame then vibes may be amplified.
+3. прокладывать изоленту между моторами и рамой, чтобы поглощать высокочастотные вибрации от моторов после тщательной балансировки роторных сборок. Причина тщательной балансировки в том, что если мотор не прикручен к раме очень жёстко, вибрации могут усиливаться.
 
-Hard-mount-FC with shock-isolating motors work much more effectively to isolate high frequency vibes from the motors to the FC than soft-mounting FC because high frequency vibes travel thru' hard body (hint: entire frame) very well. By the time it gets to the FC, no amount of soft-mounting the FC can work effectively. There's just not enough mass with the FC for soft-mounting it to work effectively. OTOH, when the vibe-isolating means is further upstream towards the source the whole frame adds to the mass downstream of the vibe-isolating means to effectively absorb the vibes. If you're a race car tuning geek like I do, think sprung weight vs unsprung weight. It's always desirable to have the most of the car's weight as sprung weight as opposed to unsprung weight for the suspension to work best.
+Жёстко закреплённый FC с виброизолированными моторами изолирует высокочастотные вибрации от моторов к FC гораздо эффективнее, чем мягкое крепление FC, потому что высокочастотные вибрации очень хорошо распространяются по жёсткому телу (подсказка: по всей раме). К тому моменту, когда они доходят до FC, никакое мягкое крепление FC уже не поможет. Массы FC просто недостаточно, чтобы мягкое крепление работало эффективно. С другой стороны, когда средство виброизоляции находится дальше вверх по пути к источнику, вся рама добавляет массу после средства виброизоляции и эффективно поглощает вибрации. Если вы, как и я, увлекаетесь настройкой гоночных машин, вспомните о подрессоренной и неподрессоренной массе. Всегда желательно, чтобы большая часть веса машины была подрессоренной, а не неподрессоренной, — тогда подвеска работает лучше всего.
 
-At this point there's still some mid-throttle twitch as shown in the following vid but with it toned down I don't have to dumb down my PID/filter tuning to compromise responsiveness and prop-wash handling. At least it's much more pleasant to cruise around near mid-throttle now. Before (see my earlier Multistar 250 vids), I hated to use mid-throttle so much I just tried my best to do 0-1 throttle just to avoid using part-throttle.
+На данный момент ещё остаётся некоторое дёргание на среднем газу, как показано в видео ниже, но, ослабив его, мне не приходится притуплять настройку PID и фильтров в ущерб отзывчивости и обработке propwash. По крайней мере, теперь гораздо приятнее летать в районе среднего газа. Раньше (см. мои более ранние видео с Multistar 250) я так не любил средний газ, что изо всех сил старался держать газ 0–1, лишь бы не использовать частичный газ.
 
-My Multistar250 with Spin-Balancing and Vibration-Absorption Motor Mounts (2 min 40 sec)
+Мой Multistar250 с балансировкой вращения и вибропоглощающими креплениями моторов (2 мин 40 с)
 https://www.youtube.com/watch?v=rXB9Rl7vLDI
 
-#### Comments on this by AILERON8:
+#### Комментарии AILERON8: {#comments-on-this-by-aileron8}
 
-Isolating vibration at its source before it's amplified is standard practice in just about every mechanical and aeronautical engineering handbook that's ever been written. Yet for some reason most folks in this hobby are so laser focused on a software-based filter or FC enhancement of some sort they're blinded to what should be an obvious solution. Dampening the motor vibration, stiffening the frame, or even placing a sensor near or on the motors (utilizing the active feedback signal within the FC software for an automated/enhanced filter) are going to have a much more pronounced effect on noise reduction than all the software filtering in the world.
-I'd also just like to mention that I am in no way trying to imply that software-based filters in the flight controller are ineffective. Only that reducing motor vibration has great and untapped potential in my opinion
+Изоляция вибрации у её источника до того, как она усилилась, — стандартная практика почти в любом написанном справочнике по машиностроению и авиастроению. Но почему-то большинство людей в этом хобби так сосредоточены на программном фильтре или каком-то улучшении FC, что не замечают очевидного решения. Демпфирование вибрации моторов, повышение жёсткости рамы или даже размещение датчика рядом с моторами или на них (с использованием активного сигнала обратной связи в программном обеспечении FC для автоматического или улучшенного фильтра) дадут гораздо более выраженный эффект снижения шума, чем вся программная фильтрация в мире.
+Ещё хочу отметить, что я вовсе не пытаюсь сказать, что программные фильтры в полётном контроллере неэффективны. Лишь о том, что, по моему мнению, снижение вибрации моторов имеет огромный неиспользованный потенциал.
 
-#### Continued Discussion (13 Feb 2017):
+#### Продолжение обсуждения (13 февраля 2017 года): {#continued-discussion-13-feb-2017}
 
-##### AILERON8:
+##### AILERON8: {#aileron8}
 
-The same goes for motor soft mounting, the bolts must be isolated for the method to reach its full potential. I have yet to see a quad with fully soft-mounted motors, but I suspect it would make for the smoothest, most oscillation-free quad ever. So oscillation-free these 32khz gyro's should be all set for takeoff. Floating motors should eliminate the opportunity for resonance to develop and propagate towards the sensitive gyros. Unlike soft-mounting the FC, for motor dampening to be effective it doesn't need to eliminate frame oscillation. The goal for motor dampening is to decouple the frames' natural resonant frequency from the motor as its oscillations vary in frequency and amplitude. All motors oscillate, regardless of balancing. The frame won't oscillate if it's detached from the motors. The motor must completely float in order to achieve this effect however. Which is why I think folks will be in for a surprise when they see how well motor soft mounting can be if fully implemented. I honestly think FC soft mounting will be a thing of the past when the results start pouring-in...
+То же касается мягкого крепления моторов: болты должны быть изолированы, чтобы метод раскрылся полностью. Мне ещё не доводилось видеть квад с полностью мягко закреплёнными моторами, но подозреваю, что он был бы самым гладким и свободным от колебаний квадом в истории. Настолько свободным от колебаний, что эти гироскопы на 32 кГц были бы полностью готовы к взлёту. «Плавающие» моторы должны исключить возможность возникновения и распространения резонанса к чувствительным гироскопам. В отличие от мягкого крепления FC, для эффективного демпфирования моторов не нужно устранять колебания рамы. Цель демпфирования моторов — развязать собственную резонансную частоту рамы и мотор, поскольку его колебания меняются по частоте и амплитуде. Все моторы колеблются независимо от балансировки. Рама не будет колебаться, если она отсоединена от моторов. Однако для этого эффекта мотор должен полностью «плавать». Поэтому думаю, что люди удивятся, увидев, насколько хорошим может быть мягкое крепление моторов при полной реализации. Честно говоря, думаю, что мягкое крепление FC уйдёт в прошлое, когда пойдут результаты...
 
-##### Tesseract1984:
+##### Tesseract1984: {#tesseract1984}
 
-Agreed.
-Having tried it all (soft mount FC, caps on mains, caps on ESCs, soft mounting motors), this seems to be the ticket. I've had varying levels of success with each option. The most useless of them all being a cap on the mains.
-Soft-mounting motors makes the most sense. In my opinion doing it to the FC is a band-aid while doing the motors attacks the source and doesn't introduce any delay.
-A little anecdotal story; i once went overboard with soft mounting a LUX v1 and it actually caused problems. I not only had those rubber bobbins, but also O-rings and the lower standoffs resting on a tpu printed plate with screw holes. What this caused was a very slow wobbling oscillation akin to when I-term is too high (at least in older BetaFlight versions).
-While multi-rotor flight is still in it's infancy and we are trying new things, yes there are a lot of hype trains. As you can see I've been on them all, but truly, this is the first one that has conclusively solved a plethora of issues including:
+Согласен.
+Перепробовав всё (мягкое крепление FC, конденсаторы на питании, конденсаторы на ESC, мягкое крепление моторов), думаю, что это и есть решение. У каждого варианта у меня был разный уровень успеха. Самым бесполезным оказался конденсатор на питании.
+Мягкое крепление моторов имеет больше всего смысла. По моему мнению, делать это с FC — пластырь, тогда как работа с моторами устраняет источник и не вносит задержки.
+Небольшая история из жизни: однажды я перестарался с мягким креплением LUX v1, и это на самом деле вызвало проблемы. У меня были не только резиновые втулки, но и O-кольца, а нижние стойки опирались на напечатанную из TPU пластину с отверстиями под винты. Это вызвало очень медленное качающееся колебание, похожее на слишком высокий I-term (по крайней мере, в старых версиях BetaFlight).
+Хотя мультикоптерные полёты ещё в младенчестве и мы пробуем новое, да, есть много хайповых поездов. Как видите, я прокатился на всех, но, честно говоря, это первый, который окончательно решил целую кучу проблем, включая:
 
-- FPV video interference
-- HD cam jello
-- Sporadic yaw twitch
-- Un-tuneable D-term
-- etc etc
-  Would love to see frames come out that have motor soft mounting built into the frame. IMO this should become an industry standard. Also had an idea a few months ago for FC screw holes to have silicon material with a hole big enough for screws.
-  Anyway, just my 2 cents. Just converted my whole fleet using tpu soft mounts and it has literally changed my quadcopter experience. My HD footage actually starting to look like I might know what I'm doing.
-  All aboard, the hype train is leaving the station!
+- помехи FPV-видео
+- jello на HD-камере
+- спорадическое дёргание по рысканию
+- ненастраиваемая D-составляющая
+- и т. д. и т. п.
+  Хотелось бы увидеть рамы со встроенным мягким креплением моторов. По-моему, это должно стать отраслевым стандартом. Ещё пару месяцев назад у меня была идея сделать отверстия под винты FC из силикона с отверстием, достаточно большим для винтов.
+  В общем, просто мои 2 копейки. Только что перевёл весь свой парк на мягкие крепления из TPU, и это буквально изменило мой опыт с квадрокоптерами. Мои HD-записи наконец стали выглядеть так, будто я знаю, что делаю.
+  Все на борт, хайповый поезд отправляется!
 
-##### AILERON8:
+##### AILERON8: {#aileron8-1}
 
-I agree, too much dampening can make for a sloppy ride. I've over-dampened my FC before using an SPracingF3 board strapped to a giant piece of foam. Sure, no oscillations, but no matter how high I cranked the PIDs it felt loose and sloppy. We want the motors to float, but still let-in those low frequencies untouched. It's definitely a fine balance. One thing I don't believe motor soft mounting will solve though is electrical noise. Most of that is coming from the ESCs via damped light. Although recently Aargh80 came-up with a novel approach to minimize the latter noise using a small 270uF cap in parallel with a tiny MLCC board that can be remotely tucked anywhere in your stack or fuselage. I'd like to see a production version, even though it's not that hard to make it would be nice to have one all set to go for expediency's sake.
+Согласен, слишком сильное демпфирование делает управление вялым. Однажды я передемпфировал FC, прикрепив плату SPracingF3 к огромному куску пеноматериала. Конечно, колебаний нет, но как бы я ни поднимал PID, ощущалось расхлябанно и вяло. Мы хотим, чтобы моторы «плавали», но при этом низкие частоты оставались нетронутыми. Это точно тонкий баланс. Но вот что мягкое крепление моторов, думаю, не решит, — электрический шум. Большая его часть идёт от ESC через damped light. Хотя недавно Aargh80 предложил новый подход к минимизации этого шума: небольшой конденсатор 270 мкФ параллельно крошечной плате MLCC, которую можно закрепить где угодно в стойке или корпусе. Хотел бы увидеть серийную версию; хотя сделать её не так сложно, было бы неплохо иметь готовую ради удобства.
 
-##### QuadMcFly:
+##### QuadMcFly: {#quadmcfly}
 
-Obviously removing the vibrations at the source is much more effective than trying to remove them once they've picked up all kinds of harmonics from the frame I have put together the idea of how to do this, but small volume is too expensive to make it worth it. It involves shoulder bolts 1mm-1.5mm taller than the frame, holes for the screws 1mm-1.5mm wider than the shoulder bolts, and ninja-flex printed grommets to fit the holes. The shoulder bolts tighten against the base of the motor to prevent backing out, but still "float" on the ninja-flex grommets in the arms. there's enough tightness to prevent misalignment of the motors, but enough isolation to be very effective against high frequency vibrations. To make it even cheaper one could simply use the correct diameter heat shrink over the shoulder part of the shoulder bolts and then isolate the motors the old fashioned way. Unfortunately shoulder bolts are super expensive in small quantities.
+Очевидно, убирать вибрации у источника гораздо эффективнее, чем пытаться убрать их после того, как они набрали всевозможные гармоники от рамы. Я продумал, как это сделать, но малые объёмы слишком дороги, чтобы это окупалось. Нужны болты с буртиком на 1–1,5 мм выше рамы, отверстия под винты на 1–1,5 мм шире буртика и напечатанные из ninja-flex втулки под эти отверстия. Болты с буртиком затягиваются в основание мотора, чтобы не выкручиваться, но при этом «плавают» на втулках ninja-flex в лучах. Жёсткости достаточно, чтобы моторы не смещались, но изоляции достаточно, чтобы очень эффективно гасить высокочастотные вибрации. Чтобы удешевить ещё больше, можно просто надеть термоусадку нужного диаметра на буртик болта, а затем изолировать моторы старым способом. К сожалению, болты с буртиком очень дороги в малых количествах.
 
-#### Another post of fixing mid-throttle oscillations by ghall05
+#### Ещё один пост об устранении колебаний на среднем газу от ghall05 {#another-post-of-fixing-mid-throttle-oscillations-by-ghall05}
 
-I've had this qav210 for a while now that's had mid throttle oscillations. Changed escs and fc and also tried some different soft mounting methods with no luck. However adding a 25v 1000uf low ESR cap on the main battery connection has solved it! And this is with a hard mounted FC too.
+У меня уже давно этот qav210 с колебаниями на среднем газу. Менял ESC и FC, пробовал разные методы мягкого крепления — безрезультатно. Однако добавление конденсатора 25 В 1000 мкФ с низким ESR на основное подключение батареи решило проблему! И это при жёстко закреплённом FC.
 
-Just another data point! I'm putting caps on all my builds from now on.
+Ещё одна точка данных! Теперь я ставлю конденсаторы на все свои сборки.
 
-Edit: I should add that I was using a kiss fc first and then a cyclone (which I'm still using now). So mid throttle oscillations can definitely happen on setups without the 6500 gyro.
+Дополнение: сначала я использовал kiss fc, а затем cyclone (который использую до сих пор). Так что колебания на среднем газу определённо могут случаться на конфигурациях без гироскопа 6500.
 
-#### Good before and after BB example of soft mounting:
+#### Хороший пример «до и после» мягкого крепления по логам BB: {#good-before-and-after-bb-example-of-soft-mounting}
 
 https://www.rcgroups.com/forums/showpost.php?p=36091829&postcount=2453
 
-#### Another Discussion on Oscillation issues:
+#### Ещё одно обсуждение проблем с колебаниями: {#another-discussion-on-oscillation-issues}
 
 vini3019:
-Just want to share with you guys some of my thinks...
+Хочу поделиться с вами некоторыми своими мыслями...
 
-Recently I was fighting very hard against mid throttle "side effects" like mid throttle oscillations and yaw twitches (not talking about cases where the issue remains with zero PIDs). I realized that all those issues started when I switched to "over powered " builds where the motors were stronger, props lighter, frames lighter and smaller (with less inertia). I remember that when I was running Sunnysky 2204 for example, it was very easy to tune. I was able to push P and D very high without any problems. Yes, those motors are relatively weak with lower torque and slow acceleration. Then I switched to Cobra 2204/2206 and here it started (mid throttle oscillations) but it still was tunable. Today I am running Cobra Champion 2205 2300 and it becomes really hard to deal with those side effects with just try to tune them out. Trying several ways to solve this issue I realized that there are two most effective ways:
+Недавно я очень упорно боролся с «побочными эффектами» на среднем газу — колебаниями на среднем газу и дёрганиями по рысканию (не говорю о случаях, когда проблема остаётся при нулевых PID). Я понял, что все эти проблемы начались, когда я перешёл на «перемощные» сборки, где моторы сильнее, пропеллеры легче, рамы легче и меньше (с меньшей инерцией). Помню, когда я летал, например, на Sunnysky 2204, настраивать было очень легко. Я мог задирать P и D очень высоко без каких-либо проблем. Да, эти моторы относительно слабые, с меньшим моментом и медленным ускорением. Потом я перешёл на Cobra 2204/2206, и вот тут началось (колебания на среднем газу), но настраивать всё ещё было можно. Сегодня я летаю на Cobra Champion 2205 2300, и справляться с этими побочными эффектами простой подстройкой становится действительно трудно. Пробуя разные способы решить проблему, я понял, что есть два самых эффективных:
 
-1. Slightly heavier props but still efficient like HQ5x4x4 instead of HQ5x4x3
-2. Mechanical damping for FC (soft mounting). And I found it useful not only for sensitive gyros.
-   Assuming usage of low ESR capacitors as a good practics any way.
+1. Немного более тяжёлые пропеллеры, но всё ещё эффективные — например, HQ5x4x4 вместо HQ5x4x3.
+2. Механическое демпфирование для FC (мягкое крепление). И я нашёл это полезным не только для чувствительных гироскопов.
+   В любом случае считаю использование конденсаторов с низким ESR хорошей практикой.
 
-So if I try to analyze all this inputs, I can see that increased mid range torque and higher acceleration speed of the motors combined with the light props, more precise, air mode mid throttle authority and power full ESCs and high discharge batteries can provide destabilization in existing PID controller not only at high throttle but also in mid throttle and fast throttle transitions.
+Так что если проанализировать все эти факторы, видно, что повышенный момент в среднем диапазоне и более быстрое ускорение моторов в сочетании с лёгкими пропеллерами, более точным управлением на среднем газу в air mode, мощными ESC и батареями с высоким токоотдачей могут дестабилизировать существующий PID-контроллер не только на высоком газу, но и на среднем газу и при быстрых изменениях газа.
 
-Now how heavier props and soft mounting helps to prevent those issues?
-From my point of view they act as a mechanical damper in close loop system like PID controller.
+Так как же более тяжёлые пропеллеры и мягкое крепление помогают предотвратить эти проблемы?
+С моей точки зрения, они действуют как механический демпфер в замкнутой системе, такой как PID-контроллер.
 
-So if our build has good matching between motors benefits and frame inertia/weight, there will be good chance that we will not get side effects. But what happens when we have over powered build where there is not enough "built in" mechanical damping factor? As I can see the existing PID controller not always can deals with it adequately.
+Так что если в нашей сборке есть хорошее соответствие между возможностями моторов и инерцией/весом рамы, есть хороший шанс избежать побочных эффектов. Но что происходит, когда сборка перемощная и встроенного механического демпфирования недостаточно? Как я вижу, существующий PID-контроллер не всегда справляется с этим адекватно.
 
-I think it is possible to add an optional dynamic software damper to the PID controller.
-We already have one called TPA , but this one acts only at high throttle and it very simple and linear.
+Думаю, можно добавить в PID-контроллер опциональный динамический программный демпфер.
+У нас уже есть TPA, но он действует только на высоком газу и очень простой и линейный.
 
-My suggestion is to think about some configurable, non linear P attenuator for desirable throttle range. The user can be able to define the start and stop throttle points to apply P attenuator and also the attenuation factor. Some similar to how the notch filter works.
-By this way we will be able to control mid throttle side effects without detuning our quads and possibly deal better with prop wash.
-That do you think?
+Моё предложение — подумать о настраиваемом нелинейном аттенюаторе P для нужного диапазона газа. Пользователь мог бы задавать начальную и конечную точки газа для применения аттенюатора P, а также коэффициент ослабления. Примерно так, как работает notch-фильтр.
+Так мы сможем управлять побочными эффектами на среднем газу, не притупляя настройку квадов, и, возможно, лучше справляться с propwash.
+Что вы думаете?
 
-Boris' Answer:
-I am not sure what you already tried, but if you use low noise gyro like MPU6000/MPU6050 the noise is really easy to solve.
-There is really no need of lowering your P's as you suggest just for that. You technically don't even need TPA in that case.
-The notch default filters in 3.0.1 should deal with low and mid throttle vibrations in most cases.
-On few of my quads I also have the Cobra champion serie motors like you and had terrible time tuning those without notch filters before.
+Ответ Boris:
+Не уверен, что вы уже пробовали, но если использовать малошумный гироскоп вроде MPU6000/MPU6050, шум решается очень легко.
+Снижать P, как вы предлагаете, только ради этого вовсе не нужно. Технически в этом случае вам даже не нужен TPA.
+Notch-фильтры по умолчанию в 3.0.1 должны в большинстве случаев справляться с вибрациями на малом и среднем газу.
+На нескольких моих квадах тоже стоят моторы серии Cobra Champion, как у вас, и раньше настраивать их без notch-фильтров было ужасно.
 
-#### Another Post on curing oscillations from linklemming:
+#### Ещё один пост об устранении колебаний от linklemming: {#another-post-on-curing-oscillations-from-linklemming}
 
 https://www.rcgroups.com/forums/showpost.php?p=36220137&postcount=41113
-Later comment:
-I just stuck three squarish (~15mm) pieces of electrical tape on the frame underneath the motors, used an exacto knife to cut holes in the tape for the screws and remounted the motors making sure not to tighten them down too much.
+Поздний комментарий:
+Я просто наклеил три квадратных кусочка (~15 мм) изоленты на раму под моторами, канцелярским ножом прорезал в ленте отверстия под винты и прикрутил моторы обратно, следя за тем, чтобы не затягивать их слишком сильно.
 
-I really doubted it would be as effective as it was since vibes can still come thru the mounting screws but it fixed the issue.
+Я сильно сомневался, что это будет так эффективно, ведь вибрации всё равно могут передаваться через крепёжные винты, но проблема решилась.
 
-##### Motor Vibration Isolators. Printed in extra flexible NinjaFlex (softer than TPU)
+##### Виброизоляторы моторов. Напечатаны из особо гибкого NinjaFlex (мягче TPU) {#motor-vibration-isolators-printed-in-extra-flexible-ninjaflex-softer-than-tpu}
 
 https://www.rcgroups.com/forums/showpost.php?p=36698872&postcount=2693
 
-##### A short thread on the Frustrations of Curing Mid-throttle Oscillations.
+##### Короткая ветка о мучениях с устранением колебаний на среднем газу. {#a-short-thread-on-the-frustrations-of-curing-mid-throttle-oscillations}
 
 https://www.rcgroups.com/forums/showthread.php?2787839-AHHAHAHA-Trouble-shooting-over-a-month-Mid-Throttle-oscillations-Finaly-Solved
-Moral: It may not be what you think. In this case is was very probably a loose FPV camera. This is a good reason to confirm the oscillation with a BB log.
+Мораль: причина может быть не той, что вы думаете. В этом случае это была, весьма вероятно, плохо закреплённая FPV-камера. Хороший повод подтвердить колебания логом BB.
 
-##### Successful curing of Oscillation:
+##### Успешное устранение колебаний: {#successful-curing-of-oscillation}
 
-The problem: https://www.rcgroups.com/forums/showpost.php?p=36310032&postcount=249
-Fixed: https://www.rcgroups.com/forums/showpost.php?p=36326501&postcount=253
-Broken: https://www.rcgroups.com/forums/showpost.php?p=36330372&postcount=255
+Проблема: https://www.rcgroups.com/forums/showpost.php?p=36310032&postcount=249
+Исправлено: https://www.rcgroups.com/forums/showpost.php?p=36326501&postcount=253
+Снова сломано: https://www.rcgroups.com/forums/showpost.php?p=36330372&postcount=255
 
 https://www.rcgroups.com/forums/showpost.php?p=36857612&postcount=2746
 
-##### Successful curing of yaw twitches:
+##### Успешное устранение дёрганий по рысканию: {#successful-curing-of-yaw-twitches}
 
 https://www.rcgroups.com/forums/showpost.php?p=36692751&postcount=916
 
-##### Testing of the new ICM20602 Gyros:
+##### Тестирование новых гироскопов ICM20602: {#testing-of-the-new-icm20602-gyros}
 
-Boris: Oh.....for the record its not just ICM20602, but MPU6500, MPU9250 and all other ICM2xxxx devices that show exactly the same behavior. Pretty much every 32khz supported gyro out there.
+Boris: О.....для протокола: дело не только в ICM20602 — MPU6500, MPU9250 и все другие устройства ICM2xxxx показывают точно такое же поведение. Практически любой гироскоп с поддержкой 32 кГц.
 https://www.rcgroups.com/forums/showpost.php?p=36622960&postcount=43273
-More discussion: https://www.rcgroups.com/forums/showpost.php?p=36623357&postcount=43282
+Обсуждение далее: https://www.rcgroups.com/forums/showpost.php?p=36623357&postcount=43282
 https://www.rcgroups.com/forums/showpost.php?p=36623562&postcount=43287
 https://www.rcgroups.com/forums/showpost.php?p=36630278&postcount=43337
 https://www.rcgroups.com/forums/showpost.php?p=36630822&postcount=43348
 
-##### Posted by KagedMayhem:
+##### Написал KagedMayhem: {#posted-by-kagedmayhem}
 
-I see the comments about notch filters helping with the noise issues, and the comparisons between the mpu6000 and the new icm20602 but not seeing anything about if the current iterations of Betaflight helped solve the noise problems. Is that what the notch filters are for?
+Я вижу комментарии о том, что notch-фильтры помогают с проблемами шума, и сравнения mpu6000 с новым icm20602, но не вижу ничего о том, помогли ли текущие версии Betaflight решить проблемы шума. Для этого и нужны notch-фильтры?
 Boris:
-You can of course make the filtering more aggressive, but readings from ICM20xxx gyros can be too messy on hardmounted solutions so softmounting to make them less sensitive seems like the only solution on those, where on mpu60x0 you would mostly get away on standard mounting.
+Конечно, можно сделать фильтрацию агрессивнее, но показания гироскопов ICM20xxx при жёстком креплении могут быть слишком грязными, поэтому мягкое крепление, снижающее их чувствительность, похоже, единственное решение для них, тогда как с mpu60x0 при стандартном креплении в основном обходится.
 
-##### Post on testing DShot before and after adding Large, low ESR caps to power system:
+##### Пост о тестировании DShot до и после добавления больших конденсаторов с низким ESR в систему питания: {#post-on-testing-dshot-before-and-after-adding-large-low-esr-caps-to-power-system}
 
 https://www.rcgroups.com/forums/showpost.php?p=36713066&postcount=3133
 https://www.rcgroups.com/forums/showpost.php?p=36718584&postcount=3144
 https://www.rcgroups.com/forums/showpost.php?p=36720323&postcount=3157
 
-##### Post on Proper Soft Mounting by arcaine25:
+##### Пост о правильном мягком креплении от arcaine25: {#post-on-proper-soft-mounting-by-arcaine25}
 
-I had an issue with a 9250 gyro and enabling 32khz mode, setting 16 / 16, but discovered that the issue was the way I was "soft mounting". I tend to be a little OVER OCD, and I tightened it too much, as well as a couple other mounting mistakes made in haste. When correcting those, and mounting a little "looser" the yaw twitch went away. I am going to dedicate a 32khz mode quad today and test it all over the place... haha
+У меня была проблема с гироскопом 9250 при включении режима 32 кГц с настройкой 16 / 16, но я обнаружил, что дело было в том, как я «мягко крепил». Я склонен к чрезмерному перфекционизму и затянул слишком сильно, плюс пара других ошибок крепления, сделанных наспех. Когда я это исправил и закрепил чуть «свободнее», дёргание по рысканию прошло. Сегодня выделю квад под режим 32 кГц и протестирую его везде... ха-ха
 
-##### Thread about Caps for Noise reduction:
+##### Ветка о конденсаторах для снижения шума: {#thread-about-caps-for-noise-reduction}
 
 https://www.rcgroups.com/forums/showthread.php?2830948-Capacitors-for-noise-reduction
 
-##### Links to Soft Mounting hardware:
+##### Ссылки на комплектующие для мягкого крепления: {#links-to-soft-mounting-hardware}
 
-OZ -- I am using these, $4.30 for 8 shipped. They are rubber 8mm x 8mm with standard M3 male/female mounting.
+OZ -- Я использую такие, $4.30 за 8 штук с доставкой. Резиновые, 8 мм x 8 мм, со стандартным креплением M3 «папа/мама».
 http://www.ebay.com/itm/151873404692?_trksid=p2057872.m2749.l2649&ssPageName=STRK%3AMEBIDX%3AIT&rmvSB=true
-These are the only ones I have tried and all yaw twitches are gone, they are stiffer than I would think would work, but working well on my revolts (SSG) and sparky2's (9250) flight controllers @ 32/16, motors are hard mounted.
+Это единственные, что я пробовал, и все дёргания по рысканию исчезли; они жёстче, чем я думал, но хорошо работают на моих полётных контроллерах revolt (SSG) и sparky2 (9250) при 32/16, моторы закреплены жёстко.
 
-These were just posted and look to be red silicon (softer?)
+Их только что выложили, похоже на красный силикон (мягче?)
 http://rotorgeeks.com/index.php?route=product/product&product_id=599&search=damp
 
-Gozz -- These are the ones I recently started using too, they work very well for the size.
+Gozz -- Я тоже недавно начал использовать такие, для своего размера они работают очень хорошо.
 https://www.readymaderc.com/store/index.php?main_page=product_info&cPath=53_777&products_id=6306
 
-What is considered the proper way to soft motors?
-Answer from AILERON8:
-There are many different ways of doing it, but what I do is make sure I'm using truly "soft" mounts, either rubber or low-infill TPU, and place one under each motor and under the arms so the motor screws are floating as well. You want the motors to decouple from the frame without becoming loose in the process. It's a fine balance that results in the best tune ever if executed properly.
+Что считается правильным способом мягкого крепления моторов?
+Ответ AILERON8:
+Есть много разных способов, но я делаю так: убеждаюсь, что использую действительно «мягкие» крепления — резиновые или TPU с низким заполнением — и ставлю по одному под каждый мотор и под лучи, чтобы винты моторов тоже «плавали». Нужно развязать моторы от рамы, но не сделать их при этом болтающимися. Это тонкий баланс, который при правильном выполнении даёт лучшую настройку в жизни.
 http://pirofliprc.com/1mm-Medium-density-motor-soft-mounting-pad-10-pcs_p_3852.html
 
-List of Soft mounting parts from SadLeprechaun-
-I use this stuff for soft mounting/vibrations:
-[Motors](http://www.getfpv.com/motor-soft-mount-silicone-pad-w-3m-backing-set-of-4.html)
-[stand offs](http://www.getfpv.com/anti-vibration-flight-controller-standoff-7mm.html)
-[o-rings (on top of standoffs)](http://www.getfpv.com/multipurpose-o-ring-set-of-8.html)
-[HD cam / escs:](http://www.getfpv.com/rtom-anti-vibration-moongel.html)
-[Cap for battery lead:](https://www.amazon.com/dp/B00T2IA7MM?tag=viglink20264-20)
-[Caps for ESCs: ](https://www.amazon.com/Panasonic-470uF-Radial-Electrolytic-Capacitor/dp/B00WOQ0ILE?tag=viglink20264-20)
-It took all that and removing gyro notch filters / PT1 fix to get the F60 Pro quad to run without mid-throttle jitters. Each thing reduced them more and more.
+Список комплектующих для мягкого крепления от SadLeprechaun-
+Я использую вот это для мягкого крепления и борьбы с вибрациями:
+[Моторы](http://www.getfpv.com/motor-soft-mount-silicone-pad-w-3m-backing-set-of-4.html)
+[Стойки](http://www.getfpv.com/anti-vibration-flight-controller-standoff-7mm.html)
+[O-кольца (поверх стоек)](http://www.getfpv.com/multipurpose-o-ring-set-of-8.html)
+[HD-камера / ESC:](http://www.getfpv.com/rtom-anti-vibration-moongel.html)
+[Конденсатор на провод батареи:](https://www.amazon.com/dp/B00T2IA7MM?tag=viglink20264-20)
+[Конденсаторы для ESC: ](https://www.amazon.com/Panasonic-470uF-Radial-Electrolytic-Capacitor/dp/B00WOQ0ILE?tag=viglink20264-20)
+Понадобилось всё это плюс отключение notch-фильтров гироскопа / исправление PT1, чтобы квад на F60 Pro заработал без дрожания на среднем газу. Каждый шаг снижал их всё сильнее.
 
-### Can Filter tuning help?
+### Может ли помочь настройка фильтров? {#can-filter-tuning-help}
 
-The newer filters in 3.0 & 3.1 have pretty aggressive defaults. A number of fliers have reduced oscillation issue be reducing the use of the filters. See the [Gyro & Filters 3.1](/docs/wiki/guides/archive/Gyro-And-Dterm-Filtering-Recommendations-3-1) support page for details and discussions.
+Новые фильтры в 3.0 и 3.1 имеют довольно агрессивные значения по умолчанию. Ряд пилотов уменьшил проблемы с колебаниями, сократив использование фильтров. Подробности и обсуждения см. на странице поддержки [Гироскоп и фильтры 3.1](/docs/wiki/guides/archive/Gyro-And-Dterm-Filtering-Recommendations-3-1).
 
-## Is there a way to download blackbox logs through a terminal client ?
+## Можно ли скачать логи blackbox через терминальный клиент? {#is-there-a-way-to-download-blackbox-logs-through-a-terminal-client-}
 
-Thanks to dropax for asking this and working out the answer.
+Спасибо dropax за вопрос и найденный ответ.
 
-Some code digging reveals a CLI command "flash_read" which is only enabled for sparky2:
-added "#define USE_FLASH_TOOLS" in spracingF3/target.h, compiled and flashed board.
-Set PuTTY to log all session output to file, connect, type "#" to enter CLI, "flash_info" to get usedSize, "flash_read 0 'usedSize'" and the show begins. 11 minutes later close PuTTY and find a nice 8MB log on the harddrive.
-Blackbox viewer is robust enough to not care about the initial "talk" in the logfile.
+Копание в коде выявило команду CLI flash_read, которая включена только для sparky2:
+добавил #define USE_FLASH_TOOLS в spracingF3/target.h, собрал и прошил плату.
+Настроил PuTTY на запись всего вывода сессии в файл, подключился, ввёл # для входа в CLI, flash_info для получения usedSize, flash_read 0 'usedSize' — и представление началось. Через 11 минут закрываем PuTTY и находим на диске славный лог на 8 МБ.
+Просмотрщик blackbox достаточно устойчив, чтобы не обращать внимания на начальную «болтовню» в файле лога.
 
-One thing that caught me at first was the flow control setting in PuTTY, has to be "none", got truncated logs with the default.
-Not as convenient like hitting some buttons in configurator but it will save me sooo much time, big thanks to whoever added this handy piece of code.
+Сначала меня сбила настройка flow control в PuTTY: она должна быть «none», с настройкой по умолчанию логи обрезались.
+Не так удобно, как нажимать кнопки в configurator, но сэкономит мне ооочень много времени; большое спасибо тому, кто добавил этот удобный кусок кода.
 
-I think [this](https://github.com/cleanflight/cleanflight/commit/3eb28f16eaa5d4f4a085bcb87f334ba85d3ace84) is the initial commit to cleanflight and [this](https://github.com/betaflight/betaflight/commit/3eb28f16eaa5d4f4a085bcb87f334ba85d3ace84#diff-34076ed1dbe02400da4a39189fe5c250) to betaflight, date is 01/28/2015 for both. So my thanks go to thenickdude, the flash and blackbox guru.
+Думаю, [это](https://github.com/cleanflight/cleanflight/commit/3eb28f16eaa5d4f4a085bcb87f334ba85d3ace84) — исходный коммит в cleanflight, а [это](https://github.com/betaflight/betaflight/commit/3eb28f16eaa5d4f4a085bcb87f334ba85d3ace84#diff-34076ed1dbe02400da4a39189fe5c250) — в betaflight, дата обоих — 28.01.2015. Так что благодарность thenickdude, гуру flash и blackbox.
 
-Since it's only enabled for the "brand new" sparky2 target (08/06/2016) I think it is only meant for debugging purpose. After the download the serial port seems to hang up and I have to reboot the FC but the time savings are totally worth the hassle.
+Поскольку это включено только для «совсем нового» таргета sparky2 (06.08.2016), думаю, это предназначалось лишь для отладки. После загрузки последовательный порт, похоже, зависает, и мне приходится перезагружать FC, но экономия времени полностью оправдывает неудобства.
 
-## Why do LED strips not work ?
+## Почему светодиодные ленты не работают? {#why-do-led-strips-not-work-}
 
-One possible reason:
-Many LED strips do NOT work when power at over 5V since the FC's serial output is only 3.3V logic and the LED chips never see a valid logic high. Lowering the LED Voltage by at least a diode drop makes them work.
-Two working solutions are:
-Add a silicon diode, 1N4002, in series with the 5V to the LED strip.
-Power the LED strip from a regulator adjusted to about 4.7V. May need to adjust a little lower if still not working.
+Одна из возможных причин:
+Многие светодиодные ленты НЕ работают при питании выше 5 В, поскольку последовательный выход FC — это логика 3,3 В, и микросхемы светодиодов никогда не видят корректного логического высокого уровня. Снижение напряжения питания ленты хотя бы на падение напряжения на диоде заставляет их работать.
+Два рабочих решения:
+Поставить кремниевый диод 1N4002 последовательно с 5 В питания светодиодной ленты.
+Питать ленту от стабилизатора, настроенного примерно на 4,7 В. Если всё ещё не работает, возможно, потребуется чуть снизить напряжение.
 
-## Recently with the temps dropping, my quad has started to develop a random twitch. Anyone else experience random issues when it's 20'ish degree's F outside ?
+## С похолоданием мой квад начал случайно дёргаться. У кого-то ещё есть случайные проблемы при температуре около 20 °F на улице? {#recently-with-the-temps-dropping-my-quad-has-started-to-develop-a-random-twitch-anyone-else-experience-random-issues-when-its-20ish-degrees-f-outside-}
 
-Excellent answer by AILERON8:
-Not twitches, but glitches in general, you bet! I used to run a mobile DJ business for 15 years, and I've performed hundreds of gigs in cold climates living and working primarily in coastal Maine. Today it's a balmy 5 deg F for example, but from all those years of experience I can tell you there are three major things that happen to electronics and hardware due to the cold, and they're not good I'm afraid to say.
+Отличный ответ AILERON8:
+Не дёргания, а глюки в целом — ещё как! Я 15 лет занимался мобильным диджеингом и отыграл сотни мероприятий в холодном климате, живя и работая в основном на побережье штата Мэн. Сегодня, например, мягкие 5 °F, но по опыту всех этих лет скажу: с электроникой и техникой на холоде происходит три основных вещи, и, боюсь, ничего хорошего.
 
-- Shrinking & Expanding: Microelectronics are designed to withstand a wide variety of ambient temperatures, particularly the types we're using in our hobby such as FET's, low ESR caps, and large integrated circuit boards. These devices are specifically engineered to dissipate heat, mostly by utilizing the plentiful airflow quadcopters can deliver as a byproduct of their basic functional design. Unlucky for us though, is that the same ability for the circuits to effectively dissipate heat works against us and can overcool certain components on the board. The overcooling will cause the many different types of raw materials the components are fabricated from to shrink at various rates. Although some of this "play" is often accounted for in their construction, when temperatures are severely low the shrinking can be equally severe and cause components to electrically short, crack, become brittle, and break. Damage can vary from temporary to permanent depending on what occurred.
+- Сжатие и расширение: микроэлектроника рассчитана на широкий диапазон температур окружающей среды, особенно то, что мы используем в хобби: FET, конденсаторы с низким ESR и большие платы с интегральными схемами. Эти устройства специально спроектированы для отвода тепла, в основном за счёт обильного воздушного потока, который обеспечивают квадрокоптеры как побочный продукт своей базовой конструкции. Но, к сожалению, та же способность схем эффективно отводить тепло работает против нас и может переохладить некоторые компоненты на плате. Переохлаждение заставляет многие виды сырья, из которых изготовлены компоненты, сжиматься с разной скоростью. Хотя некоторый такой «люфт» обычно учтён в конструкции, при очень низких температурах сжатие может быть столь же сильным и приводить к электрическим замыканиям, трещинам, хрупкости и поломкам компонентов. Повреждения могут быть как временными, так и постоянными, в зависимости от того, что произошло.
 
-- Condensation: While in the cold your components will not condensate water, but your goggles will certainly fog-up. If you're running Fatsharks with the little fans then you're pretty much all set, but for those who have no way to get rid of the fog without using your hands, I don't know what to tell you. When you bring your rig back into a warm house quickly after being in sub-freezing temps for an extended period of time, the condensation can be severe enough to permanently destroy things that shouldn't get wet. It doesn't matter how much Corrosion-X your squirt on your ESC's, FC, or PDB, they are going to get sopping wet if you don't gradually raise their temps to room temperature. Trust me on this folks… If you aren't slowly raising your temps then all it takes are a few flights before your quads start shorting, buzzing, and catching fire…
+- Конденсация: на холоде конденсат на компонентах не образуется, но очки точно запотеют. Если у вас Fatshark с маленькими вентиляторами, то считайте, что всё в порядке; а тем, кто не может убрать запотевание без помощи рук, я даже не знаю, что посоветовать. Когда вы быстро вносите аппарат в тёплый дом после долгого пребывания при отрицательных температурах, конденсация может быть настолько сильной, что навсегда уничтожит вещи, которые не должны намокать. Неважно, сколько Corrosion-X вы нанесёте на ESC, FC или PDB — они промокнут насквозь, если не повышать их температуру постепенно до комнатной. Поверьте мне, друзья... Если не поднимать температуру медленно, достаточно нескольких полётов, и квады начнут замыкать, жужжать и загораться...
 
-- Slow Decay due to the Cold: Okay, here comes the main point. If you are flying your quads in the freezing cold on a semi-regular basis you will be shortening the life of every single component considerably. I'm not complaining to you, I'm just delivering the facts. Even if you are gradually raising the temps on your equipment when moving them from the cold, every single component and circuit is being stressed to the max from all the contraction and expansion, and you can't completely stop condensation from building. Here's the nail in the coffin! Sadly, your LiPo is already being strained due to the cold for reasons I won't go into for brevities sake. Your pack really doesn't want to give the extra juice even though it's being forced to do so… It's a bad recipe for sure, and ironically, what happens is you will land with MUCH hotter ESC's, motors, and worst of all, LiPo's. Really watch-out, because your packs can get so hot they catch fire. Magnets… Magnets do like the moderate cold fortunately and [actually increase increases in strength by a small amount down to around -125°C. ](https://www.kjmagnetics.com/blog.asp?p=temperature-and-neodymium-magnets)
+- Медленная деградация из-за холода: ладно, вот главное. Если вы летаете на квадах в мороз более-менее регулярно, вы заметно сократите срок службы каждого компонента. Я не жалуюсь вам, а просто излагаю факты. Даже если вы постепенно повышаете температуру оборудования при переносе с холода, каждый компонент и каждая цепь испытывают максимальные нагрузки от сжатия и расширения, и полностью остановить образование конденсата невозможно. И вот последний гвоздь в крышку гроба! К сожалению, ваш LiPo уже испытывает напряжение из-за холода по причинам, на которые я ради краткости не буду отвлекаться. Ваша батарея совсем не хочет отдавать лишний ток, хотя её к этому принуждают... Рецепт точно плохой, и по иронии судьбы вы сядете с ГОРАЗДО более горячими ESC, моторами и, что хуже всего, LiPo. Действительно следите за этим, потому что батареи могут так нагреться, что загорятся. Магниты... Магниты, к счастью, любят умеренный холод и [на самом деле немного увеличивают силу вплоть до примерно -125 °C. ](https://www.kjmagnetics.com/blog.asp?p=temperature-and-neodymium-magnets)
 
-## Why can't I connect to my flight controller using MSP over UART1 (broken USB)?
+## Почему не удаётся подключиться к полётному контроллеру через MSP по UART1? {#why-cant-i-connect-to-my-flight-controller-using-msp-over-uart1-broken-usb}
 
-Since Betaflight 4.5, MSP over UART can be added using a define to flash firmware using for example a FTDI adapter on USART1
+Начиная с Betaflight 4.5, MSP по UART можно добавить с помощью define, чтобы прошить прошивку, например, через переходник FTDI на USART1
 
 ```
 make [TARGET] EXTRA_FLAGS="-DMSP_UART=SERIAL_PORT_USART1"
 ```
 
-Configurator cloud build also works with custom define `MSP_UART=SERIAL_PORT_USART1`
+Облачная сборка в Configurator также работает с пользовательским define `MSP_UART=SERIAL_PORT_USART1`
 
 :::note
-`MSP_UART` can be assigned to another port as well.
+`MSP_UART` можно назначить и на другой порт.
 :::
 
-## Is it possible that we can flash the FrSky receivers thru the flight controller like we now flash the ESC?
+## Можно ли прошивать приёмники FrSky через полётный контроллер, как мы теперь прошиваем ESC? {#is-it-possible-that-we-can-flash-the-frsky-receivers-thru-the-flight-controller-like-we-now-flash-the-esc}
 
-That's done by Fishpepper;
+Это сделал Fishpepper;
 [OpenSky / tinyFISH](http://fishpepper.de/2017/02/24/opensky-tinyfish-how-to-update-the-opensky-receiver-firmware-through-betaflight/)
 
-## Is there a way to dismiss the OSD post flight statistics screen?
+## Можно ли закрыть экран послеполётной статистики OSD? {#is-there-a-way-to-dismiss-the-osd-post-flight-statistics-screen}
 
-Yes, move either the throttle or pitch stick high to dismiss the statistics screen and return to the "main" OSD screen.
+Да, поднимите стик газа или тангажа вверх, чтобы закрыть экран статистики и вернуться к «основному» экрану OSD.
