@@ -2,263 +2,263 @@
 sidebar_position: 10
 ---
 
-# Betaflight 4.3 Tuning Notes
+# Заметки о настройке Betaflight 4.3 {#betaflight-43-tuning-notes}
 
-### Introduction
+### Введение {#introduction}
 
-Welcome to a comprehensive guide to the Betaflight 4.3 update.
+Добро пожаловать в подробное руководство по обновлению Betaflight 4.3.
 
-**Please read these important introductory notes**:
+**Пожалуйста, прочитайте эти важные вводные заметки**:
 
-1.  After updating to Betaflight 4.3, you MUST use the [**latest 10.8 Betaflight Configurator.**](https://github.com/betaflight/betaflight-configurator/releases) Earlier 10.8 and 10.7 configurator versions **will not** work properly with 4.3.
+1.  После обновления до Betaflight 4.3 вы ОБЯЗАТЕЛЬНО должны использовать [**последний Betaflight Configurator 10.8.**](https://github.com/betaflight/betaflight-configurator/releases) Более ранние версии configurator 10.8 и 10.7 **не будут** правильно работать с 4.3.
 
-1.  F4 processors should run a 4k PID loop. F411 users should use DShot300, not DShot600, and are blocked from an 8k PID loop. Most F411's should be overclocked to 120Mhz, though some will only tolerate 108Mhz.
+1.  Процессоры F4 должны работать с PID-циклом 4k. Пользователям F411 следует использовать DShot300, а не DShot600, и им заблокирован PID-цикл 8k. Большинство F411 следует разгонять до 120 МГц, хотя некоторые выдержат только 108 МГц.
 
-1.  4.3 has a **new Slider tuning approach and Presets.** Due to parameter changes, **do not paste in CLI ‘diff’ or ‘dumps’ from previous versions**. A suitable Preset should give great results. The Sliders simplify making final 'tweaks' to your tune.
+1.  В 4.3 **новый подход к настройке через ползунки и Presets.** Из-за изменений параметров **не вставляйте в CLI «diff» или «dump» из предыдущих версий**. Подходящий Preset должен дать отличный результат. Ползунки упрощают финальную «тонкую подстройку» вашей настройки.
 
-1.  **Experienced users** who want to use numeric data entry for tuning and filters MUST first disable their sliders. It's easiest to do that in Configurator.
+1.  **Опытные пользователи**, которые хотят использовать числовой ввод для настройки PID и фильтров, ДОЛЖНЫ сначала отключить свои ползунки. Проще всего сделать это в Configurator.
 
-1.  **Check all your settings carefully** before arming for the first time. Check PIDs, Filters, Rates, motor configuration and motor rotation. For the first flights, arm in a safe place, fly gently, and look out for any setup or build issues.
+1.  **Внимательно проверьте все свои настройки** перед первым армированием. Проверьте PID, фильтры, rates, конфигурацию моторов и направление вращения моторов. Для первых полётов армируйтесь в безопасном месте, летайте аккуратно и следите за любыми проблемами сборки или настройки.
 
-1.  **We recommend using RPM based filtering** for best performance. Read about [enabling and configuring rpm filtering here.](/docs/wiki/guides/current/DSHOT-RPM-Filtering)
+1.  **Мы рекомендуем использовать фильтрацию на основе RPM** для лучшей производительности. О том, как включить и настроить rpm-фильтрацию, читайте [здесь.](/docs/wiki/guides/current/DSHOT-RPM-Filtering)
 
-1.  **250hz or 500hz radio link users MUST choose a suitable Preset**. 500hz radio links must have `feedforward_smoothing` set to 65-70 with 2 point averaging. 250hz radio links need `feedforward_smoothing` set to 35-40 with 2 point averaging.
+1.  **Пользователи радиолинков 250 Гц или 500 Гц ОБЯЗАНЫ выбрать подходящий Preset**. Для радиолинков 500 Гц необходимо задать `feedforward_smoothing` равным 65–70 с усреднением по 2 точкам. Для радиолинков 250 Гц нужно задать `feedforward_smoothing` равным 35–40 с усреднением по 2 точкам.
 
-1.  **CPU Usage is now reported as a much higher value than previously**. This is OK, it's just a change to how we display it. Don't be concerned until it gets around 75%.
+1.  **Загрузка CPU теперь показывается гораздо более высоким значением, чем раньше**. Это нормально, это просто изменение того, как мы её отображаем. Не беспокойтесь, пока она не достигнет примерно 75 %.
 
-## [Betaflight 4.3](https://github.com/betaflight/betaflight/releases) features
+## Возможности [Betaflight 4.3](https://github.com/betaflight/betaflight/releases) {#betaflight-43-features}
 
-**A smoother, more precise flight experience with better propwash perfomance** 'and' also **an easier setup and tuning experience** - to release the full potential of Betaflight 4.
+**Более плавный и точный полёт с лучшей обработкой propwash**, а также **более простая настройка и конфигурирование** — чтобы раскрыть весь потенциал Betaflight 4.
 
-4.3 is a **significant evolutionary step** thanks to a slew of diligently coded and carefully tested updates representing thousands of hours of work from the voluntary development and test team. Credits at the end of the page.
+4.3 — это **значительный эволюционный шаг** благодаря множеству тщательно написанных и аккуратно протестированных обновлений, представляющих тысячи часов работы добровольной команды разработчиков и тестировщиков. Благодарности в конце страницы.
 
-- [New PID based tuning sliders](#new-tuning-sliders) - Whether you need to tweak the tune or build it from scratch, we now have simpler, more comprehensive, firmware based tuning sliders in the Configurator. These are _active by default_. Slider positions are stored with the quad, and can be modified via the OSD or LUA. New expert sliders allow fine-tuning of Pitch:Roll balance, DMax:Dmin, and I relative to P.
+- [Новые ползунки настройки на основе PID](#new-tuning-sliders) — нужно ли вам слегка подправить настройку или построить её с нуля, теперь в Configurator есть более простые и полные ползунки настройки на уровне прошивки. Они _активны по умолчанию_. Позиции ползунков хранятся в кваде и могут изменяться через OSD или LUA. Новые экспертные ползунки позволяют тонко настраивать баланс тангаж:крен, DMax:Dmin и I относительно P.
 
-- [Presets](#presets) - A fantastic, comprehensive new preset system! Whether a whoop, a twig, a 5" racer, a freestyle setup, or an X-class, you can now easily apply a great tune for your quad, out of the box. Presets also exist for radio setups, vtx configurations, and so on. Users can choose from 'official' Betaflight Presets and 'community' presets. Both are checked by Betaflight developers. Access to external Preset repositories is also provided, but take care when using these, since Betaflight has no control over their content.
+- [Presets](#presets) — фантастическая, всеобъемлющая новая система пресетов! Будь то whoop, twig, гоночный квад 5", фристайл-сборка или X-класс, теперь вы можете легко применить отличную настройку для своего квада «из коробки». Пресеты существуют также для настроек аппаратуры, конфигураций VTX и так далее. Пользователи могут выбирать из «официальных» пресетов Betaflight и пресетов «сообщества». И те, и другие проверяются разработчиками Betaflight. Также предоставляется доступ к внешним репозиториям пресетов, но будьте осторожны при их использовании, поскольку Betaflight не контролирует их содержимое.
 
-- **Less gyro filtering with higher P and D**, providing better 'out of the box' performance.
+- **Меньше фильтрации гироскопа при более высоких P и D**, что обеспечивает лучшую производительность «из коробки».
 
-- **We've changed how D is configured**. We now have Derivative and D_Max settings. The Derivative value is what sets the D value in smooth flying. When you turn fast, D rises to Dmax, providing more effective damping for fast movements, and when going straight, D back to Derivative and reduce D noise and motor heat. The difference between the two values has been reduced, and the Derivative value is significantly higher. Unlike 4.2, you usually won't need to push the D slider higher, unless you are seeking stronger straight-line stability in a clean HD or cinematic build.
+- **Мы изменили способ настройки D**. Теперь у нас есть настройки Derivative и D_Max. Значение Derivative задаёт величину D при плавном полёте. Когда вы резко поворачиваете, D растёт до Dmax, обеспечивая более эффективное демпфирование быстрых движений, а при полёте прямо D возвращается к Derivative, уменьшая шум D и нагрев моторов. Разница между этими двумя значениями уменьшена, а значение Derivative значительно выше. В отличие от 4.2, обычно вам не нужно поднимать ползунок D выше, если только вы не стремитесь к более сильной прямолинейной стабильности на чистой HD- или кинематографичной сборке.
 
-  - [More accurate loop times](#more-accurate-loop-times) - We've made massive scheduler and DMA code improvements, including EXTI triggered SPI gyro reads (on supported boards), giving super stable looptimes, smoother filter performance, faster logging and improved CPU efficiency. NOTE: The CPU load reported in 4.3 is higher than reported in 4.2 due to a change in the way it is calculated. It now reports the % of time that the processor is busy running tasks, rather than a figure based on load average.
+  - [Более точное время цикла](#more-accurate-loop-times) — мы внесли масштабные улучшения в код планировщика и DMA, включая чтение гироскопа по SPI с запуском от EXTI (на поддерживаемых платах), что даёт сверхстабильное время цикла, более плавную работу фильтров, более быстрое логирование и повышенную эффективность CPU. ПРИМЕЧАНИЕ: нагрузка CPU, показываемая в 4.3, выше, чем в 4.2, из-за изменения способа её расчёта. Теперь она показывает процент времени, в течение которого процессор занят выполнением задач, а не цифру на основе средней нагрузки.
 
-- [Multi dynamic notch](#multi-dynamic-notch) - We have a completely rewritten, much improved, SDFT based multi-dynamic notches. More than one resonant peak can be tracked at the same time, more accurately and more quickly than before, with low latency cost. This allows for lower overall low pass filtering and better performance.
+- [Множественный динамический notch](#multi-dynamic-notch) — у нас полностью переписанные, гораздо более совершенные множественные динамические notch-фильтры на основе SDFT. Теперь можно одновременно отслеживать более одного резонансного пика, точнее и быстрее, чем раньше, с малой задержкой. Это позволяет снизить общую lowpass-фильтрацию и улучшить производительность.
 
-- The above two changes have significantly improved incoming 'gyro noise'. This has allowed us to push the default gyro filtering higher than before. Coupled with higher D, this improves propwash. Many quads can now fly with the gyro filter slider hard right.
+- Два вышеуказанных изменения значительно улучшили входящий «шум гироскопа». Это позволило нам поднять фильтрацию гироскопа по умолчанию выше, чем раньше. В сочетании с более высоким D это улучшает propwash. Многие квады теперь могут летать с ползунком фильтра гироскопа, сдвинутым до упора вправо.
 
-- [PT3 based RC smoothing](#pt3-based-rc-smoothing) - RC smoothing has been completely revised, and is now entirely filter based, using optimised PT3 (third order) smoothing. RC Smoothing now has the ideal filter shape applied with no overshoot and very smooth response. The auto smoothing value provides anything from low-latency to exceptional buttery cinematic smoothness.
+- [Сглаживание RC на основе PT3](#pt3-based-rc-smoothing) — сглаживание RC полностью переработано и теперь основано исключительно на фильтрах с использованием оптимизированного сглаживания PT3 (третьего порядка). Сглаживание RC теперь имеет идеальную форму фильтра без перерегулирования и с очень плавной реакцией. Значение автосглаживания обеспечивает диапазон от низкой задержки до исключительной кинематографичной плавности.
 
-- [RPM crossfading](#rpm-crossfading) - we now can smoothly disable overlapping RPM filtering notches entirely at low RPM. This greatly reduces filter delay at low throttle. You’ll hear an immediate difference in the sound of the motors, and experience less propwash around low throttle.
+- [Кроссфейд RPM](#rpm-crossfading) — теперь мы можем полностью и плавно отключать перекрывающиеся notch-фильтры RPM-фильтрации на низких оборотах. Это сильно уменьшает задержку фильтра на низком газу. Вы сразу услышите разницу в звуке моторов и почувствуете меньше propwash на малом газу.
 
-- [PT2 and PT3 lowpass filtering options](#pt2-and-pt3-lowpass-filtering-options) - The old biquad lowpass filter option is no longer available on Gyro, due to delay, overshoot and resonance issues. Previous Gyro biquad lowpass users should change to PT2, but more likely will find that, in 4.3, single or dual first order filtering is optimal for Gyro. Biquad filtering is still available for D, where a harder cut than PT2 can be useful.
+- [Опции lowpass-фильтрации PT2 и PT3](#pt2-and-pt3-lowpass-filtering-options) — старая опция биквадного lowpass-фильтра больше недоступна для гироскопа из-за задержки, перерегулирования и проблем с резонансом. Пользователям, ранее применявшим биквадный lowpass на гироскопе, следует перейти на PT2, но, скорее всего, они обнаружат, что в 4.3 для гироскопа оптимальна одиночная или двойная фильтрация первого порядка. Биквадная фильтрация по-прежнему доступна для D, где более жёсткий срез может быть полезен.
 
-- [Feedforward jitter reduction](#feedforward-jitter-reduction) - 4.3 introduces **feedforward jitter reduction**, which is an improvement on feedforward transition. It delivers a ‘dynamic transition’ effect to the feedforward, where you can get silky smooth responses while making slow stick inputs, and immediate, snappy feedforward responses to quick inputs. Usually, Transition is not required any more. Jitter reduction provides the Transition type effect, but at any stick angle. Jitter reduction also attenuates RC link noise during slow movements, especially for the newer higher rate Rx links. Racers will tend to use lower jitter reduction values than Freestylers, since that will attenuate link noise without delaying stick responses.
+- [Уменьшение дрожания feedforward](#feedforward-jitter-reduction) — в 4.3 появилось **уменьшение дрожания feedforward**, которое улучшает feedforward transition. Оно даёт эффект «динамического transition» для feedforward: вы получаете шелковисто плавные реакции при медленных движениях стика и мгновенные, резкие реакции feedforward на быстрые вводы. Обычно Transition больше не требуется. Уменьшение дрожания обеспечивает эффект типа Transition, но при любом положении стика. Оно также ослабляет шум радиолинка при медленных движениях, особенно для новых высокочастотных Rx-линков. Гонщики обычно будут использовать меньшие значения уменьшения дрожания, чем фристайлеры, поскольку это ослабляет шум линка, не задерживая реакции на стик.
 
-- [Other feedforward improvements](#other-feedforward-changes) - We now have second order smoothing on boost, soft interpolation during slow stick moves, and more accurate duplicate packet interpolation. Most slower radio links won't need averaging, which is now off by default. High speed radio links (250hz and higher) will typically benefit from 2 point averaging and stronger smoothing. Presets to suit most common link types make Radio link configuration easy.
+- [Другие улучшения feedforward](#other-feedforward-changes) — теперь у нас есть сглаживание второго порядка для буста, мягкая интерполяция при медленных движениях стика и более точная интерполяция дублирующихся пакетов. Большинству более медленных радиолинков усреднение не понадобится, и теперь оно по умолчанию выключено. Высокоскоростные радиолинки (250 Гц и выше) обычно выигрывают от усреднения по 2 точкам и более сильного сглаживания. Пресеты для большинства распространённых типов линков делают настройку радиолинка простой.
 
-- [AntiGravity improvements](#antigravity-improvements) - P boost has been added, along with I boost timing optimisation to peak when it is most needed. This provides greater stability during rapid throttle changes. **The default value of 3.5 should not be increased without careful testing.**
+- [Улучшения AntiGravity](#antigravity-improvements) — добавлен буст P, а также оптимизирован тайминг буста I, чтобы он достигал пика тогда, когда нужнее всего. Это даёт большую стабильность при резких изменениях газа. **Значение по умолчанию 3.5 не следует увеличивать без тщательного тестирования.**
 
-- [Dynamic gyro filter expo curve](#dynamic-gyro-filter-expo-curve) - Adjusting filter expo curves improves propwash by raising dynamic gyro filter cutoff values more quickly as you throttle up.
+- [Экспоненциальная кривая динамического фильтра гироскопа](#dynamic-gyro-filter-expo-curve) — настройка экспоненциальных кривых фильтра улучшает propwash за счёт более быстрого поднятия значений среза динамического фильтра гироскопа при увеличении газа.
 
-- [Improved dynamic idle](#improved-dynamic-idle) - The dynamic idle code has been heavily revised, and can now keep RPM at a more stable value, more quickly and more precisely than before, and can be fine-tuned with its new single sided PID controller. It is now much simpler to set up. There is no need to measure RPM or change your D_Shot idle percentage value - leave that value at your normal setting. Just enable DShot Telemetry (and check it is working), and set a suitable idle RPM value in the PID Tuning page. Typically 3000-4000 rpm works great. This improves motor spin-up-from-low-rpm behavior, enhancing low throttle input responsiveness, and reduces the risk of desyncs, while allowing motor drive to go all the way to zero for enhanced braking when appropriate and for longer inverted hang times.
+- [Улучшенный динамический холостой ход](#improved-dynamic-idle) — код динамического холостого хода сильно переработан и теперь может удерживать обороты на более стабильном значении, быстрее и точнее, чем раньше, и его можно точно настроить с помощью нового одностороннего PID-контроллера. Теперь его гораздо проще настроить. Не нужно измерять обороты или менять процент D_Shot idle — оставьте это значение на вашей обычной настройке. Просто включите DShot Telemetry (и проверьте, что она работает), и задайте подходящее значение оборотов холостого хода на странице PID Tuning. Обычно 3000–4000 об/мин работают отлично. Это улучшает поведение моторов при раскрутке с низких оборотов, повышая отзывчивость на малом газу, и снижает риск десинков, позволяя при этом приводу моторов опускаться вплоть до нуля для усиленного торможения, когда это уместно, и для более длительного удержания в перевёрнутом положении.
 
-- [Linear and Dynamic mixer options](#linear-and-dynamic-mixer-options) - These are alternatives to the stock Betaflight mixer code. The dynamic option may result in less aggressive bump and landing responses for level mode or cinematic flights.
+- [Опции линейного и динамического микшера](#linear-and-dynamic-mixer-options) — это альтернативы стандартному коду микшера Betaflight. Динамическая опция может дать менее агрессивные реакции на удары и посадку в режиме level или в кинематографичных полётах.
 
-- [Feedforward in Level and Horizon Modes](#feedforward-in-level-and-horizon-modes) - Feedforward is now active in Horizon, Level, and Level Race modes, leading to quicker level mode angle changes, and making Horizon mode as responsive as Acro for flips and other fast moves. The amount of feedforward in these modes can be adjusted and saved in the profile, like for the other PID parameters.
+- [Feedforward в режимах Level и Horizon](#feedforward-in-level-and-horizon-modes) — теперь feedforward активен в режимах Horizon, Level и Level Race, что даёт более быстрые изменения угла в режиме level и делает режим Horizon таким же отзывчивым, как Acro, при сальто и других быстрых манёврах. Величину feedforward в этих режимах можно настраивать и сохранять в профиле, как и другие параметры PID.
 
-- [Actual Rates is the new Betaflight default](#actual-rates-as-the-new-betaflight-default) - Actual rates provide a simpler and more intuitive way to set your Rates, and **are now the default**. Default rates are less aggressive in the center, but more progressive around mid-stick, than the previous defaults. Full-stick default max roll rate is the same as before. Betaflight rates are optional and can still be used. _Take care when updating! If you copy and paste your old rates values, be sure to copy and paste the rates type also!_ Use this calculator to [convert your old rates to Actual rates](https://www.desmos.com/calculator/r5pkxlxhtb).
+- [Actual Rates — новый режим по умолчанию в Betaflight](#actual-rates-as-the-new-betaflight-default) — Actual rates дают более простой и интуитивный способ задать ваши Rates и **теперь являются режимом по умолчанию**. Значения по умолчанию менее агрессивны в центре, но более прогрессивны около середины стика, чем предыдущие значения по умолчанию. Максимальный rate крена по умолчанию при полном отклонении стика такой же, как раньше. Rates Betaflight опциональны и по-прежнему могут использоваться. _Будьте осторожны при обновлении! Если вы копируете и вставляете свои старые значения rates, обязательно скопируйте и вставьте также тип rates!_ Используйте этот калькулятор, чтобы [преобразовать свои старые rates в Actual rates](https://www.desmos.com/calculator/r5pkxlxhtb).
 
-- [CrossfireV3 and Ghost RC link improvements](#crossfirev3-and-ghost-rc-link-improvements) - As well as support for the latest Crossfire, ELRS and Ghost protocols, the internal betaflight RC code now supports 12bit or higher RC data in a float data path, handles very low RC Links (down to 16hz) better than before, fully supports high speed links to 1000hz, and better attenuates feedforward glitches when the RC link returns after dropouts.
+- [Улучшения радиолинков CrossfireV3 и Ghost](#crossfirev3-and-ghost-rc-link-improvements) — помимо поддержки новейших протоколов Crossfire, ELRS и Ghost, внутренний код RC в betaflight теперь поддерживает 12-битные и более разрядные данные RC в float-пути данных, лучше, чем раньше, обрабатывает очень низкочастотные радиолинки (вплоть до 16 Гц), полностью поддерживает высокоскоростные линки до 1000 Гц и лучше ослабляет сбои feedforward, когда радиолинк восстанавливается после пропаданий.
 
-- **ELRS over SPI support for ELRS V2 on-board receivers**. Many thanks to Phobos and the other ELRS devs for helping make this happen.
+- **Поддержка ELRS over SPI для бортовых приёмников ELRS V2**. Большое спасибо Phobos и другим разработчикам ELRS за помощь в реализации.
 
-- **Lua script updates** - we now have RSSI in your OSD via LUA, Slider control from the radio, and lots of other changes.
+- **Обновления скрипта Lua** — теперь у нас есть RSSI в OSD через LUA, управление ползунками с аппаратуры и множество других изменений.
 
-- Changed CLI command names - many CLI parameters are re-named. As a result, a lot of copy and paste efforts will fail to make all the changes you intended. Using the CLI 'get' command now finds related values more easily. For example, `get gyro_lp` will find all gyro lowpass filter settings, `get feed` will find all feedforward values, etc.
+- Изменены имена команд CLI — многие параметры CLI переименованы. В результате множество попыток скопировать и вставить настройки не внесут все изменения, которые вы задумали. Использование команды CLI 'get' теперь позволяет легче находить связанные значения. Например, `get gyro_lp` найдёт все настройки lowpass-фильтра гироскопа, `get feed` найдёт все значения feedforward и т. д.
 
-\*\*4.3 should fly really well on defaults. Start there, or with a Preset that suits your purposes. Most likely if there is a good match for your hardware, the Preset will fly great, with no additional adjustments. Advanced tuners can experiment with the easy slider tuning, and use sliders at the field via OSD or LUA.
+\*\*4.3 должна действительно хорошо летать на значениях по умолчанию. Начните с них или с Preset, подходящего для ваших целей. Скорее всего, если есть хорошее совпадение с вашим оборудованием, Preset будет летать отлично, без дополнительных регулировок. Продвинутые тюнеры могут экспериментировать с простой настройкой ползунками и использовать ползунки на поле через OSD или LUA.
 
-If you're new to Betaflight, please read the previous tuning notes ([4.2](4-2-Tuning-Notes), [4.1](4-1-Tuning-Notes) for any topic that isn't covered here.
-
----
-
-## Problem Solving
-
-### Bounceback
-
-Please refer to the [4.2 tuning guide](4-2-Tuning-Notes#settings-to-minimise-bounceback). Most bounce-back is due to too much I on a low authority quad, and is usually best fixed by lowering the iterm_relax cutoff value, and increasing tracking and D values. Random wobbles at the end of some, but not all, flip or rolls, especially the faster ones towards the end of the flight, are usually caused by delayed motor start-up from excessively low idle, being over-propped, or weak ESC startup from low RPM (48kHz or dynamic ESC modes). These are best dealt with by enabling dynamic idle with a reasonably high minimum RPM value (eg 3500-4000 RPM).
-
-### Random wobbles in HD footage
-
-This is typically an issue for cinematic HD applications. There is low level, random instability of the horizon when flying straight forward. Usually the frame is too soft or flexy, or it is being shaken by slightly out of balance props or worn bearings. The following suggestions may help minimise this problem:
-
-- get a really rigid frame, check bearings and shaft play, balance the props, don't let anything wobble around
-- tune for the highest possible D that the setup will tolerate, and avoid setting P too high
-- get the Derivative value close to P, or up to 20% above P. You may need more D filtering than usual - check the motor temperatures and listen for idle grinding or other signs of D resonance.
-- set TPA to start just below the cruising throttle value, so you don't have too much D at higher throttle values.
-- once you have D as high as you can get it, experiment with more vs less P. Too much P will cause wobbling and audible fluttering in fast turns, and may make the random wobble issue worse. If you never turn fast, you may be able to get higher P than otherwise.
-- if the quad lacks authority, attenuate I using the expert mode I adjustment slider
-- make sure the ADC is not ticked in the hardware settings of OpenTx!!
-- make sure the frame is super stiff and nothing is able to wobble or flap around
-- be sure your capacitor is big
-- sometimes the gyro chip isn't working properly, and some ESCs just don't play nice, if all else fails, try changing these parts from a quad that does fly perfectly.
-- use a jitter reduction factor of 10-12. To test if feed-forward is making it worse, do a test flight with feedforward at zero. If there is no change, feed-forward isn't the problem, and can be used at normal settings.
-- high level RC smoothing (auto smoothing of 90 or higher) will attenuate the erratic behavior of old gimbals or 'thumb shake'. To test whether your RC link is the problem, temporarily set a wide deadband. We don't recommend deadband much, but a high deadband test will eliminate all random noise on the RC link, when sticks are centered. If that makes no difference, your RC link isn't the cause of the problem.
-- use very soft mounting for the camera.
-
-### Zero throttle instability
-
-- go back to 24kHZ PWM if you've set the ESC to 48kHz
-- enable dynamic idle at 3500- 4000 RPM
-- try thrust linear at 25
-- try slightly higher overall PIDs
+Если вы новичок в Betaflight, прочитайте предыдущие заметки о настройке ([4.2](4-2-Tuning-Notes), [4.1](4-1-Tuning-Notes) по любой теме, которая здесь не освещена.
 
 ---
 
-## Presets
+## Решение проблем {#problem-solving}
 
-The new Preset tab is probably the most useful improvement to Configurator in a long time.
+### Отскок (bounceback) {#bounceback}
 
-Betaflight's defaults originally were made to suit 5" freestyle machines for fun flying in the park. These days there are huge performance differences between 5" race, freestyle and cinematic builds, and even greater differences between whoops, twigs, heavy camera builds, 7-10" and X-class builds. They all have very different performance envelopes.
+Обратитесь к [руководству по настройке 4.2](4-2-Tuning-Notes#settings-to-minimise-bounceback). Большая часть отскока вызвана слишком высоким I на кваде с малой управляемостью, и обычно лучше всего исправляется снижением значения среза iterm_relax и увеличением точности отслеживания и значений D. Случайные качания в конце некоторых (но не всех) сальто или бочек, особенно более быстрых ближе к концу полёта, обычно вызваны задержкой запуска моторов из-за чрезмерно низкого холостого хода, переизбытка пропеллеров или слабого запуска ESC с низких оборотов (режимы ESC 48 кГц или динамические режимы ESC). Лучше всего с этим справляется включение динамического холостого хода с достаточно высоким минимальным значением оборотов (например, 3500–4000 об/мин).
 
-The 4.3 Configurator release (10.8) now provides a Preset system, make it easy to find one or more sets of CLI commands that make it easy to find a tune that suits your quad, your flying 'style', your Radio or VTx setup, and so on. Once you've applied those Presets, hit Save and go fly!
+### Случайные качания на HD-видео {#random-wobbles-in-hd-footage}
 
-Presets often include 'options', and can be used to reset parts of the machine to defaults. Read the instructions carefully before applying.
+Обычно это проблема кинематографичных HD-применений. При полёте прямо вперёд наблюдается небольшая случайная нестабильность горизонта. Обычно рама слишком мягкая или гибкая, либо её трясут слегка несбалансированные пропеллеры или изношенные подшипники. Следующие советы могут помочь минимизировать эту проблему:
 
-The Preset page also provides an easy way to backup and restore your configuration.
+- возьмите действительно жёсткую раму, проверьте подшипники и люфт валов, отбалансируйте пропеллеры, не позволяйте ничему болтаться
+- настройте на максимально возможный D, который выдержит сборка, и избегайте слишком высокого P
+- подведите значение Derivative близко к P или до 20 % выше P. Возможно, вам понадобится больше фильтрации D, чем обычно, — проверяйте температуру моторов и слушайте, нет ли скрежета на холостом ходу или других признаков резонанса D.
+- задайте TPA, чтобы оно начиналось чуть ниже значения газа в крейсерском полёте, тогда у вас не будет слишком много D на более высоком газу.
+- когда D будет настолько высок, насколько вы можете его поднять, поэкспериментируйте с большим и меньшим P. Слишком большой P вызовет качание и слышимый флаттер в быстрых поворотах и может усилить проблему случайных качаний. Если вы никогда не поворачиваете резко, возможно, вам удастся поднять P выше, чем обычно.
+- если кваду не хватает управляемости, ослабьте I ползунком настройки I в экспертном режиме
+- убедитесь, что в настройках оборудования OpenTx не отмечен ADC!!
+- убедитесь, что рама сверхжёсткая и ничто не может болтаться или хлопать
+- убедитесь, что ваш конденсатор большой
+- иногда чип гироскопа работает неправильно, а некоторые ESC просто плохо совместимы; если ничего не помогает, попробуйте заменить эти детали на детали с квада, который летает идеально.
+- используйте коэффициент уменьшения дрожания 10–12. Чтобы проверить, ухудшает ли ситуацию feed-forward, сделайте тестовый полёт с feedforward на нуле. Если ничего не изменилось, проблема не в feed-forward, и его можно использовать с обычными настройками.
+- высокое сглаживание RC (автосглаживание 90 или выше) ослабит хаотичное поведение старых стиков или «дрожание пальцев». Чтобы проверить, является ли проблемой ваш радиолинк, временно задайте широкий deadband. Мы не очень рекомендуем deadband, но тест с высоким deadband устранит весь случайный шум на радиолинке, когда стики в центре. Если это ничего не меняет, причина проблемы не в радиолинке.
+- используйте очень мягкое крепление камеры.
 
-WARNING: Always backup your quad's default configuration BEFORE changing anything, and again before 'saving' a Preset! Once you've saved a Preset, the changes are permanent. There is no 'easy way' to reverse saved changes! Feel free to check out as many different Presets as you like, but once you save one, there is not going back if you failed to backup the previous configuration!
+### Нестабильность на нулевом газу {#zero-throttle-instability}
 
-Presets are 'approved' after evaluation via the GitHub 'pull request' method, and are not included in Configurator unless we are confident that they are 'good enough'.
+- вернитесь к PWM 24 кГц, если вы поставили ESC на 48 кГц
+- включите динамический холостой ход на 3500–4000 об/мин
+- попробуйте thrust linear на 25
+- попробуйте немного поднять общие PID
 
-To add a new Preset to Betaflight, open a [pull request](https://github.com/betaflight/firmware-presets/pulls).
+---
 
-External Preset repositories are supported, but are not checked or validated by Betaflight.
+## Presets {#presets}
 
-Comments or feedback on any given preset should be provided via the [originating pull request](https://github.com/betaflight/firmware-presets/pulls). A link button is provided in the Preset manager.
+Новая вкладка Preset — пожалуй, самое полезное улучшение Configurator за долгое время.
 
-## New tuning sliders
+Значения по умолчанию в Betaflight изначально были рассчитаны на квады 5" для фристайла и полётов для удовольствия в парке. Сегодня существует огромная разница в производительности между гоночными, фристайл- и кинематографичными сборками 5", и ещё большая разница между whoop-ами, twig-ами, тяжёлыми сборками с камерой, сборками 7–10" и X-класса. У всех у них очень разные эксплуатационные характеристики.
 
-We've completely overhauled the PID tuning sliders! They provide a very quick and simple way to tune the quad, whether at the field or at your computer.
+Релиз Configurator 4.3 (10.8) теперь предоставляет систему Preset, которая упрощает поиск одного или нескольких наборов команд CLI, позволяющих легко найти настройку, подходящую для вашего квада, вашего стиля полёта, вашей аппаратуры или конфигурации VTx и так далее. После применения этих Presets нажмите Save и летите!
 
-- Slider positions are now stored in the flight controller, and can be updated via the OSD or Lua, at the field.
+Пресеты часто включают «опции» и могут использоваться для сброса частей машины к значениям по умолчанию. Внимательно прочитайте инструкции перед применением.
 
-- P and D are now set independently with their own specific sliders. No more P:D ratio and P&D gain.
+Страница Preset также предоставляет простой способ резервного копирования и восстановления конфигурации.
 
-- Basic mode users only see the three most important sliders (PI, D and Feedforward), with limited adjustment range.
+ВНИМАНИЕ: Всегда делайте резервную копию конфигурации квада по умолчанию ПЕРЕД тем, как что-либо менять, и ещё раз перед «сохранением» Preset! После сохранения Preset изменения становятся постоянными. Нет «простого способа» отменить сохранённые изменения! Можете просматривать сколько угодно разных Presets, но после того, как вы сохраните один, пути назад не будет, если вы не сделали резервную копию предыдущей конфигурации!
 
-- Expert mode shows additional allow fine-tuning sliders for I, Dmax, and pitch:roll ratio for D and P, and overall master gain.
+Пресеты «утверждаются» после оценки методом GitHub «pull request» и не включаются в Configurator, если мы не уверены, что они «достаточно хороши».
 
-- When an Expert mode slider is not at its default position, or a Basic slider is outside the basic adjustment range, it is visible, but greyed out, in basic view. To adjust a 'greyed out' slider, switch to Expert view.
+Чтобы добавить новый Preset в Betaflight, откройте [pull request](https://github.com/betaflight/firmware-presets/pulls).
 
-- P:D ratio can, approximately, be retained by moving both PI and D sliders together, keeping similar relative positions
+Внешние репозитории пресетов поддерживаются, но не проверяются и не валидируются Betaflight.
 
-- The master gain slider can be used to increase or decrease overall PID strength, keeping everything in exact proportions
+Комментарии или отзывы о любом конкретном пресете следует оставлять через [исходный pull request](https://github.com/betaflight/firmware-presets/pulls). Кнопка-ссылка предоставляется в менеджере Presets.
 
-- Sliders are `ON` by default. Numeric parameter entry is blocked in Configurator when Sliders are controlling a value. If you want to use the older non-slider method of direct number entry, you MUST first disable the Sliders by setting them `OFF`.
+## Новые ползунки настройки {#new-tuning-sliders}
 
-- The normal PID slider `ON` mode is `RPY`. This means all three axes, Roll, Pitch and Yaw, are controlled. If the quad requires special Yaw settings, you can choose `RP` mode, and use direct numeric entry for yaw alone.
+Мы полностью переработали ползунки настройки PID! Они дают очень быстрый и простой способ настроить квад — будь то на поле или за компьютером.
 
-The balance and overall strength of P and D is now visually obvious from their respective slider positions.
+- Позиции ползунков теперь хранятся в полётном контроллере и могут обновляться через OSD или Lua прямо на поле.
 
-WARNING: Do not make manual changes to the PID or lowpass numbers when Sliders are enabled! Turn the Slider/s `OFF` first (most easily done in Configurator.
+- P и D теперь задаются независимо, каждый своим ползунком. Больше нет соотношения P:D и усиления P&D.
 
-CAUTION: When using Sliders in Configurator, be sure to make your on-field tuning changes using Sliders also! If you change numeric values using the CLI, OSD or LUA, while Sliders are active, you can create conflicting slider and number setups. If you save numbers, you can fly those numbers - they won't go away. But, if you save PIDs or Filters from a screen where Sliders are ON, your custom values will be over-written by those calculated from the Sliders. They will just vanish. Hence, it's really important to avoid these conflicts. If you use Sliders, stick with them, tune with them at the field, and don't use the numbers. If you want to use numbers, disable the sliders.
+- Пользователи базового режима видят только три самых важных ползунка (PI, D и Feedforward) с ограниченным диапазоном регулировки.
 
-We're confident that these sliders will work effectively for both beginners and experienced tuners. They simplify the transition from 'basic' to 'expert' tuning methods. Most people, experienced tuners included, should now be able to use the sliders for nearly all their tuning requirements, both on and off the field.
+- Экспертный режим показывает дополнительные ползунки тонкой настройки для I, Dmax и соотношения тангаж:крен для D и P, а также общее мастер-усиление.
 
-## Tuning methods
+- Когда ползунок экспертного режима не находится в позиции по умолчанию или базовый ползунок выходит за пределы базового диапазона регулировки, он виден, но затенён в базовом виде. Чтобы отрегулировать «затенённый» ползунок, переключитесь в экспертный вид.
 
-The new PID Sliders support whatever tuning 'method' the user prefers, including most of the familiar YouTube tuning methods.
+- Соотношение P:D можно приблизительно сохранить, перемещая ползунки PI и D вместе, сохраняя похожие относительные позиции
 
-### Simple tuning
+- Ползунок мастер-усиления можно использовать для увеличения или уменьшения общей силы PID, сохраняя всё в точных пропорциях
 
-The quickest, simplest way to tune with the new sliders, is to move both the P and D sliders together to the right until something 'bad' happens. This retains P:D ratio, roughly. Stop, or pull back slightly, when either the motors get hot or you hear bad noises in high-speed turns, or on arming, then back off a bit. For quick and simple tuning, this is very likely to give you a really good result.
+- Ползунки по умолчанию `ON`. Числовой ввод параметров заблокирован в Configurator, когда ползунки управляют значением. Если вы хотите использовать старый метод прямого числового ввода без ползунков, вы ОБЯЗАНЫ сначала отключить ползунки, установив их `OFF`.
 
-Then adjust the Stick Response (feedforward) slider to your liking.
+- Обычный режим ползунка PID `ON` — `RPY`. Это значит, что управляются все три оси: крен, тангаж и рыскание. Если кваду нужны особые настройки рыскания, можно выбрать режим `RP` и использовать прямой числовой ввод только для рыскания.
 
-Alternatively, we can quickly get our gains 'in the ballpark' with the Expert-mode 'Master Slider'. This increases or decreases all PID in strict proportion. Once we have it about right, individual sliders can fine-tune the result.
+Баланс и общая сила P и D теперь визуально очевидны по положению соответствующих ползунков.
 
-### The "D-first" tuning method
+ВНИМАНИЕ: Не вносите ручные изменения в числа PID или lowpass, когда ползунки включены! Сначала переведите ползунок/ползунки в `OFF` (проще всего это сделать в Configurator.
 
-The 'D first' tuning method involves stepwise increases in D until something bad happens, then easing back a click or two, and not going higher. After that, the process is repeated for P, then you're done.
+ОСТОРОЖНО: При использовании ползунков в Configurator обязательно вносите изменения настройки на поле также с помощью ползунков! Если вы измените числовые значения через CLI, OSD или LUA, пока ползунки активны, вы можете создать конфликтующие конфигурации ползунков и чисел. Если вы сохраните числа, вы можете летать с этими числами — они не исчезнут. Но если вы сохраните PID или фильтры с экрана, где ползунки включены, ваши пользовательские значения будут перезаписаны рассчитанными из ползунков. Они просто исчезнут. Поэтому очень важно избегать этих конфликтов. Если вы используете ползунки, придерживайтесь их, настраивайте с их помощью на поле и не используйте числа. Если вы хотите использовать числа, отключите ползунки.
 
-This is based on two fundamental concepts:
+Мы уверены, что эти ползунки будут эффективно работать как для новичков, так и для опытных тюнеров. Они упрощают переход от «базовых» к «экспертным» методам настройки. Большинство людей, включая опытных тюнеров, теперь смогут использовать ползунки для почти всех своих задач настройки — как на поле, так и вне его.
 
-- the more D you can apply, the more P you can use;
-- generally, a quad will track best with the highest P and D it can tolerate.
+## Методы настройки {#tuning-methods}
 
-The following are common indications, while increasing D, that it's time to drop back a bit:
+Новые ползунки PID поддерживают любой «метод» настройки, предпочитаемый пользователем, включая большинство знакомых методов настройки с YouTube.
 
-- motors getting hot,
-- we hear grinding or humming sounds on arming
-- the quad noisily 'flies to the moon' on arming
-- bent props make the motors really hot really quickly
+### Простая настройка {#simple-tuning}
 
-We know that the primary limit on how much D you can run is how clean the build is. Builds with good bearings, well balanced and well centered motors, stiff frames, stiff props, etc, will accept more D. Different props or ESC settings can have an influence.
+Самый быстрый и простой способ настроить с помощью новых ползунков — перемещать оба ползунка P и D вместе вправо, пока не произойдёт что-то «плохое». При этом приблизительно сохраняется соотношение P:D. Остановитесь или немного отступите назад, когда либо моторы станут горячими, либо вы услышите плохие звуки в высокоскоростных поворотах или при армировании, затем немного отступите. Для быстрой и простой настройки это, скорее всего, даст вам действительно хороший результат.
 
-Once you've set D as high as it can reasonably go, bring P up until something bad happens, e.g.:
+Затем отрегулируйте ползунок Stick Response (feedforward) по своему вкусу.
 
-- a fluttering sound from P oscillation in hard mid to high throttle turns, or
-- under-damped short duration overshoots or resonances in step responses, or
-- straight out P oscillation.
+В качестве альтернативы мы можем быстро вывести наши усиления «в нужный диапазон» с помощью «Master Slider» в экспертном режиме. Он увеличивает или уменьшает все PID в строгой пропорции. Как только мы получим примерно правильное значение, отдельные ползунки могут точно подстроить результат.
 
-Usually most quads end up with P around the D value, or a bit higher.
+### Метод настройки «D-first» {#the-d-first-tuning-method}
 
-### The 'classical' tuning method
+Метод настройки «D first» предполагает пошаговое увеличение D, пока не произойдёт что-то плохое, затем отступление на щелчок-два назад, и дальше не подниматься. После этого процесс повторяется для P, и на этом всё.
 
-In this method, the user pushes P upwards, in steps, to its limit, with the D slider set a bit lower than usual for the build (eg, ⅔ of P). Typically we stop when the quad starts to 'wobble', 'flutter' or 'shake' at the end of flips or rolls, or on hard fast turns. We then bring P back until there is a bare hint of that wobble, and gradually bring D up, stepwise, as much as we can, but usually not higher than P, in an attempt to block that residual wobble. We may be limited in how much D we can apply, by motor heat or noise. If we do control the wobble, we can sometimes bring P one click higher, and again add a click or two of D to see if we can control that.
+Он основан на двух фундаментальных концепциях:
 
-The goal is to get both parameters as high as you can without the unwanted issues of flutter, resonance or excessive motor heat.
+- чем больше D вы можете применить, тем больше P вы можете использовать;
+- обычно квад лучше всего отслеживает при максимальных P и D, которые он может выдержать.
 
-## More accurate loop times
+Ниже — обычные признаки при увеличении D того, что пора немного отступить:
 
-Steve C Evans has made massive changes that almost completely eliminate PID loop jitter and improve the overall efficiency of the scheduler. No special configuration is required in most cases; it just works. You'll get better filter accuracy, cooler motors and longer flights.
+- моторы становятся горячими,
+- мы слышим скрежет или гул при армировании
+- квад с шумом «улетает на луну» при армировании
+- погнутые пропеллеры очень быстро делают моторы очень горячими
 
-### Scheduler and task changes for more accurate timing
+Мы знаем, что основное ограничение того, сколько D можно использовать, — это то, насколько чистая сборка. Сборки с хорошими подшипниками, хорошо отбалансированными и хорошо отцентрированными моторами, жёсткими рамами, жёсткими пропеллерами и т. п. выдерживают больше D. Разные пропеллеры или настройки ESC могут влиять на это.
 
-Betaflight uses a cooperative multi-tasking scheme, which means that the scheduler needs to know how long a task will take to run, so it will call it only when there is time before a vital operation such as running the gyro/filter/pid tasks. If a task takes longer to execute than predicted, then other vital tasks will be late. This was frequently the case in 4.2 especially for the RX and OSD tasks. Tasks in 4.3 are restructured to increase the probability of them completing within the expected time, so that the scheduler can make better scheduling decisions.
+Когда вы установите D настолько высоко, насколько это разумно возможно, поднимайте P, пока не произойдёт что-то плохое, например:
 
-**In 4.3 it's best to run F405 and F411 boards at 4k, not 8k, if RPM filtering is enabled**. For F411 processors this is enforced.
+- флаттерный звук от колебаний P в жёстких поворотах на среднем и высоком газу, или
+- недостаточно задемпфированные кратковременные перерегулирования или резонансы в переходных характеристиках, или
+- прямой колебательный процесс от P.
 
-**F411's may be overclocked to 120Mhz.**. They don't run hot like F405's, most run perfectly well at 120Mhz. Some may be erratic at 120Mhz, but OK at 108Mhz, perhaps depending on the grade of the chip used on the board or other board related factors; if they are more stable at 108Mhz, use that. Let us know via GitHub and we may be able to update the Target info for the board.
+Обычно у большинства квадов P оказывается около значения D или немного выше.
 
-**DShot300 should be always used at 4K**. While there may be no errors reported, using DShot600 can cause loop instability at 4k.
+### «Классический» метод настройки {#the-classical-tuning-method}
 
-### Gyro Sync and DMA Gyro data transfers
+В этом методе пользователь поднимает P вверх, шагами, до его предела, установив ползунок D немного ниже обычного для сборки (например, ⅔ от P). Обычно мы останавливаемся, когда квад начинает «качаться», «флаттерить» или «трястись» в конце сальто или бочек или в жёстких быстрых поворотах. Затем мы откатываем P назад, пока не останется лишь лёгкий намёк на это качание, и постепенно поднимаем D, шагами, настолько, насколько можем, но обычно не выше P, пытаясь подавить это остаточное качание. Мы можем быть ограничены в том, сколько D можно применить, нагревом моторов или шумом. Если нам удаётся контролировать качание, иногда мы можем поднять P ещё на щелчок и снова добавить щелчок-два D, чтобы проверить, сможем ли мы это контролировать.
 
-In 4.2 there were a number of issues in reading data from the gyro.
+Цель — получить оба параметра настолько высоко, насколько возможно, без нежелательных проблем флаттера, резонанса или чрезмерного нагрева моторов.
 
-1. The processor read data from the gyro in the gyro task using polled access, which means it had to wait for the read to complete, unable to do anything else.
-2. The MPU6000 gyro has irregular updates. Every 8th update takes not 125us, but 170us, followed by another of 80us. As a result the gyro task would occasionally read two samples, 125us apart, within the 170us interval and miss the update in the 80us cycle completely.
-3. Because the gyro update rate and the gyro loop were asynchronous, there was a random delay of up to 125us between the gyro data being updated (in the gyro) and the data being received and read/processed by the flight controller.
+## Более точное время цикла {#more-accurate-loop-times}
 
-In 4.3, these issues are fixed, by:
+Steve C Evans внёс масштабные изменения, которые почти полностью устраняют дрожание PID-цикла и повышают общую эффективность планировщика. Обычно специальная конфигурация не требуется; всё просто работает. Вы получите лучшую точность фильтров, более холодные моторы и более длительные полёты.
 
-1.  Transferring data using Direct Memory Access (DMA), where the processor initiates the transfer and can do other things while waiting for the data transfer to complete. This will reduce CPU load.
-2.  Syncing the scheduler to gyro updates, using a hardware interrupt line from the gyro to the flight controller. This FC pin used is set by the `GYRO1_EXTI` resource. When this sync is active, we reliably capture every single gyro update.
-3.  Reading data from the gyro immediately after being notified by EXTI that an update is available, and processing the data a consistent amount of time afterwards.
+### Изменения планировщика и задач для более точного тайминга {#scheduler-and-task-changes-for-more-accurate-timing}
 
-A hardware external interrupt line from gyro to FC is required to synchronise the gyro updates to the FC. Not all boards have this.
-Not all boards can use DMA for gyro data requests.
+Betaflight использует схему кооперативной многозадачности, что означает, что планировщик должен знать, сколько времени займёт выполнение задачи, чтобы вызывать её только тогда, когда есть время до какой-либо жизненно важной операции, например выполнения задач гироскопа, фильтров или PID. Если задача выполняется дольше, чем предполагалось, другие жизненно важные задачи будут запаздывать. В 4.2 это часто случалось, особенно для задач RX и OSD. Задачи в 4.3 переструктурированы, чтобы повысить вероятность их завершения в ожидаемое время, чтобы планировщик мог принимать лучшие решения о планировании.
 
-The `status` CLI command reports `dma` in the `Gyros detected` line if DMA is being used (benefit 1 above), and if the gyro is locked to the FC by EXTI (benefits 2 and 3 above), it will show `locked`. For example, with both DMA and locked you will see:
+**В 4.3 платы F405 и F411 лучше запускать на 4k, а не на 8k, если включена RPM-фильтрация**. Для процессоров F411 это принудительно.
+
+**F411 можно разгонять до 120 МГц.**. Они не греются так, как F405, большинство отлично работает на 120 МГц. Некоторые могут быть нестабильными на 120 МГц, но нормально работать на 108 МГц, возможно, в зависимости от класса чипа, используемого на плате, или других факторов, связанных с платой; если они более стабильны на 108 МГц, используйте это значение. Сообщите нам через GitHub, и, возможно, мы сможем обновить информацию о Target для платы.
+
+**DShot300 следует всегда использовать на 4K**. Хотя ошибок может и не сообщаться, использование DShot600 может вызвать нестабильность цикла на 4k.
+
+### Синхронизация гироскопа и передача данных гироскопа через DMA {#gyro-sync-and-dma-gyro-data-transfers}
+
+В 4.2 было несколько проблем с чтением данных с гироскопа.
+
+1. Процессор читал данные с гироскопа в задаче гироскопа с помощью опроса, то есть ему приходилось ждать завершения чтения и он не мог делать ничего другого.
+2. Гироскоп MPU6000 обновляется нерегулярно. Каждое 8-е обновление занимает не 125 мкс, а 170 мкс, за которым следует ещё одно длительностью 80 мкс. В результате задача гироскопа иногда читала два сэмпла с интервалом 125 мкс внутри интервала 170 мкс и полностью пропускала обновление в цикле 80 мкс.
+3. Поскольку частота обновления гироскопа и цикл гироскопа были асинхронными, существовала случайная задержка до 125 мкс между обновлением данных гироскопа (в гироскопе) и получением и чтением/обработкой данных полётным контроллером.
+
+В 4.3 эти проблемы исправлены за счёт:
+
+1.  Передачи данных с использованием Direct Memory Access (DMA), когда процессор инициирует передачу и может делать другие вещи, пока ждёт её завершения. Это снизит нагрузку на CPU.
+2.  Синхронизации планировщика с обновлениями гироскопа с использованием аппаратной линии прерывания от гироскопа к полётному контроллеру. Используемый контакт FC задаётся ресурсом `GYRO1_EXTI`. Когда эта синхронизация активна, мы надёжно захватываем каждое обновление гироскопа.
+3.  Чтения данных с гироскопа сразу после уведомления от EXTI о доступности обновления и обработки данных через постоянный промежуток времени после этого.
+
+Для синхронизации обновлений гироскопа с FC требуется аппаратная линия внешнего прерывания от гироскопа к FC. Не все платы её имеют.
+Не все платы могут использовать DMA для запросов данных гироскопа.
+
+Команда CLI `status` сообщает `dma` в строке `Gyros detected`, если используется DMA (преимущество 1 выше), а если гироскоп привязан к FC через EXTI (преимущества 2 и 3 выше), она покажет `locked`. Например, с включёнными DMA и locked вы увидите:
 
 ```text
 Gyros detected: gyro 1 locked dma
 ```
 
-For more details see [PR #10525](https://github.com/betaflight/betaflight/pull/10525), [PR #10573](https://github.com/betaflight/betaflight/pull/10573), [PR #10813](https://github.com/betaflight/betaflight/pull/10813) and [PR #11033](https://github.com/betaflight/betaflight/pull/11033).
+Дополнительные сведения см. в [PR #10525](https://github.com/betaflight/betaflight/pull/10525), [PR #10573](https://github.com/betaflight/betaflight/pull/10573), [PR #10813](https://github.com/betaflight/betaflight/pull/10813) и [PR #11033](https://github.com/betaflight/betaflight/pull/11033).
 
-### Blackbox logging over SPI is now much more efficient
+### Логирование Blackbox по SPI теперь гораздо эффективнее {#blackbox-logging-over-spi-is-now-much-more-efficient}
 
-Higher logging rates will work with fewer gaps. Logging is now handled using DMA rather than polled access as described above. In 4.2 the processor would have to wait up to 90us for a block of data to be written to FLASH memory. In 4.3, it takes under 5us to kick off the write, then the transfer completes in the background whilst the processor gets on with other tasks.
+Более высокие частоты логирования будут работать с меньшим числом пропусков. Логирование теперь обрабатывается с помощью DMA, а не опроса, как описано выше. В 4.2 процессору приходилось ждать до 90 мкс, пока блок данных записывался в память FLASH. В 4.3 запуск записи занимает менее 5 мкс, а затем передача завершается в фоне, пока процессор занимается другими задачами.
 
-Even so, logging is a significant time consumer, so turn it off if you don't need it, and only log as fast as is needed, eg 1kHz for normal purposes, 2Khz for filter tuning.
+Тем не менее логирование потребляет значительное время, поэтому отключайте его, если оно вам не нужно, и ведите лог только с такой частотой, какая необходима, например 1 кГц для обычных целей, 2 кГц для настройки фильтров.
 
-### Technical notes
+### Технические заметки {#technical-notes}
 
-In order for the above gyro and FLASH improvements to work, SPI DMA is needed. In the following example from an F745 FC it can be seen that `SPI_MOSI`/`SPI_MISO` are both defined for SPI bus 3 (both are required for FLASH access) and for SPI bus 1 (both are required for gyro access). Only `SPI_MOSI` is defined for bus 4, but that's OK as that's only used for the OSD which doesn't use `SPI_MISO`.
+Чтобы вышеуказанные улучшения гироскопа и FLASH работали, необходим SPI DMA. В следующем примере с FC F745 видно, что `SPI_MOSI`/`SPI_MISO` определены для шины SPI 3 (оба нужны для доступа к FLASH) и для шины SPI 1 (оба нужны для доступа к гироскопу). Для шины 4 определён только `SPI_MOSI`, но это нормально, поскольку она используется только для OSD, которому не нужен `SPI_MISO`.
 
 ```text
 # dma show
@@ -283,13 +283,13 @@ DMA2 Stream 6: DSHOT_BITBANG 5
 DMA2 Stream 7: FREE
 ```
 
-Unfortunately, due to an errata in the F4 processors ONLY (see [https://www.st.com/resource/en/errata_sheet/dm00037591-stm32f405407xx-and-stm32f415417xx-device-limitations-stmicroelectronics.pdf], section 2.1.10) it is not possible to use DMA on SPI bus 1 and bit-banged DSHOT at the same time. Therefore, if bit-banged DSHOT is enabled, you may see `locked` in the `status` output, but not `dma`. If you try disabling bit-banged DSHOT, to enable DMA, you may get DMA resource conflicts due to the `MOTOR 1` through `MOTOR 4` DMA descriptors conflicting with the SPI used for FLASH, OSD and sometimes LED functions. RPM filtering, Flash, LEDs or OSD may then not work.
+К сожалению, из-за ошибки ТОЛЬКО в процессорах F4 (см. [https://www.st.com/resource/en/errata_sheet/dm00037591-stm32f405407xx-and-stm32f415417xx-device-limitations-stmicroelectronics.pdf], раздел 2.1.10) невозможно использовать DMA на шине SPI 1 и bit-banged DSHOT одновременно. Поэтому, если bit-banged DSHOT включён, вы можете увидеть `locked` в выводе `status`, но не `dma`. Если вы попытаетесь отключить bit-banged DSHOT, чтобы включить DMA, у вас могут возникнуть конфликты ресурсов DMA из-за того, что дескрипторы DMA `MOTOR 1`–`MOTOR 4` конфликтуют с SPI, используемым для FLASH, OSD и иногда LED. В результате RPM-фильтрация, Flash, LEDs или OSD могут не работать.
 
-When DMA is not available for OSD, a very simple OSD configuration is recommended, to minimise the time taken for the data transfer.
+Когда DMA недоступен для OSD, рекомендуется очень простая конфигурация OSD, чтобы минимизировать время передачи данных.
 
-The following give examples of how an advanced user can optimise their setup.
+Ниже приведены примеры того, как продвинутый пользователь может оптимизировать свою конфигурацию.
 
-For example, on a MATEKF411 with bit-banged DSHOT enabled we see SPI bus 1 and 2 enabled, but no gyro DMA.
+Например, на MATEKF411 с включённым bit-banged DSHOT мы видим включённые шины SPI 1 и 2, но без DMA для гироскопа.
 
 ```text
 # status
@@ -321,7 +321,7 @@ DMA2 Stream 6: FREE
 DMA2 Stream 7: FREE
 ```
 
-With bit-banged DSHOT enabled we see only SPI bus 1 enabled, with gyro DMA. SPI bus 2, used for the OSD can't use DMA as the necessary resources are being used for `MOTOR 4` and `MOTOR 1`. Thus, whilst flight performance will improve in this configuration, the OSD updates won't run as fast, so only a simple OSD display should be used.
+С включённым bit-banged DSHOT мы видим только включённую шину SPI 1 с DMA для гироскопа. Шина SPI 2, используемая для OSD, не может использовать DMA, так как необходимые ресурсы используются для `MOTOR 4` и `MOTOR 1`. Таким образом, хотя производительность полёта в этой конфигурации улучшится, обновления OSD не будут такими быстрыми, поэтому следует использовать только простое отображение OSD.
 
 ```text
 # status
@@ -353,7 +353,7 @@ DMA2 Stream 6: FREE
 DMA2 Stream 7: FREE
 ```
 
-On a FURYF4OSD if bit-banged DSHOT is enabled then gyro DMA won't be available, but both busses 2 and 3, used for OSD and FLASH respectively are available.
+На FURYF4OSD, если включён bit-banged DSHOT, DMA для гироскопа будет недоступен, но обе шины 2 и 3, используемые для OSD и FLASH соответственно, доступны.
 
 ```text
 # status
@@ -385,8 +385,7 @@ DMA2 Stream 6: FREE
 DMA2 Stream 7: FREE
 ```
 
-If it is disabled, thanks to the careful consideration of which pins are used for the motor outputs, all SPI busses support DMA giving optimal flight performance. Note though that `LED_STRIP` can no longer be allocated `DMA1 Stream 2` as it is used by `MOTOR 3`. Given the choice between flashing LEDs and optimal flight performance this is an easy decision to make, but it illustrates some compromises
-which may need to be made for the best flight performance.
+Если он отключён, благодаря тщательному продумыванию того, какие контакты используются для выходов моторов, все шины SPI поддерживают DMA, обеспечивая оптимальную производительность полёта. Учтите, однако, что `LED_STRIP` больше не может быть выделен `DMA1 Stream 2`, поскольку он используется `MOTOR 3`. Учитывая выбор между мигающими LEDs и оптимальной производительностью полёта, это лёгкое решение, но оно иллюстрирует некоторые компромиссы, которые, возможно, придётся делать ради лучшей производительности полёта.
 
 ```text
 # status
@@ -418,387 +417,387 @@ DMA2 Stream 6: FREE
 DMA2 Stream 7: FREE
 ```
 
-## Anti-aliasing of gyro data for 4k PID loops
+## Антиалиасинг данных гироскопа для PID-циклов 4k {#anti-aliasing-of-gyro-data-for-4k-pid-loops}
 
-When running a 4k PID loop, we strongly recommend keeping the gyro lowpass 2 filter active. If you want to drop to a single gyro lowpass filter, keep lowpass 2.
+При работе с PID-циклом 4k мы настоятельно рекомендуем оставлять фильтр gyro lowpass 2 активным. Если вы хотите перейти на единственный lowpass-фильтр гироскопа, оставьте lowpass 2.
 
-The reason is that lowpass 2 is a very effective anti-aliasing filter, when downsampling the gyro from 8k to 4k. If gyro lowpass 2 is disabled, and the board is running at 4k, a simple 2-point averaging filter will be enabled in its place. This is not as good an anti-aliasing filter as a PT1 filter at 1000hz, and nowhere near as good as 500hz.
+Причина в том, что lowpass 2 — очень эффективный антиалиасинговый фильтр при понижении частоты дискретизации гироскопа с 8k до 4k. Если gyro lowpass 2 отключён, а плата работает на 4k, вместо него включится простой фильтр усреднения по 2 точкам. Это не такой хороший антиалиасинговый фильтр, как PT1 на 1000 Гц, и далеко не такой хороший, как на 500 Гц.
 
-For 2k PID loops, a 500hz PT1 lowpass 2 gyro filter is absolutely essential.
+Для PID-циклов 2k фильтр gyro lowpass 2 PT1 на 500 Гц абсолютно необходим.
 
-Most clean 4k quads will run great with gyro lowpass 1 turned off, and just a single gyro lowpass 2 filter at 500hz.
+Большинство чистых квадов на 4k отлично летают с выключенным gyro lowpass 1 и единственным фильтром gyro lowpass 2 на 500 Гц.
 
-8k PID loops have no aliasing issues, so gyro lowpass 2 can be disabled without aliasing concerns, however the quad must be 'clean' to turn off all gyro filtering.
+У PID-циклов 8k нет проблем с алиасингом, поэтому gyro lowpass 2 можно отключать без опасений алиасинга, однако квад должен быть «чистым», чтобы отключить всю фильтрацию гироскопа.
 
-## Multi dynamic notch
+## Множественный динамический notch {#multi-dynamic-notch}
 
-The new SDFT (Sliding Discrete Fourier Transform) based dynamic notch filter can track multiple independent noise peaks, and will assign an independent notch filter to each peak. The user can specify up to 5 notches per axis. Usually no more than two or three are needed, depending on the build, and often only one.
+Новый динамический notch-фильтр на основе SDFT (Sliding Discrete Fourier Transform, скользящее дискретное преобразование Фурье) может отслеживать несколько независимых пиков шума и назначит каждому пику независимый notch-фильтр. Пользователь может задать до 5 notch-ей на ось. Обычно нужно не больше двух-трёх, в зависимости от сборки, а часто только один.
 
-The SDFT tracks noise sources much more effectively than before. The code is completely different. It has been optimised to control resonance problems when used in association with RPM filtering. The RPM filter is still best for RPM related noise.
+SDFT отслеживает источники шума гораздо эффективнее, чем раньше. Код полностью другой. Он оптимизирован для контроля проблем резонанса при использовании вместе с RPM-фильтрацией. RPM-фильтр по-прежнему лучше всего подходит для шума, связанного с оборотами.
 
-Q values around 300-450 work well for freestyle applications. Keeping the minimum value as high as practical (eg 200hz), and only using the minimum number of notches, will minimise notch related filter 'delay'.
+Значения Q около 300–450 хорошо работают для фристайла. Держите минимальное значение настолько высоким, насколько практично (например, 200 Гц), и используйте только минимальное число notch-ей — это минимизирует связанную с notch-ами «задержку» фильтра.
 
-To tune the dynamic notch properly, make a log with the dynamic notch off, do a spectrum analysis and see if there is resonance that needs to be controlled, and what the resonant frequencies are. Set the dynamic notch range to include the resonant peaks including 20hz additional range each side of the noise so as to be sure to fully filter the necessary frequencies. Then fly again, and check that the incoming resonance lines have gone from your gyro traces. Then repeat with higher Q values to find the highest Q value that adequately control those resonances.
+Чтобы правильно настроить динамический notch, сделайте лог с выключенным динамическим notch, выполните спектральный анализ и посмотрите, есть ли резонанс, который нужно контролировать, и каковы резонансные частоты. Задайте диапазон динамического notch так, чтобы он включал резонансные пики плюс 20 Гц дополнительного диапазона с каждой стороны шума, чтобы наверняка полностью отфильтровать нужные частоты. Затем полетайте снова и проверьте, что входящие линии резонанса исчезли с трасс гироскопа. Затем повторите с более высокими значениями Q, чтобы найти наибольшее значение Q, которое адекватно контролирует эти резонансы.
 
-For quads that cannot run RPM filtering, the SDFT code will work reasonably effectively if configured with three or four notches and Q values around 120-150. These wider notches help account for rapidly changing center frequencies of motor frequency driven oscillations observed by the gyro, as the multi dynamic notch cannot respond as quickly as the bidirectional DShot driven RPM filter notches, but do perform remarkably well on a wide variety of craft.
+Для квадов, которые не могут использовать RPM-фильтрацию, код SDFT будет работать достаточно эффективно, если настроен с тремя-четырьмя notch-ами и значениями Q около 120–150. Эти более широкие notch-и помогают компенсировать быстро меняющиеся центральные частоты колебаний, вызываемых частотой моторов и наблюдаемых гироскопом, поскольку множественный динамический notch не может реагировать так же быстро, как notch-и RPM-фильтра, управляемые двунаправленным DShot, но работают на удивление хорошо на самых разных аппаратах.
 
-The multi dynamic notch can still be used alongside static notches applied to gyro and D-Term values. Static notches work best at targeting constant frequency resonance. If you find you have a strong constant frequency resonance you may be required to apply a narrow static notch over the frequency resonance in the gyro or D Term to capture any residue noise left over from SDFT. For craft with specific known static frequencies, such as frame resonance, a manually added static notch with the correct cutoff should outperform the multi-dynamic notch, and also allow for using the multi dynamic notch frequency range of regard to be larger. If a craft has a specific resonance that is present at exactly one frequency across the entire throttle and flight condition envelope, adding static notch and reducing the multi dynamic notch count by one is a recommendation.
+Множественный динамический notch по-прежнему можно использовать вместе со статическими notch-ами, применяемыми к значениям гироскопа и D-Term. Статические notch-и лучше всего подходят для нацеливания на резонанс постоянной частоты. Если вы обнаружите сильный резонанс постоянной частоты, возможно, потребуется применить узкий статический notch на частоту резонанса в гироскопе или D Term, чтобы захватить любой остаточный шум, оставшийся от SDFT. Для аппаратов с конкретными известными статическими частотами, например резонансом рамы, вручную добавленный статический notch с правильным срезом превзойдёт множественный динамический notch и также позволит использовать более широкий диапазон частот множественного динамического notch. Если у аппарата есть конкретный резонанс, присутствующий ровно на одной частоте во всём диапазоне газа и условий полёта, рекомендуется добавить статический notch и уменьшить количество множественных динамических notch-ей на один.
 
-Adjusting the range of the multi dynamic notch _does_ result in adjusting the bin sizes that the SDFT algorithm uses, although as second quadratic estimation step is included that centers each dynamic notch on the most accurate estimate of center frequency using data from both adjacent bins. Increasing the range between the MinHz value and MaxHz value will trade off some resolution for a wider frequency range of regard, and can have the dynamic notch system respond faster to changes in frequency, which can be helpful in suppressing quickly changing resonances at higher frequency.
+Настройка диапазона множественного динамического notch _действительно_ приводит к изменению размеров бинов, используемых алгоритмом SDFT, хотя включён второй шаг квадратичной оценки, который центрирует каждый динамический notch на наиболее точной оценке центральной частоты с использованием данных из обоих соседних бинов. Увеличение диапазона между значением MinHz и значением MaxHz даёт компромисс между разрешением и более широким диапазоном частот и может заставить систему динамического notch быстрее реагировать на изменения частоты, что может помочь в подавлении быстро меняющихся резонансов на высокой частоте.
 
-For more detail see [PR #10554](https://github.com/betaflight/betaflight/pull/10554)
+Дополнительные сведения см. в [PR #10554](https://github.com/betaflight/betaflight/pull/10554)
 
-## PT3 based RC smoothing
+## Сглаживание RC на основе PT3 {#pt3-based-rc-smoothing}
 
-The RC smoothing system has been simplified and improved. Cinematic or HD pilots can now get amazingly smooth results that were impossible before.
+Система сглаживания RC упрощена и улучшена. Кинематографичные пилоты или пилоты HD-съёмки теперь могут получить удивительно плавные результаты, которые раньше были невозможны.
 
-The old linear interpolation method has been removed because the PT3 filter-based method works better (no overshooting, lower latency, better tunability).
+Старый метод линейной интерполяции удалён, потому что метод на основе фильтра PT3 работает лучше (без перерегулирования, с меньшей задержкой, с лучшей настраиваемостью).
 
-We very strongly recommend keeping rc smoothing 'on' at all times - ie with `set rc_smoothing = ON`. If you turn it off, your motors will get very notchy drive signals, run hotter and noisier, and lower link speeds will shake the quad at link frequency.
+Мы настоятельно рекомендуем держать сглаживание rc включённым всё время — то есть с `set rc_smoothing = ON`. Если вы его отключите, ваши моторы получат очень ступенчатые сигналы привода, будут работать горячее и шумнее, а более низкие скорости линка будут трясти квад на частоте линка.
 
-The auto smoothing algorithm hasn't changed, It detects your RC link speed on arming, sets the RC smoothing cutoffs automatically, and changes their values if the link speed changes in-flight (though it takes a while to do so).
+Алгоритм автосглаживания не изменился. Он определяет скорость вашего радиолинка при армировании, автоматически задаёт срезы сглаживания RC и меняет их значения, если скорость линка меняется в полёте (хотя на это требуется время).
 
-The default auto smoothing value is now 30, which gives a reasonably well-smoothed setpoint line and very little delay when compared to the un-smoothed signal.
+Значение автосглаживания по умолчанию теперь 30, что даёт достаточно хорошо сглаженную линию уставки и очень малую задержку по сравнению с несглаженным сигналом.
 
-For HD freestyle, an auto value of 60 will provide greater smoothness and not a whole lot of extra delay.
+Для HD-фристайла авто-значение 60 обеспечит большую плавность и не так уж много дополнительной задержки.
 
-For cinematic video, where absolute smoothness is needed, auto values around 90-120 will give that silky effortless smoothness you are after, at the cost of obvious stick delay. In association with jitter reduction and feedforward smoothing, most cinematic footage will be incredibly smooth.
+Для кинематографичного видео, где нужна абсолютная плавность, авто-значения около 90–120 дадут ту шелковистую, лёгкую плавность, к которой вы стремитесь, ценой заметной задержки стика. В сочетании с уменьшением дрожания и сглаживанием feedforward большинство кинематографичных кадров будут невероятно плавными.
 
-The auto smoothing function adjusts the filters to give the least delay for the given link speed. At higher link speeds, the smoothing filters run faster, and give quicker stick responses.
+Функция автосглаживания настраивает фильтры так, чтобы дать наименьшую задержку для данной скорости линка. На более высоких скоростях линка фильтры сглаживания работают быстрее и дают более быстрые реакции на стик.
 
-For cinematic flying with a fast radio link, and for crossfire in a non-locked mode, it may be best to manually over-ride the auto smoothing, to get a consistent amount of smoothness throughout the flight, and across builds with different radio links. This can be done by setting fixed, non-auto, values in the CLI. For cinematic purposes, 10-15hz works well, regardless of link speeds. This snippet should work:
+Для кинематографичных полётов с быстрым радиолинком, а также для crossfire в незалоченном режиме, возможно, лучше вручную переопределить автосглаживание, чтобы получить одинаковую плавность на протяжении всего полёта и на сборках с разными радиолинками. Это можно сделать, задав фиксированные, не автоматические значения в CLI. Для кинематографичных целей 10–15 Гц работают хорошо, независимо от скорости линка. Этот фрагмент должен подойти:
 
 ```text
 set rc_smoothing_setpoint_cutoff = 10
 set rc_smoothing_feedforward_cutoff = 10
 ```
 
-The same applies to non-locked crossfire, which can swap between 50Hz and 150Hz, randomly. Here a value of 20-30hz will give reasonably consistent stick feel and reasonable smoothness even in 50hz mode:
+То же относится к незалоченному crossfire, который может случайным образом переключаться между 50 Гц и 150 Гц. Здесь значение 20–30 Гц даст достаточно стабильное ощущение стика и разумную плавность даже в режиме 50 Гц:
 
 ```text
 set rc_smoothing_setpoint_cutoff = 25
 set rc_smoothing_feedforward_cutoff = 25
 ```
 
-We generally don't advise going below 30 for auto smoothness, though at high link speeds, eg 250 or 500hz, a value of 20 may be good for racing, by keeping delay to the absolute minimum. There will be some transfer of the RC link frequencies into your motors, but not much. If you can hear a difference, or your motors run warmer, go back to 30.
+Мы обычно не советуем опускаться ниже 30 для автосглаживания, хотя на высоких скоростях линка, например 250 или 500 Гц, значение 20 может быть хорошим для гонок, поскольку задержка остаётся абсолютно минимальной. Будет некоторая передача частот радиолинка в ваши моторы, но небольшая. Если вы слышите разницу или ваши моторы работают теплее, вернитесь к 30.
 
-In most cases, stick with the default auto smoothing, and once you've decided on your radio link speed, or after changing radios, adjust the auto smoothing value to get the result your after.
+В большинстве случаев придерживайтесь автосглаживания по умолчанию, а когда вы определились со скоростью своего радиолинка или после смены аппаратуры отрегулируйте значение автосглаживания, чтобы получить нужный вам результат.
 
-RC smoothing value for throttle is independently adjustable, automatically or manually. Its best left at 30, unless you are a high link speed racer and want to try 20. To avoid throttle jumps on a cinematic build, go higher, but be wary of throttle lag when you need to pull up from a dive :-)
+Значение сглаживания RC для газа регулируется независимо, автоматически или вручную. Лучше всего оставить его на 30, если вы не гонщик с высокой скоростью линка и не хотите попробовать 20. Чтобы избежать скачков газа на кинематографичной сборке, поднимите его выше, но остерегайтесь задержки газа, когда вам нужно выйти из пикирования :-)
 
-RC smoothing is now applied equally to setpoint and feedforward in Auto mode. The log header will show the actual frequencies being used with your link. In the CLI you can manually configure the amount of smoothing on feedforward relative to setpoint. Testing to date has not shown this option to be clearly useful, in any practical sense, and likely it will be removed down the track. It makes more sense to control stepping in feedforward by using feedforward smoothing (feedforward_smooth_factor); heavy RC smoothing on feedforward is ineffective against link jitter and will add a lot of delay.
+Теперь сглаживание RC применяется одинаково к уставке и feedforward в автоматическом режиме. Заголовок лога покажет фактические частоты, используемые с вашим линком. В CLI вы можете вручную настроить величину сглаживания feedforward относительно уставки. Тестирование на сегодняшний день не показало, что эта опция явно полезна в каком-либо практическом смысле, и, вероятно, со временем она будет удалена. Гораздо разумнее управлять ступенчатостью в feedforward с помощью сглаживания feedforward (feedforward_smooth_factor); сильное сглаживание RC для feedforward неэффективно против дрожания линка и добавит много задержки.
 
-For more detail see [PR #10650](https://github.com/betaflight/betaflight/pull/10650)
+Дополнительные сведения см. в [PR #10650](https://github.com/betaflight/betaflight/pull/10650)
 
-## RPM crossfading
+## Кроссфейд RPM {#rpm-crossfading}
 
-This is a brilliant improvement over normal RPM filtering, which gives much cleaner motor signals at low to mid-throttle, and improves propwash considerably. Basically we now can have the RPM filtering benefits when we need them, with none of the drawbacks when they are not needed.
+Это блестящее улучшение по сравнению с обычной RPM-фильтрацией, которое даёт гораздо более чистые сигналы моторов на малом и среднем газу и значительно улучшает propwash. По сути, теперь мы можем получать преимущества RPM-фильтрации, когда они нам нужны, без каких-либо недостатков, когда они не нужны.
 
-We discovered that notch filters operate by generating an 'anti-noise' signal at their specified cutoff frequency. They don't generate 'delay' in the conventional sense. Not in the same way that a lowpass filter does. They make a signal which, when mixed with the original, 'cancels out' the noise in the original signal.
+Мы обнаружили, что notch-фильтры работают, генерируя «анти-шумовой» сигнал на заданной частоте среза. Они не создают «задержку» в обычном смысле. Не так, как это делает lowpass-фильтр. Они создают сигнал, который при смешивании с исходным «отменяет» шум в исходном сигнале.
 
-This means that we can attenuate a notch filter in a linear fashion, by 'cross-fading', or 'mixing', it's 'anti-noise' signal in, or out, like an audio mixer.
+Это значит, что мы можем ослаблять notch-фильтр линейно, «перекрёстно затухая» или «смешивая» его «анти-шумовой» сигнал внутрь или наружу, как аудиомикшер.
 
-This is extremely useful for RPM filtering. Previously, when any motor went below the minimum RPM frequency, its three RPM notches would all remain active, but be held at their minimum frequency. While there was no noise to remove, they generated 'delay' and reacted to nearby frequencies, and causing a form of intermodulation distortion, and worsening propwash.
+Это чрезвычайно полезно для RPM-фильтрации. Раньше, когда какой-либо мотор опускался ниже минимальной частоты RPM, все три его RPM-notch-а оставались активными, но удерживались на своей минимальной частоте. Хотя шума для удаления не было, они создавали «задержку» и реагировали на близкие частоты, вызывая форму интермодуляционного искажения и ухудшая propwash.
 
-Now, we can essentially 'turn the RPM filters off' when they aren't needed, and bring them back on smoothly over a 'cross-fade' range above the minimum rpm value.
+Теперь мы можем по сути «отключать RPM-фильтры», когда они не нужны, и плавно возвращать их в диапазоне «кроссфейда» выше минимального значения оборотов.
 
-Once the rpm filters are completely 'off', they cause no delay or interference of any kind, resulting in cleaner and better gyro traces than before.
+Когда RPM-фильтры полностью «выключены», они не вызывают никакой задержки или интерференции, что даёт более чистые и лучшие трассы гироскопа, чем раньше.
 
-In most builds, significant RPM related noise doesn't start to happen until about 100hz (6000 rpm). So we can start the RPM filtering at say 80hz and cross-fade it over 50hz, so that by 130hz, or 10,000 rpm, you have full RPM filtering active again. eg:
+В большинстве сборок значительный шум, связанный с оборотами, начинает появляться только примерно на 100 Гц (6000 об/мин). Поэтому мы можем начать RPM-фильтрацию, скажем, на 80 Гц и выполнять кроссфейд на протяжении 50 Гц, так что к 130 Гц, или 10 000 об/мин, у вас снова активна полная RPM-фильтрация. Например:
 
 ```text
 set rpm_filter_min_hz = 80
 set rpm_filter_fade_range_hz = 50
 ```
 
-We have found a cross-fade range of 50hz to be optimal in most cases.
+Мы обнаружили, что диапазон кроссфейда 50 Гц оптимален в большинстве случаев.
 
-The default minimum RPM value, where RPM first starts to 'switch on', at 80hz, also works well for most quads. Machines with very clean props and very little intrinsic RPM noise can have this value shifted higher, eg
+Минимальное значение оборотов по умолчанию, при котором RPM впервые начинает «включаться», на 80 Гц также хорошо работает для большинства квадов. На машинах с очень чистыми пропеллерами и очень малым собственным шумом RPM это значение можно сдвинуть выше, например
 
 ```text
 set rpm_filter_min_hz = 100
 set rpm_filter_fade_range_hz = 70
 ```
 
-Very large quads with low RPM we would choose proportionally lower values since they operate at low RPM.
+Для очень больших квадов с низкими оборотами мы бы выбрали пропорционально меньшие значения, поскольку они работают на низких оборотах.
 
-Tuning for Crossfade requires enabling the dshot_telemetry debug, doing some smooth steady throttle-ups, from zero to 50%, with no other stick inputs, and then add throttle cuts. It's best to set PIDs low with heavy filtering on D to take out D noise. Using the debug traces, look at the point where the motor RPM falls into the cross-fade region, and see if motor RPM related noise is getting into the gyro trace. If the minimum rpm is set too high, you'll get significant motor noise leaking through the crossfade region. If you're not sure what you're seeing, set the cross-fade minimum very high. This will effectively disable RPM filtering at lower RPM and let the noise through. If you set the minimum with a very low crossfade value, eg 10; there will be a sudden change when the rpm filtering kicks in. The minimum should be set to a point below where rpm noise becomes an issue, and the crossfade range can be extended upwards until it too allows some, but not too much bleed-through, in the upper cross-over region. The goal is the highest values consistent with reasonable attenuation of the motor noise.
+Настройка кроссфейда требует включения отладки dshot_telemetry, выполнения нескольких плавных равномерных подъёмов газа от нуля до 50 % без других движений стика, а затем добавления сбросов газа. Лучше всего задать низкие PID с сильной фильтрацией D, чтобы убрать шум D. По трассам отладки посмотрите на точку, где обороты моторов попадают в область кроссфейда, и проверьте, не попадает ли в трассу гироскопа шум, связанный с оборотами моторов. Если минимальные обороты заданы слишком высоко, через область кроссфейда будет просачиваться значительный шум моторов. Если вы не уверены, что видите, задайте минимум кроссфейда очень высоким. Это фактически отключит RPM-фильтрацию на низких оборотах и пропустит шум. Если вы зададите минимум с очень низким значением кроссфейда, например 10, будет резкое изменение, когда RPM-фильтрация включится. Минимум следует задать ниже той точки, где шум RPM становится проблемой, а диапазон кроссфейда можно расширять вверх, пока он тоже не начнёт пропускать некоторое, но не слишком большое просачивание в верхней области перехода. Цель — наибольшие значения, совместимые с разумным ослаблением шума моторов.
 
-For more detail see [PR #10757](https://github.com/betaflight/betaflight/pull/10757)
+Дополнительные сведения см. в [PR #10757](https://github.com/betaflight/betaflight/pull/10757)
 
-## Feedforward jitter reduction
+## Уменьшение дрожания Feedforward {#feedforward-jitter-reduction}
 
-This is a really exciting change that gives real smoothness when you want it, while giving as much feedforward 'snap' as you could want with quick stick inputs. Perfect for smooth fast racing and for 'flick' freestyle inputs.
+Это действительно захватывающее изменение, которое даёт настоящую плавность, когда вы этого хотите, при этом обеспечивая столько «резкости» feedforward, сколько вы можете пожелать, при быстрых движениях стика. Идеально для плавных быстрых гонок и для «флик»-вводов во фристайле.
 
-It completely removes the need to use the old Dterm/feedforward 'transition' function, which provided feedforward attenuation only when sticks are centered. This provides similar attenuation at any position while the sticks are still, or moving slowly.
+Оно полностью устраняет необходимость использовать старую функцию «transition» Dterm/feedforward, которая обеспечивала ослабление feedforward только при стиках в центре. Новое решение обеспечивает аналогичное ослабление в любом положении, пока стики неподвижны или движутся медленно.
 
-Feedforward, especially with boost, is known as the 'stick responsiveness' parameter, and for good reason. It provides a strong and immediate reaction to stick inputs. A good amount of feedforward (say 120-130) will make the quad super responsive, without adding overshoot. It gives those 'snap' freestyle inputs extra zing, and gives race pilots near-zero setpoint-to-gyro lag.
+Feedforward, особенно с бустом, известен как параметр «отзывчивости стика», и не без оснований. Он обеспечивает сильную и мгновенную реакцию на движения стика. Хорошее количество feedforward (скажем, 120–130) сделает квад супер-отзывчивым, не добавляя перерегулирования. Оно придаёт этим «резким» фристайл-вводам дополнительную остроту и даёт гонщикам почти нулевое запаздывание от уставки до гироскопа.
 
-However, it accentuates even the tiniest of RC inputs, and can make for twitchy flight and jerkiness in HD video. It doesn't matter if those RC twitches come from nervousness, slightly sticky or noisy gimbals, RC link connection problems, they all get exaggerated by feedforward... Until now.
+Однако оно усиливает даже мельчайшие вводы RC и может сделать полёт дёрганым, а HD-видео — рывковым. Неважно, происходят ли эти подёргивания RC от нервов, слегка липких или шумных стиков, проблем с соединением радиолинка, — все они преувеличиваются feedforward... До сих пор.
 
-The 'old' way to handle these 'jitters' was to use feedforward transition, which linearly attenuated feedforward down to zero when your sticks were close to the center position. This solved the problem of 'too much feedforward' at center stick position - but nowhere else.
+«Старый» способ справляться с этими «дрожаниями» состоял в использовании feedforward transition, которое линейно ослабляло feedforward до нуля, когда ваши стики были близки к центральному положению. Это решало проблему «слишком большого feedforward» в центре стика — но больше нигде.
 
-Transition has a number of limitations. It only works when the sticks are centered; if you are in a smooth turn, with sticks off-center, but still, you want smooth flight also. However transition is much less effective in this setting. Also, when moving the sticks across the center, in a smooth move, transition will cut the feedforward out abruptly at center, causing a wobble, worst with narrow transition ranges. If you do make the transition range wide, all feedforward benefit is lost in the middle, and 'snap flicks' become hard to achieve.
+У Transition есть ряд ограничений. Оно работает только тогда, когда стики в центре; если вы в плавном повороте, стики не в центре, но неподвижны, вы тоже хотите плавного полёта. Однако в этой ситуации transition гораздо менее эффективно. Кроме того, при перемещении стиков через центр плавным движением transition резко вырежет feedforward в центре, вызвав качание, особенно при узких диапазонах transition. Если вы сделаете диапазон transition широким, весь эффект feedforward теряется в середине, и «резкие флики» становятся труднодостижимыми.
 
-Jitter reduction attenuates feedforward strongly when the sticks are moving slowly, regardless of their absolute position.
+Уменьшение дрожания сильно ослабляет feedforward, когда стики движутся медленно, независимо от их абсолютного положения.
 
-Think of it as a kind of 'dynamic transition' function.
+Думайте об этом как о своего рода «динамическом transition».
 
-The default `jitter_reduction_factor` of 7 works best for most quads with normal radio links, and is suitable for racing, ensuring that tight turns, and high-speed straights, are both smooth and responsive.
+Значение `jitter_reduction_factor` по умолчанию 7 лучше всего работает для большинства квадов с обычными радиолинками и подходит для гонок, обеспечивая плавность и отзывчивость как в тесных поворотах, так и на высокоскоростных прямых.
 
-Experienced race pilots with higher speed links will find that the straight-line sensitivity will be a bit less than normal, because for very small inputs, their feedforward 'push' is attenuated. They may prefer a value of 5. After a few flights we find that the quad 'stays on the intended line' a fair bit better than before, especially during tighter turns, which feel more 'on rails' than before.
+Опытные гонщики с более высокоскоростными линками обнаружат, что чувствительность на прямой будет немного меньше обычной, потому что при очень малых вводах их «толчок» feedforward ослабляется. Возможно, они предпочтут значение 5. После нескольких полётов мы обнаруживаем, что квад «остаётся на намеченной линии» заметно лучше, чем раньше, особенно в более тесных поворотах, которые ощущаются более «как по рельсам», чем прежде.
 
-A value of 12-15 pretty much removes all feedforward from slow smooth inputs, and is what we suggest for freestyle/cinematic. The quad will be equally smooth in straight centered flight and in a sustained tight turns. However, if you flick the sticks, the response will be immediate.
+Значение 12–15 практически убирает весь feedforward при медленных плавных вводах, и это то, что мы предлагаем для фристайла/кинематографичных полётов. Квад будет одинаково плавным и на прямой в центре, и в затяжных тесных поворотах. Однако если вы резко дёрнете стики, реакция будет мгновенной.
 
-How it does this magic is simple, in principle. We look at how much the RC command values change from packet to packet, average the two most recent change amounts, and compare that average to a user-configured threshold. We then fade out the feedforward values when the recent rate of RC change is below the threshold. But when the RC command changes are bigger than the threshold, we let feedforward through, unchanged and without any delay, to give immediate snap responses when we move the sticks quickly.
+То, как это делает свою магию, в принципе просто. Мы смотрим, насколько значения команды RC меняются от пакета к пакету, усредняем две последние величины изменения и сравниваем это среднее с настраиваемым пользователем порогом. Затем мы затухаем значения feedforward, когда недавняя скорость изменения RC ниже порога. Но когда изменения команды RC больше порога, мы пропускаем feedforward без изменений и без какой-либо задержки, чтобы дать мгновенные резкие реакции, когда мы быстро двигаем стиками.
 
-The `jitter_reduction_factor` value is the threshold for the RC Command change, in tenths of a percent of stick travel, below which feed-forward is attenuated. A value of 10 means feedforward will be attenuated progressively for RC command changes of less than 1% per step. Attenuation below the threshold follows a kind of exponential curve, so that with a value of 10, there will be barely 10-20% of the normal feedforward for rcCommand change steps of 0.1% to 0.2% of the full RC range.
+Значение `jitter_reduction_factor` — это порог для изменения команды RC в десятых долях процента хода стика, ниже которого feed-forward ослабляется. Значение 10 означает, что feedforward будет прогрессивно ослабляться при изменениях команды RC менее 1 % за шаг. Ослабление ниже порога следует своего рода экспоненциальной кривой, так что при значении 10 будет едва 10–20 % обычного feedforward при шагах изменения rcCommand от 0,1 % до 0,2 % полного диапазона RC.
 
-Both link frequency and link bit depth have an impact on a suitable jitter reduction value. At low link frequencies, eg 50hz, most RC steps are large, and there really isn't much of a jitter issue to worry about. So the defaults and the suggested freestyle values actually do OK for 50hz to 150hz.
+И частота линка, и разрядность линка влияют на подходящее значение уменьшения дрожания. На низких частотах линка, например 50 Гц, большинство шагов RC велики, и на самом деле нет большой проблемы с дрожанием, о которой стоило бы беспокоиться. Поэтому значения по умолчанию и предложенные фристайл-значения фактически нормально работают для 50–150 Гц.
 
-Higher link speeds, 250Hz and above, run into a problem where there is only a limited number of steps available, and not much time for a change to be detected. Crossfire and FrSky protocols only provide 800 steps across the full RC range, or only 400 steps from center to max position. If the pilot moves the stick slowly over one second to max, some RC steps will be one, and others two, packets high. Small steps like that vary by 100% from step to step, leading to a lot of jitter in feedforward, which thinks that the sticks are shaking massively. The person's intrinsic jitter and the gimbal itself makes jitter noise of at least this magnitude, and feedforward would ordinarily amplify it - just like D amplifies gyro noise.
+Более высокие скорости линка, 250 Гц и выше, сталкиваются с проблемой, когда доступно лишь ограниченное число шагов и не так много времени для обнаружения изменения. Протоколы Crossfire и FrSky обеспечивают только 800 шагов по всему диапазону RC, или только 400 шагов от центра до максимального положения. Если пилот медленно за одну секунду двигает стик до максимума, некоторые шаги RC будут высотой в один, а другие — в два пакета. Такие малые шаги варьируются на 100 % от шага к шагу, что приводит к большому дрожанию в feedforward, который считает, что стики сильно трясутся. Собственное дрожание человека и сам стик создают шум дрожания как минимум такой величины, и feedforward обычно усиливало бы его — так же, как D усиливает шум гироскопа.
 
-This is where the jitter reduction code helps remove that residual noise in higher speed links; its kind of like a dynamic, zero delay filter, applied to feedforward when the signal to noise ratio would be bad. It applies first order filtering to the simple setpoint derivative and second order filtering to the boost element.
+Здесь код уменьшения дрожания помогает убрать этот остаточный шум на более высокоскоростных линках; это своего рода динамический фильтр с нулевой задержкой, применяемый к feedforward, когда отношение сигнал/шум было бы плохим. Он применяет фильтрацию первого порядка к простой производной уставки и фильтрацию второго порядка к элементу буста.
 
-Hence the jitter reduction system markedly reduces gimbal jitter on all systems, but is most effective, and important, in higher link rate systems with only 800 steps. For that reason we suggest keeping it at the default value on all RC links, increasing it for freestyle and cinematic, and maybe dropping back to 5 but only on clean RC links for race purposes.
+Таким образом, система уменьшения дрожания заметно снижает дрожание стиков во всех системах, но наиболее эффективна и важна в системах с более высокой частотой линка, имеющих только 800 шагов. По этой причине мы предлагаем оставлять значение по умолчанию на всех радиолинках, увеличивать его для фристайла и кинематографичных полётов, а возможно, снижать до 5 — но только на чистых радиолинках и для гонок.
 
-The newer 11 and 12 bit RC link protocols with 2000 steps will provide better resolution, however gimbal noise will remain a problem, and hence the jitter reduction code is likely to remain needed for the foreseeable future.
+Более новые 11- и 12-битные протоколы радиолинка с 2000 шагами обеспечат лучшее разрешение, однако шум стиков останется проблемой, и поэтому код уменьшения дрожания, вероятно, останется нужным в обозримом будущем.
 
-For more detail see [PR #10670](https://github.com/betaflight/betaflight/pull/10670)
+Дополнительные сведения см. в [PR #10670](https://github.com/betaflight/betaflight/pull/10670)
 
-## Feedforward smoothing settings for faster Rx links
+## Настройки сглаживания Feedforward для более быстрых Rx-линков {#feedforward-smoothing-settings-for-faster-rx-links}
 
-The old `ff_smooth_factor` code has been updated, and it is now named `feedforward_smooth_factor`. It provides second order step height smoothing for boost, as well as the usual first order smoothing to the simple derivative. This gives more effective smoothing of the boost signal with less delay to the simple derivative.
+Старый код `ff_smooth_factor` обновлён, и теперь он называется `feedforward_smooth_factor`. Он обеспечивает сглаживание высоты шага второго порядка для буста, а также обычное сглаживание первого порядка для простой производной. Это даёт более эффективное сглаживание сигнала буста с меньшей задержкой для простой производной.
 
-A suitable starting value of 25 is adequate for most builds.
+Подходящего начального значения 25 достаточно для большинства сборок.
 
-For 250hz RC links, you should set `feedforward_smooth_factor` to 40-50, and `feedforward_averaging` to `2_point`.
+Для радиолинков 250 Гц вам следует задать `feedforward_smooth_factor` равным 40–50, а `feedforward_averaging` — `2_point`.
 
-For 500hx RC links, you **must** set `feedforward_smooth_factor` to 65-70, and `feedforward_averaging` to `2_point`.
+Для радиолинков 500 Гц вы **обязаны** задать `feedforward_smooth_factor` равным 65–70, а `feedforward_averaging` — `2_point`.
 
-### Other Feedforward changes
+### Другие изменения Feedforward {#other-feedforward-changes}
 
-A number of small, but significant, feedforward changes result in a smoother signal with less delay.
+Ряд небольших, но значимых изменений feedforward даёт более плавный сигнал с меньшей задержкой.
 
-All parameters in the CLI that relate to feedforward now start with `feedforward`, not `ff_`. Go `get feed` to list them all.
+Все параметры в CLI, относящиеся к feedforward, теперь начинаются с `feedforward`, а не с `ff_`. Выполните `get feed`, чтобы вывести их все.
 
-`feedforward_averaging` is now set to 'off' by default, since most builds won't require it. It should be set to `3_POINT` to provide three point moving averaging for old Crossfire 150 links. All 500hz RC links and nearly all 250hz RC links benefit from `2_POINT` feedforward averaging, but the new jitter reduction code means that most links running below 250hz (FrSky, Crossfire, etc) do not require any feedforward averaging.
+`feedforward_averaging` теперь по умолчанию задано как 'off', поскольку большинству сборок оно не понадобится. Его следует задать как `3_POINT`, чтобы обеспечить усреднение по трём точкам для старых линков Crossfire 150. Все радиолинки 500 Гц и почти все радиолинки 250 Гц выигрывают от усреднения feedforward по `2_POINT`, но новый код уменьшения дрожания означает, что большинству линков ниже 250 Гц (FrSky, Crossfire и т. д.) не требуется никакого усреднения feedforward.
 
-`feedforward_max_rate_limit` replaces `ff_max_rate_limit` and is the value that pulls back on feedforward as the sticks approach their maximum rate, minimising overshoot when hitting max stick position. A bug that limited its usefulness has been fixed. The default value of 90 works best for most quads. Under-powered quads may need 100.
+`feedforward_max_rate_limit` заменяет `ff_max_rate_limit` и представляет собой значение, которое тянет feedforward назад, когда стики приближаются к своему максимальному rate, минимизируя перерегулирование при достижении максимального положения стиков. Ошибка, ограничивавшая его полезность, исправлена. Значение по умолчанию 90 лучше всего работает для большинства квадов. Квадам с недостаточной мощностью может понадобиться 100.
 
-Duplicate packet interpolation has been improved. Since duplicates occur frequently at slow stick movement speeds, we now use the jitter reduction value to attenuate the interpolation process, so that we interpolate very little when the sticks are moving very slowly.
+Интерполяция дублирующихся пакетов улучшена. Поскольку дубликаты часто возникают при медленных движениях стика, теперь мы используем значение уменьшения дрожания для ослабления процесса интерполяции, так что мы интерполируем очень мало, когда стики движутся очень медленно.
 
-These changes give us a much smoother but super responsive feedforward system.
+Эти изменения дают нам гораздо более плавную, но супер-отзывчивую систему feedforward.
 
-## AntiGravity improvements
+## Улучшения AntiGravity {#antigravity-improvements}
 
-Antigravity now increases P during hard throttle chops, since the abrupt change in pitch angle needs more than I term response to control it. Additionally, the timing of the I boost has been changed to better match the timing of the wobble.
+Теперь антигравитация увеличивает P при резких сбросах газа, поскольку резкое изменение угла тангажа требует для контроля больше, чем отклик члена I. Кроме того, тайминг буста I изменён, чтобы лучше соответствовать таймингу качания.
 
-The default is now only 3.5, reflecting the greater efficiency of the new code.
+Значение по умолчанию теперь всего 3.5, что отражает большую эффективность нового кода.
 
-CAUTION: it is unwise to run very high AntiGravity values in 4.3, because you run the risk of significant P and I wobble during throttle chops.
+ОСТОРОЖНО: неразумно использовать очень высокие значения AntiGravity в 4.3, потому что вы рискуете получить значительное качание P и I при сбросах газа.
 
-Stick to values close to defaults.
+Придерживайтесь значений, близких к значениям по умолчанию.
 
-If you do want to increase AntiGravity, test it methodically. High values, eg 5 or more, may not achieve much more than normal values; use the lowest value consistent with reasonable control.
+Если вы всё же хотите увеличить AntiGravity, тестируйте его методично. Высокие значения, например 5 или больше, могут дать не намного больше, чем обычные значения; используйте наименьшее значение, совместимое с разумным контролем.
 
-See [#10163](https://github.com/betaflight/betaflight/pull/10163) for more detail.
+Дополнительные сведения см. в [#10163](https://github.com/betaflight/betaflight/pull/10163).
 
-## Dynamic gyro filter expo curve
+## Экспоненциальная кривая динамического фильтра гироскопа {#dynamic-gyro-filter-expo-curve}
 
-`dyn_lpf_gyro_curve_expo` allows the dynamic lowpass filter cutoff value to rise more quickly with throttle increases than it used to. It works much the same as the D lowpass expo.
+`dyn_lpf_gyro_curve_expo` позволяет значению среза динамического lowpass-фильтра расти быстрее с увеличением газа, чем раньше. Работает почти так же, как экспонента lowpass D.
 
-This reduces delay at higher throttle positions. If you get significantly more high frequency noise at higher throttle, reduce the amount of expo, or reduce the upper value of the dynamic lowpass cutoff.
+Это уменьшает задержку на более высоких положениях газа. Если на более высоком газу у вас значительно больше высокочастотного шума, уменьшите величину экспоненты или уменьшите верхнее значение среза динамического lowpass.
 
-For graphs see [PR9486](https://github.com/betaflight/betaflight/pull/9486).
+Графики см. в [PR9486](https://github.com/betaflight/betaflight/pull/9486).
 
-## Improved dynamic idle
+## Улучшенный динамический холостой ход {#improved-dynamic-idle}
 
-The new dynamic idle code now uses a full PID controller, and is much simpler to configure. It improves desync resistance and low throttle authority.
+Новый код динамического холостого хода теперь использует полноценный PID-контроллер и гораздо проще в настройке. Он улучшает устойчивость к десинкам и управляемость на малом газу.
 
-Do not follow the old 4.2 instructions. You don't need to measure RPM in the motors tab any more. All you have to do is:
+Не следуйте старым инструкциям из 4.2. Вам больше не нужно измерять обороты на вкладке motors. Всё, что нужно сделать:
 
-- enable DShot Telemetry
-- go to the PID tuning tab and set Dynamic Idle Min RPM to a value between 30 and 40 (ie, a minimum idle speed of 3000 to 4000 RPM).
+- включить DShot Telemetry
+- перейти на вкладку PID tuning и задать Dynamic Idle Min RPM значение от 30 до 40 (то есть минимальную скорость холостого хода от 3000 до 4000 об/мин).
 
-NOTES:
+ПРИМЕЧАНИЯ:
 
-- If DShot Telemetry is enabled, but it isn't working properly, you won't be able to arm.
-- DShot Telemetry must be enabled for RPM filtering or Dynamic Idle to work.
-- If DShot Telemetry is not enabled, Dynamic Idle will be disabled, and the 'static' DShot Idle percentage will be used.
-- When Dynamic Idle is active, DShot Idle is rendered inactive, and is greyed out.
-- There is no need to adjust DShot Idle to use Dynamic Idle. Leave it at whatever value you find works best.
-- If the ESC supports DShot telemetry, you can now use Dynamic Idle even if you prefer not to use RPM filtering
+- Если DShot Telemetry включена, но не работает должным образом, вы не сможете армироваться.
+- DShot Telemetry должна быть включена, чтобы работала RPM-фильтрация или Dynamic Idle.
+- Если DShot Telemetry не включена, Dynamic Idle будет отключён и будет использоваться «статический» процент DShot Idle.
+- Когда Dynamic Idle активен, DShot Idle становится неактивным и затеняется.
+- Нет необходимости регулировать DShot Idle, чтобы использовать Dynamic Idle. Оставьте его на том значении, которое, по вашему мнению, работает лучше всего.
+- Если ESC поддерживает телеметрию DShot, теперь вы можете использовать Dynamic Idle, даже если предпочитаете не использовать RPM-фильтрацию
 
-The new code in 4.3 does not require any special adjustments to the DShot Idle percent value; just leave it at whatever value works best in the non-dynamic idle setting.
+Новый код в 4.3 не требует каких-либо специальных изменений значения процента DShot Idle; просто оставьте его на том значении, которое лучше всего работает в режиме без динамического холостого хода.
 
-On arming, and until airmode is active, you will not get the full Dynamic Idle minimum RPM. Your motors won't spin super fast on first arming, because there is a limit on the drive to the motors until Airmode activates. Dynamic Idle therefore acts as a kind of sophisticated 'idle up' function that provides all the benefits of the old manual in-flight idle-up switches, but without the drawbacks.
+При армировании и до активации airmode вы не получите полные минимальные обороты Dynamic Idle. Ваши моторы не будут раскручиваться очень быстро при первом армировании, потому что до активации Airmode существует ограничение на привод моторов. Таким образом, Dynamic Idle действует как своего рода продвинутая функция «повышенного холостого хода», которая даёт все преимущества старых ручных переключателей in-flight idle-up, но без их недостатков.
 
-With high minimum RPM, the motors retain RPM at all times, leading to more responsiveness at zero throttle, cleaner flips and rolls, and neater turns. At high values, the slowest motors will provide thrust during flips, rather than almost stalling, and the quad will tend to perform a kind of circle in the sky. The same happens on 180 degree turns, which become little arcs.
+При высоких минимальных оборотах моторы сохраняют обороты всё время, что даёт большую отзывчивость на нулевом газу, более чистые сальто и бочки и более аккуратные повороты. При высоких значениях самые медленные моторы будут давать тягу во время сальто, а не почти останавливаться, и квад будет стремиться описывать своего рода круг в небе. То же происходит при разворотах на 180 градусов, которые превращаются в небольшие дуги.
 
-Also, with high minimum RPM high, the quad will be slower to lose altitude in 'right-side-up' flat throttle chops, because the motors will generate some upwards thrust all the time. This isn't all that bad, and will also enhance stability and authority in these moves, which can otherwise suffer badly from propwash.
+Кроме того, при высоких минимальных оборотах квад будет медленнее терять высоту при резких сбросах газа в перевёрнутом положении, потому что моторы будут постоянно создавать некоторую тягу вверх. Это не так уж плохо и также усилит стабильность и управляемость в этих манёврах, которые иначе могут сильно страдать от propwash.
 
-In both cases, high minimum RPM helps avoid propwash since you tend to always move through clean air; this make a lot of sense when flying freestyle or fast racing.
+В обоих случаях высокие минимальные обороты помогают избежать propwash, поскольку вы, как правило, всегда движетесь через чистый воздух; это имеет большой смысл при полётах в стиле фристайл или быстрых гонках.
 
-With high minimum RPM, a big punch upwards followed by a 180 turn to inverted, and a hard throttle cut, will not float upwards quite as high, because the motors will deliver more downwards thrust because RPM will be higher than otherwise. However, when the quad starts falling downwards, and the airflow into to the props allows dynamic idle to cut drive to the motors, the motor drive can fall to zero, and the inverted hang should be not much different from usual.
+При высоких минимальных оборотах сильный импульс вверх, за которым следует разворот на 180 градусов в перевёрнутое положение и жёсткий сброс газа, не будет всплывать вверх так высоко, потому что моторы будут создавать больше тяги вниз, поскольку обороты будут выше, чем иначе. Однако когда квад начинает падать вниз и поток воздуха на пропеллеры позволяет динамическому холостому ходу отсекать привод моторов, привод моторов может упасть до нуля, и удержание в перевёрнутом положении должно быть не сильно отличаться от обычного.
 
-For maximum inverted hang time, and probably for Line Of Sight flying, use the lowest minimum RPM value that avoids desyncs.
+Для максимального времени удержания в перевёрнутом положении и, вероятно, для полётов в пределах прямой видимости используйте наименьшее значение минимальных оборотов, которое предотвращает десинки.
 
-Most users with desync-prone setups will find that Dynamic Idle solves their problems. As you move the minimum RPM upwards, the chance of a desync decreases, and vice versa.
+Большинство пользователей со склонными к десинкам конфигурациями обнаружат, что Dynamic Idle решает их проблемы. По мере увеличения минимальных оборотов вероятность десинка уменьшается, и наоборот.
 
-If Dynamic Idle doesn't work for you, set it to zero and you will revert to the static DShot Idle Percent method.
+Если Dynamic Idle вам не подходит, задайте его равным нулю, и вы вернётесь к статическому методу DShot Idle Percent.
 
-The new code is so good that many of my quads can fly with only 1000 rpm as a minimum dynamic idle RPM. The prop blades are visible turning slowly during LOS flips and rolls, but they don't desync. I wouldn't recommend going that low unless you had a particular curiosity to see how low you can go.
+Новый код настолько хорош, что многие мои квады могут летать с минимальными оборотами динамического холостого хода всего 1000 об/мин. Лопасти пропеллеров видны медленно вращающимися во время сальто и бочек в пределах прямой видимости, но десинков нет. Я бы не рекомендовал опускаться так низко, если только у вас нет особого любопытства посмотреть, насколько низко можно опуститься.
 
-For most general freestyle or racing applications, a minimum RPM of 4000 usually works really well.
+Для большинства общих фристайл- или гоночных применений минимальные обороты 4000 обычно работают действительно хорошо.
 
-Tuning:
+Настройка:
 
-In place of the `idle_adjustment_speed` and `idle_p` tuning settings, we now have a PID controller. This provides more precise RPM control.
+Вместо настроек `idle_adjustment_speed` и `idle_p` теперь у нас есть PID-контроллер. Это обеспечивает более точное управление оборотами.
 
-Typically higher power quads will need lower P values, eg 40 for a strong 6S build, and those with lower authority may benefit from higher PID values.
+Обычно квадам с большей мощностью нужны более низкие значения P, например 40 для мощной сборки 6S, а тем, у кого меньше управляемости, могут принести пользу более высокие значения PID.
 
-The best way to check RPM control stability is to log with the appropriate Debug, and do some flat drops at zero throttle. If the RPM value oscillates, try less P. If it is stable during the drop, but transiently drops below target on the chop, add more D and/or more P.
+Лучший способ проверить стабильность управления оборотами — вести лог с соответствующей отладкой и сделать несколько плоских падений на нулевом газу. Если значение оборотов колеблется, попробуйте меньше P. Если оно стабильно во время падения, но кратковременно опускается ниже цели при сбросе, добавьте больше D и/или больше P.
 
-For more detail see [PR #10294](https://github.com/betaflight/betaflight/pull/10294)
+Дополнительные сведения см. в [PR #10294](https://github.com/betaflight/betaflight/pull/10294)
 
-## Linear and Dynamic mixer options
+## Опции линейного и динамического микшера {#linear-and-dynamic-mixer-options}
 
-When airmode is active, the default betaflight mixer prioritises PID authority over throttle. Anytime a motor might need to be driven 'below zero' in order to maintain authority, throttle is increased by airmode so that the requested motor differential can be achieved.
+Когда airmode активен, микшер Betaflight по умолчанию отдаёт приоритет управляемости PID над газом. Каждый раз, когда мотор, возможно, нужно было бы вести «ниже нуля» для сохранения управляемости, газ увеличивается airmode, чтобы можно было достичь запрошенного дифференциала моторов.
 
-This airmode-driven throttle increase is the only reason why we can flip and roll 'normally' at zero throttle.
+Это увеличение газа под управлением airmode — единственная причина, по которой мы можем выполнять сальто и бочки «нормально» на нулевом газу.
 
-However, there are downsides. Airmode leads to strong reactions on impacts; the quad will get more throttle and climb. There is a fairly abrupt change in authority once the limits that Airmode can provide are reached.
+Однако есть и недостатки. Airmode приводит к сильным реакциям на удары; квад получит больше газа и начнёт набирать высоту. Есть довольно резкое изменение управляемости, когда достигаются пределы, которые может обеспечить Airmode.
 
-These alternate mixer models change the relative emphasis between throttle authority and PID control.
+Эти альтернативные модели микшера меняют относительный акцент между приоритетом газа и управлением PID.
 
-They may have some use in smooth cinematic flying styles, providing a kind of partial airmode effect with less bounce on landing at the expense of limited low throttle PID performance in quicker moves. If interested, just fly and see if you like them or not.
+Они могут быть полезны в плавных кинематографичных стилях полёта, обеспечивая своего рода частичный эффект airmode с меньшим отскоком при посадке ценой ограниченной производительности PID на малом газу в быстрых манёврах. Если вам интересно, просто полетайте и посмотрите, нравятся они вам или нет.
 
-For more detail see [PR #10370](https://github.com/betaflight/betaflight/pull/10370)
+Дополнительные сведения см. в [PR #10370](https://github.com/betaflight/betaflight/pull/10370)
 
-## Feedforward in Level and Horizon Modes
+## Feedforward в режимах Level и Horizon {#feedforward-in-level-and-horizon-modes}
 
-In 4.3, feedforward now is available in Level, Level Race, and Horizon modes.
+В 4.3 feedforward теперь доступен в режимах Level, Level Race и Horizon.
 
-In Level Mode, this results in a more immediate response when moving the sticks to change the angle of the quad. The quad should more promptly assume your new intended angle.
+В режиме Level это даёт более мгновенную реакцию при перемещении стиков для изменения угла квада. Квад должен быстрее принимать ваш новый намеченный угол.
 
-In Horizon Mode, while flying aggressively, the behavior is now nearly exactly the same as acro, with all the benefits that feedforward brings in terms of immediate stick response and reduced overshoot. It feels great!
+В режиме Horizon при агрессивном полёте поведение теперь почти точно такое же, как в acro, со всеми преимуществами, которые даёт feedforward с точки зрения мгновенной реакции на стик и уменьшенного перерегулирования. Ощущается отлично!
 
-If you're a beginner and you find Level too twitchy, reduce the feedforward value in the PIDs.
+Если вы новичок и находите режим Level слишком дёрганым, уменьшите значение feedforward в PID.
 
-For more detail see [PR #10778](https://github.com/betaflight/betaflight/pull/10778)
+Дополнительные сведения см. в [PR #10778](https://github.com/betaflight/betaflight/pull/10778)
 
-## Actual Rates as the new Betaflight default
+## Actual Rates — новый режим по умолчанию в Betaflight {#actual-rates-as-the-new-betaflight-default}
 
-Starting from 4.3, Actual Rates will be the new Betaflight default. See PR #10724 for graphs and more information.
+Начиная с 4.3, Actual Rates будет новым режимом по умолчанию в Betaflight. Графики и дополнительную информацию см. в PR #10724.
 
-`ACTUAL` rates lets you set both the target center sensitivity and the maximum roll rate in degrees/second.
+`ACTUAL` rates позволяет задать как целевую чувствительность в центре, так и максимальный rate крена в градусах в секунду.
 
-The two values are independent of each other.
+Два значения независимы друг от друга.
 
-Expo shifts the transition point between the two rates to be closer to center (at zero) or further out (at max).
+Expo сдвигает точку перехода между двумя rates ближе к центру (при нуле) или дальше наружу (при максимуме).
 
-This online calculator allows visualisation of Betaflight rates vs Actual Rates.
+Этот онлайн-калькулятор позволяет визуализировать Betaflight rates и Actual Rates.
 
-The new defaults are NOT exactly the same as the old Betaflight rates. Although the max rate is the same (670 deg/s), the new defaults are softer in the center (center sensitivity of 70, compared to about 200 in Betaflight's old defaults), and more responsive further out. See the [image in the pull request](https://github.com/betaflight/betaflight/pull/10724).
+Новые значения по умолчанию НЕ совпадают в точности со старыми rates Betaflight. Хотя максимальный rate тот же (670 град/с), новые значения по умолчанию мягче в центре (чувствительность в центре 70 по сравнению примерно с 200 в старых значениях по умолчанию Betaflight) и более отзывчивы дальше от центра. См. [изображение в pull request](https://github.com/betaflight/betaflight/pull/10724).
 
-It is hoped that these will be easier to learn on and better suited to freestyle.
+Есть надежда, что на них будет легче учиться и они лучше подойдут для фристайла.
 
-Some experienced race pilots use 200deg/s center sensitivity and 620 max, with no expo. With the jitter reduction code, 200deg/s gives very quick turn-in but remains smooth and controllable in tight turns. Others prefer lower values.
+Некоторые опытные гонщики используют чувствительность в центре 200 град/с и максимум 620 без expo. С кодом уменьшения дрожания 200 град/с даёт очень быстрый вход в поворот, но остаётся плавным и контролируемым в тесных поворотах. Другие предпочитают меньшие значения.
 
-Betaflight rates users can use this [rates calculator](https://www.desmos.com/calculator/r5pkxlxhtb) to find an Actual rates equivalent to what they currently fly. For instance, center of 200, max 670, and expo of 0.58 results in the original default Betaflight rates curve.
+Пользователи Betaflight rates могут использовать этот [калькулятор rates](https://www.desmos.com/calculator/r5pkxlxhtb), чтобы найти эквивалент Actual rates для того, что они летают сейчас. Например, центр 200, максимум 670 и expo 0.58 дают исходную кривую rates Betaflight по умолчанию.
 
-If a user pastes in their Betaflight rates numbers from say a 'diff all', the `rates_type` information will not be included. The result will be that Actual Rates will be active, but with Betaflight CLI numbers. The quad will be un-flyable! That's why its a bad idea to copy and paste diff all's. Be sure to recreate your Rates manually, or, if you do a copy and paste, be sure to include the `rates_type` line from the CLI dump command when pasting your rates in.
+Если пользователь вставит свои числа Betaflight rates, скажем, из 'diff all', информация `rates_type` не будет включена. В результате будут активны Actual Rates, но с числами Betaflight CLI. Квад станет неуправляемым! Вот почему плохая идея копировать и вставлять diff all. Обязательно воссоздайте свои Rates вручную или, если вы копируете и вставляете, обязательно включите строку `rates_type` из команды CLI dump при вставке своих rates.
 
-For more detail see [PR #10724](https://github.com/betaflight/betaflight/pull/10724)
+Дополнительные сведения см. в [PR #10724](https://github.com/betaflight/betaflight/pull/10724)
 
-## PT2 and PT3 lowpass filtering options
+## Опции lowpass-фильтрации PT2 и PT3 {#pt2-and-pt3-lowpass-filtering-options}
 
-In the past, the second-order Biquad filter was available as an option for gyro and D smoothing, when first-order filtering wasn't enough. Sometimes this was the case with Bosch gyros. However, we have learned that the Biquad can oscillate with step inputs and will overshoot some inputs with frequency content near cutoff. 4.3 no longer uses the Biquad for any lowpass filtering. Biquad filtering is still an option for both gyro and D lowpass filtering for those who feel it has specific benefit there.
+В прошлом фильтр Biquad второго порядка был доступен как опция для сглаживания гироскопа и D, когда фильтрации первого порядка было недостаточно. Иногда так было с гироскопами Bosch. Однако мы узнали, что Biquad может колебаться при ступенчатых входах и давать перерегулирование на некоторых входах с частотным содержанием вблизи среза. В 4.3 Biquad больше не используется для какой-либо lowpass-фильтрации. Биквадная фильтрация по-прежнему остаётся опцией как для lowpass-фильтрации гироскопа, так и для D для тех, кто считает, что она даёт там конкретную пользу.
 
-If your craft needed second order gyro filtering, we recommend the PT2 option, which works much the same as stacked PT1 filters, but with the cutoff adjusted to be correct. The PT2 filtering option provides less delay than the equivalent Biquad filter, though a bit less filtering, and is recommended to be used instead of the Biquad filter. PT3 filtering provides more filtering and delay than the equivalent Biquad filter and is not normally needed for gyro or D filtering.
+Если вашему аппарату требовалась фильтрация гироскопа второго порядка, мы рекомендуем опцию PT2, которая работает почти так же, как каскадированные PT1-фильтры, но со срезом, скорректированным для правильности. Опция фильтрации PT2 даёт меньшую задержку, чем эквивалентный фильтр Biquad, хотя и немного меньше фильтрации, и рекомендуется к использованию вместо фильтра Biquad. Фильтрация PT3 даёт больше фильтрации и задержки, чем эквивалентный фильтр Biquad, и обычно не нужна для фильтрации гироскопа или D.
 
-Compared to a PT1, filter delay increases by about 60% with a PT2 and doubles with a PT3.
+По сравнению с PT1 задержка фильтра увеличивается примерно на 60 % с PT2 и удваивается с PT3.
 
-For more detail see [PR #10727](https://github.com/betaflight/betaflight/pull/10727)
+Дополнительные сведения см. в [PR #10727](https://github.com/betaflight/betaflight/pull/10727)
 
-## CrossfireV3 and Ghost RC link improvements
+## Улучшения радиолинков CrossfireV3 и Ghost {#crossfirev3-and-ghost-rc-link-improvements}
 
-4.3 has a fully float based internal RC data path, resulting in no aliasing or loss of resolution regardless of RC packet contents. We also support Crossfire V3 and 11bit Ghost protocols.
+4.3 имеет полностью float-ориентированный внутренний путь данных RC, что даёт отсутствие алиасинга или потери разрешения независимо от содержимого пакетов RC. Мы также поддерживаем протоколы Crossfire V3 и 11-битный Ghost.
 
-We also better support very low frequency link rates - down to 16hz - by constraining the RC smoothing, and avoiding false packet timeout errors which would otherwise trash feedforward And we support up to 1000hz links by allowing deviations to 950ns without declaring an error.
+Мы также лучше поддерживаем очень низкочастотные скорости линка — вплоть до 16 Гц — за счёт ограничения сглаживания RC и избегания ложных ошибок тайм-аута пакетов, которые иначе испортили бы feedforward. И мы поддерживаем линки до 1000 Гц, допуская отклонения до 950 нс без объявления ошибки.
 
-Blackbox logs now show un-smoothed rcCommand, and the RC and feedforward debugs show un-smoothed Roll setpoint and other useful data for RC link quality and resolution checking.
+Логи Blackbox теперь показывают несглаженный rcCommand, а отладочные данные RC и feedforward показывают несглаженную уставку крена и другие полезные данные для проверки качества и разрешения радиолинка.
 
-## Improved altitude estimation with baro and gps
+## Улучшенная оценка высоты с помощью баро и gps {#improved-altitude-estimation-with-baro-and-gps}
 
-When you have both GPS and baro and fly without waiting for GPS fix, there was wrong altitude estimation (up to 100 meters error). Now it's fixed. Baro is used until GPS captures required number of sats. New cli options introduced to configure behavior:
+Когда у вас есть и GPS, и баро, и вы летаете, не дожидаясь фикса GPS, была неправильная оценка высоты (с ошибкой до 100 метров). Теперь это исправлено. Баро используется до тех пор, пока GPS не захватит необходимое число спутников. Введены новые опции CLI для настройки поведения:
 
-`position_alt_gps_min_sats` - the required number of sats to start using both GPS and baro.
-`position_alt_baro_fallback_sats` - the required number of sats to stop using GPS and switch back to baro.
+`position_alt_gps_min_sats` — необходимое число спутников, чтобы начать использовать и GPS, и баро.
+`position_alt_baro_fallback_sats` — необходимое число спутников, чтобы перестать использовать GPS и вернуться к баро.
 
-You can increase those values if you have a good GPS receiver that quickly receives many sats. Or decrease them if you have not so good hardware / zone. Also you should lower values if you have a bad baro and want to switch to GPS as early as possible.
+Вы можете увеличить эти значения, если у вас хороший GPS-приёмник, который быстро захватывает много спутников. Или уменьшить их, если у вас не очень хорошее оборудование или зона. Также вам следует снизить значения, если у вас плохой баро и вы хотите как можно раньше переключиться на GPS.
 
-## Configurator improvements
+## Улучшения Configurator {#configurator-improvements}
 
-Configurator has been overhauled with support for the new Sliders and the new Presets tab.
+Configurator переработан с поддержкой новых ползунков и новой вкладки Presets.
 
-New motor mapping and motor rotation functions in the Motors tab make those frustrating tasks much easier.
+Новые функции назначения моторов и направления вращения моторов на вкладке Motors делают эти раздражающие задачи гораздо проще.
 
-Before flashing, we have a new "Auto-Detect" function that selects the correct firmware for your board, with the ability to re-check
+Перед прошивкой у нас есть новая функция «Auto-Detect», которая выбирает правильную прошивку для вашей платы с возможностью повторной проверки
 
-The interface itself has been tidied up, and a bunch of bugs have been fixed.
+Сам интерфейс приведён в порядок, и исправлено множество ошибок.
 
 ---
 
-### Credits
+### Благодарности {#credits}
 
-**- Firmware PR management - Mikeller**
+**- Управление PR прошивки — Mikeller**
 
-**- Configurator and Blackbox - Haslinghuis, Limon, Asizon, ctzsnooze, McGiverGim, Mikeller, Blckmn **
+**- Configurator и Blackbox — Haslinghuis, Limon, Asizon, ctzsnooze, McGiverGim, Mikeller, Blckmn **
 
-**- Presets - Limon, Mikeller, ctzsnooze**
+**- Presets — Limon, Mikeller, ctzsnooze**
 
-**- Sliders - Haslinghuis, UAVTech/spatzengr, IllusionFPV, Asizon, ctzsnooze**
+**- Ползунки — Haslinghuis, UAVTech/spatzengr, IllusionFPV, Asizon, ctzsnooze**
 
-**- Looptime, scheduler, DMA, Gyro EXTI, improved logging and OSD efficiency - Steve C Evans, many massive PR's :-)**
+**- Looptime, планировщик, DMA, Gyro EXTI, улучшенное логирование и эффективность OSD — Steve C Evans, множество масштабных PR :-)**
 
-**- Multi dynamic SDFT notch, filters - Karatebrot #10554**
+**- Множественный динамический SDFT notch, фильтры — Karatebrot #10554**
 
-**- RPM crossfading - Karatebrot #10757**
+**- Кроссфейд RPM — Karatebrot #10757**
 
-**- RC smoothing - ctzsnooze #10629, #10650**
+**- Сглаживание RC — ctzsnooze #10629, #10650**
 
-**- Feedforward jitter reduction - ctzsnooze #10670**
+**- Уменьшение дрожания Feedforward — ctzsnooze #10670**
 
-**- Feedforward smoothing - ctzsnooze - #10164**
+**- Сглаживание Feedforward — ctzsnooze — #10164**
 
-**- Antigravity - ctzsnooze #10163**
+**- Antigravity — ctzsnooze #10163**
 
-**- Expo on Gyro LPF - IllusionFPV #10239**
+**- Expo на Gyro LPF — IllusionFPV #10239**
 
-**- Linear and Dynamic mixer options - TylerCorleone, BorisB #10370**
+**- Опции линейного и динамического микшера — TylerCorleone, BorisB #10370**
 
-**- Dynamic idle improvements - ctzsnooze #10294**
+**- Улучшения динамического холостого хода — ctzsnooze #10294**
 
-\*\*- ELRS over SPI - Phobos, Joe, Alessandro
+\*\*- ELRS over SPI — Phobos, Joe, Alessandro
 
-**- Configurator brilliance - Haslinghuis, McGiverGim, Limon, Asizon**
+**- Блеск Configurator — Haslinghuis, McGiverGim, Limon, Asizon**
 
-**- LUA Script - klutvott123, kristjanbjarni, codecae**
+**- Скрипт LUA — klutvott123, kristjanbjarni, codecae**
 
-**- Feedforward in level and horizon - ctzsnooze #10778**
+**- Feedforward в level и horizon — ctzsnooze #10778**
 
-**- PT2 and PT3 lowpass filter options - ctzsnooze #10727**
+**- Опции lowpass-фильтра PT2 и PT3 — ctzsnooze #10727**
 
-**- RC Link improvements - TBS #10675, Stepan Dalecky #10801**
+**- Улучшения радиолинка RC — TBS #10675, Stepan Dalecky #10801**
 
-**- default to Actual rates - ctzsnooze #10724**
+**- Actual rates по умолчанию — ctzsnooze #10724**
 
-**- 4.3 Tuning Notes - ctzsnooze, editing by SupaflyFPV**
+**- Заметки о настройке 4.3 — ctzsnooze, редактура SupaflyFPV**
 
-**- Bugfixes - lots of people!**
+**- Исправления ошибок — множество людей!**
 
-**- Keeping everyone and everything on track - blckmn, mikeller**
+**- Удержание всех и всего на верном пути — blckmn, mikeller**
 
-- Encouragement and testing - **Brian White, James, SugarK, Cory Ibanez, Tehllama42, SupaflyFPV, UAVTech, QuadMcFly, Limon, bizmar**, and so many others : **thank you!**
+- Поддержка и тестирование — **Brian White, James, SugarK, Cory Ibanez, Tehllama42, SupaflyFPV, UAVTech, QuadMcFly, Limon, bizmar**, и многие-многие другие: **спасибо вам!**
