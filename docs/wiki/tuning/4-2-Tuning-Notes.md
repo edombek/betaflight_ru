@@ -2,47 +2,47 @@
 sidebar_position: 11
 ---
 
-# Betaflight 4.2 Tuning Notes
+# Заметки о настройке Betaflight 4.2 {#betaflight-42-tuning-notes}
 
-[Betaflight 4.2](https://github.com/betaflight/betaflight/releases) brings:
+[Betaflight 4.2](https://github.com/betaflight/betaflight/releases) приносит:
 
-- [More accurate loop times](#more-accurate-loop-times) - improved RPM filter performance
-- [Improved feed forward](#improved-feed-forward) - smoother flight, with snippets to optimise averaging and smoothing settings for [race to cinematic purposes](#quick-settings)
-- [Dynamic D filter expo curve](#dynamic-d-filtering-expo) - improved propwash by raising D filter cutoffs faster as you throttle up
-- [Dynamic battery sag compensation](#dynamic-battery-sag-compensation) - consistent responsive throttle and PID 'feel' through the entire flight
-- [New rates modes](#new-rates-modes) - more intuitive adjustment of the parameters that matter, and ultra low expo possibilities for race and cinematic use
-- [Improved dynamic notch filter](#improved-dynamic-notch-filter) - better noise rejection, simplified min/max configuration.
-- [Automatic anti-yaw spin configuration](#automatic-anti-yaw-spin-configuration) - stops yaw spins more quickly
-- [Antigravity gain independent of I values](#antigravity-gain-independent-of-i-values) - if you change I, the strength of the anti-gravity effect will not change
-- [Simpler and better RC smoothing](#rc-smoothing-improvements) - careful optimisation of the default auto smoothing method means that manual smoothing should almost never be required
-- [Iterm Relax works properly in setpoint mode](#iterm-relax-works-properly-in-setpoint-mode) - fixes a bug in 4.0 and 4.1 where lowering the cutoff in setpoint mode achieved very little. Now that setpoint mode works properly (at last), users who moved to gyro mode should go back to setpoint mode. Default iterm_relax_cutoff reduced to 15 to give better bounce back suppression on lower authority quads.
-- [NFE Race Mode](#nfe-race-mode) - an interesting flight mode with acro on pitch, self-levelling on roll
-- [Configurator 10.7](#configurator-improvements) - many improvements, notably displaying the graphics of the different rates types properly
-- [OSD Improvements](#osd-improvements) - the logo can now be shown briefly every time you arm, CRSF displays both mode and strength; camera frame, distance from home, and efficiency added.
+- [Более точное время цикла](#more-accurate-loop-times) — улучшенная работа RPM-фильтра
+- [Улучшенный feed forward](#improved-feed-forward) — более плавный полёт, с фрагментами для оптимизации усреднения и сглаживания под [гонки и кинематографичность](#quick-settings)
+- [Экспоненциальная кривая динамического D-фильтра](#dynamic-d-filtering-expo) — улучшенный propwash за счёт более быстрого поднятия срезов D-фильтра при увеличении газа
+- [Динамическая компенсация просадки батареи](#dynamic-battery-sag-compensation) — стабильно отзывчивый газ и «ощущение» PID на протяжении всего полёта
+- [Новые режимы rates](#new-rates-modes) — более интуитивная настройка важных параметров и сверхнизкий expo для гонок и кинематографичных полётов
+- [Улучшенный динамический notch-фильтр](#improved-dynamic-notch-filter) — лучшее подавление шума, упрощённая настройка min/max.
+- [Автоматическая настройка защиты от раскрутки по рысканию](#automatic-anti-yaw-spin-configuration) — быстрее останавливает раскрутку по рысканию
+- [Усиление антигравитации независимо от значений I](#antigravity-gain-independent-of-i-values) — если вы измените I, сила эффекта антигравитации не изменится
+- [Более простое и лучшее сглаживание RC](#rc-smoothing-improvements) — тщательная оптимизация метода автосглаживания по умолчанию означает, что ручное сглаживание почти никогда не потребуется
+- [Iterm Relax корректно работает в режиме setpoint](#iterm-relax-works-properly-in-setpoint-mode) — исправляет ошибку в 4.0 и 4.1, из-за которой снижение среза в режиме setpoint давало очень мало. Теперь, когда режим setpoint наконец работает правильно, пользователям, перешедшим на режим gyro, стоит вернуться к setpoint. Значение iterm_relax_cutoff по умолчанию снижено до 15 для лучшего подавления отскока на квадах с малой управляемостью.
+- [NFE Race Mode](#nfe-race-mode) — интересный полётный режим с acro по тангажу и самовыравниванием по крену
+- [Configurator 10.7](#configurator-improvements) — много улучшений, в частности корректное отображение графиков различных типов rates
+- [Улучшения OSD](#osd-improvements) — логотип теперь можно ненадолго показывать при каждом армировании, CRSF отображает и режим, и качество связи; добавлены рамка камеры, расстояние от дома и эффективность.
 
-**4.2 should fly really well on defaults, with no modifications, with most quads.** If you know your quad requires special or unusual PIDs, please re-tune, because with the new 4.2 features, you may get you an even better result with different PIDs. For instance, if you wanted to be able to add more D but were limited by noise, it may be possible now.
+**4.2 должна действительно хорошо летать на значениях по умолчанию, без изменений, на большинстве квадов.** Если вы знаете, что вашему кваду нужны особые или необычные PID, пожалуйста, перенастройте его: с новыми функциями 4.2 вы можете получить ещё лучший результат с другими PID. Например, если вы хотели иметь возможность добавить больше D, но были ограничены шумом, теперь это может быть возможно.
 
-**Some low authority quads (under-powered whoops, ducted HD whoops, 7" and larger quads, endurance quads, etc) may require [specific settings to minimise bounce-back](#settings-to-minimise-bounceback).**
+**Некоторым квадам с малой управляемостью (слабым whoop-ам, HD-whoop-ам с каналами, квадам 7" и больше, квадам для дальних полётов и т. п.) могут потребоваться [особые настройки для минимизации отскока](#settings-to-minimise-bounceback).**
 
-If you're new to 4.2, please read the 4.0 and 4.1 tuning notes.
+Если вы новичок в 4.2, прочитайте заметки о настройке 4.0 и 4.1.
 
-**Configurator version 10.7 or higher is mandatory. Get it from [Configurator Releases.](https://github.com/betaflight/betaflight-configurator/releases). Earlier versions are not going to work properly.**
+**Версия Configurator 10.7 или выше обязательна. Скачайте её со [страницы релизов Configurator.](https://github.com/betaflight/betaflight-configurator/releases). Более ранние версии не будут работать правильно.**
 
-**NOTE 1**: DO NOT paste a diff or dump from any prior build into the 4.2 CLI. See if you can use the sliders to approximate your old PIDs and filter settings, to make it easier, in future, to use sliders for tuning.
+**ПРИМЕЧАНИЕ 1**: НЕ вставляйте diff или dump из любой предыдущей сборки в CLI 4.2. Посмотрите, можно ли использовать ползунки, чтобы приблизиться к своим старым PID и настройкам фильтров — так в будущем будет проще использовать ползунки для настройки.
 
-**NOTE 2**: If you previously set `dyn_notch_range` to `LOW`, change `dyn_notch_max_hz` to 350, and for `HIGH` to 700. Default of 500 for most quads is fine otherwise. Read more about setting the range [here](#improved-dynamic-notch-filter).
+**ПРИМЕЧАНИЕ 2**: Если вы ранее задавали `dyn_notch_range` как `LOW`, измените `dyn_notch_max_hz` на 350, а для `HIGH` — на 700. В остальных случаях значение по умолчанию 500 подходит для большинства квадов. Подробнее о настройке диапазона читайте [здесь](#improved-dynamic-notch-filter).
 
-**NOTE 3**:If your previous PID `I` values were changed from default, the anti-gravity gain values in 4.2 may need changing a little to get the same outcome. We recommend flying the default antigravity value and re-tuning it to the optimal value. Details [here](#antigravity-gain-independent-of-i-values).
+**ПРИМЕЧАНИЕ 3**: Если ваши прежние значения PID `I` отличались от значений по умолчанию, значения усиления антигравитации в 4.2, возможно, придётся немного изменить, чтобы получить тот же результат. Мы рекомендуем летать со значением антигравитации по умолчанию и перенастроить его до оптимального. Подробности [здесь](#antigravity-gain-independent-of-i-values).
 
-**NOTE 4**: If using the Accelerometer, arming will fail unless it has been calibrated.
+**ПРИМЕЧАНИЕ 4**: При использовании акселерометра армирование не пройдёт, пока он не откалиброван.
 
-**NOTE 5**: We recommend using eRPM based filtering. Read about [enabling and configuring rpm filtering here.](/docs/wiki/guides/current/DSHOT-RPM-Filtering)
+**ПРИМЕЧАНИЕ 5**: Мы рекомендуем использовать фильтрацию на основе eRPM. О [включении и настройке rpm-фильтрации читайте здесь.](/docs/wiki/guides/current/DSHOT-RPM-Filtering)
 
-## Quick settings
+## Быстрые настройки {#quick-settings}
 
-These snippets are suggestions for how some of the less common settings might be adjusted to suit a certain type of flying. The defaults should be fine for fast freestyle and general racing requirements. I can't say that they will be perfect on your quad, and they do not include PID tuning or filter values, but they might show the kind of ranges for some of these numbers.
+Эти фрагменты — предложения о том, как некоторые из менее распространённых настроек можно изменить под определённый тип полёта. Значения по умолчанию должны подходить для быстрого фристайла и общих гоночных требований. Я не могу сказать, что они будут идеальны для вашего квада, и они не включают настройку PID или значения фильтров, но могут показать примерные диапазоны некоторых из этих чисел.
 
-**ProRace** (aggressive feed forward, requires a _really clean_ RC signal or might jitter from RC steps and get hot motors)
+**ProRace** (агрессивный feed forward, требует _действительно чистого_ сигнала RC, иначе возможны дрожание от шагов RC и горячие моторы)
 
 ```
 set iterm_relax_cutoff = 30
@@ -59,9 +59,9 @@ set dyn_lpf_dterm_curve_expo = 7
 set gyro_rpm_notch_q = 600
 ```
 
-(enable sag compensation, as high as suits you, and D expo also)
+(включите компенсацию просадки, настолько высоко, насколько вам подходит, а также D expo)
 
-**Race/Fast Freestyle** (strong feed forward, tolerates a typical RC signal, very responsive)
+**Race/Fast Freestyle** (сильный feed forward, терпит типичный сигнал RC, очень отзывчивый)
 
 ```
 set iterm_relax_cutoff = 20
@@ -78,7 +78,7 @@ set dyn_lpf_dterm_curve_expo = 7
 set gyro_rpm_notch_q = 700
 ```
 
-**HD** (smoothed FF for HD cameras, strong low turn rate smoothness, low iterm relax to minimise bounce back)
+**HD** (сглаженный FF для HD-камер, сильная плавность на низких rates, низкий iterm relax для минимизации отскока)
 
 ```
 set iterm_relax_cutoff = 10
@@ -95,7 +95,7 @@ set dyn_lpf_dterm_curve_expo = 7
 set gyro_rpm_notch_q = 800
 ```
 
-**Cinematic** (For slow rate turns only, may feel a bit 'dull' otherwise)
+**Cinematic** (только для медленных поворотов на низких rates, иначе может ощущаться немного «тускло»)
 
 ```
 set iterm_relax_cutoff = 5
@@ -113,27 +113,27 @@ set gyro_rpm_notch_q = 900
 set iterm_windup = 75
 ```
 
-The following tuning suggestions may help minimise minor random wobbles in HD footage:
+Следующие советы по настройке могут помочь минимизировать небольшие случайные качания на HD-видео:
 
-- disable D_min,
-- set D about 20% above P, using the P:D ratio slider
-- set TPA to D only, to start at your cruising throttle value, and increase the cut percentage a little
-- set the D lowpass expo value as high as possible (you'll be limited by mid-throttle D noise)
-  (with the extra D, you may need more D filtering, e.g. 2 clicks left on the D filter slider)
-- use about 20% less P than your normal freestyle tune, just barely enough to provide basic P stability.
-- and about half the default I on pitch and roll
-- high FF transition eg 0.7
-- make sure the ADC is not ticked in the hardware settings of OpenTx
-- use Actual Rates with center set to 10-50, expo to 0, and your usual max rate. Actual with zero expo gives a soft center with quicker return to normal responsiveness out of center. Transition and/or deadband may not be required when the center sensitivity is very low.
+- отключите D_min,
+- задайте D примерно на 20 % выше P, используя ползунок соотношения P:D
+- задайте TPA только для D, чтобы оно начиналось на значении газа вашего крейсерского полёта, и немного увеличьте процент среза
+- задайте значение expo lowpass D как можно выше (вас ограничит шум D на среднем газу)
+  (с дополнительным D может понадобиться больше фильтрации D, например на 2 щелчка влево ползунком фильтра D)
+- используйте примерно на 20 % меньше P, чем в вашей обычной фристайл-настройке, ровно столько, чтобы обеспечить базовую стабильность P.
+- и примерно половину I по умолчанию на тангаже и крене
+- высокий FF transition, например 0.7
+- убедитесь, что ADC не отмечен в настройках оборудования OpenTx
+- используйте Actual Rates с центром 10–50, expo 0 и вашим обычным максимальным rate. Actual с нулевым expo даёт мягкий центр с более быстрым возвратом к нормальной отзывчивости за пределами центра. Transition и/или deadband могут не понадобиться, когда чувствительность в центре очень низкая.
 
-For zero throttle instability
+При нестабильности на нулевом газу
 
-- go back to 24kHZ PWM if you've set the ESc to 48kHz
-- raise DShot idle progressively until it becomes floaty, and tune dynamic idle appropriately
-- try thrust linear at 25
-- try disabling Dmin and slightly higher overall PIDs
+- вернитесь к 24 кГц PWM, если вы поставили ESC на 48 кГц
+- постепенно поднимайте DShot idle, пока он не станет «плавучим», и соответствующим образом настройте dynamic idle
+- попробуйте thrust linear на 25
+- попробуйте отключить Dmin и немного поднять общие PID
 
-**Return to defaults** (zero values mean 'off')
+**Возврат к значениям по умолчанию** (нулевые значения означают «выключено»)
 
 ```
 set iterm_relax_cutoff = 15
@@ -151,7 +151,7 @@ set gyro_rpm_notch_q = 500
 set iterm_windup = 100
 ```
 
-**To enable all the other recommended new features all in one go:**
+**Чтобы включить все остальные рекомендуемые новые функции сразу:**
 
 ```
 set dyn_lpf_dterm_curve_expo = 6
@@ -165,184 +165,184 @@ set rc_smoothing_derivative_type = PT1
 set rc_smoothing_auto_smoothness = 10
 ```
 
-To enable dynamic battery sag compensation:
+Чтобы включить динамическую компенсацию просадки батареи:
 
 ```
 set vbat_sag_compensation = 100
 set vbat_pid_gain = OFF
 ```
 
-## Settings to minimise bounceback
+## Настройки для минимизации отскока {#settings-to-minimise-bounceback}
 
-Betaflight defaults currently are intended to fly great on medium high performance quads - most lightweight, responsive 5" and smaller machines.
+Значения Betaflight по умолчанию в настоящее время рассчитаны на отличные полёты на квадах средней и высокой производительности — большинстве лёгких, отзывчивых машин 5" и меньше.
 
-'Low-authority' quads, such as low-power whoops, ducted HD quads, heavy 4S freestyle builds, and many 7" and larger builds, and endurance builds, all share the common problem of being slower to respond to quick inputs than 'normal' quads. They tend to get bounce-back after quick flips or rolls, and after quick yaw inputs.
+Квады «малой управляемости», такие как маломощные whoop-ы, HD-квады с каналами, тяжёлые фристайл-сборки 4S, а также многие сборки 7" и больше и сборки для дальних полётов, все имеют общую проблему: они медленнее реагируют на быстрые вводы, чем «обычные» квады. У них обычно появляется отскок после быстрых сальто или бочек и после быстрых вводов рыскания.
 
-This paragraph explains why these kinds of quads get bounce-back, and how to fix it.
+Этот абзац объясняет, почему у таких квадов появляется отскок и как это исправить.
 
-The PID `I` term, in Betaflight, provides precision in tight turns, pitch accuracy in fast forward flight, stability on windy days, stability in drops and mid-flip, controls asymmetric aero drag effects, and generally cleans up the myriad small persistent residual errors that P can't entirely deal with. It accumulates a correction for small residual errors over time, and that correction keeps the quad exactly on track. Higher `I` values will do this faster and more completely, especially in tight turns and on windy days, where there are small persistent residual errors that P, D or FF are unable to control. Relatively high I is one of the reasons that Betaflight 4.x tracks so accurately in tight turns and on long straights.
+Член PID `I` в Betaflight обеспечивает точность в тесных поворотах, точность тангажа в быстром прямом полёте, стабильность в ветреные дни, стабильность в падениях и в середине сальто, контролирует эффекты асимметричного аэродинамического сопротивления и в целом убирает множество мелких устойчивых остаточных ошибок, с которыми P не может полностью справиться. Он накапливает коррекцию мелких остаточных ошибок со временем, и эта коррекция удерживает квад точно на траектории. Более высокие значения `I` делают это быстрее и полнее, особенно в тесных поворотах и в ветреные дни, где есть мелкие устойчивые остаточные ошибки, которые не могут контролировать P, D или FF. Относительно высокий I — одна из причин, почему Betaflight 4.x так точно держит траекторию в тесных поворотах и на длинных прямых.
 
-If the pilot requests a change in turn rate that is too quick for the quad to deliver, the gyro signal will lag setpoint, and will be a large error signal. `I` will start to accumulate to help correct this. `iTerm_relax` will try to control this accumulation. If iterm relax is inadequate for the amount of error, a large amount of I may accumulate, and when the pilot stops the flip, all that accumulated I will drives a movement in the reverse direction, which slowly fades away, until it gets back to zero. That's the single, fairly slow, 'bounce-back' event that the pilot sees when they terminate the flip.
+Если пилот запрашивает изменение скорости поворота, слишком быстрое для квада, сигнал гироскопа будет отставать от уставки и будет большим сигналом ошибки. `I` начнёт накапливаться, чтобы помочь исправить это. `iTerm_relax` попытается контролировать это накопление. Если iterm relax недостаточен для величины ошибки, может накопиться большое количество I, и когда пилот прекращает сальто, весь этот накопленный I вызовет движение в обратном направлении, которое медленно затухает, пока не вернётся к нулю. Это то самое единственное, довольно медленное «событие отскока», которое пилот видит при завершении сальто.
 
-This phenomenon is called 'iterm windup'.
+Это явление называется «iterm windup».
 
-We use the `iterm_relax` and `iterm_windup` settings to control iTerm related bounce back. The defaults for these parameters work very well in 4.2 for 'normal authority' builds. `iterm_relax`, at default of 15, strongly suppresses I accumulation during normal flip and roll inputs. `iterm_windup` works for yaw problems, and since it usually isn't needed at all, it is off by default.
+Мы используем настройки `iterm_relax` и `iterm_windup` для контроля отскока, связанного с iTerm. Значения по умолчанию для этих параметров очень хорошо работают в 4.2 для сборок «нормальной управляемости». `iterm_relax` при значении по умолчанию 15 сильно подавляет накопление I при обычных вводах сальто и бочек. `iterm_windup` работает с проблемами рыскания, и поскольку обычно он вообще не нужен, по умолчанию он выключен.
 
-'Low-authority' quads, however, will tend to get bounce-back after quick flips or rolls, and after quick yaw inputs, because they have much more delay and error than normal in relation to the stick input. Betaflight's `iterm_relax` and `iterm_windup` values will need to be adjusted for these machines.
+Однако у квадов «малой управляемости» будет склонность к отскоку после быстрых сальто или бочек и после быстрых вводов рыскания, потому что у них гораздо больше задержки и ошибки по отношению к движению стика, чем обычно. Значения `iterm_relax` и `iterm_windup` в Betaflight нужно будет подстроить для таких машин.
 
-You know you have a low authority quad when you get an annoying bounce-back after a 600 degree/s flip or roll, and/or a bounce-back after a quick yaw input. Other clues are that you require a higher than normal hover throttle value (ie your hover throttle is more than 25%), or you get slow wobbles in drops or at low throttle.
+Вы знаете, что у вас квад малой управляемости, когда после сальто или бочки на 600 град/с появляется раздражающий отскок и/или отскок после быстрого ввода рыскания. Другие признаки — вам требуется более высокое, чем обычно, значение газа висения (то есть газ висения больше 25 %), или у вас появляются медленные качания в падениях или на низком газу.
 
-For yaw, any machine with longer arms - anything bigger than 6" - will lose yaw authority and typically have issues with yaw bounce-back and yaw jump.
+Для рыскания любая машина с более длинными лучами — что-нибудь больше 6" — потеряет управляемость по рысканию и обычно будет иметь проблемы с отскоком и прыжком по рысканию.
 
-Bounce-back problems due to iTerm windup can be addressed in three ways.
+Проблемы отскока из-за накопления iTerm можно решить тремя способами.
 
-1.  **The best way is to change the tune or modify the hardware of the quad to make it more responsive.** Ideally the quad gets a tune that responds so quickly that the defaults work properly. This will have the added benefit of improving the overall handling of the machine as well. Let's think about how we could do this.
+1.  **Лучший способ — изменить настройку или доработать оборудование квада, чтобы сделать его более отзывчивым.** В идеале квад получает настройку, которая реагирует настолько быстро, что значения по умолчанию работают правильно. Это даст дополнительный бонус в виде улучшения общей управляемости машины. Давайте подумаем, как это можно сделать.
 
-Low-authority machines typically require higher P and FF. Maybe up to double the default P and triple the default FF in some cases. There is a limit to how high you can go, but you need to go high. Most likely D needs to go up as well as P, or you'll get P wobbles, and D noise may be the limiting factor on how high you can go. You should push FF hard, and move the 'P and D gain' slider progressively to the right. These changes should reduce the wobble and the bounce back because it will get the machine turning more quickly and reduce error magnitude and duration. Note that very high D will delay responsiveness and make bounce-back worse. Getting the right P and D values is really important on these quads.
+Машины малой управляемости обычно требуют более высоких P и FF. Возможно, до двойного P по умолчанию и тройного FF по умолчанию в некоторых случаях. Есть предел тому, насколько высоко можно подняться, но подниматься нужно высоко. Скорее всего, D тоже нужно поднять вместе с P, иначе будет качание P, а шум D может ограничить то, насколько высоко можно подняться. Следует агрессивно поднимать FF и постепенно сдвигать ползунок «усиления P и D» вправо. Эти изменения должны уменьшить качание и отскок, потому что машина начнёт поворачивать быстрее и уменьшит величину и длительность ошибки. Учтите, что очень высокий D задержит отзывчивость и ухудшит отскок. Правильные значения P и D на таких квадах действительно важны.
 
-If you still have wobble and bounce-back despite tuning P and FF, you should then try reducing I, trying half of normal or a third of normal. Very low I will make the quad less stable overall, so don't go too low.
+Если качание и отскок остаются, несмотря на настройку P и FF, тогда попробуйте уменьшить I — до половины или трети обычного. Очень низкий I сделает квад в целом менее стабильным, так что не опускайте слишком низко.
 
-On the hardware side, over-propped quads will have difficulty changing thrust quickly. Always try smaller or lighter props that the motors can spin up more readily. Optimising the prop to the motors can make a huge difference to authority related issues such as bounce-back.
+Со стороны оборудования квады с перегруженными пропеллерами будут с трудом быстро менять тягу. Всегда пробуйте пропеллеры меньше или легче, которые моторы могут легче раскручивать. Оптимизация пропеллера под моторы может кардинально повлиять на проблемы управляемости, такие как отскок.
 
-On very large quads, beast or X-class, rotating the motors inwards will improve yaw authority.
+На очень больших квадах, beast или X-класса, вращение моторов внутрь улучшит управляемость по рысканию.
 
-Any change that improves bounce-back means that you've got the quad responding more quickly and precisely, and that's a good metric of the success - or otherwise - of your tuning efforts.
+Любое изменение, которое улучшает отскок, означает, что вы заставили квад реагировать быстрее и точнее, и это хороший показатель успеха — или его отсутствия — ваших усилий по настройке.
 
-2.  **The next best way is to reduce your maximum pitch, roll or yaw rate, or just fly more smoothly**, entering or leaving the flips or yaws a little more slowly. By not pushing harder than your hardware can deliver, you'll get a good overall performance envelope without extreme tuning.
+2.  **Следующий лучший способ — уменьшить максимальный rate тангажа, крена или рыскания либо просто летать более плавно**, входя в сальто или рыскание и выходя из них немного медленнее. Не выходя за пределы возможностей оборудования, вы получите хороший общий диапазон характеристик без экстремальной настройки.
 
-3.  **Tuning the provided `iterm_relax` and `iterm_windup` functions.**
+3.  **Настройка предусмотренных функций `iterm_relax` и `iterm_windup`.**
 
-`iterm_relax` is what Betaflight uses to prevent unwanted I accumulation for really fast pitch and roll inputs.
+`iterm_relax` — это то, что Betaflight использует для предотвращения нежелательного накопления I при действительно быстрых вводах тангажа и крена.
 
-The associated `iterm_relax_cutoff` value determines the strength of the suppression effect and how long it lasts for. Lower values suppress `I` accumulation more strongly and for longer, and are what you need to control iTerm related bounce-back.
+Связанное значение `iterm_relax_cutoff` определяет силу эффекта подавления и то, как долго он длится. Более низкие значения подавляют накопление `I` сильнее и дольше и нужны для контроля отскока, связанного с iTerm.
 
-Try stepwise reducing `iterm_relax_cutoff` from the default of 15 to 10, then 7, then 5, noting the improvement in bounce-back each time. Settle on the highest value that 'works'. The lower you go, the less accurate your tighter turns will become. So there is a bit of a trade-off to consider. You want the highest number that controls your bounce-back.
+Попробуйте пошагово снижать `iterm_relax_cutoff` с значения по умолчанию 15 до 10, затем 7, затем 5, отмечая улучшение отскока каждый раз. Остановитесь на наибольшем значении, которое «работает». Чем ниже вы опускаетесь, тем менее точными станут ваши тесные повороты. Так что здесь есть небольшой компромисс. Вам нужно наибольшее число, которое контролирует ваш отскок.
 
-We strongly recommend keeping iterm relax in the default setpoint mode. There is no need to change to gyro mode in 4.2. Iterm relax will likely perform better in setpoint mode than gyro mode in 4.2.
+Мы настоятельно рекомендуем оставлять iterm relax в режиме setpoint по умолчанию. В 4.2 нет необходимости переходить в режим gyro. В 4.2 iterm relax, вероятно, будет работать лучше в режиме setpoint, чем в режиме gyro.
 
-For yaw bounce-back, optimising yaw PIDs can improve matters, and should be attempted first. On yaw, FF will provide the initial push as the sticks move, P a kind of boost soon after, and I does most of the work. For good yaw performance, all three elements are needed.
+Для отскока по рысканию оптимизация PID рыскания может улучшить ситуацию, и её стоит попробовать в первую очередь. На рыскании FF обеспечивает начальный толчок при движении стиков, P — своего рода буст вскоре после, а I делает основную работу. Для хорошей работы рыскания нужны все три элемента.
 
-Ideally you get a log and adjust yaw P, FF and I so that for small to medium yaw inputs you get responsiveness that matches your pitch and roll lag.
+В идеале получите лог и настройте yaw P, FF и I так, чтобы для малых и средних вводов рыскания вы получали отзывчивость, соответствующую запаздыванию тангажа и крена.
 
-You will see that for big, fast yaw inputs, the motors quickly get driven to a very high differential, with one pair at 100% and the other at zero. This means the quad cannot deliver what you are asking it to do. iterm windup and bounce back are inevitable when this happens.
+Вы увидите, что при больших, быстрых вводах рыскания моторы быстро выходят на очень высокий дифференциал: одна пара на 100 %, другая на нуле. Это значит, что квад не может сделать то, что вы от него требуете. В таких случаях накопление iterm и отскок неизбежны.
 
-`iterm_windup` is what fixes this problem on yaw. In 4.2 `iterm_windup` applies exclusively to yaw, previously it applied on all axes. It suppresses `I` accumulation whenever the motor differential exceeds the set percentage. Default is 100, meaning 'off'. 70 is good value to prevent yaw bounce back on low authority quads.
+`iterm_windup` — это то, что решает эту проблему на рыскании. В 4.2 `iterm_windup` применяется исключительно к рысканию; раньше он применялся на всех осях. Он подавляет накопление `I` всякий раз, когда дифференциал моторов превышает заданный процент. Значение по умолчанию — 100, что означает «выключено». 70 — хорошее значение для предотвращения отскока по рысканию на квадах малой управляемости.
 
-By stopping yaw accumulation at 70% motor differential, iterm windup won't happen whenever we command yaws that the quad cannot achieve, and I mediated yaw bounce-back won't be a problem. The great thing about `iterm_windup` is that it doesn't impair reactions to smaller inputs - they will be completely unaffected.
+Останавливая накопление рыскания при дифференциале моторов 70 %, iterm windup не возникнет всякий раз, когда мы командуем рыскание, которое квад не может выполнить, и опосредованный I отскок по рысканию не будет проблемой. Замечательно в `iterm_windup` то, что он не ухудшает реакции на меньшие вводы — они останутся совершенно не затронутыми.
 
-`acc_limit` and `acc_limit_yaw` are settings that selectively suppress I accumulation when the pilot is requesting a rate of change of setpoint (ie, an acceleration) that is too high for the quad to achieve. By default they are off. They only suppress `I` only while the setpoint is changing rapidly, and that is only briefly. Since bad iterm windup can happen over a prolonged period, including after the sticks stop moving, they are not recommended.
+`acc_limit` и `acc_limit_yaw` — настройки, которые избирательно подавляют накопление I, когда пилот запрашивает скорость изменения уставки (то есть ускорение), слишком высокую для квада. По умолчанию они выключены. Они подавляют `I` только пока уставка меняется быстро, и это лишь на короткое время. Поскольку плохое накопление iterm может происходить в течение длительного периода, в том числе после остановки стиков, они не рекомендуются.
 
-## That's all you really need to know... go fly!
+## Это всё, что действительно нужно знать... летите! {#thats-all-you-really-need-to-know-go-fly}
 
-**For hard-core tuners, here are the technical details:**
+**Для заядлых тюнеров вот технические подробности:**
 
-## More accurate loop times
+## Более точное время цикла {#more-accurate-loop-times}
 
-Gyro and PID loop scheduling has been completely rewritten, resulting in less PID loop jitter and reduced CPU utilisation. No special configuration is required; it just works. You get improved filter accuracy, cooler motors, longer flights; RPM Q factor can usually be set higher without problems.
+Планирование циклов гироскопа и PID полностью переписано, что даёт меньше дрожания PID-цикла и снижение загрузки CPU. Специальная настройка не требуется; всё просто работает. Вы получаете улучшенную точность фильтров, холодные моторы, более длительные полёты; Q-фактор RPM обычно можно поднять выше без проблем.
 
-The RC input handling code has also been improved and is significantly more precise, leading to smoother FF traces than before.
+Код обработки входа RC также улучшен и значительно точнее, что даёт более плавные трассы FF, чем раньше.
 
-**The gyro loop rate is now locked at the 'native' gyro sampling rate and cannot be adjusted by the user.** Usually this is 8k.
+**Частота цикла гироскопа теперь зафиксирована на «родной» частоте дискретизации гироскопа и не может быть изменена пользователем.** Обычно это 8k.
 
-The PID loop rate can, and should, be adjusted to suit the capabilities of the processor. The PID loop time is displayed at the bottom of the Configurator. The most important thing for rpm filtered setups is stability of that loop time. One percent loop time error means that the rpm notch filters will be 1% away from their correct positions.
+Частоту PID-цикла можно и нужно настраивать под возможности процессора. Время PID-цикла отображается внизу Configurator. Самое важное для конфигураций с rpm-фильтрацией — стабильность этого времени цикла. Ошибка времени цикла в один процент означает, что rpm notch-фильтры будут на 1 % в стороне от своих правильных позиций.
 
-Without RPM filtering, most F4 and F7 boards will run perfectly fine with 8k PID loops.
+Без RPM-фильтрации большинство плат F4 и F7 будут прекрасно работать с PID-циклами 8k.
 
-WIth RPM filtering, F405 and F7xx boards should also be OK with 8k PID loops, but F405's are more accurate at 4k. We recommend 4k, then try 8k; only stay with 8k if it seems at least as stable as 4k.
+С RPM-фильтрацией платы F405 и F7xx также должны нормально работать с PID-циклами 8k, но F405 точнее на 4k. Мы рекомендуем 4k, затем попробуйте 8k; оставайтесь на 8k, только если это кажется как минимум таким же стабильным, как 4k.
 
-F411's should be set to 4k and typically will require overclocking to get optimal results.
+Платы F411 следует ставить на 4k, и обычно для оптимальных результатов потребуется разгон.
 
-To keep jitter at the lowest possible value, disable blackbox logging. While logging, use 1k unless higher rates are essential, and disable debugging unless a debug is needed.
+Чтобы держать дрожание на минимально возможном уровне, отключите логирование blackbox. Во время логирования используйте 1k, если только более высокие частоты не критичны, и отключите отладку, если отладка не нужна.
 
-When running 4k or 2k PID loops, aliasing artefacts can arise from the down-sampling process. These are usually prevented by the gyro lowpass 2 filter, which runs in the gyro loop. It is the only lowpass filter running at gyro loop speed. If it is disabled, a simple 2-point averaging filter is automatically enabled in its place when 4k or lower PID loop rates are selected. 2-point averaging reduces aliasing artefacts reasonably well for 4k PID loops, though not as well as a lowpass 2 at 1000hz, but does not fully prevent aliasing at 2k. Hence **gyro lowpass 2 should not be disabled with 2k PID loops**.
+При PID-циклах 4k или 2k артефакты алиасинга могут возникать из-за процесса понижения частоты дискретизации. Обычно их предотвращает фильтр gyro lowpass 2, который работает в цикле гироскопа. Это единственный lowpass-фильтр, работающий на скорости цикла гироскопа. Если его отключить, простой усредняющий фильтр по 2 точкам автоматически включается вместо него, когда выбраны PID-циклы 4k или ниже. Усреднение по 2 точкам довольно хорошо уменьшает артефакты алиасинга для PID-циклов 4k, хотя и не так хорошо, как lowpass 2 на 1000 Гц, но не полностью предотвращает алиасинг на 2k. Поэтому **gyro lowpass 2 не следует отключать при PID-циклах 2k**.
 
-8k PID loops have no aliasing issues, so gyro lowpass 2 can be freely configured for noise reduction, or disabled if it's not needed, without concerns relating to aliasing.
+При PID-циклах 8k проблем с алиасингом нет, поэтому gyro lowpass 2 можно свободно настраивать для уменьшения шума или отключать, если он не нужен, без опасений насчёт алиасинга.
 
-With a 4k PID loop, if you don't need gyro lowpass 2 for noise reduction purposes, set it as high as it can go (currently to 1000Hz), or turn it off.
+При PID-цикле 4k, если gyro lowpass 2 не нужен для уменьшения шума, задайте его настолько высоко, насколько возможно (сейчас до 1000 Гц), или отключите.
 
-With a 2k PID loop, don't disable gyro lowpass 2.
+При PID-цикле 2k не отключайте gyro lowpass 2.
 
-## DShot settings:
+## Настройки DShot: {#dshot-settings}
 
-With rpm enabled, use DShot300 with 4k PID loops and DShot600 with 8k PIDloops.
+С включённым rpm используйте DShot300 с PID-циклами 4k и DShot600 с PID-циклами 8k.
 
-With bidirectional / rpm filtering enabled:
+С включённой двунаправленной передачей и rpm-фильтрацией:
 
-- dshot150 -> 2k max pidloop
-- dshot300 -> 4k max pidloop (at 8k, DShot 300 data only gets sent every second PID loop)
-- dshot600 -> 8k max pidloop
+- dshot150 -> максимум PID-цикла 2k
+- dshot300 -> максимум PID-цикла 4k (на 8k данные DShot 300 отправляются только через каждый второй PID-цикл)
+- dshot600 -> максимум PID-цикла 8k
 
-Without bidirectional enabled:
+Без включённой двунаправленной передачи:
 
-- dshot150 -> 4k max pidloop
-- dshot300 -> 8k max pidlopp
-- dshot600 -> up to 16k max pidloop (8k is the max configurable PID loop rate in 4.2)
+- dshot150 -> максимум PID-цикла 4k
+- dshot300 -> максимум PID-цикла 8k
+- dshot600 -> до максимума PID-цикла 16k (8k — максимальная настраиваемая частота PID-цикла в 4.2)
 
-## Improved Feed Forward
+## Улучшенный Feed Forward {#improved-feed-forward}
 
-4.2 provides feed forward optimisations to suit everything from hard-core racing to cinematic HD.
+4.2 предлагает оптимизации feed forward, подходящие для всего: от хардкорных гонок до кинематографичного HD.
 
-When configured aggressively, Feed Forward reacts immediately to any stick input. The basic feed forward component is proportional to the speed with which the sticks move, and the boost component is proportional to the instantaneous acceleration of the sticks. Aggressive feed forward can reduce setpoint to gyro delay to zero for most inputs, leading the high levels of control and immediacy required by the very best racers. Softer feed forward, including with Feed Forward Transition of 30, can make for a very smooth center feel with quick responses to flick inputs, ideal for modern freestyle or cinematic purposes.
+При агрессивной настройке Feed Forward реагирует немедленно на любое движение стика. Базовая составляющая feed forward пропорциональна скорости движения стиков, а составляющая буста пропорциональна мгновенному ускорению стиков. Агрессивный feed forward может свести задержку от уставки до гироскопа к нулю для большинства вводов, обеспечивая высокий уровень контроля и мгновенности, необходимый лучшим гонщикам. Более мягкий feed forward, в том числе с Feed Forward Transition 30, может дать очень плавное ощущение в центре с быстрыми реакциями на короткие вводы, что идеально для современного фристайла или кинематографичных полётов.
 
-The primary downside of aggressive feed forward is jitter when trying to fly smooth lines. Most radios have some jitter in their signal, many drop packets or send duplicate packets, and we all have some finger/thumb shake. If the quad reacts immediately to the tiniest input, it may 'tremble' or be a bit nervous when it should be in smooth forward flight or during gentle long radius turns.
+Главный недостаток агрессивного feed forward — дрожание при попытке летать плавными линиями. В большинстве аппаратур в сигнале есть некоторое дрожание, многие теряют пакеты или отправляют дубликаты, и у всех нас есть небольшое дрожание пальцев. Если квад реагирует немедленно на мельчайший ввод, он может «трястись» или быть немного нервным, когда должен быть в плавном прямом полёте или в плавных поворотах с большим радиусом.
 
-The needs of the race pilot differ greatly from those of a person wanting super smooth HD footage, so in 4.2 we've put a lot of thought into how best address these differing requirements.
+Потребности гоночного пилота сильно отличаются от потребностей человека, желающего сверхплавного HD-видео, поэтому в 4.2 мы много думали о том, как лучше удовлетворить эти разные требования.
 
-Feed forward depends greatly on the stability of the RC link, and the smoothness of the steps between incoming packets. We strongly recommend that Crossfire users update to the latest CRSF_Shot software (including the update to OpenTx that provides external module sync for CRSF). FrSky Tx users should upgrade to OpenTx 2.3 and disable ADC.
+Feed forward сильно зависит от стабильности линии RC и плавности шагов между входящими пакетами. Мы настоятельно рекомендуем пользователям Crossfire обновиться до последней версии программного обеспечения CRSF_Shot (включая обновление OpenTx, обеспечивающее синхронизацию внешнего модуля для CRSF). Пользователям аппаратур FrSky следует обновиться до OpenTx 2.3 и отключить ADC.
 
-### Mode: ff_interpolate_sp
+### Режим: ff_interpolate_sp {#mode-ff_interpolate_sp}
 
-The most important feed forward parameter is the 'mode' in which feed forward operates, which can be set as follows using the `set ff_interpolate_sp` command in the CLI as follows:
+Самый важный параметр feed forward — «режим», в котором работает feed forward; его можно задать командой `set ff_interpolate_sp` в CLI следующим образом:
 
-- `OFF`: the older linear interpolation method, with no boost or glitch reduction
-- `ON`: the newer setpoint based interpolation mode, with immediate response to every change in RC, with boost and glitch reduction, intended for racing
-- `AVERAGED_2`: as above, but with two point moving averaging for glitch reduction and for elimination of alternating up/down FF jitter, but with reduced jitter when flying straight ahead or in smooth arcs. For general purpose use, including racing and modern freestyle (default)
-- `AVERAGED_3`: three point moving average glitch reduction, providing strong jitter reduction in smooth arcs or when flying straight ahead. Intended for freestyle with HD cameras. Effectively reduces 3-step (20ms) jitter in locked 150hz Crossfire setups that haven't been upgraded to CRSF shot.
-- `AVERAGED_4`: four point moving average smoothing and strongest jitter reduction, best for smooth cinematic HD recordings. Can also be effective in smoothing jittery R9 traces.
+- `OFF`: старый метод линейной интерполяции, без буста и без уменьшения сбоев
+- `ON`: новый режим интерполяции на основе уставки с мгновенной реакцией на каждое изменение RC, с бустом и уменьшением сбоев, предназначен для гонок
+- `AVERAGED_2`: как выше, но со скользящим средним по двум точкам для уменьшения сбоев и устранения чередующегося дрожания FF вверх/вниз, с уменьшенным дрожанием при полёте прямо или плавными дугами. Для универсального использования, включая гонки и современный фристайл (по умолчанию)
+- `AVERAGED_3`: уменьшение сбоев скользящим средним по трём точкам, дающее сильное снижение дрожания на плавных дугах или при полёте прямо. Предназначено для фристайла с HD-камерами. Фактически уменьшает дрожание с шагом 3 (20 мс) в системах Crossfire на фиксированных 150 Гц, не обновлённых до CRSF shot.
+- `AVERAGED_4`: сглаживание скользящим средним по четырём точкам и самое сильное снижение дрожания, лучше всего для плавных кинематографичных HD-записей. Может быть эффективно и для сглаживания дрожащих трасс R9.
 
-### Smoothness: ff_smooth_factor
+### Плавность: ff_smooth_factor {#smoothness-ff_smooth_factor}
 
-Next most important is the 'smoothness' factor, which limits the amount of change that any one incoming radio step can make. It acts like an exponential or lowpass type smoothing function. The cli parameter is `ff_smooth_factor`. Default is 37, max is 75.
+Следующий по важности — коэффициент «плавности», который ограничивает величину изменения, которое может внести любой отдельный входящий шаг аппаратуры. Он действует как экспоненциальное сглаживание или сглаживание типа lowpass. Параметр CLI — `ff_smooth_factor`. По умолчанию 37, максимум 75.
 
-With`set ff_smooth_factor = 0`, there is no smoothing of outgoing FF steps. The full FF and boost amount for any given incoming RC step will be applied immediately. This is probably what a racer with a clean radio setup would prefer.
+При `set ff_smooth_factor = 0` сглаживания исходящих шагов FF нет. Полная величина FF и буста для любого данного входящего шага RC будет применена немедленно. Вероятно, это предпочтёт гонщик с чистым сигналом аппаратуры.
 
-At the default of 37, 63% of the incoming feed forward step will be applied immediately. The response is like a first order lowpass filter with a time constant of one RC interval, i.e. a cutoff of (1000 / 2 _ pi _ RCinterval) Hz, or about 24Hz for 6.66ms RC steps. This parameter smooths out sharp steps in the FF signal, reducing some of the jitter component that is common with many radios.
+При значении по умолчанию 37 63 % входящего шага feed forward применяются немедленно. Реакция похожа на lowpass-фильтр первого порядка с постоянной времени в один интервал RC, то есть срез (1000 / 2 _ pi _ RCinterval) Гц, или около 24 Гц для шагов RC 6,66 мс. Этот параметр сглаживает резкие ступеньки в сигнале FF, уменьшая часть составляющей дрожания, обычной для многих аппаратур.
 
-Values above default will provide a smoother FF signal, but may cause so much delay as to make feed forward a bit useless. Not recommended except on perhaps slow cinematic HD rigs.
+Значения выше значения по умолчанию дадут более плавный сигнал FF, но могут внести настолько большую задержку, что feed forward станет почти бесполезным. Не рекомендуется, кроме, пожалуй, медленных кинематографичных HD-машин.
 
-### Boost: ff_boost
+### Буст: ff_boost {#boost-ff_boost}
 
-This hasn't changed since 4.1; please read the [4.1 tuning notes](4-1-Tuning-Notes#feed-forward-boost)
+Это не изменилось с 4.1; прочитайте [заметки о настройке 4.1](4-1-Tuning-Notes#feed-forward-boost)
 
-To summarise, boost responds to stick acceleration, and helps overcome motor lag with quick stick inputs. It also generates RC jitter and glitch artefact better than anything else. The default settings in 4.2 attempt to strike a good balance.
+Вкратце, буст реагирует на ускорение стика и помогает преодолеть запаздывание моторов при быстрых движениях стика. Он также лучше всего порождает артефакты дрожания и сбоев RC. Настройки по умолчанию в 4.2 пытаются найти хороший баланс.
 
-Default boost is 15, and that works for nearly all quads. Racers may prefer 20. Higher values are likely to cause micro overshoots, jitter and excessive sensitivity on normal quads, but up to 30 may be useful on low authority quads.
+Буст по умолчанию — 15, и это работает почти для всех квадов. Гонщики могут предпочесть 20. Более высокие значения, вероятно, вызовут микро-перерегулирования, дрожание и чрезмерную чувствительность на обычных квадах, но до 30 может быть полезно на квадах малой управляемости.
 
-### Spike limiting: ff_spike_limit
+### Ограничение всплесков: ff_spike_limit {#spike-limiting-ff_spike_limit}
 
-`ff_spike_limit` provides simple soft clipping method, to chop the tops off large FF spikes. The default should be acceptable for most radios. Most people should leave this value at defaults.
+`ff_spike_limit` обеспечивает простой метод мягкого ограничения, чтобы срезать верхушки больших всплесков FF. Значение по умолчанию должно быть приемлемым для большинства аппаратур. Большинству людей стоит оставить это значение по умолчанию.
 
-Higher numbers will allow progressively bigger spikes through. Racers or people with clean radios who want full feed forward aggression can increase this value, but should look closely at their feed forward trace to see what happens.
+Более высокие числа будут пропускать всё большие всплески. Гонщики или люди с чистыми аппаратурами, желающие полной агрессивности feed forward, могут увеличить это значение, но им следует внимательно посмотреть на свою трассу feed forward, чтобы увидеть, что происходит.
 
-The biggest normal single FF step change that a pilot ever generates is when they suddenly return from full stick deflection, ie on terminating a fast flip. If having the least possible delay at this point is important, maybe try shifting the spike limit higher.
+Самое большое обычное одиночное изменение шага FF, которое когда-либо создаёт пилот, — это когда он внезапно возвращает стик из полного отклонения, то есть при завершении быстрого сальто. Если минимально возможная задержка в этот момент важна, возможно, стоит попробовать сдвинуть предел всплеска выше.
 
-### Overshoot limiting: ff_max_rate_limit
+### Ограничение перерегулирования: ff_max_rate_limit {#overshoot-limiting-ff_max_rate_limit}
 
-`ff_max_rate_limit` also hasn't changed since 4.1, please read the [4.1 tuning notes ](4-1-Tuning-Notes#feed-forward-limiting).
+`ff_max_rate_limit` также не изменился с 4.1, прочитайте [заметки о настройке 4.1 ](4-1-Tuning-Notes#feed-forward-limiting).
 
-Leave this at 100.
+Оставьте это на 100.
 
-## RC smoothing improvements
+## Улучшения сглаживания RC {#rc-smoothing-improvements}
 
-Following extensive testing, the default RC smoothing values were simplified and optimised. Usually no changes from defaults are needed.
+После обширного тестирования значения сглаживания RC по умолчанию были упрощены и оптимизированы. Обычно изменения относительно значений по умолчанию не нужны.
 
-The default auto smoothing method will dynamically calculate RC smoothing time constants from the identified RC packet intervals. This works really well with most radio systems and with interpolated feed forward. The default input filter type is `BIQUAD`, it smooths setpoint and P. The derivative filter type is `PT1`, which smooths the sharp corners off the interpolated feed forward trace.
+Метод автосглаживания по умолчанию будет динамически вычислять постоянные времени сглаживания RC из определённых интервалов пакетов RC. Это действительно хорошо работает с большинством радиосистем и с интерполированным feed forward. Тип входного фильтра по умолчанию — `BIQUAD`, он сглаживает уставку и P. Тип фильтра производной — `PT1`, который сглаживает резкие углы интерполированной трассы feed forward.
 
-Most pilots should stick with the defaults.
+Большинству пилотов стоит придерживаться значений по умолчанию.
 
-`rc_smoothing_auto_smoothness` sets how 'smooth' the RC traces will be. Higher values result in greater smoothness, but add RC delay. 10 is optimal for most general purpose flying. Racers may prefer 8, or even 5, but will get more jumpy motor traces as a result, often not improving performance much if at all; for old jittery radios, 20 or even 40 may smooth out things a bit.
+`rc_smoothing_auto_smoothness` задаёт, насколько «плавными» будут трассы RC. Более высокие значения дают большую плавность, но добавляют задержку RC. 10 оптимально для большинства видов общего полёта. Гонщики могут предпочесть 8 или даже 5, но в результате получат более дёрганые трассы моторов, что часто не улучшает производительность сколько-нибудь заметно; для старых дрожащих аппаратур 20 или даже 40 могут немного сгладить ситуацию.
 
-These are the new default settings:
+Вот новые настройки по умолчанию:
 
 ```
 set rc_smoothing_type = FILTER
@@ -353,222 +353,222 @@ set rc_smoothing_derivative_type = PT1
 set rc_smoothing_auto_smoothness = 10
 ```
 
-## Dynamic D filtering expo
+## Экспоненциальная кривая динамической фильтрации D {#dynamic-d-filtering-expo}
 
-`dyn_lpf_dterm_curve_expo` now makes the D lowpass filter cutoff value rise more quickly with throttle increases than it used to. The rise in D lowpass now starts from the moment the throttle is increased. Values of 5 or above may improve propwash control.
+`dyn_lpf_dterm_curve_expo` теперь заставляет значение среза lowpass-фильтра D расти быстрее с увеличением газа, чем раньше. Рост lowpass D теперь начинается с момента увеличения газа. Значения 5 и выше могут улучшить контроль propwash.
 
-The end-points, `dyn_lpf_dterm_min_hz` and `dyn_lpf_dterm_max_hz`, remain the same, the difference is that we get closer to max more quickly.
+Конечные точки, `dyn_lpf_dterm_min_hz` и `dyn_lpf_dterm_max_hz`, остаются прежними, разница в том, что мы быстрее приближаемся к максимуму.
 
-- Default is a useful rise (6).
-- A value of 1 provides a very gentle curve - nearly linear - from min to max Hz over the full throttle range.
-- A value of 6 results in a curved increase with throttle with a more rapid rise from min by mid-throttle.
-- The maximum of 10 results in a very quick rise.
+- По умолчанию используется полезный рост (6).
+- Значение 1 даёт очень мягкую кривую — почти линейную — от минимума к максимуму Гц на всём диапазоне газа.
+- Значение 6 даёт криволинейный рост с газом, с более быстрым подъёмом от минимума к среднему газу.
+- Максимум 10 даёт очень быстрый рост.
 
-For graphs see [PR9486](https://github.com/betaflight/betaflight/pull/9486).
+Графики см. в [PR9486](https://github.com/betaflight/betaflight/pull/9486).
 
-## Dynamic battery sag compensation
+## Динамическая компенсация просадки батареи {#dynamic-battery-sag-compensation}
 
-This PR applies an initial motor output reduction when the battery is full, and boosts motor output upwards during the flight, to quickly compensate for sagging battery voltage as it happens.
+Этот PR применяет начальное снижение выходной мощности моторов, когда батарея полна, и поднимает выходную мощность моторов во время полёта, чтобы быстро компенсировать просадку напряжения батареи по мере её возникновения.
 
-This gives a more consistent stick feel, both for throttle and PID, over the usable battery voltage range, compensating for the usual loss of performance as the battery sags. The quad will not feel super aggressive at the start of a flight, or dull at the end.
+Это даёт более стабильное ощущение стика — как для газа, так и для PID — во всём диапазоне рабочего напряжения батареи, компенсируя обычную потерю производительности по мере просадки батареи. Квад не будет казаться супер-агрессивным в начале полёта или тусклым в конце.
 
-It is best enabled with:
+Лучше всего включать так:
 
 ```
 set vbat_sag_compensation = 100
 set vbat_pid_gain = OFF
 ```
 
-This means '100% compensation for voltage sag'.
+Это означает «100 % компенсации просадки напряжения».
 
-**NOTE 1:** The quad must have an on-board battery voltage sensor. It can't be enabled with ESC based serial voltage telemetry, because the voltage values change too slowly.
+**ПРИМЕЧАНИЕ 1:** На кваде должен быть встроенный датчик напряжения батареи. Его нельзя включить с последовательной телеметрией напряжения на основе ESC, потому что значения напряжения меняются слишком медленно.
 
-**NOTE 2:** The older `vbat_pid_gain` method of battery sag compensation should not be used at the same time.
+**ПРИМЕЧАНИЕ 2:** Более старый метод компенсации просадки батареи через `vbat_pid_gain` не следует использовать одновременно.
 
-**NOTE 3:** Only use this if you have active battery monitoring via telemetry or OSD!\*\* You will get no loss of 'stick feel' until the battery starts falling below 3.5V.
+**ПРИМЕЧАНИЕ 3:** Используйте это, только если у вас есть активный мониторинг батареи через телеметрию или OSD!\*\* Вы не потеряете «ощущение стика», пока напряжение батареи не начнёт падать ниже 3.5 В.
 
-**NOTE 4:** It won't work in 3D mode.
+**ПРИМЕЧАНИЕ 4:** В режиме 3D это не работает.
 
-The code compensates for voltage changes from 4.2V down to the user's configured warning voltage of 3.5V.
+Код компенсирует изменения напряжения от 4.2 В до настроенного пользователем напряжения предупреждения 3.5 В.
 
-A fall from 4.2V to 3.5V is about a 16% reduction in voltage. With 100% compensation, a motor output reduction of about 16% will be applied when the battery is full. As the battery voltage falls, motor output is dynamically boosted back towards normal, canceling out the effect of the sag. Once the battery falls to 3.5V or lower, motor output will be normal, or back to 100%, and no further compensation is possible.
+Падение с 4.2 В до 3.5 В — это примерно 16 % снижения напряжения. При 100 % компенсации, когда батарея полна, применяется снижение выходной мощности моторов примерно на 16 %. По мере падения напряжения батареи выходная мощность моторов динамически поднимается обратно к норме, компенсируя эффект просадки. Как только батарея падает до 3.5 В или ниже, выходная мощность моторов будет нормальной, или обратно 100 %, и дальнейшая компенсация невозможна.
 
-Both throttle and motor limits may need to be adjusted after enabling sag compensation. If you already have a static `motor_output_limit` value below 100, this code further reduces motor output below that value. You may want to lift `motor_output_limit` by about 10 for similar overall performance. If you have a throttle limit, there is usually no need to change it.
+После включения компенсации просадки может понадобиться настроить как ограничение газа, так и ограничение моторов. Если у вас уже есть статическое значение `motor_output_limit` ниже 100, этот код дополнительно снижает выходную мощность моторов ниже этого значения. Возможно, вы захотите поднять `motor_output_limit` примерно на 10 для похожей общей производительности. Если у вас есть ограничение газа, обычно его менять не нужно.
 
-To keep a bit more aggression at the start, at the cost of having a bit more 'sag' during the flight, apply less than full compensation, eg 50% compensation is `set vbat_sag_compensation = 50`.
+Чтобы сохранить чуть больше агрессивности в начале ценой немного большей «просадки» во время полёта, применяйте меньше полной компенсации, например 50 % компенсации — это `set vbat_sag_compensation = 50`.
 
-Setting more than 100% compensation can help whoops that sag really badly, but usually isn't needed.
+Установка компенсации выше 100 % может помочь whoop-ам, которые проседают очень сильно, но обычно не требуется.
 
-There are two kinds of battery sags:
+Есть два вида просадки батареи:
 
-- Slow falls, over minutes, as the battery loses overall voltage and capacity
-- Quick sags due to transient high current loads during throttle blips
+- Медленное падение в течение минут, по мере того как батарея теряет общее напряжение и ёмкость
+- Быстрые просадки из-за переходных высоких токовых нагрузок во время импульсов газа
 
-To only cover the slow fall, set `vbat_sag_lpf_period` to 200 (20 seconds period, or a time constant of about 3.3 seconds). This **will not** compensate for quick transient drops. High values make sense for slow flyers or cinematic type flying.
+Чтобы охватить только медленное падение, задайте `vbat_sag_lpf_period` равным 200 (период 20 секунд, или постоянная времени около 3,3 секунды). Это **не будет** компенсировать быстрые переходные просадки. Высокие значения имеют смысл для медленных полётов или кинематографичного стиля.
 
-To respond quickly, stick with the default `vbat_sag_lpf_period` of 2, or 200ms. This has a time constant of about 33ms, fast enough to respond very quickly to fast throttle blips and quick split-S turn type sags.
+Чтобы реагировать быстро, держитесь значения `vbat_sag_lpf_period` по умолчанию 2, или 200 мс. Это даёт постоянную времени около 33 мс, достаточно быстро, чтобы очень быстро реагировать на быстрые импульсы газа и быстрые просадки при поворотах типа split-S.
 
-Whoops tend to be flown at lower voltages than mini quads, so the warning voltage is often set lower, eg 3.3V. The attenuation range, and the initial maximum motor output suppression value, will be a bit bigger. In this case, slightly reducing the compensation amount, eg to say 80%, will stop it feeling very dull at the start. However, some whoops sag a lot, and on some a value above 100 may be useful to get a constant feeling across the battery range.
+Whoop-ы обычно летают на более низких напряжениях, чем мини-квады, поэтому напряжение предупреждения часто задают ниже, например 3.3 В. Диапазон ослабления и начальное значение максимального подавления выходной мощности моторов будут немного больше. В этом случае небольшое уменьшение величины компенсации, скажем, до 80 %, не даст ему ощущаться очень тусклым в начале. Однако некоторые whoop-ы проседают сильно, и на некоторых значение выше 100 может быть полезно, чтобы получить постоянное ощущение на всём диапазоне батареи.
 
-No adjustments are required when using HV cells.
+При использовании HV-элементов корректировки не требуются.
 
-Enabling the `BATTERY` debug will show the compensation amounts, as they happen, in the OSD, or in a log.
+Включение отладки `BATTERY` покажет величины компенсации по мере их возникновения в OSD или в логе.
 
-Battery debug 2 is 'compensationStrength, a value between 0 and 100. Zero means you're at the low end of the battery range, and no further compensation is available. 100 means you've got a fresh battery and your maximum configured compensation is active. It can be used as a simple 0-100 battery status indicator, if you like.
+Battery debug 2 — это «compensationStrength», значение от 0 до 100. Ноль означает, что вы на нижнем конце диапазона батареи и дальнейшая компенсация недоступна. 100 означает, что у вас свежая батарея и активна ваша максимальная настроенная компенсация. При желании его можно использовать как простой индикатор состояния батареи 0–100.
 
-Battery debug 3 carries the actual percentage reduction applied to motor output. A normal value for a full battery would be about 160 (16%). If you were to apply only 50% compensation, your would see only about 8% attenuation when full.
+Battery debug 3 несёт фактический процент снижения, применённого к выходной мощности моторов. Нормальное значение для полной батареи будет около 160 (16 %). Если бы вы применили только 50 % компенсации, вы увидели бы при полной батарее только около 8 % ослабления.
 
-## New Rates modes
+## Новые режимы Rates {#new-rates-modes}
 
-We've introduced two new Rates configuration modes, and have updated the Configurator to graphically display the results of all Rates configurations. Using the latest Configurator is essential. Actual rates with zero expo and a low center sensitivity is strongly recommended for cinematic or freestyle flying.
+Мы представили два новых режима настройки Rates и обновили Configurator, чтобы графически отображать результаты всех конфигураций Rates. Использование последней версии Configurator обязательно. Для кинематографичных или фристайл-полётов настоятельно рекомендуются Actual rates с нулевым expo и низкой чувствительностью в центре.
 
-The two new rates modes are named `ACTUAL` and `QUICK`.
+Два новых режима rates называются `ACTUAL` и `QUICK`.
 
-They allow direct and completely independent configuration of center stick feel, expo, and max roll rate.
+Они позволяют напрямую и полностью независимо настраивать ощущение в центре стика, expo и максимальный rate крена.
 
-Center stick 'feel' or 'sensitivity' is determined by the angle of the rates curve around the center stick position. In both new methods, this is set directly and not affected by any other rate parameter.
+«Ощущение» или «чувствительность» в центре стика определяется углом кривой rates около положения центра стика. В обоих новых методах это задаётся напрямую и не зависит от каких-либо других параметров rates.
 
-`QUICK` rates retains the traditional rcRate value as used in previous Betaflight versions to set center sensitivity; you can keep the same value you've always used.
+`QUICK` rates сохраняет традиционное значение rcRate, используемое в предыдущих версиях Betaflight для задания чувствительности в центре; можно оставить то же значение, которое вы всегда использовали.
 
-`ACTUAL` rates lets you set your target center rate is set in degrees/second. To convert your old rcRate value to degrees/second, multiply it by 200. For example, an rcRate of 1.0 would be entered as a center sensitivity of 200 in `ACTUAL` rates. In `ACTUAL` rates, the center and max numbers have the same units, and are directly comparable in terms of 'how it feels' in the center compared to further out.
+`ACTUAL` rates позволяет задать целевой rate в центре в градусах в секунду. Чтобы преобразовать старое значение rcRate в градусы в секунду, умножьте его на 200. Например, rcRate 1.0 вводится как чувствительность в центре 200 в `ACTUAL` rates. В `ACTUAL` rates числа центра и максимума имеют одинаковые единицы и напрямую сопоставимы с точки зрения «как это ощущается» в центре по сравнению с дальними отклонениями.
 
-In both the new models, expo shifts the curve further out, but doesn't change either the center sensitivity (slope of the RC rate curve at center), or the max rate. Higher expo extends the center rate further out, so the quad won't spin fast until your sticks are a long way out. This is often favoured for freestyle or LOS acro. Lower expo keeps your low-sensitivity range more to the center, and gives you more predictable reactions across the stick travel range once you leave center. This is favoured by racers, with relatively high center sensitivity, and by cinematic HD pilots, who want extremely low center sensitivity without losing too much authority when they bring the sticks further out.
+В обеих новых моделях expo сдвигает кривую дальше наружу, но не меняет ни чувствительность в центре (наклон кривой RC rate в центре), ни максимальный rate. Более высокий expo продлевает rate в центре дальше наружу, так что квад не будет быстро вращаться, пока стики не отклонены далеко. Это часто предпочитают для фристайла или LOS acro. Более низкий expo держит диапазон низкой чувствительности ближе к центру и даёт более предсказуемые реакции по всему ходу стика после выхода из центра. Это предпочитают гонщики с относительно высокой чувствительностью в центре и кинематографичные HD-пилоты, которым нужна чрезвычайно низкая чувствительность в центре без потери слишком большой управляемости при дальнейшем отклонении стиков.
 
-In `ACTUAL` rates, the amount of expo can be reduced below what was previously possible. This is really good for cinematic freestyle, where we want strong softness at center, but a fairly early transition to strong authority.
+В `ACTUAL` rates величину expo можно уменьшить ниже того, что было возможно раньше. Это действительно хорошо для кинематографичного фристайла, где мы хотим сильную мягкость в центре, но довольно ранний переход к сильной управляемости.
 
-For LOS acro, high expo in Actual mode gives a more linear stick feel over a wider range, then a sudden increase for high-speed flips only when the sticks are pushed well out.
+Для LOS acro высокий expo в режиме Actual даёт более линейное ощущение стика на более широком диапазоне, а затем внезапный рост для высокоскоростных сальто только когда стики отклонены достаточно далеко.
 
-In `QUICK` rates, expo has a more traditional curve. The different curves can be visualised in Configurator.
+В `QUICK` rates expo имеет более традиционную кривую. Разные кривые можно визуализировать в Configurator.
 
-Finally, maximum rate now will be unchanged when the user adds deadband.
+Наконец, максимальный rate теперь не будет меняться, когда пользователь добавляет deadband.
 
-This online calculator allows [visualisation of Betaflight vs Actual Rates](https://www.desmos.com/calculator/r5pkxlxhtb), making it easy to convert your old rates.
-This online calculator helps with [Quick Rates](https://illusionfpv.github.io/).
+Этот онлайн-калькулятор позволяет [визуализировать Betaflight против Actual Rates](https://www.desmos.com/calculator/r5pkxlxhtb), что упрощает преобразование ваших старых rates.
+Этот онлайн-калькулятор помогает с [Quick Rates](https://illusionfpv.github.io/).
 
-## Automatic anti-yaw spin configuration
+## Автоматическая настройка защиты от раскрутки по рысканию {#automatic-anti-yaw-spin-configuration}
 
-Betaflight 4.2 now defaults to auto configure the `yaw_spin_threshold` to a value a small amount above the maximum configured yaw rate. For most users this will allow yaw spin corrections to activate more quickly after hitting a gate and spinning. Also, a user can now switch profiles from race (low rates) to freestyle (higher rates) to LOS (very high yaw rates) and the `yaw_spin_threshold` will always be appropriate.
+Betaflight 4.2 теперь по умолчанию автоматически настраивает `yaw_spin_threshold` на значение немного выше максимального настроенного rate рыскания. Для большинства пользователей это позволит коррекциям раскрутки по рысканию активироваться быстрее после удара о ворота и раскрутки. Кроме того, пользователь теперь может переключать профили с гонки (низкие rates) на фристайл (более высокие rates) и LOS (очень высокие rates рыскания), и `yaw_spin_threshold` всегда будет подходящим.
 
-The mode configuration is set in the CLI by `yaw_spin_recovery`. This can be `OFF`, `ON`, or `AUTO`, with default to `AUTO`. To manually configure the threshold, choose `ON` and set the value you want in `yaw_spin_threshold`.
+Режим настраивается в CLI через `yaw_spin_recovery`. Это может быть `OFF`, `ON` или `AUTO`, по умолчанию `AUTO`. Чтобы настроить порог вручную, выберите `ON` и задайте нужное значение в `yaw_spin_threshold`.
 
-We hope that AUTO to be best for all users. More info [here](https://github.com/betaflight/betaflight/pull/9455)
+Мы надеемся, что AUTO будет лучшим для всех пользователей. Подробнее [здесь](https://github.com/betaflight/betaflight/pull/9455)
 
-## Antigravity gain independent of I values
+## Усиление антигравитации независимо от значений I {#antigravity-gain-independent-of-i-values}
 
-Previously, the anti-gravity gain value acted as a multiplier of the PID `I` value. This means that when PID `I` was increased, the strength of the anti-gravity effect also increased, and vice versa. This could lead to I mediated wobbles on rapid changes of throttle if the user increased their PID `I` to high values, or, lead to inadequate anti-gravity effect if the user decreased PID `I`.
+Раньше значение усиления антигравитации действовало как множитель значения PID `I`. Это означало, что при увеличении PID `I` сила эффекта антигравитации тоже росла, и наоборот. Это могло привести к опосредованным I качаниям при быстрых изменениях газа, если пользователь поднимал PID `I` до высоких значений, или к недостаточному эффекту антигравитации, если пользователь уменьшал PID `I`.
 
-In 4.2, the anti-gravity effect is independent of the user's PID `I` value, and is modified by anti-gravity gain alone.
+В 4.2 эффект антигравитации не зависит от значения PID `I` пользователя и изменяется только усилением антигравитации.
 
-If a user previously ran higher PID `I` values than default, they will need to increase their anti-gravity gain value, and vice versa, if they want the same anti-gravity effect as before. The change should be in proportion to the ratio of their previous I value to the 4.1 and 4.2 default value.
+Если пользователь ранее использовал более высокие значения PID `I`, чем по умолчанию, ему нужно будет увеличить значение усиления антигравитации, и наоборот, если он хочет получить тот же эффект антигравитации, что и раньше. Изменение должно быть пропорционально отношению его прежнего значения I к значению по умолчанию в 4.1 и 4.2.
 
-## Improved Dynamic Notch filter
+## Улучшенный динамический Notch-фильтр {#improved-dynamic-notch-filter}
 
-The dynamic notch filter has been extensively revised. It now identifies and tracks peaks more accurately, and over a wider frequency range. Performance will be better on most quads. It will also be more accurate with non-standard gyro rates.
+Динамический notch-фильтр был существенно переработан. Теперь он точнее определяет и отслеживает пики и в более широком диапазоне частот. Производительность будет лучше на большинстве квадов. Он также будет точнее при нестандартных частотах гироскопа.
 
-Instead of choosing a range using `AUTO`, `LOW`, `MEDIUM` or `HIGH`, the user now sets the actual maximum frequency that they want the dynamic notch to cover, using `dyn_notch_max_hz`. The dynamic notch will then help control noise between its minimum and maximum frequency values.
+Вместо выбора диапазона через `AUTO`, `LOW`, `MEDIUM` или `HIGH` пользователь теперь задаёт фактическую максимальную частоту, которую должен покрывать динамический notch, через `dyn_notch_max_hz`. Затем динамический notch поможет контролировать шум между значениями минимальной и максимальной частоты.
 
-The default `dyn_notch_max_hz` value of 600Hz works best for most quads, but can be tweaked. The optimal value depends on whether or not you're using rpm filtering, and the rpm range of the quad.
+Значение `dyn_notch_max_hz` по умолчанию, 600 Гц, лучше всего подходит для большинства квадов, но его можно подстроить. Оптимальное значение зависит от того, используете ли вы rpm-фильтрацию и каков диапазон оборотов квада.
 
-If you were using `LOW`, `dyn_notch_max_hz` around 350hz should be roughly equivalent. If you were using `HIGH`, probably around 700hz will be enough, I've not seen many quads actually get much higher in rpm that that.
+Если вы использовали `LOW`, `dyn_notch_max_hz` около 350 Гц должен быть примерно эквивалентен. Если вы использовали `HIGH`, вероятно, около 700 Гц будет достаточно; я не видел многих квадов, которые фактически намного превышали обороты.
 
-When rpm filtering isn't being used, the dynamic notch needs to cover the full range of possible motor generated frequencies. The value required can be determined accurately by logging with debug GYRO*SCALED and looking at the highest frequency reported in spectral analysis. Alternatively it can be estimated as 70% of the peak theoretical no-load rpm. For example, a 2000KV motor with 6S has no load rpm of 2000 * 6 \_ 4 = 48000 rpm. 70% of that is 33,600rpm, divide by 60 and you get 560hz.
+Когда rpm-фильтрация не используется, динамический notch должен покрывать весь диапазон возможных частот, генерируемых моторами. Требуемое значение можно точно определить, записав лог с отладкой GYRO*SCALED и посмотрев на самую высокую частоту в спектральном анализе. В качестве альтернативы его можно оценить как 70 % от пиковых теоретических оборотов без нагрузки. Например, мотор 2000KV с 6S имеет обороты без нагрузки 2000 * 6 \_ 4 = 48000 об/мин. 70 % от этого — 33 600 об/мин, разделите на 60 и получите 560 Гц.
 
-Slow fliers and X-class quads should use `dyn_notch_max_hz` at say 350-400hz, and a lower `dyn_notch_min_hz` than defaults. Lower maximum values will improve resolution over defaults.
+Медленные летуны и квады X-класса должны использовать `dyn_notch_max_hz`, скажем, 350–400 Гц и более низкий `dyn_notch_min_hz`, чем по умолчанию. Более низкие максимальные значения улучшат разрешение по сравнению со значениями по умолчанию.
 
-With rpm filtering, the motor noise lines usually get removed completely, and the dynamic notch has little to do. In many cases it can be turned off. However, it can be useful for attenuating residual noise or frame resonance. If there is no particular frame resonance, it will sort of hover around the middle of its range. With the defaults, this keeps it out of the way, causing relatively little delay.
+С rpm-фильтрацией линии шума моторов обычно убираются полностью, и динамическому notch почти нечего делать. Во многих случаях его можно отключить. Однако он может быть полезен для ослабления остаточного шума или резонанса рамы. Если конкретного резонанса рамы нет, он будет держаться где-то в середине своего диапазона. Со значениями по умолчанию это держит его в стороне, вызывая относительно небольшую задержку.
 
-If there is a specific resonance at some particular frequency, the min and max values can be centered either side of the resonance line. For example, if you have 150hz resonance, try setting minimum to 100 and max to 200.
+Если есть конкретный резонанс на какой-то определённой частоте, значения min и max можно расположить по обе стороны от линии резонанса. Например, если у вас резонанс на 150 Гц, попробуйте задать минимум 100, а максимум 200.
 
-No matter how low you set the max value, the value used internally will never be less than twice the minimum value. This is necessary to ensure the code works properly.
+Как бы низко вы ни задали максимальное значение, внутренне используемое значение никогда не будет меньше удвоенного минимального. Это необходимо для правильной работы кода.
 
-The 4.1 tuning guide notes about notch width and Q factor still apply... in short, when using the rpm filter:
+Примечания руководства по настройке 4.1 о ширине notch и Q-факторе по-прежнему действуют... вкратце, при использовании rpm-фильтра:
 
 ```
 set dyn_notch_width_percent = 0
 set dyn_notch_q = 250
 ```
 
-And this restores the default values for use without RPM filtering
+А это восстанавливает значения по умолчанию для использования без RPM-фильтрации
 
 ```
 set dyn_notch_width_percent = 8
 set dyn_notch_q = 120
 ```
 
-## Iterm Relax works properly in setpoint mode
+## Iterm Relax корректно работает в режиме setpoint {#iterm-relax-works-properly-in-setpoint-mode}
 
-There was a bug in 4.0 and 4.1 that affected of iterm relax setpoint mode. Setpoint mode worked fine with defaults, but changing the `iterm_relax_cutoff` had almost no effect. Gyro mode of iterm_relax was not affected.
+В 4.0 и 4.1 была ошибка, влиявшая на режим setpoint iterm relax. Режим setpoint работал нормально со значениями по умолчанию, но изменение `iterm_relax_cutoff` почти не давало эффекта. Режим gyro у iterm_relax не был затронут.
 
-That's why bounce back seemed to be better controlled by lowering `iterm_relax_cutoff` in gyro mode only. Now, setpoint mode works correctly for all `iterm_relax_cutoff` values.
+Вот почему казалось, что отскок лучше контролируется снижением `iterm_relax_cutoff` только в режиме gyro. Теперь режим setpoint работает правильно для всех значений `iterm_relax_cutoff`.
 
-We recommend that most users go back to setpoint mode in 4.2.
+Мы рекомендуем большинству пользователей вернуться в режим setpoint в 4.2.
 
-When tuning `iterm_relax_cutoff`, to reduce I mediated bounce back after a flip or roll, aim for highest value consistent with adequate bounce back control.
+При настройке `iterm_relax_cutoff` для уменьшения опосредованного I отскока после сальто или бочки стремитесь к наибольшему значению, совместимому с достаточным контролем отскока.
 
-To be sure that bounce-back in a freestyle quad is I related, and not due to something else, temporarily set `iterm_relax_cutoff` to a high value, eg 40, and make a test flight. If the bounce-back definitely worsens, reduce the `iterm_relax_cutoff` value until it is adequately controlled.
+Чтобы убедиться, что отскок на фристайл-кваде связан с I, а не с чем-то другим, временно задайте `iterm_relax_cutoff` высоким, например 40, и сделайте тестовый полёт. Если отскок определённо ухудшился, снижайте значение `iterm_relax_cutoff`, пока он не будет должным образом контролироваться.
 
-For most GoPro carrying modern freestyle quads, lowering `iterm_relax_cutoff` to around 10 should be enough. For 7" builds perhaps 5-7. X Class may need 5 or less.
+Для большинства современных фристайл-квадов с GoPro снижения `iterm_relax_cutoff` примерно до 10 должно хватить. Для сборок 7", возможно, 5–7. X Class может потребоваться 5 или меньше.
 
-## NFE Race Mode
+## NFE Race Mode {#nfe-race-mode}
 
-This feature is active only in self-levelling modes.
+Эта функция активна только в режимах самовыравнивания.
 
-When active, the self-levelling occurs only on the Roll axis. The Pitch axis behaves like it is in acro mode.
+Когда она активна, самовыравнивание происходит только по оси крена. Ось тангажа ведёт себя так, как будто находится в режиме acro.
 
-To enable, use this CLI command `set level_race_mode = ON`.
+Чтобы включить, используйте команду CLI `set level_race_mode = ON`.
 
-## OSD improvements
+## Улучшения OSD {#osd-improvements}
 
-Your custom logo can now appear each time you arm.
-Show it on race days :-) with `set osd_logo_on_arming = ON`
-Options are OFF, ON, FIRST_ARMING.
+Ваш собственный логотип теперь может появляться при каждом армировании.
+Показывайте его в гоночные дни :-) с помощью `set osd_logo_on_arming = ON`
+Варианты: OFF, ON, FIRST_ARMING.
 
-CRSF link quality now displayed as A:BB where A is the RF mode (2=150hz, 1 = 50hz), and BB is link quality.
-This change allows link quality alarms to work properly.
+Качество линии CRSF теперь отображается как A:BB, где A — режим RF (2=150 Гц, 1 = 50 Гц), а BB — качество линии.
+Это изменение позволяет корректно работать сигнализациям качества линии.
 
-The following new elements have been added to the OSD:
+В OSD добавлены следующие новые элементы:
 
-- camera frame (#9261)
-- distance from home alarm, blinks the distance. NB: distance is in metres. (#8862)
-- efficiency in mAh/km or mAh/mi (#9601)
+- рамка камеры (#9261)
+- сигнализация расстояния от дома, мигает расстоянием. NB: расстояние в метрах. (#8862)
+- эффективность в мА·ч/км или мА·ч/ми (#9601)
 
-## Configurator improvements
+## Улучшения Configurator {#configurator-improvements}
 
-The RC Rates configuration tab now fully supports graphical display of the shape of the curve for all supported rates method, with cool icons.
+Вкладка настройки RC Rates теперь полностью поддерживает графическое отображение формы кривой для всех поддерживаемых методов rates, с классными иконками.
 
-The P:D balance slider now changes D, not P, making it easier to test out how small changes in D.
+Ползунок баланса P:D теперь меняет D, а не P, что упрощает проверку того, как небольшие изменения в D.
 
-Dynamic idle can be enabled and adjusted via the PIDs tab.
+Dynamic idle можно включить и настроить на вкладке PID.
 
-When Dmin is enabled, the D column is re-named to Dmax to better indicate what it does.
+Когда Dmin включён, столбец D переименовывается в Dmax, чтобы лучше показать, что он делает.
 
-Yaw P changes in the same way as pitch and roll. The default is a little higher.
-
----
+Yaw P меняется так же, как тангаж и крен. Значение по умолчанию немного выше.
 
 ---
 
-Credits:
+---
 
-- Looptime, scheduler, RC timing - eTracer
-- RC smoothing - eTracer and ctzsnooze
-- Interpolated setpoint, feed forward improvements - JoeLucid and ctzsnooze
-- Dynamic notch improvements - ctzsnooze
-- Expo on DLPF, independent anti-gravity gain - IllusionFPV
-- Quick rates method - IllusionFPV
-- Actual rates method - ctzsnooze
-- Rates models configurables - fgiudice98
-- Battery sag compensation - ctzsnooze
-- Auto yaw spin threshold - eTracer and ctzsnooze
-- NFE Race mode port - Phobos, NotFastEnuf
-- OSD Logo on arming, distance from home - eTracer
-- OSD battery efficiency - DavidBoone
-- H7 and G4 mcu implementation - jflyper
-- Configurator brilliance - mikeller, McGiverGim, Asizon
-- LUA Script - klutvott123
+Благодарности:
 
-Bugfixes - eTracer, jFlyper, mikeller, many, many others
+- Время цикла, планировщик, тайминг RC — eTracer
+- Сглаживание RC — eTracer и ctzsnooze
+- Интерполированная уставка, улучшения feed forward — JoeLucid и ctzsnooze
+- Улучшения динамического notch — ctzsnooze
+- Expo на DLPF, независимое усиление антигравитации — IllusionFPV
+- Метод Quick rates — IllusionFPV
+- Метод Actual rates — ctzsnooze
+- Настраиваемые модели rates — fgiudice98
+- Компенсация просадки батареи — ctzsnooze
+- Автоматический порог раскрутки по рысканию — eTracer и ctzsnooze
+- Порт NFE Race mode — Phobos, NotFastEnuf
+- Логотип OSD при армировании, расстояние от дома — eTracer
+- Эффективность батареи в OSD — DavidBoone
+- Реализация MCU H7 и G4 — jflyper
+- Блеск Configurator — mikeller, McGiverGim, Asizon
+- Скрипт LUA — klutvott123
 
-Keeping everyone and everything on track - mikeller
+Исправления ошибок — eTracer, jFlyper, mikeller, многие-многие другие
 
-Encouragement and testing - bizmar, iCr4sh, SugarK, BigRuss, BMSThomas, many others : thank you!
+Удержание всех и всего на верном пути — mikeller
+
+Поддержка и тестирование — bizmar, iCr4sh, SugarK, BigRuss, BMSThomas, многие другие: спасибо!
