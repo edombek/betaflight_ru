@@ -16,7 +16,7 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | ---- | ------------------------------------------------------------------- | ------: | -----: | ------------------------------: | -------- |
 | 2    | `docs/wiki/getting-started` + `docs/wiki/app`                       |      32 |  3 373 |                             3–4 | готово   |
 | 3    | `docs/wiki/guides/current`                                          |      94 | 21 113 | ~20 (6 крупных файлов отдельно) | в работе |
-| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | ожидает  |
+| 4    | `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` |      38 | 11 712 |                             ~10 | в работе |
 | 5    | `docs/wiki/boards`                                                  |     151 | 13 180 |                             ~12 | ожидает  |
 | 6    | `docs/development`                                                  |      56 | 12 733 |                             ~10 | ожидает  |
 | 7    | `docs/sponsors`, `blog`, `src/pages`, UI-компоненты                 | 11 + UI |   ~560 |                              ~2 | в работе |
@@ -61,3 +61,5 @@ node tools/translate/next-batch.mjs --phase wiki/guides/current --lines 1000 --m
 | 16   | `guides/current`, батч 13 (Cli, 1204 строки)                | 553a9ba | OK     | OK    |
 | 17   | `guides/current`, батч 14 (Community-Presets, CLI-commands) | 59c2efc | OK     | OK    |
 | 18   | `guides/current`, батч 15 (FAQ, 1729 строк)                 | 5d3734c | OK     | OK    |
+| 19   | `wiki/release` (8 release notes)                            | a1f1361 | OK     | OK    |
+| 20   | `wiki/release/older` (3.0, 3.1, 3.2, 3.4)                   | e36af5f | OK     | OK    |

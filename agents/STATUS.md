@@ -6,11 +6,11 @@
 
 - **Этап:** 2 — основной контент вики
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 135 / 383 md-файлов (35%), 24 969 / 62 935 строк (40%)
+- **Переведено:** 147 / 383 md-файлов (38%), 28 288 / 62 935 строк (45%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** фаза 4 — `docs/wiki/tuning`, `docs/wiki/release`, `docs/wiki/guides/archive` (38 файлов, 11 712 строк)
+- **Следующий шаг:** фаза 4 — `docs/wiki/tuning` (6 файлов, 2 631 строка), затем `docs/wiki/guides/archive` (20 файлов, 5 762 строки)
 
 ## Прогресс по фазам
 
@@ -20,7 +20,7 @@
 | 1    | `agents/`, инструменты, i18n `ru`, UI, категории, конфиг |     — |      — | готово   |
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
 | 3    | `wiki/guides/current`                                    |    94 |     94 | готово   |
-| 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |      0 | ожидает  |
+| 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |     12 | в работе |
 | 5    | `wiki/boards`                                            |   151 |      0 | ожидает  |
 | 6    | `development`                                            |    56 |      0 | ожидает  |
 | 7    | `sponsors`, `blog`, `src/pages`, компоненты              |    11 |      9 | в работе |
@@ -52,3 +52,5 @@
 - 2026-11-18 — двенадцатый батч `docs/wiki/guides/current` (LED-Strip-Functionality 826, PID-Tuning-Guide 996); 140 якорей, verify и build OK.
 - 2026-11-18 — тринадцатый батч `docs/wiki/guides/current` (Cli 1204 строки, 47 якорей); verify и build OK.
 - 2026-11-18 — четырнадцатый батч `guides/current` (Community-Presets 1732 строки, Betaflight-2025.12-CLI-commands 1527 строк) и пятнадцатый батч (FAQ 1729 строк); `guides/current` переведён полностью (94 файла), verify и build OK.
+- 2026-11-18 — шестнадцатый батч `docs/wiki/release` (8 файлов release notes: 3.5, 4.0, 4.1, 4.2, 4.4, 4.5, 2025.12, 2026.6); build OK, коммит `a1f1361`.
+- 2026-11-18 — семнадцатый батч `docs/wiki/release/older` (3.0, 3.1, 3.2, 3.4); `anchors.mjs` проставил 268 якорей, verify с 1 допустимым предупреждением (список значений протоколов), build OK, коммит `e36af5f`. Фаза `release` — 12/12 файлов.
