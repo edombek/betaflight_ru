@@ -345,10 +345,13 @@ for (const file of args) {
   if (aKeys.join(',') !== bKeys.join(',')) {
     fileErrors.push(`frontmatter: ключи ${aKeys.join(',')} -> ${bKeys.join(',')}`);
   }
+  // prettier приводит кавычки в YAML к одинарным — сравниваем служебные
+  // значения без учёта стиля кавычек (одинарные и двойные эквивалентны).
+  const canonFm = (v) => (v == null ? null : v.replace(/'([^'\n]*)'/g, '"$1"'));
   for (const key of PROTECTED) {
     const av = aFm.blocks.get(key);
     const bv = bFm.blocks.get(key);
-    if ((av ?? null) !== (bv ?? null)) {
+    if (canonFm(av) !== canonFm(bv)) {
       fileErrors.push(`frontmatter: служебное поле "${key}" изменено`);
     }
   }
