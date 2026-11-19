@@ -1,4 +1,4 @@
-# Atomic Barrier Implementation {#atomic-barrier-implementation}
+# Реализация атомарного барьера {#atomic-barrier-implementation}
 
 ```
 static int markme_bar = 0;
@@ -34,13 +34,13 @@ markme_bar++;
 // markme and markme_bar are stored into memory
 ```
 
-# Atomic Barrier Warning {#atomic-barrier-warning}
+# Предупреждение об атомарном барьере {#atomic-barrier-warning}
 
-The ATOMIC_BLOCK/ATOMIC_BARRIER construction is dependent on gcc extensions. I relies on gcc cleanup function (`attribute ((cleanup))`) and assumes that cleanup handler is called, when leaving block, even when associated variable is eliminated.
+Конструкция ATOMIC_BLOCK/ATOMIC_BARRIER зависит от расширений gcc. Она опирается на cleanup-функцию gcc (`attribute ((cleanup))`) и предполагает, что обработчик очистки вызывается при выходе из блока, даже если связанная переменная устранена.
 
-There is (a bit paranoid) safeguard warning to make sure that generated assembly is hand-checked on new gcc version. It is assumed that only major gcc version versions need to be checked.
+Есть (немного параноидальное) защитное предупреждение, гарантирующее, что сгенерированный ассемблер вручную проверяется на новой версии gcc. Предполагается, что проверять нужно только основные версии gcc.
 
-If GCC is upgraded and a warning appears when compiling then the generated asm source must be verified.
+Если GCC обновлён и при компиляции появляется предупреждение, нужно проверить сгенерированный ассемблерный код.
 
 e.g.
 
@@ -49,9 +49,9 @@ e.g.
 warning "Please verify that ATOMIC_BARRIER works as intended"
 ```
 
-To perform the verification, proceed as per discusson on issue #167 which reads:
+Для проверки действуйте согласно обсуждению в issue #167, где сказано:
 
-I hope it's enough to check that optimized-away variable still has cleanup code at end of scope.
+Надеюсь, достаточно проверить, что оптимизированная переменная по-прежнему имеет код очистки в конце области видимости.
 
 ```
 static int markme=0;
@@ -63,7 +63,7 @@ ATOMIC_BLOCK_NB(0xff) {
 markme++;
 ```
 
-pass `-save-temps=obj` (or `-save-temps=cwd`, but lots of files will end up in same directory as makefile) to gcc link step (LTO is in use), find resulting `*.ltrans*.ltrans.s` (grep for `markme`, on linux it ends up in `/tmp`) and check that generated assembly sequence is:
+передайте `-save-temps=obj` (или `-save-temps=cwd`, но тогда множество файлов окажется в одном каталоге с makefile) на шаг компоновки gcc (используется LTO), найдите получившийся `*.ltrans*.ltrans.s` (ищите по `markme`, в linux он оказывается в `/tmp`) и проверьте, что сгенерированная последовательность ассемблера такова:
 
 ```
                  MSR basepri_max, r3
@@ -81,12 +81,12 @@ pass `-save-temps=obj` (or `-save-temps=cwd`, but lots of files will end up in s
 # (markme value should be cached in register on next increment)
 ```
 
-The # barrier(markme) must surround access code and must be inside MSR basepri instructions .
+Барьер # barrier(markme) должен окружать код доступа и находиться внутри инструкций MSR basepri.
 
-Similar approach is used for ATOMIC_BLOCK in avr libraries, so gcc should not break this behavior.
+Похожий подход используется для ATOMIC_BLOCK в библиотеках avr, поэтому gcc не должен нарушать это поведение.
 
-IMO attribute(cleanup) and asm volatile is defined in a way that should guarantee this.
+По моему мнению, attribute(cleanup) и asm volatile определены так, что это должно гарантироваться.
 
-attribute(cleanup) is probably safer way to implement atomic sections - another possibility is to explicitly place barriers in code, but that can (and will eventually) lead to missed barrier/basepri restore on same path creating very hard to find bug.
+attribute(cleanup), вероятно, более безопасный способ реализации атомарных секций — другая возможность явно расставлять барьеры в коде, но это может (и в итоге приведёт) к пропущенному восстановлению barrier/basepri на одном и том же пути, создавая очень трудно находимую ошибку.
 
-The 'MEMORY_BARRIER()' code can be omitted when 'ATOMIC_BLOCK' (with full memory barriers) is used, but it is better to explicitly state what memory is protected by barrier. gcc 5 can use this knowledge to greatly improve generated code.
+Код 'MEMORY_BARRIER()' можно опустить при использовании 'ATOMIC_BLOCK' (с полными барьерами памяти), но лучше явно указывать, какая память защищена барьером. gcc 5 может использовать это знание, чтобы значительно улучшить генерируемый код.

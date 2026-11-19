@@ -1,70 +1,70 @@
-# Configuration Format {#configuration-format}
+# Формат конфигурации {#configuration-format}
 
-The configuration format and external protocol use some of the same concepts
-as SAE J1939. A parameter group (PG) is a set of parameters belonging
-to the same topic and are stored and sent together. A parameter group
-instance has a unique parameter group number (PGN). Each parameter
-also has a suspect parameter number (SPN) which can be used to get or
-set a parameter directly.
+Формат конфигурации и внешний протокол используют некоторые общие концепции
+из SAE J1939. Группа параметров (PG) — набор параметров, относящихся к одной
+теме, которые хранятся и передаются вместе. Экземпляр группы параметров
+имеет уникальный номер группы параметров (PGN). Каждый параметр
+также имеет номер подозрительного параметра (SPN), который можно использовать для получения или
+прямой установки параметра.
 
-When used as on-wire formats structures should be packed to give the
-same in storage, in memory, and on-wire format. However care must be taken
-over memory alignment issues when packing structures.
+При использовании в качестве форматов передачи структуры должны быть упакованы так, чтобы давать
+одинаковый формат при хранении, в памяти и при передаче. Однако нужно соблюдать осторожность
+с выравниванием памяти при упаковке структур.
 
-The PGs can be defined on a system-wide basis on a profile specific basis.
-profiles can be activated on the fly.
+Группы параметров можно определять как в масштабе всей системы, так и для конкретного профиля.
+Профили можно активировать на лету.
 
-The storage consists of a header, zero or more PGs, a footer and a checksum.
-To keep the RAM usage low, the parameters are written directly to flash
-which means that things that are only known at the end, such as the
-size are stored in the footer. The checksum is written after the footer.
+Хранилище состоит из заголовка, нуля или более PG, футера и контрольной суммы.
+Чтобы снизить использование RAM, параметры записываются напрямую во флеш-память,
+поэтому данные, известные только в конце, например
+размер, сохраняются в футере. Контрольная сумма записывается после футера.
 
-The header holds:
+Заголовок содержит:
 
-- The format number. This is bumped on incompatible changes.
+- Номер формата. Увеличивается при несовместимых изменениях.
 
-Each stored PG holds:
+Каждая сохранённая PG содержит:
 
-- The size of this record
-- The PGN
-- Version number
-- Profile number
-- Flags
-- The record format. This is bumped on incompatible changes.
-- The PG data
+- Размер этой записи
+- PGN
+- Номер версии
+- Номер профиля
+- Флаги
+- Формат записи. Увеличивается при несовместимых изменениях.
+- Данные PG
 
-The footer holds:
+Футер содержит:
 
-- A zero to mark the end of data
+- Ноль, обозначающий конец данных
 
-The checksum is based on the header, PGs, and footer.
+Контрольная сумма вычисляется по заголовку, PG и футеру.
 
-The PG registrations hold similar but not identical information (e.g. the profile
-number is not known until it is stored).
+Регистрации PG содержат похожую, но не идентичную информацию (например, номер
+профиля неизвестен, пока он не сохранён).
 
-## Initialiion function. {#initialiion-function}
+## Функция инициализации. {#initialiion-function}
 
-All fields are reset to 0 upon initialisation and then if a reset function is
-defined for the group then initial settings can be defined by the system.
+Все поля сбрасываются в 0 при инициализации, а затем, если для группы определена
+функция сброса, система может задать начальные настройки.
 
-## Upgrading {#upgrading}
+## Обновление {#upgrading}
 
-Upgrades are done at the PG level and are detected by a difference in
-size or version. New fields can be added to the end of the parameter group.
-The reset and initialisation function is called before upgrading so new
-fields will first be reset to 0 and then initialised by the system if defined.
+Обновления выполняются на уровне PG и обнаруживаются по различию в
+размере или версии. Новые поля можно добавлять в конец группы параметров.
+Функция сброса и инициализации вызывается перед обновлением, поэтому новые
+поля сначала сбрасываются в 0, а затем инициализируются системой, если это определено.
 
-Note: Currently the code does not check the version field.
+Примечание: сейчас код не проверяет поле версии.
 
-## Downgrading {#downgrading}
+## Понижение версии {#downgrading}
 
-Downgrades are done at the PG level. Any trailing, unrecognised
-fields will be silently dropped on load. Saving the config back to
-flash will discard these unrecognised fields.
+Понижение версии выполняется на уровне PG. Любые завершающие нераспознанные
+поля молча отбрасываются при загрузке. Сохранение конфигурации обратно во
+флеш-память отбросит эти нераспознанные поля.
 
-## Incompatible changes {#incompatible-changes}
+## Несовместимые изменения {#incompatible-changes}
 
-An incompatible change is where a field is inserted, deleted from the
-middle, reordered, resized (including changing the size of a contained array),
-or has the meaning changed. Such changes should be handled by bumping the
-PG version field or allocating a new PGN.
+Несовместимое изменение — это вставка поля, удаление из
+середины, переупорядочивание, изменение размера (включая изменение размера содержащегося массива)
+или изменение смысла. Такие изменения следует обрабатывать увеличением
+поля версии PG или выделением нового PGN.

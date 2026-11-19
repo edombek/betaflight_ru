@@ -1,40 +1,40 @@
-# Configuration Storage {#configuration-storage}
+# Хранение конфигурации {#configuration-storage}
 
-The configuration in Betaflight is stored at the end of the flash RAM, currently it uses 2-4KB of flash depending on the target.
+Конфигурация в Betaflight хранится в конце флеш-памяти; сейчас она занимает 2–4 КБ флеша в зависимости от таргета.
 
-Sometimes it's necessary to erase this during development.
+Иногда в процессе разработки её нужно стереть.
 
-## Erasing {#erasing}
+## Стирание {#erasing}
 
-Generate a 2-4kb blank file.
+Создайте пустой файл размером 2–4 КБ.
 
-2kb:
+2 КБ:
 
 ```
 dd if=/dev/zero of=obj/blankconfig.bin bs=1024 count=2
 ```
 
-4kb:
+4 КБ:
 
 ```
 dd if=/dev/zero of=obj/blankconfig.bin bs=1024 count=4
 ```
 
-Overwrite configuration using JLink
+Перезапишите конфигурацию через JLink
 
-Run JLink (OSX: `/Applications/SEGGER/JLink/JLinkExe`)
+Запустите JLink (OSX: `/Applications/SEGGER/JLink/JLinkExe`)
 
-Execute commands
-`device <your device>`, e.g. `STM32F303CB`
+Выполните команды
+`device <your device>`, например `STM32F303CB`
 `r`
 `h`
 `loadbin obj/blankconfig.bin, <address>`
-`r` to Reboot FC.
-`q` to quit
+`r` — перезагрузка полётного контроллера.
+`q` — выход
 
-the address is the address of the end of the flash RAM minus the size of the configuration.
+адрес — это адрес конца флеш-памяти минус размер конфигурации.
 
-example addresses:
+примеры адресов:
 
 ```
 64k device/2kb config = 0x800F800
@@ -44,7 +44,7 @@ example addresses:
 256k device/4kb config = 0x803f000
 ```
 
-Example session
+Пример сеанса
 
 ```
 $ /Applications/SEGGER/JLink/JLinkExe

@@ -1,10 +1,10 @@
 # Flight Controller Design {#flight-controller-design}
 
-## Preliminary Storage for Flight Controller Design Resources {#preliminary-storage-for-flight-controller-design-resources}
+## Предварительное хранилище ресурсов по проектированию полётных контроллеров {#preliminary-storage-for-flight-controller-design-resources}
 
 ---
 
-### Open Source Designs {#open-source-designs}
+### Проекты с открытым исходным кодом {#open-source-designs}
 
 #### FENIX F405 {#fenix-f405}
 
@@ -42,9 +42,9 @@ https://github.com/brucesdad13/AlienWhoopF7
 
 ---
 
-### MCU data sheet and reference manuals {#mcu-data-sheet-and-reference-manuals}
+### Даташиты и справочные руководства MCU {#mcu-data-sheet-and-reference-manuals}
 
-The MCUs below are a subset of what Betaflight supports today — for the full list of platforms and target names, and which are recommended for new designs, see [Supported MCU Platforms and Targets](/docs/development/manufacturer/manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets). STM32F1 and STM32F3 are no longer supported by the firmware.
+Перечисленные ниже MCU — лишь часть поддерживаемых сегодня Betaflight; полный список платформ и имён таргетов, а также какие рекомендуются для новых проектов, см. в разделе [Поддерживаемые платформы MCU и таргеты](/docs/development/manufacturer/manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets). STM32F1 и STM32F3 прошивкой больше не поддерживаются.
 
 #### STM32F405RG {#stm32f405rg}
 

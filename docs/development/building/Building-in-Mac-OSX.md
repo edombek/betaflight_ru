@@ -1,74 +1,74 @@
 ---
 sidebar_position: 3
-sidebar_label: Building in Mac OS X
-title: Building in Mac OS X
+sidebar_label: Сборка в Mac OS X
+title: Сборка в Mac OS X
 ---
 
-# Building in Mac OS X {#building-in-mac-os-x}
+# Сборка в Mac OS X {#building-in-mac-os-x}
 
-Building in Mac OS X can be accomplished in just a few steps:
+Сборка в Mac OS X выполняется всего за несколько шагов:
 
-- Install general development tools (clang, make, git)
-- Checkout Betaflight sourcecode through git
-- Install ARM GCC compiler
-- Build the code
+- Установите общие инструменты разработки (clang, make, git)
+- Получите исходный код Betaflight через git
+- Установите компилятор ARM GCC
+- Соберите код
 
-## Install general development tools (clang, make, git) {#install-general-development-tools-clang-make-git}
+## Установка общих инструментов разработки (clang, make, git) {#install-general-development-tools-clang-make-git}
 
-Open up a terminal and run `make`. If it is installed already, you should see a message like this, which means that you
-already have the required development tools installed:
+Откройте терминал и выполните `make`. Если всё уже установлено, вы увидите примерно такое сообщение, означающее, что
+необходимые инструменты разработки уже установлены:
 
 ```
 make: *** No targets specified and no makefile found.  Stop.
 ```
 
-If it isn't installed yet, you might get a popup like this. If so, click the "install" button to install the commandline
-developer tools:
+Если они ещё не установлены, может появиться такое окно. В этом случае нажмите кнопку «install», чтобы установить инструменты
+командной строки:
 
-![Prompt to install developer tools](../assets/mac-prompt-tools-install.png)
+![Запрос на установку инструментов разработки](../assets/mac-prompt-tools-install.png)
 
-If you just get an error like this instead of a helpful popup prompt:
+Если вместо полезного окна появляется просто такая ошибка:
 
 ```
 -bash: make: command not found
 ```
 
-Try running `xcode-select --install` instead to trigger the popup.
+Попробуйте выполнить `xcode-select --install`, чтобы вызвать окно.
 
-If that doesn't work, you'll need to install the Xcode development environment [from the App Store][]. After
-installation, open up Xcode and enter its preferences menu. Go to the "downloads" tab and install the
-"command line tools" package.
+Если это не поможет, нужно установить среду разработки Xcode [из App Store][]. После
+установки откройте Xcode и войдите в меню настроек. Перейдите на вкладку «downloads» и установите
+пакет «command line tools».
 
 [from the app store]: https://itunes.apple.com/us/app/xcode/id497799835
 
-## Checkout Betaflight sourcecode through git {#checkout-betaflight-sourcecode-through-git}
+## Получение исходного кода Betaflight через git {#checkout-betaflight-sourcecode-through-git}
 
-Enter your development directory and clone the [Betaflight repository][] using the "HTTPS clone URL" which is shown on
-the right side of the Betaflight GitHub page, like so:
+Перейдите в свой каталог разработки и склонируйте [репозиторий Betaflight][], используя «HTTPS clone URL», который показан
+справа на странице Betaflight на GitHub, вот так:
 
 ```
 git clone https://github.com/betaflight/betaflight.git
 ```
 
-This will download the entire betaflight repository for you into a new folder called "betaflight".
+Так вы скачаете весь репозиторий betaflight в новую папку с именем «betaflight».
 
 [betaflight repository]: https://github.com/betaflight/betaflight
 
-## Install ARM GCC compiler {#install-arm-gcc-compiler}
+## Установка компилятора ARM GCC {#install-arm-gcc-compiler}
 
-To install the needed compiler you just need to enter the betaflight directory and run `make arm_sdk_install`
+Чтобы установить нужный компилятор, достаточно перейти в каталог betaflight и выполнить `make arm_sdk_install`
 
-## Build the code {#build-the-code}
+## Сборка кода {#build-the-code}
 
-Enter the betaflight directory and run `make configs` to retrieve board targets then `make MATEKH743` to
-build firmware for the MATEKH743. When the build completes, the .hex firmware should be available as
-`obj/betaflight_2025.12.0_MATEKH743.hex` for you to flash using the Betaflight App.
+Перейдите в каталог betaflight, выполните `make configs`, чтобы получить таргеты плат, затем `make MATEKH743`, чтобы
+собрать прошивку для MATEKH743. По завершении сборки .hex-файл прошивки должен находиться по пути
+`obj/betaflight_2025.12.0_MATEKH743.hex` — его можно прошить через приложение Betaflight.
 
-## Updating to the latest source {#updating-to-the-latest-source}
+## Обновление до последней версии исходного кода {#updating-to-the-latest-source}
 
-If you want to erase your local changes and update to the latest version of the Betaflight source, enter your
-betaflight directory and run these commands to first erase your local changes, fetch and merge the latest
-changes from the repository, then rebuild the firmware:
+Если хотите удалить локальные изменения и обновиться до последней версии исходного кода Betaflight, перейдите в
+каталог betaflight и выполните эти команды, чтобы сначала удалить локальные изменения, получить и слить последние
+изменения из репозитория, а затем пересобрать прошивку:
 
 ```
 git reset --hard
