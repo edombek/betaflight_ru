@@ -1,19 +1,19 @@
-# How to Create a Flight Controller Configuration File for Betaflight
+# How to Create a Flight Controller Configuration File for Betaflight {#how-to-create-a-flight-controller-configuration-file-for-betaflight}
 
 This document describes how to create a flight controller configuration file (`config.h`) for Betaflight 4.5 and later.
 
-## Introduction
+## Introduction {#introduction}
 
 From Betaflight 4.5 onwards, unified targets are deprecated and each flight controller is described by a configuration file in the [config repository](https://github.com/betaflight/config) instead.
 This guide will walk you through the process of creating a configuration file.
 
-## Overview
+## Overview {#overview}
 
 1. Create a new configuration file in the [config repository](https://github.com/betaflight/config).
 2. The configuration file consists of defines and is independent from using CLI commands. All defines are in the format `#define <setting> [value]`.
 3. Other directives can be used in the configuration file, e.g. `#ifdef`, `#else` and `#endif`.
 
-## Directory Layout
+## Directory Layout {#directory-layout}
 
 Configs are grouped by manufacturer. A board's configuration lives at:
 
@@ -49,9 +49,9 @@ Configurations were previously stored flat, as `configs/<BOARD_NAME>/config.h`. 
 
 :::
 
-## Configuration
+## Configuration {#configuration}
 
-### License Information
+### License Information {#license-information}
 
 The license information is used to identify the license of the firmware. The configuration file needs to start with:
 
@@ -81,7 +81,7 @@ The license information is used to identify the license of the firmware. The con
 
 ```
 
-### Board Configuration
+### Board Configuration {#board-configuration}
 
 ```
 #define FC_TARGET_MCU AT32F435M
@@ -106,15 +106,15 @@ Commonly used optional defines:
 | `SYSTEM_HSE_MHZ`    | External oscillator frequency in MHz; sets `HSE_VALUE` for the clock tree. Required on boards with an HSE crystal, omit if running off the internal oscillator. |
 | `TIMER_PIN_MAPPING` | Per-pin timer/DMA assignment, see [Timer and Dma Resources](#timer-and-dma-resources) below.                                                                    |
 
-### Hardware Defines
+### Hardware Defines {#hardware-defines}
 
 For a list of hardware defines please see [Definitions for Targets](manufacturer-design-guidelines#42-definitions-for-targets).
 
-### Pin Resources
+### Pin Resources {#pin-resources}
 
 The pin resources are used to configure the pins on the flight controller.
 
-### Timer and Dma Resources
+### Timer and Dma Resources {#timer-and-dma-resources}
 
 The timer and DMA resources are used to configure the timers and DMA on the flight controller.
 Configure the timer in CLI:
@@ -186,7 +186,7 @@ The `TIMER_PIN_MAP` config statement is broken down as follows:
 - YY - selected instance of the timer configuration where multiple options are available. See your MCU's target timer code for the list of options. For example F772 should reference [this timer file](https://github.com/betaflight/betaflight/blob/master/src/platform/STM32/timer_stm32f7xx.c).
 - ZZ - DMA setting for that timer, same number as used in the `dma pin <pin number> <dma>` command.
 
-### Serial Configuration
+### Serial Configuration {#serial-configuration}
 
 The serial configuration is used to configure the serial ports on the flight controller. The following defines are available:
 
@@ -220,7 +220,7 @@ When the microcontroller is asleep and in a low power mode, though, the UART per
 
 :::
 
-### Gyro Wiring
+### Gyro Wiring {#gyro-wiring}
 
 Each gyro slot needs its bus and pins declared. The slot number also determines how many gyros the firmware expects: the gyro count is derived from how many `GYRO_<n>_CS_PIN` defines are present, and up to four slots are available.
 
@@ -256,7 +256,7 @@ Where an ICM-42688-P is fitted with an external clock source, declare it as well
 
 The external clock is only applied to the ICM-42688-P, at a fixed 32 kHz, even though other parts in the family have the same capability.
 
-### Gyro Alignment Settings
+### Gyro Alignment Settings {#gyro-alignment-settings}
 
 Gyro alignment is set per gyro slot with `GYRO_1_ALIGN` (and `GYRO_2_ALIGN` for a second gyro):
 
@@ -295,7 +295,7 @@ The gyro alignment describes how the IMU chip is oriented relative to the board'
 
 Magnetometer alignment follows the same pattern as the gyro, with `MAG_ALIGN` and `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
 
-### Serial Receiver Provider
+### Serial Receiver Provider {#serial-receiver-provider}
 
 BNF boards may want to configure the serial receiver provider on the flight controller. Example:
 
@@ -303,11 +303,11 @@ BNF boards may want to configure the serial receiver provider on the flight cont
 #define SERIALRX_PROVIDER CRSF
 ```
 
-### ADC Configuration
+### ADC Configuration {#adc-configuration}
 
 The ADC configuration is used to configure the ADC on the flight controller.
 
-### Bus Configuration
+### Bus Configuration {#bus-configuration}
 
 The bus configuration is used to configure the I2C and SPI buses on the flight controller, and to tell each peripheral which bus it sits on.
 
@@ -337,19 +337,19 @@ Where a sensor cannot use its default I2C address, or the board ships with a spe
 
 Note that these address defines take a decimal value (118 is 0x76). Prefer leaving a sensor at its default address so that Betaflight can detect it automatically.
 
-### LED Configuration
+### LED Configuration {#led-configuration}
 
 The LED configuration is used to configure the LED on the flight controller.
 
-### OSD Configuration
+### OSD Configuration {#osd-configuration}
 
 The OSD configuration is used to configure the OSD on the flight controller.
 
-### VTX Configuration
+### VTX Configuration {#vtx-configuration}
 
 The VTX configuration is used to configure the VTX on the flight controller.
 
-## Supported Target Header
+## Supported Target Header {#supported-target-header}
 
 The cloud build API reads a comment block placed after the GPL header and before `#pragma once`. It marks a target as officially supported and gates which firmware releases the target is offered for. The directive lines are parsed by splitting on whitespace, so the first non-whitespace token on each line must be the keyword — do not prefix these lines with `*`:
 
@@ -377,13 +377,13 @@ The cloud build API takes the target's identity from the `BOARD_NAME` define, no
 
 :::
 
-## Optional Files
+## Optional Files {#optional-files}
 
-### config.c
+### config.c {#configc}
 
 If a `config.c` sits alongside `config.h` it is compiled into the build and `USE_CONFIG_SOURCE` is defined. Use it for configuration logic that cannot be expressed as plain `#define`s.
 
-### config.mk
+### config.mk {#configmk}
 
 A per-config `config.mk` lets a target inject build-system (make) variables that a `config.h` cannot express. It is `-include`d by the firmware build when present, before the target makefiles, so it can set or override build flags. Only a small number of targets need one — most boards are fully described by `config.h` alone.
 

@@ -1,12 +1,12 @@
-# Git and GitHub
+# Git and GitHub {#git-and-github}
 
 Contributing to Betaflight involves preparing your development environment and making a fork of the repository and working with Git. This document gives some instructions on how to handle Git.
 
 Look in [development/building](/docs/category/building) for installation notes for your environment.
 
-## Getting Started
+## Getting Started {#getting-started}
 
-### Clone your fork to your development machine
+### Clone your fork to your development machine {#clone-your-fork-to-your-development-machine}
 
 First make a fork of the repository you want to work on from the GitHub website.
 
@@ -20,7 +20,7 @@ To clone a specific branch:
 git clone -b <branch-name> https://github.com/<your-username>/betaflight.git
 ```
 
-### SSH vs HTTPS
+### SSH vs HTTPS {#ssh-vs-https}
 
 The examples in this guide use HTTPS URLs. If you prefer SSH (avoids entering credentials on each push), set up an SSH key by following [GitHub's SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh), then use SSH URLs instead:
 
@@ -34,7 +34,7 @@ To switch an existing remote from HTTPS to SSH:
 git remote set-url origin git@github.com:<your-username>/betaflight.git
 ```
 
-### Configure your identity
+### Configure your identity {#configure-your-identity}
 
 Configure this to have the correct author in your commits:
 
@@ -50,21 +50,21 @@ git config --global --edit
 git commit --amend --reset-author
 ```
 
-### Recommended global configuration
+### Recommended global configuration {#recommended-global-configuration}
 
-#### Windows
+#### Windows {#windows}
 
 ```bash
 git config --global core.autocrlf true
 ```
 
-#### Linux/macOS
+#### Linux/macOS {#linuxmacos}
 
 ```bash
 git config --global core.autocrlf input
 ```
 
-#### Cross-platform
+#### Cross-platform {#cross-platform}
 
 ```bash
 git config --global core.safecrlf warn
@@ -72,16 +72,16 @@ git config --global core.whitespace cr-at-eol
 git config --global core.filemode false
 ```
 
-### Set up remotes
+### Set up remotes {#set-up-remotes}
 
 ```bash
 git remote add upstream https://github.com/betaflight/betaflight.git
 git remote -v
 ```
 
-## Daily Workflow
+## Daily Workflow {#daily-workflow}
 
-### Create a branch and start making changes
+### Create a branch and start making changes {#create-a-branch-and-start-making-changes}
 
 Always create feature branches from upstream master, not your local master:
 
@@ -90,7 +90,7 @@ git fetch upstream
 git checkout -b <branch-name> upstream/master
 ```
 
-### Stage files and commit
+### Stage files and commit {#stage-files-and-commit}
 
 ```bash
 git add .
@@ -100,7 +100,7 @@ git push origin <branch-name>
 
 Note: `git commit -am` stages and commits tracked files in one step, or you can specify individual files.
 
-### Write good commit messages
+### Write good commit messages {#write-good-commit-messages}
 
 A clear commit message helps reviewers and makes the project history useful. Follow these guidelines:
 
@@ -118,7 +118,7 @@ Without a deadband, small stick noise causes unnecessary PID updates.
 This adds a configurable deadband threshold per channel.
 ```
 
-### Amend your last commit
+### Amend your last commit {#amend-your-last-commit}
 
 If you need to update your most recent commit (fix a typo, add a missed file), amend it instead of creating a new commit. Only do this before the PR is merged — amending rewrites the commit and requires a force push:
 
@@ -129,7 +129,7 @@ git push origin <branch-name> --force-with-lease
 
 `--force-with-lease` is a safer alternative to `--force`. It refuses to push if someone else has pushed to the branch since your last fetch, preventing you from accidentally overwriting their work.
 
-### Stash work in progress
+### Stash work in progress {#stash-work-in-progress}
 
 If you need to switch branches but aren't ready to commit:
 
@@ -149,7 +149,7 @@ To see all stashes:
 git stash list
 ```
 
-## Building and Testing Before You Push
+## Building and Testing Before You Push {#building-and-testing-before-you-push}
 
 Always build and run unit tests locally before pushing your changes. This catches issues before CI does.
 
@@ -168,9 +168,9 @@ make TARGET=BETAFLIGHTF4
 
 See [Test Coverage](/docs/development/TestCoverage) for details on generating coverage reports.
 
-## Keeping Up to Date
+## Keeping Up to Date {#keeping-up-to-date}
 
-### Update master branch with upstream and sync your fork
+### Update master branch with upstream and sync your fork {#update-master-branch-with-upstream-and-sync-your-fork}
 
 ```bash
 git checkout master
@@ -186,14 +186,14 @@ git reset --hard upstream/master
 git push origin master --force-with-lease
 ```
 
-### Update your local branch with upstream changes
+### Update your local branch with upstream changes {#update-your-local-branch-with-upstream-changes}
 
 ```bash
 git checkout <branch-name>
 git pull --rebase upstream master
 ```
 
-### Update submodules (config)
+### Update submodules (config) {#update-submodules-config}
 
 When working on firmware sometimes we need to reset the config submodule to match the master branch as it should not be included in any PR.
 
@@ -204,7 +204,7 @@ git submodule update src/config
 git commit -m "Reset src/config submodule pointer"
 ```
 
-### Working with the config repository
+### Working with the config repository {#working-with-the-config-repository}
 
 Board configurations live in a separate repository. If you're adding or updating a target, you'll need to work with both repos:
 
@@ -218,7 +218,7 @@ Configs are grouped by manufacturer, so a target lives at `configs/<MANUFACTURER
 
 Submit config changes as a separate PR to the config repo, from a custom branch and not from `master` (PRs opened from `master` are closed automatically). Do not include config submodule changes in firmware PRs. See [Manufacturer Requirements](/docs/development/manufacturer/requirements-for-submission-of-targets) for full submission guidelines.
 
-### Resolve merge conflicts
+### Resolve merge conflicts {#resolve-merge-conflicts}
 
 When rebasing or merging, you may encounter conflicts. Git adds conflict markers to the affected files — `<<<<<<< HEAD`, `=======`, and `>>>>>>> upstream/master` — separating your changes from the incoming changes.
 
@@ -245,15 +245,15 @@ To abort and start over:
 git rebase --abort
 ```
 
-## Undoing Changes
+## Undoing Changes {#undoing-changes}
 
-### Unstage a file
+### Unstage a file {#unstage-a-file}
 
 ```bash
 git restore --staged <file>
 ```
 
-### Discard changes to a specific file
+### Discard changes to a specific file {#discard-changes-to-a-specific-file}
 
 This permanently discards uncommitted changes to a file:
 
@@ -261,13 +261,13 @@ This permanently discards uncommitted changes to a file:
 git restore <file>
 ```
 
-### Undo an unpushed commit (keep changes)
+### Undo an unpushed commit (keep changes) {#undo-an-unpushed-commit-keep-changes}
 
 ```bash
 git reset HEAD^
 ```
 
-### Discard all uncommitted changes to tracked files
+### Discard all uncommitted changes to tracked files {#discard-all-uncommitted-changes-to-tracked-files}
 
 ```bash
 git reset --hard HEAD
@@ -279,7 +279,7 @@ To also remove untracked files and directories (e.g., build artifacts). **This c
 git clean -fd
 ```
 
-### Revert a commit
+### Revert a commit {#revert-a-commit}
 
 To undo a commit that has already been pushed by creating a new commit that reverses the changes:
 
@@ -290,7 +290,7 @@ git push origin <branch-name>
 
 This is safer than rewriting history on shared branches because it preserves the commit log.
 
-### Remove unwanted commits from a pushed branch
+### Remove unwanted commits from a pushed branch {#remove-unwanted-commits-from-a-pushed-branch}
 
 Use interactive rebase to remove or edit specific commits:
 
@@ -310,40 +310,40 @@ git commit -m "Make new commit"
 git push origin <branch-name> --force-with-lease
 ```
 
-## Inspecting Changes
+## Inspecting Changes {#inspecting-changes}
 
-### See uncommitted changes
+### See uncommitted changes {#see-uncommitted-changes}
 
 ```bash
 git diff              # Unstaged changes
 git diff --staged     # Staged changes (ready to commit)
 ```
 
-### See commit history for a file
+### See commit history for a file {#see-commit-history-for-a-file}
 
 ```bash
 git log -- src/main/cms/cms.c
 ```
 
-### View a compact commit history
+### View a compact commit history {#view-a-compact-commit-history}
 
 ```bash
 git log --oneline --graph --decorate
 ```
 
-### See what changed in a specific commit
+### See what changed in a specific commit {#see-what-changed-in-a-specific-commit}
 
 ```bash
 git show <commit-sha>
 ```
 
-### Compare two branches
+### Compare two branches {#compare-two-branches}
 
 ```bash
 git diff master..<branch-name>
 ```
 
-### Working with release tags
+### Working with release tags {#working-with-release-tags}
 
 Betaflight uses version tags (e.g., `4.1.1`, `2025.12.0`) to mark releases. To list available tags:
 
@@ -371,9 +371,9 @@ git describe --tags
 
 Tags are used with [bisection](#bisection) to narrow down which release introduced a bug.
 
-## Working with Pull Requests
+## Working with Pull Requests {#working-with-pull-requests}
 
-### Creating a pull request
+### Creating a pull request {#creating-a-pull-request}
 
 Before creating a PR:
 
@@ -391,7 +391,7 @@ Once your branch is pushed:
 
 After the PR is created, GitHub Actions will automatically build your changes and report any errors. See [Development](/docs/development) for more details on the review process.
 
-### Quickly testing a PR
+### Quickly testing a PR {#quickly-testing-a-pr}
 
 To fetch and test someone else's PR locally:
 
@@ -400,7 +400,7 @@ git fetch upstream pull/<pr-number>/head:<pr-number>
 git checkout <pr-number>
 ```
 
-### Squash your commits
+### Squash your commits {#squash-your-commits}
 
 Note the number of commits in your PR, then run an interactive rebase:
 
@@ -421,7 +421,7 @@ Finally update with:
 git push origin <branch-name> --force-with-lease
 ```
 
-### Commit to a PR from another contributor
+### Commit to a PR from another contributor {#commit-to-a-pr-from-another-contributor}
 
 Sometimes you want to make changes to an existing PR. Before doing so, ask permission from the contributor. The contributor must also have "Allow edits from maintainers" enabled on their PR.
 
@@ -445,7 +445,7 @@ The original author can then pull the changes to their local branch with:
 git pull origin <branch-name>
 ```
 
-### Checkout work on another machine
+### Checkout work on another machine {#checkout-work-on-another-machine}
 
 If you have pushed a branch from one machine and want to continue working on it from a different clone:
 
@@ -454,11 +454,11 @@ git fetch origin
 git checkout -b <branch-name> origin/<branch-name>
 ```
 
-## Managing Development Branches
+## Managing Development Branches {#managing-development-branches}
 
 When working on multiple development branches, if your local repo is ahead of master, a new PR will include these commits. To resolve this issue:
 
-### Fix an existing branch
+### Fix an existing branch {#fix-an-existing-branch}
 
 ```bash
 git fetch upstream
@@ -472,9 +472,9 @@ In the editor, delete all commits not part of the PR and save the file.
 git push origin <branch-name> --force-with-lease
 ```
 
-## Advanced
+## Advanced {#advanced}
 
-### Cherry-pick a commit
+### Cherry-pick a commit {#cherry-pick-a-commit}
 
 To apply a specific commit from another branch onto your current branch:
 
@@ -484,13 +484,13 @@ git cherry-pick <commit-sha>
 
 This is useful when you need a specific bug fix from another branch without merging everything.
 
-### Sign your commits with GPG
+### Sign your commits with GPG {#sign-your-commits-with-gpg}
 
 See [Managing commit signature verification](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification/generating-a-new-gpg-key) on GitHub.
 
 When using commit, add the `-S` flag to sign the commit and enter the passphrase you have chosen before.
 
-### Bisection
+### Bisection {#bisection}
 
 Use `git bisect` to find the commit that introduced a bug:
 
@@ -513,7 +513,7 @@ Repeat until git identifies the offending commit. When finished:
 git bisect reset
 ```
 
-### Useful Git aliases
+### Useful Git aliases {#useful-git-aliases}
 
 Add these to your `~/.gitconfig` to speed up common operations:
 
@@ -528,7 +528,7 @@ Add these to your `~/.gitconfig` to speed up common operations:
     amend = commit --amend --no-edit
 ```
 
-## See Also
+## See Also {#see-also}
 
 - [Development Guide](/docs/development) — general contribution guidelines, PR process, and coding principles
 - [Coding Style](/docs/development/CodingStyle) — code formatting requirements

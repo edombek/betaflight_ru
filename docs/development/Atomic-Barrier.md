@@ -1,4 +1,4 @@
-# Atomic Barrier Implementation
+# Atomic Barrier Implementation {#atomic-barrier-implementation}
 
 ```
 static int markme_bar = 0;
@@ -34,7 +34,7 @@ markme_bar++;
 // markme and markme_bar are stored into memory
 ```
 
-# Atomic Barrier Warning
+# Atomic Barrier Warning {#atomic-barrier-warning}
 
 The ATOMIC_BLOCK/ATOMIC_BARRIER construction is dependent on gcc extensions. I relies on gcc cleanup function (`attribute ((cleanup))`) and assumes that cleanup handler is called, when leaving block, even when associated variable is eliminated.
 

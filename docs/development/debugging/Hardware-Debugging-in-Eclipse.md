@@ -1,4 +1,4 @@
-# Hardware Debugging In Eclipse
+# Hardware Debugging In Eclipse {#hardware-debugging-in-eclipse}
 
 Build a binary with debugging information using command line or via Eclipse make target.
 
@@ -6,7 +6,7 @@ Example Eclipse make target
 
 ![](../assets/eclipse-gdb-debugging/make%201%20-%20OLIMEXINO%20GDB.PNG)
 
-# GDB and OpenOCD
+# GDB and OpenOCD {#gdb-and-openocd}
 
 start openocd
 
@@ -39,7 +39,7 @@ stop the board, flash the firmware, restart:
 A this point you can launch the debug in Eclipse.
 ![](http://i.imgur.com/u7wDgxv.png)
 
-# GDB and J Link
+# GDB and J Link {#gdb-and-j-link}
 
 Here are some screenshots showing Hydra's configuration of Eclipse (Kepler)
 

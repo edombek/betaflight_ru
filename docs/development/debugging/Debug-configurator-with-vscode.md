@@ -1,4 +1,4 @@
-# Debugging Configurator in VSCode on Windows
+# Debugging Configurator in VSCode on Windows {#debugging-configurator-in-vscode-on-windows}
 
 It is possible to debug the Betaflight App with Visual Studio Code which is a more friendly environment than DevTools.
 This procedure has been tested only for Windows 10.
@@ -107,7 +107,7 @@ Press F5 in Visual Studio Code, enjoy debugging right in your code.
 
 Files needs a little adjustment
 
-## Debugging Configurator in VSCode on Linux
+## Debugging Configurator in VSCode on Linux {#debugging-configurator-in-vscode-on-linux}
 
 1. In VSCode be sure to install Debugger for NWjs
 2. In your project create in the .vscode folder launch.json and tasks.json

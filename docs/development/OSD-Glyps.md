@@ -1,4 +1,4 @@
-# OSD Glyphs
+# OSD Glyphs {#osd-glyphs}
 
 These symbols are used in [src/main/osd/osd_elements.c](https://github.com/betaflight/betaflight/blob/master/src/main/osd/osd_elements.c)
 

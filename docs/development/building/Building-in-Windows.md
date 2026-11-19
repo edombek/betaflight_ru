@@ -8,13 +8,13 @@ title: Building in Windows
 You can also build using **[Docker/Devcontainers](Building-with-Docker)**, which provides a containerized build environment.
 :::
 
-# Building on Windows 11 Using the Linux Subsystem
+# Building on Windows 11 Using the Linux Subsystem {#building-on-windows-11-using-the-linux-subsystem}
 
 Since Windows 10, there is a new feature that allows any developer to quickly and easily run a complete Linux subsystem in Windows (WSL) and access it via a `bash` terminal. This gives developers full use of the entire Linux OS and all of the great existing Linux tools and programs. When Bash for Windows is up and running it feels like you ssh'd into a full Linux box, except the Linux distro is actually running alongside Windows locally.
 
 The official Microsoft instruction to install WSL is https://msdn.microsoft.com/commandline/wsl/install_guide; However, we will include our own instructions below.
 
-## Install the Ubuntu (WSL) in Windows 11
+## Install the Ubuntu (WSL) in Windows 11 {#install-the-ubuntu-wsl-in-windows-11}
 
 Open any one of `Windows Terminal`, `Command Prompt` (CMD) or `PowerShell` with elevated privileges. I.e. Search for `Terminal`, `PowerShell`, or `CMD` and select "Run As Administrator".
 

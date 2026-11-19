@@ -1,4 +1,4 @@
-# EXST Bootloader
+# EXST Bootloader {#exst-bootloader}
 
 The EXST (External Storage) system requires that the targets' CPU has a small program, called a bootloader, that provides functionality to load firmware from an external storage into the CPU's RAM so that the firmware can be executed.
 
@@ -41,7 +41,7 @@ For developers there is a `_EXST.elf` file which is a standard `.elf` file that 
 
 For details on the memory sections used refer to the linker files.
 
-## EXST format
+## EXST format {#exst-format}
 
 The format for EXST targets is as follows:
 
@@ -57,7 +57,7 @@ For example a 448K EXST `.bin` file is comprised as follows:
 | 0x00000       | 0x6FFBF     | Firmware section |
 | 0x6FFC0       | 0x6FFFF     | Bootloader block |
 
-## EXST bootloader block
+## EXST bootloader block {#exst-bootloader-block}
 
 The bootloader block is comprised as follows:
 
@@ -72,7 +72,7 @@ Block Formats
 | ----- | ----------------- |
 | 0x00  | Block format 0x00 |
 
-### Block Format 0x00 Content
+### Block Format 0x00 Content {#block-format-0x00-content}
 
 Note: addresses relative to start of bootloader block
 
@@ -101,7 +101,7 @@ The bootloader should ensure this block is in RAM when the firmware is loaded. i
 
 As the reserved area is under control of the build system, not the bootloader, additional information can stored there for use by the firmware or future bootloaders. Extreme care must be taken not to break the bootloaders ability to load firmware. Consultation with the developers for any changes to this area is required.
 
-### Example possible future enhancements for the EXST bootloader block
+### Example possible future enhancements for the EXST bootloader block {#example-possible-future-enhancements-for-the-exst-bootloader-block}
 
 - Hardware layout identification - to allow the firmware to identify the hardware, such that IO pins and peripherals can be reserved/initialised.
 - Alternative hashes/CRCs.

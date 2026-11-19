@@ -1,6 +1,6 @@
-# Coding Style
+# Coding Style {#coding-style}
 
-## General
+## General {#general}
 
 This document overrides the original Baseflight and Cleanflight styles that were referenced before.
 
@@ -8,13 +8,13 @@ This document has taken inspiration from that style, from Eclipse defaults and f
 
 There are not so many changes from the old style, if you managed to find it.
 
-# Formatting Style
+# Formatting Style {#formatting-style}
 
-## Indentation
+## Indentation {#indentation}
 
 [1TBS](<https://en.wikipedia.org/wiki/Indentation_style#Variant:_1TBS_(OTBS)>) (based K&R) indent style with 4 space indent, NO hard tabs (all tabs replaced by spaces).
 
-## Tool support
+## Tool support {#tool-support}
 
 Any of these tools can get you pretty close:
 
@@ -35,9 +35,9 @@ Sometimes, for example, you may want other columns and line breaks so it looks l
 
 Note2: The Astyle settings have been tested and will produce a nice result. Many files will be changed, mostly to the better but maybe not always, so use with care.
 
-## Curly Braces
+## Curly Braces {#curly-braces}
 
-### Functions
+### Functions {#functions}
 
 Functions shall have the opening and closing braces at the beginning of the next line, and followed by a line break.
 
@@ -48,13 +48,13 @@ int function(int x)
 }
 ```
 
-### Non-function statement blocks
+### Non-function statement blocks {#non-function-statement-blocks}
 
-#### Opening braces
+#### Opening braces {#opening-braces}
 
 All non-function statement blocks (i.e. `if`, ` switch`, `for`, as well as any others) shall have the opening brace last on the same line, with the following statement on the next line.
 
-#### Closing braces
+#### Closing braces {#closing-braces}
 
 Closing braces shall be but on the line after the last statement in the block.
 
@@ -90,11 +90,11 @@ if (x is true) {
 }
 ```
 
-### Braces are required
+### Braces are required {#braces-are-required}
 
 Omission of "unnecessary" braces in cases where an `if` or `else` block consists only of a single statement is not permissible in any case. These "single statement blocks" are future bugs waiting to happen when more statements are added without enclosing the block in braces.
 
-## Spaces
+## Spaces {#spaces}
 
 Use a space after (most) keywords. The notable exceptions are sizeof, typeof, alignof, and **attribute**, which look somewhat like functions (and are usually used with parentheses).
 So use a space after these keywords:
@@ -145,7 +145,7 @@ and no space around the '.' and "->" structure member operators.
 
 '\*' and '&', when used for pointer and reference, shall have no space between it and the following variable name.
 
-## typedef
+## typedef {#typedef}
 
 enums that do not have a count or some other form of terminator element shall have a comma after their last element:
 
@@ -186,9 +186,9 @@ typedef struct motorMixer_s {
 
 the motorMixer_s name is required.
 
-# Variables
+# Variables {#variables}
 
-## Naming
+## Naming {#naming}
 
 Generally, descriptive lowerCamelCase names are preferred for function names, variables, arguments, etc.
 For configuration variables that are user accessible via CLI or similar, all_lowercase with underscore is preferred.
@@ -199,7 +199,7 @@ Simple temporary variables with a very small scope may be short where it aligns 
 Such as "i" as a temporary counter in a `for` loop, like `for (int i = 0; i < 4; i++)`.
 Using "temporaryCounter" in that case would not improve readability.
 
-## Declarations
+## Declarations {#declarations}
 
 Avoid global variables.
 
@@ -212,7 +212,7 @@ For example to limit variable scope to a single `case` branch.
 
 Variables with limited use may be declared at the point of first use. It makes PR-review easier (but that point is lost if the variable is used everywhere anyway).
 
-## Initialisation
+## Initialisation {#initialisation}
 
 The pattern with "lazy initialisation" may be advantageous in the Configurator to speed up the start when the initialisation is "expensive" in some way.
 In the FC, however, it’s always better to use some milliseconds extra before take-off than to use them while flying.
@@ -221,7 +221,7 @@ So don't use "lazy initialisation".
 
 An explicit "init" function, is preferred.
 
-## Data types
+## Data types {#data-types}
 
 Be aware of the data types you use and do not trust implicit type casting to be correct.
 
@@ -236,9 +236,9 @@ Instead of `sin()` and `cos()`, use `sin_approx()` and `cos_approx()` from commo
 
 Float constants should be defined with "f" suffix, like 1.0f and 3.1415926f, otherwise double conversion might occur.
 
-# Functions
+# Functions {#functions-1}
 
-## Naming
+## Naming {#naming-1}
 
 Methods that return a boolean should be named as a question, and should not change any state. e.g. 'isOkToArm()'.
 
@@ -262,7 +262,7 @@ void newBiQuadLpf(...);
 boolean isBiQuadReady();
 ```
 
-## Parameter order
+## Parameter order {#parameter-order}
 
 Data should move from right to left, as in `memcpy(void *dst, const void *src, size_t size)`.
 This also mimics the assignment operator (e.g. dst = src;)
@@ -281,7 +281,7 @@ float biQuadFilterApply(float sample, biquad_t *state);
 void biQuadNewLpf(float filterCutFreq, biquad_t *state, uint32_t refreshRate);
 ```
 
-## Declarations
+## Declarations {#declarations-1}
 
 Functions not used outside their containing .c file should be declared static (or STATIC_UNIT_TESTED so they can be used in unit tests).
 
@@ -301,7 +301,7 @@ In the module .c file, and in the test file but nowhere else, put `#define MODUL
 
 Note: You can get the same effect by putting the internals in a separate .h file.
 
-## Implementation
+## Implementation {#implementation}
 
 Keep functions short and distinctive.
 Think about unit test when you define your functions. Ideally you should implement the test cases before implementing the function.
@@ -334,7 +334,7 @@ pidStabilisationEnabled = (pidControllerState == PID_STABILISATION_ON) ? true : 
 
 Here, the condition shall be enclosed in braces, to make the ternary operator easier to spot when reading left to right.
 
-# Includes
+# Includes {#includes}
 
 All files must include their own dependencies and not rely on includes from the included files or that some other file was included first.
 
@@ -342,7 +342,7 @@ Do not include things you are not using.
 
 `#pragma once` ([see wiki](https://en.wikipedia.org/wiki/Pragma_once)) is preferred over `#include guards` to avoid multiple includes.
 
-# Documentation Comments
+# Documentation Comments {#documentation-comments}
 
 All new code files, structs, enums, and functions should include a comment at its top describing its purpose.
 All PRs that modify existing items should add a comment if not already present, and update it if applicable due
@@ -370,7 +370,7 @@ typedef enum {
     // ..
 ```
 
-# Other Details
+# Other Details {#other-details}
 
 No trailing whitespace at the end of lines or at blank lines.
 

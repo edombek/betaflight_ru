@@ -1,10 +1,10 @@
-# Defines
+# Defines {#defines}
 
 Betaflight uses `#define` macros to add software parts and hardware drivers to the firmware at build time. Most of these macros are `USE_` flags.
 
 The [Build Options](/docs/wiki/guides/current/Build-Options) page in the wiki gives the flags that a user can set. These are the selectable build options (the lists in the Firmware Flasher tab of the Betaflight App) and the manual build options (the `Custom Defines` field). This page gives all the other `USE_` flags.
 
-## How Flags Get Set
+## How Flags Get Set {#how-flags-get-set}
 
 1. `src/main/target/common_pre.h` sets the default flags before the board configuration. For a cloud build (`CLOUD_BUILD`), the user selection replaces the defaults in the `!defined(CLOUD_BUILD)` block.
 2. The board `config.h` sets the hardware flags for the board.
@@ -18,12 +18,12 @@ Betaflight is changing from `USE_` flags to `ENABLE_` flags. A `USE_` flag is ei
 
 :::
 
-## How To Read the Tables
+## How To Read the Tables {#how-to-read-the-tables}
 
 - **Set by**: The file or condition that turns on the flag.
 - **Introduced**: The first firmware release that has the flag. "&lt; 2025.12" means that the flag was in Betaflight 4.5 or earlier. "2026.12" means that the flag is only in the development (master) version at this time.
 
-## Always On
+## Always On {#always-on}
 
 Every normal build has these flags. The user does not set them.
 
@@ -83,7 +83,7 @@ Every normal build has these flags. The user does not set them.
 | `USE_VIRTUAL_CURRENT_METER`              | common_pre.h (always)                                        | Adds the virtual current meter. It calculates current from throttle position with a scale and offset that you set.                                                                                                  | &lt; 2025.12 |
 | `USE_YAW_SPIN_RECOVERY`                  | common_pre.h (always)                                        | Adds yaw spin recovery. It helps the quad stop a fast uncontrolled yaw spin, for example after a crash. Wing builds (`USE_WING`) remove it.                                                                         | &lt; 2025.12 |
 
-## Set Automatically
+## Set Automatically {#set-automatically}
 
 Another flag turns on these flags. The "Set by" column gives the parent flag. Do not set them directly.
 
@@ -208,7 +208,7 @@ Another flag turns on these flags. The "Set by" column gives the parent flag. Do
 | `USE_VTX_TRAMP`                        | common_pre.h when `USE_VTX`                                                                                       | Adds the IRC Tramp VTX control protocol.                                                                                                                                                                                                      | &lt; 2025.12 |
 | `USE_WS2811_SINGLE_COLOUR`             | common_post.h when `USE_LED_STRIP` and not `USE_LED_STRIP_STATUS_MODE`                                            | Adds single colour mode for the LED strip when LED strip status mode is not available.                                                                                                                                                        | &lt; 2025.12 |
 
-## Board Configuration
+## Board Configuration {#board-configuration}
 
 These flags are for hardware that is fitted to the flight controller. The board `config.h` in the [config repository](https://github.com/betaflight/config) sets them. Users must not set them.
 
@@ -311,7 +311,7 @@ These flags are for hardware that is fitted to the flight controller. The board 
 | `USE_VTX_RTC6705`                        | Board config.h; common_post.h when `USE_VTX_RTC6705_SOFTSPI`; common_pre.h for local builds with 1 MB flash                   | Adds the driver for an on-board RTC6705 video transmitter on the hardware SPI bus. PICO and ESP32 targets do not support it.                                                                                                                                                                                                             | &lt; 2025.12 |
 | `USE_VTX_RTC6705_SOFTSPI`                | Board config.h; common_pre.h for local builds with 1 MB flash                                                                 | Adds the driver for an on-board RTC6705 video transmitter on a software SPI link. PICO and ESP32 targets do not support it.                                                                                                                                                                                                              | &lt; 2025.12 |
 
-## Platform
+## Platform {#platform}
 
 These flags are for the MCU, the HAL, vendor libraries, DMA, timers, clocks, USB and UART instances. The platform headers under `src/platform/` set them.
 
@@ -557,7 +557,7 @@ These flags are for the MCU, the HAL, vendor libraries, DMA, timers, clocks, USB
 | `USE_USB_OTG_HS`                       | Never set                                                             | Selects the USB OTG high speed core in the STM32F4 USB stack. Present only as a commented-out define in STM32.                                                                                                                          | &lt; 2025.12 |
 | `USE_VCP`                              | Most MCU targets, serial_post.h                                       | Adds the USB virtual COM port that the app uses to connect to the flight controller. Some development board configs also set it.                                                                                                        | &lt; 2025.12 |
 
-## Development and Test
+## Development and Test {#development-and-test}
 
 These flags are for debug, test and the simulator (SITL) only. Do not use them in flight firmware.
 
@@ -587,7 +587,7 @@ These flags are for debug, test and the simulator (SITL) only. Do not use them i
 | `USE_VIRTUAL_LED`                  | SITL                                | Replaces the status LED hardware with a virtual LED for the simulator.                                                                                                           | &lt; 2025.12 |
 | `USE_VIRTUAL_MAG`                  | SITL                                | Adds a virtual magnetometer that the simulator feeds. The STM32N657DK development board configs also set it.                                                                     | &lt; 2025.12 |
 
-## Legacy
+## Legacy {#legacy}
 
 The source code contains these flags, but no build sets them. The code that they control is not maintained. Do not use them.
 
@@ -649,7 +649,7 @@ The source code contains these flags, but no build sets them. The code that they
 | `USE_USART8`                      | Never set                             | Adds the UART8 DMA option entry to the serial UART parameter group table. This is a misspelt form of `USE_UART8`. No build defines it, so the table never gets a UART8 entry.                                                                     | 2025.12      |
 | `USE_VTX_COMMON_FREQ_API`         | Never set                             | Sends direct VTX frequencies from Spektrum VTX control instead of band and channel. The define is commented out because some VTX devices do not support the common frequency API.                                                                 | &lt; 2025.12 |
 
-## Config Defines Without a `USE_` Prefix
+## Config Defines Without a `USE_` Prefix {#config-defines-without-a-use\_-prefix}
 
 A small number of build options are not feature switches and therefore do not carry the `USE_` prefix, so they do not appear in the generated list above. These are set in a board's `config.h` and take a numeric value:
 

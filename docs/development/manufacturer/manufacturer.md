@@ -3,12 +3,12 @@ sidebar_position: 1
 sidebar_label: Manufacturer
 ---
 
-# Welcome to the Manufacturer Section
+# Раздел для производителей {#welcome-to-the-manufacturer-section}
 
-### Information for Manufacturers
+### Информация для производителей {#information-for-manufacturers}
 
-Betaflight is free, open-source flight control software for every kind of drone, and runs on hardware from many manufacturers. We work with those manufacturers so that they, and the pilots who fly their hardware, get the best out of Betaflight.
+Betaflight — бесплатное программное обеспечение с открытым исходным кодом для управления полётом любых дронов, работающее на аппаратном обеспечении многих производителей. Мы сотрудничаем с этими производителями, чтобы и они, и пилоты, летающие на их железе, получали от Betaflight максимум.
 
-Start with the [Hardware Policy](hardware-policy.md). It sets out what we prefer, support and accept into the cloud build, what we do not recommend or warn against, how the cloud build differs from firmware you distribute yourself, and who supports a board once it ships. In short: we fix Betaflight, manufacturers support their hardware, and pilots own their builds.
+Начните с [Политики по аппаратному обеспечению](hardware-policy.md). В ней описано, что мы предпочитаем, поддерживаем и принимаем в облачную сборку, что не рекомендуем или от чего предостерегаем, чем облачная сборка отличается от прошивки, которую вы распространяете сами, и кто поддерживает плату после начала продаж. Коротко: мы чиним Betaflight, производители поддерживают своё железо, а пилоты владеют своими сборками.
 
-This section also covers the [Manufacturer Design Guidelines](manufacturer-design-guidelines.md), the [Connector Standard](connector-standard.mdx), [creating](creating-configuration.md) and [submitting](requirements-for-submission-of-targets.md) a board config, and the [Betaflight Supported](betaflight-supported.mdx) and [Betaflight Partners](partner-program.mdx) programmes. Contact details are given throughout, and we are happy to work through a translation bot so that we can collaborate easily.
+В этом разделе также описаны [рекомендации по проектированию для производителей](manufacturer-design-guidelines.md), [стандарт разъёмов](connector-standard.mdx), [создание](creating-configuration.md) и [отправка](requirements-for-submission-of-targets.md) конфигурации платы, а также программы [Betaflight Supported](betaflight-supported.mdx) и [Betaflight Partners](partner-program.mdx). Контактные данные приведены по всему разделу; мы готовы общаться через бота-переводчика, чтобы сотрудничество было удобным.

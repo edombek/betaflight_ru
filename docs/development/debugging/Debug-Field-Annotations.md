@@ -1,4 +1,4 @@
-# Debug Field Annotations
+# Debug Field Annotations {#debug-field-annotations}
 
 Betaflight's firmware is the single source of truth for debug modes. `debugType_e` in `src/main/build/debug.h` fixes the number stored in every blackbox log header and reported over MSP, and the `DEBUG_SET()` call sites fix which `debug[n]` each mode writes.
 
@@ -13,7 +13,7 @@ DEBUG_SET(DEBUG_CYCLETIME, 1, getAverageSystemLoadPercent());  //!< CPU Load [un
 
 It is a comment, so it costs no flash. A firmware-side string table would have cost flash on every target for tooling-only data.
 
-## The Grammar
+## The Grammar {#the-grammar}
 
 The annotation goes on the line the call **ends** on, which matters for a call spanning several lines:
 
@@ -23,7 +23,7 @@ The annotation goes on the line the call **ends** on, which matters for a call s
 
 The canonical specification lives above the `DEBUG_SET` macro in [`src/main/build/debug.h`](https://github.com/betaflight/betaflight/blob/master/src/main/build/debug.h). This page is the guide to writing one.
 
-### Shapes
+### Shapes {#shapes}
 
 Every bracket names what it is, so nothing about an annotation depends on where it sits. Between them the two parts are all a tool needs: the label supplies the text it prints, and the shape bracket says what **kind** of value the field holds, from which it derives how to format a sample and how to scale a graph axis. Four shapes cover every field, so nothing has to be decided per field in an app.
 
@@ -38,7 +38,7 @@ A field is a plain integer when it is none of the others — a count, a state nu
 
 Note what the shapes do **not** carry: a minimum and maximum for the graph. That is deliberate. A unit almost never implies a range — across the annotated fields, `us` takes six different ranges and `%` takes six — and the ranges that matter most follow the craft rather than the field: a gyro axis follows the configured rates, an accelerometer axis the configured full scale. So a range is derived from the shape instead. An enumerator spans its values, bit flags span their bits, a unit bounded by definition uses that bound, a device-native unit follows the flight controller's own configuration, and everything else is fitted to the logged data, over the fields that share a unit and scaling. Annotating a range would be a constant that is wrong more often than right.
 
-### Label
+### Label {#label}
 
 What the value **is**, in the words a pilot reads — not the name of the variable holding it. `taskDeltaTimeUs` is the implementation; `Cycle Time` is the field.
 
@@ -48,7 +48,7 @@ The label is the one part with no key, being the only prose. Brackets delimit th
 DEBUG_SET(DEBUG_ITERM_RELAX, 0, lrintf(setpointHpf));  //!< Setpoint HPF (roll) [unit:dps]
 ```
 
-### Indices
+### Indices {#indices}
 
 Omit the index spec when the index argument is one a reader can resolve from the call itself: a literal, or a constant written in capitals — `DEBUG_ESC_DATA_AGE`, `FD_YAW` — which is how Betaflight writes a `#define` or an `enum` member.
 
@@ -64,7 +64,7 @@ That last part is wider than it looks, because the two consumers draw the line i
 
 Say what the code actually writes, not what the mode could hold. `DEBUG_ESC_SENSOR_RPM` sits behind `if (escSensorMotor < 4)`, so it is `[index:0..3]` with four motors, not `[index:0..7]`.
 
-### Unit
+### Unit {#unit}
 
 `[unit:…]` is the unit of **one LSB** of the stored value, which is what lets tooling scale an axis and label it. A numeric factor may precede the symbol — whole or decimal, and negative for a field that stores the magnitude of a negative quantity — and the symbol itself may be left out when the value is scaled but dimensionless:
 
@@ -79,7 +79,7 @@ Omit the bracket entirely for a plain count — a flag and an enumeration each h
 
 The factor is the most common thing to get wrong, and the sign is the subtle one: CRSF sends RSSI as a positive count of dBm _below_ zero, so `[unit:-1dBm]` is what makes a decoder plot it as the negative number it is.
 
-#### Symbols
+#### Symbols {#symbols}
 
 ```text
 s ms us  Hz kHz MHz kbit/s  rad rad/s  deg dps dps2
@@ -108,7 +108,7 @@ A unit therefore has four homes, and a field that genuinely needs a new one adds
 | `src/js/debug_units.ts`                       | configurator   | the display rule — suffix, factor, axis           |
 | this page                                     | betaflight.com | the guide an author writes from                   |
 
-### Enumerations
+### Enumerations {#enumerations}
 
 A field holding an enumerator names the enum instead of a unit, and tooling reads the enumerator names from the firmware:
 
@@ -122,7 +122,7 @@ Pinning values is fine, gaps included: `{ A, B = 3 }` names 0 and 3 and leaves 1
 
 This is worth reaching for: the configurator's list of dynamic-notch calculation steps still named the CMSIS FFT steps that the firmware dropped years earlier, and nobody noticed because a stale enum still decodes to plausible-looking names.
 
-### Bit Flags
+### Bit Flags {#bit-flags}
 
 A field holding bit flags names them, lowest bit first, with `-` for a bit the field does not use:
 
@@ -134,7 +134,7 @@ A tool then shows `Signal Loss | Failsafe` instead of `12`, and a bit no name wa
 
 The names go in the annotation rather than being read from the source, because flag bits are `#define`s (`SBUS_FLAG_SIGNAL_LOSS (1 << 2)`) rather than an enum, so there is no type for a generator to follow.
 
-## Fields That Cannot Be Described
+## Fields That Cannot Be Described {#fields-that-cannot-be-described}
 
 Some fields cram two values into one index, or use a sentinel:
 
@@ -146,7 +146,7 @@ DEBUG_SET(DEBUG_LIDAR_TF, 6, -99);        // out of range
 
 No annotation makes `412` readable, and no shape describes it, so any tool reading the annotations shows a plain integer — a purpose-built decoder can of course unpack it, which is the point: it has to be told how. If you are writing one, **split it across two indices instead** — a debug mode has eight, and two fields a pilot can read are worth more than one that needs a decoder ring. Where an existing field does this, fixing the firmware is the way forward, not a richer annotation.
 
-## Fields Two Subsystems Write
+## Fields Two Subsystems Write {#fields-two-subsystems-write}
 
 A logged `debug[n]` records only the number, never which code wrote it. So an index has to mean one thing in a given build, and annotations that share an index must agree.
 
@@ -162,7 +162,7 @@ Those are firmware bugs, not annotation problems, and the report is the point �
 
 A field multiplexed by state is a milder case of the same thing: `DEBUG_GPS_CONNECTION[3]` carries the baud rate while the GPS baud is being detected and the age of the last nav message afterward. Name both in the label — there is no unit that covers both.
 
-## How Tooling Reads It
+## How Tooling Reads It {#how-tooling-reads-it}
 
 `scripts/generate-debug-modes.mjs` in the configurator walks the firmware's git history, reads the annotations at each MSP API version, and writes:
 
@@ -193,7 +193,7 @@ npm run generate:debug-modes   # regenerate from a firmware checkout
 npm run check:debug-modes      # exit 1 if the committed tables are stale
 ```
 
-### Seeing Your Annotation
+### Seeing Your Annotation {#seeing-your-annotation}
 
 You do not have to commit an annotation, let alone merge it, to see what it does.
 Point the generator at the firmware you are working on and run the configurator:
@@ -226,7 +226,7 @@ regenerates a table without them.
 
 For an annotated mode the generated labels **replace** the configurator's hand-written ones rather than merging with them, so a label left behind by a rework cannot go on naming a field the firmware no longer writes. Firmware older than the annotations keeps using the hand-written table.
 
-### Checked in the Firmware
+### Checked in the Firmware {#checked-in-the-firmware}
 
 An annotation is the only record of what a field means, so a malformed one has to be loud rather than leaving the field silently unlabelled. The firmware says so first: `make test` checks every annotation in `src/main` against the grammar, in `src/test/unit/debug_annotations_unittest.cc`, so it fails the pull request that writes it rather than the next tool that reads it. It reports:
 
@@ -246,7 +246,7 @@ What it cannot check is agreement between call sites, or the tables themselves: 
 
 So run both — `make test` first, because it is local and fast, then the generator to see the field the way a pilot will.
 
-## Checklist
+## Checklist {#checklist}
 
 When you add or change a `DEBUG_SET()`:
 
@@ -261,7 +261,7 @@ When you add or change a `DEBUG_SET()`:
 - [ ] `make test` in the firmware passes — it checks every annotation in `src/main` against the grammar.
 - [ ] `npm run generate:debug-modes:dev -- --repo <your firmware>` in the configurator reports no problems, and the field reads the way you meant it to in the app.
 
-## See Also
+## See Also {#see-also}
 
 - [`src/main/build/debug.h`](https://github.com/betaflight/betaflight/blob/master/src/main/build/debug.h) — the canonical grammar, next to the macro
 - [Blackbox Internals](../Blackbox-Internals) — how debug fields reach a log

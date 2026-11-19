@@ -1,23 +1,23 @@
-# Test Coverage Analysis
+# Анализ покрытия тестами {#test-coverage-analysis}
 
-There are a number of possibilities to analyze test coverage and produce various reports. There are guides available from many sources, a good overview and link collection to more info can be found on Wikipedia:
+Есть множество способов анализировать покрытие тестами и создавать различные отчёты. Руководства доступны из разных источников; хороший обзор и подборка ссылок есть в Википедии:
 
 https://en.wikipedia.org/wiki/Gcov
 
-A simple report for a single test can for example be made using this command:
+Простой отчёт для одного теста можно, например, получить такой командой:
 
 ```
 gcov -s src/main/sensors -o obj/test/ battery_unittest.cc
 ```
 
-To produce a coverage report in XML format usable by the Cobertura plugin in Jenkins requires installation of a Python script called "gcovr" from github:
+Чтобы получить отчёт о покрытии в формате XML, пригодный для плагина Cobertura в Jenkins, нужно установить с github Python-скрипт «gcovr»:
 
 https://github.com/gcovr/gcovr/tree/dev
 
-Example usage in Jenkins:
+Пример использования в Jenkins:
 
 ```
 /gcovr-install-path/gcovr/scripts/gcovr obj/test --root=src/main -x > coverage.xml
 ```
 
-There are many other ways to produce test coverage reports in other formats, like html etc.
+Есть много других способов создавать отчёты о покрытии в других форматах, например HTML и т. п.

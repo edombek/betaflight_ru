@@ -1,11 +1,11 @@
-# Building in Eclipse
+# Building in Eclipse {#building-in-eclipse}
 
 How to build, test & debug Betaflight in Eclipse on Linux, Windows & MacOS.
 
 > Note
 > This guide targets Eclipse Luna-era tooling (2014–2016) and is kept for legacy reference. It is not maintained. Prefer the current build instructions (Betaflight App/Cloud build or supported IDEs). If you still use Eclipse, expect paths, plugins and menus to differ.
 
-## Checklist
+## Checklist {#checklist}
 
 Use this checklist to make sure you didn't miss a step. Versions mandated below are current and correct as of January 2016.
 
@@ -26,13 +26,13 @@ Use this checklist to make sure you didn't miss a step. Versions mandated below 
 - [ ] Run the tests by creating and running a make target named "test"
 - [ ] Configure debugging [read more](#configure-debugging)
 
-## Extended Notes
+## Extended Notes {#extended-notes}
 
-### Install the JDK
+### Install the JDK {#install-the-jdk}
 
 The [minimum JDK version](http://gnuarmeclipse.github.io/plugins/install/#java) supported by GNU Arm Eclipse is 1.7 but the current latest, 1.8, is recommended instead. While Oracle JDK is the recommended version, [they do also support](http://gnuarmeclipse.github.io/plugins/install/#java) the OpenJDK.
 
-### Install Eclipse
+### Install Eclipse {#install-eclipse}
 
 Eclipse Luna v4.4 is the preferred version for GNU Arm Tools currently. The minimum Eclipse version is Kepler 4.3. The maximum is Mars 4.5 although it is not tested by GNU Arm Eclipse and some things are [known to be broken](http://gnuarmeclipse.github.io/plugins/install/#eclipse--cdt). Eclipse Neon is currently not released.
 
@@ -40,7 +40,7 @@ CDT v8.6.0, as shipped in the Eclipse Luna CDT download, is recommended. The min
 
 The 64bit Eclipse is preferred but a 32bit Eclipse can be used; ensure you run it on a 32bit JDK.
 
-### Install ARM Toolchain
+### Install ARM Toolchain {#install-arm-toolchain}
 
 The minimum version is 4.8-2014-q2. The maximum, and currently recommended version, is 4_9-2015q3.
 
@@ -48,15 +48,15 @@ GNU ARM Tools recommends that you don't add the toolchain to your path environme
 
 Retain the default installation directories so that the GNU ARM Plugins can locate the toolchain.
 
-### Install OpenOCD
+### Install OpenOCD {#install-openocd}
 
 You should install OpenOCD If you will be debugging on real hardware, such as the STM32F3DISCOVERY dev board. It is not required to simply build Betaflight or run the tests.
 
-### Install QEMU
+### Install QEMU {#install-qemu}
 
 No tests currently run on the QEMU emulator therefore this install is entirely optional. It is useful to test your installation, since you can compile and run a blinky demo.
 
-### Checkout Betaflight
+### Checkout Betaflight {#checkout-betaflight}
 
 If you'll be submitting changes to betaflight, [fork the repository](https://help.github.com/articles/fork-a-repo/) on GitHub and checkout your copy.
 
@@ -108,13 +108,13 @@ Append the full path to the relevant bin dir
 
 ![append bin dir](../assets/building-in-eclipse/checkout-betaflight-011.PNG)
 
-### Build
+### Build {#build}
 
 Choose project -> build all
 
 ![build all](../assets/building-in-eclipse/checkout-betaflight-013.PNG)
 
-### Configure Debugging
+### Configure Debugging {#configure-debugging}
 
 Choose debug -> debug configurations
 

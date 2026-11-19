@@ -2,13 +2,13 @@
 sidebar_position: 4
 ---
 
-import Tabs from '@theme/Tabs'
-import TabItem from '@theme/TabItem'
-import Plot from "@site/src/components/Plot"
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Plot from '@site/src/components/Plot';
 
-# MDX Reference
+# MDX Reference {#mdx-reference}
 
-### Capitalisation
+### Capitalisation {#capitalisation}
 
 Capitalisation of the top level Heading and Filename of an .mdx file is mandatory, or the commit will fail. The required capitalisation will be indicated in the commit failure message.
 
@@ -18,17 +18,17 @@ Capitalisation should be applied to proper names or defined or technical terms, 
 
 Some technical terms have standard capitalisation, eg SmartAudio, DShot, HDZero, ExpressLRS, and we should be consistent with these.
 
-# Header 1
+# Header 1 {#header-1}
 
-## Header 2
+## Header 2 {#header-2}
 
-### Header 3
+### Header 3 {#header-3}
 
-#### Header 4
+#### Header 4 {#header-4}
 
-##### Header 5
+##### Header 5 {#header-5}
 
-###### Header 6
+###### Header 6 {#header-6}
 
 Normal text.
 
@@ -127,7 +127,7 @@ const foo: string = 'bar';
 \{/_ wow so meta _/}
 ````
 
-## Tabs
+## Tabs {#tabs}
 
 <Tabs>
   <TabItem value="tab1" label="Tab 1" default>
@@ -150,7 +150,7 @@ const foo: string = 'bar';
 <!-- even more meta -->
 ```
 
-## Admonitions
+## Admonitions {#admonitions}
 
 :::note
 This is a note. It notes things.
@@ -172,7 +172,7 @@ This is an info. It informs things.
 This is a tip. It tips things.
 :::
 
-## Mermaid Flow Charts
+## Mermaid Flow Charts {#mermaid-flow-charts}
 
 ```mermaid
 graph LR;
@@ -181,7 +181,7 @@ graph LR;
 	Quad -- SmartAudio --> VTX;
 ```
 
-## $\LaTeX$ Equations
+## $\LaTeX$ Equations {#latex-equations}
 
 Let $f\colon[a,b]\to\R$ be Riemann integrable. Let $F\colon[a,b]\to\R$ be
 $F(x)=\int_{a}^{x} f(t)\,dt$. Then $F$ is continuous, and at all $x$ such that
@@ -198,7 +198,7 @@ $$
 \end{align}
 $$
 
-## Images
+## Images {#images}
 
 <div align="center">![Betaflight App](/img/MagOrientationDiagram.png)**Fig. 1** - centered image.</div>
 
@@ -206,13 +206,13 @@ $$
 <div align="center">![Betaflight App](/img/MagOrientationDiagram.png) **Fig. 1** - centered image.</div>
 ```
 
-## Plots
+## Plots {#plots}
 
 The `<Plot>` component enables high-quality data visualizations.
 See the [**full documentation**](./Plot-Component) for details.
 
-<Plot fn={(x) => x**2} />
+<Plot fn={(x) => x ** 2} />
 
 ```tsx
-<Plot fn={(x) => x**2} />
+<Plot fn={(x) => x ** 2} />
 ```

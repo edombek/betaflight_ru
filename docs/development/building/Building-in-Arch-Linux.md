@@ -1,8 +1,8 @@
-# Building in Arch Linux
+# Building in Arch Linux {#building-in-arch-linux}
 
 To build BetaFlight, first the ARM toolchain has to be installed:
 
-## Setup GNU ARM Toolchain
+## Setup GNU ARM Toolchain {#setup-gnu-arm-toolchain}
 
 ```bash
 pacman -S arm-none-eabi-gcc arm-none-eabi-newlib arm-none-eabi-binutils
@@ -23,7 +23,7 @@ make/tools.mk:301: *** **ERROR** your arm-none-eabi-gcc is '9.2.0', but '9.2.1' 
 $ echo "GCC_REQUIRED_VERSION = 9.2.0" >> make/local.mk
 ```
 
-## Building
+## Building {#building}
 
 After the ARM toolchain is installed, you should be able to build from source.
 
@@ -48,7 +48,7 @@ drwxr-xr-x 3 s-ol s-ol    4096 Jan 11 12:04 main/
 
 You can use the Betaflight-Configurator to flash the `obj/betaflight_4.4.2_MATEKF411.hex` file.
 
-## Serial and DFU Permissions
+## Serial and DFU Permissions {#serial-and-dfu-permissions}
 
 To flash a target with the Betaflight App, your user needs access to the flight controller's serial port and to its DFU bootloader.
 
@@ -95,7 +95,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-## Updating and rebuilding
+## Updating and rebuilding {#updating-and-rebuilding}
 
 Navigate to the local betaflight repository and use the following steps to pull the latest changes and rebuild your version of betaflight:
 

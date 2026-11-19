@@ -1,3 +1,3 @@
-# Parameter Group IDs
+# Идентификаторы групп параметров {#parameter-group-ids}
 
-For the latest information about parameter groups see https://github.com/betaflight/betaflight/blob/master/src/main/pg/pg_ids.h
+Актуальная информация о группах параметров: https://github.com/betaflight/betaflight/blob/master/src/main/pg/pg_ids.h

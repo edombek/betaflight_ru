@@ -1,4 +1,4 @@
-# Parameter Group Reference
+# Parameter Group Reference {#parameter-group-reference}
 
 This page lists all Parameter Groups (PGs) registered in Betaflight firmware master. PGs are Betaflight's configuration storage system — each group maps a C struct to a persistent ID stored in EEPROM.
 
@@ -13,7 +13,7 @@ node scripts/extract-pg-msp.js --firmware-path <path-to-betaflight-repo>
 
 :::
 
-## Parameter Group Table
+## Parameter Group Table {#parameter-group-table}
 
 <!-- PG_TABLE_START -->
 
@@ -167,11 +167,11 @@ _Generated from firmware commit: `897cf61e7bdf4278d03ced50b8cc8075d79c400a`_
 
 <!-- PG_TABLE_END -->
 
-## How to Add a New Parameter Group
+## How to Add a New Parameter Group {#how-to-add-a-new-parameter-group}
 
 Follow these steps when adding new persistent configuration to firmware:
 
-### 1. Reserve a PG ID
+### 1. Reserve a PG ID {#1-reserve-a-pg-id}
 
 Add a `#define` to `src/main/pg/pg_ids.h`. Choose a value in the appropriate range:
 
@@ -185,7 +185,7 @@ Add a `#define` to `src/main/pg/pg_ids.h`. Choose a value in the appropriate ran
 #define PG_MY_NEW_CONFIG  562  // example only — choose an unallocated ID from the table above
 ```
 
-### 2. Define the Struct
+### 2. Define the Struct {#2-define-the-struct}
 
 Add the struct type and its default values in your feature's header file:
 
@@ -199,7 +199,7 @@ typedef struct myNewConfig_s {
 PG_DECLARE(myNewConfig_t, myNewConfig)
 ```
 
-### 3. Register the PG
+### 3. Register the PG {#3-register-the-pg}
 
 Register the PG in the corresponding `.c` file using the appropriate macro:
 
@@ -227,7 +227,7 @@ void pgResetFn_myNewConfig(myNewConfig_t *config) {
 }
 ```
 
-### 4. Bump the PG Version on Breaking Changes
+### 4. Bump the PG Version on Breaking Changes {#4-bump-the-pg-version-on-breaking-changes}
 
 If you change the struct layout (add, remove, or reorder fields), increment the PG version:
 
@@ -238,10 +238,10 @@ PG_REGISTER_WITH_RESET_TEMPLATE(myNewConfig_t, myNewConfig, PG_MY_NEW_CONFIG, 1)
 
 Betaflight will reset the PG to defaults when the stored version does not match. For backwards-compatible additions (adding fields at the end), version bumping is optional but recommended.
 
-### 5. Add CLI Settings
+### 5. Add CLI Settings {#5-add-cli-settings}
 
 Expose settings via CLI by adding entries to `src/main/cli/settings.c` using the `LOOKUP_TABLE_ENTRY` / `DEFINE_SETTING` macros. See existing entries in that file for examples.
 
-### Further Reading
+### Further Reading {#further-reading}
 
 See [Parameter Groups](/docs/development/ParameterGroups) for the complete specification and design rules.

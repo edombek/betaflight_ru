@@ -1,4 +1,4 @@
-# Configuration Format
+# Configuration Format {#configuration-format}
 
 The configuration format and external protocol use some of the same concepts
 as SAE J1939. A parameter group (PG) is a set of parameters belonging
@@ -42,12 +42,12 @@ The checksum is based on the header, PGs, and footer.
 The PG registrations hold similar but not identical information (e.g. the profile
 number is not known until it is stored).
 
-## Initialiion function.
+## Initialiion function. {#initialiion-function}
 
 All fields are reset to 0 upon initialisation and then if a reset function is
 defined for the group then initial settings can be defined by the system.
 
-## Upgrading
+## Upgrading {#upgrading}
 
 Upgrades are done at the PG level and are detected by a difference in
 size or version. New fields can be added to the end of the parameter group.
@@ -56,13 +56,13 @@ fields will first be reset to 0 and then initialised by the system if defined.
 
 Note: Currently the code does not check the version field.
 
-## Downgrading
+## Downgrading {#downgrading}
 
 Downgrades are done at the PG level. Any trailing, unrecognised
 fields will be silently dropped on load. Saving the config back to
 flash will discard these unrecognised fields.
 
-## Incompatible changes
+## Incompatible changes {#incompatible-changes}
 
 An incompatible change is where a field is inserted, deleted from the
 middle, reordered, resized (including changing the size of a contained array),

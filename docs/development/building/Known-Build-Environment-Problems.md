@@ -1,18 +1,18 @@
-## Cygwin on Windows
+## Cygwin в Windows {#cygwin-on-windows}
 
-Cygwin on Windows is no longer supported. Use Windows Subsystem for Linux (WSL) instead.
+Cygwin в Windows больше не поддерживается. Используйте вместо него подсистему Windows для Linux (WSL).
 
-## GNU ARM Toolchain Version
+## Версия инструментария GNU ARM {#gnu-arm-toolchain-version}
 
-To install or update the GNU Arm Embedded Toolchain, run:
+Чтобы установить или обновить GNU Arm Embedded Toolchain, выполните:
 
 ```
 make arm_sdk_install
 ```
 
-## Linking Unit Tests may fail.
+## Компоновка юнит-тестов может завершиться ошибкой. {#linking-unit-tests-may-fail}
 
-When trying to build and run the unittests on Linux or WSL, you may encounter this problem:
+При попытке собрать и запустить юнит-тесты в Linux или WSL может возникнуть такая проблема:
 
 ```
 linking ../../obj/test/alignsensor_unittest/alignsensor_unittest
@@ -20,21 +20,21 @@ linking ../../obj/test/alignsensor_unittest/alignsensor_unittest
 clang: error: linker command failed with exit code 1 (use -v to see invocation)
 ```
 
-Problem is a missing library, install it this way:
+Причина — отсутствующая библиотека, установите её так:
 
 ```
 $ sudo apt install libblocksruntime-dev
 ```
 
-## Compiling Unit Tests fails with errors
+## Компиляция юнит-тестов завершается с ошибками {#compiling-unit-tests-fails-with-errors}
 
-Betaflight has been updated to work with recent clang version 18 and will be the official supported (required) version from now on. The `Makefile` has been updated to be compatible with this version to run the tests successfully. `make test` depends on a specific `clang` compiler. The codebase and tools are updated to work with version 18. Ubuntu 24.04 LTS (including on the Windows Subsystem for Linux) should work with the installed clang version. Install `clang` on Ubuntu (including on WSL) using:
+Betaflight обновлён для работы с актуальной версией clang 18, и с этого момента она будет официально поддерживаемой (требуемой) версией. `Makefile` обновлён для совместимости с этой версией, чтобы успешно запускать тесты. `make test` зависит от конкретного компилятора `clang`. Кодовая база и инструменты обновлены для работы с версией 18. Ubuntu 24.04 LTS (включая подсистему Windows для Linux) должна работать с установленной версией clang. Установите `clang` в Ubuntu (в том числе в WSL) командой:
 
 ```
 $ sudo apt update
 $ sudo apt install clang
 ```
 
-## GLIBC issues on Alpine
+## Проблемы с GLIBC в Alpine {#glibc-issues-on-alpine}
 
-Please see: [Alpine wiki](https://wiki.alpinelinux.org/wiki/Running_glibc_programs)
+См.: [вики Alpine](https://wiki.alpinelinux.org/wiki/Running_glibc_programs)

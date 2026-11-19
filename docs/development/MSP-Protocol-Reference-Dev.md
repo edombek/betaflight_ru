@@ -1,4 +1,4 @@
-# MSP Protocol Reference for Developers
+# MSP Protocol Reference for Developers {#msp-protocol-reference-for-developers}
 
 This page lists all MSP (MultiWii Serial Protocol) commands defined in Betaflight firmware master, intended as a quick lookup for firmware and configurator contributors.
 
@@ -26,7 +26,7 @@ node scripts/extract-pg-msp.js --firmware-path <path-to-betaflight-repo>
 The summary table below lists all MSP codes. The **Command Parameters** section further down provides per-command payload field details (byte offsets, C types, min/max values) extracted from `msp.c` handler implementations.
 :::
 
-## All MSP Commands
+## All MSP Commands {#all-msp-commands}
 
 <!-- MSP_TABLE_START -->
 
@@ -230,13 +230,13 @@ _Generated from firmware commit: `897cf61e7bdf4278d03ced50b8cc8075d79c400a`_
 
 <!-- MSP_TABLE_END -->
 
-## Command Parameters
+## Command Parameters {#command-parameters}
 
 Per-command payload field tables: byte offset, field name, C type, size, and min/max where known. Fields are extracted from `msp.c` handler implementations; only commands with parseable handlers appear here.
 
 <!-- MSP_DETAIL_START -->
 
-### MSP_API_VERSION — 1 — from FC
+### MSP_API_VERSION — 1 — from FC {#msp_api_version--1--from-fc}
 
 _Get API version_
 
@@ -246,7 +246,7 @@ _Get API version_
 | 1      | (value) | U8   | 1     |         |     |     |       |
 | 2      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP_FC_VARIANT — 2 — from FC
+### MSP_FC_VARIANT — 2 — from FC {#msp_fc_variant--2--from-fc}
 
 _Get flight controller variant_
 
@@ -254,7 +254,7 @@ _Get flight controller variant_
 | ------ | --------------- | ----- | ----- | ------- | --- | --- | -------------------- |
 | 0      | (variable data) | bytes | ?     |         |     |     | variable-length data |
 
-### MSP_FC_VERSION — 3 — from FC
+### MSP_FC_VERSION — 3 — from FC {#msp_fc_version--3--from-fc}
 
 _Get flight controller version_
 
@@ -265,7 +265,7 @@ _Get flight controller version_
 | 2      | (value)  | U8   | 1     |         |     |     |                 |
 | 3      | (string) | str  | ?     |         |     |     | string data     |
 
-### MSP_BOARD_INFO — 4 — from FC
+### MSP_BOARD_INFO — 4 — from FC {#msp_board_info--4--from-fc}
 
 _Get board information_
 
@@ -286,7 +286,7 @@ _Get board information_
 | ?      | (value)            | U8    | 1     |                                  |     |     |                                                                                                 |
 | ?      | (value)            | U8    | 1     |                                  |     |     |                                                                                                 |
 
-### MSP_BUILD_INFO — 5 — from FC
+### MSP_BUILD_INFO — 5 — from FC {#msp_build_info--5--from-fc}
 
 _Get build information_
 
@@ -296,7 +296,7 @@ _Get build information_
 | ?      | (variable data) | bytes | ?     |         |     |     | variable-length data |
 | ?      | (variable data) | bytes | ?     |         |     |     | variable-length data |
 
-### MSP_NAME — 10 — from FC
+### MSP_NAME — 10 — from FC {#msp_name--10--from-fc}
 
 _Returns user set board name - betaflight_
 
@@ -304,7 +304,7 @@ _Returns user set board name - betaflight_
 | ------ | -------- | ---- | ----- | ------- | --- | --- | ----------- |
 | 0      | (string) | str  | ?     |         |     |     | string data |
 
-### MSP_BATTERY_CONFIG — 32 — from FC
+### MSP_BATTERY_CONFIG — 32 — from FC {#msp_battery_config--32--from-fc}
 
 _Get battery configuration_
 
@@ -320,7 +320,7 @@ _Get battery configuration_
 | 9      | vbatmaxcellvoltage     | U16  | 2     |                              | VBAT_CELL_VOTAGE_RANGE_MIN | VBAT_CELL_VOTAGE_RANGE_MAX |                             |
 | 11     | vbatwarningcellvoltage | U16  | 2     |                              | VBAT_CELL_VOTAGE_RANGE_MIN | VBAT_CELL_VOTAGE_RANGE_MAX |                             |
 
-### MSP_SET_BATTERY_CONFIG — 33 — to FC
+### MSP_SET_BATTERY_CONFIG — 33 — to FC {#msp_set_battery_config--33--to-fc}
 
 _Set battery configuration_
 
@@ -336,7 +336,7 @@ _Set battery configuration_
 | 9      | (read) | U16  | 2     |         |     |     |                                       |
 | 11     | (read) | U16  | 2     |         |     |     |                                       |
 
-### MSP_MODE_RANGES — 34 — from FC
+### MSP_MODE_RANGES — 34 — from FC {#msp_mode_ranges--34--from-fc}
 
 _Returns all mode ranges_
 
@@ -347,7 +347,7 @@ _Returns all mode ranges_
 | 2      | startStep       | U8   | 1     |         |     |     | repeated ×20 (MAX_MODE_ACTIVATION_CONDITION_COUNT), stride 4 |
 | 3      | endStep         | U8   | 1     |         |     |     | repeated ×20 (MAX_MODE_ACTIVATION_CONDITION_COUNT), stride 4 |
 
-### MSP_SET_MODE_RANGE — 35 — to FC
+### MSP_SET_MODE_RANGE — 35 — to FC {#msp_set_mode_range--35--to-fc}
 
 _Sets a single mode range_
 
@@ -361,7 +361,7 @@ _Sets a single mode range_
 | 5      | modeLogic | U8   | 1     |         |     |     |                    |
 | 6      | (read)    | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_FEATURE_CONFIG — 36 — from FC
+### MSP_FEATURE_CONFIG — 36 — from FC {#msp_feature_config--36--from-fc}
 
 _Get feature configuration_
 
@@ -369,7 +369,7 @@ _Get feature configuration_
 | ------ | --------------- | ---- | ----- | --------------------------------------------------------------------------------- | --- | --- | ----- |
 | 0      | enabledFeatures | U32  | 4     | DEFAULT_FEATURES \| DEFAULT_RX_FEATURE \| FEATURE_ANTI_GRAVITY \| FEATURE_AIRMODE |     |     |       |
 
-### MSP_SET_FEATURE_CONFIG — 37 — to FC
+### MSP_SET_FEATURE_CONFIG — 37 — to FC {#msp_set_feature_config--37--to-fc}
 
 _Set feature configuration_
 
@@ -377,7 +377,7 @@ _Set feature configuration_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ----- |
 | 0      | (read) | U32  | 4     |         |     |     |       |
 
-### MSP_BOARD_ALIGNMENT_CONFIG — 38 — from FC
+### MSP_BOARD_ALIGNMENT_CONFIG — 38 — from FC {#msp_board_alignment_config--38--from-fc}
 
 _Get board alignment configuration_
 
@@ -387,7 +387,7 @@ _Get board alignment configuration_
 | 2      | pitchDegrees | U16  | 2     | DEFAULT_ALIGN_BOARD_PITCH | BOARD_ALIGNMENT_MIN | BOARD_ALIGNMENT_MAX |       |
 | 4      | yawDegrees   | U16  | 2     | DEFAULT_ALIGN_BOARD_YAW   | BOARD_ALIGNMENT_MIN | BOARD_ALIGNMENT_MAX |       |
 
-### MSP_SET_BOARD_ALIGNMENT_CONFIG — 39 — to FC
+### MSP_SET_BOARD_ALIGNMENT_CONFIG — 39 — to FC {#msp_set_board_alignment_config--39--to-fc}
 
 _Set board alignment configuration_
 
@@ -397,7 +397,7 @@ _Set board alignment configuration_
 | 2      | pitchDegrees | S16  | 2     | DEFAULT_ALIGN_BOARD_PITCH | BOARD_ALIGNMENT_MIN | BOARD_ALIGNMENT_MAX |       |
 | 4      | yawDegrees   | S16  | 2     | DEFAULT_ALIGN_BOARD_YAW   | BOARD_ALIGNMENT_MIN | BOARD_ALIGNMENT_MAX |       |
 
-### MSP_CURRENT_METER_CONFIG — 40 — from FC
+### MSP_CURRENT_METER_CONFIG — 40 — from FC {#msp_current_meter_config--40--from-fc}
 
 _Get current meter configuration_
 
@@ -415,7 +415,7 @@ _Get current meter configuration_
 | 11     | scale   | U16  | 2     |                              | -CURRENT_METER_SCALE_MAX      | CURRENT_METER_SCALE_MAX          |                                                                      |
 | 13     | offset  | U16  | 2     |                              | 0                             | CURRENT_METER_VIRTUAL_OFFSET_MAX |                                                                      |
 
-### MSP_SET_CURRENT_METER_CONFIG — 41 — to FC
+### MSP_SET_CURRENT_METER_CONFIG — 41 — to FC {#msp_set_current_meter_config--41--to-fc}
 
 _Set current meter configuration_
 
@@ -429,7 +429,7 @@ _Set current meter configuration_
 | 9      | (read) | U16  | 2     |                              |                               |                                  |                    |
 | 11     | (read) | U16  | 2     |                              |                               |                                  |                    |
 
-### MSP_MIXER_CONFIG — 42 — from FC
+### MSP_MIXER_CONFIG — 42 — from FC {#msp_mixer_config--42--from-fc}
 
 _Get mixer configuration_
 
@@ -438,7 +438,7 @@ _Get mixer configuration_
 | 0      | mixerMode           | U8   | 1     | DEFAULT_MIXER       |     |     |                      |
 | 1      | yaw_motors_reversed | U8   | 1     | YAW_MOTORS_REVERSED |     |     | lookup: TABLE_OFF_ON |
 
-### MSP_SET_MIXER_CONFIG — 43 — to FC
+### MSP_SET_MIXER_CONFIG — 43 — to FC {#msp_set_mixer_config--43--to-fc}
 
 _Set mixer configuration_
 
@@ -447,7 +447,7 @@ _Set mixer configuration_
 | 0      | (read)              | U8   | 1     |                     |     |     | deprecated/ignored   |
 | 1      | yaw_motors_reversed | U8   | 1     | YAW_MOTORS_REVERSED |     |     | lookup: TABLE_OFF_ON |
 
-### MSP_RX_CONFIG — 44 — from FC
+### MSP_RX_CONFIG — 44 — from FC {#msp_rx_config--44--from-fc}
 
 _Get RX configuration_
 
@@ -479,7 +479,7 @@ _Get RX configuration_
 | 32     | (variable data)                   | bytes | ?     |         |                              |                              | variable-length data                                                   |
 | ?      | modelId                           | U8    | 1     | 0xFF    | 0                            | UINT8_MAX                    |                                                                        |
 
-### MSP_SET_RX_CONFIG — 45 — to FC
+### MSP_SET_RX_CONFIG — 45 — to FC {#msp_set_rx_config--45--to-fc}
 
 _Set RX configuration_
 
@@ -510,7 +510,7 @@ _Set RX configuration_
 | 31     | (read)                  | U8   | 1     |         |     |                      | deprecated/ignored                                                       |
 | 32     | modelId                 | U8   | 1     | 0xFF    | 0   | UINT8_MAX            |                                                                          |
 
-### MSP_LED_COLORS — 46 — from FC
+### MSP_LED_COLORS — 46 — from FC {#msp_led_colors--46--from-fc}
 
 _Get LED colors_
 
@@ -520,7 +520,7 @@ _Get LED colors_
 | 2      | s     | U8   | 1     |         |     |     | repeated ×16 (LED_CONFIGURABLE_COLOR_COUNT), stride 4 |
 | 3      | v     | U8   | 1     |         |     |     | repeated ×16 (LED_CONFIGURABLE_COLOR_COUNT), stride 4 |
 
-### MSP_SET_LED_COLORS — 47 — to FC
+### MSP_SET_LED_COLORS — 47 — to FC {#msp_set_led_colors--47--to-fc}
 
 _Set LED colors_
 
@@ -530,7 +530,7 @@ _Set LED colors_
 | 2      | s     | U8   | 1     |         |     |     | repeated ×16 (LED_CONFIGURABLE_COLOR_COUNT), stride 4 |
 | 3      | v     | U8   | 1     |         |     |     | repeated ×16 (LED_CONFIGURABLE_COLOR_COUNT), stride 4 |
 
-### MSP_LED_STRIP_CONFIG — 48 — from FC
+### MSP_LED_STRIP_CONFIG — 48 — from FC {#msp_led_strip_config--48--from-fc}
 
 _Get LED strip configuration_
 
@@ -540,7 +540,7 @@ _Get LED strip configuration_
 | ?      | (value)          | U8   | 1     |                    |     |     | advanced ledstrip available                     |
 | ?      | ledstrip_profile | U8   | 1     | LED_PROFILE_STATUS |     |     | lookup: TABLE_LED_PROFILE                       |
 
-### MSP_SET_LED_STRIP_CONFIG — 49 — to FC
+### MSP_SET_LED_STRIP_CONFIG — 49 — to FC {#msp_set_led_strip_config--49--to-fc}
 
 _Set LED strip configuration_
 
@@ -550,7 +550,7 @@ _Set LED strip configuration_
 | 1      | (read)           | U32  | 4     |                    |     |     |                           |
 | 5      | ledstrip_profile | U8   | 1     | LED_PROFILE_STATUS |     |     | lookup: TABLE_LED_PROFILE |
 
-### MSP_RSSI_CONFIG — 50 — from FC
+### MSP_RSSI_CONFIG — 50 — from FC {#msp_rssi_config--50--from-fc}
 
 _Get RSSI configuration_
 
@@ -558,7 +558,7 @@ _Get RSSI configuration_
 | ------ | ------------ | ---- | ----- | ------- | --- | ------------------------------ | ----- |
 | 0      | rssi_channel | U8   | 1     |         | 0   | MAX_SUPPORTED_RC_CHANNEL_COUNT |       |
 
-### MSP_SET_RSSI_CONFIG — 51 — to FC
+### MSP_SET_RSSI_CONFIG — 51 — to FC {#msp_set_rssi_config--51--to-fc}
 
 _Set RSSI configuration_
 
@@ -566,7 +566,7 @@ _Set RSSI configuration_
 | ------ | ------------ | ---- | ----- | ------- | --- | ------------------------------ | ----- |
 | 0      | rssi_channel | U8   | 1     |         | 0   | MAX_SUPPORTED_RC_CHANNEL_COUNT |       |
 
-### MSP_ADJUSTMENT_RANGES — 52 — from FC
+### MSP_ADJUSTMENT_RANGES — 52 — from FC {#msp_adjustment_ranges--52--from-fc}
 
 _Get adjustment ranges_
 
@@ -581,7 +581,7 @@ _Get adjustment ranges_
 | 6      | adjustmentCenter      | U16  | 2     |         |     |     | repeated ×30 (MAX_ADJUSTMENT_RANGE_COUNT), stride 10                                |
 | 8      | adjustmentScale       | U16  | 2     |         |     |     | repeated ×30 (MAX_ADJUSTMENT_RANGE_COUNT), stride 10                                |
 
-### MSP_SET_ADJUSTMENT_RANGE — 53 — to FC
+### MSP_SET_ADJUSTMENT_RANGE — 53 — to FC {#msp_set_adjustment_range--53--to-fc}
 
 _Set adjustment range_
 
@@ -597,7 +597,7 @@ _Set adjustment range_
 | 7      | adjustmentCenter | U16  | 2     |         |     |     |                               |
 | 9      | adjustmentScale  | U16  | 2     |         |     |     |                               |
 
-### MSP_CF_SERIAL_CONFIG — 54 — from FC
+### MSP_CF_SERIAL_CONFIG — 54 — from FC {#msp_cf_serial_config--54--from-fc}
 
 _Get Cleanflight serial configuration_
 
@@ -606,7 +606,7 @@ _Get Cleanflight serial configuration_
 | 0      | (value) | U8   | 1     |         |     |     | repeated × SERIAL_PORT_COUNT (runtime count)                     |
 | 1      | (value) | U16  | 2     |         |     |     | repeated × SERIAL_PORT_COUNT (runtime count); deprecated/padding |
 
-### MSP_VOLTAGE_METER_CONFIG — 56 — from FC
+### MSP_VOLTAGE_METER_CONFIG — 56 — from FC {#msp_voltage_meter_config--56--from-fc}
 
 _Get voltage meter configuration_
 
@@ -620,7 +620,7 @@ _Get voltage meter configuration_
 | 5      | vbatresdivval        | U8   | 1     |         | VBAT_DIVIDER_MIN    | VBAT_DIVIDER_MAX    | repeated × n (runtime count)                                                                       |
 | 6      | vbatresdivmultiplier | U8   | 1     |         | VBAT_MULTIPLIER_MIN | VBAT_MULTIPLIER_MAX | repeated × n (runtime count)                                                                       |
 
-### MSP_SET_VOLTAGE_METER_CONFIG — 57 — to FC
+### MSP_SET_VOLTAGE_METER_CONFIG — 57 — to FC {#msp_set_voltage_meter_config--57--to-fc}
 
 _Set voltage meter configuration_
 
@@ -634,7 +634,7 @@ _Set voltage meter configuration_
 | 5      | (read)               | U8   | 1     |         |                     |                     | deprecated/ignored |
 | 6      | (read)               | U8   | 1     |         |                     |                     | deprecated/ignored |
 
-### MSP_SONAR_ALTITUDE — 58 — from FC
+### MSP_SONAR_ALTITUDE — 58 — from FC {#msp_sonar_altitude--58--from-fc}
 
 _Get sonar altitude [cm]_
 
@@ -642,7 +642,7 @@ _Get sonar altitude [cm]_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ----- |
 | 0      | (value) | U32  | 4     |         |     |     |       |
 
-### MSP_PID_CONTROLLER — 59 — from FC
+### MSP_PID_CONTROLLER — 59 — from FC {#msp_pid_controller--59--from-fc}
 
 _Get PID controller_
 
@@ -650,7 +650,7 @@ _Get PID controller_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ----- |
 | 0      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP_ARMING_CONFIG — 61 — from FC
+### MSP_ARMING_CONFIG — 61 — from FC {#msp_arming_config--61--from-fc}
 
 _Get arming configuration_
 
@@ -661,7 +661,7 @@ _Get arming configuration_
 | 2      | small_angle           | U8   | 1     | DEFAULT_SMALL_ANGLE | 0   | IMU_SMALL_ANGLE_MAX   |                      |
 | 3      | gyro_cal_on_first_arm | U8   | 1     | 0                   |     |                       | lookup: TABLE_OFF_ON |
 
-### MSP_SET_ARMING_CONFIG — 62 — to FC
+### MSP_SET_ARMING_CONFIG — 62 — to FC {#msp_set_arming_config--62--to-fc}
 
 _Set arming configuration_
 
@@ -672,7 +672,7 @@ _Set arming configuration_
 | 2      | small_angle       | U8   | 1     | DEFAULT_SMALL_ANGLE | 0   | IMU_SMALL_ANGLE_MAX   |                                                   |
 | 3      | (read)            | U8   | 1     |                     |     |                       | deprecated/ignored                                |
 
-### MSP_RX_MAP — 64 — from FC
+### MSP_RX_MAP — 64 — from FC {#msp_rx_map--64--from-fc}
 
 _Get RX map (also returns number of channels total)_
 
@@ -680,7 +680,7 @@ _Get RX map (also returns number of channels total)_
 | ------ | --------------- | ----- | ----- | ------- | --- | --- | -------------------- |
 | 0      | (variable data) | bytes | ?     |         |     |     | variable-length data |
 
-### MSP_SET_RX_MAP — 65 — to FC
+### MSP_SET_RX_MAP — 65 — to FC {#msp_set_rx_map--65--to-fc}
 
 _Set RX map, numchannels to set comes from MSP_RX_MAP_
 
@@ -688,7 +688,7 @@ _Set RX map, numchannels to set comes from MSP_RX_MAP_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ----------------------------------------------------------- |
 | 0      | (read) | U8   | 1     |         |     |     | repeated ×8 (RX_MAPPABLE_CHANNEL_COUNT); deprecated/ignored |
 
-### MSP_REBOOT — 68 — to FC
+### MSP_REBOOT — 68 — to FC {#msp_reboot--68--to-fc}
 
 _Reboot settings_
 
@@ -698,7 +698,7 @@ _Reboot settings_
 | 1      | (value) | U8   | 1     |         |     |     |                    |
 | 2      | (value) | U8   | 1     |         |     |     | deprecated/padding |
 
-### MSP_FAILSAFE_CONFIG — 75 — from FC
+### MSP_FAILSAFE_CONFIG — 75 — from FC {#msp_failsafe_config--75--from-fc}
 
 _Get failsafe settings_
 
@@ -711,7 +711,7 @@ _Get failsafe settings_
 | 5      | failsafe_throttle_low_delay | U16  | 2     | 100                         | 0                  | FAILSAFE_THROTTLE_LOW_DELAY_MAX |                                    |
 | 7      | failsafe_procedure          | U8   | 1     | FAILSAFE_PROCEDURE_DROP_IT  |                    |                                 | lookup: TABLE_FAILSAFE             |
 
-### MSP_SET_FAILSAFE_CONFIG — 76 — to FC
+### MSP_SET_FAILSAFE_CONFIG — 76 — to FC {#msp_set_failsafe_config--76--to-fc}
 
 _Set failsafe settings_
 
@@ -724,7 +724,7 @@ _Set failsafe settings_
 | 5      | failsafe_throttle_low_delay | U16  | 2     | 100                         | 0                  | FAILSAFE_THROTTLE_LOW_DELAY_MAX |                                    |
 | 7      | failsafe_procedure          | U8   | 1     | FAILSAFE_PROCEDURE_DROP_IT  |                    |                                 | lookup: TABLE_FAILSAFE             |
 
-### MSP_RXFAIL_CONFIG — 77 — from FC
+### MSP_RXFAIL_CONFIG — 77 — from FC {#msp_rxfail_config--77--from-fc}
 
 _Get RX failsafe settings_
 
@@ -733,7 +733,7 @@ _Get RX failsafe settings_
 | 0      | mode    | U8   | 1     |         |     |     | repeated × rxRuntimeState.channelCount (runtime count) |
 | 1      | (value) | U16  | 2     |         |     |     | repeated × rxRuntimeState.channelCount (runtime count) |
 
-### MSP_SET_RXFAIL_CONFIG — 78 — to FC
+### MSP_SET_RXFAIL_CONFIG — 78 — to FC {#msp_set_rxfail_config--78--to-fc}
 
 _Set RX failsafe settings_
 
@@ -743,7 +743,7 @@ _Set RX failsafe settings_
 | 1      | mode   | U8   | 1     |         |     |     |                    |
 | 2      | (read) | U16  | 2     |         |     |     |                    |
 
-### MSP_BLACKBOX_CONFIG — 80 — from FC
+### MSP_BLACKBOX_CONFIG — 80 — from FC {#msp_blackbox_config--80--from-fc}
 
 _Get blackbox settings_
 
@@ -757,7 +757,7 @@ _Get blackbox settings_
 | 6      | sample_rate          | U8   | 1     | BLACKBOX_RATE_QUARTER   |     |     | lookup: TABLE_BLACKBOX_SAMPLE_RATE |
 | 7      | fields_disabled_mask | U32  | 4     | 0                       |     |     |                                    |
 
-### MSP_SET_BLACKBOX_CONFIG — 81 — to FC
+### MSP_SET_BLACKBOX_CONFIG — 81 — to FC {#msp_set_blackbox_config--81--to-fc}
 
 _Set blackbox settings_
 
@@ -770,7 +770,7 @@ _Set blackbox settings_
 | 5      | (read)               | U8   | 1     |                         |     |     | deprecated/ignored            |
 | 6      | fields_disabled_mask | U32  | 4     | 0                       |     |     |                               |
 
-### MSP_TRANSPONDER_CONFIG — 82 — from FC
+### MSP_TRANSPONDER_CONFIG — 82 — from FC {#msp_transponder_config--82--from-fc}
 
 _Get transponder settings_
 
@@ -782,7 +782,7 @@ _Get transponder settings_
 | 7      | (value)    | U8   | 1     |         |     |     |                                                    |
 | 8      | data[]     | U8   | 1     |         |     |     | repeated × providerDataLength (runtime count)      |
 
-### MSP_SET_TRANSPONDER_CONFIG — 83 — to FC
+### MSP_SET_TRANSPONDER_CONFIG — 83 — to FC {#msp_set_transponder_config--83--to-fc}
 
 _Set transponder settings_
 
@@ -791,7 +791,7 @@ _Set transponder settings_
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored                             |
 | 1      | data[] | U8   | 1     |         |     |     | repeated × transponderDataSize (runtime count) |
 
-### MSP_OSD_CONFIG — 84 — from FC
+### MSP_OSD_CONFIG — 84 — from FC {#msp_osd_config--84--from-fc}
 
 _Get OSD settings_
 
@@ -821,7 +821,7 @@ _Get OSD settings_
 | ?      | link_quality_alarm  | U16  | 2     | 80                                       | 0                                | OSD_LINK_QUALITY_ALARM_MAX       |                                            |
 | ?      | rssi_dbm_alarm      | U16  | 2     | -60                                      | CRSF_RSSI_MIN                    | CRSF_RSSI_MAX                    |                                            |
 
-### MSP_SET_OSD_CONFIG — 85 — to FC
+### MSP_SET_OSD_CONFIG — 85 — to FC {#msp_set_osd_config--85--to-fc}
 
 _Set OSD settings_
 
@@ -847,7 +847,7 @@ _Set OSD settings_
 | 27     | (read)              | U16  | 2     |                                          |                                  |                                  |                                    |
 | 29     | (read)              | U8   | 1     |                                          |                                  |                                  | deprecated/ignored                 |
 
-### MSP_OSD_CHAR_WRITE — 87 — to FC
+### MSP_OSD_CHAR_WRITE — 87 — to FC {#msp_osd_char_write--87--to-fc}
 
 _Set OSD characters_
 
@@ -859,7 +859,7 @@ _Set OSD characters_
 | 5      | (read) | U8   | 1     |         |     |     | deprecated/ignored                                                                      |
 | 6      | (read) | U8   | 1     |         |     |     | repeated × MIN(osdCharacterBytes, sizeof(chr.data)) (runtime count); deprecated/ignored |
 
-### MSP_VTX_CONFIG — 88 — from FC
+### MSP_VTX_CONFIG — 88 — from FC {#msp_vtx_config--88--from-fc}
 
 _Get VTX settings_
 
@@ -879,7 +879,7 @@ _Get VTX settings_
 | 13     | channels       | U8   | 1     | 0                        |     |                                |                                    |
 | 14     | powerLevels    | U8   | 1     | 0                        |     |                                |                                    |
 
-### MSP_SET_VTX_CONFIG — 89 — to FC
+### MSP_SET_VTX_CONFIG — 89 — to FC {#msp_set_vtx_config--89--to-fc}
 
 _Set VTX settings_
 
@@ -898,7 +898,7 @@ _Set VTX settings_
 | 13     | (read)         | U8   | 1     |                          |     |                                | deprecated/ignored                 |
 | 14     | (read)         | U8   | 1     |                          |     |                                | deprecated/ignored                 |
 
-### MSP_ADVANCED_CONFIG — 90 — from FC
+### MSP_ADVANCED_CONFIG — 90 — from FC {#msp_advanced_config--90--from-fc}
 
 _Get advanced configuration_
 
@@ -921,7 +921,7 @@ _Get advanced configuration_
 | 18     | debug_mode                       | U8   | 1     | DEBUG_MODE                   |                         |                            | lookup: TABLE_DEBUG                                     |
 | 19     | (value)                          | U8   | 1     |                              |                         |                            |                                                         |
 
-### MSP_SET_ADVANCED_CONFIG — 91 — to FC
+### MSP_SET_ADVANCED_CONFIG — 91 — to FC {#msp_set_advanced_config--91--to-fc}
 
 _Set advanced configuration_
 
@@ -943,7 +943,7 @@ _Set advanced configuration_
 | 17     | checkOverflow                    | U8   | 1     | GYRO_OVERFLOW_CHECK_ALL_AXES |                         |                            | lookup: TABLE_GYRO_OVERFLOW_CHECK                              |
 | 18     | debug_mode                       | U8   | 1     | DEBUG_MODE                   |                         |                            | lookup: TABLE_DEBUG                                            |
 
-### MSP_FILTER_CONFIG — 92 — from FC
+### MSP_FILTER_CONFIG — 92 — from FC {#msp_filter_config--92--from-fc}
 
 _Get filter configuration_
 
@@ -984,7 +984,7 @@ _Get filter configuration_
 | 51     | rpm_filter_q             | U16  | 2     | 500                      | RPM_FILTER_Q_MIN      | RPM_FILTER_Q_MAX             |                                          |
 | 53     | rpm_filter_weights[]     | U8   | 1     |                          |                       |                              | repeated ×3 (RPM_FILTER_HARMONICS_MAX)   |
 
-### MSP_SET_FILTER_CONFIG — 93 — to FC
+### MSP_SET_FILTER_CONFIG — 93 — to FC {#msp_set_filter_config--93--to-fc}
 
 _Set filter configuration_
 
@@ -1025,7 +1025,7 @@ _Set filter configuration_
 | 51     | (read)                   | U16  | 2     |                          |                       |                          |                                                            |
 | 53     | (read)                   | U8   | 1     |                          |                       |                          | repeated ×3 (RPM_FILTER_HARMONICS_MAX); deprecated/ignored |
 
-### MSP_PID_ADVANCED — 94 — from FC
+### MSP_PID_ADVANCED — 94 — from FC {#msp_pid_advanced--94--from-fc}
 
 _Get advanced PID settings_
 
@@ -1081,7 +1081,7 @@ _Get advanced PID settings_
 | 58     | tpa_rate                   | U8   | 1     |         | 0                              | TPA_MAX                        |                                                        |
 | 59     | tpa_breakpoint             | U16  | 2     |         | PWM_RANGE_MIN                  | PWM_RANGE_MAX                  | was currentControlRateProfile->tpa_breakpoint          |
 
-### MSP_SET_PID_ADVANCED — 95 — to FC
+### MSP_SET_PID_ADVANCED — 95 — to FC {#msp_set_pid_advanced--95--to-fc}
 
 _Set advanced PID settings_
 
@@ -1137,7 +1137,7 @@ _Set advanced PID settings_
 | 58     | tpa_rate                   | U8   | 1     |         | 0                              | TPA_MAX                        |                                                        |
 | 59     | tpa_breakpoint             | U16  | 2     |         | PWM_RANGE_MIN                  | PWM_RANGE_MAX                  |                                                        |
 
-### MSP_SENSOR_CONFIG — 96 — from FC
+### MSP_SENSOR_CONFIG — 96 — from FC {#msp_sensor_config--96--from-fc}
 
 _Get sensor configuration_
 
@@ -1150,7 +1150,7 @@ _Get sensor configuration_
 | 4      | opticalflow_hardware | U8   | 1     | OPTICALFLOW_NONE    |     |     | lookup: TABLE_OPTICALFLOW_HARDWARE                               |
 | 5      | pitot_hardware       | U8   | 1     | PITOT_NONE          |     |     | lookup: TABLE_PITOT_HARDWARE                                     |
 
-### MSP_SET_SENSOR_CONFIG — 97 — to FC
+### MSP_SET_SENSOR_CONFIG — 97 — to FC {#msp_set_sensor_config--97--to-fc}
 
 _Set sensor configuration_
 
@@ -1163,7 +1163,7 @@ _Set sensor configuration_
 | 4      | opticalflow_hardware | U8   | 1     | OPTICALFLOW_NONE    |     |     | lookup: TABLE_OPTICALFLOW_HARDWARE |
 | 5      | pitot_hardware       | U8   | 1     | PITOT_NONE          |     |     | lookup: TABLE_PITOT_HARDWARE       |
 
-### MSP_CAMERA_CONTROL — 98 — both
+### MSP_CAMERA_CONTROL — 98 — both {#msp_camera_control--98--both}
 
 _Camera control_
 
@@ -1171,7 +1171,7 @@ _Camera control_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------ |
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_SET_ARMING_DISABLED — 99 — to FC
+### MSP_SET_ARMING_DISABLED — 99 — to FC {#msp_set_arming_disabled--99--to-fc}
 
 _Enable/disable arming_
 
@@ -1180,7 +1180,7 @@ _Enable/disable arming_
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 1      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_STATUS — 101 — from FC
+### MSP_STATUS — 101 — from FC {#msp_status--101--from-fc}
 
 _Cycletime & errors_count & sensor present & box activation & current setting number_
 
@@ -1205,7 +1205,7 @@ _Cycletime & errors_count & sensor present & box activation & current setting nu
 | ?      | (value)         | U8    | 1     |         |     |     |                                            |
 | ?      | (value)         | U8    | 1     |         |     |     |                                            |
 
-### MSP_RAW_IMU — 102 — from FC
+### MSP_RAW_IMU — 102 — from FC {#msp_raw_imu--102--from-fc}
 
 _9 DOF_
 
@@ -1215,7 +1215,7 @@ _9 DOF_
 | 6      | (value) | U16  | 2     |         |     |     | repeated ×3 |
 | 12     | (value) | U16  | 2     |         |     |     | repeated ×3 |
 
-### MSP_SERVO — 103 — from FC
+### MSP_SERVO — 103 — from FC {#msp_servo--103--from-fc}
 
 _Servos_
 
@@ -1223,7 +1223,7 @@ _Servos_
 | ------ | --------------- | ----- | ----- | ------- | --- | --- | -------------------- |
 | 0      | (variable data) | bytes | ?     |         |     |     | variable-length data |
 
-### MSP_MOTOR — 104 — from FC
+### MSP_MOTOR — 104 — from FC {#msp_motor--104--from-fc}
 
 _Motors_
 
@@ -1231,7 +1231,7 @@ _Motors_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ----------- |
 | 0      | (value) | U16  | 2     |         |     |     | repeated ×8 |
 
-### MSP_RC — 105 — from FC
+### MSP_RC — 105 — from FC {#msp_rc--105--from-fc}
 
 _RC channels and more_
 
@@ -1239,7 +1239,7 @@ _RC channels and more_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ------------------------------------------------------ |
 | 0      | (value) | U16  | 2     |         |     |     | repeated × rxRuntimeState.channelCount (runtime count) |
 
-### MSP_RAW_GPS — 106 — from FC
+### MSP_RAW_GPS — 106 — from FC {#msp_raw_gps--106--from-fc}
 
 _Fix, numsat, lat, lon, alt, speed, ground course_
 
@@ -1257,7 +1257,7 @@ _Fix, numsat, lat, lon, alt, speed, ground course_
 | 20     | vdop         | U16  | 2     |         |     |     |                                                                                                                                            |
 | 22     | numSatInView | U8   | 1     |         |     |     |                                                                                                                                            |
 
-### MSP_COMP_GPS — 107 — from FC
+### MSP_COMP_GPS — 107 — from FC {#msp_comp_gps--107--from-fc}
 
 _Distance home, direction home_
 
@@ -1267,7 +1267,7 @@ _Distance home, direction home_
 | 2      | (value) | U16  | 2     |         |     |     | resolution increased in Betaflight 4.4 by factor of 10, this maintains backwards compatibility for DJI OSD |
 | 4      | (value) | U8   | 1     |         |     |     |                                                                                                            |
 
-### MSP_ATTITUDE — 108 — from FC
+### MSP_ATTITUDE — 108 — from FC {#msp_attitude--108--from-fc}
 
 _2 angles 1 heading_
 
@@ -1277,7 +1277,7 @@ _2 angles 1 heading_
 | 2      | pitch   | U16  | 2     |         |     |     |       |
 | 4      | (value) | U16  | 2     |         |     |     |       |
 
-### MSP_ALTITUDE — 109 — from FC
+### MSP_ALTITUDE — 109 — from FC {#msp_altitude--109--from-fc}
 
 _Altitude, variometer_
 
@@ -1286,7 +1286,7 @@ _Altitude, variometer_
 | 0      | (value) | U32  | 4     |         |     |     |       |
 | 4      | (value) | U16  | 2     |         |     |     |       |
 
-### MSP_ANALOG — 110 — from FC
+### MSP_ANALOG — 110 — from FC {#msp_analog--110--from-fc}
 
 _Vbat, powermetersum, rssi if available on RX_
 
@@ -1298,7 +1298,7 @@ _Vbat, powermetersum, rssi if available on RX_
 | 5      | (value) | U16  | 2     |         |     |     | send current in 0.01 A steps, range is -320A to 320A |
 | 7      | (value) | U16  | 2     |         |     |     |                                                      |
 
-### MSP_RC_TUNING — 111 — from FC
+### MSP_RC_TUNING — 111 — from FC {#msp_rc_tuning--111--from-fc}
 
 _RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID_
 
@@ -1323,7 +1323,7 @@ _RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID_
 | 22     | rates_type             | U8   | 1     |         |                                                |                                                | lookup: TABLE_RATES_TYPE                       |
 | 23     | thrHover8              | U8   | 1     |         | 0                                              | CONTROL_RATE_CONFIG_THR_HOVER_MAX              |                                                |
 
-### MSP_PID — 112 — from FC
+### MSP_PID — 112 — from FC {#msp_pid--112--from-fc}
 
 _P I D coeff (9 are used currently)_
 
@@ -1333,7 +1333,7 @@ _P I D coeff (9 are used currently)_
 | 1      | I     | U8   | 1     |         |     |     | repeated × PID_ITEM_COUNT (runtime count) |
 | 2      | D     | U8   | 1     |         |     |     | repeated × PID_ITEM_COUNT (runtime count) |
 
-### MSP_PIDNAMES — 117 — from FC
+### MSP_PIDNAMES — 117 — from FC {#msp_pidnames--117--from-fc}
 
 _The PID names_
 
@@ -1341,7 +1341,7 @@ _The PID names_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ---------------------------- |
 | 0      | (value) | U8   | 1     |         |     |     | repeated × n (runtime count) |
 
-### MSP_SERVO_CONFIGURATIONS — 120 — from FC
+### MSP_SERVO_CONFIGURATIONS — 120 — from FC {#msp_servo_configurations--120--from-fc}
 
 _All servo configurations_
 
@@ -1354,7 +1354,7 @@ _All servo configurations_
 | 7      | forwardFromChannel | U8   | 1     |         |     |     | repeated × MAX_SUPPORTED_SERVOS (runtime count) |
 | 8      | reversedSources    | U32  | 4     |         |     |     | repeated × MAX_SUPPORTED_SERVOS (runtime count) |
 
-### MSP_MOTOR_3D_CONFIG — 124 — from FC
+### MSP_MOTOR_3D_CONFIG — 124 — from FC {#msp_motor_3d_config--124--from-fc}
 
 _Settings needed for reversible ESCs_
 
@@ -1364,7 +1364,7 @@ _Settings needed for reversible ESCs_
 | 2      | deadband3d_high | U16  | 2     | 1514    | PWM_RANGE_MIDDLE | PWM_PULSE_MAX    |       |
 | 4      | neutral3d       | U16  | 2     | 1460    | PWM_PULSE_MIN    | PWM_PULSE_MAX    |       |
 
-### MSP_RC_DEADBAND — 125 — from FC
+### MSP_RC_DEADBAND — 125 — from FC {#msp_rc_deadband--125--from-fc}
 
 _Deadbands for yaw alt pitch roll_
 
@@ -1375,7 +1375,7 @@ _Deadbands for yaw alt pitch roll_
 | 2      | deadband            | U8   | 1     | 5       | 0                       | POSHOLD_DEADBAND_MAX    |       |
 | 3      | deadband3d_throttle | U16  | 2     | 50      | DEADBAND3D_THROTTLE_MIN | DEADBAND3D_THROTTLE_MAX |       |
 
-### MSP_SENSOR_ALIGNMENT — 126 — from FC
+### MSP_SENSOR_ALIGNMENT — 126 — from FC {#msp_sensor_alignment--126--from-fc}
 
 _Orientation of acc,gyro,mag_
 
@@ -1390,7 +1390,7 @@ _Orientation of acc,gyro,mag_
 | 7      | pitch                | U16  | 2     |                      |     |     |                                                       |
 | 9      | yaw                  | U16  | 2     |                      |     |     |                                                       |
 
-### MSP_LED_STRIP_MODECOLOR — 127 — from FC
+### MSP_LED_STRIP_MODECOLOR — 127 — from FC {#msp_led_strip_modecolor--127--from-fc}
 
 _Get LED strip mode_color settings_
 
@@ -1406,7 +1406,7 @@ _Get LED strip mode_color settings_
 | 142    | (value)              | U8   | 1     |          |     |     | deprecated/padding                                                                   |
 | 143    | ledstrip_aux_channel | U8   | 1     | THROTTLE |     |     |                                                                                      |
 
-### MSP_VOLTAGE_METERS — 128 — from FC
+### MSP_VOLTAGE_METERS — 128 — from FC {#msp_voltage_meters--128--from-fc}
 
 _Voltage (per meter)_
 
@@ -1415,7 +1415,7 @@ _Voltage (per meter)_
 | 0      | (value) | U8   | 1     |         |     |     | repeated × count (runtime count) |
 | 1      | (value) | U8   | 1     |         |     |     | repeated × count (runtime count) |
 
-### MSP_CURRENT_METERS — 129 — from FC
+### MSP_CURRENT_METERS — 129 — from FC {#msp_current_meters--129--from-fc}
 
 _Amperage (per meter)_
 
@@ -1425,7 +1425,7 @@ _Amperage (per meter)_
 | 1      | (value) | U16  | 2     |         |     |     | repeated × count (runtime count); milliamp hours drawn from battery                                        |
 | 3      | (value) | U16  | 2     |         |     |     | repeated × count (runtime count); send amperage in 0.001 A steps (mA). Negative range is truncated to zero |
 
-### MSP_BATTERY_STATE — 130 — from FC
+### MSP_BATTERY_STATE — 130 — from FC {#msp_battery_state--130--from-fc}
 
 _Connected/Disconnected, Voltage, Current Used_
 
@@ -1439,7 +1439,7 @@ _Connected/Disconnected, Voltage, Current Used_
 | 8      | (value)         | U8   | 1     |         |     |       |                                                      |
 | 9      | (value)         | U16  | 2     |         |     |       | in 0.01V steps                                       |
 
-### MSP_MOTOR_CONFIG — 131 — from FC
+### MSP_MOTOR_CONFIG — 131 — from FC {#msp_motor_config--131--from-fc}
 
 _Motor configuration (min/max throttle, etc)_
 
@@ -1454,7 +1454,7 @@ _Motor configuration (min/max throttle, etc)_
 | 9      | (value)        | U8   | 1     |         |                      |               | ESC sensor available            |
 | 10     | kv             | U16  | 2     | 1960    | 1                    | 40000         |                                 |
 
-### MSP_GPS_CONFIG — 132 — from FC
+### MSP_GPS_CONFIG — 132 — from FC {#msp_gps_config--132--from-fc}
 
 _GPS configuration_
 
@@ -1467,7 +1467,7 @@ _GPS configuration_
 | 4      | gps_set_home_point_once | U8   | 1     | 0                 |     |     | lookup: TABLE_OFF_ON        |
 | 5      | gps_ublox_use_galileo   | U8   | 1     | 0                 |     |     | lookup: TABLE_OFF_ON        |
 
-### MSP_COMPASS_CONFIG — 133 — from FC
+### MSP_COMPASS_CONFIG — 133 — from FC {#msp_compass_config--133--from-fc}
 
 _Compass configuration_
 
@@ -1475,7 +1475,7 @@ _Compass configuration_
 | ------ | --------------- | ---- | ----- | ------- | ------------------------ | ----------------------- | ----- |
 | 0      | mag_declination | U16  | 2     | 0       | -IMU_MAG_DECLINATION_MAX | IMU_MAG_DECLINATION_MAX |       |
 
-### MSP_ESC_SENSOR_DATA — 134 — from FC
+### MSP_ESC_SENSOR_DATA — 134 — from FC {#msp_esc_sensor_data--134--from-fc}
 
 _Extra ESC data from 32-Bit ESCs (Temperature, RPM)_
 
@@ -1488,7 +1488,7 @@ _Extra ESC data from 32-Bit ESCs (Temperature, RPM)_
 | ?      | telemetryData[] | U8   | 1     |         |     |     | repeated × getMotorCount() (runtime count) |
 | ?      | (value)         | U16  | 2     |         |     |     | repeated × getMotorCount() (runtime count) |
 
-### MSP_GPS_RESCUE — 135 — from FC
+### MSP_GPS_RESCUE — 135 — from FC {#msp_gps_rescue--135--from-fc}
 
 _GPS Rescue angle, returnAltitude, descentDistance, groundSpeed, sanityChecks and minSats_
 
@@ -1510,7 +1510,7 @@ _GPS Rescue angle, returnAltitude, descentDistance, groundSpeed, sanityChecks an
 | 22     | minStartDistM         | U16  | 2     | 15                      | GPS_RESCUE_MIN_START_DIST_MIN_M | GPS_RESCUE_MIN_START_DIST_MAX_M |                                       |
 | 24     | initialClimbM         | U16  | 2     | 10                      | 0                               | GPS_RESCUE_INITIAL_CLIMB_MAX_M  |                                       |
 
-### MSP_GPS_RESCUE_PIDS — 136 — from FC
+### MSP_GPS_RESCUE_PIDS — 136 — from FC {#msp_gps_rescue_pids--136--from-fc}
 
 _GPS Rescue throttleP and velocity PIDS + yaw P_
 
@@ -1524,7 +1524,7 @@ _GPS Rescue throttleP and velocity PIDS + yaw P_
 | 10     | positionD | U16  | 2     | 30      | 0   | AUTOPILOT_PID_GAIN_MAX |                      |
 | 12     | (value)   | U16  | 2     |         |     |                        | was gps_rescue_yaw_p |
 
-### MSP_VTXTABLE_BAND — 137 — from FC
+### MSP_VTXTABLE_BAND — 137 — from FC {#msp_vtxtable_band--137--from-fc}
 
 _VTX table band/channel data_
 
@@ -1538,7 +1538,7 @@ _VTX table band/channel data_
 | ?      | channels | U8   | 1     | 0       |     |     | number of channel frequencies to follow               |
 | ?      | (value)  | U16  | 2     |         |     |     | repeated × vtxTableConfig()->channels (runtime count) |
 
-### MSP_VTXTABLE_POWERLEVEL — 138 — from FC
+### MSP_VTXTABLE_POWERLEVEL — 138 — from FC {#msp_vtxtable_powerlevel--138--from-fc}
 
 _VTX table powerLevel data_
 
@@ -1549,7 +1549,7 @@ _VTX table powerLevel data_
 | 3      | (value) | U8   | 1     |         |     |     | powerLevel label length                                 |
 | 4      | (value) | U8   | 1     |         |     |     | repeated × VTX_TABLE_POWER_LABEL_LENGTH (runtime count) |
 
-### MSP_MOTOR_TELEMETRY — 139 — from FC
+### MSP_MOTOR_TELEMETRY — 139 — from FC {#msp_motor_telemetry--139--from-fc}
 
 _Per-motor telemetry data (RPM, packet stats, ESC temp, etc.)_
 
@@ -1563,7 +1563,7 @@ _Per-motor telemetry data (RPM, packet stats, ESC temp, etc.)_
 | 10     | (value) | U16  | 2     |         |     |     | repeated × getMotorCount() (runtime count) |
 | 12     | (value) | U16  | 2     |         |     |     | repeated × getMotorCount() (runtime count) |
 
-### MSP_VALIDATE_SIMPLIFIED_TUNING — 145 — from FC
+### MSP_VALIDATE_SIMPLIFIED_TUNING — 145 — from FC {#msp_validate_simplified_tuning--145--from-fc}
 
 _Returns array of true/false showing which simplified tuning groups match values_
 
@@ -1573,7 +1573,7 @@ _Returns array of true/false showing which simplified tuning groups match values
 | 1      | (value) | U8   | 1     |         |     |     |       |
 | 2      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP_UID — 160 — from FC
+### MSP_UID — 160 — from FC {#msp_uid--160--from-fc}
 
 _Unique device ID_
 
@@ -1583,7 +1583,7 @@ _Unique device ID_
 | 4      | (value) | U32  | 4     |         |     |     |       |
 | 8      | (value) | U32  | 4     |         |     |     |       |
 
-### MSP_GPSSVINFO — 164 — from FC
+### MSP_GPSSVINFO — 164 — from FC {#msp_gpssvinfo--164--from-fc}
 
 _Get Signal Strength (only U-Blox)_
 
@@ -1595,7 +1595,7 @@ _Get Signal Strength (only U-Blox)_
 | 3      | quality | U8   | 1     |         |     |     | repeated × GPS_numCh (runtime count) |
 | 4      | cno     | U8   | 1     |         |     |     | repeated × GPS_numCh (runtime count) |
 
-### MSP_ATTITUDE_QUATERNION — 167 — from FC
+### MSP_ATTITUDE_QUATERNION — 167 — from FC {#msp_attitude_quaternion--167--from-fc}
 
 _Orientation quaternion components (w, x, y, z)_
 
@@ -1606,7 +1606,7 @@ _Orientation quaternion components (w, x, y, z)_
 | 4      | (value) | U16  | 2     |         |     |     |       |
 | 6      | (value) | U16  | 2     |         |     |     |       |
 
-### MSP_WING — 169 — from FC
+### MSP_WING — 169 — from FC {#msp_wing--169--from-fc}
 
 _WING settings_
 
@@ -1637,7 +1637,7 @@ _WING settings_
 | 47     | speed_curve_min          | U16  | 2     |         | 5                       | 99                           |                              |
 | 49     | speed_curve_max          | U16  | 2     |         | 100                     | 1000                         |                              |
 
-### MSP_PITOT — 170 — from FC
+### MSP_PITOT — 170 — from FC {#msp_pitot--170--from-fc}
 
 _Pitot data_
 
@@ -1646,7 +1646,7 @@ _Pitot data_
 | 0      | airspeed     | U32  | 4     |         |     |     |       |
 | 4      | diffPressure | U32  | 4     |         |     |     |       |
 
-### MSP_COPY_PROFILE — 183 — to FC
+### MSP_COPY_PROFILE — 183 — to FC {#msp_copy_profile--183--to-fc}
 
 _Copy settings between profiles_
 
@@ -1656,7 +1656,7 @@ _Copy settings between profiles_
 | 1      | (read) | U8   | 1     |         |     |     | deprecated/ignored                        |
 | 2      | (read) | U8   | 1     |         |     |     | deprecated/ignored                        |
 
-### MSP_BEEPER_CONFIG — 184 — from FC
+### MSP_BEEPER_CONFIG — 184 — from FC {#msp_beeper_config--184--from-fc}
 
 _Get beeper configuration_
 
@@ -1666,7 +1666,7 @@ _Get beeper configuration_
 | 4      | dshotBeaconTone     | U8   | 1     | 1                              | DSHOT_CMD_BEACON1 | DSHOT_CMD_BEACON5 |       |
 | 5      | dshotBeaconOffFlags | U32  | 4     | DEFAULT_DSHOT_BEACON_OFF_FLAGS |                   |                   |       |
 
-### MSP_SET_BEEPER_CONFIG — 185 — to FC
+### MSP_SET_BEEPER_CONFIG — 185 — to FC {#msp_set_beeper_config--185--to-fc}
 
 _Set beeper configuration_
 
@@ -1676,7 +1676,7 @@ _Set beeper configuration_
 | 4      | dshotBeaconTone     | U8   | 1     | 1                              | DSHOT_CMD_BEACON1 | DSHOT_CMD_BEACON5 |       |
 | 5      | dshotBeaconOffFlags | U32  | 4     | DEFAULT_DSHOT_BEACON_OFF_FLAGS |                   |                   |       |
 
-### MSP_SET_TX_INFO — 186 — to FC
+### MSP_SET_TX_INFO — 186 — to FC {#msp_set_tx_info--186--to-fc}
 
 _Set runtime information from TX lua scripts_
 
@@ -1684,7 +1684,7 @@ _Set runtime information from TX lua scripts_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------ |
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_TX_INFO — 187 — from FC
+### MSP_TX_INFO — 187 — from FC {#msp_tx_info--187--from-fc}
 
 _Get runtime information for TX lua scripts_
 
@@ -1693,7 +1693,7 @@ _Get runtime information for TX lua scripts_
 | 0      | (value) | U8   | 1     |         |     |     |       |
 | 1      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP_SET_OSD_CANVAS — 188 — to FC
+### MSP_SET_OSD_CANVAS — 188 — to FC {#msp_set_osd_canvas--188--to-fc}
 
 _Set OSD canvas size COLSxROWS_
 
@@ -1702,7 +1702,7 @@ _Set OSD canvas size COLSxROWS_
 | 0      | canvas_cols | U8   | 1     | 53      | 0   | OSD_CANVAS_COLS_MAX |       |
 | 1      | canvas_rows | U8   | 1     | 20      | 0   | OSD_CANVAS_ROWS_MAX |       |
 
-### MSP_OSD_CANVAS — 189 — from FC
+### MSP_OSD_CANVAS — 189 — from FC {#msp_osd_canvas--189--from-fc}
 
 _Get OSD canvas size COLSxROWS_
 
@@ -1711,7 +1711,7 @@ _Get OSD canvas size COLSxROWS_
 | 0      | canvas_cols | U8   | 1     | 53      | 0   | OSD_CANVAS_COLS_MAX |       |
 | 1      | canvas_rows | U8   | 1     | 20      | 0   | OSD_CANVAS_ROWS_MAX |       |
 
-### MSP_SET_RAW_RC — 200 — to FC
+### MSP_SET_RAW_RC — 200 — to FC {#msp_set_raw_rc--200--to-fc}
 
 _8 rc chan_
 
@@ -1719,7 +1719,7 @@ _8 rc chan_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | --------------------------------------- |
 | 0      | (read) | U16  | 2     |         |     |     | repeated × channelCount (runtime count) |
 
-### MSP_SET_RAW_GPS — 201 — to FC
+### MSP_SET_RAW_GPS — 201 — to FC {#msp_set_raw_gps--201--to-fc}
 
 _Fix, numsat, lat, lon, alt, speed_
 
@@ -1732,7 +1732,7 @@ _Fix, numsat, lat, lon, alt, speed_
 | 10     | (read) | U16  | 2     |         |     |     | alt changed from 1m to 0.01m per lsb since MSP API 1.39 by RTH. Received MSP altitudes in 1m per lsb have to upscaled. |
 | 12     | (read) | U16  | 2     |         |     |     |                                                                                                                        |
 
-### MSP_SET_PID — 202 — to FC
+### MSP_SET_PID — 202 — to FC {#msp_set_pid--202--to-fc}
 
 _P I D coeff (9 are used currently)_
 
@@ -1742,7 +1742,7 @@ _P I D coeff (9 are used currently)_
 | 1      | (read) | U8   | 1     |         |     |     | repeated × PID_ITEM_COUNT (runtime count); deprecated/ignored |
 | 2      | (read) | U8   | 1     |         |     |     | repeated × PID_ITEM_COUNT (runtime count); deprecated/ignored |
 
-### MSP_SET_WING — 203 — to FC
+### MSP_SET_WING — 203 — to FC {#msp_set_wing--203--to-fc}
 
 _Set WING settings_
 
@@ -1773,7 +1773,7 @@ _Set WING settings_
 | 47     | speed_curve_min          | U16  | 2     |         | 5                       | 99                           |                              |
 | 49     | speed_curve_max          | U16  | 2     |         | 100                     | 1000                         |                              |
 
-### MSP_SET_RC_TUNING — 204 — to FC
+### MSP_SET_RC_TUNING — 204 — to FC {#msp_set_rc_tuning--204--to-fc}
 
 _RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID, yaw expo_
 
@@ -1798,7 +1798,7 @@ _RC rate, rc expo, rollpitch rate, yaw rate, dyn throttle PID, yaw expo_
 | 22     | rates_type             | U8   | 1     |         |                                                |                                                | lookup: TABLE_RATES_TYPE               |
 | 23     | thrHover8              | U8   | 1     |         | 0                                              | CONTROL_RATE_CONFIG_THR_HOVER_MAX              |                                        |
 
-### MSP_RESET_CONF — 208 — to FC
+### MSP_RESET_CONF — 208 — to FC {#msp_reset_conf--208--to-fc}
 
 _No param - reset settings_
 
@@ -1806,7 +1806,7 @@ _No param - reset settings_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ----- |
 | 0      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP_SELECT_SETTING — 210 — to FC
+### MSP_SELECT_SETTING — 210 — to FC {#msp_select_setting--210--to-fc}
 
 _Select setting number (0-2)_
 
@@ -1814,7 +1814,7 @@ _Select setting number (0-2)_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------ |
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_SET_SERVO_CONFIGURATION — 212 — to FC
+### MSP_SET_SERVO_CONFIGURATION — 212 — to FC {#msp_set_servo_configuration--212--to-fc}
 
 _Servo settings_
 
@@ -1828,7 +1828,7 @@ _Servo settings_
 | 8      | forwardFromChannel | U8   | 1     |         |     |     |                    |
 | 9      | reversedSources    | U32  | 4     |         |     |     |                    |
 
-### MSP_SET_MOTOR — 214 — to FC
+### MSP_SET_MOTOR — 214 — to FC {#msp_set_motor--214--to-fc}
 
 _PropBalance function_
 
@@ -1836,7 +1836,7 @@ _PropBalance function_
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------------------------------ |
 | 0      | (read) | U16  | 2     |         |     |     | repeated × getMotorCount() (runtime count) |
 
-### MSP_SET_MOTOR_3D_CONFIG — 217 — to FC
+### MSP_SET_MOTOR_3D_CONFIG — 217 — to FC {#msp_set_motor_3d_config--217--to-fc}
 
 _Settings needed for reversible ESCs_
 
@@ -1846,7 +1846,7 @@ _Settings needed for reversible ESCs_
 | 2      | deadband3d_high | U16  | 2     | 1514    | PWM_RANGE_MIDDLE | PWM_PULSE_MAX    |       |
 | 4      | neutral3d       | U16  | 2     | 1460    | PWM_PULSE_MIN    | PWM_PULSE_MAX    |       |
 
-### MSP_SET_RC_DEADBAND — 218 — to FC
+### MSP_SET_RC_DEADBAND — 218 — to FC {#msp_set_rc_deadband--218--to-fc}
 
 _Deadbands for yaw alt pitch roll_
 
@@ -1857,7 +1857,7 @@ _Deadbands for yaw alt pitch roll_
 | 2      | deadband            | U8   | 1     | 5       | 0                       | POSHOLD_DEADBAND_MAX    |       |
 | 3      | deadband3d_throttle | U16  | 2     | 50      | DEADBAND3D_THROTTLE_MIN | DEADBAND3D_THROTTLE_MAX |       |
 
-### MSP_SET_SENSOR_ALIGNMENT — 220 — to FC
+### MSP_SET_SENSOR_ALIGNMENT — 220 — to FC {#msp_set_sensor_alignment--220--to-fc}
 
 _Set the orientation of acc,gyro,mag_
 
@@ -1871,7 +1871,7 @@ _Set the orientation of acc,gyro,mag_
 | 6      | (read)               | S16  | 2     |                      |     |     |                              |
 | 8      | (read)               | S16  | 2     |                      |     |     |                              |
 
-### MSP_SET_LED_STRIP_MODECOLOR — 221 — to FC
+### MSP_SET_LED_STRIP_MODECOLOR — 221 — to FC {#msp_set_led_strip_modecolor--221--to-fc}
 
 _Set LED strip mode_color settings_
 
@@ -1881,7 +1881,7 @@ _Set LED strip mode_color settings_
 | 1      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 2      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_SET_MOTOR_CONFIG — 222 — to FC
+### MSP_SET_MOTOR_CONFIG — 222 — to FC {#msp_set_motor_config--222--to-fc}
 
 _Motor configuration (min/max throttle, etc)_
 
@@ -1894,7 +1894,7 @@ _Motor configuration (min/max throttle, etc)_
 | 7      | (read)         | U8   | 1     |         |                      |               | deprecated/ignored            |
 | 8      | kv             | U16  | 2     | 1960    | 1                    | 40000         |                               |
 
-### MSP_SET_GPS_CONFIG — 223 — to FC
+### MSP_SET_GPS_CONFIG — 223 — to FC {#msp_set_gps_config--223--to-fc}
 
 _GPS configuration_
 
@@ -1907,7 +1907,7 @@ _GPS configuration_
 | 4      | (read)   | U8   | 1     |             |     |     | deprecated/ignored          |
 | 5      | (read)   | U8   | 1     |             |     |     | deprecated/ignored          |
 
-### MSP_SET_COMPASS_CONFIG — 224 — to FC
+### MSP_SET_COMPASS_CONFIG — 224 — to FC {#msp_set_compass_config--224--to-fc}
 
 _Compass configuration_
 
@@ -1915,7 +1915,7 @@ _Compass configuration_
 | ------ | --------------- | ---- | ----- | ------- | ------------------------ | ----------------------- | ----- |
 | 0      | mag_declination | S16  | 2     | 0       | -IMU_MAG_DECLINATION_MAX | IMU_MAG_DECLINATION_MAX |       |
 
-### MSP_SET_GPS_RESCUE — 225 — to FC
+### MSP_SET_GPS_RESCUE — 225 — to FC {#msp_set_gps_rescue--225--to-fc}
 
 _Set GPS Rescue parameters_
 
@@ -1937,7 +1937,7 @@ _Set GPS Rescue parameters_
 | 22     | minStartDistM    | U16  | 2     | 15                      | GPS_RESCUE_MIN_START_DIST_MIN_M | GPS_RESCUE_MIN_START_DIST_MAX_M |                                       |
 | 24     | initialClimbM    | U16  | 2     | 10                      | 0                               | GPS_RESCUE_INITIAL_CLIMB_MAX_M  |                                       |
 
-### MSP_SET_GPS_RESCUE_PIDS — 226 — to FC
+### MSP_SET_GPS_RESCUE_PIDS — 226 — to FC {#msp_set_gps_rescue_pids--226--to-fc}
 
 _Set GPS Rescue PID values_
 
@@ -1951,7 +1951,7 @@ _Set GPS Rescue PID values_
 | 10     | positionD | U16  | 2     | 30      | 0   | AUTOPILOT_PID_GAIN_MAX |                      |
 | 12     | (read)    | U16  | 2     |         |     |                        | was gps_rescue_yaw_p |
 
-### MSP_SET_VTXTABLE_BAND — 227 — to FC
+### MSP_SET_VTXTABLE_BAND — 227 — to FC {#msp_set_vtxtable_band--227--to-fc}
 
 _Set vtxTable band/channel data_
 
@@ -1965,7 +1965,7 @@ _Set vtxTable band/channel data_
 | ?      | (read) | U8   | 1     |         |     |     | deprecated/ignored                                            |
 | ?      | (read) | U16  | 2     |         |     |     | repeated × channelCount (runtime count)                       |
 
-### MSP_SET_VTXTABLE_POWERLEVEL — 228 — to FC
+### MSP_SET_VTXTABLE_POWERLEVEL — 228 — to FC {#msp_set_vtxtable_powerlevel--228--to-fc}
 
 _Set vtxTable powerLevel data_
 
@@ -1976,7 +1976,7 @@ _Set vtxTable powerLevel data_
 | 3      | (read) | U8   | 1     |         |     |     | deprecated/ignored                                                   |
 | 4      | (read) | U8   | 1     |         |     |     | repeated × powerLevelLabelLength (runtime count); deprecated/ignored |
 
-### MSP_MODE_RANGES_EXTRA — 238 — from FC
+### MSP_MODE_RANGES_EXTRA — 238 — from FC {#msp_mode_ranges_extra--238--from-fc}
 
 _Extra mode range data_
 
@@ -1987,7 +1987,7 @@ _Extra mode range data_
 | 2      | modeLogic   | U8   | 1     |         |     |     | repeated ×20 (MAX_MODE_ACTIVATION_CONDITION_COUNT), stride 3                                                              |
 | 3      | permanentId | U8   | 1     |         |     |     | repeated ×20 (MAX_MODE_ACTIVATION_CONDITION_COUNT), stride 3                                                              |
 
-### MSP_SET_ACC_TRIM — 239 — to FC
+### MSP_SET_ACC_TRIM — 239 — to FC {#msp_set_acc_trim--239--to-fc}
 
 _Set acc angle trim values_
 
@@ -1996,7 +1996,7 @@ _Set acc angle trim values_
 | 0      | (read) | S16  | 2     |         |     |     |       |
 | 2      | (read) | S16  | 2     |         |     |     |       |
 
-### MSP_ACC_TRIM — 240 — from FC
+### MSP_ACC_TRIM — 240 — from FC {#msp_acc_trim--240--from-fc}
 
 _Get acc angle trim values_
 
@@ -2005,7 +2005,7 @@ _Get acc angle trim values_
 | 0      | pitch | U16  | 2     |         |     |     |       |
 | 2      | roll  | U16  | 2     |         |     |     |       |
 
-### MSP_SERVO_MIX_RULES — 241 — from FC
+### MSP_SERVO_MIX_RULES — 241 — from FC {#msp_servo_mix_rules--241--from-fc}
 
 _Get servo mixer configuration_
 
@@ -2019,7 +2019,7 @@ _Get servo mixer configuration_
 | 5      | max           | U8   | 1     |         |     |     | repeated × MAX_SERVO_RULES (runtime count) |
 | 6      | box           | U8   | 1     |         |     |     | repeated × MAX_SERVO_RULES (runtime count) |
 
-### MSP_SET_SERVO_MIX_RULE — 242 — to FC
+### MSP_SET_SERVO_MIX_RULE — 242 — to FC {#msp_set_servo_mix_rule--242--to-fc}
 
 _Set servo mixer configuration_
 
@@ -2034,7 +2034,7 @@ _Set servo mixer configuration_
 | 6      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 7      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_SET_RTC — 246 — to FC
+### MSP_SET_RTC — 246 — to FC {#msp_set_rtc--246--to-fc}
 
 _Set the RTC clock_
 
@@ -2043,7 +2043,7 @@ _Set the RTC clock_
 | 0      | (read) | U32  | 4     |         |     |     |       |
 | 4      | (read) | U16  | 2     |         |     |     |       |
 
-### MSP_RTC — 247 — from FC
+### MSP_RTC — 247 — from FC {#msp_rtc--247--from-fc}
 
 _Get the RTC clock_
 
@@ -2057,7 +2057,7 @@ _Get the RTC clock_
 | 6      | seconds | U8   | 1     |         |     |     |       |
 | 7      | millis  | U16  | 2     |         |     |     |       |
 
-### MSP_SET_BOARD_INFO — 248 — to FC
+### MSP_SET_BOARD_INFO — 248 — to FC {#msp_set_board_info--248--to-fc}
 
 _Set the board information_
 
@@ -2066,7 +2066,7 @@ _Set the board information_
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 1      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP_DEBUG — 254 — from FC
+### MSP_DEBUG — 254 — from FC {#msp_debug--254--from-fc}
 
 _debug1,debug2,debug3,debug4_
 
@@ -2074,7 +2074,7 @@ _debug1,debug2,debug3,debug4_
 | ------ | ------- | ---- | ----- | ------- | --- | --- | -------------------------------------------------------------------------------------- |
 | 0      | (value) | U16  | 2     |         |     |     | repeated ×8 (DEBUG16_VALUE_COUNT); 4 variables are here for general monitoring purpose |
 
-### MSP2_COMMON_SERIAL_CONFIG — 0x1009 — from FC
+### MSP2_COMMON_SERIAL_CONFIG — 0x1009 — from FC {#msp2_common_serial_config--0x1009--from-fc}
 
 | Offset | Field   | Type | Bytes | Default | Min | Max | Notes                                                            |
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ---------------------------------------------------------------- |
@@ -2082,7 +2082,7 @@ _debug1,debug2,debug3,debug4_
 | 1      | (value) | U8   | 1     |         |     |     | repeated × SERIAL_PORT_COUNT (runtime count)                     |
 | 2      | (value) | U32  | 4     |         |     |     | repeated × SERIAL_PORT_COUNT (runtime count); deprecated/padding |
 
-### MSP2_SENSOR_GPS — 0x1f03 — to FC
+### MSP2_SENSOR_GPS — 0x1f03 — to FC {#msp2_sensor_gps--0x1f03--to-fc}
 
 | Offset | Field  | Type | Bytes | Default | Min | Max | Notes                                                                      |
 | ------ | ------ | ---- | ----- | ------- | --- | --- | -------------------------------------------------------------------------- |
@@ -2110,21 +2110,21 @@ _debug1,debug2,debug3,debug4_
 | 50     | (read) | U8   | 1     |         |     |     | min                                                                        |
 | 51     | (read) | U8   | 1     |         |     |     | sec                                                                        |
 
-### MSP2_MOTOR_OUTPUT_REORDERING — 0x3001 — from FC
+### MSP2_MOTOR_OUTPUT_REORDERING — 0x3001 — from FC {#msp2_motor_output_reordering--0x3001--from-fc}
 
 | Offset | Field                   | Type | Bytes | Default | Min | Max | Notes                                           |
 | ------ | ----------------------- | ---- | ----- | ------- | --- | --- | ----------------------------------------------- |
 | 0      | (value)                 | U8   | 1     |         |     |     |                                                 |
 | 1      | motorOutputReordering[] | U8   | 1     |         |     |     | repeated × MAX_SUPPORTED_MOTORS (runtime count) |
 
-### MSP2_SET_MOTOR_OUTPUT_REORDERING — 0x3002 — to FC
+### MSP2_SET_MOTOR_OUTPUT_REORDERING — 0x3002 — to FC {#msp2_set_motor_output_reordering--0x3002--to-fc}
 
 | Offset | Field  | Type | Bytes | Default | Min | Max | Notes                                                               |
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------------------------------------------------------- |
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored                                                  |
 | 1      | (read) | U8   | 1     |         |     |     | repeated × MAX_SUPPORTED_MOTORS (runtime count); deprecated/ignored |
 
-### MSP2_SEND_DSHOT_COMMAND — 0x3003 — to FC
+### MSP2_SEND_DSHOT_COMMAND — 0x3003 — to FC {#msp2_send_dshot_command--0x3003--to-fc}
 
 | Offset | Field  | Type | Bytes | Default | Min | Max | Notes                                                       |
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ----------------------------------------------------------- |
@@ -2133,7 +2133,7 @@ _debug1,debug2,debug3,debug4_
 | 2      | (read) | U8   | 1     |         |     |     | deprecated/ignored                                          |
 | 3      | (read) | U8   | 1     |         |     |     | repeated × commandCount (runtime count); deprecated/ignored |
 
-### MSP2_GET_OSD_WARNINGS — 0x3005 — from FC
+### MSP2_GET_OSD_WARNINGS — 0x3005 — from FC {#msp2_get_osd_warnings--0x3005--from-fc}
 
 _returns active OSD warning message text_
 
@@ -2142,21 +2142,21 @@ _returns active OSD warning message text_
 | 0      | (value)  | U8   | 1     |         |     |     | see displayPortSeverity_e |
 | 1      | (string) | str  | ?     |         |     |     | string data               |
 
-### MSP2_GET_TEXT — 0x3006 — from FC
+### MSP2_GET_TEXT — 0x3006 — from FC {#msp2_get_text--0x3006--from-fc}
 
 | Offset | Field    | Type | Bytes | Default | Min | Max | Notes       |
 | ------ | -------- | ---- | ----- | ------- | --- | --- | ----------- |
 | 0      | (value)  | U8   | 1     |         |     |     |             |
 | 1      | (string) | str  | ?     |         |     |     | string data |
 
-### MSP2_SET_TEXT — 0x3007 — to FC
+### MSP2_SET_TEXT — 0x3007 — to FC {#msp2_set_text--0x3007--to-fc}
 
 | Offset | Field  | Type | Bytes | Default | Min | Max | Notes              |
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------ |
 | 0      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 1      | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP2_GET_LED_STRIP_CONFIG_VALUES — 0x3008 — from FC
+### MSP2_GET_LED_STRIP_CONFIG_VALUES — 0x3008 — from FC {#msp2_get_led_strip_config_values--0x3008--from-fc}
 
 | Offset | Field                  | Type | Bytes | Default                      | Min                        | Max                        | Notes |
 | ------ | ---------------------- | ---- | ----- | ---------------------------- | -------------------------- | -------------------------- | ----- |
@@ -2164,7 +2164,7 @@ _returns active OSD warning message text_
 | 1      | ledstrip_rainbow_delta | U16  | 2     | 0                            | 0                          | HSV_HUE_MAX                |       |
 | 3      | ledstrip_rainbow_freq  | U16  | 2     | 120                          | LED_STRIP_RAINBOW_FREQ_MIN | LED_STRIP_RAINBOW_FREQ_MAX |       |
 
-### MSP2_SET_LED_STRIP_CONFIG_VALUES — 0x3009 — to FC
+### MSP2_SET_LED_STRIP_CONFIG_VALUES — 0x3009 — to FC {#msp2_set_led_strip_config_values--0x3009--to-fc}
 
 | Offset | Field                  | Type | Bytes | Default                      | Min                        | Max                        | Notes |
 | ------ | ---------------------- | ---- | ----- | ---------------------------- | -------------------------- | -------------------------- | ----- |
@@ -2172,7 +2172,7 @@ _returns active OSD warning message text_
 | 1      | ledstrip_rainbow_delta | U16  | 2     | 0                            | 0                          | HSV_HUE_MAX                |       |
 | 3      | ledstrip_rainbow_freq  | U16  | 2     | 120                          | LED_STRIP_RAINBOW_FREQ_MIN | LED_STRIP_RAINBOW_FREQ_MAX |       |
 
-### MSP2_SENSOR_CONFIG_ACTIVE — 0x300a — from FC
+### MSP2_SENSOR_CONFIG_ACTIVE — 0x300a — from FC {#msp2_sensor_config_active--0x300a--from-fc}
 
 | Offset | Field   | Type | Bytes | Default | Min | Max | Notes |
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ----- |
@@ -2184,21 +2184,21 @@ _returns active OSD warning message text_
 | 5      | (value) | U8   | 1     |         |     |     |       |
 | 6      | (value) | U8   | 1     |         |     |     |       |
 
-### MSP2_MCU_INFO — 0x300c — from FC
+### MSP2_MCU_INFO — 0x300c — from FC {#msp2_mcu_info--0x300c--from-fc}
 
 | Offset | Field    | Type | Bytes | Default | Min | Max | Notes       |
 | ------ | -------- | ---- | ----- | ------- | --- | --- | ----------- |
 | 0      | (value)  | U8   | 1     |         |     |     |             |
 | 1      | (string) | str  | ?     |         |     |     | string data |
 
-### MSP2_GYRO_SENSOR_ACTIVE — 0x300d — from FC
+### MSP2_GYRO_SENSOR_ACTIVE — 0x300d — from FC {#msp2_gyro_sensor_active--0x300d--from-fc}
 
 | Offset | Field   | Type | Bytes | Default | Min | Max | Notes                                 |
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ------------------------------------- |
 | 0      | (value) | U8   | 1     |         |     |     |                                       |
 | 1      | (value) | U8   | 1     |         |     |     | repeated × GYRO_COUNT (runtime count) |
 
-### MSP2_BATTERY_PROFILE — 0x300e — from FC
+### MSP2_BATTERY_PROFILE — 0x300e — from FC {#msp2_battery_profile--0x300e--from-fc}
 
 | Offset | Field                        | Type | Bytes | Default | Min                        | Max                                     | Notes |
 | ------ | ---------------------------- | ---- | ----- | ------- | -------------------------- | --------------------------------------- | ----- |
@@ -2211,7 +2211,7 @@ _returns active OSD warning message text_
 | 11     | forceBatteryCellCount        | U8   | 1     |         | 0                          | BATTERY_FORCE_CELL_COUNT_MAX            |       |
 | 12     | consumptionWarningPercentage | U8   | 1     |         | 0                          | BATTERY_CONSUMPTION_WARNING_PERCENT_MAX |       |
 
-### MSP2_SET_BATTERY_PROFILE — 0x300f — to FC
+### MSP2_SET_BATTERY_PROFILE — 0x300f — to FC {#msp2_set_battery_profile--0x300f--to-fc}
 
 | Offset | Field  | Type | Bytes | Default | Min | Max | Notes              |
 | ------ | ------ | ---- | ----- | ------- | --- | --- | ------------------ |
@@ -2224,13 +2224,13 @@ _returns active OSD warning message text_
 | 11     | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 | 12     | (read) | U8   | 1     |         |     |     | deprecated/ignored |
 
-### MSP2_CLI_SETTING_INFO — 0x3011 — from FC
+### MSP2_CLI_SETTING_INFO — 0x3011 — from FC {#msp2_cli_setting_info--0x3011--from-fc}
 
 | Offset | Field   | Type | Bytes | Default | Min | Max | Notes                     |
 | ------ | ------- | ---- | ----- | ------- | --- | --- | ------------------------- |
 | 0      | (value) | U16  | 2     |         |     |     | placeholder, filled below |
 
-### MSP2_CLI_COMMAND — 0x3012 — from FC
+### MSP2_CLI_COMMAND — 0x3012 — from FC {#msp2_cli_command--0x3012--from-fc}
 
 | Offset | Field           | Type  | Bytes | Default | Min | Max | Notes                |
 | ------ | --------------- | ----- | ----- | ------- | --- | --- | -------------------- |
@@ -2244,14 +2244,14 @@ _returns active OSD warning message text_
 
 <!-- MSP_DETAIL_END -->
 
-## Implementation Notes
+## Implementation Notes {#implementation-notes}
 
 - For each `MSP_<NAME>` (read) there is usually a corresponding `MSP_SET_<NAME>` (write)
 - API version is negotiated via `MSP_API_VERSION` (code 1) at connection time
 - MSP v2 Betaflight-specific commands start at `0x3000`; cross-firmware common commands at `0x1000`
 - For complete payload documentation see [MSP Extensions](/docs/development/API/MSP-Extensions) and the firmware source
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [MSP Extensions](/docs/development/API/MSP-Extensions) — detailed payload documentation for selected commands
 - `src/main/msp/msp.c` — all MSP handler implementations

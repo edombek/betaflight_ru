@@ -1,4 +1,4 @@
-# Blackbox Logging Internals
+# Blackbox Logging Internals {#blackbox-logging-internals}
 
 The Blackbox is designed to record the raw internal state of the flight controller at near-maximum rate. By logging the
 raw inputs and outputs of key flight systems, the Blackbox log aims to allow the offline bench-top simulation, debugging,
@@ -7,7 +7,7 @@ and testing of flight control algorithms using data collected from real flights.
 A typical logging regime might capture 30 different state variables (for an average of 28 bytes per frame) at a sample
 rate of 900Hz. That's about 25,000 bytes per second, which is 250,000 baud with a typical 8-N-1 serial encoding.
 
-## References
+## References {#references}
 
 Please refer to the source code to clarify anything this document leaves unclear:
 
@@ -17,7 +17,7 @@ Please refer to the source code to clarify anything this document leaves unclear
 - [C implementation of the Blackbox log decoder](https://github.com/cleanflight/blackbox-tools/blob/master/src/parser.c)
 - [JavaScript implementation of the Blackbox log decoder](https://github.com/cleanflight/blackbox-log-viewer/blob/master/js/flightlog_parser.js)
 
-## Logging cycle
+## Logging cycle {#logging-cycle}
 
 Blackbox is designed for flight controllers that are based around the concept of a "main loop". During each main loop
 iteration, the flight controller will read some state from sensors, run some flight control algorithms, and produce some
@@ -26,12 +26,12 @@ was stored during the execution of the main loop and log this data to an attache
 algorithm inputs such as sensor and RC data, intermediate results from flight control algorithms, and algorithm outputs
 such as motor commands.
 
-## Log frame types
+## Log frame types {#log-frame-types}
 
 Each event which is recorded to the log is packaged as a "log frame". Blackbox only uses a handful of different types of
 log frames. Each frame type is identified by a single capital letter.
 
-### Main frames: I, P
+### Main frames: I, P {#main-frames-i-p}
 
 The most basic kind of logged frames are the "main frames". These record the primary state of the flight controller (RC
 input, gyroscopes, flight control algorithm intermediates, motor outputs), and are logged during every logging
@@ -46,7 +46,7 @@ without reference to any previous frame, so they allow log decoding to be resync
 or "inter" frames use an encoding which references previously logged frames in order to reduce the required datarate.
 When one interframe fails to decode, all following interframes will be undecodable up until the next intraframe.
 
-### GPS frames: G, H
+### GPS frames: G, H {#gps-frames-g-h}
 
 Because the GPS is updated so infrequently, GPS data is logged in its own dedicated frames. These are recorded whenever
 the GPS data changes (not necessarily alongside every main frame). Like the main frames, the GPS frames have their own
@@ -60,7 +60,7 @@ To allow "G" frames to continue be decoded in the event that an "H" update is dr
 logged periodically even if it has not changed (say, every 10 seconds). This caps the duration of unreadble "G" frames
 that will result from a single missed "H" change.
 
-### Slow frames: S
+### Slow frames: S {#slow-frames-s}
 
 Some flight controller state is updated very infrequently (on the order of once or twice a minute). Logging the fact
 that this data had not been updated during every single logging iteration would be a waste of bandwidth, so these frames
@@ -73,7 +73,7 @@ missing Slow frame could invalidate minutes worth of Slow state.
 On Cleanflight, Slow frames are currently used to log data like the user-chosen flight mode and the current failsafe
 state.
 
-### Event frames: E
+### Event frames: E {#event-frames-e}
 
 Some flight controller data is updated so infrequently or exists so transiently that we do not log it as a flight
 controller "state". Instead, we log it as a state _transition_ . This data is logged in "E" or "event" frames. Each event
@@ -91,14 +91,14 @@ transitions as events, accept the small probability that any one of those events
 leave it up to log readers to decide the extent to which they are willing to assume that the state of the setting
 between successfully-decoded transition events was truly unchanged.
 
-## Log field format
+## Log field format {#log-field-format}
 
 For every field in a given frame type, there is an associated name, predictor, and encoding.
 
 When a field is written, the chosen predictor is computed for the field, then this predictor value is subtracted from
 the raw field value. Finally, the encoder is used to transform the value into bytes to be written to the logging device.
 
-### Field predictors
+### Field predictors {#field-predictors}
 
 The job of the predictor is to bring the value to be encoded as close to zero as possible. The predictor may be based
 on the values seen for the field in a previous frame, or some other value such as a fixed value or a value recorded in
@@ -110,71 +110,71 @@ the correlation between successive voltage readings is high.
 
 These predictors are presently available:
 
-#### Predict zero (0)
+#### Predict zero (0) {#predict-zero-0}
 
 This predictor is the null-predictor which doesn't modify the field value at all. It is a common choice for fields
 which are already close to zero, or where no better history is available (e.g. in intraframes which may not rely on the
 previous value of fields).
 
-#### Predict last value (1)
+#### Predict last value (1) {#predict-last-value-1}
 
 This is the most common predictor in interframes. The last-logged value of the field will be used as the predictor, and
 subtracted from the raw field value. For fields which don't change very often, this will make their encoded value be
 normally zero. Most fields have some time-correlation, so this predictor should reduce the magnitude of all but the
 noisiest fields.
 
-#### Predict straight line (2)
+#### Predict straight line (2) {#predict-straight-line-2}
 
 This predictor assumes that the slope between the current measurement and the previous one will be similar to the
 slope between the previous measurement and the one before that. This is common for fields which increase at a steady rate,
 such as the "time" field. The predictor is `history_age_2 - 2 * history_age_1`.
 
-#### Predict average 2 (3)
+#### Predict average 2 (3) {#predict-average-2-3}
 
 This predictor is the average of the two previously logged values of the field (i.e. `(history_age_1 + history_age_2) / 2`
 ). It is used when there is significant random noise involved in the field, which means that the average of the recent
 history is a better predictor of the next value than the previous value on its own would be (for example, in gyroscope
 or motor measurements).
 
-#### Predict minthrottle (4)
+#### Predict minthrottle (4) {#predict-minthrottle-4}
 
 This predictor subtracts the value of "minthrottle" which is included in the log header. In Cleanflight, motors always
 lie in the range of `[minthrottle ... maxthrottle]` when the craft is armed, so this predictor is used for the first
 motor value in intraframes.
 
-#### Predict motor[0] (5)
+#### Predict motor[0] (5) {#predict-motor0-5}
 
 This predictor is set to the value of `motor[0]` which was decoded earlier within the current frame. It is used in
 intraframes for every motor after the first one, because the motor commands typically lie in a tight grouping.
 
-#### Predict increment (6)
+#### Predict increment (6) {#predict-increment-6}
 
 This predictor assumes that the field will be incremented by 1 unit for every main loop iteration. This is used to
 predict the `loopIteration` field, which increases by 1 for every loop iteration.
 
-#### Predict home-coord (7)
+#### Predict home-coord (7) {#predict-home-coord-7}
 
 This predictor is set to the corresponding latitude or longitude field from the GPS home coordinate (which was logged in
 a preceding "H" frame). If no preceding "H" frame exists, the value is marked as invalid.
 
-#### Predict 1500 (8)
+#### Predict 1500 (8) {#predict-1500-8}
 
 This predictor is set to a fixed value of 1500. It is preferred for logging servo values in intraframes, since these
 typically lie close to the midpoint of 1500us.
 
-#### Predict vbatref (9)
+#### Predict vbatref (9) {#predict-vbatref-9}
 
 This predictor is set to the "vbatref" field written in the log header. It is used when logging intraframe battery
 voltages in Cleanflight, since these are expected to be broadly similar to the first battery voltage seen during
 arming.
 
-#### Predict last main-frame time (10)
+#### Predict last main-frame time (10) {#predict-last-main-frame-time-10}
 
 This predictor is set to the last logged `time` field from the main frame. This is used when predicting timestamps of
 non-main frames (e.g. that might be logging the timing of an event that happened during the main loop cycle, like a GPS
 reading).
 
-### Field encoders
+### Field encoders {#field-encoders}
 
 The field encoder's job is to use fewer bits to represent values which are closer to zero than for values that are
 further from zero. Blackbox supports a range of different encoders, which should be chosen on a per-field basis in order
@@ -186,7 +186,7 @@ this will increase the encoded length of larger values.
 
 These encoders are presently available:
 
-#### Unsigned variable byte (1)
+#### Unsigned variable byte (1) {#unsigned-variable-byte-1}
 
 This is the most straightforward encoding. This encoding uses the lower 7 bits of an encoded byte to store the lower 7
 bits of the field's value. The high bit of that encoded byte is set to one if more than 7 bits are required to store the
@@ -214,7 +214,7 @@ Here are some example values encoded using variable-byte encoding:
 | 129         | 0x81 0x01       |
 | 23456       | 0xA0 0xB7 0x01  |
 
-#### Signed variable byte (0)
+#### Signed variable byte (0) {#signed-variable-byte-0}
 
 This encoding applies a pre-processing step to fold negative values into positive ones, then the resulting unsigned
 number is encoded using unsigned variable byte encoding. The folding is accomplished by "ZigZag" encoding, which is
@@ -239,7 +239,7 @@ Here are some example integers encoded using ZigZag encoding:
 | 2147483647  | 4294967294      |
 | -2147483648 | 4294967295      |
 
-#### Neg 14-bit (3)
+#### Neg 14-bit (3) {#neg-14-bit-3}
 
 The value is negated, treated as an unsigned 14 bit integer, then encoded using unsigned variable byte encoding. This
 bizarre encoding is used in Cleanflight for battery pack voltages. This is because battery voltages are measured using a
@@ -250,7 +250,7 @@ zero.
 This results in small encoded values when the voltage is closely below the initial one, at the expense of very large
 encoded values if the voltage rises higher than the initial one.
 
-#### Elias delta unsigned 32-bit (4)
+#### Elias delta unsigned 32-bit (4) {#elias-delta-unsigned-32-bit-4}
 
 Because this encoding produces a bitstream, this is the only encoding for which the encoded value might not be a whole
 number of bytes. If the bitstream isn't aligned on a byte boundary by the time the next non-Elias Delta field arrives,
@@ -346,11 +346,11 @@ Note that the very common value of zero encodes to a single bit, medium-sized va
 overhead of 4 bits over writing a plain 8 bit value), and typical 32-bit values like 4294967293 encode into 42 bits, an
 overhead of 10 bits.
 
-#### Elias delta signed 32-bit (5)
+#### Elias delta signed 32-bit (5) {#elias-delta-signed-32-bit-5}
 
 The value is first converted to unsigned using ZigZag encoding, then unsigned Elias-delta encoding is applied.
 
-#### TAG8_8SVB (6)
+#### TAG8_8SVB (6) {#tag8_8svb-6}
 
 First, an 8-bit (one byte) header is written. This header has its bits set to zero when the corresponding field (from a
 maximum of 8 fields) is set to zero, otherwise the bit is set to one. The least-signficant bit in the header corresponds
@@ -374,7 +374,7 @@ This would be encoded:
 0b00010100, 0x04, 0x08
 ```
 
-#### TAG2_3S32 (7)
+#### TAG2_3S32 (7) {#tag2_3s32-7}
 
 A 2-bit header is written, followed by 3 signed field values of up to 32 bits each. The header value is based on the
 maximum size in bits of the three values to be encoded as follows:
@@ -415,7 +415,7 @@ header in the case that any field is larger than 6 bits:
 This encoding is useful for fields like 3-axis gyroscopes, which are frequently small and typically have similar
 magnitudes.
 
-#### TAG8_4S16 (8)
+#### TAG8_4S16 (8) {#tag8_4s16-8}
 
 An 8-bit header is written, followed by 4 signed field values of up to 16 bits each. The 8-bit header value has 2 bits
 for each of the encoded fields (the least-significant bits represent the first field) which represent the
@@ -456,14 +456,14 @@ So the header and fields would be encoded together as:
 0b01010010, 0x0D, 0x42
 ```
 
-#### NULL (9)
+#### NULL (9) {#null-9}
 
 This encoding does not write any bytes to the file. It is used when the predictor will always perfectly predict the
 value of the field, so the remainder is always zero. In practice this is only used for the "loopIteration" field in
 interframes, which is always perfectly predictable based on the logged frame's position in the sequence of frames and
 the "P interval" setting from the header.
 
-## Log file structure
+## Log file structure {#log-file-structure}
 
 A logging session begins with a log start marker, then a header section which describes the format of the log, then the
 log payload data, and finally an optional "log end" event ("E" frame).
@@ -473,13 +473,13 @@ amount of non-Blackbox data. This data is ignored by the Blackbox log decoding t
 to be alternately used by the Blackbox and some other system (such as MSP) without requiring the ability to begin a
 separate log file for each separate activity.
 
-### Log start marker
+### Log start marker {#log-start-marker}
 
 The log start marker is "H Product:Blackbox flight data recorder by Nicholas Sherlock\n". This marker is
 used to discover the beginning of the flight log if the log begins partway through a file. Because it is such a long
 string, it is not expected to occur by accident in any sequence of random bytes from other log device users.
 
-### Log header
+### Log header {#log-header}
 
 The header is comprised of a sequence of lines of plain ASCII text. Each header line has the format `H fieldname:value`
 and ends with a '\n'. The overall header does not have a terminator to separate it from the log payload
@@ -487,7 +487,7 @@ and ends with a '\n'. The overall header does not have a terminator to separate 
 
 The header can contain some of these fields:
 
-#### Data version (required)
+#### Data version (required) {#data-version-required}
 
 When the interpretation of the Blackbox header changes due to Blackbox specification updates, the log version is
 incremented to allow backwards-compatibility in the decoder:
@@ -496,13 +496,13 @@ incremented to allow backwards-compatibility in the decoder:
 H Data version:2
 ```
 
-#### Logging interval
+#### Logging interval {#logging-interval}
 
 Not every main loop iteration needs to result in a Blackbox logging iteration. When a loop iteration is not logged,
 Blackbox is not called, no state is read from the flight controller, and nothing is written to the log. Two header lines
 are included to note which main loop iterations will be logged:
 
-##### I interval
+##### I interval {#i-interval}
 
 This header notes which of the main loop iterations will record an "I" intraframe to the log. If main loop iterations
 with indexes divisible by 32 will be logged as "I" frames, the header will be:
@@ -514,7 +514,7 @@ H I interval: 32
 The first main loop iteration seen by Blackbox will be numbered with index 0, so the first main loop iteration will
 always be logged as an intraframe.
 
-##### P interval
+##### P interval {#p-interval}
 
 Not every "P" interframe needs to be logged. Blackbox will log a portion of iterations in order to bring the total
 portion of logged main frames to a user-chosen fraction. This fraction is called the logging rate. The smallest possible
@@ -554,7 +554,7 @@ For an I-interval of 32, these are the resulting logging patterns at some differ
 | 5 / 6        | I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I | 0.81                  |
 | 1 / 1        | IPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPIPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPI | 1.00                  |
 
-#### Firmware type (optional)
+#### Firmware type (optional) {#firmware-type-optional}
 
 Because Blackbox records the internal flight controller state, the interpretation of the logged data will depend
 on knowing which flight controller recorded it. To accommodate this, the name of the flight controller should be recorded:
@@ -570,7 +570,7 @@ H Firmware revision:c49bd40
 H Firmware date:Aug 28 2015 16:49:11
 ```
 
-#### Field X name (required)
+#### Field X name (required) {#field-x-name-required}
 
 This header is a comma-separated list of the names for the fields in the 'X' frame type:
 
@@ -581,7 +581,7 @@ H Field I name:loopIteration,time,axisP[0],axisP[1]...
 The decoder assumes that the fields in the 'P' frame type will all have the same names as those in the 'I' frame, so
 a "Field P name" header does not need to be supplied.
 
-#### Field X signed (optional)
+#### Field X signed (optional) {#field-x-signed-optional}
 
 This is a comma-separated list of integers which are set to '1' when their corresponding field's value should be
 interpreted as signed after decoding, or '0' otherwise:
@@ -590,7 +590,7 @@ interpreted as signed after decoding, or '0' otherwise:
 H Field I signed:0,0,1,1...
 ```
 
-#### Field X predictor (required)
+#### Field X predictor (required) {#field-x-predictor-required}
 
 This is a comma-separated list of integers which specify the predictors for each field in the specified frame type:
 
@@ -598,7 +598,7 @@ This is a comma-separated list of integers which specify the predictors for each
 H Field I predictor:0,0,0,0...
 ```
 
-#### Field X encoding (required)
+#### Field X encoding (required) {#field-x-encoding-required}
 
 This is a comma-separated list of integers which specify the encoding used for each field in the specified frame type:
 
@@ -606,15 +606,15 @@ This is a comma-separated list of integers which specify the encoding used for e
 H Field X encoding:1,1,0,0...
 ```
 
-#### vbatref
+#### vbatref {#vbatref}
 
 This header provides the reference voltage that will be used by predictor #9.
 
-#### minthrottle
+#### minthrottle {#minthrottle}
 
 This header provides the minimum value sent by Cleanflight to the ESCs when armed, it is used by predictor #4.
 
-#### Additional headers
+#### Additional headers {#additional-headers}
 
 The decoder ignores headers that it does not understand, so you can freely add any headers that you require in order to
 properly interpret the meaning of the logged values.
@@ -632,7 +632,7 @@ H acc_1G:4096
 H vbatscale:110
 ```
 
-### Log payload
+### Log payload {#log-payload}
 
 The log payload is a concatenated sequence of logged frames. Each frame type which is present in the log payload must
 have been previously described in the log header (with Frame X name, etc. headers). Each frame begins with a single
@@ -687,7 +687,7 @@ We will use unsigned variable byte encoding to write the resulting values to the
 'P', 0x9A, 0x03, 0x02, 0x01, 0x54
 ```
 
-### Log end marker
+### Log end marker {#log-end-marker}
 
 The log end marker is an optional Event ("E") frame of type 0xFF whose payload is the string "End of log\0". The
 payload ensures that random data does not look like an end-of-log marker by chance. This event signals the tidy ending
@@ -698,7 +698,7 @@ decoder.
 'E', 0xFF, "End of log ", 0x00
 ```
 
-## Log validation
+## Log validation {#log-validation}
 
 Any damage experienced to the log during recording is overwhelmingly due to subsequences of bytes being dropped by the
 logging device due to overflowing buffers. Accordingly, Blackbox logs do not bother to include any checksums (bytes are

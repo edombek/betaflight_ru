@@ -4,7 +4,7 @@ sidebar_label: Building in Mac OS X
 title: Building in Mac OS X
 ---
 
-# Building in Mac OS X
+# Building in Mac OS X {#building-in-mac-os-x}
 
 Building in Mac OS X can be accomplished in just a few steps:
 
@@ -13,7 +13,7 @@ Building in Mac OS X can be accomplished in just a few steps:
 - Install ARM GCC compiler
 - Build the code
 
-## Install general development tools (clang, make, git)
+## Install general development tools (clang, make, git) {#install-general-development-tools-clang-make-git}
 
 Open up a terminal and run `make`. If it is installed already, you should see a message like this, which means that you
 already have the required development tools installed:
@@ -41,7 +41,7 @@ installation, open up Xcode and enter its preferences menu. Go to the "downloads
 
 [from the app store]: https://itunes.apple.com/us/app/xcode/id497799835
 
-## Checkout Betaflight sourcecode through git
+## Checkout Betaflight sourcecode through git {#checkout-betaflight-sourcecode-through-git}
 
 Enter your development directory and clone the [Betaflight repository][] using the "HTTPS clone URL" which is shown on
 the right side of the Betaflight GitHub page, like so:
@@ -54,17 +54,17 @@ This will download the entire betaflight repository for you into a new folder ca
 
 [betaflight repository]: https://github.com/betaflight/betaflight
 
-## Install ARM GCC compiler
+## Install ARM GCC compiler {#install-arm-gcc-compiler}
 
 To install the needed compiler you just need to enter the betaflight directory and run `make arm_sdk_install`
 
-## Build the code
+## Build the code {#build-the-code}
 
 Enter the betaflight directory and run `make configs` to retrieve board targets then `make MATEKH743` to
 build firmware for the MATEKH743. When the build completes, the .hex firmware should be available as
 `obj/betaflight_2025.12.0_MATEKH743.hex` for you to flash using the Betaflight App.
 
-## Updating to the latest source
+## Updating to the latest source {#updating-to-the-latest-source}
 
 If you want to erase your local changes and update to the latest version of the Betaflight source, enter your
 betaflight directory and run these commands to first erase your local changes, fetch and merge the latest

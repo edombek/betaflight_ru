@@ -6,13 +6,13 @@ title: Hardware Policy
 
 This page sets out what the Betaflight project prefers, what it supports, what it accepts into the cloud build, what it does not recommend or warns against, and what simply works, together with who supports a board once it is in a pilot's hands. It applies to new designs from 28 September 2026. Existing boards are not affected, see [Existing Boards](#existing-boards).
 
-## Why Betaflight Exists
+## Why Betaflight Exists {#why-betaflight-exists}
 
 Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings. It exists so that every pilot, whatever they fly and whoever made their hardware, gets precise, predictable and reliable flight, and so that the knowledge behind it stays open to everyone.
 
 We build the firmware, the Betaflight App and the cloud build. We publish the standards that let hardware from many manufacturers work together: the [Connector Standard](connector-standard), the [config format](creating-configuration) and the [Manufacturer Design Guidelines](manufacturer-design-guidelines). We do not make, sell or warrant hardware.
 
-## Who Looks After What
+## Who Looks After What {#who-looks-after-what}
 
 **We fix Betaflight. Manufacturers support their hardware. Pilots own their builds.**
 
@@ -24,13 +24,13 @@ We build the firmware, the Betaflight App and the cloud build. We publish the st
 
 The team does not provide end-user hardware support for any board, including Betaflight Supported boards. When a manufacturer finds that a problem reported by their customers is a firmware bug, they raise it with us and we work on it with them.
 
-## Why Support Is Shared
+## Why Support Is Shared {#why-support-is-shared}
 
 The [Betaflight config repository](https://github.com/betaflight/config) holds a significant and growing number of boards from a considerable number of manufacturers. The team is small and largely volunteer, and our automated builds exercise only a handful of those boards on every change. We cannot test, diagnose or support every one of those boards and the individual builds they go into, and it would not be fair to ask volunteers to.
 
 What we can do is keep the door open to as much hardware as possible, be clear about who supports what, and spend our own time where it improves Betaflight for every pilot.
 
-## Two Routes to Pilots
+## Two Routes to Pilots {#two-routes-to-pilots}
 
 There are two separate ways Betaflight firmware reaches a pilot, and they are not mutually exclusive.
 
@@ -49,7 +49,7 @@ A board accepted into the cloud build can also be distributed by its manufacture
 | New boards and fixes        | Between releases                              | With the next release                                              | None                               | Whenever the manufacturer publishes              |
 | Shown in the Betaflight App | ✅ Betaflight Supported, no warning           | ⚠️ Manufacturer supported, with a note to contact the manufacturer | Legacy, use at your own discretion | Not listed; flashed with "Load Firmware [Local]" |
 
-### Betaflight Supported
+### Betaflight Supported {#betaflight-supported}
 
 The team has reviewed the design, schematics included, against the [Manufacturer Design Guidelines](manufacturer-design-guidelines), and the manufacturer has committed to support it. In return, we treat a firmware regression on a Betaflight Supported board as ours to fix before release, and fixes and new boards can reach the cloud build between releases.
 
@@ -62,19 +62,19 @@ The manufacturer commits to:
 
 A design that copies an existing design rather than improving on it is not eligible. See [Betaflight Supported](betaflight-supported) for how to apply and for the target fee, which does not apply to hobbyists or to [Betaflight Partners](partner-program).
 
-### Manufacturer Supported
+### Manufacturer Supported {#manufacturer-supported}
 
 The team has reviewed the board's config and accepted it into the cloud build, but has not reviewed the design in depth. The manufacturer, or the named maintainer for community and homebrew boards, is the source of support, and the Betaflight App says so. If a release is reported not to work on the board, we withdraw the board from that release and later ones. It stays available in the releases known to work.
 
-### Legacy
+### Legacy {#legacy}
 
 Boards that were accepted in the past and are still built, but that nobody actively maintains, such as boards no longer sold.
 
-## Design Guidance
+## Design Guidance {#design-guidance}
 
 For manufacturers and designers. The reasons and the detail behind each point are in the [Manufacturer Design Guidelines](manufacturer-design-guidelines), and we would much rather talk a design through early at [hardware@betaflight.com](mailto:hardware@betaflight.com) than find a problem after production.
 
-### Preferred
+### Preferred {#preferred}
 
 What we recommend for new designs and develop against first.
 
@@ -88,7 +88,7 @@ What we recommend for new designs and develop against first.
 
 Anything not listed on this page is fine for the cloud build.
 
-### Not Accepted for New Designs
+### Not Accepted for New Designs {#not-accepted-for-new-designs}
 
 New designs using any of these are not accepted into the cloud build.
 
@@ -99,7 +99,7 @@ New designs using any of these are not accepted into the cloud build.
 - A gyro sharing its SPI bus with other devices: it costs gyro timing.
 - Motors M1 to M4 spread over more than one GPIO port: bitbanged DShot needs them grouped. M5 to M8 may be split across ports, for example on wing flight controllers or boards also designed for ArduPilot or INAV.
 
-### Not Recommended
+### Not Recommended {#not-recommended}
 
 Accepted within the limits given for each, but a current part is the better choice.
 
@@ -107,18 +107,18 @@ Accepted within the limits given for each, but a current part is the better choi
 - MPU6000 gyro: end of life. Accepted only when the part is genuine.
 - ICM2060x gyros: end of life. Accepted.
 
-### Warned Against
+### Warned Against {#warned-against}
 
 We advise against these, but a review of the board's config cannot tell whether a board uses them, so they are guidance rather than conditions of acceptance.
 
 - Clone barometers and magnetometers: accuracy varies. They should not be used, and must never be advertised as the part they imitate. They use the same drivers as the originals, so the target cannot tell them apart.
 - BLHeli_S without bidirectional DShot, and BLHeli_32, on new products: no RPM filtering, or no longer maintained. ESC firmware is not part of the target.
 
-### The Betaflight Name and Logo
+### The Betaflight Name and Logo {#the-betaflight-name-and-logo}
 
 Using the Betaflight name or logo on a product needs written permission from Betaflight, and using a Betaflight logo also requires adherence to Betaflight standards, such as the [Connector Standard](connector-standard). The [connector logo](connector-standard#logo) is the exception: it indicates adherence to the Connector Standard, and may be used once the Betaflight team has verified that the product meets it. The Connector Standard is what keeps a pilot from plugging a harness into the wrong socket, which is why it retired the 6-pin GPS connector and moved 2-pin power off JST SH.
 
-### Cloud Build Acceptance
+### Cloud Build Acceptance {#cloud-build-acceptance}
 
 The team accepts a new board into the cloud build when:
 
@@ -128,11 +128,11 @@ The team accepts a new board into the cloud build when:
 - it uses nothing listed under [Not Accepted for New Designs](#not-accepted-for-new-designs), and anything [Not Recommended](#not-recommended) stays within its limits;
 - its manufacturer is registered in the [manufacturers list](https://github.com/betaflight/config/blob/master/Manufacturers.md).
 
-## Existing Boards
+## Existing Boards {#existing-boards}
 
 Nothing here removes a board that works today. The design guidance applies to new designs submitted from 28 September 2026, and boards already in the cloud build keep their current status, including those that use something now not accepted for new designs. A Manufacturer supported board that stops working in a release is withdrawn from that release onwards, as it always has been, and stays available in the releases known to work.
 
-## Next Steps
+## Next Steps {#next-steps}
 
 - Read the [Manufacturer Design Guidelines](manufacturer-design-guidelines) and the [Connector Standard](connector-standard).
 - Talk to us early, at [hardware@betaflight.com](mailto:hardware@betaflight.com).

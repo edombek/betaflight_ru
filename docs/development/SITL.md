@@ -1,10 +1,10 @@
-# SITL
+# SITL {#sitl}
 
-## SITL in Gazebo
+## SITL in Gazebo {#sitl-in-gazebo}
 
 SITL (software in the loop) simulator allows you to run Betaflight without any hardware.
 
-### Install Gazebo
+### Install Gazebo {#install-gazebo}
 
 Official [Installation](https://gazebosim.org/docs)
 
@@ -16,11 +16,11 @@ https://ubuntu.com/blog/install-gazebo-for-ros-2-in-under-a-minute
 
 Please also check [Vehicle Gateway](https://github.com/osrf/vehicle_gateway)
 
-### Build Betaflight
+### Build Betaflight {#build-betaflight}
 
 Run `make TARGET=SITL`
 
-### Betaflight Web App
+### Betaflight Web App {#betaflight-web-app}
 
 Starting from Betaflight 2025.12 online configurator is required which uses websockets for communication with SITL.
 
@@ -35,7 +35,7 @@ make
 
 Alternatively, you can use the Python implementation of websockify:
 
-# Install Websockify
+# Install Websockify {#install-websockify}
 
 use `--user` to avoid needing `sudo`; ensure `~/.local/bin` is in PATH.
 
@@ -43,7 +43,7 @@ use `--user` to avoid needing `sudo`; ensure `~/.local/bin` is in PATH.
 pip3 install --user websockify
 ```
 
-# Run the Proxy
+# Run the Proxy {#run-the-proxy}
 
 UART1 is at TCP port 5761.
 
@@ -59,7 +59,7 @@ Open the Betaflight Online Configurator, and in Options enable "manual connectio
 
 Then establish a connection by using address `ws://127.0.0.1:6761` in the Port field and clicking Connect.
 
-### Settings
+### Settings {#settings}
 
 To avoid the simulation speed slowing down, it is suggested to set some settings, shown below:
 
@@ -68,7 +68,7 @@ In `configuration` page:
 1. `ESC/Motor`: `PWM`, disable `Motor PWM speed Sparted from PID speed`
 2. `PID loop frequency` as high as it can.
 
-### Start and Run
+### Start and Run {#start-and-run}
 
 1. Start Betaflight: `./obj/main/betaflight_SITL.elf`
 2. Start Gazebo: `gazebo --verbose ./iris_arducopter_demo.world`
@@ -86,13 +86,13 @@ Size can be changed in `src/main/target/SITL/pg.ld` >> `__FLASH_CONFIG_Size`
 
 :::
 
-## SITL in RealFlight 9
+## SITL in RealFlight 9 {#sitl-in-realflight-9}
 
 [RealFlight](https://www.realflight.com/) is one of the best commercial RC simulators with accurate airplane, helicopter, and multirotor simulations.
 ArduPilot also offers [RealFlight SITL](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
 To use it you may need to purchase it on [Steam](https://store.steampowered.com/app/1070820/RealFlight_95S/) or [official website](https://www.realflight.com/).
 
-### Setup
+### Setup {#setup}
 
 To let Betaflight SITL work with RealFlight, you need Windows 10 or Windows 11 with WSL.
 Ubuntu 20.04 in WSL2 on Windows 11 x64 is tested.
@@ -120,7 +120,7 @@ You also need to prepare a controller for running SITL.
 We recommend to use transmitter with OpenTX/EdgeTX as a game controller. In addition, mixers of channel 5 and 6 should be mapped to two switches for arming and changing mode.
 ![](/img/sitl/transmitter.jpg)
 
-### SITL
+### SITL {#sitl-1}
 
 To running SITL, you may need to:
 
@@ -185,6 +185,6 @@ To running SITL, you may need to:
 
 ![](/img/sitl/SITL_RF.jpg)
 
-### Customize
+### Customize {#customize}
 
 If you want to create your own model and extend the SITL, please refer to this [document](https://github.com/xuhao1/RealFlightBridge/blob/main/docs/realflight_protocol.md).

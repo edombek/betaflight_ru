@@ -1,7 +1,7 @@
 import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-# Betaflight Flight Controller Manufacturer Design Guidelines
+# Betaflight Flight Controller Manufacturer Design Guidelines {#betaflight-flight-controller-manufacturer-design-guidelines}
 
 <p className="flex flex-col">
   <ThemedImage 
@@ -14,7 +14,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
   />
 </p>
 
-## Version Change Register
+## Version Change Register {#version-change-register}
 
 | Version #   | Revision Date     | Changes, Reasons, and Notes                                                                                                                                                        |
 | :---------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -65,9 +65,9 @@ Note: Manufacturers may use the same target for multiple flight controller desig
 
 Finally, boards that follow our best-practice guidance and have been reviewed by our development team are shown as Betaflight Supported in the firmware flasher of the Betaflight App, so pilots can find them when choosing hardware. This covers flight controllers, including AIOs and the flight controllers supplied in stacks and ready-to-fly craft. This strategy is designed to help manufacturers optimise their hardware, direct pilots to well-designed hardware, and reduce support requests to the Betaflight team, who serve a user base of over a hundred thousand users.
 
-# 1 Important Terms and Conditions
+# 1 Important Terms and Conditions {#1-important-terms-and-conditions}
 
-## 1.1 Intent
+## 1.1 Intent {#11-intent}
 
 The goal of these guidelines for Betaflight Flight Controller hardware and firmware targets, and of Betaflight Supported status, is to ensure that hardware design supports correct operation of Betaflight features and supports an improved user experience for ‘connecting’, flashing, programming, and flying.
 
@@ -75,7 +75,7 @@ The cutting edge flight performance achieved by Betaflight relies on proper hard
 
 Achieving state of the art performance requires minimizing latency in craft response to perturbations and command inputs, efficient filtering to remove oscillations from flight control calculations, and leveraging the capabilities of peripheral components to enhance the flight experience. For example, features such as advanced RPM filtering, RPM Dynamic Idle and Multi-Dynamic Notch rely on achieving microsecond scale timing jitter for best performance while simultaneously communicating with electronic speed controllers using bidirectional DShot, determining craft attitude and calculating optimal mixer outputs, as well as operating the myriad of desired user peripherals. This symphony of delicately scheduled operations can be achieved reliably with proper flight controller design.
 
-## 1.2 Important Terms and Glossary
+## 1.2 Important Terms and Glossary {#12-important-terms-and-glossary}
 
 | Term                | Definition                                                                                                                                                                                      | Reference                                                                                                                                                                                                                                          |
 | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -96,9 +96,9 @@ Achieving state of the art performance requires minimizing latency in craft resp
 | VDD                 | Voltage - Operating Voltage for a particular chip                                                                                                                                               |
 | VDD_IO              | Voltage range permissible as I/O Supply voltage (Typically 3.3V or less)                                                                                                                        |
 
-# 2 Engaging with the Betaflight Development Team
+# 2 Engaging with the Betaflight Development Team {#2-engaging-with-the-betaflight-development-team}
 
-## 2.1 Betaflight Supported Review Process - Example
+## 2.1 Betaflight Supported Review Process - Example {#21-betaflight-supported-review-process---example}
 
 This is the path to Betaflight Supported status. A board that does not go through it can still be accepted into the cloud build as Manufacturer supported, if it meets the [Cloud Build Acceptance](hardware-policy#cloud-build-acceptance) criteria.
 
@@ -140,7 +140,7 @@ This is the path to Betaflight Supported status. A board that does not go throug
 - Target Maintenance
   - After review and release, the designated contact provides continuing support to end users and keeps the target working as Betaflight moves forward. The Betaflight team does not provide end-user hardware support, even for Betaflight Supported boards; it fixes the firmware bugs that the manufacturer raises with it
 
-## 2.2 Adjacent Benefits and Opportunities
+## 2.2 Adjacent Benefits and Opportunities {#22-adjacent-benefits-and-opportunities}
 
 Betaflight developers are likely to provide significant indirect benefits for manufacturers adhering to this program. These benefits could include reviews of board designs, pad location recommendations, evaluation of EMI behaviors in builds, analysis of Blackbox logging outputs, and even insights into forward compatibility with other subsystems used in complete builds.
 
@@ -148,15 +148,15 @@ Improved customer experience with software interactions, development of presets 
 
 This thorough testing by expert team members will help verify the design on the way to Betaflight Supported status. Betaflight Supported status is valuable promotion for the manufacturer, so we urge manufacturers to take up this opportunity and work with us.
 
-# 3.0 Flight Controller Design Guidelines
+# 3.0 Flight Controller Design Guidelines {#30-flight-controller-design-guidelines}
 
 These guidelines provide best practices for physical, electrical, and documentation support of flight controllers. If your design needs to depart from them, we invite you to talk to the Betaflight developers early in the design and prototyping process, at hardware@betaflight.com. It is much easier to find a good approach together before production than after it.
 
-## 3.1 Best Practices for Flight Controller Design and Performance
+## 3.1 Best Practices for Flight Controller Design and Performance {#31-best-practices-for-flight-controller-design-and-performance}
 
 When asked to review hardware our first action will be to review schematics/layouts against the application notes for the applicable data sheets. The specifics of how the hardware is interconnected is of course going to be driven by a number of constraints, such as recommended pinouts, as outlined below, but it is essential that good design practices are followed with respect to providing good quality power regulation, appropriate use of ground/power planes, decoupling component positioning etc. Manufacturers are expected to adhere to industry best practices and comply with manufacturer datasheets for components in the absence of any Betaflight-specific guidance below.
 
-### 3.1.1 Physical Configuration
+### 3.1.1 Physical Configuration {#311-physical-configuration}
 
 Primary configurations that place the inertial motion unit and other EMI-sensitive components on the side of the PCB that should be mounted away from the electronic speed controller performs best in vertically stacked configurations. Similarly, physically larger components such as inverters in more protected locations from impacts or adjacent PCB boards in stacked build configurations is recommended.
 
@@ -184,7 +184,7 @@ For connector pinout please refer to the [Betaflight Connector Standard](connect
 
 :::
 
-### 3.1.2 Inertial Measurement Unit (IMU) Selection
+### 3.1.2 Inertial Measurement Unit (IMU) Selection {#312-inertial-measurement-unit-imu-selection}
 
 Selecting the right IMU for a flight controller is crucial for optimal flight performance. The InvenSense MPU-6000, the long-time standard, has reached end-of-life. As a replacement, we strongly recommend the ICM-42688-P (see below). Where the ICM-42688-P cannot be sourced, the STMicroelectronics LSM6DSK320X is the preferred second source (see below). Gyros must communicate via SPI, because the firmware does not support I2C gyros, so a board with its gyro on I2C is not accepted into the cloud build. Legacy gyros are end of life. The MPU-6500 is not accepted for new designs. A genuine MPU-6000 is still accepted, and the ICM-2060x parts are not recommended. Existing boards that use any of them keep their status.
 
@@ -196,7 +196,7 @@ Boards that second-source a BMI270 on an ICM-42688-P footprint should note that 
 
 :::
 
-### 3.1.2.1 Future IMU Options and How to Select Preferred Options
+### 3.1.2.1 Future IMU Options and How to Select Preferred Options {#3121-future-imu-options-and-how-to-select-preferred-options}
 
 As the MPU-6000 is EOL, the currently recommended IMU for most applications is the TDK InvenSense ICM-42688-P. This gyro has been proven in many designs to provide excellent performance with low noise and good durability. In all cases, it is strongly recommended that the gyro be powered from its own LDO. For the ICM-42688-P, this is _required_ for Betaflight Supported. See below for more on electrical noise considerations.
 
@@ -210,7 +210,7 @@ Using a single timer with 4 channels dedicated to dual gyro FSYNC/INT pins for s
 
 :::
 
-#### Alternative IMU: STMicroelectronics LSM6DSK320X
+#### Alternative IMU: STMicroelectronics LSM6DSK320X {#alternative-imu-stmicroelectronics-lsm6dsk320x}
 
 Where the ICM-42688-P is unavailable, the STMicroelectronics LSM6DSK320X is the preferred second source (define `USE_ACCGYRO_LSM6DSK320X`, which shares the LSM6DSV16X driver). It is a modern 6-axis SPI IMU with a high gyro output data rate and a dual accelerometer that adds a ±320 g high-g range. As with any IMU, it must be powered from its own LDO and validated in a representative flight environment in collaboration with the Betaflight development team. The ICM-42688-P remains the reference gyro for maximum flight performance — its lower gyro noise, native 8 kHz sampling, and external-clock input are what the current Betaflight filtering and tuning pipeline is built around — so the LSM6DSK320X is best treated as a second-source / availability-driven option rather than a performance upgrade.
 
@@ -221,7 +221,7 @@ The IMU sensors, designed for applications outside of sUAS, are typically subjec
 
 :::note
 
-#### Advised power supply design for ICM-42xxx IMU. (also applies to others)
+#### Advised power supply design for ICM-42xxx IMU. (also applies to others) {#advised-power-supply-design-for-icm-42xxx-imu-also-applies-to-others}
 
 These IMU require a stable and clean power supply to function correctly, provided with this they are very capable IMU for flight controller use. Refer to the datasheets for recommended power filtering / bypass caps.
 Peak to peak noise of under 50uV on the supply should be the ideal goal.  
@@ -231,9 +231,9 @@ Where space allows, a dedicated LDO and circuit is advised for the IMU. For ICM-
 
 :::
 
-### 3.1.3 Other Sensors
+### 3.1.3 Other Sensors {#313-other-sensors}
 
-#### 3.1.3.1 I2C Devices and I2C Buses
+#### 3.1.3.1 I2C Devices and I2C Buses {#3131-i2c-devices-and-i2c-buses}
 
 Barometers and magnetometers should use I2C, not SPI. Betaflight operates with a fast (800 kHz) I2C bus speed by default, making proper pull-up resistor selection critical to prevent signal loss. The optimal pull-up values depend on bus capacitance, but 4.7kΩ is a recommended starting point.
 I2C is a shared bus, meaning multiple devices can communicate over the same two-wire interface (SCL and SDA). However, for reliable communication, careful attention must be given to signal integrity and noise immunity. Excessive bus capacitance, improper PCB layout, or insufficient pull-up resistance can lead to communication errors or device malfunctions.
@@ -296,12 +296,12 @@ Where a barometer or magnetometer has a configurable I2C address, always use the
 
 :::
 
-### 3.1.4 Electrical Isolation for Sensor Components
+### 3.1.4 Electrical Isolation for Sensor Components {#314-electrical-isolation-for-sensor-components}
 
 Separate VDD from VDD_IO
 Implement additional filtering on VDD if using a single 3v reg for MCU and Sensor
 
-#### 3.1.4.1 Regulated Power and LDO Power Configurations
+#### 3.1.4.1 Regulated Power and LDO Power Configurations {#3141-regulated-power-and-ldo-power-configurations}
 
 A key aspect of flight controller performance and longevity is design of the low powered rails that supply power to inertial motion units and the MCU. Providing robust low-ripple power to these devices provides the maximum performance potential and hardware longevity for operation in the challenging EMI environments present on these craft.
 
@@ -316,27 +316,27 @@ Such 10V regulators should function at full rated current down to 10V input volt
 
 Again, providing robust low-ripple power to these devices provides the maximum performance potential and hardware longevity for operation in the challenging EMI environments present on these craft.
 
-#### 3.1.4.2 ADC Circuitry (e.g. for Vbat and Current Sensors)
+#### 3.1.4.2 ADC Circuitry (e.g. for Vbat and Current Sensors) {#3142-adc-circuitry-eg-for-vbat-and-current-sensors}
 
 All ADC inputs (e.g. VBAT, CURR, RSSI) should be equipped with 100nF bypass caps to minimize noise.
 
 The recommended Vbat voltage divider for most designs is 100K/10K. Note the tolerance of the resistors used here affects the accuracy of the voltage scale set in the config file.
 
-#### 3.1.4.3 Supporting Additional Features
+#### 3.1.4.3 Supporting Additional Features {#3143-supporting-additional-features}
 
 Numerous standard features have become common with flight controller design, for example Barometers to supplement IMU functionality to provide more accurate altitude estimates, PINIO transistor switched output pads, LED pads, or additional PWM/Motor outputs. A MAX7456 chip for monochrome analogue On-Screen Display (OSD) is optional, for boards aimed at analogue video builds. The [Betaflight Connector Standard](connector-standard#analog-camera-pin-configuration) recommends placing the analogue OSD on the VTX instead, as digital video systems do, and a board without an onboard OSD does not need the analogue camera connectors.
 
 In order to fully support these additional features, it remains strongly recommended that hardware manufacturers incorporate early developer feedback to ensure complete functionality.
 
-#### 3.1.4.4 SWD Debug Support
+#### 3.1.4.4 SWD Debug Support {#3144-swd-debug-support}
 
 In order to aid development of Betaflight firmware, and to debug FC specific issues, it is highly beneficial to have test points for the SWDIO/SWCLK lines together with 3V3 and ground connections to enable connection of a debugger such as a Segger JLink or ST-Link. This speeds up resolution of issues hugely, so if at all possible do not use those pins (PA13/PA14) for other purposes.
 
-#### 3.1.4.5 Blackbox Support
+#### 3.1.4.5 Blackbox Support {#3145-blackbox-support}
 
 Blackbox storage of at least 8mb should also be standard on all FCs, because tuning problems and flight issues are very hard to diagnose without a blackbox log.
 
-#### 3.1.4.6 LEDs
+#### 3.1.4.6 LEDs {#3146-leds}
 
 FCs should implement at least one LED to indicate activity, and LED 0 is required for Betaflight Supported. The second is preferable, and the third optional. Having at least one LED is essential for users to help diagnose basic faults. More LEDs are beneficial to developers as we can build custom images to help diagnose user reported issues.
 
@@ -359,11 +359,11 @@ Pin PC13, PC14 and PC15 are supplied through the power switch. Since the switch 
 
 :::
 
-### 3.1.5 Current Limiting Resistors
+### 3.1.5 Current Limiting Resistors {#315-current-limiting-resistors}
 
 Current-limiting resistors on GPIOs, if used, should not exceed 100 ohms. This is especially true for motor and LED signal pins, where signal levels are marginal to begin with, and UARTs, where low signal levels can cause issues with some digital VTX systems.
 
-## 3.2 Resource Selection Considerations
+## 3.2 Resource Selection Considerations {#32-resource-selection-considerations}
 
 :::warning
 
@@ -397,7 +397,7 @@ TIM1 has inter-peripheral connectivity that other timers do not have.
 
 :::
 
-### 3.2.1 Assigning Resource by Priority
+### 3.2.1 Assigning Resource by Priority {#321-assigning-resource-by-priority}
 
 Appropriate resource allocation ensures maximum flexibility in the selection of the modes available to users (for example with DSHOT) and also minimizes conflicts in timer and DMA stream allocation.
 
@@ -405,7 +405,7 @@ Assign motor channels with highest priority.
 
 Note: STM32F4 and STM32F7 designs with more than 4 motor outputs are not accepted for new designs, see [3.2](#32-resource-selection-considerations).
 
-#### 3.2.1.1 F4 Resource Selection
+#### 3.2.1.1 F4 Resource Selection {#3211-f4-resource-selection}
 
 As F4 MCUs do not support UART inversion, a hardware inverter must be added in order to support inverted serial protocols such as SBUS, SmartPort, and F.Port. This functionality is not required for Betaflight Supported, but if included any pins that implement inversion should be clearly marked, and ideally not result in reduced capability of that UART when used with non-inverted peripherals.
 
@@ -421,13 +421,13 @@ https://www.st.com/resource/en/errata_sheet/dm00037591-stm32f405407xx-and-stm32f
 Corruption may occur on DMA2 if AHB peripherals (e.g. GPIO ports) are accessed concurrently with APB peripherals (e.g. SPI busses).
 Practically, this means that all pins should be on the same port, or at most two ports, so that only one (or two) DMA streams are required for bitbanged operation.
 
-#### 3.2.1.2 F7 Resource Selection
+#### 3.2.1.2 F7 Resource Selection {#3212-f7-resource-selection}
 
 F7 series MCUs provide greater flexibility in resource assignments and do not require hardware inverters in order to support inverted serial protocols. They also do not exhibit the SPI 1 DMA limitations of F4 processors.
 
 Bitbanged DShot communication protocol will always use TIM1 and/or TIM8 - At least one of these timers must be available for use.
 
-#### 3.2.1.3 Resource Selection on MCUs With Flexible DMA Routing
+#### 3.2.1.3 Resource Selection on MCUs With Flexible DMA Routing {#3213-resource-selection-on-mcus-with-flexible-dma-routing}
 
 G4, H7 and AT32F435 series MCUs include a DMAMUX, and the newer H5, C5, N6 and X32M7 families provide the equally flexible GPDMA/LPDMA scheme, both of which allow for flexible DMA stream allocation. Therefore, only timer conflicts between motor outputs and other outputs need to be avoided.
 
@@ -439,7 +439,7 @@ STM32 F4 MCUs (and the APM32 F4 family) should use PWM-based DShot by default, d
 
 :::
 
-### 3.2.2 Select appropriate default UARTs to avoid hijacking USB DFU
+### 3.2.2 Select appropriate default UARTs to avoid hijacking USB DFU {#322-select-appropriate-default-uarts-to-avoid-hijacking-usb-dfu}
 
 When selecting UARTs, for the default RX connection or to route to JST sockets, care should be taken to avoid those MCU pins which may interfere with USB DFU.
 
@@ -469,11 +469,11 @@ https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf
 
 The table covers the families where a UART can hijack the ROM bootloader. Check the relevant bootloader application note for any family not listed. Note that some newer platforms do not use USB DFU at all — RP2350 boards enter their bootloader through BOOTSEL and present a UF2 mass-storage device, and ESP32 parts use a serial bootloader — so this specific failure mode does not apply to them.
 
-## 3.3 Markings, Version Numbers, and Documentation
+## 3.3 Markings, Version Numbers, and Documentation {#33-markings-version-numbers-and-documentation}
 
 It is highly recommended that the flight controller Manufacturer Name, Board Name, and Board Design Revision be marked clearly on the flight controller itself. Where possible, indicating the firmware target name, or selecting a firmware target name to minimize confusion reduces the likelihood of an end-user attempting to configure the flight controller with an incorrect target.
 
-### 3.3.1 Creating Design Revisions and Communicating Changes
+### 3.3.1 Creating Design Revisions and Communicating Changes {#331-creating-design-revisions-and-communicating-changes}
 
 Providing sufficient marking and documentation will be required for Betaflight Supported. Screen printing on the flight controller critical information - pin identifiers, board name, revision, and manufacturer will be necessary, with sufficient detail to enable end-users to properly connect devices to the flight controller.
 
@@ -483,13 +483,13 @@ Following standard marking practices (e.g. V, VCC, or VBAT for battery voltage, 
 
 Providing a CLI dump file that enables users to reset their flight controller to stock configuration is needed if a dedicated target is not provided. This is particularly relevant if multiple versions of a board which share targets but have significant hardware changes are present, a CLI dump file for each flight controller revision must be made available to users.
 
-### 3.3.2 Implementing Flight Controller Designs for Ready-To-Fly Craft
+### 3.3.2 Implementing Flight Controller Designs for Ready-To-Fly Craft {#332-implementing-flight-controller-designs-for-ready-to-fly-craft}
 
-#### 3.3.2.1 General Recommendations and Documentation
+#### 3.3.2.1 General Recommendations and Documentation {#3321-general-recommendations-and-documentation}
 
 A good example of properly documenting and supporting ready-to-fly craft would be the way EMAX makes entire CLI dumps of every craft which enables users to revert systems to the as-shipped software configuration.
 
-#### 3.3.2.2 Leveraging the Betaflight Preset System
+#### 3.3.2.2 Leveraging the Betaflight Preset System {#3322-leveraging-the-betaflight-preset-system}
 
 One of the most powerful tools for end-users that can save significant time and reduce the likelihood of misconfiguration is the Preset system. Developing an Official Betaflight preset and generating a pull request with the assistance of the Betaflight development team allows for end-users to quickly and easily configure their craft. The versatility of selectable options, RC Link presets, and even Tune & Filter presets allow for diverse configurations of RTF craft products to be supported.
 Applying and using presets not only saves users significant time, but reduces the likelihood of data entry errors or incorrect configurations to be applied, which can be of particular importance for products aimed at less experienced users.
@@ -498,18 +498,18 @@ For manufacturers providing configuration presets for flight controllers (strong
 
 Working with the Betaflight development team provides opportunities to develop presets that can bring RTF craft back to stock configuration, enable users to rapidly configure ‘Plug & Play’ systems based on selected RC link hardware installed per documentation, and even permit Betaflight developers with extensive experience developing precise tunes for craft to generate a range of tunes for that specific product.
 
-## 3.4 Electronic Speed Controller Compatibility
+## 3.4 Electronic Speed Controller Compatibility {#34-electronic-speed-controller-compatibility}
 
 A significant amount of the flight performance available in current Betaflight is based on leveraging ESC RPM telemetry data in order to use RPM Notch Filters and Dynamic Idle features.
 
-### 3.4.1 For 32-Bit ESCs (e.g. BLHeli_32 and AM32)
+### 3.4.1 For 32-Bit ESCs (e.g. BLHeli_32 and AM32) {#341-for-32-bit-escs-eg-blheli_32-and-am32}
 
 Betaflight supports all 32-bit ESCs currently available, with BLHeli_32 and AM32 configurations, as well as APD configurations being capable of supporting bidirectional DShot, and user-configured operation with bidirectional DShot disabled.
 Additional DShot extended telemetry will be implemented over time as demonstrated stable, however current extended telemetry options will only be enabled by user selection.
 
 BLHeli AS ceased operations in 2024. No new BLHeli_32 licenses have been issued, and users are no longer able to flash firmware. Manufacturers should no longer be shipping BLHeli_32 ESCs: BLHeli_32 on new products is warned against because it is no longer maintained. ESC firmware is not part of the target, so this is guidance rather than a condition of cloud build acceptance. There are several alternatives, including [AM32](https://am32.ca/) and [ESCape32](https://github.com/neoxic/ESCape32) that can be flashed to the same hardware and are fully supported by the open-source community.
 
-### 3.4.2 For 8-Bit ESCs (e.g. BLHeli_S, Bluejay)
+### 3.4.2 For 8-Bit ESCs (e.g. BLHeli_S, Bluejay) {#342-for-8-bit-escs-eg-blheli_s-bluejay}
 
 Betaflight will continue to support all current 8-bit ESC configurations. Bidirectional DShot is off in the firmware defaults, but RPM filtering and RPM dynamic idle depend on it, so the ESC firmware should support it.
 
@@ -524,13 +524,13 @@ Such boards should also enable bidirectional DShot in their config with `#define
 If the ESC firmware does not support bidirectional DShot, pilots do not get RPM filtering until they reflash their ESCs. If bidirectional DShot is enabled, whether by the config or by the pilot, and any ESC does not return telemetry, the craft will not arm and the arming flags show `DSHOT_TELEM`.
 The solution is reflashing the ESC (strongly recommended) or disabling Bidirectional DShot (not recommended).
 
-### 3.4.3 For Legacy ESCs
+### 3.4.3 For Legacy ESCs {#343-for-legacy-escs}
 
 For legacy ESCs that are only capable of OneShot and Multishot utilization, end-users will be required to disable DShot in order to continue with operations. This situation only applies to pre-BLHeli_S ESC architectures, and is not anticipated to be an issue for the vast majority of users. DShot capability has been part of Betaflight since 3.2 (in 2017), therefore legacy support for this hardware will require additional end-user configuration. However, these ESCs are still indirectly supported and may exhibit improved performance with the most recent Betaflight versions despite being unable to take advantage of bidirectional DShot features.
 
-# 4 Reference Tables
+# 4 Reference Tables {#4-reference-tables}
 
-## 4.1 Rated Looptime and Performance
+## 4.1 Rated Looptime and Performance {#41-rated-looptime-and-performance}
 
 Rated Performance of specific MCU, IMU, and ESC DShot Protocol Combinations
 
@@ -575,7 +575,7 @@ Note that the use of gyros such as the BMI270 lowers the gyro loop rate from 8kH
 
 Targets on the newer platforms (STM32 H5, C5, N6, RP2350, X32M7 and APM32) are not listed above. As a starting point, the N6 and X32M7 are H7-class in compute; the H5 is closer to an F7 despite being a newer part; the C5 is lower again, at roughly half the H5; and APM32 F4 tracks F405. Agree the defaults with the Betaflight team as part of the target review — see [4.4](#44-supported-mcu-platforms-and-targets) for the status of each platform.
 
-## 4.2 Definitions for Targets
+## 4.2 Definitions for Targets {#42-definitions-for-targets}
 
 As reference please choose the defines for your target from this list as applicable for the target to select appropriate hardware for the cloud build.
 
@@ -585,7 +585,7 @@ Use the exact define names below. A misspelled or non-existent `USE_*` define is
 
 :::
 
-### 4.2.1 Defines for GYRO and ACC
+### 4.2.1 Defines for GYRO and ACC {#421-defines-for-gyro-and-acc}
 
 Define at least one gyro and one accelerometer. Gyroscopes must communicate via SPI. Legacy I2C-only parts (e.g. MPU6050) are omitted below, because a board with its gyro not on SPI is not accepted into the cloud build. The obsolete L3GD20 and the SITL/virtual sensors are also omitted, as they are not for new hardware.
 
@@ -649,7 +649,7 @@ Additional gyro defines that are easy to miss:
 
 :::
 
-#### 4.2.1.1 BMI270 on a Shared ICM-42688-P Footprint
+#### 4.2.1.1 BMI270 on a Shared ICM-42688-P Footprint {#4211-bmi270-on-a-shared-icm-42688-p-footprint}
 
 The BMI270 and the ICM-42688-P share the LGA-14 PCB footprint but **not** their sense-axis orientation, so a BMI270 populated on a board laid out for the ICM-42688-P comes up rotated by 90 degrees.
 
@@ -691,7 +691,7 @@ Other BMI270 constraints that matter when sharing a footprint with the ICM-42688
 
 This define is the way to second-source a BMI270 on an ICM-42688-P footprint, but it only resolves the footprint and axis mismatch. It does not change the BMI270's status: it is not recommended, and this second-source case is the only one in which it is accepted (see [3.1.2](#312-inertial-measurement-unit-imu-selection)).
 
-### 4.2.2 Defines for FLASH
+### 4.2.2 Defines for FLASH {#422-defines-for-flash}
 
 Define correct flash driver(s) only if physical present on the board.
 
@@ -715,7 +715,7 @@ The `USE_FLASH_M25P16` driver carries a large JEDEC ID table that also covers Mi
 
 OctoSPI/XSPI boot-flash chips (e.g. the Macronix `MX66UW1G45G`) are not selected with a `config.h` `#define`. Instead, set `OCTOSPI_FLASH_CHIP := MX66UW1G45G` in the target's `config.mk`; the build emits the matching `USE_FLASH_*` define automatically (needed for chips that cannot be probed via JEDEC RDID at runtime).
 
-### 4.2.3 Defines for BARO
+### 4.2.3 Defines for BARO {#423-defines-for-baro}
 
 Define a barometer only if physical present on the board. Betaflight strongly recommends I2C for barometer connections. The exception is the ST LPS22HB / LPS25 family (`USE_BARO_SPI_LPS`), which the firmware supports on SPI only.
 
@@ -760,7 +760,7 @@ Also note that the SPI variants of these two parts (`USE_BARO_SPI_BMP580` / `USE
 
 :::
 
-### 4.2.4 Defines for MAG
+### 4.2.4 Defines for MAG {#424-defines-for-mag}
 
 Define a magnetometer only if physical present on the board. Betaflight strongly recommends I2C for magnetometer connections.
 
@@ -785,7 +785,7 @@ For the QMC5883, prefer the chip-specific `USE_MAG_QMC5883L` or `USE_MAG_QMC5883
 
 As with the barometer, `USE_MAG` itself must be defined for any compass driver to be built. The bus is declared with `MAG_I2C_INSTANCE`, which like the barometer has no usable default and must always be given, or `MAG_SPI_INSTANCE` and `MAG_CS_PIN` for an SPI part, and `MAG_I2C_ADDRESS` (decimal) overrides the address where the default cannot be used. Note the two are distinct: the uppercase `MAG_I2C_ADDRESS` build define only sets the shipped default for the runtime `mag_i2c_address` setting, which a user can change from the CLI. So a board fitted with, say, an IST8310 at 0x0C is recoverable in the field with `set mag_i2c_address = 12` followed by `save`, but only if the user knows to do it — see [3.1.3.1](#3131-i2c-devices-and-i2c-buses) for why the default address is strongly preferred. `MAG_INT_EXTI` declares a data-ready interrupt pin, which is only used when `USE_MAG_DATA_READY_SIGNAL` is defined. Board-relative orientation is set with `MAG_ALIGN`, or per axis with `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
 
-### 4.2.5 Defines for SX1280
+### 4.2.5 Defines for SX1280 {#425-defines-for-sx1280}
 
 These defines are for existing boards with an onboard SPI ExpressLRS receiver. SPI receivers are not accepted for new designs, see [4.1](#41-rated-looptime-and-performance). For SPI based SX1280 target designs add the following defines. For 900 MHz ExpressLRS hardware based on the SX127x, add `USE_RX_SX127X` as well (both may be defined for dual-band designs):
 
@@ -797,7 +797,7 @@ These defines are for existing boards with an onboard SPI ExpressLRS receiver. S
 #define RX_CHANNELS_AETR
 ```
 
-### 4.2.6 Defines for OSD
+### 4.2.6 Defines for OSD {#426-defines-for-osd}
 
 Only for boards with an onboard MAX7456 analogue OSD, which is optional (see [3.1.4.3](#3143-supporting-additional-features)).
 
@@ -805,13 +805,13 @@ Only for boards with an onboard MAX7456 analogue OSD, which is optional (see [3.
 #define USE_MAX7456
 ```
 
-### 4.2.7 Defines for SDCARD
+### 4.2.7 Defines for SDCARD {#427-defines-for-sdcard}
 
 ```c
 #define USE_SDCARD
 ```
 
-### 4.2.8 Defines for CC2500
+### 4.2.8 Defines for CC2500 {#428-defines-for-cc2500}
 
 This define is for existing boards with an onboard SPI CC2500 receiver. SPI receivers are not accepted for new designs, see [4.1](#41-rated-looptime-and-performance). For SPI based CC2500 target designs add the following define:
 
@@ -819,7 +819,7 @@ This define is for existing boards with an onboard SPI CC2500 receiver. SPI rece
 #define USE_RX_CC2500
 ```
 
-### 4.2.9 Defines for Rangefinder and Optical Flow
+### 4.2.9 Defines for Rangefinder and Optical Flow {#429-defines-for-rangefinder-and-optical-flow}
 
 Define these only if the corresponding sensor is physically present on the board.
 
@@ -835,11 +835,11 @@ Define these only if the corresponding sensor is physically present on the board
 #define USE_OPTICALFLOW_UPT1       // UPT1 optical flow (pair with USE_RANGEFINDER_UPT1)
 ```
 
-## 4.3 Usage of the Cloud Build API
+## 4.3 Usage of the Cloud Build API {#43-usage-of-the-cloud-build-api}
 
 See reference to [cloud build API](/docs/development/API/Cloud-Build-API)
 
-## 4.4 Supported MCU Platforms and Targets
+## 4.4 Supported MCU Platforms and Targets {#44-supported-mcu-platforms-and-targets}
 
 Betaflight is no longer an ST-only firmware. The table below lists every platform in the firmware, the target names accepted as `FC_TARGET_MCU` in a `config.h`, and how suitable each is for a new commercial flight controller design. Being buildable is not the same as being recommended: several platforms exist for development work only.
 
@@ -885,7 +885,7 @@ DMA and DShot behaviour differs by family, which affects pin planning:
 
 Gyro external clock input (`GYRO_CLKIN`) is available on STM32, AT32, RP2350 and X32M7, but not on APM32 or ESP32.
 
-# 5 Information for Marketing Purposes
+# 5 Information for Marketing Purposes {#5-information-for-marketing-purposes}
 
 - Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings.
 

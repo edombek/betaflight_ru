@@ -3,9 +3,9 @@ sidebar_position: 1
 sidebar_label: Development
 ---
 
-# Welcome to the Development Section
+# Welcome to the Development Section {#welcome-to-the-development-section}
 
-## Find Everything Betaflight Related
+## Find Everything Betaflight Related {#find-everything-betaflight-related}
 
 :::caution Work in progress
 
@@ -13,7 +13,7 @@ This site is still new and is very much a work in progress. Pages going to be ad
 
 :::
 
-## Contributing
+## Contributing {#contributing}
 
 Contributions are welcome and encouraged. The best place to start is the [Discord server](https://discord.betaflight.com/invite), specifically in the [**Development section**](https://discord.com/channels/868013470023548938/1073533061330915328). You can contribute in many ways:
 
@@ -37,7 +37,7 @@ If you want to contribute to our efforts financially, please consider making a d
 
 If you want to contribute financially on an ongoing basis, you should consider becoming a patron for us on [Patreon](https://www.patreon.com/betaflight).
 
-## Development
+## Development {#development}
 
 This document is primarily for developers.
 
@@ -47,7 +47,7 @@ Before starting to write code, please read this document and the [coding style d
 
 GitHub actions are used to run automatic builds against a PR, and the action will indicate whether or not there is a build error. Note that the action runs under the latest Ubuntu release that is supported by the Betaflight team.
 
-### Supported Development Environments
+### Supported Development Environments {#supported-development-environments}
 
 The Betaflight team relies heavily on contributors to get their own development environment working on their respective setups. So that we do not spend time catering for all different development environments, and of course personal preferences, we have nominated the following as officially supported:
 
@@ -70,7 +70,7 @@ Tooling required:
 - clang (not required unless executing unit tests with `make test`) NOTE: if it errors with a BlocksRuntime error, check `sudo apt install libblocksruntime-dev`
 - gcc (for `make SITL`)
 
-## Translators
+## Translators {#translators}
 
 We want to make Betaflight accessible for pilots who are not fluent in English, and for this reason we are currently maintaining translations into 21 languages for the Betaflight App: Català, Dansk, Deutsch, Español, Euskera, Français, Galego, Hrvatski, Bahasa Indonesia, Italiano, 日本語, 한국어, Latviešu, Português, Português Brasileiro, Polski, Русский язык, Svenska, 简体中文, 繁體中文.
 We have got a team of volunteer translators who do this work, but additional translators are always welcome to share the workload, and we are keen to add additional languages. If you would like to help us with translations, you have got the following options:
@@ -78,7 +78,7 @@ We have got a team of volunteer translators who do this work, but additional tra
 - If you would like to help by suggesting some updates or improvements to translations in a language you are familiar with, head to [crowdin](https://crowdin.com/project/betaflight-configurator) and add your suggested translations there
 - If you would like to start working on the translation for a new language, or take on responsibility for proof-reading the translation for a language you are very familiar with, please head over to the Betaflight [Discord server](https://discord.betaflight.com/invite), and join the translation channel in the [Development section](https://discord.com/channels/868013470023548938/1073533061330915328) - the people in there can help you to get a new language added, or set you up as a proof reader
 
-## General Principles
+## General Principles {#general-principles}
 
 1. Name everything well.
 2. Strike a balance between simplicity and not-repeating code.
@@ -100,7 +100,7 @@ It is also advised to read about clean code, here are some useful links:
 - http://en.wikipedia.org/wiki/Code_refactoring
 - http://www.amazon.co.uk/Working-Effectively-Legacy-Robert-Martin/dp/0131177052
 
-## Unit Testing
+## Unit Testing {#unit-testing}
 
 Ideally, there should be tests for any new code. However, since this is a legacy codebase which was not designed to be tested this might be a bit difficult.
 
@@ -116,7 +116,7 @@ All pull requests to add/improve the testability of the code or testing methods 
 
 Note: Tests are written in C++ and linked with firmware's C code. All code is also instrumented using gcov to make test coverage analysis possible.
 
-### Running the Tests
+### Running the Tests {#running-the-tests}
 
 The tests and test build system is very simple and based off the googletest example files, it will be improved in due course. From the root folder of the project simply do:
 
@@ -141,7 +141,7 @@ The tests are currently always compiled with debugging information enabled, ther
 
 Tests are verified and working with GCC 13.3.0
 
-## Using Git and Github
+## Using Git and Github {#using-git-and-github}
 
 Ensure you understand the github workflow: https://guides.github.com/introduction/flow/index.html
 
@@ -183,11 +183,11 @@ Later, you can get the changes from the betaflight repo into your `master` branc
 
 You can also perform the git commands using the git client inside Eclipse. Refer to the Eclipse git manual.
 
-### Cloud Build works for Pull Requests
+### Cloud Build works for Pull Requests {#cloud-build-works-for-pull-requests}
 
 If you open a pull request for the betaflight repository that contains a change that can (or rather should) be tested by other users you can simply use the cloud build. The cloud build feature in the Betaflight App allows for a user to enter the PR number and it will be built for them to be flashed. Use this for your convenience rather than attaching builds of your PR to the PR itself.
 
-### IDEs and .gitignore
+### IDEs and .gitignore {#ides-and-gitignore}
 
 The project' `.gitignore` file already ignores certain artifacts from some IDEs, but if you'd like to use something else, you can set up git to ignore the necessary files at a global level (all git projects on the computer)
 
@@ -199,7 +199,7 @@ For Windows: `git config --global core.excludesfile '%USERPROFILE%\.gitignore'`
 
 When you `git config --global --get core.excludesfile` a second time, you should get a file location back.
 
-### Building a Hex File Locally
+### Building a Hex File Locally {#building-a-hex-file-locally}
 
 Given the roll out of the CLOUD BUILD platform, there is a need for those of you who want to build locally to add in the options for selecting the features you want. Whilst this has always been there in the form of the `EXTRA_FLAGS` command line parameter for `make`. The cloud building platform makes use of this parameter extensively to apply the options you select in the Betaflight App. You can do the same locally.
 

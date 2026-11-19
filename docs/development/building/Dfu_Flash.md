@@ -1,18 +1,18 @@
-# Building DFU_Flash
+# Сборка DFU_Flash {#building-dfu_flash}
 
-Pre-requisites: python3, python3-intelhex
+Требования: python3, python3-intelhex
 
-### Make and Flash via dfu-util:
+### Сборка и прошивка через dfu-util: {#make-and-flash-via-dfu-util}
 
-For Betaflight 4.5 and later use the command syntax:
+Для Betaflight 4.5 и новее используйте следующий синтаксис команды:
 
 ```
 make CONFIG=TARGETNAME dfu_flash
 ```
 
-Where `TARGETNAME` is a specified valid flight-controller target.
+Где `TARGETNAME` — указанный действительный таргет полётного контроллера.
 
-Example:
+Пример:
 
 ```
 make CONFIG=MATEKF405AIO dfu_flash

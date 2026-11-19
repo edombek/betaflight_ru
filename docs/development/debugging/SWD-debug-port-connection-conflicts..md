@@ -1,8 +1,8 @@
-When debugging via J-link and GDB there may be a problem with the SWD port I/O pins being shared with other functions. This may block the J-link SWD connection and result in error messages like:
+При отладке через J-link и GDB может возникнуть проблема: контакты ввода-вывода порта SWD совмещены с другими функциями. Это может блокировать подключение J-link по SWD и приводить к сообщениям об ошибках вроде:
 
 > WARNING: RESET (pin 15) high, but should be low. Please check target hardware
 
-- On SMT32F303 UART2 TX is shared with SWDCLK on PA14. Enabling any function on UART2 will block SWD. Problem seen with SPRACINGF3 when using UART2 for Tramp VTX control. Disabling UART2 solved the problem.
-- On STM32F405 the SWDIO and SWDCLK are not shared and I have not seen any problems like above.
-- The MatekF722-SE uses PA14/PA15 for the LEDS, but if the LEDs are removed this at least gives pads to solder to as shown below in which a JST-SH 4 pin connector is used for SWDIO, SWDCK, 3V3 and GND.
+- На SMT32F303 TX UART2 совмещён с SWDCLK на PA14. Включение любой функции на UART2 блокирует SWD. Проблема наблюдалась на SPRACINGF3 при использовании UART2 для управления VTX Tramp. Отключение UART2 решило проблему.
+- На STM32F405 SWDIO и SWDCLK не совмещены, и подобных проблем я не встречал.
+- На MatekF722-SE контакты PA14/PA15 используются для светодиодов, но если светодиоды удалить, останутся площадки для пайки, как показано ниже, где разъём JST-SH на 4 контакта используется для SWDIO, SWDCK, 3V3 и GND.
   ![](https://user-images.githubusercontent.com/11480839/63185119-0fb64c00-c051-11e9-9bdb-56a7244bf62e.jpeg)

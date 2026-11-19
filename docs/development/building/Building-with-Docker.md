@@ -4,20 +4,20 @@ sidebar_label: Building with Docker
 title: Building with Docker
 ---
 
-# Building with Docker / Devcontainers
+# Building with Docker / Devcontainers {#building-with-docker--devcontainers}
 
 The Betaflight repository includes a preconfigured devcontainer that provides a consistent build environment across all platforms.
 
-## Prerequisites
+## Prerequisites {#prerequisites}
 
-### Docker Desktop (Windows/macOS)
+### Docker Desktop (Windows/macOS) {#docker-desktop-windowsmacos}
 
 1. Download and install Docker Desktop:
    - [Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
    - [macOS](https://docs.docker.com/desktop/setup/install/mac-install/)
 2. Ensure Docker is running (check the system tray icon)
 
-### Docker Engine (Linux)
+### Docker Engine (Linux) {#docker-engine-linux}
 
 Follow the [official installation guide](https://docs.docker.com/engine/install/) for your distribution.
 
@@ -27,11 +27,11 @@ sudo usermod -aG docker $USER
 # Log out and back in for changes to take effect
 ```
 
-## Option 1: VS Code with Dev Containers (Recommended)
+## Option 1: VS Code with Dev Containers (Recommended) {#option-1-vs-code-with-dev-containers-recommended}
 
 This provides the best development experience with full IDE integration.
 
-### Setup
+### Setup {#setup}
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/)
 2. Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
@@ -47,7 +47,7 @@ This provides the best development experience with full IDE integration.
 
 VS Code will build the container and open a terminal inside it. This may take a few minutes the first time.
 
-### Building Firmware
+### Building Firmware {#building-firmware}
 
 Once inside the container, use the integrated terminal:
 
@@ -65,18 +65,18 @@ make clean
 make help
 ```
 
-## Option 2: Command Line Only
+## Option 2: Command Line Only {#option-2-command-line-only}
 
 If you prefer not to use VS Code, you can build directly from the command line.
 
-### Build the Container Image
+### Build the Container Image {#build-the-container-image}
 
 ```bash
 cd betaflight
 docker build -t betaflight-dev -f .devcontainer/containerfile .devcontainer/
 ```
 
-### Build Firmware
+### Build Firmware {#build-firmware}
 
 ```bash
 # Build a specific target
@@ -90,7 +90,7 @@ docker run --rm -it -v ${PWD}:/workspace -w /workspace betaflight-dev bash
 On Windows PowerShell, use `${PWD}` for the current directory. On CMD, use `%cd%` instead.
 :::
 
-## Option 3: Podman (Rootless Alternative)
+## Option 3: Podman (Rootless Alternative) {#option-3-podman-rootless-alternative}
 
 [Podman](https://podman.io/) is a rootless, daemonless alternative to Docker.
 
@@ -104,11 +104,11 @@ podman build -t betaflight-dev -f .devcontainer/containerfile .devcontainer/
 podman run --rm -v ${PWD}:/workspace:Z -w /workspace betaflight-dev make TARGET=SPEEDYBEEF405WING
 ```
 
-## Hardware Access (Flashing via DFU or UART)
+## Hardware Access (Flashing via DFU or UART) {#hardware-access-flashing-via-dfu-or-uart}
 
 The devcontainer includes `dfu-util` for flashing over USB DFU and `stm32flash` for flashing an STM32 through its UART bootloader with a USB-to-serial adapter (FTDI, CP210x, CH340 and similar). The container runs privileged with the host's `/dev` mounted, so access to these devices is granted by udev rules on the host.
 
-### Linux Host
+### Linux Host {#linux-host}
 
 Set up udev rules on your host system for device access:
 
@@ -191,23 +191,23 @@ stm32flash -w obj/betaflight_*_SPEEDYBEEF405WING.hex -v -g 0x0 /dev/ttyUSB0
 
 Replace `SPEEDYBEEF405WING` with the target you built, and `/dev/ttyUSB0` with your adapter's port (`ls /dev/ttyUSB*` shows it).
 
-### Windows Host
+### Windows Host {#windows-host}
 
 DFU flashing from within the container on Windows requires additional setup. It's recommended to:
 
 - Build in the container
 - Flash using [Betaflight Configurator](https://app.betaflight.com) on your Windows host
 
-## Troubleshooting
+## Troubleshooting {#troubleshooting}
 
-### Container Build Fails
+### Container Build Fails {#container-build-fails}
 
 Ensure Docker has enough resources allocated:
 
 - **Memory**: At least 4GB (8GB recommended for H7 targets)
 - **Disk**: At least 10GB free space
 
-### Permission Denied Errors
+### Permission Denied Errors {#permission-denied-errors}
 
 On Linux, ensure your user is in the `docker` group:
 
@@ -216,14 +216,14 @@ sudo usermod -aG docker $USER
 # Log out and back in
 ```
 
-### Slow Builds on Windows/macOS
+### Slow Builds on Windows/macOS {#slow-builds-on-windowsmacos}
 
 Docker on Windows and macOS runs in a VM, which can slow file operations. For better performance:
 
 - Clone the repository inside the container's filesystem
 - Ensure Docker Desktop is using the WSL2 backend (default on modern installations)
 
-## Further Reading
+## Further Reading {#further-reading}
 
 - [Devcontainer README](https://github.com/betaflight/betaflight/blob/master/.devcontainer/README.md) - Detailed devcontainer documentation
 - [Development Container Specification](https://containers.dev/) - Official devcontainer spec

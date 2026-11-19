@@ -4,55 +4,55 @@ sidebar_label: Betaflight Supported
 title: Betaflight Supported
 ---
 
-Betaflight Supported is the status for boards that the Betaflight team has reviewed against the [Manufacturer Design Guidelines](manufacturer-design-guidelines), and whose manufacturer has committed to support them. It is available for new and existing flight controllers. See the [Hardware Policy](hardware-policy) for how it sits alongside Manufacturer supported and Legacy boards. To apply, contact the [Betaflight team](mailto:cloudtargets@betaflight.com) with your targets, and we will issue a supported key to add to your config file.
+Betaflight Supported — статус для плат, которые команда Betaflight проверила на соответствие [рекомендациям по проектированию для производителей](manufacturer-design-guidelines) и производитель которых обязался их поддерживать. Он доступен для новых и существующих полётных контроллеров. О том, как он соотносится с платами со статусом Manufacturer supported и Legacy, см. [Политику по аппаратному обеспечению](hardware-policy). Чтобы подать заявку, свяжитесь с [командой Betaflight](mailto:cloudtargets@betaflight.com), указав свои таргеты, и мы выдадим ключ поддержки для добавления в файл конфигурации.
 
-The key is issued by the Betaflight team once a target has been reviewed. It cannot be self-generated, and is added to the config as a `REFERENCE:` directive in the supported-target header block. See [Supported Target Header](creating-configuration#supported-target-header) for the exact format of that block, including the `DATE:`, `VERSION:` and `GROUP:` directives that control which firmware releases a target is offered for.
+Ключ выдаёт команда Betaflight после проверки таргета. Его нельзя сгенерировать самостоятельно; он добавляется в конфигурацию как директива `REFERENCE:` в заголовочном блоке поддерживаемого таргета. Точный формат этого блока, включая директивы `DATE:`, `VERSION:` и `GROUP:`, определяющие, в каких релизах прошивки предлагается таргет, см. в разделе [Заголовок поддерживаемого таргета](creating-configuration#supported-target-header).
 
-## Benefits
+## Преимущества {#benefits}
 
-Betaflight Supported targets receive:
+Таргеты Betaflight Supported получают:
 
-1. Recognised Status: shown as "✅ Betaflight Supported" in the Betaflight App, with no warning.
-2. Firmware Regressions Fixed: the team treats a firmware regression on the board as its own bug to fix before release.
-3. Priority Cloud Build: access to the high-speed build server for faster firmware compilation.
-4. Immediate Availability: targets can be updated and backported. You do not have to wait for the next release to fix issues or add support.
-5. Public Recognition: brand identified and thanked within the ecosystem.
+1. Признанный статус: в приложении Betaflight отображается как «✅ Betaflight Supported» без предупреждений.
+2. Исправление регрессий прошивки: команда считает регрессию прошивки на плате своей ошибкой и исправляет её до релиза.
+3. Приоритетная облачная сборка: доступ к высокоскоростному серверу сборки для более быстрой компиляции прошивки.
+4. Немедленная доступность: таргеты можно обновлять и переносить в предыдущие релизы. Не нужно ждать следующего релиза, чтобы исправить проблемы или добавить поддержку.
+5. Публичное признание: бренд упоминается и благодарится в экосистеме.
 
-## What the Manufacturer Commits To
+## Что обязуется делать производитель {#what-the-manufacturer-commits-to}
 
-The manufacturer remains the first point of contact for pilots using the board. The Betaflight team does not provide end-user hardware support for any board, Betaflight Supported included. When a manufacturer finds that a problem reported by their customers is a firmware bug, they raise it with us and we work on it with them. For each Betaflight Supported board the manufacturer:
+Производитель остаётся первой точкой обращения для пилотов, использующих плату. Команда Betaflight не оказывает конечным пользователям поддержку по аппаратному обеспечению ни для одной платы, включая Betaflight Supported. Если производитель выясняет, что проблема, о которой сообщили его клиенты, является ошибкой прошивки, он сообщает о ней нам, и мы работаем над ней вместе. Для каждой платы Betaflight Supported производитель:
 
-1. supplies schematics for review, and samples when we ask for them;
-2. names a maintainer for the config;
-3. gives pilots a support contact;
-4. publishes [board documentation](fc_documentation/how-to-create-board-documentation) on the wiki.
+1. предоставляет схемы для проверки и образцы по нашему запросу;
+2. назначает сопровождающего конфигурации;
+3. даёт пилотам контакт для поддержки;
+4. публикует [документацию платы](fc_documentation/how-to-create-board-documentation) в вики.
 
-## Requirements
+## Требования {#requirements}
 
-Targets presented to the config repository for **Betaflight Supported** status need to meet these conditions:
+Таргеты, представленные в репозиторий конфигураций для статуса **Betaflight Supported**, должны соответствовать следующим условиям:
 
-1. Schematics are presented with the prospective config file. If your company requires the schematics to stay private, email them to [cloudtargets@betaflight.com](mailto:cloudtargets@betaflight.com).
+1. Схемы предоставляются вместе с предполагаемым файлом конфигурации. Если ваша компания требует сохранять схемы в тайне, отправьте их по адресу [cloudtargets@betaflight.com](mailto:cloudtargets@betaflight.com).
 
-2. Our team assesses the schematics against the [Manufacturer Design Guidelines](manufacturer-design-guidelines). A design that copies an existing design rather than improving on it, or that shares SPI bus lines or leaves critical functions (gyro, motors) without the timers and DMA they need, is not eligible until it is revised. A new design using anything [not accepted for new designs](hardware-policy#not-accepted-for-new-designs) in the Hardware Policy is not accepted into the cloud build at all.
+2. Наша команда оценивает схемы на соответствие [рекомендациям по проектированию для производителей](manufacturer-design-guidelines). Проект, который копирует существующий, а не улучшает его, либо использует общие линии шины SPI, либо оставляет критичные функции (гироскоп, моторы) без необходимых таймеров и DMA, не допускается, пока не будет переработан. Новый проект, использующий что-либо [не принятое для новых проектов](hardware-policy#not-accepted-for-new-designs) из Политики по аппаратному обеспечению, вообще не принимается в облачную сборку.
 
-3. There is a target fee for our team to go through the review and grant **Betaflight Supported** status in the cloud build system. Contact the team via [cloudtargets@betaflight.com](mailto:cloudtargets@betaflight.com) for details. Hobbyists can contact us on [Discord](https://discord.betaflight.com/invite) or at the same address: we do not charge non-commercial users for target insertion.
+3. За проверку и присвоение статуса **Betaflight Supported** в системе облачной сборки взимается плата за таргет. Подробности — у команды по адресу [cloudtargets@betaflight.com](mailto:cloudtargets@betaflight.com). Хоббисты могут связаться с нами в [Discord](https://discord.betaflight.com/invite) или по тому же адресу: с некоммерческих пользователей мы не берём плату за добавление таргета.
 
-4. Companies that want to collaborate on the design with our team, for performance testing, optimisation and **Betaflight Supported** status, can do so through the [Betaflight Partners Program](https://betaflight.com/docs/sponsors/partners). Details are available by emailing the [team](mailto:partnersprogram@betaflight.com). Members of the programme are exempt from the target fee for new targets released during their partnership term.
+4. Компании, желающие сотрудничать с нашей командой над проектом ради тестирования производительности, оптимизации и статуса **Betaflight Supported**, могут сделать это через [программу Betaflight Partners](https://betaflight.com/docs/sponsors/partners). Подробности — по электронной почте [команды](mailto:partnersprogram@betaflight.com). Участники программы освобождаются от платы за таргет для новых таргетов, выпущенных в течение срока партнёрства.
 
-## Manufacturer Supported
+## Manufacturer Supported {#manufacturer-supported}
 
-The cloud build also carries boards that the team has accepted without Betaflight Supported status. This covers community-submitted "homebrew" boards, manufacturers who prefer to support their boards directly, and boards accepted before this status existed. Every board in the cloud build has been reviewed and accepted by the team. New boards are accepted against the current [Cloud Build Acceptance](hardware-policy#cloud-build-acceptance) criteria, and boards accepted earlier keep their status.
+В облачную сборку также входят платы, которые команда приняла без статуса Betaflight Supported. Это платы-«самоделки» от сообщества, производители, предпочитающие поддерживать свои платы напрямую, и платы, принятые до появления этого статуса. Каждая плата в облачной сборке проверена и принята командой. Новые платы принимаются по текущим критериям [приёма в облачную сборку](hardware-policy#cloud-build-acceptance), а ранее принятые платы сохраняют свой статус.
 
-What that means:
+Что это значит:
 
-1. Config Review: the team reviews the config and accepts it into the config repository, but does not review the design or schematics in depth.
-2. Shown in the App: pilots selecting these targets see "⚠️ Manufacturer supported", with a note to contact the manufacturer for support.
-3. Standard Cloud Build: allocated to a lower-priority build server queue, subject to availability.
-4. Next Release: new targets and changes are included with the next release. There is no backporting to earlier releases.
-5. Manufacturer Support: the manufacturer, or the named maintainer for community boards, supports pilots and keeps the config working.
+1. Проверка конфигурации: команда проверяет конфигурацию и принимает её в репозиторий конфигураций, но не проверяет проект или схемы подробно.
+2. Отображение в приложении: пилоты, выбирающие эти таргеты, видят «⚠️ Manufacturer supported» с примечанием обращаться за поддержкой к производителю.
+3. Стандартная облачная сборка: выделяется в очередь сервера сборки с более низким приоритетом, при наличии доступности.
+4. Следующий релиз: новые таргеты и изменения включаются в следующий релиз. Переноса в предыдущие релизы нет.
+5. Поддержка производителя: производитель или назначенный сопровождающий для плат сообщества поддерживает пилотов и обеспечивает работоспособность конфигурации.
 
-The Betaflight team does not maintain these boards, and as Betaflight moves forward, a board whose maintainer has moved on can stop working. If a release is reported not to work on a board, we withdraw the board from that release and later ones, so that pilots are not caught out. It stays available in the releases known to work.
+Команда Betaflight не сопровождает эти платы, и по мере развития Betaflight плата, чей сопровождающий ушёл, может перестать работать. Если поступает сообщение, что релиз не работает на плате, мы исключаем плату из этого и последующих релизов, чтобы пилоты не оказались в затруднении. Она остаётся доступной в релизах, где, как известно, работает.
 
-## Distributing Your Own Firmware
+## Распространение собственной прошивки {#distributing-your-own-firmware}
 
-None of this limits what a manufacturer may distribute themselves. Betaflight is free software under the GPLv3, and a manufacturer can build firmware for any board, in the cloud build or not, and publish it on their own website for pilots to flash with "Load Firmware [Local]". That firmware is supported by the manufacturer alone. See [Two Routes to Pilots](hardware-policy#two-routes-to-pilots) in the Hardware Policy.
+Ничто из этого не ограничивает то, что производитель может распространять сам. Betaflight — свободное программное обеспечение под GPLv3, и производитель может собрать прошивку для любой платы, входящей или не входящей в облачную сборку, и опубликовать её на своём сайте, чтобы пилоты прошивали её через «Load Firmware [Local]». Такую прошивку поддерживает только производитель. См. [Два пути к пилотам](hardware-policy#two-routes-to-pilots) в Политике по аппаратному обеспечению.

@@ -4,11 +4,11 @@ sidebar_label: Building in Fedora
 title: Building in Fedora
 ---
 
-# Building in Fedora 44
+# Building in Fedora 44 {#building-in-fedora-44}
 
 This guide covers building the Betaflight firmware and configurator on Fedora 44.
 
-## Clone Betaflight Repository and Install Toolchain
+## Clone Betaflight Repository and Install Toolchain {#clone-betaflight-repository-and-install-toolchain}
 
 Install build dependencies (`clang` and `libblocksruntime-devel` are needed for unit tests via `make test`):
 
@@ -28,7 +28,7 @@ $ make configs
 $ make MATEKH743
 ```
 
-## Updating and Rebuilding Firmware
+## Updating and Rebuilding Firmware {#updating-and-rebuilding-firmware}
 
 ```bash
 $ cd betaflight
@@ -38,7 +38,7 @@ $ make configs
 $ make MATEKH743
 ```
 
-## Building the Betaflight Configurator
+## Building the Betaflight Configurator {#building-the-betaflight-configurator}
 
 Install Node.js 24 using [nvm](https://github.com/nvm-sh/nvm):
 
@@ -68,7 +68,7 @@ This starts the development server at `http://localhost:8080/`.
 
 Note: check the [.nvmrc](https://github.com/betaflight/betaflight-configurator/blob/master/.nvmrc) file for the currently required Node.js version.
 
-## Installing Chromium
+## Installing Chromium {#installing-chromium}
 
 The Betaflight Configurator requires a Chromium-based browser for [WebSerial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) support (Firefox does not support WebSerial). Install Chromium via dnf:
 
@@ -78,7 +78,7 @@ $ sudo dnf install chromium
 
 Open `http://localhost:8080/` in Chromium to use the configurator's development build with serial device access.
 
-## Serial Permissions
+## Serial Permissions {#serial-permissions}
 
 If ModemManager is installed, remove it to prevent it from interfering with flight controller connections:
 
@@ -243,7 +243,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="00df", TAG+="uacce
 SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", TAG+="uaccess"
 ```
 
-## Using Devcontainers
+## Using Devcontainers {#using-devcontainers}
 
 Both the [betaflight](https://github.com/betaflight/betaflight) and [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) repositories include `.devcontainer/` configurations that follow the open [Development Container Specification](https://containers.dev/). These provide a fully configured build environment out of the box.
 
@@ -261,7 +261,7 @@ $ sudo dnf install podman
 
 For full details see the [Building with Docker](./Building-with-Docker) guide.
 
-## Using Toolbox Containers
+## Using Toolbox Containers {#using-toolbox-containers}
 
 [Toolbox](https://containertoolbx.org/) provides isolated development containers on Fedora that share your home directory. This is useful for keeping build dependencies separate from your host system.
 
