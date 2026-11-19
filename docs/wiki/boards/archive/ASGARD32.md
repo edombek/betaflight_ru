@@ -1,53 +1,53 @@
-### Firmware targets
+### Таргеты прошивки {#firmware-targets}
 
-- For Asgard32 F4, use `AG3XF4`.
-- For Asgard32 F7, use `AG3XF7`.
+- Для Asgard32 F4 используйте `AG3XF4`.
+- Для Asgard32 F7 используйте `AG3XF7`.
 
-### Known problems and workarounds of Asgard32 F4 and Asgard32 F7.
+### Известные проблемы Asgard32 F4 и Asgard32 F7 и их обходные решения {#known-problems-and-workarounds-of-asgard32-f4-and-asgard32-f7}
 
-1. The pad for LED strip (PB6) does not work due to timer collision with Motor 4.
-   There is a very little choice of pads for workaround;
-   PA2 (TX2, labelled S/A for SmartAudio) is a descent choice.
-   SmartAudio can be moved to one of available timer channels.
-   This workaround configuration is implemented in official releases.
+1. Площадка LED-ленты (PB6) не работает из-за конфликта таймера с мотором 4.
+   Для обхода очень мало подходящих площадок;
+   PA2 (TX2, с маркировкой S/A для SmartAudio) — достойный вариант.
+   SmartAudio можно перенести на один из доступных каналов таймера.
+   Эта конфигурация-обход реализована в официальных релизах.
 
-2. The buzzer function is overloaded with status LED function, and there is no dedicated pad for buzzers.
-   (The BUZ- pad is switched to ground by the status LED signal.)
-   If a buzzer is connected the BUZ-, then beeper beeps on events that normal beeper doesn't beep (like attitude on ground).
-   Workaround is described below
-   ([Adding a (real) beeper function](#adding-a-real-beeper-function).
+2. Функция бипера совмещена с функцией светодиода состояния, и отдельной площадки для бипера нет.
+   (Площадка BUZ- замыкается на землю сигналом светодиода состояния.)
+   Если бипер подключён к BUZ-, он пикает при событиях, при которых обычный бипер не пикает (например, предупреждение о положении на земле).
+   Обходное решение описано ниже
+   ([Добавление настоящей функции бипера](#adding-a-real-beeper-function).
 
-### Pad/Pin function map for Asgard32 F4
+### Карта функций площадок и контактов Asgard32 F4 {#padpin-function-map-for-asgard32-f4}
 
 ![https://user-images.githubusercontent.com/14850998/43266681-f9381526-9126-11e8-974e-eaa5d4129487.png]
 
 [https://github.com/betaflight/betaflight/files/2232258/AG3XF4-function_map-20180626.pdf]
 
-### Adding a (real) beeper function
+### Добавление настоящей функции бипера {#adding-a-real-beeper-function}
 
-The beeper feature is configured but no pin is assigned by default for v3.4.1 and later.
+Функция бипера настроена, но начиная с версии 3.4.1 по умолчанию не назначена на контакт.
 
-To use this facility to drive an actual beeper, you will need one of the followings.
+Чтобы использовать эту возможность для управления реальным бипером, понадобится одно из следующего.
 
-1. External MOSFET switch for self activating beeper/buzzer (the one that beeps only by applying an appropriate voltage at + and -.
+1. Внешний ключ на MOSFET для самовозбуждающегося бипера (того, что пищит только при подаче соответствующего напряжения на + и -).
 
-2. A buzzer unit, such as http://www.mateksys.com/?portfolio=dbuz5v or similar level triggered buzzer.
+2. Бипер, например http://www.mateksys.com/?portfolio=dbuz5v, или аналогичный бипер с управлением уровнем.
 
-To activate it as a level I/O, pick a pin and assign it as a beeper resource. For example, M7 pad (PB14) is a good candidate.
+Чтобы использовать его как обычный выход уровня, выберите контакт и назначьте его ресурсом бипера. Например, хорошо подходит площадка M7 (PB14).
 
 ```text
 resource beeper b14
 ```
 
-Connect selected pad to buzzer's signal pad. For Mateksys unit mentioned above, "B-" is the signal pad.
+Подключите выбранную площадку к сигнальной площадке бипера. У упомянутого бипера Mateksys сигнальная площадка — «B-».
 
-You may need to adjust the polarity of the signal.
+Возможно, потребуется изменить полярность сигнала.
 
 ```text
 set beeper_inversion = OFF # if your beeper beeps when it supposed to be silent
 set beeper_inversion = ON # default
 ```
 
-This is the circuit used for testing.
+Это схема, использованная для тестирования.
 
 ![https://user-images.githubusercontent.com/14850998/36553159-f7805d12-183e-11e8-8e22-8cd2740a53b8.png]

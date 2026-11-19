@@ -1,16 +1,16 @@
-# LUXF4OSD
+# LUXF4OSD {#luxf4osd}
 
-This is an AIO Flight Controller F4 FC with OSD and 30A BLHeli_32 ESC.
-More information on this FC can be found here:
+Это полётный контроллер «всё в одном» на F4 с OSD и ESC BLHeli_32 на 30A.
+Подробнее об этом полётном контроллере:
 http://www.multirotorguide.com/news/lumenier-alpha-aio-flight-controller-f4-fc-with-osd-and-30a-blheli_32-esc/
 
-## iBus and SmartAudio
+## iBus и SmartAudio {#ibus-and-smartaudio}
 
-As this FC has only one UART (UART6) provided as pins, it can be tricky to get iBus (that needs a UART RX) and SmartAudio working at the same time. Here is a solution to get this accomplished:
+Поскольку у этого полётного контроллера только один UART (UART6), выведенный на контакты, настроить одновременную работу iBus (нужен UART RX) и SmartAudio непросто. Вот решение:
 
-1. Solder iBus to the Pad labled RX6 and SmartAudio to the Pad labeled TX6.
-2. Configure iBus in Betaflight as usual for Port 6
-3. Run the following commands in CLI:
+1. Припаяйте iBus к площадке с маркировкой RX6, а SmartAudio — к площадке с маркировкой TX6.
+2. Настройте iBus в Betaflight как обычно для порта 6
+3. Выполните в CLI следующие команды:
 
 `resource PWM 3 NONE`
 
@@ -22,4 +22,4 @@ As this FC has only one UART (UART6) provided as pins, it can be tricky to get i
 
 `save`
 
-4. Now you should find another soft-serial on your ports-tab that you can use to configure SmartAudio
+4. Теперь на вкладке Ports появится ещё один программный последовательный порт, который можно использовать для настройки SmartAudio

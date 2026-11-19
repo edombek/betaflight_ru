@@ -1,16 +1,16 @@
-# Podium F4
+# Podium F4 {#podium-f4}
 
 ![](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Top_25%25.png)
 
-An incredible, beautifully designed racing flight controller.
+Потрясающий, красиво спроектированный гоночный полётный контроллер.
 
-## Описание
+## Описание {#description}
 
-This flight controller was designed for performance and features an integrated 12V/5V regulated power distribution board (PDB). Simply connect power to the board and fly!
+Этот полётный контроллер спроектирован ради производительности и имеет встроенную плату распределения питания (PDB) со стабилизаторами 12V/5V. Достаточно подать питание — и можно лететь!
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RTG6
 - IMU: ICM-20608-G (SPI).
@@ -19,35 +19,35 @@ This flight controller was designed for performance and features an integrated 1
 - VCP: Да
 - Аппаратные UART: 3
 - OSD: Нет
-- Blackbox: Optional
+- Blackbox: опционально
 - PPM/UART общий: UART6
-- Battery Voltage Sensor: Yes, Onboard Voltage sensor.
+- Датчик напряжения батареи: Да, встроенный датчик напряжения.
 - Встроенный стабилизатор напряжения: Да
 - Мосфеты коллекторных моторов: Нет
 - Кнопки: 1 — DFU
 
-## Возможности
+## Возможности {#features}
 
-- Micro USB for STMicro VCP
-- Serial or PPM input
-- Supports up to 4 ESCs
-- Tactile button for booting to STM bootloader
-- Built in SmartPort inverter(UART3)
-- Built in SBUS inverter (UART6)
-- Supports BLHeli Passthrough
-- Supports WS2812 Led Strips
-- Supports 12V and 5V output
+- Micro USB для VCP STMicro
+- Вход Serial или PPM
+- Поддержка до 4 ESC
+- Тактовая кнопка для загрузки в загрузчик STM
+- Встроенный инвертор SmartPort (UART3)
+- Встроенный инвертор SBUS (UART6)
+- Поддержка Passthrough BLHeli
+- Поддержка LED-лент WS2812
+- Выходы 12V и 5V
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-This board is currently in development and can be preordered at [Thrust-UAV](https://Thrust-uav.com).
+Плата сейчас в разработке; предзаказ доступен на [Thrust-UAV](https://Thrust-uav.com).
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware-1}
 
-This hardware is currently closed source, previous iterations may become open source.
+Аппаратная часть сейчас закрыта; предыдущие итерации могут стать открытыми.
 
-## Изображения
+## Изображения {#images}
 
-![Podium Top](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Top.png)
+![Podium, вид сверху](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Top.png)
 
-![Podium Bottom](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Bottom.png)
+![Podium, вид снизу](https://github.com/ThrustUAV/betaflight/blob/master/images/Podium%20Whited%20Bottom.png)

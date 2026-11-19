@@ -1,55 +1,55 @@
-# SP Racing H7 NANO
+# SP Racing H7 NANO {#sp-racing-h7-nano}
 
 The Seriously Pro SPRacingH7NANO flight controller features a 400Mhz H7 CPU that runs twice as fast as the previous generation F7 boards.
-A fast control-loop is what you need for perfect flight performance, the H7 at 400Mhz gives you all the processing power you need.
+Для идеальной лётной производительности нужен быстрый контур управления: H7 на 400 МГц даёт всю необходимую вычислительную мощность.
 
 The SPRacingH7NANO is features a 20x20 mounting pattern, has integrated 5V BEC and 128MB BlackBox logging and has support for
 external OSDs (e.g. via RunCam Camera or CrossFire/CRSF VTX's like the TBS Unify Evo OSD/VTX.)
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingh7nano
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund software development.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку ПО.
 
 Shop here: https://shop.seriouslypro.com/sp-racing-h7-nano
 
-## Предыстория
+## Предыстория {#background}
 
 The SPRacingH7NANO FC is the second STM32H750 based FC to ship with Betaflight. Like the SPRacingH7EXTREME before it, it too uses
 the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from external flash.
 
-See the EXST documentation for more details on the EXST system.
+Подробнее о системе EXST см. документацию EXST.
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
 The SPRacingH7NANO is available in two versions, the NANO-S (solder-pads only) or NANO-E (with connectors for 4in1 ESC + RX + IO)
 
-### SPRacingH7NANO FC board.
+### SPRacingH7NANO FC board. {#spracingh7nano-fc-board}
 
 ![SPRacingH7NANO CPU Side](images/spracingh7nano-cpu.jpg)
 ![SPRacingH7NANO NANO-E and NANO-S](images/spracingh7nano-cpu-e-s.jpg)
 ![SPRacingH7NANO NANO-S solder pads only](images/spracingh7nano-pcb-top.jpg)
 ![SPRacingH7NANO NANO-E with connectors](images/spracingh7nano-pcb-top-with-connectors.jpg)
 
-- STM32H750 CPU, 400MHz inc FPU
-- 128MByte 1GBit NAND flash via QuadSPI
+- CPU STM32H750, 400 МГц, включая FPU
+- NAND-флеш-память 128 МБ (1 Гбит) через QuadSPI
 - Low-noise ICM20602 accelerometer/gyro with dedicated filtering(connected via SPI)
 - 1.0mm thick 4-layer copper gold-plated PCB
-- 2-6S BEC 5V Switching regulator, 1A
+- Импульсный BEC 5V для 2-6S, 1A
 - TVS protection diode (NANO-E: Fitted, NANO-S: optional extra)
 - Transponder circuitry (LED and code available separately)
-- Buzzer circuitry
+- Схема бипера
 - RSSI Analog input
 - 8 motor outputs (NANO-S: 8 on pads, NANO-E: 4 on 4in1 connector, 4 on pads)
 - 1x Dual SPI + GPIO breakout onto stacking connector (NANO-E only)
-- 6 Serial Ports (5x TX+RX + 1x TX only bi-directional)
-- 3 LEDs for 5V, 3V and STATUS (Green, Blue, Red)
+- 6 последовательных портов (5x TX+RX + 1x только TX, двунаправленный)
+- 3 светодиода 5V, 3V и STATUS (зелёный, синий, красный)
 - 26.5x26.5mm PCB with 20mm mounting hole pattern
-- 4mm mounting holes for soft-mount grommets and M3 bolts
-- MicroUSB socket for configuration and ESC programming
+- Крепёжные отверстия 4 мм для мягких демпферов и болтов M3
+- Разъём MicroUSB для настройки и программирования ESC
 - Bootable from External flash.
-- Supplied with 4x soft-mount grommets.
+- В комплекте 4 мягких демпфера.
 - Optionally supplied with 2x JST-SH 8-way IO cables. (NANO-E only)
 - Optionally supplied with 2x PicoBlade 6-way IO cables. (NANO-E only)
 
@@ -70,17 +70,17 @@ The SPRacingH7NANO is available in two versions, the NANO-S (solder-pads only) o
 - 1x solder pads for BOOT
 - 1x solder pads for BIND
 - Cleanflight and Betaflight logos - they're on there, you just have to find them
-- SP Racing logo
+- Логотип SP Racing
 - 1x Additional easter egg!
 
-## Схемы подключения
+## Схемы подключения {#connection-diagrams}
 
-Connection diagrams can be found on the website, here:
+Схемы подключения можно найти на сайте:
 
 http://seriouslypro.com/spracingh7nano#diagrams
 
-## Руководство
+## Руководство {#manual}
 
-The manual can be downloaded from the website, here:
+Руководство можно скачать на сайте:
 
 http://seriouslypro.com/files/SPRacingH7NANO-Manual-latest.pdf

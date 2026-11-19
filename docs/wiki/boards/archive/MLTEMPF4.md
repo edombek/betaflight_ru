@@ -1,17 +1,17 @@
-# MotoLab Tempest F4
+# MotoLab Tempest F4 {#motolab-tempest-f4}
 
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a10242740-88-Angle.jpg)
 
-## Описание
+## Описание {#description}
 
 An F4 flight controller with integrated PDB, OSD, MicroSD, and current sensor
 
-## Спецификации:
+## Спецификации: {#specifications}
 
 - 168MHz STM32F4 version of Tempest
 - 100+A PDB with 200A motor current sensor
 - MPU6000 gyro/acc on SPI bus
-- Betaflight OSD
+- OSD Betaflight
 - Micro SD slot with DMA support
 - Up to 5 serial ports plus USB
 - Up to 6 DShot motor outputs
@@ -36,38 +36,38 @@ Recommended installation is to pre-tin and trim wires, insert them from the bott
 Link to thread:
 https://www.rcgroups.com/forums/showthread.php?2715556-MotoLab-Typhoon-F4-Flight-Controller-and-VTX/page49#post38010951
 
-### Sources
+### Sources {#sources}
 
 - [RocketCityFPV](http://www.rocketcityfpv.com/MotoLab-Tempest-F4-Flight-Controller-FC_p_111.html)
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-tempest-f4-flight-controller)
 
-### Прошивка
+### Прошивка {#firmware}
 
 - Board target: MLTEMPF4
 
 The MLTEMPF4 target is included in Betaflight 3.2 and later releases.
 
-### Troubleshooting and Discussion Thread
+### Troubleshooting and Discussion Thread {#troubleshooting-and-discussion-thread}
 
 https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-Troubleshooting
 
-### Pinout Diagram
+### Распиновка Diagram {#pinout-diagram}
 
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a14563873-224-TempestF4-PinOut.jpg)
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 Manufactured by MotoLab.
 
-## Разработчики
+## Разработчики {#designers}
 
 Moto Moto
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 Moto Moto
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 [MLTYPHF4](MLTYPHF4)

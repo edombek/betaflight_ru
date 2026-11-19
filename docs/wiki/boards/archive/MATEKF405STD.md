@@ -2,52 +2,52 @@
 id: MATEKF405STD
 ---
 
-# MATEKSYS F405-STD
+# MATEKSYS F405-STD {#mateksys-f405-std}
 
-## Описание
+## Описание {#description}
 
-F405+ICM20602, w/ Betaflight OSD & SD Card Slot
+F405 + ICM20602, с OSD Betaflight и слотом SD-карты
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-- MCU: 168MHz STM32F405RGT6
-- IMU: 32K ICM20602 gyro/accelerometer (SPI)
-- Baro: BMP280 (I2C)
-- OSD: BetaFlight OSD w/ AT7456E chip
-- Blackbox: MicroSD card slot (SD/SDHC)
+- MCU: STM32F405RGT6, 168 МГц
+- IMU: гироскоп/акселерометр ICM20602 на 32K (SPI)
+- Баро: BMP280 (I2C)
+- OSD: BetaFlight OSD с микросхемой AT7456E
+- Blackbox: слот microSD (SD/SDHC)
 - VCP, UART1, UART2, UART3, UART4, UART5
-- Built in inverter for SBUS input (UART2-RX)
+- Встроенный инвертор для входа SBUS (UART2-RX)
 - PPM/UART общий: UART2-RX
-- SoftSerial on TX2, S5 or S6 optional
-- Camera control on S6 or DAC optional
-- SmartAudio & Tramp VTX protocol supported
-- Battery Voltage Sensor: 1:10
-- Current Sensor: No (FCHUB-6S, FCHUB-VTX, FCHUB-W option)
-- BEC 5V: No (FCHUB-6S, FCHUB-VTX, FCHUB-W option)
-- LDO 3.3V: Max.300mA
-- I2C1 SDA & SCL: Yes
+- SoftSerial на TX2, S5 или S6 (опционально)
+- Управление камерой на S6 или DAC (опционально)
+- Поддержка протоколов VTX SmartAudio и Tramp
+- Датчик напряжения батареи: 1:10
+- Датчик тока: нет (опция FCHUB-6S, FCHUB-VTX, FCHUB-W)
+- BEC 5V: нет (опция FCHUB-6S, FCHUB-VTX, FCHUB-W)
+- LDO 3.3V: макс. 300 мА
+- I2C1 SDA и SCL: Да
 - LED-лента WS2812: Да
 - Бипер: Да
-- RSSI: Yes
+- RSSI: Да
 
-### Features
+### Возможности {#features}
 
-- 3x LEDs for FC STATUS (Blue, Red) and 3.3V indicator(Red)
-- 6x PWM / DShot outputs without conflict
-- 2x 2812LED outputs option
-- 5x UARTs
-- 1x Group of 5V/G/S1/S2/S3/S4 pads for 4in1 ESC Signal/GND
-- 4x pairs of corner pads for ESC Signal/GND connections (DSHOT compatible)
-- 1x pair I2C1 pads
-- 1x Side-press button for BOOT(DFU) mode
-- 1x 16pin bottom mounted FFC Slot for FCHUB-6S, FCHUB-VTX or FCHUB-W connection
-- 36x36mm PCB with 30.5mm mounting holes
+- 3 светодиода: STATUS контроллера (синий, красный) и индикатор 3.3V (красный)
+- 6 выходов PWM / DShot без конфликтов
+- 2 выхода для светодиодов 2812 (опция)
+- 5 UART
+- 1 группа площадок 5V/G/S1/S2/S3/S4 для сигнала/GND 4-in-1 ESC
+- 4 пары угловых площадок для подключения сигнала/GND ESC (совместимы с DSHOT)
+- 1 пара площадок I2C1
+- 1 кнопка с боковым нажатием для режима BOOT (DFU)
+- 1 слот FFC на 16 контактов с обратной стороны для подключения FCHUB-6S, FCHUB-VTX или FCHUB-W
+- PCB 36x36 мм с крепёжными отверстиями 30.5 мм
 
-w/ 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
+в комплекте 2 плоских гибких кабеля 0.5 мм × 16 контактов длиной 5 см и 4 антивибрационные стойки M3
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 - Matek Systems
   - [F405-STD (NEW)](http://www.mateksys.com/?portfolio=f405-std)
@@ -59,25 +59,25 @@ w/ 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
   - [F405-STD (NEW)](https://www.banggood.com/Matek-F405-OSD-BetaFlight-STM32F405-Flight-Controller-Built-in-OSD-Inverter-for-RC-Multirotor-FPV-Racing-Drone-p-1141282.html)
   - [F405-CTR](http://www.banggood.com/Matek-Systems-BetaFlight-F405-AIO-STM32F405-Flight-Controller-Built-in-PDB-5V2A-9V2A-Dual-BEC-p-1165338.html)
 
-## Разработчики
+## Разработчики {#designers}
 
 Matek Systems www.mateksys.com
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-- Hardware: Matek Systems
+- Аппаратное обеспечение: Matek Systems
 
-## Советы
+## Советы {#tips}
 
-- Included rubber anti-vibration standoffs are necessary to avoid vibration issues.
-- 2812LED_Strip share I2C1_SCL pad as default. Either enable LED_Strip, or enable Baro.
-- 2812LED can be resourced to S7 (PB8) if using Baro the same time.
-- Put a piece of sponge on the barometer to reduce the impact of airflow.
+- Прилагаемые резиновые антивибрационные стойки необходимы, чтобы избежать проблем с вибрациями.
+- По умолчанию LED_Strip 2812 использует площадку I2C1_SCL. Включайте либо LED_Strip, либо баро.
+- Если баро используется одновременно, LED 2812 можно переназначить на S7 (PB8).
+- Положите кусочек поролона на барометр, чтобы снизить влияние воздушных потоков.
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-Setup Guide Matek F405-STD: http://www.mateksys.com/?portfolio=f405-std
+Руководство по настройке Matek F405-STD: http://www.mateksys.com/?portfolio=f405-std
 
-Rcgroups Thread Matek F405: https://www.rcgroups.com/forums/showthread.php?2889298-MATEKSYS-Flight-Controller-F405-OSD-32K-Gyro-5xUARTs-SD-Slot
+Тема на Rcgroups Matek F405: https://www.rcgroups.com/forums/showthread.php?2889298-MATEKSYS-Flight-Controller-F405-OSD-32K-Gyro-5xUARTs-SD-Slot
 
-Matek FC Facebook Group: https://www.facebook.com/groups/1882519175321708/
+Группа Matek FC в Facebook: https://www.facebook.com/groups/1882519175321708/

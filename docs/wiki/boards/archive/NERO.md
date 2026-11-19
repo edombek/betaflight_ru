@@ -1,62 +1,62 @@
-## Описание
+## Описание {#description}
 
-Beautifully simple STM32F7 based flightcontroller. A F7 replacement for the Naze.
+Простой и красивый полётный контроллер на STM32F7. Замена Naze на F7.
 
-![NERO (TOP) - rev1](/img/boards/nero/nero-rev1-top.jpg)
-![NERO (BOTTOM) - rev1](/img/boards/nero/nero-rev1-bottom.jpg)
+![NERO, вид сверху, ревизия 1](/img/boards/nero/nero-rev1-top.jpg)
+![NERO, вид снизу, ревизия 1](/img/boards/nero/nero-rev1-bottom.jpg)
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-- Size: 36x36mm (30.5x30.5 mounting holes)
+- Размер: 36x36 мм (крепёжные отверстия 30.5x30.5)
 - MCU: STM32F722RET6
 - IMU: ICM-20602 (SPI)
 - Прерывание IMU: Да
 - VCP: Да
 - Аппаратные UART: 3
-- OSD: Compatible pin-outs for MinimOSD on UART3 (stackable)
+- OSD: совместимые контакты для MinimOSD на UART3 (можно установить этажом)
 - Blackbox: SD card
 - PPM/UART общий: UART6
-- Battery Voltage Sensor: Yes, directly connected, no wiring necessary (if using pololu on full size)
-- Integrated Voltage Regulator: Pololu piggy back option
-- Button for putting board into DFU mode
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется (если используется Pololu на полноразмерной версии)
+- Встроенный стабилизатор напряжения: опция с надстройкой Pololu
+- Кнопка для перевода платы в режим DFU
 
-### Features
+### Возможности {#features}
 
-- Current Sensor: available as ADC input, but requires shunt circuit on PDB or battery cable.
+- Датчик тока: доступен как вход АЦП, но требует шунта на PDB или в кабеле батареи.
 - Passthrough BLHeli: Да
 - LED-лента WS2811: Да (на выходе мотора 5)
 - Транспондер: Нет
-- SPI (2) is broken out for adding an SPI peripheral, e.g. another GYRO.
+- SPI (2) выведен для подключения периферии SPI, например ещё одного гироскопа.
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-These boards are now currently available. Shipping of pre-orders is occurring now.
+Платы уже доступны. Предзаказы сейчас отправляются.
 
-Available here:
+Доступно здесь:
 
 - [electricwingman.com](https://www.electricwingman.com/nero-f7-flight-controller)
 - [readytoflyquads.com](http://www.readytoflyquads.com/nero-f7-flight-controller)
 
-## Информация о конфигурации
+## Информация о конфигурации {#configuration-information}
 
-### Wiring Diagrams
+### Схемы подключения {#wiring-diagrams}
 
-Main wiring details:
+Основные детали подключения:
 
-![Wiring Diagram - rev1](/img/boards/nero/nero-rev1-wiring.png)
+![Схема подключения, ревизия 1](/img/boards/nero/nero-rev1-wiring.png)
 
-Micro pin details:
+Детали контактов микроконтроллера:
 
-![Micro pins - rev1](/img/boards/nero/nero-rev1-micro-pins.png)
+![Контакты микроконтроллера, ревизия 1](/img/boards/nero/nero-rev1-micro-pins.png)
 
-### Schematics
+### Принципиальные схемы {#schematics}
 
-The pin out for the MCU is provided here, so that it can be used as a reference for others considering developing a board using the same target. This is so targets can be minimised going forward. Hopefully the info will also assist other developers in adding features.
+Здесь приведена распиновка MCU, чтобы её могли использовать как справочник те, кто планирует разрабатывать плату на том же таргете. Это позволит в будущем сокращать число таргетов. Надеемся, информация также поможет другим разработчикам добавлять функции.
 
-![MCU Output Schematic - rev1](/img/boards/nero/nero-rev1-mcu-schematic.png)
+![Схема выводов MCU, ревизия 1](/img/boards/nero/nero-rev1-mcu-schematic.png)
 
-# Other Resources
+# Other Resources {#other-resources}
 
-RC Groups Thread: https://www.rcgroups.com/forums/showthread.php?2734745-NERO-STM32F7-based-FC
+Тема на RC Groups: https://www.rcgroups.com/forums/showthread.php?2734745-NERO-STM32F7-based-FC

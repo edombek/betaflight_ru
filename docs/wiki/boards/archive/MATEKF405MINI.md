@@ -1,24 +1,24 @@
-# MATEKSYS F411-MINI
+# MATEKSYS F411-MINI {#mateksys-f411-mini}
 
 ![Matek F411-MINI](http://www.mateksys.com/downloads/FC/MATEK_F411-MINI.jpg)
 
-## Описание
+## Описание {#description}
 
 F411+MPU6000, w/ BFOSD, No blackbox
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F411CEU6
 - IMU: MPU6000(SPI)
-- OSD: BetaFlight OSD w/ AT7456E chip
+- OSD: BetaFlight OSD с микросхемой AT7456E
 - Compass & Baro: no
 - VCP: Да
 - Hardware UARTS: 1, 2
 - Blackbox: no
 - PPM/UART общий: UART2-RX
-- Battery Voltage Sensor: Yes 1:10
+- Датчик напряжения батареи: Yes 1:10
 - Currsnt Sensor: No (FCHUB-A option)
 - Integrated Voltage Regulator: 5V/2A
 - Мосфеты коллекторных моторов: Нет
@@ -27,26 +27,26 @@ F411+MPU6000, w/ BFOSD, No blackbox
 - LED-лента WS2812: Да
 - Бипер: Да
 
-### Features
+### Возможности {#features}
 
 - Built in inverter for SBUS input (UART1-RX)
 - 6x DShot outputs without conflict
 - VCP, UART1, UART2
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 - Matek Systems
   - [F411-MINI](http://www.mateksys.com/?portfolio=f411-MINI)
 
-## Разработчики
+## Разработчики {#designers}
 
 Matek Systems www.mateksys.com
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-- Hardware: Matek Systems
+- Аппаратное обеспечение: Matek Systems
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 Setup Guide http://www.mateksys.com/?portfolio=f411-MINI
 
@@ -54,7 +54,7 @@ Matek FC Facebook Group: https://www.facebook.com/groups/1882519175321708/
 
 ---
 
-#### Example 5: Setup for Matek F411 mini for Tricopter in Betaflight 3.2.2 by Flashted
+#### Example 5: Setup for Matek F411 mini for Tricopter in Betaflight 3.2.2 by Flashted {#example-5-setup-for-matek-f411-mini-for-tricopter-in-betaflight-322-by-flashted}
 
 If Firmware update is needed on F411, it is best done in the CLI.
 

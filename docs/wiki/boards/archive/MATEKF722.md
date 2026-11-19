@@ -1,54 +1,54 @@
-# MATEKSYS F722-OSD
+# MATEKSYS F722-OSD {#mateksys-f722-osd}
 
 ![MATEKF722](/img/boards/matekf722/MATEKF722-OSD.JPG)
 
-## Описание
+## Описание {#description}
 
-F722+ICM20602, w/ Betaflight OSD & SD Card Slot
+F722 + ICM20602, с OSD Betaflight и слотом SD-карты
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F722
 - IMU: ICM-20602(SPI)
-- OSD: BetaFlight OSD w/ AT7456E chip
-- Compass & Baro: no
+- OSD: BetaFlight OSD с микросхемой AT7456E
+- Компас и баро: нет
 - VCP: Да
-- Hardware UARTS: 1, 2, 3, 4
-- Blackbox: Micro SD Card
+- Аппаратные UART: 1, 2, 3, 4
+- Blackbox: microSD-карта
 - PPM/UART общий: UART2-RX
-- Battery Voltage Sensor: Yes 1:10
-- Currsnt Sensor: No (FCHUB-6S option)
-- Integrated Voltage Regulator: No (FCHUB-6S option)
+- Датчик напряжения батареи: Да, 1:10
+- Датчик тока: нет (опция FCHUB-6S)
+- Встроенный стабилизатор напряжения: нет (опция FCHUB-6S)
 - Мосфеты коллекторных моторов: Нет
 - Кнопки: кнопка BOOT
-- 6 PWM / DShot outputs
+- 6 выходов PWM / DShot
 - LED-лента WS2812: Да
 - Бипер: Да
 
-### Features
+### Возможности {#features}
 
-- 32K Gyro ICM-20602
-- Support Gyro sample rate 32K & PID Loop 32K
-- SD Card Slot
-- VCP, UART1, UART2, UART3 & UART4
-- w/ Anti-vibration Standoffs
+- Гироскоп ICM-20602 на 32K
+- Поддержка частоты выборки гироскопа 32K и цикла PID 32K
+- Слот SD-карты
+- VCP, UART1, UART2, UART3 и UART4
+- с антивибрационными стойками
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 Matek Systems http://www.mateksys.com/?portfolio=f722-osd
 
-## Разработчики
+## Разработчики {#designers}
 
 Matek Systems www.mateksys.com
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-- Hardware: Matek Systems
+- Аппаратное обеспечение: Matek Systems
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 Руководство по настройке:
 
-Rcgroups Thread:
+Тема на Rcgroups:

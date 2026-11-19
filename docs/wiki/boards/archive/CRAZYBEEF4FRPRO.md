@@ -1,32 +1,32 @@
-# CrazyBee F4 FR Pro
+# CrazyBee F4 FR Pro {#crazybee-f4-fr-pro}
 
 ![CrazyBee F4 FR Pro front](images/CrazyBeeF4FRProTop.jpg)
 ![CrazyBee F4 FR Pro back](images/CrazyBeeF4FRProBot.jpg)
 
-## Описание
+## Описание {#description}
 
 CrazyBee F4 FR Pro flight controller is a Highly integrated board(Receiver/4in1 ESC/OSD/Current Sensor) for 1~2S Whoop brushless racing drone.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware and Features
+### Аппаратное обеспечение и возможности {#hardware-and-features}
 
-- MCU: STM32F411CEU6 (100MHZ, 512K FLASH)
+- MCU: STM32F411CEU6 (100 МГц, 512 КБ флеш-памяти)
 - IMU: MPU6000 (SPI)
 - OSD: Betaflight OSD
 - Датчик напряжения батареи: да
-- Power supply: 1-2S battery input (DC 3.5-8.7V)
+- Питание: вход для батареи 1-2S (пост. ток 3.5-8.7V)
 - Built-in 5V 1A Buck / Boost with LC filter
-- Integrated Current sensor：Max 28A,Current meter scale set to 1175
+- Встроенный датчик тока: макс. 28A, масштаб измерителя тока 1175
 - Built-in SPI FrSky receiver with telemetry(D8/D16 switchable)
-- Integrated inverter for sbus(when use external rx) in UART1 RX
-- Integrated 4x Blheli_s ESC: Max 5A per ESC(EMF8BB21F16G)
-- ESC Connector: 3-pin, PicoBlade 1.25mm pitch
-- Beeper output: 2-pin, soldering pad
-- 4 Rx Indicating LEDs: 2 x red and 2 x white
-- Board size: 28.5 \* 28.5mm
+- Встроенный инвертор для SBUS (при использовании внешнего RX) на UART1 RX
+- Встроенный 4-in-1 ESC Blheli_s: макс. 5A на ESC (EMF8BB21F16G)
+- Разъём ESC: 3-контактный, PicoBlade с шагом 1.25 мм
+- Выход бипера: 2-контактная площадка для пайки
+- 4 индикаторных светодиода RX: 2 красных и 2 белых
+- Размер платы: 28.5 \* 28.5 мм
 
-## Сопоставление ресурсов
+## Сопоставление ресурсов {#resource-mapping}
 
 | Метка            | Контакт | Timer     | DMA | По умолчанию | Note |
 | ---------------- | ------- | --------- | --- | ------------ | ---- |
@@ -58,16 +58,16 @@ CrazyBee F4 FR Pro flight controller is a Highly integrated board(Receiver/4in1 
 | UART2 TX         | PA2     |           |     |              |      |
 | UART2 RX         | PA3     |           |     |              |      |
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 - Manufacturers: http://www.happymodel.cn/
-- Distributors: Will add soon...
+- Дистрибьюторы: будут добавлены позже...
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 FRSKY Version:
 
@@ -77,6 +77,6 @@ FRSKY Version:
 - On FrSky D, the TELEMETRY feature causes occasional dropouts, depending on how many sensors (BARO, GPS, ...) are enabled, probably due to a timing overrun;
 - On FrSky X, the TELEMETRY feature causes hard lockups due to a bug in the telemetry generation code.
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 - User Manual: http://www.happymodel.cn/wp-content/uploads/2019/01/CrazyBee-F4FR-Pro-Frsky-version-Manual-.pdf

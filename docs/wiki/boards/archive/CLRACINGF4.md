@@ -1,61 +1,61 @@
-# CL_RACING AIO F4
+# CL_RACING AIO F4 {#cl_racing-aio-f4}
 
-## Описание
+## Описание {#description}
 
-- F4 chip+ OSD + PDB + SD card adapter
+- Чип F4 + OSD + PDB + адаптер SD-карты
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 _(заполните характеристики аппаратного обеспечения и добавьте всё, чего нет в списке)_
 
 - MCU: STM32F4
 - IMU: MPU-6000
-- IMU Interrupt:YES
+- Прерывание IMU: Да
 - BARO: Нет
 - VCP: Да
 - Аппаратные UART: 4
-- OSD: uses a AB7456 chip
-- Blackbox: SD Card
-- PPM/UART NOT Shared: Yes
-- Battery Voltage Sensor: 10:1
-- Current sensor: 0.5 mOhm, 250 Current scale in the setting
-- Integrated Voltage Regulator: 1.2A 5v
-- build_in filterd 7.86v BEC FOR video tx (800mw MAX)and camera
+- OSD: микросхема AB7456
+- Blackbox: SD-карта
+- PPM/UART не совмещены: Да
+- Датчик напряжения батареи: 10:1
+- Датчик тока: 0.5 мОм, масштаб тока 250 в настройках
+- Встроенный стабилизатор напряжения: 5V 1.2A
+- встроенный BEC 7.86V с фильтром для видеопередатчика (макс. 800 мВт) и камеры
 
-### Features
+### Возможности {#features}
 
-- CL_RACING F4 AIO borad has
-- onboard BEC
-- LC filter for camera and vtx.
-- All pads design no through hole pin header.
-- Betaflight OSD build in.
-- Current sensor
-- Build in Sbus inverter
-- 120A Continues current rated PDB. 160A burst for 10s
+- Плата CL_RACING F4 AIO имеет
+- встроенный BEC
+- LC-фильтр для камеры и VTX.
+- Всё выполнено площадками, без штыревых разъёмов.
+- Встроенный OSD Betaflight.
+- Датчик тока
+- Встроенный инвертор SBUS
+- PDB рассчитана на длительный ток 120A и импульс 160A в течение 10 с
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-- www.clrpowered.com (website under construction at this moment)
+- www.clrpowered.com (сайт сейчас в разработке)
 
-## Разработчики
-
-- bnn1044
-
-## Сопровождающие
+## Разработчики {#designers}
 
 - bnn1044
 
-## Похожие таргеты
+## Сопровождающие {#maintainers}
 
-- 99% identical to OmnibusF4SD, Same input and output, but in PDB style motor layout
-- Function and features are the same as OmnibusF4SD, added more uarts and sepreate PPM from the uart
+- bnn1044
 
-## Варианты
+## Похожие таргеты {#similar-targets}
 
-## Другие ресурсы
+- На 99% идентична OmnibusF4SD: те же входы и выходы, но с компоновкой моторов в стиле PDB
+- Функции и возможности те же, что у OmnibusF4SD, добавлено больше UART, а PPM отделён от UART
+
+## Варианты {#variants}
+
+## Другие ресурсы {#other-resources}
 
 Руководство по настройке:
 
-## Изображение
+## Изображение {#image}

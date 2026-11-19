@@ -1,17 +1,17 @@
-# FOXEERF405
+# FOXEERF405 {#foxeerf405}
 
-The FOXEERF405 described here:
+Описанная здесь плата FOXEERF405:
 
-This board use the STM32F405RGT6 microcontroller and have the following features:
+Эта плата использует микроконтроллер STM32F405RGT6 и имеет следующие возможности:
 
-- 1024K bytes of flash memory,192K bytes RAM,168 MHz CPU/210 DMIPS
-- The 16M byte SPI flash for data logging
+- 1024 КБ флеш-памяти, 192 КБ RAM, CPU 168 МГц/210 DMIPS
+- SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
-- Stable voltage regulation,9V/2A DCDC BEC for VTX/camera etc.And could select 5v/9v with pad
+- Стабильная стабилизация напряжения, DCDC BEC 9V/2A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
 - Последовательный интерфейс LED (LED_STRIP)
-- VBAT/CURR/RSSI sensors input
-- Suppose IRC Tramp/SmartAudio/FPV Camera Control/FPORT/telemetry
-- Supports SBus, Spektrum1024/2048, PPM. No external inverters required (built-in).
+- Вход датчиков VBAT/CURR/RSSI
+- Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии
+- Поддержка SBus, Spektrum1024/2048, PPM. Внешние инверторы не нужны (встроены).
 - Поддержка подключения устройств I2C (баро/компас/OLED и т. п.)
 - Поддержка GPS
-- Supports MPU6000 or ICM20689
+- Поддерживает MPU6000 или ICM20689

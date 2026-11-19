@@ -1,22 +1,22 @@
-## OMNIBUS F4 Pro Corners
+## OMNIBUS F4 Pro Corners {#omnibus-f4-pro-corners}
 
-## Примечания
+## Примечания {#notes}
 
-- 3.2.0: Programmable inverter on UART3 (controlled by PC9) is configured, but not activated by default as it interfere with other usages of PC9; users must activate it by `resource INVERTER 3 C09` (see example below).
+- 3.2.0: программируемый инвертор на UART3 (управление PC9) настроен, но по умолчанию не активирован, так как конфликтует с другим использованием PC9; включить его можно командой `resource INVERTER 3 C09` (см. пример ниже).
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
-- Variant of OMNIBUS F4 Pro (OMNIBUSF4SD target). Please refer to OMNIBUS F4 wiki page for additional information.
-- Still uses OMNIBUSF4SD target.
-- Two dual inverters, on UART3 (controlled by PC9) and UART6 (controlled by PC8); supports SBUS and native SmartPort (requires a diode for SmartPort).
-- UART1_RX can be connected to ESC telemetry via jumper.
+- Вариант OMNIBUS F4 Pro (таргет OMNIBUSF4SD). Дополнительную информацию см. на странице вики OMNIBUS F4.
+- По-прежнему использует таргет OMNIBUSF4SD.
+- Два двойных инвертора: на UART3 (управление PC9) и UART6 (управление PC8); поддерживаются SBUS и «родной» SmartPort (для SmartPort нужен диод).
+- UART1_RX можно подключить к телеметрии ESC перемычкой.
 
-## Configuration Example 1
+## Пример конфигурации 1 {#configuration-example-1}
 
-- UART1 ESC Telemetry
-- UART3 SBUS
-- UART6 SmartPort (Inverted, TX-Inline-Diode)
-- SOFTSERIAL1 SmartAudio
+- UART1 — телеметрия ESC
+- UART3 — SBUS
+- UART6 — SmartPort (инвертированный, диод в линии TX)
+- SOFTSERIAL1 — SmartAudio
 
 ![](https://user-images.githubusercontent.com/14850998/29904533-3ec5c1f6-8e44-11e7-879f-e1b433b4d8f1.jpg)
 
@@ -46,15 +46,15 @@ set battery_meter = ADC
 set tlm_halfduplex = OFF
 ```
 
-## Configuration Example 2
+## Пример конфигурации 2 {#configuration-example-2}
 
-- UART1 ESC Telemetry
-- UART3 SBUS
-- UART6 Free (for e.g. GPS)
-- SOFTSERIAL1 Smartport (UART TX1 pad)
-- SOFTSERIAL2 IRC Tramp (M5 pad)
+- UART1 — телеметрия ESC
+- UART3 — SBUS
+- UART6 — свободен (например, для GPS)
+- SOFTSERIAL1 — SmartPort (площадка UART TX1)
+- SOFTSERIAL2 — IRC Tramp (площадка M5)
 
-![Omnibus F4 Pro Corner wiring diagram](https://github.com/stsa64/Quadcopter/blob/master/Omnibus%20F4%20pro%20corner%20diagram.jpg)
+![Схема подключения Omnibus F4 Pro Corner](https://github.com/stsa64/Quadcopter/blob/master/Omnibus%20F4%20pro%20corner%20diagram.jpg)
 
 ```
 # Betaflight / OMNIBUSF4SD (OBSD) 3.2.5 Feb 11 2018 / 00:49:36 (6e69ff00c) MSP API: 1.36

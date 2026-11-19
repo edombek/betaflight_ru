@@ -1,25 +1,25 @@
-# TMOTOR F4
+# TMOTOR F4 {#tmotor-f4}
 
-## Описание
+## Описание {#description}
 
-One of the main considerations while designing the TMOTOR F4 was to provide users the maximum amount of UARTs, as well as motor outputs, while retaining maximum efficiency, a careful choice of pinmap allowed to run 6-8 DSHOT motors off just 2 timers, while breaking out all the 6 UARTs that the STM32F405 provides.
-Plug & play connectivity with most popular 4in1 ESCs.
+Одна из главных задач при проектировании TMOTOR F4 — дать пользователю максимум UART и выходов моторов при максимальной эффективности: тщательно подобранная карта контактов позволяет работать 6-8 моторам DSHOT всего на двух таймерах и при этом вывести все 6 UART, которые есть у STM32F405.
+Подключение «из коробки» к большинству популярных 4-in-1 ESC.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405
-- IMU: ICM-20602 or MPU-6000
-- 6 DSHOT motors outputs, 8 by remapping UART6 as M7 & 8, using just 2 timers
-- BMP280 SPI
-- 6 hardware UARTs, UART5 with a controllable inverter for SBUS, USART1 with bidirectional inverter for FPORT/SPORT
-- Onboard regulator supports up to 6S
-- Dataflash blackbox
-- External I2C port
-- JST-SH 10 pin 4in1 ESC plug
+- IMU: ICM-20602 или MPU-6000
+- 6 выходов моторов DSHOT (8 при переназначении UART6 как M7 и M8) всего на двух таймерах
+- BMP280 по SPI
+- 6 аппаратных UART; UART5 с управляемым инвертором для SBUS, USART1 с двунаправленным инвертором для FPORT/SPORT
+- Встроенный стабилизатор поддерживает до 6S
+- Blackbox на dataflash
+- Внешний порт I2C
+- Разъём JST-SH на 10 контактов для 4-in-1 ESC
 
-## Разработчики и сопровождающие
+## Разработчики и сопровождающие {#designers--maintainers}
 
 T-Motor FPV (https://www.facebook.com/rctigermotor/)
 

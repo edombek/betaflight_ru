@@ -1,18 +1,18 @@
-# OMNIBUSF4SD
+# OMNIBUSF4SD {#omnibusf4sd}
 
-## Описание
+## Описание {#description}
 
-This is a variant of the other [OmnibusF4](/docs/wiki/boards/archive/OMNIBUSF4) boards with a slightly different configuration.
+Это вариант других плат [OmnibusF4](/docs/wiki/boards/archive/OMNIBUSF4) с несколько иной конфигурацией.
 
-This target applies to many variants, including 20x20 boards without an SD reader.
+Этот таргет подходит ко многим вариантам, включая платы 20x20 без SD-ридера.
 
-## Note about I2c
+## Примечание о I2C {#note-about-i2c}
 
-In Betaflight's config file, UART3 Tx and Rx are set to B10 and B11 respectively in the config file.
+В конфигурационном файле Betaflight выводы UART3 Tx и Rx заданы как B10 и B11 соответственно.
 
-However, on some boards, the i2c SCL and SDA pads are connected in parallel to pads for TX3 and RX3. Obviously only one of the two functions can work at the same time.
+Однако на некоторых платах площадки i2c SCL и SDA соединены параллельно с площадками TX3 и RX3. Очевидно, что одновременно может работать только одна из двух функций.
 
-If you want to run a mag or other i2c device on a board like this, wire SCL to the TX3/SCL pad, and SDA to the RX3/SDA pad, and reconfigure Betaflight as follows:
+Если вы хотите использовать компас или другое устройство i2c на такой плате, подключите SCL к площадке TX3/SCL, а SDA — к RX3/SDA, и перенастройте Betaflight так:
 
 ```
 resource SERIAL_TX 3 none
@@ -22,7 +22,7 @@ resource SERIAL_RX 3 none
 resource I2C_SDA 1 B11
 ```
 
-To revert to normal
+Чтобы вернуть обычную конфигурацию:
 
 ```
 resource I2C_SCL 1 none
@@ -32,6 +32,6 @@ resource I2C_SDA 1 none
 resource serial_rx 3 B11
 ```
 
-It may be necessary to attach a 2.2k pull-up resistor from 3.3V to each of the SDA and SCL lines, but this is not always needed.
+Может потребоваться подтягивающий резистор 2.2 кОм от 3.3V к каждой из линий SDA и SCL, но это нужно не всегда.
 
-For more information see https://docs.px4.io/v1.12/en/flight_controller/omnibus_f4_sd.html
+Дополнительная информация: https://docs.px4.io/v1.12/en/flight_controller/omnibus_f4_sd.html

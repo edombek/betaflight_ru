@@ -1,35 +1,35 @@
-# Nucleo H743 - RAM Based
+# Nucleo H743 — запуск из RAM {#nucleo-h743---ram-based}
 
-This target for the Nucleo H743 is loaded entirely into the MCU RAM, thus facilitating quick turnaround development testing, without subjecting the flash storage to wear.
+Этот таргет для Nucleo H743 полностью загружается в RAM микроконтроллера, что позволяет быстро проводить тестовые сборки при разработке и не изнашивать флеш-память.
 
-In order to flash / run it, the ST-Link tool available from ST Microelectronics has to be used.
+Для прошивки и запуска нужно использовать утилиту ST-Link от ST Microelectronics.
 
-## Board preparation
+## Подготовка платы {#board-preparation}
 
-For the MCU to run the firmware from RAM after a reset, the boot address has to be changed:
+Чтобы после сброса микроконтроллер запускал прошивку из RAM, нужно изменить адрес загрузки:
 
-- open the 'Option Bytes' dialog:
+- откройте диалог «Option Bytes»:
 
-!['Option Bytes' menu entry](images/NUCLEOH743_RAMBASED_option_bytes.png)
+![Пункт меню «Option Bytes»](images/NUCLEOH743_RAMBASED_option_bytes.png)
 
-- set the high word of BOOT_ADD0 to `0x2401`:
+- установите старшее слово BOOT_ADD0 в `0x2401`:
 
-![set boot address](images/NUCLEOH743_RAMBASED_boot_address.png)
+![Установка адреса загрузки](images/NUCLEOH743_RAMBASED_boot_address.png)
 
-- click 'Apply'.
+- нажмите «Apply».
 
-## Установка
+## Установка {#installation}
 
-Since the firmware image is only stored in RAM, this has to be done after every power cycle of the board.
+Поскольку образ прошивки хранится только в RAM, это нужно делать после каждого включения платы.
 
-- open the 'Program' dialog:
+- откройте диалог «Program»:
 
-!['Program' menu entry](images/NUCLEOH743_RAMBASED_program.png)
+![Пункт меню «Program»](images/NUCLEOH743_RAMBASED_program.png)
 
-- click 'Browse', select the 'NUCLEOH743_RAMBASED' hex image;
-- make sure 'Reset after programming' is checked;
-- click 'Start' to start programming:
+- нажмите «Browse» и выберите hex-образ «NUCLEOH743_RAMBASED»;
+- убедитесь, что отмечен пункт «Reset after programming»;
+- нажмите «Start», чтобы начать прошивку:
 
-![load / run the program](images/NUCLEOH743_RAMBASED_run.png)
+![Загрузка и запуск программы](images/NUCLEOH743_RAMBASED_run.png)
 
-- After programming has completed the firmware will be run.
+- После завершения прошивки прошивка будет запущена.

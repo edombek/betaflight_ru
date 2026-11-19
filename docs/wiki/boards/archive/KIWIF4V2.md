@@ -1,14 +1,14 @@
-# KIWI F4 V2
+# KIWI F4 V2 {#kiwi-f4-v2}
 
 ![Flight Controller](http://i.imgur.com/1XKRUdq.jpg)
 
-## Описание
+## Описание {#description}
 
 MPU-6000 F4 flight controller with stackable PDB. Integrated 12V and 5V regulators. Built-in OSD, S.Port inverter, SD Card slot.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 | Hardware      | Part Number                                                           | Примечания                             |
 | ------------- | --------------------------------------------------------------------- | -------------------------------------- |
@@ -18,24 +18,24 @@ MPU-6000 F4 flight controller with stackable PDB. Integrated 12V and 5V regulato
 | 12V Regulator | [NCP1117 17-12G](https://www.onsemi.com/pub/Collateral/NCP1117-D.PDF) | LDO Linear: 1A Max                     |
 | 5V Regulator  | [LMR14206](http://www.ti.com/lit/ds/symlink/lmr14206.pdf)             | Switching Freq: 1.25MHz                |
 
-| Features       | Yes/No |
-| -------------- | ------ |
-| Barometer      | No     |
-| VCP            | Yes    |
-| OSD            | Yes    |
-| SD Card        | Yes    |
-| Voltage Sensor | Yes    |
-| Current Sensor | Yes    |
-| Boot Button    | Yes    |
+| Features          | Yes/No |
+| ----------------- | ------ |
+| Barometer         | No     |
+| VCP               | Yes    |
+| OSD               | Yes    |
+| SD Card           | Yes    |
+| Датчик напряжения | Да     |
+| Current Sensor    | Yes    |
+| Boot Button       | Yes    |
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-## Участники
+## Участники {#contributors}
 
 [FlyingLemonFPV](https://github.com/flyinglemonfpv) - Board Designer
 [MiddleMan5](https://github.com/MiddleMan5) - Documentation
 
-## Варианты
+## Варианты {#variants}
 
 [Kiwi F4](KIWIF4)
 
@@ -45,18 +45,18 @@ V2 improved upon the Kiwi F4 by adding an SD Card slot, moving the IMU closer to
 
 A cheaper variant of the Kiwi F4 V2 that removes the PDB socket, the OSD, and the video line filters.
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-### Troubles Entering Bootloader Mode (DFU):
+### Troubles Entering Bootloader Mode (DFU): {#troubles-entering-bootloader-mode-dfu}
 
 Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
 
-### Voltage and Current Scaling:
+### Voltage and Current Scaling: {#voltage-and-current-scaling}
 
 Flying Lemon said to use the following for scale:
 voltage 57, current 444 offset 11.
 
-## Сопоставление ресурсов
+## Сопоставление ресурсов {#resource-mapping}
 
 **BF 3.2.5**
 
@@ -83,7 +83,7 @@ voltage 57, current 444 offset 11.
 |                       |         |       |     |              |      |
 |                       |         |       |     |              |      |
 
-### SPI3 (MAX7456)
+### SPI3 (MAX7456) {#spi3-max7456}
 
 | Метка         | Контакт | Timer | DMA | По умолчанию | Note |
 | ------------- | ------- | ----- | --- | ------------ | ---- |
@@ -92,16 +92,16 @@ voltage 57, current 444 offset 11.
 | SPI3_MISO_PIN | PC11    |       |     |              |      |
 | SPI3_MOSI_PIN | PC12    |       |     |              |      |
 
-### I2C (Disabled by Default)
+### I2C (Disabled by Default) {#i2c-disabled-by-default}
 
 | Метка      | Контакт | Timer | DMA | По умолчанию | Note |
 | ---------- | ------- | ----- | --- | ------------ | ---- |
 | I2C_C1_SCL | PB6     |       |     |              |      |
 | I2C_C1_SDA | PB7     |       |     |              |      |
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-### Enable Camera Control:
+### Enable Camera Control: {#enable-camera-control}
 
 1. See [this page](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation) for setting up your camera.
 2. After configuring your hardware (RC Filter) solder your OSD control wire to the VTX.CLK pad (PIN B06).

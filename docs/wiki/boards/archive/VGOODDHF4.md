@@ -1,59 +1,59 @@
-# VGOODDHF4
+# VGOODDHF4 {#vgooddhf4}
 
-## Описание
+## Описание {#description}
 
-- F4chip+ OSD + 16MB Flash
-- Beautifully simple STM32F4 based flightcontroller.
+- Чип F4 + OSD + флеш-память 16 МБ
+  Простой и красивый полётный контроллер на STM32F4.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F4
 - IMU: MPU6000 (SPI)
 - Прерывание IMU: Да
-- BARO: NO BARO
+- BARO: нет
 - VCP: Да
 - Аппаратные UART: 3
-- OSD: Yes
-- Blackbox: Yes(128Mbit on board flash)
-- PPM/UART Shared: UART1
-- Battery Voltage Sensor: 10:1
-- Integrated Voltage Regulator: SBEC 5V 3A
-- Buttons: Button for putting board into DFU mode
+- OSD: Да
+- Blackbox: Да (встроенная флеш-память 128 Мбит)
+- Общий PPM/UART: UART1
+- Датчик напряжения батареи: 10:1
+- Встроенный стабилизатор напряжения: SBEC 5V 3A
+- Кнопки: кнопка для перевода платы в режим DFU
 
-### Features
+### Возможности {#features}
 
-- SBUS/PPM input (Pinheaders)SBUS port (via inverter), this pin is also shared with the PPM pin.
-- 4PWM output
-- 5v 3a SBEC
-- WS2811 Led Strip
-- On-Board OSD (controlled by Betaflight, FC over SPI bus)
-- Current Sensor Interface
-- Button for putting board into DFU mode
+- Вход SBUS/PPM (штыревые разъёмы); порт SBUS (через инвертор), этот контакт также совмещён с контактом PPM.
+- 4 выхода PWM
+- SBEC 5V 3A
+- LED-лента WS2811
+- OSD на плате (управляется Betaflight, контроллер по шине SPI)
+- Интерфейс датчика тока
+- Кнопка для перевода платы в режим DFU
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-## Разработчики
+## Разработчики {#designers}
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 VGOODDHF4
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
-## Варианты
+## Варианты {#variants}
 
-- 99% identical to OmnibusF4
-- Differences:
-  with a 16MB flash on board for blackbox
+- На 99% идентична OmnibusF4
+- Отличия:
+  встроенная флеш-память 16 МБ для blackbox
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководство по настройке:
 
-Rcgroups Thread:
+Тема на Rcgroups:
 
-## Изображение
+## Изображение {#image}

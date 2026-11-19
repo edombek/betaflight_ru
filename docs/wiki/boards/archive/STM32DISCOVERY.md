@@ -1,4 +1,4 @@
-# STM32 Discovery
+# STM32 Discovery {#stm32-discovery}
 
 STM32Discovery boards are relatively cheap boards featuring STM32 MCUs manufactured and distributed by [STMicroelectronics](https://www.st.com/). They are known as "tinkerer boards", not specifically as flight controllers, as they can be used for a variety of things. They are bigger and heavier than standard flight controllers, feature plug pins for ease of use and quick changes, no soldering required.
 
@@ -6,7 +6,7 @@ They come with different MCUs and in different sizes, however pin-outs are very 
 
 Solid documentation is provided by STMicroelectronics.
 
-## Таргеты
+## Таргеты {#targets}
 
 | Target               | MCU           | Documentation                                                                                                                                                                                                                                                             |
 | -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@ Hardware specifications, peripherals, pinouts and all other data can be found in
 
 _Note: Not all pin-outs seem to be listed in the User Manual, double-checking in MCU Datasheet is recommended._
 
-### Pins
+### Pins {#pins}
 
 | Функция        | F3   | F4   | F411 |
 | -------------- | ---- | ---- | ---- |
@@ -47,9 +47,9 @@ _Note: Not all pin-outs seem to be listed in the User Manual, double-checking in
 
 _Note: `/` means not supported or configured._
 
-## Настройка
+## Настройка {#setup}
 
-### Flash
+### Flash {#flash}
 
 - Connect board using `ST-LINK` labelled port (usually Mini-B USB connector)
 
@@ -62,11 +62,11 @@ _Note: `/` means not supported or configured._
 
 - Install and use [STM32 ST-LINK utility](https://www.st.com/en/development-tools/stsw-link004.html)
 
-### Connect Configurator
+### Connect Configurator {#connect-configurator}
 
 - Connect board using `USER` labelled port (usually Micro-AB or secondary Mini-B USB connector)
 
-## Example Assembly
+## Example Assembly {#example-assembly}
 
 As an example of full assembly, [feriCopterV1](https://github.com/Nailim/feriCopterV1) is completely custom built drone as part of a student project. Includes simple 3D printed frame, parts list, assembly and pin connection instructions, providing a great entry-point to anyone who wants to assemble their own little drone cheaply and learn more about how everything works.
 
@@ -79,7 +79,7 @@ It is based on `STM32F3DISCOVERY` target, required changes in Configurator are n
 | Mixer    | Quad X 1234  |
 | Receiver | PPM RX input |
 
-### F411 Changes
+### F411 Changes {#f411-changes}
 
 - Inversed Front/Back (Front is Back and Back is Front).
 - Frame requires minor incision to fit different jumper location.

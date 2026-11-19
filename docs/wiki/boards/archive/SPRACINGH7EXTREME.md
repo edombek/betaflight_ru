@@ -1,39 +1,39 @@
-# SP Racing H7 EXTREME
+# SP Racing H7 EXTREME {#sp-racing-h7-extreme}
 
 The Seriously Pro SPRacingH7EXTREME flight controller features a 400Mhz H7 CPU that runs twice as fast as the previous generation F7 boards.
-A fast control-loop is what you need for perfect flight performance, the H7 at 400Mhz gives you all the processing power you need.
+Для идеальной лётной производительности нужен быстрый контур управления: H7 на 400 МГц даёт всю необходимую вычислительную мощность.
 
 The SPRacingH7EXTREME has integrated OSD (on-screen-display) and PDB (power distribution board) and features all the latest technologies available.
 
-Full details available on the website, here:
+Полная информация на сайте:
 
 http://seriouslypro.com/spracingh7extreme
 
-Purchasing boards directly from SeriouslyPro / SP Racing and official retailers helps fund software development.
+Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку ПО.
 
 Shop here: https://shop.seriouslypro.com/sp-racing-h7-extreme
 
-## Предыстория
+## Предыстория {#background}
 
 The SPRacingH7EXTREME FC is the first STM32H750 based FC to ship with Betaflight. It is unique among Cleanflight/Betaflight based FCs as it is the first
 to use the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from either external flash or via SD card.
 
-See the EXST documentation for more details on the EXST system.
+Подробнее о системе EXST см. документацию EXST.
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
 The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows fitting of TBS Unify Pro or FX578-2-SPI VTX modules.
 
 1. SPRacingH7EXTREME FC/PDB - https://shop.seriouslypro.com/sp-racing-h7-extreme
 2. SPRacingStackingVTX - https://shop.seriouslypro.com/sp-racing-f7-vtx-board-without-vtx-module
 
-### SPRacingH7EXTREME FC/PDB board.
+### SPRacingH7EXTREME FC/PDB board. {#spracingh7extreme-fcpdb-board}
 
 ![SPRacingH7EXTREME top](images/spracingh7extreme-pcb-top.jpg)
 ![SPRacingH7EXTREME bottom](images/spracingh7extreme-pcb-bottom.jpg)
 
-- STM32H750 CPU, 400MHz inc FPU
-- 128MByte 1GBit NAND flash via QuadSPI
+- CPU STM32H750, 400 МГц, включая FPU
+- NAND-флеш-память 128 МБ (1 Гбит) через QuadSPI
 - 2x Low-noise ICM20602 accelerometer/gyro with dedicated VREG (connected via SPI)
 - BMP388 Barometer - bottom mounted for wind isolation (I2C + interrupt)
 - OSD with customisable layout, profiles and configuration menu system
@@ -42,23 +42,23 @@ The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows f
 - MicroSD card slot (SD/SDHC, up to 32GB) connected via 4-Bit SDIO
 - Durable 1.6mm thick 6-layer copper gold-plated PCB with cutouts for battery wires
 - Current sensor/Amperage meter (110A)
-- 2-6S BEC 5V Switching regulator, 1A
+- Импульсный BEC 5V для 2-6S, 1A
 - TVS protection diode
 - Dedicated 500mA VREG for gyros with extra filter capacitors
 - Second 500mA VREG for CPU, and other peripherals
 - Transponder circuitry (LED and code available separately)
-- Buzzer circuitry
+- Схема бипера
 - RSSI Analog and PWM circuit
 - 12 motor outputs (4 by motor pads, 4 in the middle, and 4 on stacking connector)
 - 1x SPI breakout onto stacking connector
-- 6 Serial Ports (5x TX+RX + 1x TX only bi-directional)
-- 3 LEDs for 5V, 3V and STATUS (Green, Blue, Red)
+- 6 последовательных портов (5x TX+RX + 1x только TX, двунаправленный)
+- 3 светодиода 5V, 3V и STATUS (зелёный, синий, красный)
 - 37x37mm PCB with 30.5mm mounting hole pattern
-- 4mm mounting holes for soft-mount grommets and M3 bolts
+- Крепёжные отверстия 4 мм для мягких демпферов и болтов M3
 - FPV stack weight of FC/PDB + OSD/VTX ~16 grams
-- MicroUSB socket for configuration and ESC programming
+- Разъём MicroUSB для настройки и программирования ESC
 - Bootable from SD Card or External flash.
-- Supplied with 4x soft-mount grommets.
+- В комплекте 4 мягких демпфера.
 - Optionally supplied with 2x Audio/Video cables. (Camera Input, VTX Output)
 - Optionally supplied with 2x Audio/Video PicoBlade connectors. (for Camera Input, for VTX Output)
 - Optional receiver cables for FrSky XSR receivers and 3-pin style receivers available
@@ -89,10 +89,10 @@ The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows f
 - 2x 5V/BATTERY voltage selectors for Camera and VTX outputs
 - 1x Analog/Digital RSSI selector
 - Cleanflight and Betaflight logos - they're on there, you just have to find them
-- SP Racing logo
+- Логотип SP Racing
 - 2x Additional easter eggs!
 
-### SPRacingStackingVTX board.
+### SPRacingStackingVTX board. {#spracingstackingvtx-board}
 
 ![SPRacingStackingVTX top](images/spracingstackingvtx-pcb-top.jpg)
 ![SPRacingStackingVTX bottom](images/spracingstackingvtx-pcb-bottom.jpg)
@@ -105,7 +105,7 @@ The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows f
 - Fits Optional FrSKy XM+ Full Range Diversity Receiver
 - Remote VTX ON/OFF circuitry (for RTC6705 modules)
 - 36.8x36.8mm PCB with 30.5mm mounting hole pattern
-- Supplied with 4x soft-mount grommets.
+- В комплекте 4 мягких демпфера.
 - Supplied with very low profile stacking I/O connectors (2x 2pin male + 2x 2pin female)
 - Supplied with very low profile stacking A/V connectors (1x 4pin male + 1x 4pin female)
 - Cleanflight logos
@@ -122,14 +122,14 @@ The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows f
 - 1x set of SOIC-8 209mil pads for user-installable SPI Flash Chip (e.g. 25Q064A
 - 2x SmartAudio enable jumpers (UART8 TX when using TBS Unify)
 
-## Схемы подключения
+## Схемы подключения {#connection-diagrams}
 
-Connection diagrams can be found on the website, here:
+Схемы подключения можно найти на сайте:
 
 http://seriouslypro.com/spracingh7extreme#diagrams
 
-## Руководство
+## Руководство {#manual}
 
-The manual can be downloaded from the website, here:
+Руководство можно скачать на сайте:
 
 http://seriouslypro.com/files/SPRacingH7EXTREME-Manual-latest.pdf

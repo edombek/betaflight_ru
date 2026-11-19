@@ -1,8 +1,8 @@
-# OMNIBUS Fireworks V2
+# OMNIBUS Fireworks V2 {#omnibus-fireworks-v2}
 
 ![Flight Controller](https://image.ibb.co/gxmWGd/fireworksv2_1.jpg)
 
-## Описание
+## Описание {#description}
 
 The Omnibus Fireworks flight controller uses the ICM20608
 over SPI mounted inside of an onboard damping box.
@@ -10,9 +10,9 @@ Also on-board is a barometer, an AB7456 OSD chip for the BetaFlight integrated O
 
 Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effect Current Sensor, and provides on board power filtering.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 | Hardware | Part Number                                                           | Примечания            |
 | -------- | --------------------------------------------------------------------- | --------------------- |
@@ -20,28 +20,28 @@ Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effe
 | IMU      | ICM-20608                                                             |                       |
 | OSD      | [AB7456](https://www.unmannedtechshop.co.uk/micro-osd-v2-3-ab7456/)   | Need actual datasheet |
 
-| Features       | Yes/No |
-| -------------- | ------ |
-| Barometer      | Yes    |
-| VCP            | Yes    |
-| OSD            | Yes    |
-| SD Card        | No     |
-| Onboard flash  | Yes    |
-| Voltage Sensor | Yes    |
-| Current Sensor | Yes    |
-| Boot Button    | Yes    |
+| Features          | Yes/No |
+| ----------------- | ------ |
+| Barometer         | Yes    |
+| VCP               | Yes    |
+| OSD               | Yes    |
+| SD Card           | No     |
+| Onboard flash     | Yes    |
+| Датчик напряжения | Да     |
+| Current Sensor    | Yes    |
+| Boot Button       | Yes    |
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [Airbot](https://store.myairbot.com/omnibusfireworksv2.html)
 
-## Участники
+## Участники {#contributors}
 
 [MiddleMan5](https://github.com/MiddleMan5) - Documentation
 
-## Варианты
+## Варианты {#variants}
 
-### Fireworks V1
+### Fireworks V1 {#fireworks-v1}
 
 Changes since V1:
 
@@ -54,7 +54,7 @@ Changes since V1:
 
 (More information will need to be provided on Betaflight's support of software serial on PA9)
 
-### Omnibus F4 V6
+### Omnibus F4 V6 {#omnibus-f4-v6}
 
 Features:
 
@@ -65,54 +65,54 @@ Features:
 - SPI Sensor MPU6000
 - Flash
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-### Troubles Entering Bootloader Mode (DFU):
+### Troubles Entering Bootloader Mode (DFU): {#troubles-entering-bootloader-mode-dfu}
 
 Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
 
-## Масштабирование напряжения и тока:
+## Масштабирование напряжения и тока: {#voltage-and-current-scaling}
 
 ** From Betaflight 3.3 **
 
-#### Voltage:
+#### Voltage: {#voltage}
 
 - Scale: 110
 - Divider: 10
 - Multiplier: 1
 
-#### Current:
+#### Current: {#current}
 
 - Scale: 176
 - Offset: -18500
 
-## Сопоставление ресурсов
+## Сопоставление ресурсов {#resource-mapping}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-### Note on Capacitors
+### Note on Capacitors {#note-on-capacitors}
 
 Airbot recommends the usage of TMJE106K050RCQXC capacitors, however images from prior models show 107C (100uF size-C) capacitors being placed on these pads:
 ![Omnibus Fireworks Public Test Version](https://image.ibb.co/iSd2wd/OFW_PTV.png)
 
-#### [MiddleMan5](https://github.com/MiddleMan5) says:
+#### [MiddleMan5](https://github.com/MiddleMan5) says: {#middleman5-says}
 
 Don't let Airbot's website, or the countless videos and forum posts, fool you; the capacitors really are missing. This is directly related to the [growing MLCC shortage](https://www.ttiinc.com/content/ttiinc/en/resources/marketeye/categories/passives/me-zogbi-20180302.html) that has been affecting many industries, specifically PCB manufacturing. Not only has this made ceramic and tantalum capacitors significantly more expensive, but it's made lead time's significantly longer as well. I'm not suggesting Airbot is cheating anyone out of a couple of dollars, but I have first hand experience with this issue; the company I work for has had many major issues with ceramic and tantalum capacitor shortages.
 
-### Setup Guide:
+### Setup Guide: {#setup-guide}
 
 ![Pinout Top](https://image.ibb.co/j9uq9y/Fire_Works_Pinout2_51557_1528920698.jpg)
 
 ![Pinout Bottom](https://image.ibb.co/jTZwhJ/Fire_Works_Pinout1_70404_1528920698.jpg)
 
-### Dimensions:
+### Dimensions: {#dimensions}
 
 Volume: 41.9mm(L) x 46mm(W) x 10mm(H)
 (Where width is measured from battery input, across USB port, to board corner)
 
-### Tips
+### Tips {#tips}
 
-#### Current sensor ADC on RX4
+#### Current sensor ADC on RX4 {#current-sensor-adc-on-rx4}
 
 (A note originally written for Omnibus F4 Nano V6, but it should work for Fireworks V2, too.)
 
@@ -128,7 +128,7 @@ set ibata_scale = 367      # Ditto. Calibration required.
 set ibata_offset = 0       # Ditto
 ```
 
-#### Use these CLI instructions for FrSky Omnibus versions with Rxsr-Fc connected via FPC:
+#### Use these CLI instructions for FrSky Omnibus versions with Rxsr-Fc connected via FPC: {#use-these-cli-instructions-for-frsky-omnibus-versions-with-rxsr-fc-connected-via-fpc}
 
 ```
 resource SERIAL_TX 11 C08

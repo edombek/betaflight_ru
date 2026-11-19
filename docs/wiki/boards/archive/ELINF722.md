@@ -2,9 +2,9 @@
 id: ELINF722
 ---
 
-# Elin F722
+# Elin F722 {#elin-f722}
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
 - MCU
   - STM32F722
@@ -32,6 +32,6 @@ id: ELINF722
 - Buttons
   - Boot
 
-## Распиновка
+## Распиновка {#pinouts}
 
 ![Elin F722 Pinout](images/ElinF722_pinout.jpg)

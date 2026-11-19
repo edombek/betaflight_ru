@@ -1,44 +1,44 @@
-## Описание
+## Описание {#description}
 
-Opensource (CC BY-SA 3.0) STM32F7 based flightcontroller designed for BetaFlight and InavFlight usage.
-Source: https://github.com/sambas/hw/tree/master/AnyFCM7
+Открытый (CC BY-SA 3.0) полётный контроллер на STM32F7, рассчитанный на BetaFlight и InavFlight.
+Источник: https://github.com/sambas/hw/tree/master/AnyFCM7
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-- Size: 36x36mm (30.5x30.5 mounting holes)
-- MCU: STM32F722RET6 64lqfp 216MHz
+- Размер: 36x36 мм (крепёжные отверстия 30.5x30.5)
+- MCU: STM32F722RET6, 64-контактный LQFP, 216 МГц
 - IMU: MPU6000 SPI
 - Прерывание IMU: Да
-- Baro: MS5611
+- Барометр: MS5611
 - VCP: Да
 - Аппаратные UART: 4
-- 10-pwm outputs
-- 6-pwm inputs (PPM on input 1 and UART6 on input 3/4)
-- Blackbox: 128MB DataFlash
-- Battery Voltage Sensor: Yes, 10k/1k divider
-- Solder pads for DFU boot
-- External I2C for compass, pitot etc.
-- External SPI shared on UART4/5 connector for future upgrades (osd, imu)
+- 10 выходов PWM
+- 6 входов PWM (PPM на входе 1 и UART6 на входах 3/4)
+- Blackbox: DataFlash 128 МБ
+- Датчик напряжения батареи: Yes, 10k/1k divider
+- Площадки для пайки для загрузки в DFU
+- Внешний I2C для компаса, трубки Пито и т. п.
+- Внешний SPI на разъёме UART4/5 для будущих апгрейдов (OSD, IMU)
 
-### Features
+### Возможности {#features}
 
 - Passthrough BLHeli: Да
 - WS2811 Led Strip: Yes (mapped to output 4)
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-## Разработчики
-
-Sambas
-
-## Сопровождающие
+## Разработчики {#designers}
 
 Sambas
 
-## FAQ и известные проблемы
+## Сопровождающие {#maintainers}
 
-## Другие ресурсы
+Sambas
 
-RC Groups Thread: https://www.rcgroups.com/forums/showpost.php?p=37189186&postcount=2
+## FAQ и известные проблемы {#faq--known-issues}
+
+## Другие ресурсы {#other-resources}
+
+Тема на RC Groups: https://www.rcgroups.com/forums/showpost.php?p=37189186&postcount=2

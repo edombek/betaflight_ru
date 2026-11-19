@@ -1,18 +1,18 @@
-# MICROSCISKY
+# MICROSCISKY {#microscisky}
 
-F1 brushed flight controller with a variety of integrated receivers.
+Полётный контроллер F1 для коллекторных моторов с различными встроенными приёмниками.
 
-## Описание
+## Описание {#description}
 
-The Micro Scisky is a compact flightcontroller with integrated RC receiver.
+Micro Scisky — компактный полётный контроллер со встроенным RC-приёмником.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F1
 - IMU: MPU6050
-- IMU Interrupt: No
+- Прерывание IMU: Нет
 - BARO: Нет
 - VCP: CP210x (Silicon Labs)
 - Аппаратные UART: 3
@@ -20,38 +20,38 @@ The Micro Scisky is a compact flightcontroller with integrated RC receiver.
 - Blackbox: Нет
 - PPM/UART общий: UART2
 - Датчик напряжения батареи: нет
-- Integrated Voltage Regulator: Integrated 5V DC/DC converter
+- Встроенный стабилизатор напряжения: встроенный преобразователь 5V DC/DC
 - Мосфеты коллекторных моторов: Да
-- Buttons: Depending on variant/revision there can be a bind-button
+- Кнопки: в зависимости от варианта/ревизии может быть кнопка привязки
 
-### Features
+### Возможности {#features}
 
-## Аппаратные проекты (если доступны)
-
-Нет
-
-## Производители и дистрибьюторы
-
-See _Variants_ section down below for specific distributors.
-
-## Похожие таргеты
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
 Нет
 
-## Варианты
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-There are currently (as of Jan 2017) three variants available sporting different receivers. Also, the board layout varies slightly among them.
+Конкретных дистрибьюторов см. в разделе _Варианты_ ниже.
 
-- DSMX/DSM2 compatible built-in receiver
+## Похожие таргеты {#similar-targets}
+
+Нет
+
+## Варианты {#variants}
+
+Сейчас (по состоянию на январь 2017 года) доступны три варианта с разными приёмниками. Кроме того, компоновка платы у них немного различается.
+
+- Встроенный приёмник, совместимый с DSMX/DSM2
 
   Available here: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Based-On-Naze-32-For-Quadcopters-p-1002341.html),
   [HobbyKing](http://www.hobbyking.com/hobbyking/store/__86503__Quanum_Pico_32bit_Brushed_Flight_Control_Board.html?strSearch=quanum%20micro),
   [overskyrc](http://www.overskyrc.com/micro-scisky-32-bits-brushed-flight-control-board-dsmxdsm2-rx-p-661.html)
 
-- Futaba SFHSS compatible built-in receiver
+- Встроенный приёмник, совместимый с Futaba SFHSS
 
   Available here: [Bangood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Built-in-Futaba-SFHSS-Compatible-RX-For-DIY-Frame-p-1092126.html?rmmds=search)
 
-- Flysky Compatible built-in receiver
+- Встроенный приёмник, совместимый с Flysky
 
   Available here: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Built-in-FlySky-Compatible-RX-For-DIY-Micro-Frame-p-1093312.html?rmmds=search)

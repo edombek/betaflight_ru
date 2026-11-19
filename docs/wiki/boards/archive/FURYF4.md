@@ -1,10 +1,10 @@
-# FuryF4
+# FuryF4 {#furyf4}
 
 The FuryF4 is the next iteration in the Fury line of flight controllers. Designed around the STM32F4 MCU, it features a simple layout that makes connecting components convenient and easy to accomplish. The FuryF4 utilizes an SPI gyro (MPU-6000 or ICM-20689) for super fast communication with the MCU. Flight logging can be easily done by writing to the onboard data flash or SDCard slot.
 
 **RCGroups Thread: https://www.rcgroups.com/forums/showthread.php?t=2628430**
 
-# **Board Features**
+# **Board Features** {#board-features}
 
 - F4 processor (allows you to run high loop times and gives you 3x dedicated UART outputs
   for things such as GPS, OSDs, Telemetry, etc.)
@@ -20,7 +20,7 @@ The FuryF4 is the next iteration in the Fury line of flight controllers. Designe
 - Led connection availability
 - Current sensor connections available
 
-# **Board Specifications:**
+# **Board Specifications:** {#board-specifications}
 
 - 5V input or On-board 5v, 2A Switching Regulator
 - Standard 36x36 Board (30.5x30.5 mounting)
@@ -36,7 +36,7 @@ The FuryF4 is the next iteration in the Fury line of flight controllers. Designe
   or 6500. There is no need to soft mount the controller, and it is known as the “gold
   standard”
 - SPI Gyro connection (this is a faster communication protocol then SP
-- Optional MS561 Barometer on bottom of board for easy foam covering isolation.
+- Optional MS561 Barometer на обратной стороне of board for easy foam covering isolation.
 - On-Board MicroSD Card Support for blackbox data logging (no fuss easy Data logging so that you can get the perfect tune.
 - On-Board 16MB Flash for blackbox data logging
 - Voltage monitoring (built in Voltage divider)
@@ -49,7 +49,7 @@ The FuryF4 is the next iteration in the Fury line of flight controllers. Designe
 - Thoughtful, easy-to-build layout
 - Edge launch pins for a low profile build, also better for direct soldering.
 
-# **Board Layout**
+# **Board Layout** {#board-layout}
 
 ![](http://i.imgur.com/oTEpDBK.jpg)
 

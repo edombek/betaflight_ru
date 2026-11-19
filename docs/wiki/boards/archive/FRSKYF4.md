@@ -1,48 +1,48 @@
-## FRSKYF4 Board
+## Плата FRSKYF4 {#frskyf4-board}
 
-The FrSky F4 flight controller integrated FrSky's X8R Receiver,OSD and SD Card in one board. This board use MPU6050.This board has no problem running fast loop times and ESC protocols. There is an On Screen Display (OSD) chip directly connected to the main processor (MCU). And the FC connect to the Receiver with SBUS and S.Port inner. You no longer need to mount another Reciver,and you can transimit FC's messages to Remote by Betaflight.
-For maximum ease of use, some FrSkyF4's board has an onboard PDB up to 6s with a battery XT60 JACK.Just plug your battery straight into the flight controller and you're ready to go!
+Полётный контроллер FrSky F4 объединяет на одной плате приёмник FrSky X8R, OSD и SD-карту. Плата использует MPU6050 и без проблем работает с быстрыми временами цикла и протоколами ESC. Микросхема экранного меню (OSD) подключена напрямую к основному процессору (MCU). Контроллер соединяется с приёмником по SBUS и S.Port внутри платы. Больше не нужно устанавливать отдельный приёмник, а сообщения контроллера можно передавать на пульт через Betaflight.
+Для максимального удобства на некоторых платах FrSkyF4 есть встроенный PDB до 6S с разъёмом XT60 для батареи. Просто подключите батарею прямо к полётному контроллеру — и можно лететь!
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F4
 - IMU: MPU6000 (SPI)
 - Прерывание IMU: Да
 - VCP: Да
-- Hardware UARTS: 3(UART1-->SBUS UART6-->S.PORT)
+- Аппаратные UART: 3 (UART1 → SBUS, UART6 → S.PORT)
 - OSD: BFOSD
-- Blackbox: SD Card
+- Blackbox: SD-карта
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: Yes, supports up to 6S, 1AMP
+- Встроенный стабилизатор напряжения: Да, до 6S, 1A
 - Мосфеты коллекторных моторов: Нет
-- Buttons: 2 (1: DFU, 2:Receiver Bind)
+- Кнопки: 2 (1: DFU, 2: привязка приёмника)
 
-## Возможности
+## Возможности {#features}
 
-- Current Sensor: PC1
+- Датчик тока: PC1
 - Passthrough BLHeli: Да
 - LED-лента WS2811: Да
 - Транспондер: Да
-- Beeper: Inverted
-- Receiver: FrSky X8R
-- RSSI: SBUS CHANNEL 8
+- Бипер: инвертированный
+- Приёмник: FrSky X8R
+- RSSI: канал 8 SBUS
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-FrSky(Manufacturers)
+FrSky (производитель)
 
-Available here soon:http://www.frsky-rc.com
+Скоро будет доступно здесь: http://www.frsky-rc.com
 
-## Разработчики
+## Разработчики {#designers}
 
-FrSky Co.Lt
+FrSky Co. Ltd
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 shang2017
 
-## Различия:
+## Различия: {#differences}
 
-add Receiver with FC on one board
+приёмник объединён с контроллером на одной плате

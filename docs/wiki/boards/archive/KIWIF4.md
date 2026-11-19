@@ -1,10 +1,10 @@
-# KIWI F4
+# KIWI F4 {#kiwi-f4}
 
-## Описание
+## Описание {#description}
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 _(заполните характеристики аппаратного обеспечения и добавьте всё, чего нет в списке)_
 
@@ -22,30 +22,30 @@ _(заполните характеристики аппаратного обе�
 - Brushed Motor Mosfets: no
 - Buttons: BOOT
 
-### Features
+### Возможности {#features}
 
 _(добавьте список возможностей)_
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-## Разработчики
+## Разработчики {#designers}
 
 - JohnLemon
 - Flyinglemon
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
-Differences:
+Отличия:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 _(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
 
@@ -75,8 +75,8 @@ voltage 57, current 320. If this reads reverse current at idle and reads way too
 
 For KIWIF4V2 with PDB: set ibata_scale = 411 and set ibata_offset = -7
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-Rcgroups Thread:
+Тема на Rcgroups:
 
-## Изображение
+## Изображение {#image}

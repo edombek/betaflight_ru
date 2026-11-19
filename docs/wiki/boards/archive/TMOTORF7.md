@@ -1,25 +1,25 @@
-# TMOTOR F7
+# TMOTOR F7 {#tmotor-f7}
 
-## Описание
+## Описание {#description}
 
-An evolution of TMOTOR F4, solves the inability to run bidir DSHOT on first 4 motors without remapping.
-Plug & play connectivity with most popular 4in1 ESCs.
+Развитие TMOTOR F4: решает проблему невозможности использовать двунаправленный DSHOT на первых четырёх моторах без переназначения.
+Подключение «из коробки» к большинству популярных 4-in-1 ESC.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F722
-- IMU: BMI270, ICM-42688-P, MPU-6000, or MPU-6500.
-- 6 DSHOT motors outputs
-- BMP280 SPI
-- 5 hardware UARTs
-- Onboard regulator supports up to 6S
-- Dataflash blackbox
-- External I2C port
-- JST-SH 10 pin 4in1 ESC plug
+- IMU: BMI270, ICM-42688-P, MPU-6000 или MPU-6500.
+- 6 выходов моторов DSHOT
+- BMP280 по SPI
+- 5 аппаратных UART
+- Встроенный стабилизатор поддерживает до 6S
+- Blackbox на dataflash
+- Внешний порт I2C
+- Разъём JST-SH на 10 контактов для 4-in-1 ESC
 
-## Разработчики и сопровождающие
+## Разработчики и сопровождающие {#designers--maintainers}
 
 T-Motor FPV (https://www.facebook.com/rctigermotor/)
 

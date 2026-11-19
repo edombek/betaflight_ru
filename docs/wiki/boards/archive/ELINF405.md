@@ -2,9 +2,9 @@
 id: ELINF405
 ---
 
-# Elin F405
+# Elin F405 {#elin-f405}
 
-## Аппаратные возможности
+## Аппаратные возможности {#hardware-features}
 
 - MCU
   - STM32F405
@@ -32,6 +32,6 @@ id: ELINF405
 - Buttons
   - Boot
 
-## Распиновка
+## Распиновка {#pinouts}
 
 ![Elin F405 Pinout](images/ElinF405_pinout.jpg)

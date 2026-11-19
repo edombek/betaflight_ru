@@ -1,28 +1,28 @@
-# HAKRCF722D
+# HAKRCF722D {#hakrcf722d}
 
-### Hardware and Features
+### Аппаратное обеспечение и возможности {#hardware-and-features}
 
 - SCPU: STM32F722RET6
 - IMU: ICM42688
 - OSD: AT7456E
-- Barometer: integrated
+- Барометр: встроенный
 - BEC: 5V/3A
 - Uart: 5
-- LED: Support WS2812 and other programmable
-- Sensor: Built-in current sensor
+- LED: поддержка WS2812 и других программируемых лент
+- Датчик: встроенный датчик тока
 
-The HAKRC F722D is somewhat unique due to the use of an external USB-C plug and LED pads which connect to the FC via JST plugs. These enable USB connection when the FC is enclosed in the airframe.
+HAKRC F722D несколько необычна: внешний разъём USB-C и площадки LED подключаются к контроллеру через разъёмы JST. Это позволяет подключать USB, когда контроллер уже установлен в раму.
 
-![HAKRC F722D pinout](images/HAKRCF722D_pinout.png)
+![Распиновка HAKRC F722D](images/HAKRCF722D_pinout.png)
 
-![HAKRC F722D top](images/HAKRCF722D_front.png)
+![HAKRC F722D, вид сверху](images/HAKRCF722D_front.png)
 
-![HAKRC F722D bottom and USB](images/HAKRCF722D_bottom.png)
+![HAKRC F722D, вид снизу и USB](images/HAKRCF722D_bottom.png)
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 HAKRC Loopur
 
-## Разработчики
+## Разработчики {#designers}
 
 HAKRC Loopur

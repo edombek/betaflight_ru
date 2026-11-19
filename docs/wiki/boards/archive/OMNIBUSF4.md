@@ -1,20 +1,20 @@
-# OMNIBUS F4 AIO, F4 V2/V3/V4, F4 Pro v2/V3 and ASGARD
+# OMNIBUS F4 AIO, F4 V2/V3/V4, F4 Pro v2/V3 and ASGARD {#omnibus-f4-aio-f4-v2v3v4-f4-pro-v2v3-and-asgard}
 
-### Board identification
+### Идентификация платы {#board-identification}
 
 For board identification, see
 [OMNIBUS F4 V2 & V3 : Identifying revisions](https://www.rcgroups.com/forums/showthread.php?2837385-OMNIBUS-F4-V2-Identifying-revisions)
 
-### Note for Omnibus F4 V6 and Omnibus F4 Nano V6 users (2019-01-17)
+### Note for Omnibus F4 V6 and Omnibus F4 Nano V6 users (2019-01-17) {#note-for-omnibus-f4-v6-and-omnibus-f4-nano-v6-users-2019-01-17}
 
 - Firmware target for V6 is `OMNIBUSF4V6`and for Nano V6 is `OMNIBUSF4FW`.
 
-### Note for Omnibus F4 Nano V4, V5 and V6 users (2018-08-24)
+### Note for Omnibus F4 Nano V4, V5 and V6 users (2018-08-24) {#note-for-omnibus-f4-nano-v4-v5-and-v6-users-2018-08-24}
 
 - Serial RX port for inverted protocols (e.g., S.BUS) is UART1, and there is no programmable inverters.
 - Flit10 Rx works only on UART3
 
-### Note for OMNIBUS F4 V3, V4, V5 and ASGARD users
+### Note for OMNIBUS F4 V3, V4, V5 and ASGARD users {#note-for-omnibus-f4-v3-v4-v5-and-asgard-users}
 
 - On OMNIBUS F4 V3 and later, serial RX is **UART6**, not UART1.
 - ASGARD also uses UART6 RX (J5) for serial RX.
@@ -33,7 +33,7 @@ resource inverter 6 c9
 - Note Spektrum users can use stock 3.1.7.
 - IBUS users probably need the full inverter support (for stability reasons).
 
-### v3.1.7 and later: LED strip pin assignment has changed for OMNIBUSF4SD target
+### v3.1.7 and later: LED strip pin assignment has changed for OMNIBUSF4SD target {#v317-and-later-led-strip-pin-assignment-has-changed-for-omnibusf4sd-target}
 
 _THIS ALSO APPLIES TO ASGARD_
 
@@ -62,7 +62,7 @@ Users who choose (or forced in PPM case) not to migrate to the new assignment ha
 resource led_strip a8
 ```
 
-### Board naming (needs updating)
+### Board naming (needs updating) {#board-naming-needs-updating}
 
 These boards are called differently depending on the distributor.
 
@@ -77,7 +77,7 @@ These boards are called differently depending on the distributor.
 +----------------------+----------------------------+-------------+
 ```
 
-## OMNIBUS F4 AIO Features
+## OMNIBUS F4 AIO Features {#omnibus-f4-aio-features}
 
 - SPI Gyro MPU6000
 - STM32 F405 MCU, Runs Betaflight 3.0 firmware
@@ -86,7 +86,7 @@ These boards are called differently depending on the distributor.
 - NO BARO
 - 128Mbit Flash
 
-## OMNIBUS F4 Pro features
+## OMNIBUS F4 Pro features {#omnibus-f4-pro-features}
 
 - SPI Gyro MPU6000
 - On-Board OSD (controlled by Betaflight, FC over SPI bus)
@@ -97,14 +97,14 @@ These boards are called differently depending on the distributor.
 - Built-in Current Sensor
 - On-Board Video Filter (can only supply 5V to VTX and Camera)
 
-## Betaflight 3.1 specific configuration
+## Betaflight 3.1 specific configuration {#betaflight-31-specific-configuration}
 
-### OMNIBUS F4 AIO
+### OMNIBUS F4 AIO {#omnibus-f4-aio}
 
 - Use OMNIBUSF4 target.
 - LED strip port is PWM5.
 
-#### Resource mapping (WIP)
+#### Resource mapping (WIP) {#resource-mapping-wip}
 
 | Метка    | Контакт | Timer  | DMA | По умолчанию       | Note                          |
 | -------- | ------- | ------ | --- | ------------------ | ----------------------------- |
@@ -129,17 +129,17 @@ These boards are called differently depending on the distributor.
 | CH5      | C8      | 8,3    | 2,4 |                    |
 | CH6      | C9      | 8,4    | 2,7 |                    |
 
-### OMNIBUS F4 V2 and F4 Pro
+### OMNIBUS F4 V2 and F4 Pro {#omnibus-f4-v2-and-f4-pro}
 
 - Use OMNIBUSF4SD target.
 - v3.1.7 and later: For OMNIBUS F4 Pro V2, LED strip signal is connected to PWM6.
 - v3.1.6 and earlier: LED strip signal is connected to PWM6.
 
-#### Resource Mapping (WIP)
+#### Resource Mapping (WIP) {#resource-mapping-wip-1}
 
 (Not available yet)
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 RCgroups thread for the F4 AIO at https://www.rcgroups.com/forums/showthread.php?2754926-Omnibus-F4-AIO
 
@@ -147,9 +147,9 @@ RCgroups thread for the F4 Pro at https://www.rcgroups.com/forums/showthread.php
 
 Layouts for F4 Pro [Top](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631520&d=1482680395) [Bottom](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631521&d=1482680397)
 
-## Receiver Setup
+## Receiver Setup {#receiver-setup}
 
-### Serial RX
+### Serial RX {#serial-rx}
 
 On the OMNIBUSF4, the UART1 RX pin is available for use on 3 different headers, only one of which can be used at any given time:
 
@@ -157,7 +157,7 @@ On the OMNIBUSF4, the UART1 RX pin is available for use on 3 different headers, 
 - Spektrum sat header (no inverter)
 - UART1 header (no inverter)
 
-### Spektrum Binding (v3.1.6+)
+### Spektrum Binding (v3.1.6+) {#spektrum-binding-v316}
 
 - Configure the flight controller for your receiver by opening the Betaflight App and on the ports page, set UART1 to Serial RX and click save. Switch to the configuration tab and in the Receiver section, set the mode to SerialRX and provider to either:
 

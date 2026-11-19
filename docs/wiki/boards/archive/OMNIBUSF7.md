@@ -1,33 +1,33 @@
-# OMNIBUS F7
+# OMNIBUS F7 {#omnibus-f7}
 
-### V2 support
+### Поддержка V2 {#v2-support}
 
-#### Firmware target
+#### Таргет прошивки {#firmware-target}
 
-For OMNIBUS F7 V2, please use **OMNIBUSF7V2** target, available in 3.2RC-4 and later.
+Для OMNIBUS F7 V2 используйте таргет **OMNIBUSF7V2**, доступный в 3.2RC-4 и новее.
 
-#### ESC Mid Rail and ESC Telemetry Jumper Block
+#### Средняя шина ESC и перемычки телеметрии ESC {#esc-mid-rail-and-esc-telemetry-jumper-block}
 
-- ESC Mid Rail can be configured either as (a) 5V INPUT rail or (b) ESC telemetry input to UART7_RX(RX7).
-- Current sensing uses pin7 of J3 connector. This pin can be used as (c) voltage (0-3V3) encoded current sensor output suitable for input to ADC, or (d) ESC telemetry input to UART7_RX(RX7).
-- These functions should be selected with two jumper blocks, as described in the drawing below.
+- Среднюю шину ESC можно настроить как (a) входную шину 5V или (b) вход телеметрии ESC на UART7_RX (RX7).
+- Измерение тока использует контакт 7 разъёма J3. Этот контакт можно использовать как (c) выход датчика тока с напряжением 0-3V3, подходящий для входа АЦП, или как (d) вход телеметрии ESC на UART7_RX (RX7).
+- Эти функции выбираются двумя блоками перемычек, как показано на рисунке ниже.
 
 ![](https://user-images.githubusercontent.com/14850998/29853571-abed2e8c-8d7b-11e7-81ac-2eaf86052bda.jpg)
 
 ---
 
-## Возможности
+## Возможности {#features}
 
 F7 + OSD
 
 - OSD
-- SPI Gyro ICM-20608-G (SPI1)
-- SPI Gyro MPU6000 (SPI3)
-- STM32 F745 MCU
-  - F7 MCUs have an integrated inverter, like the STM32F3
-- SBUS/PPM input
-- 4PWM output, DSHOT enabled
-- BMP280 BARO
-- VBAT sensor (voltage divider)
-- External current sensor and RSSI ADC ready
-- SDCARD
+- Гироскоп ICM-20608-G по SPI1
+- Гироскоп MPU6000 по SPI3
+- MCU STM32 F745
+  - У MCU F7 есть встроенный инвертор, как у STM32F3
+- Вход SBUS/PPM
+- 4 выхода PWM с поддержкой DSHOT
+- BARO BMP280
+- Датчик VBAT (делитель напряжения)
+- Готов к внешнему датчику тока и RSSI через АЦП
+- SD-карта

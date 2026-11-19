@@ -1,55 +1,55 @@
-## ALIENWHOOP Board
+## ALIENWHOOP Board {#alienwhoop-board}
 
-![IMAGE AlienWhoop F7 Flight Controller Welcome](https://cdn.shopify.com/s/files/1/2371/1335/products/IMG_20170922_213059_8cee69cc-6f5e-48d7-9d72-639ff104019a_1024x1024.jpg?v=1511621625)
+![Полётный контроллер AlienWhoop F7](https://cdn.shopify.com/s/files/1/2371/1335/products/IMG_20170922_213059_8cee69cc-6f5e-48d7-9d72-639ff104019a_1024x1024.jpg?v=1511621625)
 
-AlienWhoop flight controller for Tiny Whoop, Blade Inductrix, Eachine, BetaFPV, and other micro brushed quadcopter frames. Best in class flight controller running BetaFlight.
+Полётный контроллер AlienWhoop для рам Tiny Whoop, Blade Inductrix, Eachine, BetaFPV и других микроквадрокоптеров с коллекторными моторами. Лучший в своём классе полётный контроллер на BetaFlight.
 
-- Choice of the top performing ARM processors:
-  - High-performance ST Microelectronics ARM Cortex-M4 core F4 168 MHz CPU
-  - High-performance ST Microelectronics ARM Cortex-M7 core F7 216 MHz CPU
-  - Highest-performer ST Microelectronics ARM Cortex-M4 core F4 _OVERCLOCKED to 240 MHz!!_
-- Choice of top performing motion processors:
-  - Invensense MPU-6500 Six-Axis (Gyro + Accelerometer) low power consumption MEMS MotionTracking™ Device
-  - Invensense MPU-9250 Nine-Axis (Gyro + Accelerometer + Compass) low power consumption MEMS MotionTracking™ Device
-- Capable of 32kHz gyro sampling and 32kHz PID loop with overclocked F4 (_32kHz gyro sampling rate might not be optimal depending on features selected 16/16 or 16/8 might be preferable_).
-- Extreme power. Choice of either (1) Fairchild Semiconductor FDMA410NZ MOSFET with 9.5A continuous and 24A burst brushed motor insanity (8.5mm coreless scream), (2) FDMA410NZT MOSFET with 9.5A continuous and 63A burst, or (3) _Infineon Technologies IRFHS8342 MOSFET_
-- UART4 solder pads for programmable LED strip (SUPER COOL) using WS2812B RGB or RX/TX for Micro MinimOSD
-- Supports most serial external receivers. Officially supporting FrSky XM, XM+, R-XSR (SBUS/Fport), LemonRX DSM2 and DSMX (SBUS), and FlySky FS-A8S (iBUS) satellites.
+- На выбор лучшие процессоры ARM:
+  - Высокопроизводительное ядро ARM Cortex-M4 F4 от ST Microelectronics, CPU 168 МГц
+  - Высокопроизводительное ядро ARM Cortex-M7 F7 от ST Microelectronics, CPU 216 МГц
+  - Самый производительный вариант: ядро ARM Cortex-M4 F4 от ST Microelectronics, _РАЗОГНАННОЕ до 240 МГц!!_
+- На выбор лучшие датчики движения:
+  - Invensense MPU-6500, шестиосевой (гироскоп + акселерометр), энергоэффективное устройство MEMS MotionTracking™
+  - Invensense MPU-9250, девятиосевой (гироскоп + акселерометр + компас), энергоэффективное устройство MEMS MotionTracking™
+- Поддерживает выборку гироскопа 32 кГц и цикл PID 32 кГц с разогнанным F4 (_частота 32 кГц может быть не оптимальной в зависимости от выбранных функций; возможно, лучше 16/16 или 16/8_).
+- Предельная мощность. На выбор: (1) MOSFET Fairchild Semiconductor FDMA410NZ с 9.5A непрерывно и 24A в импульсе для коллекторного мотора (8.5-мм керновый мотор на пределе), (2) MOSFET FDMA410NZT с 9.5A непрерывно и 63A в импульсе или (3) MOSFET _Infineon Technologies IRFHS8342_
+- Площадки UART4 для пайки программируемой LED-ленты (СУПЕР!) на WS2812B RGB или RX/TX для Micro MinimOSD
+- Поддерживает большинство последовательных внешних приёмников. Официально поддерживаются FrSky XM, XM+, R-XSR (SBUS/Fport), LemonRX DSM2 и DSMX (SBUS), а также FlySky FS-A8S (iBUS).
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
-- MCU: STM32F405RGT6 or STM32F722RET6
-- Brushed Motor Mosfets: Fairchild Semiconductor FDMA410NZ (9.5A/23A pulsed), FDMA410NZT (9.5A/63A pulsed), or Infineon IRFHS8342 MOSFET up to 75A pulsed
-- IMU: MPU-6500 or MPU-9250 (both SPI)
-- BARO: N/A
+- MCU: STM32F405RGT6 или STM32F722RET6
+- Мосфеты коллекторных моторов: Fairchild Semiconductor FDMA410NZ (9.5A/23A в импульсе), FDMA410NZT (9.5A/63A в импульсе) или MOSFET Infineon IRFHS8342 до 75A в импульсе
+- IMU: MPU-6500 или MPU-9250 (оба по SPI)
+- BARO: нет
 - USB: STM32 VCP
-- Hardware UARTS: UART4 solder pads for Micro MinimOSD, LED strip, etc.
-- OSD: N/A
-- Blackbox: N/A on V2; via onboard flash V2.1
-- PPM/UART Shared: N/A
-- Battery Voltage Sensor: N/A
-- Current sensor: N/A
-- Integrated Voltage Regulator: 3.3V
-- Buttons: 2 jumpers (1: DFU, 2:Receiver Bind)
+- Аппаратные UART: площадки UART4 для Micro MinimOSD, LED-ленты и т. п.
+- OSD: нет
+- Blackbox: нет на V2; через встроенную флеш-память на V2.1
+- Общий PPM/UART: нет
+- Датчик напряжения батареи: N/A
+- Датчик тока: нет
+- Встроенный стабилизатор напряжения: 3.3V
+- Кнопки: 2 перемычки (1: DFU, 2: привязка приёмника)
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-AlienWhoop (Manufacturers)
+AlienWhoop (производители)
 
 - BetaFPV: [https://betafpv.com/products/alienwhoop-f4-brushed-flight-controller](https://betafpv.com/products/alienwhoop-f4-brushed-flight-controller)
 - TinyWhoop: https://www.tinywhoop.com/collections/electronics/products/alien-whoop-v2-1-f4-brushed-flight-controller
-- DIY files here: [https://oshpark.com/shared_projects/p4hs6DbI](https://oshpark.com/shared_projects/p4hs6DbI)
+- Файлы для самостоятельной сборки здесь: [https://oshpark.com/shared_projects/p4hs6DbI](https://oshpark.com/shared_projects/p4hs6DbI)
 
-## Разработчики
+## Разработчики {#designers}
 
 AlienWhoop
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 @brucesdad13 (https://github.com/brucesdad13)
 
-## Благодарности
+## Благодарности {#acknowledgements}
 
-\*Acknowledgements: AlienWhoop V2 and 2.1 are remixes of [AlienFlight F3 Quad Brushed V1](https://github.com/brucesdad13/AlienFlightArchive/tree/master/Flight-Controllers/F3-V1/F3-Quad)
+\*Благодарности: AlienWhoop V2 и 2.1 — переработка [AlienFlight F3 Quad Brushed V1](https://github.com/brucesdad13/AlienFlightArchive/tree/master/Flight-Controllers/F3-V1/F3-Quad)

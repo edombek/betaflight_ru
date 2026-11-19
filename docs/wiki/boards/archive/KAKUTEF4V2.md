@@ -1,45 +1,45 @@
-## KAKUTE F4 FLIGHT CONTROLLER V2
+## KAKUTE F4 FLIGHT CONTROLLER V2 {#kakute-f4-flight-controller-v2}
 
-### Descriptions:
+### Описание: {#descriptions}
 
-The Holybro Kakute F4 flight controller supports important features of Betaflight/Cleanflight, such as OSD and DShot. The faster F4 processor gives room for future feature development: run all features at the fast 8 kHz PID loop rate, at single-digit CPU utilization! Because of issues with serial inversion, other F4 boards struggle to support protocols such as FrSky SBUS and SmartPort at the same time. The Kakute F4 is designed to support all serial protocols at once.
+Полётный контроллер Holybro Kakute F4 поддерживает важные возможности Betaflight/Cleanflight, такие как OSD и DShot. Более быстрый процессор F4 оставляет запас для развития функций: все возможности работают при цикле PID 8 кГц с загрузкой CPU в единицы процентов! Из-за проблем с инверсией последовательных сигналов другие платы на F4 с трудом поддерживают одновременно протоколы вроде FrSky SBUS и SmartPort. Kakute F4 спроектирован для одновременной поддержки всех последовательных протоколов.
 
-### New V2 Features
+### Новые возможности V2 {#new-v2-features}
 
-- Additional UART (UART 4) added to support serial camera communication such as to RunCam Split. Please note this is NOT the same as Betaflight Camera Control feature, which controls the menu of FPV cameras like Swift, Monster, etc.
-- Additional UART (UART 5) added to support ESC telemetry such as from BLHeli_32 and KISS.
-- Through-hole solder pads instead of flat pads for more secure soldering especially for beginners.
-- Barometer sensor on board allows altitude hold mode.
-- I2C pad available for certain external sensors.
+- Добавлен UART 4 для последовательной связи с камерой, например RunCam Split. Обратите внимание: это НЕ то же самое, что функция Betaflight Camera Control, управляющая меню FPV-камер вроде Swift, Monster и т. п.
+- Добавлен UART 5 для поддержки телеметрии ESC, например BLHeli_32 и KISS.
+- Площадки с отверстиями вместо плоских — паять надёжнее, особенно новичкам.
+- Барометр на плате позволяет использовать режим удержания высоты.
+- Площадка I2C для некоторых внешних датчиков.
 
-### Features
+### Возможности {#features}
 
-- Supports Betaflight and Cleanflight.
-- Betaflight OSD. Change PIDs, adjust common configuration parameters, and change video transmitter channel and power level, all using your transmitter sticks and goggles.
-- Soft-mounting built in. The IMU (“gyro”) chip on this board is mounted on vibration-isolating foam. This means that there is no need to soft-mount the board itself.
-- New high-performance / low-noise / high sensitivity IMU. ICM20689 with 6-axis gyro and accelerometer. Can run at up to 32 kHz.
-- 2 oz. copper PCB allows up to 120A maximum continuous current.
-- Dedicated bootloader button for easy firmware flashing.
-- Low-profile design fits into even very compact frames.
-- Input voltage 7v to 42v. Power the board directly from the flight pack, up to 6S (on “B+” pad only).
-- Automatic voltage monitoring. No need to run a separate vBat wire for voltage monitoring; the Kakute F4 AIO monitors voltage directly from the battery power lead.
-- Filtered voltage output for clean, noise-free video. On-board regulators output 5v at up to 1.5 amps and 3.3v at up to 200 mA to power peripherals such as receiver, video transmitter, FPV camera, or LED strip.
-- Supports BLHeli pass-through for easy ESC upgrade and configuration.
+- Поддержка Betaflight и Cleanflight.
+- OSD Betaflight. Настройка PID, общих параметров, а также канала и мощности видеопередатчика — всё стиками передатчика и в очках.
+- Встроенная развязка от вибраций. Чип IMU («гироскоп») на этой плате установлен на виброизолирующий поролон, поэтому саму плату развязывать не нужно.
+- Новый высокопроизводительный, малошумный и высокочувствительный IMU. ICM20689 с шестиосевым гироскопом и акселерометром. Работает на частоте до 32 кГц.
+- Медная PCB толщиной 2 унции выдерживает длительный ток до 120A.
+- Отдельная кнопка загрузчика для удобной прошивки.
+- Низкопрофильная конструкция подходит даже для очень компактных рам.
+- Входное напряжение от 7 до 42 В. Питание платы напрямую от полётной батареи до 6S (только на площадку «B+»).
+- Автоматический контроль напряжения. Отдельный провод vBat для контроля напряжения не нужен: Kakute F4 AIO измеряет напряжение непосредственно с провода питания батареи.
+- Отфильтрованное выходное напряжение для чистого видео без помех. Встроенные стабилизаторы выдают 5 В до 1.5 А и 3.3 В до 200 мА для питания приёмника, видеопередатчика, FPV-камеры или LED-ленты.
+- Поддержка pass-through BLHeli для удобного обновления и настройки ESC.
 
-### Specifications
+### Характеристики {#specifications}
 
-- MCU: STM32F405RGT6 32-bit processor
+- MCU: 32-битный процессор STM32F405RGT6
 - IMU: ICM20689 (SPI)
-- Barometer: BMP280
-- USB VCP Driver (all UARTs usable simultaneously; USB does not take up a UART)
-- 5 hardware UARTS (UART1,3,4, 5, 6)
-- Supports serial receivers (SBUS, iBus, Spektrum, Crossfire) only. PPM and PWM receivers are not supported.
-- 128 Mbit Dataflash chip for Blackbox logging
-- Dimensions: 35x30x8mm (includes USB in height)
-- Mounting Holes: Standard 30.5mm square to center of holes
-- Weight: 7g
+- Барометр: BMP280
+- Драйвер USB VCP (все UART доступны одновременно; USB не занимает UART)
+- 5 аппаратных UART (UART1, 3, 4, 5, 6)
+- Поддерживаются только последовательные приёмники (SBUS, iBus, Spektrum, Crossfire). Приёмники PPM и PWM не поддерживаются.
+- Чип Dataflash 128 Мбит для логирования Blackbox
+- Размеры: 35x30x8 мм (высота с учётом USB)
+- Крепёжные отверстия: стандарт 30.5 мм по центрам
+- Вес: 7 г
 
-### Image
+### Изображение {#image}
 
 - KakuteF4 V2
   ![](https://github.com/jamming/image/blob/master/IMG_6809.JPG)
@@ -49,12 +49,12 @@ The Holybro Kakute F4 flight controller supports important features of Betafligh
   ![](https://github.com/jamming/image/blob/master/kakuteF4aio-V2-TOP.jpg)
   ![](https://github.com/jamming/image/blob/master/kakuteF4aio-V2-bottom.jpg)
 
-### Manufacturers and Distributors
+### Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-- www.holybro.com (Manufacturer & Designer)
+- www.holybro.com (производитель и разработчик)
 - www.facebook.com/holybrohobby/
 
-### Distributors:
+### Дистрибьюторы: {#distributors}
 
 - www.banggood.com
 - www.getfpv.com

@@ -1,8 +1,8 @@
-# Omnibus F4 Nano V7
+# Omnibus F4 Nano V7 {#omnibus-f4-nano-v7}
 
 This is the new Nano FC from Airbot! With added features in comparison to the predecessor.
 
-## Возможности
+## Возможности {#features}
 
 - ICM20602 Gyro connected via SPI
 - FPC port for FrSky RX
@@ -15,7 +15,7 @@ This is the new Nano FC from Airbot! With added features in comparison to the pr
 - Solderpads for SmartAudio and CamControl
 - Motor outputs at each corner of the board
 
-## Ресурсы
+## Ресурсы {#resources}
 
 |    Функция    | SolderPad/SilkScreen | Resource | MCU Pin |         Примечания          |
 | :-----------: | :------------------: | :------: | :-----: | :-------------------------: |
@@ -32,12 +32,12 @@ This is the new Nano FC from Airbot! With added features in comparison to the pr
 |    Buzzer     |       BZ-/BZ+        |          |   PC5   |                             |
 |     UART3     |       RX3/TX3        |          | PC11/10 |                             |
 
-## Ревизии
+## Ревизии {#revisions}
 
 - Revision 1.0 UART4 and UART6 are swapped
 - Revision 1.1 use table above
 
-## Карта контактов
+## Карта контактов {#pinmap}
 
 ![O4N7 Top](images/OMNIBUSF4NANOV7-TopSide.png)
 ![O4N7 Bottom](images/OMNIBUSF4NANOV7-BottomSide.png)

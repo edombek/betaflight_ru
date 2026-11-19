@@ -1,4 +1,4 @@
-# MotoLab Typhoon F4
+# MotoLab Typhoon F4 {#motolab-typhoon-f4}
 
 ![](http://gdurl.com/GGSY)
 ![](http://gdurl.com/9Idm)
@@ -6,13 +6,13 @@
 
 [MotoLab Typhoon F4 & VTX Video](https://www.youtube.com/watch?v=h0VcUPcgi8A)
 
-## Описание
+## Описание {#description}
 
 A complete FC, PDB, VTX, OSD and MicroSD system with F4 CPU on two boards with minimal cabling.
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
-### Typhoon F4 Flight Controller:
+### Typhoon F4 Flight Controller: {#typhoon-f4-flight-controller}
 
 - 168MHz STM32F4 version of Tempest
 - 100+A PDB with 200A motor current sensor
@@ -28,10 +28,10 @@ A complete FC, PDB, VTX, OSD and MicroSD system with F4 CPU on two boards with m
 - The Typhoon F4 is compatible with Betaflight using the new MLTYPHF4 board target.
 - The F4 board mates directly with the VTX board with no external wiring between the two.
 
-### Typhoon VTX:
+### Typhoon VTX: {#typhoon-vtx}
 
 - 25/200/500mW switchable, 40-ch video transmitter
-- Betaflight OSD
+- OSD Betaflight
 - MicroSD slot for Blackbox
 - Direct plug-in connection to camera and antenna with available custom cables
 - Pass-through connector for camera joystick
@@ -63,42 +63,42 @@ The values (1-5) for vtx_band in CLI are:
 
 vtx_channel values are 1-8 for channel 1-8.
 
-### Sources
+### Sources {#sources}
 
 - [RocketCityFPV](http://www.rocketcityfpv.com/Motolab-TyphoonF4-Flight-Controller_p_77.html)
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-typhoon-f4-flight-controller-vtx-combo)
 - [65Drones](https://www.65drones.com/products/motolab-typhoon-f4-flight-controller-and-typhoon-vtx)
 
-### Прошивка
+### Прошивка {#firmware}
 
 - Firmware target: MLTYPHF4
 
 The MLTYPHF4 target is included in Betaflight 3.2 and later releases.
 
-### Pinout
+### Распиновка {#pinout}
 
 https://www.rcgroups.com/forums/showatt.php?attachmentid=10039116&d=1494799003
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 Manufactured by MotoLab.
 
-## Разработчики
+## Разработчики {#designers}
 
 Moto Moto
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 Moto Moto
 _(добавьте своё имя, если вы помогаете тестировать или пишете код для этой платы)_
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 [MotoLab Tempest F4](MLTEMPF4)
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-#### I can't get it to connect properly in DFU mode!
+#### I can't get it to connect properly in DFU mode! {#i-cant-get-it-to-connect-properly-in-dfu-mode}
 
 There are two reason the board might not appear as the correct device:
 
@@ -106,17 +106,17 @@ There are two reason the board might not appear as the correct device:
 
 2. The wrong drivers are installed. Zadig should be used to install only the DFU mode driver. Connect in DFU mode with the boot pins, and then install the driver listed in post #1. The default Windows drivers should work for VCP mode.
 
-#### how do I configure the vtx like change channels?
+#### how do I configure the vtx like change channels? {#how-do-i-configure-the-vtx-like-change-channels}
 
 Stick commands are shown on the OSD startup screen. Mid throttle, yaw left and roll centered, pitch up.
 
-#### Can the Typhoon's stackable Vtx's power, band, and channel be controlled/adjusted via the radio/goggles? Asking because I'm trying to decide between it and a tbs Unify, which has SmartAudio. Could only see reference to controlling the power via dipswitches and band/channel via CLI commands.
+#### Can the Typhoon's stackable Vtx's power, band, and channel be controlled/adjusted via the radio/goggles? Asking because I'm trying to decide between it and a tbs Unify, which has SmartAudio. Could only see reference to controlling the power via dipswitches and band/channel via CLI commands. {#can-the-typhoons-stackable-vtxs-power-band-and-channel-be-controlledadjusted-via-the-radiogoggles-asking-because-im-trying-to-decide-between-it-and-a-tbs-unify-which-has-smartaudio-could-only-see-reference-to-controlling-the-power-via-dipswitches-and-bandchannel-via-cli-commands}
 
 The Typhoon band and channel can be selected through the Betaflight OSD or CLI. Power selection is on the switches, although there is a power setting in the OSD that affects the RF preamp gain and not the power amp gain.
 
 The Typhoon FC is intended for use with the VTX specifically. It won't connect easily to other VTXs. The Tempest F4 is designed specifically for use with a Unify Pro and comes with a custom cable for that. The Tempest has the OSD and SD card on the FC board also. If you want to use a Unify, get the Tempest F4.
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководства по настройке:
 See Post #2 of this thread:

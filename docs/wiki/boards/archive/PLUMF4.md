@@ -1,11 +1,11 @@
-## PLUM F4
+## PLUM F4 {#plum-f4}
 
-### Board information:
+### Информация о плате: {#board-information}
 
 - CPU - STM32F405RGT6
-- MPU6000 SPI gyro
-- SPI Flash
-- Build in 5V BEC board can be powered from main battery (up to 6S)
-- RC input: S.BUS with HW inverter, Spektrum
-- Other connectors: RSSI, ADC current sensor input, LED strip, Buzzer
-- Size: 36mm x 36mm
+- Гироскоп MPU6000 по SPI
+- SPI-флеш-память
+- Встроенный BEC 5V, плату можно питать от основной батареи (до 6S)
+- Вход RC: S.BUS с аппаратным инвертором, Spektrum
+- Другие разъёмы: RSSI, аналоговый вход датчика тока, LED-лента, бипер
+- Размер: 36 x 36 мм

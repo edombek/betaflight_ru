@@ -1,4 +1,4 @@
-## Описание
+## Описание {#description}
 
 The [Crazyflie 2.0](https://www.bitcraze.io/crazyflie-2/) is a brushed nanocopter development kit sold by [Bitcraze AB](https://www.bitcraze.io/) out of Sweden. The flight controller board is the copter itself - the PCB is X-Shaped and plastic motor mounts slide on to the arms. It features an integrated NRF51822 SoC for Rx.
 
@@ -6,9 +6,9 @@ The Crazyflie 2.0 has an extensive [expansion deck](https://wiki.bitcraze.io/pro
 
 The board has its own operating system and set of client side tools which enable all the functionality of these decks and the copter. This Betaflight/Cleanflight port is designed to enable the core flying scenarios, and is not necessarily intended to enable the features of all the various decks.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RG (flight control) + NRF51822 (Bluetooth and Nordic ESB Rx)
 - IMU: Invensense MPU9250
@@ -37,38 +37,38 @@ The board has its own operating system and set of client side tools which enable
 - Voltage regulator: Yes max 1S input.
 - Filtered power output: No
 
-### Программное обеспечение
+### Программное обеспечение {#software}
 
 - Firmware target: CRAZYFLIE2
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 [Bitcraze AB Online Store](https://store.bitcraze.io/)
 
 [SeeedStudio](https://www.seeedstudio.com/Crazyflie-2.0-p-2103.html)
 
-## Разработчики
+## Разработчики {#designers}
 
 [Arnaud Taffanel, Marcus Eliasson, Tobias Antonsson](https://www.bitcraze.io/team/)
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 [Sean Kelly](https://github.com/theseankelly)
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
-Differences:
+Отличия:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 [Schematics](https://wiki.bitcraze.io/_media/projects:crazyflie2:hardware:crazyflie_2.0_rev.c_schematics.pdf)
 
 [Setup Guide on Bitcraze Wiki](https://wiki.bitcraze.io/projects:crazyflie2:development:dfu)
 
-## Изображение
+## Изображение {#image}

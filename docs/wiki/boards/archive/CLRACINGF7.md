@@ -11,15 +11,15 @@ Battery Voltage Sensor: 10:1
 Current sensor: from 4 in 1 socket
 Integrated Voltage Regulator: 1.5A 5v/v1 2A 5v/v2
 
-## CONTENT MIGRATED FROM SAME FILE IN ANOTHER FOLDER
+## CONTENT MIGRATED FROM SAME FILE IN ANOTHER FOLDER {#content-migrated-from-same-file-in-another-folder}
 
 CLRACINGF7
 
-## Описание
+## Описание {#description}
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F722RE
 - IMU: MPU-6000
@@ -28,49 +28,49 @@ CLRACINGF7
 - VCP: Да
 - Аппаратные UART:
 - OSD: uses a AT7456 chip
-- Blackbox: SD Card
+- Blackbox: SD-карта
 - PPM/UART NOT Shared: YES
-- Battery Voltage Sensor: 10:1
+- Датчик напряжения батареи: 10:1
 - Current sensor: 0.5 mOhm, 250 Current scale in the setting
 - Integrated Voltage Regulator: 1.2 A 5v
 - 120A Current sensing PDB and 150A burst current for 10S on the current sensing Resistor
 - Sbus/Sat/etc (UART 6)
 - Telemetry ( UART 1 )
 
-### Программное обеспечение
+### Программное обеспечение {#software}
 
 - Firmware target: CLRACINGF7
 
-### Features
+### Возможности {#features}
 
 - betaflight osd
 - build in PDB
 - build in Filter for camera and VTX
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 www.clrpowered.com
 
-## Разработчики
+## Разработчики {#designers}
 
 bnn1044
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 bnn1044
 
-## Похожие таргеты
+## Похожие таргеты {#similar-targets}
 
 _(добавьте здесь ссылки на описания плат, похожих по возможностям или функциям, но с отдельным таргетом)_
 
-## Варианты
+## Варианты {#variants}
 
-Differences:
+Отличия:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 Руководства по настройке:
 
-## Изображение
+## Изображение {#image}

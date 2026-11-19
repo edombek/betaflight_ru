@@ -2,59 +2,59 @@
 id: APEXF7
 ---
 
-# ApexF7
+# ApexF7 {#apexf7}
 
-### Features
+### Возможности {#features}
 
 - STM32F722
 
-- 16 MB of Flash
+- 16 МБ флеш-памяти
 
 - USB-C
 
-- Dual Gyro via SPI (MPU6000 + ICM20602)
+- Два гироскопа по SPI (MPU6000 + ICM20602)
 
-- Barometer BMP280 via I2C
+- Барометр BMP280 по I2C
 
-- VTX Power Switch
+- Выключатель питания VTX
 
-- 10V BEC for VTX and Camera
+- BEC 10V для VTX и камеры
 
-- CamControl
+- Управление камерой
 
 - OSD
 
-- Bluetooth Connectivity via soldered module (active, when board isn't armed)
+- Подключение по Bluetooth через припаянный модуль (активно, пока плата не армирована)
 
-- WS2812 LED Output
+- Выход LED WS2812
 
 - SmartAudio/Tramp
 
-- Up to 6s Input
+- Вход до 6S
 
-### Connections
+### Подключения {#connections}
 
-|    Функция    | SolderPad/SilkScreen | Resource  |   MCU Pin    |               Примечания               |
-| :-----------: | :------------------: | :-------: | :----------: | :------------------------------------: |
-|     SBUS      |         SBUS         |    RX1    |     PA10     |              No Inverter               |
-|     DSM2      |         TX1          |    TX1    |     PA9      |       CLI serial_halfduplex = ON       |
-|  SmartAudio   |         S/A          |    TX5    |     PC12     |                                        |
-| F.PORT/S.PORT |         F.P          |    TX3    |     PC10     |              No Inverter               |
-| ESC Telemetry |         TLM          |    TX2    |     PA2      | Halfduplex by default / on bottom side |
-|  Cam Control  |          CC          |           |     PA8      |                                        |
-| Video Output  |         VTX          |     -     |      -       |                                        |
-|   Cam Input   |         CAM          |     -     |      -       |                                        |
-|    WS2812     |         LED          | LED_STRIP |     PA15     |                                        |
-|    BUZZER     |       BZ-/BZ+        |  BEEPER   |     PB0      |                                        |
-|     S1-S4     |        M1-M4         |           | PC8/B6/C9/B7 |        Motor Outputs on bottom         |
-|     UART4     |       TX4/RX4        |  TX4/RX4  |   PA0/PA1    |                                        |
-|     UART6     |       TX6/RX6        |  TX6/RX6  |   PC6/PC7    |                                        |
-|    VBAT in    |         BAT          |     -     |      -       |              3S-6S input               |
-|      Ток      |         CURR         |     -     |     PC1      |               on bottom                |
-|      SDA      |         SDA          | I2C1_SDA  |     PB9      |                                        |
-|      SCL      |         SCL          | I2C1_SCL  |     PB8      |                                        |
+|    Функция    | Площадка/Маркировка |  Ресурс   | Контакт MCU  |                   Примечания                   |
+| :-----------: | :-----------------: | :-------: | :----------: | :--------------------------------------------: |
+|     SBUS      |        SBUS         |    RX1    |     PA10     |                 Без инвертора                  |
+|     DSM2      |         TX1         |    TX1    |     PA9      |           CLI serial_halfduplex = ON           |
+|  SmartAudio   |         S/A         |    TX5    |     PC12     |                                                |
+| F.PORT/S.PORT |         F.P         |    TX3    |     PC10     |                 Без инвертора                  |
+| ESC Telemetry |         TLM         |    TX2    |     PA2      | Полудуплекс по умолчанию / на обратной стороне |
+|  Cam Control  |         CC          |           |     PA8      |                                                |
+| Video Output  |         VTX         |     -     |      -       |                                                |
+|   Cam Input   |         CAM         |     -     |      -       |                                                |
+|    WS2812     |         LED         | LED_STRIP |     PA15     |                                                |
+|    BUZZER     |       BZ-/BZ+       |  BEEPER   |     PB0      |                                                |
+|     S1-S4     |        M1-M4        |           | PC8/B6/C9/B7 |       Выходы моторов на обратной стороне       |
+|     UART4     |       TX4/RX4       |  TX4/RX4  |   PA0/PA1    |                                                |
+|     UART6     |       TX6/RX6       |  TX6/RX6  |   PC6/PC7    |                                                |
+|    VBAT in    |         BAT         |     -     |      -       |                   Вход 3S-6S                   |
+|      Ток      |        CURR         |     -     |     PC1      |              на обратной стороне               |
+|      SDA      |         SDA         | I2C1_SDA  |     PB9      |                                                |
+|      SCL      |         SCL         | I2C1_SCL  |     PB8      |                                                |
 
-### Picture
+### Picture {#picture}
 
 ![front](./images/APEXF7_small_front.png)
 

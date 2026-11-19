@@ -1,6 +1,6 @@
-# HAKRCF405
+# HAKRCF405 {#hakrcf405}
 
-### Hardware and Features
+### Аппаратное обеспечение и возможности {#hardware-and-features}
 
 - STM32CubeMX
 - MCU STM32F405RGT6
@@ -8,7 +8,7 @@
 - VCP: Да
 - OSD: Betaflight OSD
 - Датчик напряжения батареи: да
-- Stable voltage regulation,9V/2A DCDC BEC for VTX/camera etc.And could select 5v/9v with pad
+- Стабильная стабилизация напряжения, DCDC BEC 9V/2A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
 - Последовательный интерфейс LED (LED_STRIP)
 - 5 UART
 - BARO: QMP6988/BMP280(I2C_1)
@@ -105,10 +105,10 @@ Pin Nb PINs FUNCTIONs LABELs
 61 PB8 I2C1_SCL
 62 PB9 I2C1_SDA
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 HAKRC Loopur
 
-## Разработчики
+## Разработчики {#designers}
 
 HAKRC Loopur

@@ -1,23 +1,23 @@
-# KakuteF7
+# KakuteF7 {#kakutef7}
 
-## Возможности
+## Возможности {#features}
 
-The Holybro Kakute F7 flight controller integrates flight controller (FC) and on-screen display (OSD) in one. The Kakute F7’s layout makes it easy to wire up the other components of the multirotor while keeping the build neat and tidy.
-IMU updated to MPU6000,Re-designed and more reliable damping structure
+Полётный контроллер Holybro Kakute F7 объединяет полётный контроллер (FC) и экранное меню (OSD). Компоновка Kakute F7 упрощает подключение остальных компонентов мультиротора и позволяет собрать его аккуратно.
+IMU заменён на MPU6000, конструкция демпфирования переработана и стала надёжнее
 
-• Supports Betaflight.
-• Betaflight OSD. Change PIDs, adjust common configuration parameters, and change video transmitter channel and power level, all using your transmitter sticks and goggles.
-• Soft-mounting built in. The IMU (“gyro”) chip on this board is mounted on vibration-isolating foam. This means that there is no need to soft-mount the board itself.
-• High-performance / low-noise / high sensitivity IMU. MPU6000 with 6-axis gyro and accelerometer.
-• Ready for autonomous flight: Integrated BMP280 barometer and SCL/SDA pads for use with external GPS/magnetometer units.
-• Dedicated bootloader button for easy firmware flashing.
-• Low-profile design fits into even very compact frames.
-• Input voltage 7v to 42v. Power the board directly from the flight pack, up to 6S (on “B+” pad only).
-• Automatic voltage monitoring. No need to run a separate vBat wire for voltage monitoring; the Kakute F7 monitors voltage directly from the power supply.
-• Filtered voltage output for clean, noise-free video. On-board regulators output 5v at up to 2 amps and 3.3v at up to 200 mA to power peripherals such as receiver, video transmitter, FPV camera, or LED strip.
-• Supports BLHeli pass-through for easy ESC upgrade and configuration.
+• Поддержка Betaflight.
+• OSD Betaflight. Настройка PID, общих параметров, а также канала и мощности видеопередатчика — всё стиками передатчика и в очках.
+• Встроенная развязка от вибраций. Чип IMU («гироскоп») на этой плате установлен на виброизолирующий поролон, поэтому саму плату развязывать не нужно.
+• Высокопроизводительный, малошумный и высокочувствительный IMU. MPU6000 с шестиосевым гироскопом и акселерометром.
+• Готов к автономному полёту: встроенный барометр BMP280 и площадки SCL/SDA для внешних GPS/магнитометров.
+• Отдельная кнопка загрузчика для удобной прошивки.
+• Низкопрофильная конструкция подходит даже для очень компактных рам.
+• Входное напряжение от 7 до 42 В. Питание платы напрямую от полётной батареи до 6S (только на площадку «B+»).
+• Автоматический контроль напряжения. Отдельный провод vBat для контроля напряжения не нужен: Kakute F7 измеряет напряжение непосредственно с питания.
+• Отфильтрованное выходное напряжение для чистого видео без помех. Встроенные стабилизаторы выдают 5 В до 2 А и 3.3 В до 200 мА для питания приёмника, видеопередатчика, FPV-камеры или LED-ленты.
+• Поддержка pass-through BLHeli для удобного обновления и настройки ESC.
 
-## Изображение
+## Изображение {#image}
 
 Вид сверху
 ![](/img/boards/kakutef7/kakutef7_top.jpg?raw=true)
@@ -25,43 +25,43 @@ IMU updated to MPU6000,Re-designed and more reliable damping structure
 Вид снизу
 ![](/img/boards/kakutef7/kakutef7_bottom.jpg?raw=true)
 
-## Спецификации
+## Спецификации {#specifications}
 
-• MCU: STM32F745 32-bit processor
+• MCU: 32-битный процессор STM32F745
 • IMU: MPU6000 (SPI)
-• Barometer: BMP280
-• Current Sensor: Approximately 130 amps maximum measurable value
-• USB VCP Driver (all UARTs usable simultaneously; USB does not take up a UART)
-• 6 hardware UARTS (UART1,2,3,4,6,7)
-• All UARTS support hardware inversion. SBUS, SmartPort, and other inverted protocols work on any UART without “uninvert hack”.
-• Supports serial receivers (SBUS, iBus, Spektrum, Crossfire) only. PPM and PWM receivers are not supported.
-• TF card for Blackbox logging
-• Dimensions: 35x41x7mm (includes foam-mounted gyro board in height)
-• Mounting Holes: Standard 30.5mm square to center of holes
-• Weight: 8g
+• Барометр: BMP280
+• Датчик тока: максимальное измеряемое значение около 130 А
+• Драйвер USB VCP (все UART доступны одновременно; USB не занимает UART)
+• 6 аппаратных UART (UART1, 2, 3, 4, 6, 7)
+• Все UART поддерживают аппаратную инверсию. SBUS, SmartPort и другие инвертированные протоколы работают на любом UART без «uninvert hack».
+• Поддерживаются только последовательные приёмники (SBUS, iBus, Spektrum, Crossfire). Приёмники PPM и PWM не поддерживаются.
+• TF-карта для логирования Blackbox
+• Размеры: 35x41x7 мм (высота включает плату гироскопа на поролоне)
+• Крепёжные отверстия: стандарт 30.5 мм по центрам
+• Вес: 8 г
 
-## Схема распиновки
+## Схема распиновки {#pinout-diagram}
 
 `Top View`
 ![](/img/boards/kakutef7/kakutef7_pin_diagram.jpg?raw=true)
 
-## Код таргета
+## Код таргета {#target-code}
 
 `KAKUTEF7`
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-www.holybro.com (Manufacturer & Designer)
+www.holybro.com (производитель и разработчик)
 
 Дистрибьюторы:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-`“Board Align” Feature Documentation`
+`Документация функции «Board Align»`
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-`Contact us at:`
+`Связаться с нами:`
 
 `•Email: productservice@holybro.com`
 

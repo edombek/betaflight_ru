@@ -1,16 +1,16 @@
-# BeeRotor F4
+# BeeRotor F4 {#beerotor-f4}
 
 ![BeeRotor F4 front](/img/boards/beerotorf4/beerotorf4_front.jpg)
 
 ![BeeRotor F4 back](/img/boards/beerotorf4/beerotorf4_back.jpg)
 
-## Описание
+## Описание {#description}
 
 F4 board with integrated Betaflight OSD.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405
 - IMU: MPU6050A (SPI)
@@ -31,26 +31,26 @@ F4 board with integrated Betaflight OSD.
 - switchable inverters for UART2 (SBus RX) and UART3 (SmartPort telemetry)
 - SPI connector
 
-### Features
+### Возможности {#features}
 
 - 8 motor outputs (6 useable for DShot)
 - integrated Betaflight OSD
 - blackbox logging to SD Card
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 RCTimer: http://rctimer.com/product-1730.html
 
-## Разработчики
+## Разработчики {#designers}
 
 RCTimer: http://rctimer.com/
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
 - Hardware: Eric Liang
 - Software: Michael Keller
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 - Enabling DShot for motor 6: [Instructions](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)
 - The _SI_ pin on the _PDB_ connector does not have a voltage divider. **If the _PDB_ connector is used as input for the battery voltag measurement, the PDB has to have a voltage divider, or the MCU on the board will be immediately and permanently destroyed by the battery voltage!**

@@ -2,11 +2,11 @@
 id: FF_RACEPIT_MINI
 ---
 
-# FuriousFPV RacePIT Mini
+# FuriousFPV RacePIT Mini {#furiousfpv-racepit-mini}
 
 Applies to RacePIT mini (V2.x)
 
-## Возможности
+## Возможности {#features}
 
 - Built-in RealPIT for VTX power.
 - More UARTS (Full 6 Uart) for Simultaneous Connections of USB, Runcam Device, GPS, CRFS Rx, Black-box, Bluetooth
@@ -23,7 +23,7 @@ Applies to RacePIT mini (V2.x)
 - Separate Power Supply for Gyro w/ LDO for Low Noise & High Accuracy
 - Clean and easy to connect VTX have telemetry (Stealth race, Tramp, Unify)
 
-## Аппаратное обеспечение
+## Аппаратное обеспечение {#hardware}
 
 - STM32F405 main chip
 - Built-in REALPIT for VTX power supply
@@ -37,6 +37,6 @@ Applies to RacePIT mini (V2.x)
 - Current sensor support
 - 4 ESCs signal
 
-## BoardLayout RacePIT mini
+## BoardLayout RacePIT mini {#boardlayout-racepit-mini}
 
 ![RacePIT](images/FF_RacePIT_mini.jpg)

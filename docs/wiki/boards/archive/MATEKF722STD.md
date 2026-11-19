@@ -1,64 +1,64 @@
-# MATEKSYS F722-STD
+# MATEKSYS F722-STD {#mateksys-f722-std}
 
-## Описание
+## Описание {#description}
 
-STM32F722RET6, ICM20602, BMP280, BF OSD, SD Card Slot, VCP+5x UARTs, 6x PWM / DShot outputs
+STM32F722RET6, ICM20602, BMP280, OSD BF, слот SD-карты, VCP + 5 UART, 6 выходов PWM / DShot
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
-- MCU: 216MHz STM32F722RET6
-- IMU: 32K ICM20602 gyro/accelerometer (SPI)
-- Baro: BMP280 (I2C)
-- OSD: BetaFlight OSD w/ AT7456E chip
-- Blackbox: MicroSD card slot (SD/SDHC)
+- MCU: STM32F722RET6, 216 МГц
+- IMU: гироскоп/акселерометр ICM20602 на 32K (SPI)
+- Баро: BMP280 (I2C)
+- OSD: BetaFlight OSD с микросхемой AT7456E
+- Blackbox: слот microSD (SD/SDHC)
 - VCP, UART1, UART2, UART3, UART4, UART5
 - PPM/UART общий: UART2-RX
-- Battery Voltage Sensor: 1:10 (Max.36.3V supported)
-- Current Sensor: No (FCHUB-6S, FCHUB-VTX option)
-- BEC 5V: No (FCHUB-6S, FCHUB-VTX option)
-- LDO 3.3V: Max.300mA
-- I2C1 SDA & SCL: Yes
-- Camera control: Yes
-- DAC: Yes
+- Датчик напряжения батареи: 1:10 (максимум 36.3V)
+- Датчик тока: нет (опция FCHUB-6S, FCHUB-VTX)
+- BEC 5V: нет (опция FCHUB-6S, FCHUB-VTX)
+- LDO 3.3V: макс. 300 мА
+- I2C1 SDA и SCL: Да
+- Управление камерой: Да
+- DAC: Да
 - LED-лента WS2812: Да
 - Бипер: Да
-- RSSI: Yes
+- RSSI: Да
 
-### Features
+### Возможности {#features}
 
-- 3x LEDs for FC STATUS (Blue, Red) and 3.3V indicator(Red)
-- 7x PWM / DShot outputs without conflict
-- 5x UARTs
-- 1x Group of G/S1/S2/S3/S4 pads for 4in1 ESC Signal/GND
-- 1x I2C1
-- 4x pairs of corner pads for ESC Signal/GND connections (DSHOT compatible)
-- 1x Side-press button for BOOT(DFU) mode
-- 1x 16pin bottom mounted FFC Slot for FCHUB-6S or FCHUB-VTX connection
-- 36x36mm PCB with 30.5mm mounting holes
+- 3 светодиода: STATUS контроллера (синий, красный) и индикатор 3.3V (красный)
+- 7 выходов PWM / DShot без конфликтов
+- 5 UART
+- 1 группа площадок G/S1/S2/S3/S4 для сигнала/GND 4-in-1 ESC
+- 1 порт I2C1
+- 4 пары угловых площадок для подключения сигнала/GND ESC (совместимы с DSHOT)
+- 1 кнопка с боковым нажатием для режима BOOT (DFU)
+- 1 слот FFC на 16 контактов с обратной стороны для подключения FCHUB-6S или FCHUB-VTX
+- PCB 36x36 мм с крепёжными отверстиями 30.5 мм
 
-Ships with 2x 0.5mm\*16Pin 5cm Flexible Flat Cable and 4pcs M3 Anti-vibration Standoffs
+В комплекте 2 плоских гибких кабеля 0.5 мм × 16 контактов длиной 5 см и 4 антивибрационные стойки M3
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 - Matek Systems
   - [F722-STD (NEW)](http://www.mateksys.com/?portfolio=f722-std)
 
-## Разработчики
+## Разработчики {#designers}
 
 Matek Systems www.mateksys.com
 
-## Сопровождающие
+## Сопровождающие {#maintainers}
 
-- Hardware: Matek Systems
+- Аппаратное обеспечение: Matek Systems
 
-## Советы
+## Советы {#tips}
 
-- Included rubber anti-vibration standoffs are necessary to avoid vibration issues.
+- Прилагаемые резиновые антивибрационные стойки необходимы, чтобы избежать проблем с вибрациями.
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-Setup Guide Matek F722-STD: http://www.mateksys.com/?portfolio=f722-std#tab-id-3
+Руководство по настройке Matek F722-STD: http://www.mateksys.com/?portfolio=f722-std#tab-id-3
 
-Rcgroups Thread Matek F722: https://www.rcgroups.com/forums/showthread.php?2986161-Matek-Flight-Controller-F722-STD
+Тема на Rcgroups Matek F722: https://www.rcgroups.com/forums/showthread.php?2986161-Matek-Flight-Controller-F722-STD

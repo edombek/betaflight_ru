@@ -1,6 +1,6 @@
-# EXF405DUAL
+# EXF405DUAL {#exf405dual}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RGT6
 - IMU1: ICM20608 (SPI1)
@@ -8,25 +8,25 @@
 - OSD: AT7456E (SPI2)
 - Blackbox: Micron M25P16VP (SPI3)
 
-### Особенности
+### Особенности {#feature}
 
-- High-performance and DSP with FPU, ARM Cortex-M7 MCU with 512 Kbytes Flash.
-- DUAL gyro MPU6000 and ICM20608, could choose mpu6000, more stable and smooth. Or choose ICM20608, higher rate(32K/32K). Choose on CLI mode,experience different feature gyro on same board
-- The 16M byte SPI flash for data logging
+- Высокопроизводительный MCU ARM Cortex-M7 с DSP и FPU, 512 КБ флеш-памяти.
+- Два гироскопа, MPU6000 и ICM20608: можно выбрать MPU6000 — стабильнее и плавнее, или ICM20608 — с более высокой частотой (32K/32K). Выбор выполняется в режиме CLI, что позволяет на одной плате попробовать разные гироскопы.
+- SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
 - Последовательный интерфейс LED (LED_STRIP)
-- VBAT/CURR/RSSI sensors input
-- Suppose IRC Tramp/SmartAudio/FPV Camera Control/FPORT/telemetry.
+- Вход датчиков VBAT/CURR/RSSI
+- Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии.
 
-### Photos
+### Фотографии {#photos}
 
 ![image](https://user-images.githubusercontent.com/10217966/49683467-72d60300-fb00-11e8-9a50-4e68b66155dd.png)
 
 ![image](https://user-images.githubusercontent.com/10217966/49683470-7bc6d480-fb00-11e8-8927-b2bc21bb99a4.png)
 
-### Manufacturer
+### Производитель {#manufacturer}
 
 - EXUAV FPV
 - FaceBook: https://www.facebook.com/profile.php?id=100013651722728
 
-### The mass production version will be available soon.......
+### Серийная версия скоро будет доступна....... {#the-mass-production-version-will-be-available-soon}

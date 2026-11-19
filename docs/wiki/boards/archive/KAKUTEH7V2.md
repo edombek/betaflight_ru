@@ -1,20 +1,20 @@
-# KakuteH7V2
+# KakuteH7V2 {#kakuteh7v2}
 
-## Описание
+## Описание {#description}
 
-The Holybro Kakute H7 v2 Flight Controller is full of features including integrated Bluetooth, HD camera plug, dual plug-and-play 4in1 ESC ports, 9V VTX ON/OFF Pit Switch, barometer, OSD, 6x UARTs, 128MB Flash for Logging, 5V and 9V BEC, and bigger soldering pad with easy layout and much more.
+Полётный контроллер Holybro Kakute H7 v2 богат возможностями: встроенный Bluetooth, разъём HD-камеры, два разъёма plug-and-play для 4-in-1 ESC, выключатель VTX ON/OFF Pit Switch на 9V, барометр, OSD, 6 UART, флеш-память 128 МБ для логов, BEC 5V и 9V, увеличенные площадки и удобная компоновка — и это далеко не всё.
 
-The Kakute H7 v2 builds upon the best features of its F7 predecessor and further improves on hardware components and layout. With the additional integrated Bluetooth chip onboard, you can perform configuration and tuning wirelessly on your phone with the SpeedyBee Android & IOS App. The Kakute H7 is DJI HD ready. It has an easy plug-and-play port with an on-board 9V regulator designed to power your HD video transmitter such as the DJI/Caddx FPV Air Unit & Caddx Vista while supporting analog system.
+Kakute H7 v2 развивает лучшие черты предшественника на F7 и дополнительно улучшает компоненты и компоновку. Благодаря встроенному чипу Bluetooth можно настраивать и тюнить контроллер по беспроводной связи с телефона в приложении SpeedyBee для Android и iOS. Kakute H7 готов к DJI HD. Есть удобный разъём plug-and-play со встроенным стабилизатором 9V для питания HD-видеопередатчика вроде DJI/Caddx FPV Air Unit и Caddx Vista, при этом поддерживаются и аналоговые системы.
 
-It features an onboard “VTX ON/OFF Pit Switch” that allows you to completely power off the video transmitter using a switch on your RC transmitter. Great if you are working on your drone, waiting for the GPS to get a fix, getting ready for a race while preventing it from overheating or interfering with others flying. It has 6x dedicated UART ports with built-in inversion for peripherals (UART2 is used for Bluetooth telemetry), a 128 MB Flash for logging, Dual plug-and-play 4in1 ESC connectors, allowing easy plug-and-play support for x8 & Octocopter configuration and keeping it simple and clean.
-The integrated BetaFlight OSD makes it easy to display important information on your FPV display like battery voltage, flight time, warnings, RSSI, SmartAudio features and more. It is also ready for autonomous flight with the on-board barometer. There are LED & buzzer pad, I2C pad (SDA & SCL) for external GPS/Magnetometers. The integrated BetaFlight OSD makes it easy to display important information on your FPV display like battery voltage, flight time, warnings, RSSI, SmartAudio features and more. It is also ready for autonomous flight with the on-board barometer. There are LED & buzzer pad, I2C pad (SDA & SCL) for external GPS/Magnetometers.
+На плате есть «VTX ON/OFF Pit Switch», позволяющий полностью отключать видеопередатчик тумблером на пульте. Это удобно, когда вы работаете с дроном, ждёте захвата спутников GPS или готовитесь к гонке: передатчик не перегревается и не мешает другим пилотам. На плате 6 выделенных портов UART со встроенной инверсией для периферии (UART2 используется для телеметрии Bluetooth), флеш-память 128 МБ для логов и два разъёма plug-and-play для 4-in-1 ESC, что позволяет просто и чисто подключить конфигурацию x8 и октокоптер.
+Встроенный OSD BetaFlight упрощает вывод важной информации на FPV-экран: напряжения батареи, времени полёта, предупреждений, RSSI, функций SmartAudio и другого. Благодаря встроенному барометру плата готова и к автономному полёту. Есть площадки LED и бипера, площадка I2C (SDA и SCL) для внешних GPS/магнитометров. Встроенный OSD BetaFlight упрощает вывод важной информации на FPV-экран: напряжения батареи, времени полёта, предупреждений, RSSI, функций SmartAudio и другого. Благодаря встроенному барометру плата готова и к автономному полёту. Есть площадки LED и бипера, площадка I2C (SDA и SCL) для внешних GPS/магнитометров.
 
-## Benefits of KakuteH7v2 Compared to KakuteH7
+## Преимущества KakuteH7v2 по сравнению с KakuteH7 {#benefits-of-kakuteh7v2-compared-to-kakuteh7}
 
-• Onboard flash
-• VTX ON/OFF Pit Switch
+• Встроенная флеш-память
+• Выключатель VTX ON/OFF Pit Switch
 
-## Изображение
+## Изображение {#image}
 
 Вид сверху
 ![](/img/boards/kakuteh7v2/kakuteh7v2_top.jpg?raw=true)
@@ -22,51 +22,51 @@ The integrated BetaFlight OSD makes it easy to display important information on 
 Вид снизу
 ![](/img/boards/kakuteh7v2/kakuteh7v2_bottom.jpg?raw=true)
 
-## Спецификации
+## Спецификации {#specifications}
 
-• MCU - STM32H743 32-bit processor running at 480 MHz
-• IMU – BMI270
-• Barometer - BMP280
-• OSD - AT7456E
-• Onboard Bluetooth chip - ESP32-C3
-• Note: The Bluetooth onboard is set to automatically turn off when the flight controller is unlocked (arm) and turn on automatically when the flight controller is locked (disarm).
-• VTX ON/OFF Pit Switch – Switch can be enable using USER1 in Betaflight Mode tab. (Warning: Do not enable this pit switch if you are using DJI FPV Remote Controller)
-• 6x UARTs (1,2,3,4,6,7; UART2 is used for Bluetooth telemetry)
-• 9x PWM Outputs (8 Motor Output, 1 LED)
-• Battery input voltage: 2S-8S
-• BEC 5V 2A Cont.
-• BEC 9V 1.5A Cont.
-• Mounting - 30.5 x 30.5mm/Φ4mm hole with Φ3mm Grommets
-• Dimension - 35x35mm
-• Weight - 8g
-• 2x JST-SH1.0_8pin port (4in1 ESCs, x8/Octocopter compatible)
-• 1x JST-GH1.5_6pin port (For HD System like Caddx Vista, Air Unit, or other VTX)
+• MCU — 32-битный процессор STM32H743 с частотой 480 МГц
+• IMU — BMI270
+• Барометр — BMP280
+• OSD — AT7456E
+• Встроенный чип Bluetooth — ESP32-C3
+• Примечание: встроенный Bluetooth автоматически отключается при взведении (arm) и автоматически включается при снятии с охраны (disarm).
+• VTX ON/OFF Pit Switch — выключатель включается через USER1 на вкладке Mode в Betaflight. (Внимание: не включайте этот выключатель, если используете DJI FPV Remote Controller)
+• 6 UART (1, 2, 3, 4, 6, 7; UART2 используется для телеметрии Bluetooth)
+• 9 выходов PWM (8 выходов моторов, 1 LED)
+• Входное напряжение батареи: 2S–8S
+• BEC 5V 2A (длительно)
+• BEC 9V 1.5A (длительно)
+• Крепление — 30.5 x 30.5 мм, отверстия Φ4 мм с демпферами Φ3 мм
+• Размеры — 35x35 мм
+• Вес — 8 г
+• 2 разъёма JST-SH1.0 на 8 контактов (4-in-1 ESC, совместимы с x8/октокоптером)
+• 1 разъём JST-GH1.5 на 6 контактов (для HD-систем вроде Caddx Vista, Air Unit или другого VTX)
 
-## Схема распиновки
+## Схема распиновки {#pinout-diagram}
 
 Вид сверху
 ![](/img/boards/kakuteh7v2/kakuteh7v2_pinout.jpg?raw=true)
 
-Pin
+Контакт
 ![](https://docs.holybro.com/fpv-flight-controller/kakute-h7-v2/pinout?raw=true)
 
-## Код таргета
+## Код таргета {#target-code}
 
 `KAKUTEH7V2`
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-www.holybro.com (Manufacturer & Designer)
+www.holybro.com (производитель и разработчик)
 
 Дистрибьюторы:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-`“Board Align” Feature Documentation`
+`Документация функции «Board Align»`
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-`Contact us at:`
+`Связаться с нами:`
 
 `•Email: productservice@holybro.com`
 

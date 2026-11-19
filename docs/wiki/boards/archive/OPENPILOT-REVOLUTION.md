@@ -1,37 +1,37 @@
-## Обзор аппаратного обеспечения
+## Обзор аппаратного обеспечения {#hardware-overview}
 
-- STM32F405RGT6 ARM Cortex-M4 microcontroller.
-- Invensense MPU6000 digital MEMS Gyro/Accelerometer
-- Measurement Specialties MS5611 Barometer
-- Honeywell HMC5883L Magnetometer
-- Integrated HopeRF RFM22B 100mW 433MHz radio can be used with an OPLink modem for wireless telemetry, configuration and control... `No support in betaFlight`
+- Микроконтроллер STM32F405RGT6 ARM Cortex-M4.
+- Цифровой гироскоп/акселерометр MEMS Invensense MPU6000
+- Барометр Measurement Specialties MS5611
+- Магнитометр Honeywell HMC5883L
+- Встроенный радиомодуль HopeRF RFM22B 100 мВт 433 МГц может использоваться с модемом OPLink для беспроводной телеметрии, настройки и управления... `No support in betaFlight`
 
-### Hardware Designs and much more info
+### Аппаратные проекты и многое другое {#hardware-designs-and-much-more-info}
 
-[See the OpenPilot Revolution wiki page.](https://librepilot.atlassian.net/wiki/display/LPDOC/OpenPilot+Revolution)
+[См. страницу OpenPilot Revolution в вики.](https://librepilot.atlassian.net/wiki/display/LPDOC/OpenPilot+Revolution)
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
-- No support for integrated HopeRF RFM22B 100mW 433MHz radio.
+- Встроенный радиомодуль HopeRF RFM22B 100 мВт 433 МГц не поддерживается.
 
-## Конфигурация
+## Конфигурация {#configuration}
 
-In the **Hardware Configuration** tab you can enable the Accelerometer, Barometer and Magnetometer under System Configuration.
+На вкладке **Hardware Configuration** в разделе System Configuration можно включить акселерометр, барометр и магнитометр.
 
-### CPPM receiver
+### Приёмник CPPM {#cppm-receiver}
 
-- Attach the receiver CPPM output to pin **5** of the Flex-IO header.
-- Enable **RX_PPM**
+- Подключите выход CPPM приёмника к контакту **5** разъёма Flex-IO.
+- Включите **RX_PPM**
 
-### Battery voltage monitoring
+### Контроль напряжения батареи {#battery-voltage-monitoring}
 
-Assuming you have physically connected a voltage divider (Basic voltage sensor) as per the instructions on the [LibrePilot wiki](https://librepilot.atlassian.net/wiki/display/LPDOC/Configure+a+Current-Voltage+sensor).
+Предполагается, что вы физически подключили делитель напряжения (простой датчик напряжения) согласно инструкциям в [вики LibrePilot](https://librepilot.atlassian.net/wiki/display/LPDOC/Configure+a+Current-Voltage+sensor).
 
-- Enable **VBAT**
-- **Battery Voltage Scale** should be set to 55. _Note: this value will vary depending on resistor tolerances etc..._
+- Включите **VBAT**
+- Значение **Battery Voltage Scale** следует установить равным 55. _Примечание: это значение зависит от допусков резисторов и т. п..._
 
-This configuration is suitable for 3/4S
+Эта конфигурация подходит для 3/4S
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
-Rcgroups Thread: _couldn't find a link! I'm sure there is one somewhere._
+Тема на Rcgroups: _не удалось найти ссылку! Уверен, она где-то есть._

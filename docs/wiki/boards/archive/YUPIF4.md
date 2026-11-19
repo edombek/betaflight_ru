@@ -1,44 +1,44 @@
-# YuPiF4
+# YuPiF4 {#yupif4}
 
-An high quality flight controller for the most demanding pilots by Copperyu.
+Качественный полётный контроллер для самых требовательных пилотов от Copperyu.
 
-## Описание
+## Описание {#description}
 
-The YuPiF4 is a 36x36mm (30.5x30.5 mounting holes) board with an F4 microcontroller.
+YuPiF4 — плата 36x36 мм (крепёжные отверстия 30.5x30.5) с микроконтроллером F4.
 
-## MCU, датчики и возможности
+## MCU, датчики и возможности {#mcu-sensors-and-features}
 
-### Hardware
+### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RTG6
 - IMU: ICM-20689 (SPI)
 - Прерывание IMU: Да
 - BARO: Нет
 - VCP: Да
-- Hardware UARTS: 3 with an inverter for SBus
-- Blackbox: SD card slot
-- PPM : A specific pad is available for PPM input
-- Battery Voltage Sensor: Yes, directly connected, no wiring necessary
-- Integrated Voltage Regulator: the board can be powered by your lipo (2S to 6S)
+- Аппаратные UART: 3, с инвертором для SBus
+- Blackbox: слот SD-карты
+- PPM: для входа PPM есть отдельная площадка
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
+- Встроенный стабилизатор напряжения: плату можно питать от аккумулятора (2S–6S)
 - Мосфеты коллекторных моторов: Нет
-- Motor outputs : can drive up to 6 motors
-- Buttons: Boot0 to enter in DFU mode
+- Выходы моторов: до 6 моторов
+- Кнопки: Boot0 для входа в режим DFU
 
-### Features
+### Возможности {#features}
 
-- Current Sensor: Not implemented
+- Датчик тока: не реализован
 - Passthrough BLHeli: Да
 - LED-лента WS2811: Да (на выходе мотора 5)
 - Транспондер: Нет
 
-## Разработчики и сопровождающие
+## Разработчики и сопровождающие {#designers-and-maintainers}
 
-[RcNet](https://github.com/ted-rcnet) and [FaduF](https://github.com/Faduf)
+[RcNet](https://github.com/ted-rcnet) и [FaduF](https://github.com/Faduf)
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-This board is currently in the prototype phase. Only small batches were manufactured for testing.
+Плата пока в стадии прототипа. Для тестирования выпущены только небольшие партии.
 
-## Аппаратные проекты (если доступны)
+## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
-The hardware is currently closed source.
+Аппаратная часть сейчас закрыта.

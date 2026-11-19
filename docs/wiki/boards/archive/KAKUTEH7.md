@@ -1,14 +1,14 @@
-# KakuteH7
+# KakuteH7 {#kakuteh7}
 
-## Описание
+## Описание {#description}
 
-The Holybro Kakute H7 Flight Controller is full of features including integrated Bluetooth, dual plug-and-play 4in1 ESC ports, HD camera plug, barometer, OSD, 6x UARTs, full Blackbox MicroSD card slot, 5V and 9V BEC, easy soldering layout and much more.
+Полётный контроллер Holybro Kakute H7 богат возможностями: встроенный Bluetooth, два разъёма plug-and-play для 4-in-1 ESC, разъём HD-камеры, барометр, OSD, 6 UART, полноценный слот microSD для Blackbox, BEC 5V и 9V, удобная компоновка для пайки и многое другое.
 
-The Kakute H7 builds upon the best features of its F7 predecessor and further improves on hardware components and layout. With the additional integrated Bluetooth chip onboard, you can perform Betaflight configuration and tuning wirelessly on your phone with the SpeedyBee Android & IOS App. The Kakute H7 is DJI HD ready. It has an easy plug-and-play port with an on-board 9V regulator designed to power your HD video transmitter like DJI/Caddx FPV Air Unit & Caddx Vista while supporting analog system.
+Kakute H7 развивает лучшие черты предшественника на F7 и дополнительно улучшает компоненты и компоновку. Благодаря встроенному чипу Bluetooth можно настраивать и тюнить Betaflight по беспроводной связи с телефона в приложении SpeedyBee для Android и iOS. Kakute H7 готов к DJI HD. Есть удобный разъём plug-and-play со встроенным стабилизатором 9V, рассчитанным на питание HD-видеопередатчика вроде DJI/Caddx FPV Air Unit и Caddx Vista, при этом поддерживаются и аналоговые системы.
 
-It has 6x dedicated UART ports with built-in inversion for peripherals (UART2 is used for Bluetooth telemetry), along with a full MicroSD Card slot for virtually unlimited Blackbox data logging. Dual plug-and-play 4in1 ESC connectors, allowing easy plug-and-play support for x8 Octocopter configuration and keeping it simple and clean. The integrated BetaFlight OSD makes it easy to display important information on your FPV display like battery voltage, flight time, warnings, RSSI, SmartAudio features and more. It is also ready for autonomous flight with the on-board barometer. There are LED & buzzer pad, I2C pad (SDA & SCL) for external GPS/Magnetometers
+На плате 6 выделенных портов UART со встроенной инверсией для периферии (UART2 используется для телеметрии Bluetooth), а также полноценный слот microSD для практически неограниченного логирования Blackbox. Два разъёма plug-and-play для 4-in-1 ESC позволяют просто и чисто подключить конфигурацию октокоптера x8. Встроенный OSD BetaFlight упрощает вывод важной информации на FPV-экран: напряжения батареи, времени полёта, предупреждений, RSSI, функций SmartAudio и другого. Благодаря встроенному барометру плата готова и к автономному полёту. Есть площадки LED и бипера, площадка I2C (SDA и SCL) для внешних GPS/магнитометров
 
-## Benefits of KakuteH7 Compared to KakuteF7
+## Преимущества KakuteH7 по сравнению с KakuteF7 {#benefits-of-kakuteh7-compared-to-kakutef7}
 
 `•H7 is a faster processor (400Mhz vs 216MHz F7), the faster speed H7 processor allows for faster looptime`
 
@@ -24,7 +24,7 @@ It has 6x dedicated UART ports with built-in inversion for peripherals (UART2 is
 
 `•I2C1 Pads for external compass connection`
 
-## Изображение
+## Изображение {#image}
 
 Вид сверху
 ![](/img/boards/kakuteh7/kakuteh7_top.jpg?raw=true)
@@ -32,46 +32,46 @@ It has 6x dedicated UART ports with built-in inversion for peripherals (UART2 is
 Вид снизу
 ![](/img/boards/kakuteh7/kakuteh7_bottom.jpg?raw=true)
 
-## Спецификации
+## Спецификации {#specifications}
 
-• MCU - STM32H743 32-bit processor running at 480 MHz
+• MCU — 32-битный процессор STM32H743 с частотой 480 МГц
 • IMU - MPU6000
-• Barometer - BMP280
-• OSD - AT7456E
-• Onboard Bluetooth chip - ESP32-C3
-o SpeedyBee IOS & Android App Compatible
-o Note: The Bluetooth onboard is set to automatically turn off when the flight controller is unlocked (arm) and turn on automatically when the flight controller is locked (disarm).
-• 6x UARTs (1,2,3,4,6,7; UART2 is used for Bluetooth telemetry)
-• 9x PWM Outputs (8 Motor Output, 1 LED)
-• 2x JST-SH1.0_8pin port (4in1 ESCs, x8/Octocopter compatible)
-• 1x JST-GH1.25_6pin port (For HD System like Caddx Vista & Air Unit)
-• Battery input voltage: 7V to 42V
-• BEC 5V 2A Cont.
-• BEC 9V 1.5A Cont.
-• Mounting - 30.5 x 30.5mm/Φ4mm hole with Φ3mm Grommets
-• Dimension - 35x35mm
-• Weight - 8g
+• Барометр — BMP280
+• OSD — AT7456E
+• Встроенный чип Bluetooth — ESP32-C3
+o Совместимость с приложением SpeedyBee для iOS и Android
+o Примечание: встроенный Bluetooth автоматически отключается при взведении (arm) и автоматически включается при снятии с охраны (disarm).
+• 6 UART (1, 2, 3, 4, 6, 7; UART2 используется для телеметрии Bluetooth)
+• 9 выходов PWM (8 выходов моторов, 1 LED)
+• 2 разъёма JST-SH1.0 на 8 контактов (4-in-1 ESC, совместимы с x8/октокоптером)
+• 1 разъём JST-GH1.25 на 6 контактов (для HD-систем вроде Caddx Vista и Air Unit)
+• Входное напряжение батареи: от 7V до 42V
+• BEC 5V 2A (длительно)
+• BEC 9V 1.5A (длительно)
+• Крепление — 30.5 x 30.5 мм, отверстия Φ4 мм с демпферами Φ3 мм
+• Размеры — 35x35 мм
+• Вес — 8 г
 
-## Схема распиновки
+## Схема распиновки {#pinout-diagram}
 
 `Top View`
 ![](/img/boards/kakuteh7/kakuteh7_pin_diagram.jpg?raw=true)
 
-## Код таргета
+## Код таргета {#target-code}
 
 `KAKUTEH7`
 
-## Производители и дистрибьюторы
+## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-www.holybro.com (Manufacturer & Designer)
+www.holybro.com (производитель и разработчик)
 
 Дистрибьюторы:
 
-## FAQ и известные проблемы
+## FAQ и известные проблемы {#faq--known-issues}
 
 `“Board Align” Feature Documentation`
 
-## Другие ресурсы
+## Другие ресурсы {#other-resources}
 
 `Contact us at:`
 

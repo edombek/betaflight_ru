@@ -2,48 +2,48 @@
 id: MATEKF405CTR
 ---
 
-# Matek F405-CTR
+# Matek F405-CTR {#matek-f405-ctr}
 
-Full details on the Matek Sys F405-CTR can be found on the Matek Website: [mateksys.com/?portfolio=f405-ctr](http://www.mateksys.com/?portfolio=f405-ctr). Betaflight Target: `MATEKF405`
+Подробная информация о Matek Sys F405-CTR есть на сайте Matek: [mateksys.com/?portfolio=f405-ctr](http://www.mateksys.com/?portfolio=f405-ctr). Таргет Betaflight: `MATEKF405`
 
-## Характеристики аппаратного обеспечения
+## Характеристики аппаратного обеспечения {#hardware-specs}
 
-- _Mass:_ ~10g
-- _PCB Size:_ 36x46mm
-  - 30x30mm Hole pattern (M4 size, M3 size with rubber isolators)
+- _Масса:_ ~10 г
+- _Размер PCB:_ 36x46 мм
+  - Схема отверстий 30x30 мм (M4, а с резиновыми демпферами — M3)
 
-### FC Specs
+### FC Specs {#fc-specs}
 
-- Processors and Sensors
+- Процессоры и датчики
   - _MCU:_ [STM32F405RGT6](http://www.st.com/content/ccc/resource/technical/document/datasheet/ef/92/76/6d/bb/c2/4f/f7/DM00037051.pdf/files/DM00037051.pdf/jcr:content/translations/en.DM00037051.pdf)
-  - _IMU:_ [MPU6000](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf) (connected via SPI)
-  - _Baro:_ [BMP280](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) (connected via I2C)
-  - _OSD:_ BetaFlight OSD (AT7456E IC)
-- _Blackbox:_ MicroSD card slot (SD/SDHC)
-- 5 UARTs
+  - _IMU:_ [MPU6000](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf) (подключён через SPI)
+  - _Баро:_ [BMP280](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf) (подключён через I2C)
+  - _OSD:_ BetaFlight OSD (микросхема AT7456E)
+- _Blackbox:_ слот microSD (SD/SDHC)
+- 5 UART
 
-### Integrated PDB Specs
+### Integrated PDB Specs {#integrated-pdb-specs}
 
-- _Input:_ 6-30v (3-6S LiPo) w/TVS protection
-- _ESC Pads:_ Rated 4x30A per ESC pad set (4x46A burst)
+- _Вход:_ 6–30 В (3–6S LiPo) с защитой TVS
+- _Площадки ESC:_ рассчитаны на 4x30A на комплект площадок ESC (4x46A в импульсе)
 - Voltage Regulators:
-  - _5v BEC:_ 2A continuous load (3A burst)
-  - _3.3v LDO:_ max load: 300mA
+  - _BEC 5V:_ длительная нагрузка 2A (3A в импульсе)
+  - _LDO 3.3V:_ максимальная нагрузка 300 мА
 - Power Sense:
-  - _Current Sensor:_ Rated for 184A (_Suggested scale value `179`_)
-  - _Voltage Sensor:_ 1:10 signal output ratio (_Suggested scale value `110`_)
+  - _Датчик тока:_ рассчитан на 184A (_рекомендуемое значение масштаба `179`_)
+  - _Датчик напряжения:_ коэффициент выхода 1:10 (_рекомендуемое значение масштаба `110`_)
 
-## Светодиоды состояния
+## Светодиоды состояния {#status-leds}
 
-|           LED | Color | Color Codes                                                                                                                                                                                                             |
-| ------------: | ----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|     FC Status | Blue  | **Unlit:** USB disconnected and disarmed, <br/> **Lit:** USB disconnected and armed, <br/> **Flashing:** USB connected and disarmed, <br/> **5x Rapid Flash then Flashing:** USB connected and arming command prevented |
-| Accelerometer | Red   | Accelerometer status (Lit: active, Unlit: inactive)                                                                                                                                                                     |
-|    3v3 Status | Red   | Red: active, Unlit: inactive                                                                                                                                                                                            |
+|          LED | Цвет    | Значение                                                                                                                                                                                                                                                          |
+| -----------: | ------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|    Статус FC | Синий   | **Не горит:** USB отключён и контроллер снят с охраны, <br/> **Горит:** USB отключён и контроллер взведён, <br/> **Мигает:** USB подключён и контроллер снят с охраны, <br/> **5 быстрых вспышек, затем мигание:** USB подключён, команда взведения заблокирована |
+| Акселерометр | Красный | Состояние акселерометра (горит: активен, не горит: неактивен)                                                                                                                                                                                                     |
+|  Статус 3.3V | Красный | Горит: активно, не горит: неактивно                                                                                                                                                                                                                               |
 
-## Распиновка
+## Распиновка {#pinout}
 
-Pads are organised into two large banks of pads on left and right sides of board with a couple sets of pads on the underside of the board and ESC related connections near the board corners.
+Площадки организованы в два больших ряда по левому и правому краям платы, ещё несколько групп есть на обратной стороне, а подключения ESC расположены ближе к углам платы.
 
 ```
           __________
@@ -62,44 +62,44 @@ Pads are organised into two large banks of pads on left and right sides of board
 \------------[USB]------------/
 ```
 
-> **NOTE:** Pads `TX2`, `S5` and `S6` support `softserial` and may be configured as such
+> **ПРИМЕЧАНИЕ:** Площадки `TX2`, `S5` и `S6` поддерживают `softserial` и могут быть настроены соответствующим образом
 
-> **NOTE:** Under normal operation, the use of the Barometer `I2C1` bus (internal) and the WS2812 `LED` signal pad are mutually exclusive due to a pad mapping conflict. However, the `LED_STRIP` feature may be remapped to the `S5` (`PA15`) pad to avoid this conflict.
+> **ПРИМЕЧАНИЕ:** При обычной работе использование внутренней шины барометра `I2C1` и площадки сигнала WS2812 `LED` взаимоисключающие из-за конфликта назначения площадок. Однако функцию `LED_STRIP` можно переназначить на площадку `S5` (`PA15`), чтобы избежать этого конфликта.
 >
-> _I.e._ Type `resource LED_STRIP 1 A15` into the CLI.
+> _То есть_ введите `resource LED_STRIP 1 A15` в CLI.
 
-| Pad Silkscreen Label | Функция       | Примечания                                                                                    |
-| -------------------: | ------------- | :-------------------------------------------------------------------------------------------- |
-|              `+ / -` | Battery In    | 6-30vDC LiPo Power input (_Battery +/- and 4-in-1 ESC +/- pads_)                              |
-|              `S1-S6` | ESC Out       | (_1-4 near ESC power connections, 5-6 on front_) Supports PWM, Oneshot, Multishot, DSHOT      |
-|     `5V, GND, S1-S4` | ESC Out       | (_Rear of board_) 4-in-1 ESC Out                                                              |
-|           `VBT, GND` | VBT Out       | VBAT power pad (_marked for VTX, but could be used for whatever_)                             |
-|               `CURR` | Current Sense | Current Sensor I/O pin (_output from onboard sensor or input from external sensor_)           |
-|                 `5V` |               | Out from internal 5v BEC (_rated 2A continuous, 3A burst_)                                    |
-|                `3V3` |               | Out from 3v3 regulator (_rated 300mA_)                                                        |
-|                `4V5` |               | Out from 4v4~4v8 regulator (_unknown rating, power is also supplied when connected via USB_)  |
-|                  `G` | GND           |                                                                                               |
-|                `LED` | WS2812 Signal |                                                                                               |
-|            `Bz-, 5V` | Buzzer        |                                                                                               |
-|               `Rssi` | RSSI          | FrSky RSSI input from RX                                                                      |
-|   `G, 3V3, SDA, SLC` | I2C           | (_Rear of board_) I2C connection marked for a magnetometer but could be used for whatever     |
-|      `VTX, Cam, DAC` | VTX/CAM       | VTX: Video out, Cam: Video in, DAC: Cam control pin (_since BF3.3, may be resourced to `S6`_) |
-|           `RX1, TX1` | UART1         |                                                                                               |
-|                `TX2` | UART2-TX      | May be reassigned to `softserial1` for use as FrSky SmartPort pad                             |
-|                `RX2` | UART2-RX      | RX connection for Spektrum DSMX or DSM2, FlySky iBUS, or PPM (_Disable `UART2` for PPM_)      |
-|               `Sbus` | SBUS (UART2)  | Dedicated pad for SBUS (_duplicate pad of `RX2` with signal inverter_)                        |
-|           `RX3, TX3` | UART3         |                                                                                               |
-|           `RX4, TX4` | UART4         |                                                                                               |
-|           `RX5, TX5` | UART5         |                                                                                               |
-|                `RX5` | UART5-RX      | (_One per board corner_) Duplicates of RX5 pad for ESC Telemetry                              |
+| Маркировка площадки | Функция         | Примечания                                                                                                             |
+| ------------------: | --------------- | :--------------------------------------------------------------------------------------------------------------------- |
+|             `+ / -` | Питание батареи | Вход питания LiPo 6–30 В пост. тока (_площадки +/- батареи и +/- 4-in-1 ESC_)                                          |
+|             `S1-S6` | Выход ESC       | (_1–4 рядом с силовыми подключениями ESC, 5–6 спереди_) Поддержка PWM, Oneshot, Multishot, DSHOT                       |
+|    `5V, GND, S1-S4` | Выход ESC       | (_Обратная сторона платы_) Выход для 4-in-1 ESC                                                                        |
+|          `VBT, GND` | Выход VBT       | Площадка питания VBAT (_с маркировкой для VTX, но можно использовать как угодно_)                                      |
+|              `CURR` | Current Sense   | Current Sensor I/O pin (_output from onboard sensor or input from external sensor_)                                    |
+|                `5V` |                 | Выход встроенного BEC 5V (_рассчитан на 2A длительно, 3A в импульсе_)                                                  |
+|               `3V3` |                 | Выход стабилизатора 3.3V (_рассчитан на 300 мА_)                                                                       |
+|               `4V5` |                 | Выход стабилизатора 4.4–4.8 В (_характеристики неизвестны, питание также подаётся при подключении по USB_)             |
+|                 `G` | GND             |                                                                                                                        |
+|               `LED` | Сигнал WS2812   |                                                                                                                        |
+|           `Bz-, 5V` | Бипер           |                                                                                                                        |
+|              `Rssi` | RSSI            | Вход RSSI FrSky с приёмника                                                                                            |
+|  `G, 3V3, SDA, SLC` | I2C             | (_Обратная сторона платы_) Подключение I2C с маркировкой для магнитометра, но можно использовать для любого устройства |
+|     `VTX, Cam, DAC` | VTX/CAM         | VTX: видеовыход, Cam: видеовход, DAC: контакт управления камерой (_с BF3.3 может быть переназначен на `S6`_)           |
+|          `RX1, TX1` | UART1           |                                                                                                                        |
+|               `TX2` | UART2-TX        | Можно переназначить на `softserial1` для использования как площадка FrSky SmartPort                                    |
+|               `RX2` | UART2-RX        | Подключение RX для Spektrum DSMX или DSM2, FlySky iBUS или PPM (_для PPM отключите `UART2`_)                           |
+|              `Sbus` | SBUS (UART2)    | Отдельная площадка для SBUS (_дубль площадки `RX2` с инвертором сигнала_)                                              |
+|          `RX3, TX3` | UART3           |                                                                                                                        |
+|          `RX4, TX4` | UART4           |                                                                                                                        |
+|          `RX5, TX5` | UART5           |                                                                                                                        |
+|               `RX5` | UART5-RX        | (_По одному в каждом углу платы_) Дубли площадки RX5 для телеметрии ESC                                                |
 
-### UARTs + VCP
+### UARTs + VCP {#uarts--vcp}
 
-|  Port | Default Assigned Role |
-| ----: | --------------------- |
-|   VCP | microUSB Port         |
-| UART1 | _Unassigned_          |
-| UART2 | RX Connection         |
-| UART3 | _Unassigned_          |
-| UART4 | _Unassigned_          |
-| UART5 | ESC Telemetry         |
+|  Порт | Назначение по умолчанию |
+| ----: | ----------------------- |
+|   VCP | Порт microUSB           |
+| UART1 | _Не назначен_           |
+| UART2 | Подключение RX          |
+| UART3 | _Не назначен_           |
+| UART4 | _Не назначен_           |
+| UART5 | Телеметрия ESC          |

@@ -2,39 +2,39 @@
 id: AIRBOTF4
 ---
 
-# AirBotF4 and FLIP32F4
+# AirBotF4 and FLIP32F4 {#airbotf4-and-flip32f4}
 
-Flip32F4 and AirBotF4 are essentially the same. Both are based on the OP Revolution design, with some changes and addons.
+Flip32F4 и AirBotF4 по сути одинаковы. Обе основаны на дизайне OP Revolution с некоторыми изменениями и дополнениями.
 
-## Таргеты прошивки
+## Таргеты прошивки {#firmware-targets}
 
-For boards with a SDCARD holder, use AIRBOTF4SD. Otherwise, use AIRBOTF4.
+Для плат с держателем SDCARD используйте AIRBOTF4SD. В остальных случаях используйте AIRBOTF4.
 
-## Board specific 3.2 changes
+## Изменения 3.2 для этих плат {#board-specific-32-changes}
 
-LED strip has been changed to MCU pin PB6, which is connected to designated LED signal pin on most Airbot/FLIP32 F4 boards. Try rewiring your LEDs to the pin.
+Сигнал LED-ленты переведён на контакт MCU PB6, который подключён к выделенному контакту сигнала LED на большинстве плат Airbot/FLIP32 F4. Попробуйте перепаять светодиоды на этот контакт.
 
-If you choose to keep the current wiring, you can do so by entering the CLI command
+Если вы хотите сохранить текущую разводку, введите в CLI команду
 
 ```
 resource motor 5 none
 resource led_strip a1
 ```
 
-## Dual gyro boards
+## Платы с двумя гироскопами {#dual-gyro-boards}
 
-With dual gyro variant of the AirbotF4 and FLIP32F4 (e.g. FLIP32-F4-DUAL GYRO EDITION), gyro to use can be selected by CLI variable `gyro_to_use`.
+В варианте AirbotF4 и FLIP32F4 с двумя гироскопами (например, FLIP32-F4-DUAL GYRO EDITION) используемый гироскоп выбирается переменной CLI `gyro_to_use`.
 
 ```
 set gyro_to_use = 0 # Selects MPU6000
 set gyro_to_use = 1 # Selects ICM2060x
 ```
 
-## Serial RX UART and programmable inverters on Airbot F4 variants
+## UART Serial RX и программируемые инверторы в вариантах Airbot F4 {#serial-rx-uart-and-programmable-inverters-on-airbot-f4-variants}
 
-Applicable to post-3.1.7 builds
+Применимо к сборкам после 3.1.7
 
-| Board               | Serial RX | Inverter CLI Command                                       |
+| Плата               | Serial RX | Команда CLI инвертора                                      |
 | ------------------- | --------- | ---------------------------------------------------------- |
 | Airbot F4 MPU9250   | UART1     | `resource inverter 1 a10`                                  |
 | Airbot F4 Nano      | UART3     | `resource inverter 3 a8`                                   |

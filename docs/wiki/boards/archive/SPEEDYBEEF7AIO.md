@@ -1,28 +1,28 @@
-# Speedy Bee F7 AIO
+# Speedy Bee F7 AIO {#speedy-bee-f7-aio}
 
-## Описание
+## Описание {#description}
 
-The Speedy Bee F7 AIO is an AIO flight controller that integrates PDB, Bluetooth chip, Barometer, 32MB OnBoard Flash (Used for BlackBox),
-and users can adjust the parameters of the flight controller using the Speedy Bee App with an integrated Bluetooth chip.
+Speedy Bee F7 AIO — полётный контроллер «всё в одном», объединяющий PDB, чип Bluetooth, барометр и встроенную флеш-память 32 МБ (для Blackbox).
+Параметры контроллера можно настраивать в приложении Speedy Bee через встроенный чип Bluetooth.
 
-### Hardware Features
+### Аппаратное обеспечение и возможности {#hardware-features}
 
 - MCU: STM32F722
 - IMU: ICM20689
-- OSD: BetaFlight OSD w/ AT7456E chip
-- BLE Module: inner connect to UART3 for remote setting with SpeedyBee App or other similar apps
-- BlackBox: 32MB onboard dataflash
-- Current Sensor: 200A(Scale 102)
-- BetaFlight Camera Control Pad: Yes
-- Power input: 3s - 6s Lipo
-- Power output: 5V _5(Including BZ+), the maximum load current is 2.5A. 9V _ 1, the maximum load current is 2.5A.
-- ESC power output: 4 \* VCC output
-- UART: UART Pads \* 4(UART1, UART2, UART4, UART5)
-- RSSI input: RSSI input solder pad
-- SmartPort: Use Softserial1 to support SmartPort
-- I2C: Used for external Magnetometer, Sonar, etc.
-- Buzzer: BZ+ and BZ- pad used for 5V Buzzer
-- ESC signal: S1 - S5
-- LED pin: Used for WS2812 LED
-- Boot button: Used to easy enter DFU mode
-- BetaFlight Target: SPEEDYBEEF7
+- OSD: BetaFlight OSD с микросхемой AT7456E
+- Модуль BLE: внутренне подключён к UART3 для удалённой настройки через приложение SpeedyBee и аналогичные
+- BlackBox: встроенная dataflash 32 МБ
+- Датчик тока: 200A (масштаб 102)
+- Площадка управления камерой BetaFlight: Да
+- Вход питания: аккумулятор 3S–6S
+- Выход питания: 5V ×5 (включая BZ+), максимальный ток нагрузки 2.5A; 9V ×1, максимальный ток нагрузки 2.5A.
+- Выход питания ESC: 4 выхода VCC
+- UART: 4 площадки UART (UART1, UART2, UART4, UART5)
+- Вход RSSI: площадка для пайки входа RSSI
+- SmartPort: для поддержки SmartPort используется Softserial1
+- I2C: для внешнего магнитометра, сонара и т. п.
+- Бипер: площадки BZ+ и BZ- для бипера 5V
+- Сигнал ESC: S1–S5
+- Контакт LED: для светодиодов WS2812
+- Кнопка Boot: для простого входа в режим DFU
+- Таргет BetaFlight: SPEEDYBEEF7

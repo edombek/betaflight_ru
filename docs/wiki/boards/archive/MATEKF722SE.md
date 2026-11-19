@@ -1,47 +1,47 @@
-# MATEKSYS F722-SE
+# MATEKSYS F722-SE {#mateksys-f722-se}
 
-Full details on the MATEKSYS F722-SE can be found on the Matek Website: [mateksys.com/?portfolio=f722-se](http://www.mateksys.com/?portfolio=f722-se). Betaflight Target: `MATEKF722SE`
+Подробная информация о MATEKSYS F722-SE есть на сайте Matek: [mateksys.com/?portfolio=f722-se](http://www.mateksys.com/?portfolio=f722-se). Таргет Betaflight: `MATEKF722SE`
 
-## Характеристики аппаратного обеспечения
+## Характеристики аппаратного обеспечения {#hardware-specs}
 
-- _Mass:_ ~10g
-- _PCB Size:_ 36x46mm
-  - 30x30mm Hole pattern (M4 size, M3 size with rubber isolators)
+- _Масса:_ ~10 г
+- _Размер PCB:_ 36x46 мм
+  - Схема отверстий 30x30 мм (M4, а с резиновыми демпферами — M3)
 
-### FC Specs
+### FC Specs {#fc-specs}
 
-- Processors and Sensors
+- Процессоры и датчики
   - _MCU:_ STM32F722RET6
-  - _IMU:_ MPU6000(Gyro1) & ICM20602(Gyro2) connected via SPI1
-  - _Baro:_ BMP280 (connected via I2C1)
-  - _OSD:_ BetaFlight OSD (AT7456E connected via SPI2)
-- _Blackbox:_ MicroSD card slot (connected via SPI3)
-- 5 UARTs (1,2,3,4,6)
-- 8 DShot outputs
-- 2 PINIO (VTX power switcher/user1 and 2 camera switcher/user2)
+  - _IMU:_ MPU6000 (гироскоп 1) и ICM20602 (гироскоп 2), подключены через SPI1
+  - _Баро:_ BMP280 (подключён через I2C1)
+  - _OSD:_ BetaFlight OSD (AT7456E подключён через SPI2)
+- _Blackbox:_ слот microSD (подключён через SPI3)
+- 5 UART (1, 2, 3, 4, 6)
+- 8 выходов DShot
+- 2 PINIO (переключатель питания VTX/user1 и переключатель камер/user2)
 
-### Integrated PDB Specs
+### Integrated PDB Specs {#integrated-pdb-specs}
 
-- _Input:_ 6-36v (3-8S LiPo)
-- _ESC Pads:_ Rated 4x35A per ESC pad set (4x46A burst)
+- _Вход:_ 6–36 В (3–8S LiPo)
+- _Площадки ESC:_ рассчитаны на 4x35A на комплект площадок ESC (4x46A в импульсе)
 - Voltage Regulators:
-  - _5v BEC:_ 2A continuous load (3A burst)
-  - _3.3v LDO:_ max load: 200mA
+  - _BEC 5V:_ длительная нагрузка 2A (3A в импульсе)
+  - _LDO 3.3V:_ максимальная нагрузка 200 мА
 - Power Sense:
-  - _Current Sensor:_ Rated for 184A (_Suggested scale value `179`_)
-  - _Voltage Sensor:_ 1:10 signal output ratio (_Suggested scale value `110`_)
+  - _Датчик тока:_ рассчитан на 184A (_рекомендуемое значение масштаба `179`_)
+  - _Датчик напряжения:_ коэффициент выхода 1:10 (_рекомендуемое значение масштаба `110`_)
 
-## Светодиоды состояния
+## Светодиоды состояния {#status-leds}
 
-|    LED | Color | Color Codes |
-| -----: | ----- | :---------- |
-|   LED0 | Blue  | FC Status   |
-|   LED1 | Green | FC Status   |
-| LED3.3 | Red   | 3v3 Status  |
+|    LED | Цвет    | Назначение  |
+| -----: | ------- | :---------- |
+|   LED0 | Синий   | Статус FC   |
+|   LED1 | Зелёный | Статус FC   |
+| LED3.3 | Красный | Статус 3.3V |
 
-## Распиновка
+## Распиновка {#pinout}
 
-Pads are organised into two large banks of pads on left and right sides of board with a couple sets of pads on the underside of the board and ESC related connections near the board corners.
+Площадки организованы в два больших ряда по левому и правому краям платы, ещё несколько групп есть на обратной стороне, а подключения ESC расположены ближе к углам платы.
 
 ```
           __________
@@ -60,29 +60,29 @@ Pads are organised into two large banks of pads on left and right sides of board
 \------------[USB]------------/
 ```
 
-| Pad Silkscreen Label | Функция       | Примечания                                                                                    |
-| -------------------: | ------------- | :-------------------------------------------------------------------------------------------- |
-|              `+ / -` | Battery In    | 6-36vDC LiPo Power input (_Battery +/- and 4-in-1 ESC +/- pads_)                              |
-|              `S1-S8` | ESC Out       | (_1-4 near ESC power connections, 5-8 on right side_) Supports PWM, Oneshot, Multishot, DSHOT |
-|         `GND, S1-S4` | ESC Out       | (_Rear of board_) 4-in-1 ESC Out                                                              |
-|           `VBat GND` | VBAT Out      | VBAT power pad (_marked for VTX_), power ON/OFF can be switched via PINIO1(PC8)               |
-|               `CURR` | Current Sense | Current Sensor I/O pin (_output from onboard sensor or input from external sensor_)           |
-|                 `5V` |               | Out from internal 5v BEC (_rated 2A continuous, 3A burst_)                                    |
-|                `3V3` |               | Out from 3v3 regulator (_rated 200mA_)                                                        |
-|                `4V5` |               | Out from 4v4~4v8, 0.5A (_power is also supplied when connected via USB_)                      |
-|                  `G` | GND           |                                                                                               |
-|                `LED` | WS2812 Signal |                                                                                               |
-|            `Bz-, 5V` | Buzzer        |                                                                                               |
-|             `CL, DA` | I2C1          | I2C connection marked for a magnetometer but could be used for whatever                       |
-|                `VTX` | VTX           | VTX: Video out                                                                                |
-|              `C1/C2` | Camera        | C1: camera-1 IN, C1: camera-2 IN, 2 camera video can be switched via PINIO2(PC9)              |
-|           `RX1, TX1` | UART1         |                                                                                               |
-|                `TX2` | UART2-TX      |                                                                                               |
-|                `RX2` | UART2-RX      | RX connection for Spektrum DSMX or DSM2, FlySky iBUS, or PPM (_Disable `UART2` for PPM_)      |
-|           `RX3, TX3` | UART3         | TX3 can be used for VTX control                                                               |
-|           `RX4, TX4` | UART4         | RX4 pin `PA1` can be remapped for camera control(PWM)                                         |
-|                `TX6` | UART6-TX      |                                                                                               |
-|                `RX6` | UART6-RX      | (_One per board corner_) Duplicates of RX6 pad for ESC Telemetry                              |
-|               `Rssi` | RSSI          | FrSky RSSI input from RX (_Rear of board_)                                                    |
-|               `PA4 ` | ADC/DAC       | EXTERNAL1*ADC_PIN (\_Rear of board*)                                                          |
-|       `D+, D-. VBus` | USB pins      | (_Rear of board_)                                                                             |
+| Маркировка площадки | Функция         | Примечания                                                                                         |
+| ------------------: | --------------- | :------------------------------------------------------------------------------------------------- |
+|             `+ / -` | Питание батареи | Вход питания LiPo 6–36 В пост. тока (_площадки +/- батареи и +/- 4-in-1 ESC_)                      |
+|             `S1-S8` | Выход ESC       | (_1–4 рядом с силовыми подключениями ESC, 5–8 справа_) Поддержка PWM, Oneshot, Multishot, DSHOT    |
+|        `GND, S1-S4` | Выход ESC       | (_Обратная сторона платы_) Выход для 4-in-1 ESC                                                    |
+|          `VBat GND` | Выход VBAT      | Площадка питания VBAT (_с маркировкой для VTX_), питание вкл/выкл переключается через PINIO1 (PC8) |
+|              `CURR` | Измерение тока  | Контакт входа/выхода датчика тока (_выход встроенного датчика или вход внешнего_)                  |
+|                `5V` |                 | Выход встроенного BEC 5V (_рассчитан на 2A длительно, 3A в импульсе_)                              |
+|               `3V3` |                 | Выход стабилизатора 3.3V (_рассчитан на 200 мА_)                                                   |
+|               `4V5` |                 | Выход 4.4–4.8 В, 0.5A (_питание также подаётся при подключении по USB_)                            |
+|                 `G` | GND             |                                                                                                    |
+|               `LED` | Сигнал WS2812   |                                                                                                    |
+|           `Bz-, 5V` | Бипер           |                                                                                                    |
+|            `CL, DA` | I2C1            | Подключение I2C с маркировкой для магнитометра, но можно использовать для любого устройства        |
+|               `VTX` | VTX             | VTX: видеовыход                                                                                    |
+|             `C1/C2` | Камера          | C1: вход камеры 1, C2: вход камеры 2, видео двух камер переключается через PINIO2 (PC9)            |
+|          `RX1, TX1` | UART1           |                                                                                                    |
+|               `TX2` | UART2-TX        |                                                                                                    |
+|               `RX2` | UART2-RX        | Подключение RX для Spektrum DSMX или DSM2, FlySky iBUS или PPM (_для PPM отключите `UART2`_)       |
+|          `RX3, TX3` | UART3           | TX3 можно использовать для управления VTX                                                          |
+|          `RX4, TX4` | UART4           | Контакт RX4 `PA1` можно переназначить для управления камерой (PWM)                                 |
+|               `TX6` | UART6-TX        |                                                                                                    |
+|               `RX6` | UART6-RX        | (_По одному в каждом углу платы_) Дубли площадки RX6 для телеметрии ESC                            |
+|              `Rssi` | RSSI            | Вход RSSI FrSky с приёмника (_обратная сторона платы_)                                             |
+|              `PA4 ` | ADC/DAC         | EXTERNAL1\*ADC*PIN (*обратная сторона платы\_)                                                     |
+|      `D+, D-. VBus` | Контакты USB    | (_Обратная сторона платы_)                                                                         |

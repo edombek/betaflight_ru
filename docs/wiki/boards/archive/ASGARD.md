@@ -1,34 +1,34 @@
-### Inverter Configuration on ASGARD (2017-06-10)
+### Настройка инвертора на ASGARD (2017-06-10) {#inverter-configuration-on-asgard-2017-06-10}
 
-#### Firmware
+#### Прошивка {#firmware}
 
-ASGARD V1 and V2 do have a programmable inverter on RX6, and the firmware supporting this should be used to stably operate anything on RX6. The firmware is OMNIBUSF4SD target release 3.2, or post-3.1.7 dev builds.
+На ASGARD V1 и V2 есть программируемый инвертор на RX6, и для стабильной работы любого устройства на RX6 следует использовать прошивку с его поддержкой. Это таргет OMNIBUSF4SD из релиза 3.2 или dev-сборки после 3.1.7.
 
-TX6 has another inverter in place, but it is not used as an inverter, but an (unstable) uni-directional buffer.
-The uni-directional nature of the buffer prevents half-duplex (bi-directional) protocol such as SmartPort, SmartAudio and Tramp from working.
+На TX6 есть ещё один инвертор, но он используется не как инвертор, а как (нестабильный) однонаправленный буфер.
+Однонаправленность буфера не позволяет работать полудуплексным (двунаправленным) протоколам, таким как SmartPort, SmartAudio и Tramp.
 
-#### Inverter Pin Configuration
+#### Настройка контакта инвертора {#inverter-pin-configuration}
 
-V1 and V2 have different inverter configuration. V2's inverter control is PC8, which is different from that of V1, which is PC9. As a matter of fact, PC8 is same as the pin used by OMNIBUS F4 V3.
+У V1 и V2 разная конфигурация инвертора. Управление инвертором у V2 — PC8, что отличается от V1, где используется PC9. Фактически PC8 — тот же контакт, что используется на OMNIBUS F4 V3.
 
-This derives following instruction regarding inverter configuration for RX6, for BF post-3.1.7 (3.2).
+Отсюда следуют приведённые ниже инструкции по настройке инвертора для RX6 в BF после 3.1.7 (3.2).
 
-##### ASGARD V1
+##### ASGARD V1 {#asgard-v1}
 
-Use OMNIBUSF4SD target.
-Since default value for the inverter is PC8, users must explicitly change this to PC9 using the following CLI command.
+Используйте таргет OMNIBUSF4SD.
+Поскольку значение инвертора по умолчанию — PC8, необходимо явно изменить его на PC9 следующей командой CLI.
 
 ```
 resource inverter 6 c9
 ```
 
-##### ASGARD V2
+##### ASGARD V2 {#asgard-v2}
 
-Use OMNIBUSF4SD target.
-Since default value for the inverter is PC8, it works with this version of the board without any reassignment.
+Используйте таргет OMNIBUSF4SD.
+Поскольку значение инвертора по умолчанию — PC8, с этой версией платы всё работает без переназначения.
 
-Inversion control will be handled correctly by each protocol handler for V1 and V2 once the pin is configured correctly.
+Как только контакт настроен правильно, каждый обработчик протокола будет корректно управлять инверсией для V1 и V2.
 
-### For other related information, please refer to OMNIBUS F4 board wiki
+### Дополнительную информацию см. в вики платы OMNIBUS F4 {#for-other-related-information-please-refer-to-omnibus-f4-board-wiki}
 
 [OMNIBUSF4](OMNIBUSF4)
