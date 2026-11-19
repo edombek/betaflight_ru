@@ -1,118 +1,118 @@
-# Bus and External Device Drivers {#bus-and-external-device-drivers}
+# Драйверы шин и внешних устройств {#bus-and-external-device-drivers}
 
-Betaflight makes a distinction between external devices and the bus on which they reside. For example each type of gyro will have a device driver which understands the register map of the gyro, and accesses to those registers will be made via a bus driver, either I2C or SPI. A device instance is represented by a `extDevice_t` structure which references a `busDevice_t` structure corresponding to the bus instance via which the device is accesses.
+Betaflight различает внешние устройства и шину, на которой они находятся. Например, для каждого типа гироскопа есть драйвер устройства, понимающий карту регистров гироскопа, а доступ к этим регистрам выполняется через драйвер шины — I2C или SPI. Экземпляр устройства представлен структурой `extDevice_t`, которая ссылается на структуру `busDevice_t`, соответствующую экземпляру шины, через которую устройство доступно.
 
-## Bus Agnostic Device Access Routines {#bus-agnostic-device-access-routines}
+## Не зависящие от шины функции доступа к устройствам {#bus-agnostic-device-access-routines}
 
-There are a common set of device access functions which are bus agnostic. In each case the device instance handle `dev` is passed to indicate the device to access, and from this the appropriate bus instance is selected.
+Есть общий набор функций доступа к устройствам, не зависящих от шины. В каждом случае передаётся дескриптор экземпляра устройства `dev`, указывающий устройство, и по нему выбирается нужный экземпляр шины.
 
-### Access routines where the register is accessed directly {#access-routines-where-the-register-is-accessed-directly}
+### Функции доступа с прямым обращением к регистру {#access-routines-where-the-register-is-accessed-directly}
 
-These write routines do not mask the value in `reg`.
+Эти функции записи не маскируют значение в `reg`.
 
 ```
 bool busRawWriteRegister(const extDevice_t *dev, uint8_t reg, uint8_t data);
 ```
 
-Write the value `data` to the register offset `reg`.
+Записывает значение `data` в регистр со смещением `reg`.
 
 ```
 bool busRawWriteRegisterStart(const extDevice_t *dev, uint8_t reg, uint8_t data);
 ```
 
-Write the value `data` to the register offset `reg`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix, but care should be taken not to call this a second time before the first access has completed.
+Записывает значение `data` в регистр со смещением `reg`. Если устройство на шине I2C, этот вызов неблокирующий и лишь запускает доступ — отсюда суффикс в имени, — но не вызывайте его второй раз, пока не завершён первый доступ.
 
 ```
 bool busRawReadRegisterBuffer(const extDevice_t *dev, uint8_t reg, uint8_t *data, uint8_t length);
 ```
 
-Read `length` bytes into the buffer at `*data` from the register offset `reg`.
+Читает `length` байт в буфер `*data` из регистра со смещением `reg`.
 
 ```
 bool busRawReadRegisterBufferStart(const extDevice_t *dev, uint8_t reg, uint8_t *data, uint8_t length);
 ```
 
-Read `length` bytes into the buffer at `*data` from the register offset `reg`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
+Читает `length` байт в буфер `*data` из регистра со смещением `reg`. Если устройство на шине I2C, этот вызов неблокирующий и лишь запускает доступ — отсюда суффикс в имени.
 
-### Write routines where the register number is masked with `0x7f` {#write-routines-where-the-register-number-is-masked-with-0x7f}
+### Функции записи с маскированием номера регистра по `0x7f` {#write-routines-where-the-register-number-is-masked-with-0x7f}
 
-It is common to indicate a read from an SPI register by setting but 7 (`0x80`) of the register number. There are therefore a number of routines which clear this bit to indicate a write. I2C register addresses are only 7 bits with an explicit read/write bit.
+Обычно чтение из регистра SPI обозначают установкой бита 7 (`0x80`) в номере регистра. Поэтому есть ряд функций, сбрасывающих этот бит для обозначения записи. Адреса регистров I2C состоят всего из 7 бит с явным битом чтения/записи.
 
 ```
 bool busWriteRegister(const extDevice_t *dev, uint8_t reg, uint8_t data);
 ```
 
-Write the value `data` to the register offset `reg` logically anded with `0x7f`.
+Записывает значение `data` в регистр со смещением `reg`, логически умноженным по И с `0x7f`.
 
 ```
 bool busWriteRegisterStart(const extDevice_t *dev, uint8_t reg, uint8_t data);
 ```
 
-Write the value `data` to the register offset `reg` logically anded with `0x7f`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
+Записывает значение `data` в регистр со смещением `reg`, логически умноженным по И с `0x7f`. Если устройство на шине I2C, этот вызов неблокирующий и лишь запускает доступ — отсюда суффикс в имени.
 
-### Read routines where the register is ORed with `0x80` {#read-routines-where-the-register-is-ored-with-0x80}
+### Функции чтения с побитовым ИЛИ регистра с `0x80` {#read-routines-where-the-register-is-ored-with-0x80}
 
-It is common to indicate a read from an SPI register by setting but 7 (`0x80`) of the register number. There are therefore a number of routines which set this bit to indicate a read. I2C register addresses are only 7 bits with an explicit read/write bit.
+Обычно чтение из регистра SPI обозначают установкой бита 7 (`0x80`) в номере регистра. Поэтому есть ряд функций, устанавливающих этот бит для обозначения чтения. Адреса регистров I2C состоят всего из 7 бит с явным битом чтения/записи.
 
 ```
 uint8_t busReadRegister(const extDevice_t *dev, uint8_t reg);
 ```
 
-Read a single byte from the register offset `reg` logically anded with `0x80`.
+Читает один байт из регистра со смещением `reg`, логически умноженным по И с `0x80`.
 
 ```
 bool busReadRegisterBuffer(const extDevice_t *dev, uint8_t reg, uint8_t *data, uint8_t length);
 ```
 
-Read `length` bytes into the buffer at `*data` from the register offset `reg` logically anded with `0x80`.
+Читает `length` байт в буфер `*data` из регистра со смещением `reg`, логически умноженным по И с `0x80`.
 
 ```
 bool busReadRegisterBufferStart(const extDevice_t *dev, uint8_t reg, uint8_t *data, uint8_t length);
 ```
 
-Read `length` bytes into the buffer at `*data` from the register offset `reg` logically anded with `0x80`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
+Читает `length` байт в буфер `*data` из регистра со смещением `reg`, логически умноженным по И с `0x80`. Если устройство на шине I2C, этот вызов неблокирующий и лишь запускает доступ — отсюда суффикс в имени.
 
-## I2C Specific Access {#i2c-specific-access}
+## Доступ, специфичный для I2C {#i2c-specific-access}
 
-I2C bus accesses are slow and therefore, except during startup device initialisation, the use of blocking accesses should be avoided. Therefore the `bus...Start()` routines should be used which use interrupts to handle the transfer in the background. The barometer driver is a good example of how I2C devices accesses should be performed, with a state machine used so that accesses are started in one state, and the processing of the result of a read, or launching the next write waits until the next state.
+Обращения по шине I2C медленные, поэтому, кроме инициализации устройств при запуске, блокирующих обращений следует избегать. Используйте функции `bus...Start()`, которые обрабатывают передачу в фоне через прерывания. Хороший пример того, как должны выполняться обращения к устройствам I2C, — драйвер барометра, где используется конечный автомат: обращение запускается в одном состоянии, а обработка результата чтения или запуск следующей записи ждут следующего состояния.
 
-It is necessary to register a device as being on an I2C bus in order that it can be accessed.
+Чтобы к устройству можно было обращаться, его нужно зарегистрировать как находящееся на шине I2C.
 
 ```
 bool i2cBusSetInstance(const extDevice_t *dev, uint32_t device);
 ```
 
-This registers the external device `dev` with an I2C bus device instance `device`.
+Регистрирует внешнее устройство `dev` для экземпляра устройства шины I2C `device`.
 
 ```
 void i2cBusDeviceRegister(const extDevice_t *dev);
 ```
 
-A call to `i2cBusDeviceRegister` simply increments a count of the number of I2C devices in use.
+Вызов `i2cBusDeviceRegister` просто увеличивает счётчик используемых устройств I2C.
 
-## SPI Specific Access {#spi-specific-access}
+## Доступ, специфичный для SPI {#spi-specific-access}
 
-SPI attached devices are accessed at higher speed and therefore may be accessed using blocking read/writes, however longer transfers or accesses requiring multiple transfers are better performed using DMA transfers under interrupt control.
+К устройствам на SPI обращаются на более высокой скорости, поэтому можно использовать блокирующие чтение/запись, однако длинные передачи или обращения, требующие нескольких передач, лучше выполнять через DMA под управлением прерываний.
 
-There are a number of SPI specific bus access routines to facilitate such optimisation.
+Для такой оптимизации есть ряд функций доступа к шине, специфичных для SPI.
 
-As with I2C it is possible to have multiple devices share a common SPI bus.
+Как и в случае I2C, несколько устройств могут совместно использовать общую шину SPI.
 
-It is necessary to register a device as being on an SPI bus in order that it can be accessed.
+Чтобы к устройству можно было обращаться, его нужно зарегистрировать как находящееся на шине SPI.
 
 ```
 bool spiSetBusInstance(extDevice_t *dev, uint32_t device);
 ```
 
-This registers the external device `dev` with an SPI bus device instance `device`.
+Регистрирует внешнее устройство `dev` для экземпляра устройства шины SPI `device`.
 
 ```
 void spiSetClkDivisor(const extDevice_t *dev, uint16_t divider);
 ```
 
-Each device on an SPI bus can use a different SPI bus clock speed and this sets the clock divisor to be used for accesses by the given device.
+Каждое устройство на шине SPI может использовать свою скорость тактирования шины SPI; эта функция задаёт делитель тактовой частоты для обращений данного устройства.
 
-Two utility routines are provided to determine the `divider` value to use in order to achieve a max SPI clock speed, and to return the actual clock speed corresponding to that divisor.
+Есть две служебные функции: для определения значения `divider`, нужного для достижения максимальной тактовой частоты SPI, и для возврата фактической частоты, соответствующей этому делителю.
 
 ```
 // Determine the divisor to use for a given bus frequency
@@ -121,25 +121,25 @@ uint16_t spiCalculateDivider(uint32_t freq);
 uint32_t spiCalculateClock(uint16_t spiClkDivisor);
 ```
 
-Access to SPI devices requires that the clock phase/polarity be set appropriately. See [https://en.wikipedia.org/wiki/Serial_Peripheral_Interface](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface).
+Для доступа к устройствам SPI нужно правильно задать фазу и полярность тактирования. См. [https://en.wikipedia.org/wiki/Serial_Peripheral_Interface](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface).
 
 ```
 void spiSetClkPhasePolarity(const extDevice_t *dev, bool leadingEdge);
 ```
 
-If `leadingEdge` is set to true, the default, then data will be clocked on the first rising edge of the clock, or if false, on the second falling edge.
+Если `leadingEdge` равно true (по умолчанию), данные тактируются по первому переднему фронту тактового сигнала, а если false — по второму заднему фронту.
 
 ```
 void spiDmaEnable(const extDevice_t *dev, bool enable);
 ```
 
-Certain devices, such as the CC2500 cannot handle the timing of sequential accesses which are being DMAed, so this enables DMA to be enabled (default) or disabled on a per device basis.
+Некоторые устройства, например CC2500, не выдерживают тайминг последовательных обращений, выполняемых через DMA, поэтому эта функция позволяет включать (по умолчанию) или отключать DMA для каждого устройства отдельно.
 
-In order to support efficient use of SPI it is possible to perform not only single accesses as described above, but also to define a sequence of transfers using an array of `busSegment_t` elements which then comprise a complete transaction. These may be complex, support polling bus status for example before performing a write.
+Для эффективного использования SPI можно выполнять не только одиночные обращения, описанные выше, но и задавать последовательность передач массивом элементов `busSegment_t`, которые вместе образуют полную транзакцию. Они могут быть сложными, например поддерживать опрос состояния шины перед записью.
 
-Each `busSegment_t` element passes a union of either a pair of buffer pointers for write/read respectively, a null link structure used to terminate the list. Following is the number of bytes in the transfer, a boolean, `negateCS`, indicating if the SPI CS line should be negated at the end of the segment, and an optional callback routine.
+Каждый элемент `busSegment_t` передаёт объединение: либо пару указателей на буферы для записи и чтения соответственно, либо нулевую структуру связи, завершающую список. Далее идут число байт в передаче, логическое значение `negateCS`, указывающее, нужно ли инвертировать линию CS SPI в конце сегмента, и необязательная функция обратного вызова.
 
-A good example of this is in `m25p16_readBytes()` where a segment list is defined thus:
+Хороший пример — `m25p16_readBytes()`, где список сегментов определён так:
 
 ```
     busSegment_t segments[] = {
@@ -150,33 +150,33 @@ A good example of this is in `m25p16_readBytes()` where a segment list is define
     };
 ```
 
-In the above example the busy status of the FLASH memory is polled in the first element and then `m25p16_callbackReady()` is called which checks the read status. If the device is busy the value `BUS_BUSY` is returned and the element will be repeated under interrupt/DMA control. If the device is ready to accept a new command then `BUS_READY` is returned and the next element is processed. `BUS_ABORT` may also be returned in abort the whole transaction, although this is not currently used.
+В приведённом примере в первом элементе опрашивается состояние занятости флеш-памяти, затем вызывается `m25p16_callbackReady()`, проверяющая статус чтения. Если устройство занято, возвращается `BUS_BUSY`, и элемент повторяется под управлением прерываний/DMA. Если устройство готово принять новую команду, возвращается `BUS_READY` и обрабатывается следующий элемент. Также может возвращаться `BUS_ABORT` для прерывания всей транзакции, хотя сейчас это не используется.
 
-It can be faster to perform short transfers using polled access rather than setting up DMAs and the rules are as follows to determine if DMA should be use.
+Короткие передачи могут выполняться быстрее через опрос, чем с настройкой DMA; правила определения необходимости DMA таковы.
 
-1. DMA is enabled on the bus and device
-2. All transmit/receive buffers are in memory supporting DMAs
-3. One of the following:
-   1. There are at least `SPI_DMA_THRESHOLD` bytes to transfer
-   2. There is more than a single element in the segment list
-   3. The `negateCS` boolean is set to `false` in the terminating entry of the list.
+1. DMA включён на шине и устройстве
+2. Все буферы передачи/приёма находятся в памяти, поддерживающей DMA
+3. Выполняется одно из условий:
+   1. Передаётся не менее `SPI_DMA_THRESHOLD` байт
+   2. В списке сегментов больше одного элемента
+   3. В завершающем элементе списка `negateCS` равно `false`.
 
-The ELRS driver in `rx_sx1280.c` is an example of 3.3 where the terminating link has `negateCS` set to `false`. This then ensures that all accesses run in the background without blocking.
+Драйвер ELRS в `rx_sx1280.c` — пример условия 3.3, где в завершающей связи `negateCS` равно `false`. Это гарантирует, что все обращения выполняются в фоне без блокировки.
 
 ```
 void spiSequence(const extDevice_t *dev, busSegment_t *segments);
 ```
 
-This routine queues the given segment list for processing. If the device's bus is already busy then this segment list will be linked to the preceding one in the queue so that the accesses will automatically proceed one after the other as quickly as possible.
+Эта функция ставит заданный список сегментов в очередь на обработку. Если шина устройства уже занята, список связывается с предыдущим в очереди, чтобы обращения автоматически выполнялись одно за другим как можно быстрее.
 
 ```
 void spiWait(const extDevice_t *dev);
 ```
 
-Block, waiting for completion of the indicated device's bus activity.
+Блокируется в ожидании завершения активности шины указанного устройства.
 
 ```
 bool spiIsBusy(const extDevice_t *dev);
 ```
 
-Return true if the device's bus is busy.
+Возвращает true, если шина устройства занята.

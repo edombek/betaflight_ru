@@ -1,44 +1,44 @@
-# Betaflight Cloud Build API {#betaflight-cloud-build-api}
+# API облачной сборки Betaflight {#betaflight-cloud-build-api}
 
-Cloud build API was introduced in firmware version 4.4.
+API облачной сборки появился в версии прошивки 4.4.
 
 ## API {#api}
 
-Avoiding EOL on 512K targets we have introduced a cloud build API saving around 25% of firmware flash usage.
-The build log has information about the build in case of any failure.
+Чтобы избежать снятия с поддержки таргетов с 512 КБ, мы ввели API облачной сборки, экономящее около 25% флеш-памяти прошивки.
+Журнал сборки содержит информацию о сборке на случай любой ошибки.
 
-### Firmware 4.4 {#firmware-44}
+### Прошивка 4.4 {#firmware-44}
 
-Firmware 4.4 uses unified targets to define which hardware drivers are included in the firmware, as described in the [Unified Targets doc](/docs/wiki/guides/archive/Unified-Targets). No new Unified Targets will be merged
+Прошивка 4.4 использует унифицированные таргеты, чтобы определить, какие драйверы оборудования включены в прошивку, как описано в [документе об унифицированных таргетах](/docs/wiki/guides/archive/Unified-Targets). Новые унифицированные таргеты больше не принимаются
 
-### Firmware 4.5 {#firmware-45}
+### Прошивка 4.5 {#firmware-45}
 
-Firmware 4.5 and later use the config repository for targets defined via preprocessor defines. For more information, see [How to Create a Flight Controller Configuration File for Betaflight](/docs/development/manufacturer/creating-configuration).
+Прошивка 4.5 и новее использует репозиторий конфигураций для таргетов, задаваемых через define-макросы препроцессора. Подробнее см. [Как создать файл конфигурации полётного контроллера для Betaflight](/docs/development/manufacturer/creating-configuration).
 
-## Usage {#usage}
+## Использование {#usage}
 
-For optimal results, select only the appropriate hardware for your flight controller after selecting the correct target (you can use the auto‑detect button).
+Для оптимального результата после выбора правильного таргета отметьте только подходящее для вашего полётного контроллера оборудование (можно использовать кнопку автоопределения).
 
-### How to Install Additional Build Options {#how-to-install-additional-build-options}
+### Как добавить дополнительные параметры сборки {#how-to-install-additional-build-options}
 
-When using the cloud build system (via the Configurator or API), you can customize your firmware by selecting additional build options. This allows you to enable extra features, protocols, or telemetry support as needed.
+При использовании системы облачной сборки (через конфигуратор или API) можно настроить прошивку, выбрав дополнительные параметры сборки. Это позволяет включать нужные функции, протоколы или поддержку телеметрии.
 
-**To install additional build options:**
+**Чтобы добавить дополнительные параметры сборки:**
 
-1. **Select your target**: Use the auto-detect button or manually choose your flight controller target.
-2. **Choose build options**: In the firmware flasher or build interface, look for checkboxes, dropdowns, or multi-select lists for features such as radio protocols, telemetry, OSD, and other options. You can select multiple options if supported (e.g., enable both CRSF and FPORT protocols, or multiple telemetry systems).
-3. **Custom defines**: Add compile‑time defines (macros) to customize your build. Enter them as space‑separated tokens (for example: `FRSKYOSD SMARTAUDIO_NOPULLDOWN`).
-4. **Build and flash**: Click the build or flash button. The cloud build system will generate firmware with your selected options included.
+1. **Выберите таргет**: используйте кнопку автоопределения или вручную выберите таргет полётного контроллера.
+2. **Выберите параметры сборки**: в прошивальщике или интерфейсе сборки найдите флажки, выпадающие списки или списки множественного выбора для таких возможностей, как радиопротоколы, телеметрия, OSD и других. При поддержке можно выбрать несколько вариантов (например, включить и CRSF, и FPORT или несколько систем телеметрии).
+3. **Свои define-макросы**: добавьте define-макросы времени компиляции для настройки сборки. Вводите их через пробел (например: `FRSKYOSD SMARTAUDIO_NOPULLDOWN`).
+4. **Соберите и прошейте**: нажмите кнопку сборки или прошивки. Система облачной сборки создаст прошивку с выбранными параметрами.
 
 :::info
-For more details, see the [wiki/Firmware Flasher page](/docs/wiki/app/firmware-flasher-tab) and the complete listing of [build options](/docs/development/Defines).
+Подробнее см. [страницу прошивальщика в вики](/docs/wiki/app/firmware-flasher-tab) и полный список [параметров сборки](/docs/development/Defines).
 :::
 
 :::note
-Selecting many options increases firmware size and may exceed flash limits on 512K targets.
+Выбор многих параметров увеличивает размер прошивки и может превысить лимиты флеш-памяти на таргетах с 512 КБ.
 :::
 
-### Radio Protocols {#radio-protocols}
+### Радиопротоколы {#radio-protocols}
 
 ```c
 SERIALRX_CRSF       // Team BlackSheep Crossfire protocol
@@ -54,7 +54,7 @@ SERIALRX_SUMD       // Graupner Hott protocol
 SERIALRX_SUMH       // Graupner legacy protocol
 ```
 
-### Telemetry Protocols {#telemetry-protocols}
+### Протоколы телеметрии {#telemetry-protocols}
 
 ```c
 TELEMETRY_FRSKY_HUB
@@ -71,10 +71,10 @@ TELEMETRY_LTM
 ```
 
 :::note
-Telemetry for CRSF (including ELRS), FPORT, and GHST is included during the build.
+Телеметрия CRSF (включая ELRS), FPORT и GHST включается при сборке.
 :::
 
-### OSD Options {#osd-options}
+### Параметры OSD {#osd-options}
 
 ```c
 FRSKYOSD
@@ -82,7 +82,7 @@ OSD_SD
 OSD_HD
 ```
 
-### Other Options {#other-options}
+### Другие параметры {#other-options}
 
 ```c
 ACRO_TRAINER
@@ -105,7 +105,7 @@ VTX
 WING
 ```
 
-### Motor Protocols {#motor-protocols}
+### Протоколы моторов {#motor-protocols}
 
 ```c
 BRUSHED
@@ -116,7 +116,7 @@ PROSHOT
 PWM
 ```
 
-### Custom Defines {#custom-defines}
+### Свои define-макросы {#custom-defines}
 
 ```c
 CRSF_OFFICIAL_SPEC
@@ -134,9 +134,9 @@ RPM_LIMIT
 SPEC_PREARM_SCREEN
 ```
 
-### RACE_PRO Define {#race_pro-define}
+### Define-макрос RACE_PRO {#race_pro-define}
 
-There is a special `RACE_PRO` define which combines the following defines as one feature pack:
+Есть специальный define-макрос `RACE_PRO`, объединяющий следующие макросы в один пакет функций:
 
 ```c
 OSD_QUICK_MENU
@@ -145,16 +145,16 @@ RPM_LIMIT
 SPEC_PREARM_SCREEN
 ```
 
-### WING Define {#wing-define}
+### Define-макрос WING {#wing-define}
 
-There is a special `WING` define which combines the following defines as one feature pack:
+Есть специальный define-макрос `WING`, объединяющий следующие макросы в один пакет функций:
 
 ```c
 ADVANCED_TPA
 SERVOS
 ```
 
-Note this define will remove the following defines:
+Учтите, что этот макрос удаляет следующие макросы:
 
 ```c
 ABSOLUTE_CONTROL
@@ -164,9 +164,9 @@ RUNAWAY_TAKEOFF
 YAW_SPIN_RECOVERY
 ```
 
-### SmartAudio Bug {#smartaudio-bug}
+### Ошибка SmartAudio {#smartaudio-bug}
 
-This workaround applies only to some targets on firmware 4.5.2.
+Этот обходной путь применим только к некоторым таргетам на прошивке 4.5.2.
 
 ```c
 NONCOMPLIANT_SMARTAUDIO

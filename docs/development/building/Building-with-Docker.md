@@ -1,25 +1,25 @@
 ---
 sidebar_position: 1
-sidebar_label: Building with Docker
-title: Building with Docker
+sidebar_label: Сборка с Docker
+title: Сборка с Docker
 ---
 
-# Building with Docker / Devcontainers {#building-with-docker--devcontainers}
+# Сборка с Docker / Devcontainers {#building-with-docker--devcontainers}
 
-The Betaflight repository includes a preconfigured devcontainer that provides a consistent build environment across all platforms.
+Репозиторий Betaflight включает преднастроенный devcontainer, который обеспечивает одинаковую среду сборки на всех платформах.
 
-## Prerequisites {#prerequisites}
+## Требования {#prerequisites}
 
 ### Docker Desktop (Windows/macOS) {#docker-desktop-windowsmacos}
 
-1. Download and install Docker Desktop:
+1. Скачайте и установите Docker Desktop:
    - [Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
    - [macOS](https://docs.docker.com/desktop/setup/install/mac-install/)
-2. Ensure Docker is running (check the system tray icon)
+2. Убедитесь, что Docker запущен (проверьте значок в системном лотке)
 
 ### Docker Engine (Linux) {#docker-engine-linux}
 
-Follow the [official installation guide](https://docs.docker.com/engine/install/) for your distribution.
+Следуйте [официальному руководству по установке](https://docs.docker.com/engine/install/) для вашего дистрибутива.
 
 ```bash
 # After installation, add your user to the docker group
@@ -27,29 +27,29 @@ sudo usermod -aG docker $USER
 # Log out and back in for changes to take effect
 ```
 
-## Option 1: VS Code with Dev Containers (Recommended) {#option-1-vs-code-with-dev-containers-recommended}
+## Вариант 1: VS Code с Dev Containers (рекомендуется) {#option-1-vs-code-with-dev-containers-recommended}
 
-This provides the best development experience with full IDE integration.
+Это даёт лучший опыт разработки с полной интеграцией в IDE.
 
-### Setup {#setup}
+### Настройка {#setup}
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/)
-2. Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-3. Fork and clone the Betaflight repository:
+1. Установите [Visual Studio Code](https://code.visualstudio.com/)
+2. Установите [расширение Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+3. Сделайте форк и склонируйте репозиторий Betaflight:
    ```bash
    # Fork betaflight/betaflight on GitHub first, then:
    git clone https://github.com/YOUR_USERNAME/betaflight.git
    cd betaflight
    ```
-4. Open the folder in VS Code
-5. When prompted "Reopen in Container", click **Yes**
-   - Or press `Ctrl+Shift+P` → "Dev Containers: Reopen in Container"
+4. Откройте папку в VS Code
+5. Когда появится предложение «Reopen in Container», нажмите **Yes**
+   - Или нажмите `Ctrl+Shift+P` → «Dev Containers: Reopen in Container»
 
-VS Code will build the container and open a terminal inside it. This may take a few minutes the first time.
+VS Code соберёт контейнер и откроет в нём терминал. В первый раз это может занять несколько минут.
 
-### Building Firmware {#building-firmware}
+### Сборка прошивки {#building-firmware}
 
-Once inside the container, use the integrated terminal:
+Попав в контейнер, используйте встроенный терминал:
 
 ```bash
 # Build a specific target
@@ -65,18 +65,18 @@ make clean
 make help
 ```
 
-## Option 2: Command Line Only {#option-2-command-line-only}
+## Вариант 2: только командная строка {#option-2-command-line-only}
 
-If you prefer not to use VS Code, you can build directly from the command line.
+Если вы не хотите использовать VS Code, можно собирать прямо из командной строки.
 
-### Build the Container Image {#build-the-container-image}
+### Сборка образа контейнера {#build-the-container-image}
 
 ```bash
 cd betaflight
 docker build -t betaflight-dev -f .devcontainer/containerfile .devcontainer/
 ```
 
-### Build Firmware {#build-firmware}
+### Сборка прошивки {#build-firmware}
 
 ```bash
 # Build a specific target
@@ -87,12 +87,12 @@ docker run --rm -it -v ${PWD}:/workspace -w /workspace betaflight-dev bash
 ```
 
 :::tip Windows PowerShell
-On Windows PowerShell, use `${PWD}` for the current directory. On CMD, use `%cd%` instead.
+В Windows PowerShell для текущего каталога используйте `${PWD}`. В CMD вместо этого используйте `%cd%`.
 :::
 
-## Option 3: Podman (Rootless Alternative) {#option-3-podman-rootless-alternative}
+## Вариант 3: Podman (альтернатива без root) {#option-3-podman-rootless-alternative}
 
-[Podman](https://podman.io/) is a rootless, daemonless alternative to Docker.
+[Podman](https://podman.io/) — альтернатива Docker без root и без демона.
 
 ```bash
 # Install Podman (see https://podman.io/docs/installation)
@@ -104,15 +104,15 @@ podman build -t betaflight-dev -f .devcontainer/containerfile .devcontainer/
 podman run --rm -v ${PWD}:/workspace:Z -w /workspace betaflight-dev make TARGET=SPEEDYBEEF405WING
 ```
 
-## Hardware Access (Flashing via DFU or UART) {#hardware-access-flashing-via-dfu-or-uart}
+## Доступ к оборудованию (прошивка через DFU или UART) {#hardware-access-flashing-via-dfu-or-uart}
 
-The devcontainer includes `dfu-util` for flashing over USB DFU and `stm32flash` for flashing an STM32 through its UART bootloader with a USB-to-serial adapter (FTDI, CP210x, CH340 and similar). The container runs privileged with the host's `/dev` mounted, so access to these devices is granted by udev rules on the host.
+Devcontainer включает `dfu-util` для прошивки через USB DFU и `stm32flash` для прошивки STM32 через его UART-загрузчик с USB-переходником (FTDI, CP210x, CH340 и подобными). Контейнер запускается с привилегиями и смонтированным `/dev` хоста, поэтому доступ к этим устройствам предоставляется правилами udev на хосте.
 
-### Linux Host {#linux-host}
+### Хост Linux {#linux-host}
 
-Set up udev rules on your host system for device access:
+Настройте правила udev на хост-системе для доступа к устройствам:
 
-1. Create `/etc/udev/rules.d/70-betaflight.rules`:
+1. Создайте `/etc/udev/rules.d/70-betaflight.rules`:
 
    ```bash
    # Flight controller USB (VCP)
@@ -168,62 +168,62 @@ Set up udev rules on your host system for device access:
    SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", TAG+="uaccess"
    ```
 
-   Keep each comment on its own line: udev rejects a rule line that ends in a comment and silently skips that rule.
+   Каждый комментарий должен быть на отдельной строке: udev отвергает строку правила, заканчивающуюся комментарием, и молча пропускает такое правило.
 
-   The file number must stay below 73: systemd applies `uaccess` in `73-seat-late.rules`, so a tag added by a later file is ignored.
+   Номер файла должен быть меньше 73: systemd применяет `uaccess` в `73-seat-late.rules`, поэтому тег, добавленный более поздним файлом, игнорируется.
 
-   The rules set no `MODE`, so each device keeps the distribution's default (serial ports `root:dialout`, or `root:uucp` on Arch, mode `0660`; DFU devices `root:root`, mode `0664`) and `uaccess` adds access only for the user logged in at the machine. The container user has the same uid (1000) as the usual first desktop user, so that access carries into the container. On a host without a local login session, for example over SSH, `uaccess` grants nothing: run the flashing tool with `sudo` inside a Docker container (`sudo stm32flash`, `sudo dfu-util`). With Podman, add your host user to `dialout` (`uucp` on Arch) and add `--group-add=keep-groups` to `runArgs` in `.devcontainer/devcontainer.json`; this covers serial ports only, not DFU.
+   Правила не задают `MODE`, поэтому каждое устройство сохраняет значение дистрибутива по умолчанию (последовательные порты `root:dialout` или `root:uucp` в Arch, режим `0660`; устройства DFU `root:root`, режим `0664`), а `uaccess` добавляет доступ только пользователю, вошедшему за машиной. Пользователь контейнера имеет тот же uid (1000), что и обычный первый пользователь рабочего стола, поэтому доступ переносится в контейнер. На хосте без локального сеанса входа, например по SSH, `uaccess` ничего не даёт: запускайте инструмент прошивки с `sudo` внутри контейнера Docker (`sudo stm32flash`, `sudo dfu-util`). В Podman добавьте пользователя хоста в `dialout` (`uucp` в Arch) и добавьте `--group-add=keep-groups` в `runArgs` файла `.devcontainer/devcontainer.json`; это касается только последовательных портов, но не DFU.
 
-2. Reload udev rules:
+2. Перезагрузите правила udev:
 
    ```bash
    sudo udevadm control --reload-rules
    sudo udevadm trigger
    ```
 
-3. Unplug and replug your flight controller or USB-to-serial adapter
+3. Отключите и снова подключите полётный контроллер или USB-переходник
 
-To flash over UART, wire the adapter to the flight controller's UART1 (TX to RX, RX to TX, GND to GND), hold the BOOT button while powering up so the MCU starts in its bootloader, then run inside the container:
+Для прошивки через UART подключите переходник к UART1 полётного контроллера (TX к RX, RX к TX, GND к GND), удерживайте кнопку BOOT при подаче питания, чтобы MCU запустился в загрузчике, затем выполните внутри контейнера:
 
 ```bash
 stm32flash -w obj/betaflight_*_SPEEDYBEEF405WING.hex -v -g 0x0 /dev/ttyUSB0
 ```
 
-Replace `SPEEDYBEEF405WING` with the target you built, and `/dev/ttyUSB0` with your adapter's port (`ls /dev/ttyUSB*` shows it).
+Замените `SPEEDYBEEF405WING` на собранный вами таргет, а `/dev/ttyUSB0` — на порт вашего переходника (его покажет `ls /dev/ttyUSB*`).
 
-### Windows Host {#windows-host}
+### Хост Windows {#windows-host}
 
-DFU flashing from within the container on Windows requires additional setup. It's recommended to:
+Для прошивки через DFU из контейнера в Windows требуется дополнительная настройка. Рекомендуется:
 
-- Build in the container
-- Flash using [Betaflight Configurator](https://app.betaflight.com) on your Windows host
+- собирать в контейнере;
+- прошивать через [Betaflight Configurator](https://app.betaflight.com) на хосте Windows.
 
-## Troubleshooting {#troubleshooting}
+## Устранение неполадок {#troubleshooting}
 
-### Container Build Fails {#container-build-fails}
+### Сборка контейнера завершается ошибкой {#container-build-fails}
 
-Ensure Docker has enough resources allocated:
+Убедитесь, что Docker выделено достаточно ресурсов:
 
-- **Memory**: At least 4GB (8GB recommended for H7 targets)
-- **Disk**: At least 10GB free space
+- **Память**: не менее 4 ГБ (для таргетов H7 рекомендуется 8 ГБ)
+- **Диск**: не менее 10 ГБ свободного места
 
-### Permission Denied Errors {#permission-denied-errors}
+### Ошибки «Permission denied» {#permission-denied-errors}
 
-On Linux, ensure your user is in the `docker` group:
+В Linux убедитесь, что ваш пользователь входит в группу `docker`:
 
 ```bash
 sudo usermod -aG docker $USER
 # Log out and back in
 ```
 
-### Slow Builds on Windows/macOS {#slow-builds-on-windowsmacos}
+### Медленная сборка в Windows/macOS {#slow-builds-on-windowsmacos}
 
-Docker on Windows and macOS runs in a VM, which can slow file operations. For better performance:
+Docker в Windows и macOS работает в виртуальной машине, что может замедлять файловые операции. Для лучшей производительности:
 
-- Clone the repository inside the container's filesystem
-- Ensure Docker Desktop is using the WSL2 backend (default on modern installations)
+- клонируйте репозиторий в файловую систему контейнера;
+- убедитесь, что Docker Desktop использует backend WSL2 (по умолчанию в современных установках).
 
-## Further Reading {#further-reading}
+## Дополнительные материалы {#further-reading}
 
-- [Devcontainer README](https://github.com/betaflight/betaflight/blob/master/.devcontainer/README.md) - Detailed devcontainer documentation
-- [Development Container Specification](https://containers.dev/) - Official devcontainer spec
+- [README devcontainer](https://github.com/betaflight/betaflight/blob/master/.devcontainer/README.md) — подробная документация devcontainer
+- [Спецификация Development Container](https://containers.dev/) — официальная спецификация devcontainer

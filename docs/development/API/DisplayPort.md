@@ -1,21 +1,21 @@
-# DisplayPort MSP Extensions {#displayport-msp-extensions}
+# Расширения DisplayPort MSP {#displayport-msp-extensions}
 
-Betaflight supports what is sometimes referred to as Canvas Mode whereby the OSD can send arbitrary character strings to be displayed at given screen coordinates.
+Betaflight поддерживает так называемый режим Canvas (Canvas Mode), в котором OSD может отправлять произвольные строки символов для отображения в заданных координатах экрана.
 
-## DisplayPort MSP commands {#displayport-msp-commands}
+## Команды DisplayPort MSP {#displayport-msp-commands}
 
 ### MSP_SET_OSD_CANVAS {#msp_set_osd_canvas}
 
-The MSP_SET_OSD_CANVAS command is sent by the VTX, or display device, to the FC to indicate the size of the canvas available to the DisplayPort rendering when in HD mode. HD mode, as is indicated by `vcd_video_system = HD` is automatically set on reception of this command.
+Команду MSP_SET_OSD_CANVAS отправляет VTX или устройство отображения в FC, указывая размер холста, доступного для отрисовки DisplayPort в режиме HD. Режим HD, обозначаемый `vcd_video_system = HD`, устанавливается автоматически при получении этой команды.
 
-| Command            | Msg Id | Direction | Notes                |
-| ------------------ | ------ | --------- | -------------------- |
-| MSP_SET_OSD_CANVAS | 188    | to FC     | Sets the canvas size |
+| Команда            | ID сообщения | Направление | Примечания           |
+| ------------------ | ------------ | ----------- | -------------------- |
+| MSP_SET_OSD_CANVAS | 188          | в FC        | Задаёт размер холста |
 
-| Data        | Type  | Notes                 |
-| ----------- | ----- | --------------------- |
-| canvas_cols | uint8 | The number of columns |
-| canvas_rows | uint8 | The number of rows    |
+| Данные      | Тип   | Примечания          |
+| ----------- | ----- | ------------------- |
+| canvas_cols | uint8 | Количество столбцов |
+| canvas_rows | uint8 | Количество строк    |
 
 ```mermaid
 sequenceDiagram
@@ -28,18 +28,18 @@ sequenceDiagram
 
 ### MSP_OSD_CANVAS {#msp_osd_canvas}
 
-The MSP_OSD_CANVAS command is sent by the configurator to the FC to determine the size of the canvas available to the DisplayPort rendering when in HD mode. This is then used on the OSD tab to show the correct number of rows/columns when editing the OSD element positions.
+Команду MSP_OSD_CANVAS отправляет конфигуратор в FC, чтобы определить размер холста, доступного для отрисовки DisplayPort в режиме HD. Затем он используется на вкладке OSD, чтобы показывать правильное число строк и столбцов при редактировании положения элементов OSD.
 
-| Command        | Msg Id | Direction | Notes                |
-| -------------- | ------ | --------- | -------------------- |
-| MSP_OSD_CANVAS | 189    | to FC     | Gets the canvas size |
+| Команда        | ID сообщения | Направление | Примечания               |
+| -------------- | ------------ | ----------- | ------------------------ |
+| MSP_OSD_CANVAS | 189          | в FC        | Возвращает размер холста |
 
-Response is two bytes.
+Ответ состоит из двух байтов.
 
-| Data        | Type  | Notes                 |
-| ----------- | ----- | --------------------- |
-| canvas_cols | uint8 | The number of columns |
-| canvas_rows | uint8 | The number of rows    |
+| Данные      | Тип   | Примечания          |
+| ----------- | ----- | ------------------- |
+| canvas_cols | uint8 | Количество столбцов |
+| canvas_rows | uint8 | Количество строк    |
 
 ```mermaid
 sequenceDiagram
@@ -53,81 +53,81 @@ sequenceDiagram
 
 ### MSP_DISPLAYPORT {#msp_displayport}
 
-The MSP_DISPLAYPORT command is sent by the FC to the display device/VTX to perform a DisplayPort operation.
+Команду MSP_DISPLAYPORT отправляет FC устройству отображения или VTX для выполнения операции DisplayPort.
 
-| Command         | Msg Id | Direction | Notes                                |
-| --------------- | ------ | --------- | ------------------------------------ |
-| MSP_DISPLAYPORT | 182    | from FC   | DisplayPort specific commands follow |
+| Команда         | ID сообщения | Направление | Примечания                        |
+| --------------- | ------------ | ----------- | --------------------------------- |
+| MSP_DISPLAYPORT | 182          | из FC       | Далее следуют команды DisplayPort |
 
-One of the following sub-commands will then follow.
+После этого следует одна из следующих подкоманд.
 
-## DisplayPort sub-commands {#displayport-sub-commands}
+## Подкоманды DisplayPort {#displayport-sub-commands}
 
 #### MSP_DP_HEARTBEAT {#msp_dp_heartbeat}
 
-| Command          | Msg Id | Notes                                                            |
-| ---------------- | ------ | ---------------------------------------------------------------- |
-| MSP_DP_HEARTBEAT | 0      | Prevent OSD Slave boards from displaying a 'disconnected' status |
+| Команда          | ID сообщения | Примечания                                                |
+| ---------------- | ------------ | --------------------------------------------------------- |
+| MSP_DP_HEARTBEAT | 0            | Не даёт платам OSD Slave показывать статус «disconnected» |
 
 #### MSP_DP_RELEASE {#msp_dp_release}
 
-| Command        | Msg Id | Notes                                                                                                   |
-| -------------- | ------ | ------------------------------------------------------------------------------------------------------- |
-| MSP_DP_RELEASE | 1      | Clears the display and allows local rendering on the display device based on telemetry information etc. |
+| Команда        | ID сообщения | Примечания                                                                                           |
+| -------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| MSP_DP_RELEASE | 1            | Очищает экран и разрешает локальный рендеринг на устройстве отображения на основе телеметрии и т. п. |
 
 #### MSP_DP_CLEAR_SCREEN {#msp_dp_clear_screen}
 
-| Command             | Msg Id | Notes             |
-| ------------------- | ------ | ----------------- |
-| MSP_DP_CLEAR_SCREEN | 2      | Clear the display |
+| Команда             | ID сообщения | Примечания     |
+| ------------------- | ------------ | -------------- |
+| MSP_DP_CLEAR_SCREEN | 2            | Очистить экран |
 
 #### MSP_DP_WRITE_STRING {#msp_dp_write_string}
 
-| Command             | Msg Id | Notes          |
-| ------------------- | ------ | -------------- |
-| MSP_DP_WRITE_STRING | 3      | Write a string |
+| Команда             | ID сообщения | Примечания      |
+| ------------------- | ------------ | --------------- |
+| MSP_DP_WRITE_STRING | 3            | Записать строку |
 
-| Data      | Type      | Notes                                                         |
-| --------- | --------- | ------------------------------------------------------------- |
-| row       | uint8     | Row on which to position the first character of the string    |
-| column    | uint8     | Column on which to position the first character of the string |
-| attribute | uint8     | Byte indicating the font to use and if the text should flash  |
-| string    | uint8 x n | NULL terminated string of up to 30 characters in length       |
+| Данные    | Тип       | Примечания                                          |
+| --------- | --------- | --------------------------------------------------- |
+| row       | uint8     | Строка, в которой размещается первый символ строки  |
+| column    | uint8     | Столбец, в котором размещается первый символ строки |
+| attribute | uint8     | Байт, указывающий шрифт и должен ли текст мигать    |
+| string    | uint8 x n | Строка до 30 символов, завершающаяся NULL           |
 
-The `attribute` parameter is encoded thus.
+Параметр `attribute` кодируется так.
 
-| Field                      | Bits  | Comment                                                       |
-| -------------------------- | ----- | ------------------------------------------------------------- |
-| Version                    | 7     | Must be 0                                                     |
-| DISPLAYPORT_MSP_ATTR_BLINK | 6     | Set to have the display device automatically blink the string |
-| Reserved                   | 2 - 5 | Must be 0                                                     |
-| Font number                | 0 - 1 | Selects one of four fonts, each of 256 8 bit characters       |
+| Поле                       | Биты  | Комментарий                                                           |
+| -------------------------- | ----- | --------------------------------------------------------------------- |
+| Версия                     | 7     | Должно быть 0                                                         |
+| DISPLAYPORT_MSP_ATTR_BLINK | 6     | Установите, чтобы устройство отображения автоматически мигало строкой |
+| Зарезервировано            | 2 - 5 | Должно быть 0                                                         |
+| Номер шрифта               | 0 - 1 | Выбирает один из четырёх шрифтов по 256 8-битных символов             |
 
 #### MSP_DP_DRAW_SCREEN {#msp_dp_draw_screen}
 
-| Command            | Msg Id | Notes                                                              |
-| ------------------ | ------ | ------------------------------------------------------------------ |
-| MSP_DP_DRAW_SCREEN | 4      | Triggers the display of a frame after it has been cleared/rendered |
+| Команда            | ID сообщения | Примечания                                     |
+| ------------------ | ------------ | ---------------------------------------------- |
+| MSP_DP_DRAW_SCREEN | 4            | Запускает показ кадра после очистки/рендеринга |
 
 #### MSP_DP_OPTIONS {#msp_dp_options}
 
-| Command        | Msg Id | Notes                                                                                                                                                                                                            |
-| -------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MSP_DP_OPTIONS | 5      | Not used by Betaflight. Used by INAV and Ardupilot to set display resolution. 0 = SD (30x16), 1 = HD (50x18), 2 = 30x16 SD grid centered in an HD 50x18 grid (HDZero uses), 3 = 60x22 ( used by INAV / DJI WTF ) |
+| Команда        | ID сообщения | Примечания                                                                                                                                                                                                                                    |
+| -------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MSP_DP_OPTIONS | 5            | Не используется Betaflight. Используется INAV и Ardupilot для задания разрешения экрана. 0 = SD (30x16), 1 = HD (50x18), 2 = сетка SD 30x16, отцентрированная в сетке HD 50x18 (используется HDZero), 3 = 60x22 (используется INAV / DJI WTF) |
 
 #### MSP_DP_SYS {#msp_dp_sys}
 
-| Command    | Msg Id | Notes                                                                  |
-| ---------- | ------ | ---------------------------------------------------------------------- |
-| MSP_DP_SYS | 6      | Display system element displayportSystemElement_e at given coordinates |
+| Команда    | ID сообщения | Примечания                                                                      |
+| ---------- | ------------ | ------------------------------------------------------------------------------- |
+| MSP_DP_SYS | 6            | Отображает системный элемент displayportSystemElement_e по заданным координатам |
 
-| Data           | Type  | Notes                                                          |
-| -------------- | ----- | -------------------------------------------------------------- |
-| row            | uint8 | Row on which to position the first character of the string     |
-| column         | uint8 | Column on which to position the first character of the string  |
-| system_element | uint8 | System element to be rendered by the VTX/goggle/display device |
+| Данные         | Тип   | Примечания                                                           |
+| -------------- | ----- | -------------------------------------------------------------------- |
+| row            | uint8 | Строка, в которой размещается первый символ строки                   |
+| column         | uint8 | Столбец, в котором размещается первый символ строки                  |
+| system_element | uint8 | Системный элемент, отрисовываемый VTX/очками/устройством отображения |
 
-`system_element` will be one of the following as defined by `displayPortSystemElement_e `. Once one MSP_DP_SYS sub-command has been received by the VTX/goggle/display device then the default system elements should no longer be displayed in their default locations, but only explicitly as directed by this command. In this way, the default behavior is as before, but as soon as any system element is explicitly positioned these OSD elements behave just like any other and can be called up is specific locations by any given OSD profile.
+`system_element` будет одним из следующих значений, определённых в `displayPortSystemElement_e `. После получения VTX/очками/устройством отображения одной подкоманды MSP_DP_SYS системные элементы по умолчанию больше не должны отображаться в своих стандартных местах, а только явно, как указано этой командой. Так поведение по умолчанию остаётся прежним, но как только любой системный элемент явно позиционирован, эти элементы OSD ведут себя как любые другие и могут выводиться в конкретных местах любым профилем OSD.
 
 ```
 // System elements rendered by VTX or Goggles

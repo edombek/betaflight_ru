@@ -1,184 +1,184 @@
-# MSP Extensions {#msp-extensions}
+# Расширения MSP {#msp-extensions}
 
-Betaflight includes a number of extensions to the MultiWii Serial Protocol (MSP). This document describes
-those extensions in order that 3rd party tools may identify Betaflight firmware and react appropriately.
+Betaflight содержит ряд расширений протокола MultiWii Serial Protocol (MSP). Этот документ описывает
+эти расширения, чтобы сторонние инструменты могли определять прошивку Betaflight и правильно реагировать.
 
-Issue the MSP_API_VERSION command to find out if the firmware supports them.
+Отправьте команду MSP_API_VERSION, чтобы узнать, поддерживает ли прошивка их.
 
-## Mode Ranges {#mode-ranges}
+## Диапазоны режимов {#mode-ranges}
 
 ### MSP_MODE_RANGES {#msp_mode_ranges}
 
-The MSP_MODE_RANGES returns the current auxiliary mode settings from the flight controller. It should be invoked
-before any modification is made to the configuration.
+MSP_MODE_RANGES возвращает текущие настройки вспомогательных режимов полётного контроллера. Её следует вызывать
+до любых изменений конфигурации.
 
-The message returns a group of 4 unsigned bytes for each 'slot' available in the flight controller. The number of
-slots should be calculated from the size of the returned message.
+Сообщение возвращает группу из 4 беззнаковых байт для каждого «слота», доступного в полётном контроллере. Число
+слотов вычисляется по размеру возвращённого сообщения.
 
-| Command         | Msg Id | Direction | Notes                                                                                    |
-| --------------- | ------ | --------- | ---------------------------------------------------------------------------------------- |
-| MSP_MODE_RANGES | 34     | to FC     | Following this command, the FC returns a block of 4 bytes for each auxiliary mode 'slot' |
+| Команда         | ID сообщения | Направление | Примечания                                                                                  |
+| --------------- | ------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| MSP_MODE_RANGES | 34           | в FC        | После этой команды FC возвращает блок из 4 байт для каждого «слота» вспомогательного режима |
 
-Unassigned slots have rangeStartStep == rangeEndStep. Each element contains the following fields.
+У неназначенных слотов rangeStartStep == rangeEndStep. Каждый элемент содержит следующие поля.
 
-| Data            | Type  | Notes                                                                            |
-| --------------- | ----- | -------------------------------------------------------------------------------- |
-| permanentId     | uint8 | See Modes.md for a definition of the permanent ids                               |
-| auxChannelIndex | uint8 | The Aux switch number (indexed from 0)                                           |
-| rangeStartStep  | uint8 | The start value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100 |
-| rangeEndStep    | uint8 | The end value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100   |
+| Данные          | Тип   | Примечания                                                              |
+| --------------- | ----- | ----------------------------------------------------------------------- |
+| permanentId     | uint8 | Определение постоянных id см. в Modes.md                                |
+| auxChannelIndex | uint8 | Номер вспомогательного переключателя (индексация с 0)                   |
+| rangeStartStep  | uint8 | Начальное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100 |
+| rangeEndStep    | uint8 | Конечное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100  |
 
-Thus, for a Betaflight firmware with 40 slots 160 bytes would be returned in response to MSP_MODE_RANGES.
+Так, для прошивки Betaflight с 40 слотами в ответ на MSP_MODE_RANGES будет возвращено 160 байт.
 
 ### MSP_MODE_RANGES_EXTRA {#msp_mode_ranges_extra}
 
-The MSP_MODE_RANGES_EXTRA returns the extra mode setting parameters from the flight controller. It should be invoked
-in conjunction with MSP_MODE_RANGES before any modification is made to the configuration.
+MSP_MODE_RANGES_EXTRA возвращает дополнительные параметры настроек режимов полётного контроллера. Её следует вызывать
+вместе с MSP_MODE_RANGES до любых изменений конфигурации.
 
-The message returns the number of extra elements followed by a group of bytes for each 'slot' available in the flight
-controller. The number of slots should be the same as for MSP_MODE_RANGES, calculated from the size of the returned
-message and the number of bytes per group.
+Сообщение возвращает число дополнительных элементов, за которым следует группа байт для каждого «слота» в полётном
+контроллере. Число слотов должно совпадать с MSP_MODE_RANGES и вычисляться по размеру возвращённого
+сообщения и числу байт в группе.
 
-| Command               | Msg Id | Direction | Notes                                                                                  |
-| --------------------- | ------ | --------- | -------------------------------------------------------------------------------------- |
-| MSP_MODE_RANGES_EXTRA | 238    | to FC     | Following this command, the FC returns a block of bytes for each auxiliary mode 'slot' |
+| Команда               | ID сообщения | Направление | Примечания                                                                             |
+| --------------------- | ------------ | ----------- | -------------------------------------------------------------------------------------- |
+| MSP_MODE_RANGES_EXTRA | 238          | в FC        | После этой команды FC возвращает блок байт для каждого «слота» вспомогательного режима |
 
-The return message is prepended with the number of bytes per element (3 bytes). Each element contains the
-following fields:
+Возвращаемое сообщение начинается с числа байт на элемент (3 байта). Каждый элемент содержит
+следующие поля:
 
-| Data        | Type  | Notes                                              |
-| ----------- | ----- | -------------------------------------------------- |
-| permanentId | uint8 | See Modes.md for a definition of the permanent ids |
-| modeLogic   | uint8 | 0 = Logic AND; 1 = Logic OR                        |
-| linkedTo    | uint8 | Permanent id to which this mode is linked.         |
+| Данные      | Тип   | Примечания                                  |
+| ----------- | ----- | ------------------------------------------- |
+| permanentId | uint8 | Определение постоянных id см. в Modes.md    |
+| modeLogic   | uint8 | 0 = логическое И; 1 = логическое ИЛИ        |
+| linkedTo    | uint8 | Постоянный id, с которым связан этот режим. |
 
-Thus, for a Betaflight firmware with 20 slots, 61 bytes (including prepended size) would be returned in response to
-MSP_MODE_RANGES_EXTRA.
+Так, для прошивки Betaflight с 20 слотами в ответ на
+MSP_MODE_RANGES_EXTRA будет возвращено 61 байт (включая размер в начале).
 
 ### MSP_SET_MODE_RANGE {#msp_set_mode_range}
 
-The MSP*SET_MODE_RANGE is used to inform the flight controller of
-auxiliary mode settings. The client \_must* return all auxiliary
-elements, including those that have been disabled or are undefined, by
-sending this message for all auxiliary slots.
+MSP*SET_MODE_RANGE сообщает полётному контроллеру
+настройки вспомогательных режимов. Клиент \_обязан* вернуть все вспомогательные
+корректировок, включая отключённые или неопределённые, отправив
+это сообщение для всех вспомогательных слотов.
 
-| Command            | Msg Id | Direction |
-| ------------------ | ------ | --------- |
-| MSP_SET_MODE_RANGE | 35     | to FC     |
+| Команда            | ID сообщения | Направление |
+| ------------------ | ------------ | ----------- |
+| MSP_SET_MODE_RANGE | 35           | в FC        |
 
-| Data            | Type  | Notes                                                                            |
-| --------------- | ----- | -------------------------------------------------------------------------------- |
-| sequence id     | uint8 | A monotonically increasing ID, from 0 to the number of slots -1                  |
-| permanentId     | uint8 | See Modes.md for a definition of the permanent ids                               |
-| auxChannelIndex | uint8 | The Aux channel number (indexed from 0)                                          |
-| rangeStartStep  | uint8 | The start value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100 |
-| rangeEndStep    | uint8 | The end value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100   |
+| Данные          | Тип   | Примечания                                                              |
+| --------------- | ----- | ----------------------------------------------------------------------- |
+| sequence id     | uint8 | Монотонно возрастающий ID от 0 до числа слотов минус 1                  |
+| permanentId     | uint8 | Определение постоянных id см. в Modes.md                                |
+| auxChannelIndex | uint8 | Номер вспомогательного канала (индексация с 0)                          |
+| rangeStartStep  | uint8 | Начальное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100 |
+| rangeEndStep    | uint8 | Конечное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100  |
 
-### Implementation Notes {#implementation-notes}
+### Замечания по реализации {#implementation-notes}
 
-- The client should make no assumptions about the number of slots available. Rather, the number should be computed
-  from the size of the MSP_MODE_RANGES message divided by the size of the returned data element (4 bytes);
-- The client should ensure that all changed items are returned to the flight controller, including those where a
-  switch or range has been disabled;
-- A 'null' return, with all values other than the sequence id set to 0, must be made for all unused slots, up to
-  the maximum number of slots calculated from the initial message.
+- Клиент не должен делать предположений о числе доступных слотов. Вместо этого число следует вычислять
+  как размер сообщения MSP_MODE_RANGES, делённый на размер возвращаемого элемента данных (4 байта);
+- Клиент должен гарантировать, что все изменённые элементы возвращаются в полётный контроллер, включая те, где
+  переключатель или диапазон были отключены;
+- Для всех неиспользуемых слотов нужно отправлять «нулевой» ответ, где все значения, кроме sequence id, равны 0, вплоть до
+  максимального числа слотов, вычисленного по начальному сообщению.
 
-## Adjustment Ranges {#adjustment-ranges}
+## Диапазоны корректировок {#adjustment-ranges}
 
 ### MSP_ADJUSTMENT_RANGES {#msp_adjustment_ranges}
 
-The MSP_ADJUSTMENT_RANGES returns the current adjustment range settings from
-the flight controller. It should be invoked before any modification is
-made to the configuration.
+MSP_ADJUSTMENT_RANGES возвращает текущие настройки диапазонов корректировок
+полётного контроллера. Её следует вызывать до любых изменений
+конфигурации.
 
-The message returns a group of 6 unsigned bytes for each 'slot'
-available in the flight controller. The number of slots should be
-calculated from the size of the returned message.
+Сообщение возвращает группу из 6 беззнаковых байт для каждого «слота»,
+доступного в полётном контроллере. Число слотов следует
+вычислять по размеру возвращённого сообщения.
 
-| Command               | Msg Id | Direction | Notes                                                                                      |
-| --------------------- | ------ | --------- | ------------------------------------------------------------------------------------------ |
-| MSP_ADJUSTMENT_RANGES | 52     | to FC     | Following this command, the FC returns a block of 6 bytes for each adjustment range 'slot' |
+| Команда               | ID сообщения | Направление | Примечания                                                                                  |
+| --------------------- | ------------ | ----------- | ------------------------------------------------------------------------------------------- |
+| MSP_ADJUSTMENT_RANGES | 52           | в FC        | После этой команды FC возвращает блок из 6 байт для каждого «слота» диапазона корректировок |
 
-Unassigned slots have rangeStartStep == rangeEndStep. Each element contains the following fields.
+У неназначенных слотов rangeStartStep == rangeEndStep. Каждый элемент содержит следующие поля.
 
-| Data                  | Type  | Notes                                                                            |
-| --------------------- | ----- | -------------------------------------------------------------------------------- |
-| adjustmentStateIndex  | uint8 | See below                                                                        |
-| auxChannelIndex       | uint8 | The Aux channel number (indexed from 0) used to activate the adjustment          |
-| rangeStartStep        | uint8 | The start value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100 |
-| rangeEndStep          | uint8 | The end value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100   |
-| adjustmentFunction    | uint8 | See below                                                                        |
-| auxSwitchChannelIndex | uint8 | The Aux channel number used to perform the function (indexed from 0)             |
+| Данные                | Тип   | Примечания                                                                                |
+| --------------------- | ----- | ----------------------------------------------------------------------------------------- |
+| adjustmentStateIndex  | uint8 | См. ниже                                                                                  |
+| auxChannelIndex       | uint8 | Номер вспомогательного канала (индексация с 0), используемого для активации корректировки |
+| rangeStartStep        | uint8 | Начальное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100                   |
+| rangeEndStep          | uint8 | Конечное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100                    |
+| adjustmentFunction    | uint8 | См. ниже                                                                                  |
+| auxSwitchChannelIndex | uint8 | Номер вспомогательного канала, используемого для выполнения функции (индексация с 0)      |
 
-Thus, for a Betaflight firmware with 12 slots 72 bytes would be returned in response to MSP_ADJUSTMENT_RANGES,
+Так, для прошивки Betaflight с 12 слотами в ответ на MSP_ADJUSTMENT_RANGES будет возвращено 72 байта,
 
 ### MSP_SET_ADJUSTMENT_RANGE {#msp_set_adjustment_range}
 
-The MSP*SET_ADJUSTMENT_RANGE is used to inform the flight controller of
-adjustment range settings. The client \_must* return all adjustment range
-elements, including those that have been disabled or are undefined, by
-sending this message for all adjustment range slots.
+MSP*SET_ADJUSTMENT_RANGE сообщает полётному контроллеру
+настройки диапазонов корректировок. Клиент \_обязан* вернуть все элементы диапазонов
+корректировок, включая отключённые или неопределённые, отправив
+это сообщение для всех слотов диапазонов корректировок.
 
-| Command                  | Msg Id | Direction |
-| ------------------------ | ------ | --------- |
-| MSP_SET_ADJUSTMENT_RANGE | 53     | to FC     |
+| Команда                  | ID сообщения | Направление |
+| ------------------------ | ------------ | ----------- |
+| MSP_SET_ADJUSTMENT_RANGE | 53           | в FC        |
 
-| Data                  | Type  | Notes                                                                            |
-| --------------------- | ----- | -------------------------------------------------------------------------------- |
-| sequence id           | uint8 | A monotonically increasing ID, from 0 to the number of slots -1                  |
-| adjustmentStateIndex  | uint8 | See below                                                                        |
-| auxChannelIndex       | uint8 | The Aux channel number (indexed from 0)                                          |
-| rangeStartStep        | uint8 | The start value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100 |
-| rangeEndStep          | uint8 | The end value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100   |
-| adjustmentFunction    | uint8 | See below                                                                        |
-| auxSwitchChannelIndex | uint8 | The Aux channel number used to perform the function (indexed from 0)             |
+| Данные                | Тип   | Примечания                                                                           |
+| --------------------- | ----- | ------------------------------------------------------------------------------------ |
+| sequence id           | uint8 | Монотонно возрастающий ID от 0 до числа слотов минус 1                               |
+| adjustmentStateIndex  | uint8 | См. ниже                                                                             |
+| auxChannelIndex       | uint8 | Номер вспомогательного канала (индексация с 0)                                       |
+| rangeStartStep        | uint8 | Начальное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100              |
+| rangeEndStep          | uint8 | Конечное значение элемента в «блоках» по 25, где 0 == 900 и 48 == 2100               |
+| adjustmentFunction    | uint8 | См. ниже                                                                             |
+| auxSwitchChannelIndex | uint8 | Номер вспомогательного канала, используемого для выполнения функции (индексация с 0) |
 
 ### MSP_SET_1WIRE {#msp_set_1wire}
 
-The MSP_SET_1WIRE is used to enable serial1wire passthrough
-note: it would be ideal to disable this when armed
+MSP_SET_1WIRE включает сквозной доступ serial1wire
+примечание: в идеале отключать это при взведённом моторе
 
-| Command       | Msg Id | Direction |
-| ------------- | ------ | --------- |
-| MSP_SET_1WIRE | 243    | to FC     |
+| Команда       | ID сообщения | Направление |
+| ------------- | ------------ | ----------- |
+| MSP_SET_1WIRE | 243          | в FC        |
 
-| Data   | Type  | Notes                                                          |
-| ------ | ----- | -------------------------------------------------------------- |
-| esc id | uint8 | A monotonically increasing ID, from 0 to the number of escs -1 |
+| Данные | Тип   | Примечания                                          |
+| ------ | ----- | --------------------------------------------------- |
+| esc id | uint8 | Монотонно возрастающий ID от 0 до числа ESC минус 1 |
 
 #### AdjustmentIndex {#adjustmentindex}
 
-The FC maintains internal state for each adjustmentStateIndex, currently 4 simultaneous adjustment states are maintained. Multiple adjustment ranges
-can be configured to use the same state but care should be taken not to send multiple adjustment ranges that when active would conflict.
+FC хранит внутреннее состояние для каждого adjustmentStateIndex; сейчас поддерживается 4 одновременных состояния корректировки. Несколько диапазонов корректировок
+можно настроить на одно состояние, но следите за тем, чтобы не отправлять несколько диапазонов, которые при активации будут конфликтовать.
 
-e.g. Configuring two identical adjustment ranges using the same slot would conflict, but configuring two adjustment ranges that used
-only one half of the possible channel range each but used the same adjustmentStateIndex would not conflict.
+Например, два одинаковых диапазона корректировок в одном слоте конфликтуют, а два диапазона, использующие
+каждый только половину возможного диапазона канала, но один и тот же adjustmentStateIndex, конфликтовать не будут.
 
-The FC does NOT check for conflicts.
+FC НЕ проверяет конфликты.
 
 #### AdjustmentFunction {#adjustmentfunction}
 
-There are many adjustments that can be made, the numbers of them and their use is found in the documentation of the cli `adjrange` command in the 'Inflight Adjustments' section.
+Корректировок может быть много; их номера и применение описаны в документации CLI-команды `adjrange` в разделе «Inflight Adjustments».
 
-### Implementation Notes {#implementation-notes-1}
+### Замечания по реализации {#implementation-notes-1}
 
-- The client should make no assumptions about the number of slots available. Rather, the number should be computed
-  from the size of the MSP_ADJUSTMENT_RANGES message divided by the size of the returned data element (6 bytes);
-- The client should ensure that all changed items are returned to the flight controller, including those where a
-  switch or range has been disabled;
-- A 'null' return, with all values except for the sequence id set to 0, must be made for all unused slots,
-  up to the maximum number of slots calculated from the initial message.
+- Клиент не должен делать предположений о числе доступных слотов. Вместо этого число следует вычислять
+  как размер сообщения MSP_ADJUSTMENT_RANGES, делённый на размер возвращаемого элемента данных (6 байт);
+- Клиент должен гарантировать, что все изменённые элементы возвращаются в полётный контроллер, включая те, где
+  переключатель или диапазон были отключены;
+- Для всех неиспользуемых слотов нужно отправлять «нулевой» ответ, где все значения, кроме sequence id, равны 0,
+  вплоть до максимального числа слотов, вычисленного по начальному сообщению.
 
-## Deprecated MSP {#deprecated-msp}
+## Устаревшие команды MSP {#deprecated-msp}
 
-The following MSP commands are replaced by the MSP_MODE_RANGES and
-MSP_SET_MODE_RANGE extensions, and are not recognised by
+Следующие команды MSP заменены расширениями MSP_MODE_RANGES и
+MSP_SET_MODE_RANGE и не распознаются
 Betaflight.
 
 - MSP_BOX
 - MSP_SET_BOX
 
-## See Also {#see-also}
+## См. также {#see-also}
 
-[Modes](/docs/wiki/guides/current/Modes) describes the user-visible implementation for the Betaflight
-modes extension.
+[Modes](/docs/wiki/guides/current/Modes) описывает видимую пользователю реализацию
+расширения режимов Betaflight.
