@@ -26,7 +26,7 @@
 | 2        | USART2        | PA3  | PA2  | ПЛОЩАДКА ДЛЯ TRAMP/SmartAudio             |
 | 3        | USART3        | PB11 | PB10 | ДЛЯ GPS                                   |
 | 4        | USART4        | PA1  | PA0  | PA0 для RSSI/FPORT/TEL и т. п.            |
-| 5        | USART5        | PD2  | PC12 | PAD                                       |
+| 5        | USART5        | PD2  | PC12 | ПЛОЩАДКА                                  |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
@@ -50,7 +50,7 @@
 | 2        | ADC1          | CURR    | PC2     |
 | 3        | ADC1          | RSSI    | PA0     |
 
-### 8 Outputs {#8-outputs}
+### 8 выходов {#8-outputs}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания                    |
 | -------- | ------------- | ------- | ------- | ----------------------------- |

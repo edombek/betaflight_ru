@@ -4,7 +4,7 @@
 
 - Высокопроизводительный MCU ARM Cortex-M7 с DSP и FPU, 512 КБ флеш-памяти
 - CPU 216 МГц, 462 DMIPS/2.14 DMIPS/МГц (Dhrystone 2.1), инструкции DSP, Art Accelerator, кэш L1, SDRAM
-  DUAL gyro MPU6000 and ICM20689,could choose mpu6000,more stable and smooth.Or choose ICM20689,higher rate(32K/32K).Choose on CLI mode,experience different feature gyro on same board
+  Два гироскопа MPU6000 и ICM20689: можно выбрать MPU6000 — он стабильнее и плавнее, либо ICM20689 с более высокой частотой (32K/32K). Выбор выполняется в режиме CLI, чтобы оценить особенности разных гироскопов на одной плате.
 - SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
 - Стабильная стабилизация напряжения, DCDC BEC 9V/2A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
@@ -17,21 +17,21 @@
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                     |
-| -------- | ------------- | ---- | ---- | ------------------------------ |
-| 1        | USART1        | PA10 | PA9  | FOR SBUS IN(inverter build in) |
-| 2        | USART2        | PA3  | PA2  | USE FOR TRAMP/SmartAudio       |
-| 3        | USART3        | PB11 | PB10 | USE FOR GPS                    |
-| 4        | USART4        | PA1  | PA0  | PAD USE FOR TRAMP/SmartAudio   |
-| 5        | USART5        | PD2  | PC12 | PAD ESC sensor                 |
-| 6        | USART6        | PC7  | PC6  | PAD                            |
+| Значение | Идентификатор | RX   | TX   | Примечания                           |
+| -------- | ------------- | ---- | ---- | ------------------------------------ |
+| 1        | USART1        | PA10 | PA9  | для входа SBUS (встроенный инвертор) |
+| 2        | USART2        | PA3  | PA2  | для TRAMP/SmartAudio                 |
+| 3        | USART3        | PB11 | PB10 | для GPS                              |
+| 4        | USART4        | PA1  | PA0  | ПЛОЩАДКА для TRAMP/SmartAudio        |
+| 5        | USART5        | PD2  | PC12 | ПЛОЩАДКА датчика ESC                 |
+| 6        | USART6        | PC7  | PC6  | ПЛОЩАДКА                             |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
-| Значение | Идентификатор | Функция | Контакт | Примечания      |
-| -------- | ------------- | ------- | ------- | --------------- |
-| 1        | I2C1          | SDA     | PB7     | with GPS outlet |
-| 2        | I2C1          | SCL     | PB6     | with GPS outlet |
+| Значение | Идентификатор | Функция | Контакт | Примечания    |
+| -------- | ------------- | ------- | ------- | ------------- |
+| 1        | I2C1          | SDA     | PB7     | с выводом GPS |
+| 2        | I2C1          | SCL     | PB6     | с выводом GPS |
 
 ### Выход бипера/LED {#buzzerled-output}
 
@@ -59,11 +59,11 @@
 | 5        | TIM2_CH1      | OUPUT4  | PA15    | DMA1_Stream5 |
 | 6        | TIM8_CH3      | OUPUT5  | PC8     | DMA2_Stream4 |
 | 7        | TIM8_CH4      | OUPUT6  | PC9     | DMA2_Stream1 |
-| 8        | TIM1_CH1      | LED     | PA8     | LED STRIP    |
+| 8        | TIM1_CH1      | LED     | PA8     | LED-лента    |
 | 9        | TIM4_CH3      | PWM     | PB8     | FC CAM       |
 
-| 10 | TIM8_CH3 | LED | PC8 | DMA2_Stream2 LED_STRIP
-| 11 | TIM1_CH2 | PWM | PA9 | FPV Camera Control(FCAM)
+| 10 | TIM8_CH3 | LED | PC8 | DMA2_Stream2 LED-лента
+| 11 | TIM1_CH2 | PWM | PA9 | управление FPV-камерой (FCAM)
 
 ### Гироскоп и акселерометр ICM20689 {#gyro--acc-icm20689}
 

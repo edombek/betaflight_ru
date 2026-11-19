@@ -2,7 +2,7 @@
 
 ## Описание {#description}
 
-The KroozX combo is a combination of flight controller and 4in1 Blheli_S(BB2) ESC boards with a lot of useful features, like onboard OSD with 2 video channel switch, micro-SD card slot, 2 powerful BECs, LC filter for clear picture transmission and many more. It utilizes powerful SMT32F4 processor and two inertial sensors: MPU6000 (SPI bus) and ICM20608 (I2C bus), which gives an opportunity to build a highly responsible quadcopter with redundand IMU for more safety in flight. Proper wiring and schematics decreases the GYRO and GPS noise level, increasing the flight performance. An optional onboard HM-TRP or HC-12 (2 different board versions) transceiver enables wireless setup and control during flight.
+Комплект KroozX объединяет плату полётного контроллера и 4-in-1 ESC Blheli_S (BB2) и имеет массу полезных возможностей: встроенный OSD с переключателем двух видеоканалов, слот microSD, два мощных BEC, LC-фильтр для чистого видеосигнала и многое другое. Используется мощный процессор SMT32F4 и два инерциальных датчика: MPU6000 (шина SPI) и ICM20608 (шина I2C), что позволяет собрать очень отзывчивый квадрокоптер с резервным IMU для большей безопасности в полёте. Правильная разводка и схемотехника снижают уровень шума гироскопа и GPS, повышая лётные характеристики. Опциональный встроенный трансивер HM-TRP или HC-12 (две разные версии платы) позволяет настраивать и управлять коптером по беспроводной связи прямо в полёте.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
@@ -12,29 +12,29 @@ The KroozX combo is a combination of flight controller and 4in1 Blheli_S(BB2) ES
 - IMU: MPU6000 (SPI bus), ICM20608 (I2C bus)
 - BARO: MS5611
 - VCP: Да
-- Hardware UARTS: 5 (RX6, RX1/TX1 with onboard inverter)
-- PWM outputs: 10
-- OSD: MAX7456 with a switch for 2 video channel
-- Blackbox: MicroSD card slot (SD/SDHC, up to 64GB)
-- PPM/SBUS: RX6 with onboard inverter
-- Wireless: optional HM-TRP or HC-12 onboard transceiver
-- Датчик напряжения батареи: Yes, up to 6S input
-- Current Sensor: Yes
-- Integrated Voltage Regulator: 5V 2000mA, 10V 2000mA with LC filter
-- Buttons: No (powering the board with plugged USB starts STM DFU bootloader)
-- Buzzer driver: Yes
-- RSSI Analog/PWM port: Yes
-- SWD port: Yes (SWIO, SWCLK, RST pins)
+- Аппаратные UART: 5 (RX6, RX1/TX1 со встроенным инвертором)
+- Выходы PWM: 10
+- OSD: MAX7456 с переключателем двух видеоканалов
+- Blackbox: слот microSD (SD/SDHC, до 64 ГБ)
+- PPM/SBUS: RX6 со встроенным инвертором
+- Беспроводная связь: опциональный встроенный трансивер HM-TRP или HC-12
+- Датчик напряжения батареи: Да, вход до 6S
+- Датчик тока: Да
+- Встроенный стабилизатор напряжения: 5V 2000 мА, 10V 2000 мА с LC-фильтром
+- Кнопки: Нет (при подключении USB плата запускает загрузчик STM DFU)
+- Драйвер бипера: Да
+- Порт RSSI (аналог/PWM): Да
+- Порт SWD: Да (контакты SWIO, SWCLK, RST)
 
 ### Возможности {#features}
 
-- STM32F4 flight controller stacked with 4in1 20A Blheli_S(BB2) ESC combo
-- Double gyro sensors
-- 2 powerful integrated BECs
-- 2 channel video switch
-- Up to 6S input
-- Dimension: 85x28x20mm / fixing hole spacing 32x18mm.
-- Supports DShot.
+- Полётный контроллер STM32F4 в сборе с 4-in-1 ESC Blheli_S (BB2) на 20A
+- Два гироскопа
+- 2 мощных встроенных BEC
+- Переключатель двух видеоканалов
+- Вход до 6S
+- Размеры: 85x28x20 мм / расстояние между крепёжными отверстиями 32x18 мм.
+- Поддержка DShot.
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
@@ -50,7 +50,7 @@ softsr
 
 mikeller
 
-#Images:
+#Изображения:
 
 - KroozX
 

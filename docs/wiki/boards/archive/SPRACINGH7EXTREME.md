@@ -1,9 +1,9 @@
 # SP Racing H7 EXTREME {#sp-racing-h7-extreme}
 
-The Seriously Pro SPRacingH7EXTREME flight controller features a 400Mhz H7 CPU that runs twice as fast as the previous generation F7 boards.
+Полётный контроллер Seriously Pro SPRacingH7EXTREME оснащён процессором H7 с частотой 400 МГц, который работает вдвое быстрее плат предыдущего поколения на F7.
 Для идеальной лётной производительности нужен быстрый контур управления: H7 на 400 МГц даёт всю необходимую вычислительную мощность.
 
-The SPRacingH7EXTREME has integrated OSD (on-screen-display) and PDB (power distribution board) and features all the latest technologies available.
+SPRacingH7EXTREME имеет встроенные OSD (экранное меню) и PDB (плату распределения питания) и включает все новейшие доступные технологии.
 
 Полная информация на сайте:
 
@@ -11,116 +11,116 @@ http://seriouslypro.com/spracingh7extreme
 
 Покупка плат напрямую у SeriouslyPro / SP Racing и у официальных продавцов помогает финансировать разработку ПО.
 
-Shop here: https://shop.seriouslypro.com/sp-racing-h7-extreme
+Купить: https://shop.seriouslypro.com/sp-racing-h7-extreme
 
 ## Предыстория {#background}
 
-The SPRacingH7EXTREME FC is the first STM32H750 based FC to ship with Betaflight. It is unique among Cleanflight/Betaflight based FCs as it is the first
-to use the External Storage (EXST) build system which allows a bootloader to load the flight-controller firmware from either external flash or via SD card.
+SPRacingH7EXTREME — первый полётный контроллер на STM32H750, поставляемый с Betaflight. Он уникален среди контроллеров на Cleanflight/Betaflight: это первый
+контроллер, использующий систему сборки External Storage (EXST), которая позволяет загрузчику загружать прошивку полётного контроллера из внешней флеш-памяти или с SD-карты.
 
 Подробнее о системе EXST см. документацию EXST.
 
 ## Аппаратные возможности {#hardware-features}
 
-The SPRacingH7EXTREME can be stand-alone or be turned into a stack that allows fitting of TBS Unify Pro or FX578-2-SPI VTX modules.
+SPRacingH7EXTREME может использоваться отдельно или превращаться в стек с возможностью установки модулей VTX TBS Unify Pro или FX578-2-SPI.
 
 1. SPRacingH7EXTREME FC/PDB - https://shop.seriouslypro.com/sp-racing-h7-extreme
 2. SPRacingStackingVTX - https://shop.seriouslypro.com/sp-racing-f7-vtx-board-without-vtx-module
 
-### SPRacingH7EXTREME FC/PDB board. {#spracingh7extreme-fcpdb-board}
+### Плата SPRacingH7EXTREME FC/PDB {#spracingh7extreme-fcpdb-board}
 
-![SPRacingH7EXTREME top](images/spracingh7extreme-pcb-top.jpg)
-![SPRacingH7EXTREME bottom](images/spracingh7extreme-pcb-bottom.jpg)
+![SPRacingH7EXTREME, вид сверху](images/spracingh7extreme-pcb-top.jpg)
+![SPRacingH7EXTREME, вид снизу](images/spracingh7extreme-pcb-bottom.jpg)
 
 - CPU STM32H750, 400 МГц, включая FPU
 - NAND-флеш-память 128 МБ (1 Гбит) через QuadSPI
-- 2x Low-noise ICM20602 accelerometer/gyro with dedicated VREG (connected via SPI)
-- BMP388 Barometer - bottom mounted for wind isolation (I2C + interrupt)
-- OSD with customisable layout, profiles and configuration menu system
-- On-board MEMS microphone
-- PID-Audio with CPU audio out and audio mixer
-- MicroSD card slot (SD/SDHC, up to 32GB) connected via 4-Bit SDIO
-- Durable 1.6mm thick 6-layer copper gold-plated PCB with cutouts for battery wires
-- Current sensor/Amperage meter (110A)
+- 2 малошумных акселерометра/гироскопа ICM20602 с отдельным VREG (подключены через SPI)
+- Барометр BMP388 — установлен снизу для защиты от воздушных потоков (I2C + прерывание)
+- OSD с настраиваемой компоновкой, профилями и системой меню конфигурации
+- Встроенный микрофон MEMS
+- PID-Audio с аудиовыходом CPU и аудиомикшером
+- Слот microSD (SD/SDHC, до 32 ГБ), подключён через 4-битный SDIO
+- Прочная 6-слойная PCB толщиной 1.6 мм с медным золочением и вырезами для проводов батареи
+- Датчик тока/амперметр (110A)
 - Импульсный BEC 5V для 2-6S, 1A
-- TVS protection diode
-- Dedicated 500mA VREG for gyros with extra filter capacitors
-- Second 500mA VREG for CPU, and other peripherals
-- Transponder circuitry (LED and code available separately)
+- Защитный диод TVS
+- Отдельный VREG 500 мА для гироскопов с дополнительными фильтрующими конденсаторами
+- Второй VREG 500 мА для CPU и другой периферии
+- Схема транспондера (светодиод и код приобретаются отдельно)
 - Схема бипера
-- RSSI Analog and PWM circuit
-- 12 motor outputs (4 by motor pads, 4 in the middle, and 4 on stacking connector)
-- 1x SPI breakout onto stacking connector
+- Схема RSSI (аналог и PWM)
+- 12 выходов моторов (4 на площадках моторов, 4 посередине и 4 на разъёме стека)
+- 1 вывод SPI на разъём стека
 - 6 последовательных портов (5x TX+RX + 1x только TX, двунаправленный)
 - 3 светодиода 5V, 3V и STATUS (зелёный, синий, красный)
-- 37x37mm PCB with 30.5mm mounting hole pattern
+- PCB 37x37 мм со схемой крепёжных отверстий 30.5 мм
 - Крепёжные отверстия 4 мм для мягких демпферов и болтов M3
-- FPV stack weight of FC/PDB + OSD/VTX ~16 grams
+- Вес FPV-стека FC/PDB + OSD/VTX около 16 граммов
 - Разъём MicroUSB для настройки и программирования ESC
-- Bootable from SD Card or External flash.
+- Загрузка с SD-карты или внешней флеш-памяти.
 - В комплекте 4 мягких демпфера.
-- Optionally supplied with 2x Audio/Video cables. (Camera Input, VTX Output)
-- Optionally supplied with 2x Audio/Video PicoBlade connectors. (for Camera Input, for VTX Output)
-- Optional receiver cables for FrSky XSR receivers and 3-pin style receivers available
-- 4x pairs of solder pads for ESC Signal/GND connections (Bi-Directional DSHOT compatible)
-- 4x pairs of solder pads for ESC Power/GND connections
-- 4x special solder pads with through-holes for Camera In + Camera OSD
-- 4x special solder pads with through-holes for Audio+Video Out (VTX)
-- 1x solder pad for PWM RSSI
-- 1x solder pad for LED Strip
-- 1x solder pad for DAC out
-- 1x solder pad for ADC in (for 4in1 current sensor output, etc)
-- 2x solder pads for 5V/GND power
-- 2x large solder pads with cut-outs for battery wires
-- 2x large solder pads for 4in1 ESC power connection
-- 1x 2pin though-holes for pin headers for UART4 RX/TX
-- 1x 2pin though-holes for pin headers for BUZZER
-- 1x 2pin though-holes for pin headers for 5V/GND
-- 1x 2pin though-holes for pin headers for IR Transponder LED
-- 1x 4pin though-holes for pin headers for Receiver (GND/5V/UART1 RX+TX)
-- 1x 8pin bottom mounted, JST-SH socket for GND/5V/I2C/UART3/UART8 (IO port, e.g. for external GPS module)
-- 1x 6pin bottom mounted, PicoBlade receiver socket for UART1(PPM/SerialRX)/UART2 TX(Telemetry)/RSSI/GND/5V
-- 1x 4pin top mounted JST-SH socket for SWD debugging
-- 1x 4pin top mounted JST-SH socket for UART5 RX+TX/GPIO/GND
-- 1x 12pin stacking connector (SPI, UART8, DSHOT/PWM 9-12/TIM3-CH1-4, 5V BEC, 3.3V, etc)
-- 1x Side-press BOOT button (top mounted)
-- 1x Side-press VTX/Settings button (top mounted)
-- 1x Mixer control (top mounted, near Camera input/output)
-- 2x 5V/BATTERY voltage selectors for Camera and VTX outputs
-- 1x Analog/Digital RSSI selector
-- Cleanflight and Betaflight logos - they're on there, you just have to find them
+- Опционально поставляется с 2 аудио-/видеокабелями (вход камеры, выход VTX)
+- Опционально поставляется с 2 разъёмами PicoBlade аудио/видео (для входа камеры, для выхода VTX)
+- Доступны опциональные кабели приёмника для FrSky XSR и приёмников с 3-контактным разъёмом
+- 4 пары площадок для подключения сигнала/GND ESC (совместимы с двунаправленным DSHOT)
+- 4 пары площадок для подключения питания/GND ESC
+- 4 специальные площадки с отверстиями для входа камеры + OSD камеры
+- 4 специальные площадки с отверстиями для аудио-/видеовыхода (VTX)
+- 1 площадка для PWM RSSI
+- 1 площадка для LED-ленты
+- 1 площадка для выхода DAC
+- 1 площадка для входа ADC (для выхода датчика тока 4-in-1 и т. п.)
+- 2 площадки для питания 5V/GND
+- 2 большие площадки с вырезами для проводов батареи
+- 2 большие площадки для подключения питания 4-in-1 ESC
+- 1 отверстия на 2 контакта для штыревого разъёма UART4 RX/TX
+- 1 отверстия на 2 контакта для штыревого разъёма бипера
+- 1 отверстия на 2 контакта для штыревого разъёма 5V/GND
+- 1 отверстия на 2 контакта для штыревого разъёма ИК-светодиода транспондера
+- 1 отверстия на 4 контакта для штыревого разъёма приёмника (GND/5V/UART1 RX+TX)
+- 1 разъём JST-SH на 8 контактов снизу для GND/5V/I2C/UART3/UART8 (порт ввода-вывода, например для внешнего модуля GPS)
+- 1 разъём PicoBlade приёмника на 6 контактов снизу для UART1 (PPM/SerialRX)/UART2 TX (телеметрия)/RSSI/GND/5V
+- 1 разъём JST-SH на 4 контакта сверху для отладки SWD
+- 1 разъём JST-SH на 4 контакта сверху для UART5 RX+TX/GPIO/GND
+- 1 разъём стека на 12 контактов (SPI, UART8, DSHOT/PWM 9–12/TIM3-CH1-4, BEC 5V, 3.3V и т. п.)
+- 1 кнопка BOOT с боковым нажатием (сверху)
+- 1 кнопка VTX/настроек с боковым нажатием (сверху)
+- 1 регулятор микшера (сверху, рядом с входом/выходом камеры)
+- 2 переключателя напряжения 5V/БАТАРЕЯ для выходов камеры и VTX
+- 1 переключатель аналогового/цифрового RSSI
+- Логотипы Cleanflight и Betaflight — они там есть, просто нужно их найти
 - Логотип SP Racing
-- 2x Additional easter eggs!
+- 2 дополнительных пасхалки!
 
-### SPRacingStackingVTX board. {#spracingstackingvtx-board}
+### Плата SPRacingStackingVTX {#spracingstackingvtx-board}
 
-![SPRacingStackingVTX top](images/spracingstackingvtx-pcb-top.jpg)
-![SPRacingStackingVTX bottom](images/spracingstackingvtx-pcb-bottom.jpg)
+![SPRacingStackingVTX, вид сверху](images/spracingstackingvtx-pcb-top.jpg)
+![SPRacingStackingVTX, вид снизу](images/spracingstackingvtx-pcb-bottom.jpg)
 
-![SPRacingStackingVTX with FX578-2-SPI VTX](images/spracingstackingvtx-with-module.jpg)
-![SPRacingStackingVTX with TBS Unify Pro VTX](images/spracingstackingvtx-with-unify-pro.jpg)
+![SPRacingStackingVTX с VTX FX578-2-SPI](images/spracingstackingvtx-with-module.jpg)
+![SPRacingStackingVTX с VTX TBS Unify Pro](images/spracingstackingvtx-with-unify-pro.jpg)
 
-- Fits Optional RTC6705 VTX 25/200mw output (SPI modules only)
-- Fits Optional TBS Unify Pro VTX with no-wire SmartAudio connectivity
-- Fits Optional FrSKy XM+ Full Range Diversity Receiver
-- Remote VTX ON/OFF circuitry (for RTC6705 modules)
-- 36.8x36.8mm PCB with 30.5mm mounting hole pattern
+- Подходит для опционального VTX RTC6705 с выходом 25/200 мВт (только SPI-модули)
+- Подходит для опционального VTX TBS Unify Pro с беспроводным подключением SmartAudio
+- Подходит для опционального приёмника FrSky XM+ Full Range Diversity
+- Схема дистанционного включения/выключения VTX (для модулей RTC6705)
+- PCB 36.8x36.8 мм со схемой крепёжных отверстий 30.5 мм
 - В комплекте 4 мягких демпфера.
-- Supplied with very low profile stacking I/O connectors (2x 2pin male + 2x 2pin female)
-- Supplied with very low profile stacking A/V connectors (1x 4pin male + 1x 4pin female)
-- Cleanflight logos
-- SPRacing logo
-- 1x U.FL socket for antenna connection, gold plated. (For RTC6705 module)
-- 1x set of solder pad for edge mount coax jack socket. (For RTC6705 module)
-- 1x 4pin though-holes for pin headers for UART1 Receiver/Bluetooth/etc (RX/TX/5V/GND)
-- 1x 4pin though-holes for pin headers for UART4 Bluetooth/Wifi/GPS/etc (RX/TX/5V/GND)
-- 4x 2pin though-holes for stacking onto H7 EXTREME (5V/GND/UART 4 RX+TX)
-- 1x 2pin though-holes for pin headers for BUZZER Out
-- 1x 3pin though-holes for pin headers for JST-ZH camera socket
-- 1x 6pin though-holes for pin headers for IR in/out + Buzzer In
-- 1x 3pin though-holes for JST-ZH connector for CAMERA-through connections
-- 1x set of SOIC-8 209mil pads for user-installable SPI Flash Chip (e.g. 25Q064A
-- 2x SmartAudio enable jumpers (UART8 TX when using TBS Unify)
+- В комплекте очень низкопрофильные разъёмы ввода-вывода стека (2 штыревых на 2 контакта + 2 гнездовых на 2 контакта)
+- В комплекте очень низкопрофильные аудио-/видеоразъёмы стека (1 штыревой на 4 контакта + 1 гнездовой на 4 контакта)
+- Логотипы Cleanflight
+- Логотип SPRacing
+- 1 разъём U.FL для подключения антенны, с золочением (для модуля RTC6705)
+- 1 комплект площадок для коаксиального разъёма с краевым монтажом (для модуля RTC6705)
+- 1 отверстия на 4 контакта для штыревого разъёма UART1 приёмник/Bluetooth и т. п. (RX/TX/5V/GND)
+- 1 отверстия на 4 контакта для штыревого разъёма UART4 Bluetooth/Wi-Fi/GPS и т. п. (RX/TX/5V/GND)
+- 4 отверстия на 2 контакта для стека с H7 EXTREME (5V/GND/UART4 RX+TX)
+- 1 отверстия на 2 контакта для штыревого разъёма выхода бипера
+- 1 отверстия на 3 контакта для штыревого разъёма камеры JST-ZH
+- 1 отверстия на 6 контактов для штыревого разъёма ИК-входа/выхода + входа бипера
+- 1 отверстия на 3 контакта для разъёма JST-ZH сквозного подключения КАМЕРЫ
+- 1 комплект площадок SOIC-8 209mil для устанавливаемой пользователем микросхемы SPI-флеш-памяти (например, 25Q064A
+- 2 перемычки включения SmartAudio (UART8 TX при использовании TBS Unify)
 
 ## Схемы подключения {#connection-diagrams}
 

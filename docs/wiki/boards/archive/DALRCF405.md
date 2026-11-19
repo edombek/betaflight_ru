@@ -16,13 +16,13 @@
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                         |
-| -------- | ------------- | ---- | ---- | ---------------------------------- |
-| 1        | USART1        | PB7  | PA9  | PB7 FOR SBUS IN(inverter build in) |
-| 2        | USART2        | PA3  | PA2  | PAD USE FOR TRAMP/SmartAudio       |
-| 3        | USART3        | PB11 | PB10 | USE FOR GPS                        |
-| 4        | USART4        | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc         |
-| 5        | USART5        | PD2  | PC12 | PAD                                |
+| Значение | Идентификатор | RX   | TX   | Примечания                               |
+| -------- | ------------- | ---- | ---- | ---------------------------------------- |
+| 1        | USART1        | PB7  | PA9  | PB7 для входа SBUS (встроенный инвертор) |
+| 2        | USART2        | PA3  | PA2  | ПЛОЩАДКА для TRAMP/SmartAudio            |
+| 3        | USART3        | PB11 | PB10 | для GPS                                  |
+| 4        | USART4        | PA1  | PA0  | PA0 для RSSI/FPORT/телеметрии и т. п.    |
+| 5        | USART5        | PD2  | PC12 | ПЛОЩАДКА                                 |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
@@ -49,21 +49,21 @@
 
 ### 8 выходов, 1 вход PPM {#8-outputs-1-ppm-input}
 
-| Значение | Идентификатор | Функция | Контакт | Примечания               |
-| -------- | ------------- | ------- | ------- | ------------------------ |
-| 1        | TIM12_CH2     | PPM     | PB15    | PPM                      |
-| 2        | TIM3_CH3      | OUPUT1  | PB0     | DMA1_Stream7             |
-| 3        | TIM8_CH1      | OUPUT2  | PC6     | DMA2_Stream2             |
-| 4        | TIM1_CH3      | OUPUT3  | PA10    | DMA2_Stream6             |
-| 5        | TIM1_CH1      | OUPUT4  | PA8     | DMA2_Stream1             |
-| 6        | TIM8_CH3      | OUPUT5  | PC8     | DMA2_Stream4             |
-| 7        | TIM3_CH4      | OUPUT6  | PB1     | DMA1_Stream2             |
-| 8        | TIM3_CH2      | OUPUT7  | PC7     | DMA1_Stream5 NO PAD      |
-| 9        | TIM8_CH4      | OUPUT8  | PC9     | DMA2_Stream7 NO PAD      |
-| 10       | TIM4_CH1      | PWM     | PB6     | DMA1_Stream0 LED_STRIP   |
-| 11       | TIM2_CH1      | PWM     | PA5     | FPV Camera Control(FCAM) |
+| Значение | Идентификатор | Функция | Контакт | Примечания                    |
+| -------- | ------------- | ------- | ------- | ----------------------------- |
+| 1        | TIM12_CH2     | PPM     | PB15    | PPM                           |
+| 2        | TIM3_CH3      | OUPUT1  | PB0     | DMA1_Stream7                  |
+| 3        | TIM8_CH1      | OUPUT2  | PC6     | DMA2_Stream2                  |
+| 4        | TIM1_CH3      | OUPUT3  | PA10    | DMA2_Stream6                  |
+| 5        | TIM1_CH1      | OUPUT4  | PA8     | DMA2_Stream1                  |
+| 6        | TIM8_CH3      | OUPUT5  | PC8     | DMA2_Stream4                  |
+| 7        | TIM3_CH4      | OUPUT6  | PB1     | DMA1_Stream2                  |
+| 8        | TIM3_CH2      | OUPUT7  | PC7     | DMA1_Stream5 без площадки     |
+| 9        | TIM8_CH4      | OUPUT8  | PC9     | DMA2_Stream7 без площадки     |
+| 10       | TIM4_CH1      | PWM     | PB6     | DMA1_Stream0 LED_STRIP        |
+| 11       | TIM2_CH1      | PWM     | PA5     | управление FPV-камерой (FCAM) |
 
-### Gyro & ACC ,suppose ICM20689/MPU6000 {#gyro--acc-suppose-icm20689mpu6000}
+### Гироскоп и акселерометр, предположительно ICM20689/MPU6000 {#gyro--acc-suppose-icm20689mpu6000}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |

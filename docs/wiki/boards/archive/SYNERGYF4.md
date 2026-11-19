@@ -1,58 +1,58 @@
 ### Характеристики {#specifications}
 
-- Processor: STM32F405 (F4 processor)
-- Gyro: MPU6000
-- Loop: 8k/8k
-- Input: 2-6S (Max 28V)
-- Regulator: Filtered 5V 3A
-- Receiver: 3.3V or 5V selectable. Inverted and non-inverted selectable receiver input
-- Connectors: 8 pin JST-SH main connector. 2x 3 pin JST-SH Addressable LED connectors (mirrored output)
-- Telemetry: Current Sensor and ESC Telemetry Input
-- Blackbox: 128Mbit flash (16Megabytes)
-- Motor: 4 pwm motor outputs with DShot and Multishot support
-- Mounting: M3 30.5x30.5mm holes with soft mounting
-- Dimensions: 37x37mm
-- Weight: 7.5g
-- Camera: Filtered 5V output
+- Процессор: STM32F405 (процессор F4)
+- Гироскоп: MPU6000
+- Контур: 8k/8k
+- Вход: 2–6S (максимум 28V)
+- Стабилизатор: отфильтрованный 5V 3A
+- Приёмник: выбор 3.3V или 5V. Выбор инвертированного и неинвертированного входа приёмника
+- Разъёмы: основной JST-SH на 8 контактов. 2 разъёма адресных светодиодов JST-SH на 3 контакта (зеркальный выход)
+- Телеметрия: вход датчика тока и телеметрии ESC
+- Blackbox: флеш-память 128 Мбит (16 мегабайт)
+- Моторы: 4 выхода PWM с поддержкой DShot и Multishot
+- Крепление: отверстия M3 30.5x30.5 мм с мягкой развязкой
+- Размеры: 37x37 мм
+- Вес: 7.5 г
+- Камера: отфильтрованный выход 5V
 
 ### Возможности {#features}
 
-- Direct mounting for Unify Pro (5V), Unify Nano, Unify Pro Nano32 (Nano VTXs use adapter board included)
-- Direct mounting for TBS CrossFire Nano RX, TBS CrossFire Nano Diversity RX, FR Sky XM+, and FR Sky R9m Mini (R9m Mini Adapter Included From Tiny's LEDs)
-- Header holes for direct receiver installation.
-- Built in camera control via single wire (analog only)
-- Built in BetaFlight OSD
-- Buzzer: Dedicated pads for 5V (100mA max) buzzers
-- Onboard addressable LED
-- Built in Tiny’s LEDs RealPit VTX power switch (selectable between ON-OFF-Remote)
-- Receiver can be powered on via USB (VTX stays off)
-- SmartAudio: Selectable between internal (FC controlled) and external (receiver).
+- Прямая установка Unify Pro (5V), Unify Nano, Unify Pro Nano32 (для нано-VTX используется входящая в комплект плата-адаптер)
+- Прямая установка TBS CrossFire Nano RX, TBS CrossFire Nano Diversity RX, FrSky XM+ и FrSky R9m Mini (адаптер R9m Mini входит в комплект от Tiny's LEDs)
+- Отверстия для штыревых разъёмов под прямую установку приёмника.
+- Встроенное управление камерой по одному проводу (только аналог)
+- Встроенный OSD BetaFlight
+- Бипер: отдельные площадки для биперов 5V (максимум 100 мА)
+- Встроенный адресный светодиод
+- Встроенный выключатель питания VTX Tiny’s LEDs RealPit (режимы ON–OFF–Remote)
+- Приёмник можно включить по USB (VTX остаётся выключенным)
+- SmartAudio: выбор между внутренним (управляется FC) и внешним (на приёмнике).
 
-### UART info {#uart-info}
+### Информация о UART {#uart-info}
 
-- UART1: Receiver (FrSky, Spektrum, Crossfire, etc)
-- UART3: SmartAudio (or any other desired output if SmartAudio is selected to pull signal from the “external” pad, designated RX SA on the top of the FC)
-- UART6: ESC Telemetry (if applicable).
+- UART1: приёмник (FrSky, Spektrum, Crossfire и т. п.)
+- UART3: SmartAudio (или любой другой нужный выход, если для SmartAudio выбран сигнал с «внешней» площадки с маркировкой RX SA на верхней стороне FC)
+- UART6: телеметрия ESC (если применимо).
 
-### Top {#top}
+### Вид сверху {#top}
 
-![Top](images/SYNERGYF4-top.png)
+![Вид сверху](images/SYNERGYF4-top.png)
 
-### Bottom {#bottom}
+### Вид снизу {#bottom}
 
-![Bottom](images/SYNERGYF4-bottom.png)
+![Вид снизу](images/SYNERGYF4-bottom.png)
 
-### Photo {#photo}
+### Фото {#photo}
 
-![Main](images/SYNERGYF4-main.jpg)
+![Общий вид](images/SYNERGYF4-main.jpg)
 
 `*** The flight controller does not include a receiver or VTX. The picture is for illustration only!`
 
-### Installation {#installation}
+### Установка {#installation}
 
-- Video: https://www.facebook.com/kevinslee106/videos/10156338569116234
+- Видео: https://www.facebook.com/kevinslee106/videos/10156338569116234
 
-### Where to get {#where-to-get}
+### Где купить {#where-to-get}
 
 - WhitenoiseFPV: https://whitenoisefpv.com/products/synergyf4
 - Tiny's LEDs: https://tinysleds.com/products/synergy-f4-flight-controller

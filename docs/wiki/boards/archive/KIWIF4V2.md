@@ -1,111 +1,111 @@
 # KIWI F4 V2 {#kiwi-f4-v2}
 
-![Flight Controller](http://i.imgur.com/1XKRUdq.jpg)
+![Полётный контроллер](http://i.imgur.com/1XKRUdq.jpg)
 
 ## Описание {#description}
 
-MPU-6000 F4 flight controller with stackable PDB. Integrated 12V and 5V regulators. Built-in OSD, S.Port inverter, SD Card slot.
+Полётный контроллер F4 с MPU-6000 и стекируемой PDB. Встроенные стабилизаторы 12V и 5V, OSD, инвертор S.Port, слот SD-карты.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
 ### Аппаратное обеспечение {#hardware}
 
-| Hardware      | Part Number                                                           | Примечания                             |
-| ------------- | --------------------------------------------------------------------- | -------------------------------------- |
-| MCU           | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) | 4 Hardware UARTS - Shared PPM/UART TBD |
-| IMU           | MPU-6000                                                              | Interrupt TBD                          |
-| OSD           | [MAX 7456](https://datasheets.maximintegrated.com/en/ds/MAX7456.pdf)  |                                        |
-| 12V Regulator | [NCP1117 17-12G](https://www.onsemi.com/pub/Collateral/NCP1117-D.PDF) | LDO Linear: 1A Max                     |
-| 5V Regulator  | [LMR14206](http://www.ti.com/lit/ds/symlink/lmr14206.pdf)             | Switching Freq: 1.25MHz                |
+| Аппаратное обеспечение | Артикул                                                               | Примечания                                    |
+| ---------------------- | --------------------------------------------------------------------- | --------------------------------------------- |
+| MCU                    | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) | 4 аппаратных UART — общий PPM/UART уточняется |
+| IMU                    | MPU-6000                                                              | Прерывание уточняется                         |
+| OSD                    | [MAX 7456](https://datasheets.maximintegrated.com/en/ds/MAX7456.pdf)  |                                               |
+| Стабилизатор 12V       | [NCP1117 17-12G](https://www.onsemi.com/pub/Collateral/NCP1117-D.PDF) | Линейный LDO: макс. 1A                        |
+| Стабилизатор 5V        | [LMR14206](http://www.ti.com/lit/ds/symlink/lmr14206.pdf)             | Частота переключения: 1.25 МГц                |
 
-| Features          | Yes/No |
+| Возможность       | Да/Нет |
 | ----------------- | ------ |
-| Barometer         | No     |
-| VCP               | Yes    |
-| OSD               | Yes    |
-| SD Card           | Yes    |
+| Барометр          | Нет    |
+| VCP               | Да     |
+| OSD               | Да     |
+| SD-карта          | Да     |
 | Датчик напряжения | Да     |
-| Current Sensor    | Yes    |
-| Boot Button       | Yes    |
+| Датчик тока       | Да     |
+| Кнопка Boot       | Да     |
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
 ## Участники {#contributors}
 
-[FlyingLemonFPV](https://github.com/flyinglemonfpv) - Board Designer
-[MiddleMan5](https://github.com/MiddleMan5) - Documentation
+[FlyingLemonFPV](https://github.com/flyinglemonfpv) — разработчик платы
+[MiddleMan5](https://github.com/MiddleMan5) — документация
 
 ## Варианты {#variants}
 
 [Kiwi F4](KIWIF4)
 
-V2 improved upon the Kiwi F4 by adding an SD Card slot, moving the IMU closer to the center of the board, and changing the through hole solder points to pads.
+V2 улучшена по сравнению с Kiwi F4: добавлен слот SD-карты, IMU сдвинут ближе к центру платы, а сквозные отверстия для пайки заменены площадками.
 
 [Plum F4](PLUMF4)
 
-A cheaper variant of the Kiwi F4 V2 that removes the PDB socket, the OSD, and the video line filters.
+Более дешёвый вариант Kiwi F4 V2 без разъёма PDB, OSD и видеофильтров.
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-### Troubles Entering Bootloader Mode (DFU): {#troubles-entering-bootloader-mode-dfu}
+### Проблемы со входом в режим загрузчика (DFU): {#troubles-entering-bootloader-mode-dfu}
 
-Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
+Некоторые устройства (например, приёмники, подключённые к порту SBUS/IBUS, или устройства на одном из UART) могут мешать контроллеру войти в режим USB-загрузчика. В этом случае Windows/macOS не обнаружат контроллер. Windows видит его как «Unknown Device», macOS сообщает об «enumeration errors». Если появились такие ошибки, отключите все устройства от контроллера и прошейте его отдельно.
 
-### Voltage and Current Scaling: {#voltage-and-current-scaling}
+### Масштабирование напряжения и тока: {#voltage-and-current-scaling}
 
-Flying Lemon said to use the following for scale:
-voltage 57, current 444 offset 11.
+Flying Lemon рекомендует использовать для масштаба:
+напряжение 57, ток 444, смещение 11.
 
 ## Сопоставление ресурсов {#resource-mapping}
 
 **BF 3.2.5**
 
-| Метка                 | Контакт | Timer | DMA | По умолчанию | Note |
-| --------------------- | ------- | ----- | --- | ------------ | ---- |
-| LED0_PIN              | PB4     |       |     |              |      |
-| BEEPER                | PA8     |       |     |              |      |
-| INVERTER_PIN_UART1    | PC0     |       |     |              |      |
-| MPU6000_INT_EXTI      | PC4     |       |     |              |      |
-| MPU6000_CS_PIN        | PA4     |       |     |              |      |
-| MAX7456_SPI_CS_PIN    | PA15    |       |     |              |      |
-| SDCARD_DETECT_PIN     | PB9     |       |     |              |      |
-| SDCARD_SPI_CS_PIN     | PB12    |       |     |              |      |
-| VBUS_SENSING_PIN      | PC5     |       |     |              |      |
-| UART1 TX              | PA9     |       |     |              |      |
-| UART1 RX              | PA10    |       |     |              |      |
-| UART3 TX              | PB10    |       |     |              |      |
-| UART3 RX              | PB11    |       |     |              |      |
-| UART6 TX              | PC6     |       |     |              |      |
-| UART6 RX              | PC7     |       |     |              |      |
-| VBAT_ADC_PIN          | PC1     |       |     |              |      |
-| RSSI_ADC_PIN          | PC2     |       |     |              |      |
-| CURRENT_METER_ADC_PIN | PC3     |       |     |              |      |
-|                       |         |       |     |              |      |
-|                       |         |       |     |              |      |
+| Метка                 | Контакт | Таймер | DMA | По умолчанию | Примечание |
+| --------------------- | ------- | ------ | --- | ------------ | ---------- |
+| LED0_PIN              | PB4     |        |     |              |            |
+| BEEPER                | PA8     |        |     |              |            |
+| INVERTER_PIN_UART1    | PC0     |        |     |              |            |
+| MPU6000_INT_EXTI      | PC4     |        |     |              |            |
+| MPU6000_CS_PIN        | PA4     |        |     |              |            |
+| MAX7456_SPI_CS_PIN    | PA15    |        |     |              |            |
+| SDCARD_DETECT_PIN     | PB9     |        |     |              |            |
+| SDCARD_SPI_CS_PIN     | PB12    |        |     |              |            |
+| VBUS_SENSING_PIN      | PC5     |        |     |              |            |
+| UART1 TX              | PA9     |        |     |              |            |
+| UART1 RX              | PA10    |        |     |              |            |
+| UART3 TX              | PB10    |        |     |              |            |
+| UART3 RX              | PB11    |        |     |              |            |
+| UART6 TX              | PC6     |        |     |              |            |
+| UART6 RX              | PC7     |        |     |              |            |
+| VBAT_ADC_PIN          | PC1     |        |     |              |            |
+| RSSI_ADC_PIN          | PC2     |        |     |              |            |
+| CURRENT_METER_ADC_PIN | PC3     |        |     |              |            |
+|                       |         |        |     |              |            |
+|                       |         |        |     |              |            |
 
 ### SPI3 (MAX7456) {#spi3-max7456}
 
-| Метка         | Контакт | Timer | DMA | По умолчанию | Note |
-| ------------- | ------- | ----- | --- | ------------ | ---- |
-| SPI3_NSS_PIN  | PA15    |       |     |              |      |
-| SPI3_SCK_PIN  | PC10    |       |     |              |      |
-| SPI3_MISO_PIN | PC11    |       |     |              |      |
-| SPI3_MOSI_PIN | PC12    |       |     |              |      |
+| Метка         | Контакт | Таймер | DMA | По умолчанию | Примечание |
+| ------------- | ------- | ------ | --- | ------------ | ---------- |
+| SPI3_NSS_PIN  | PA15    |        |     |              |            |
+| SPI3_SCK_PIN  | PC10    |        |     |              |            |
+| SPI3_MISO_PIN | PC11    |        |     |              |            |
+| SPI3_MOSI_PIN | PC12    |        |     |              |            |
 
-### I2C (Disabled by Default) {#i2c-disabled-by-default}
+### I2C (отключён по умолчанию) {#i2c-disabled-by-default}
 
-| Метка      | Контакт | Timer | DMA | По умолчанию | Note |
-| ---------- | ------- | ----- | --- | ------------ | ---- |
-| I2C_C1_SCL | PB6     |       |     |              |      |
-| I2C_C1_SDA | PB7     |       |     |              |      |
+| Метка      | Контакт | Таймер | DMA | По умолчанию | Примечание |
+| ---------- | ------- | ------ | --- | ------------ | ---------- |
+| I2C_C1_SCL | PB6     |        |     |              |            |
+| I2C_C1_SDA | PB7     |        |     |              |            |
 
 ## Другие ресурсы {#other-resources}
 
-### Enable Camera Control: {#enable-camera-control}
+### Включение управления камерой: {#enable-camera-control}
 
-1. See [this page](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation) for setting up your camera.
-2. After configuring your hardware (RC Filter) solder your OSD control wire to the VTX.CLK pad (PIN B06).
-3. Enter the following commands:
+1. См. [эту страницу](/docs/wiki/guides/current/FPV-Camera-Control-Joystick-Emulation) по настройке камеры.
+2. После настройки аппаратной части (RC-фильтра) припаяйте провод управления OSD к площадке VTX.CLK (контакт B06).
+3. Введите следующие команды:
 
 ```
 resource CAMERA_CONTROL 1 B06
@@ -116,14 +116,14 @@ set camera_control_internal_resistance = 470
 save
 ```
 
-You may have to set your reference voltage, key_delay, and/or internal resistance depending on your camera.
-For me ( [MiddleMan5](https://github.com/MiddleMan5) ), I soldered a 1uF capacitor between OSD and ground directly on my Foxeer Monster V2 and added an inline resistor of 220 ohms to the OSD pad (VTX.CLK). My reference voltage and key delay were the same as listed above, my internal resistance was set to 107.
+В зависимости от камеры может потребоваться задать опорное напряжение, key_delay и/или внутреннее сопротивление.
+У меня ( [MiddleMan5](https://github.com/MiddleMan5) ) конденсатор 1 мкФ припаян между OSD и землёй прямо на камере Foxeer Monster V2, а в линию к площадке OSD (VTX.CLK) добавлен резистор 220 Ом. Опорное напряжение и key delay были такими же, как выше, внутреннее сопротивление я задал равным 107.
 
-**NOTE** the above configuration worked for me, it is not guaranteed to work for you, and you may have to play around with the configuration. The software PWM on VTX.CLK is probably not the best method either, but it does function perfectly well for my setup.
+**ПРИМЕЧАНИЕ:** указанная конфигурация сработала у меня, но не гарантируется для вас, возможно, придётся поэкспериментировать с настройками. Программный PWM на VTX.CLK, вероятно, тоже не лучший метод, но в моей сборке работает отлично.
 
-###Setup Guide:
+###Руководство по настройке:
 
-![Wiring Diagram](https://i.imgur.com/WmDlIHV.jpg)
+![Схема подключения](https://i.imgur.com/WmDlIHV.jpg)
 
-Dimensions:
-FC: 36mm x 36mm x 6.8mm(H)
+Габариты:
+FC: 36 мм x 36 мм x 6.8 мм (В)

@@ -4,60 +4,60 @@
 
 ## Описание {#description}
 
-An F4 flight controller with integrated PDB, OSD, MicroSD, and current sensor
+Полётный контроллер F4 со встроенными PDB, OSD, microSD и датчиком тока
 
 ## Спецификации: {#specifications}
 
-- 168MHz STM32F4 version of Tempest
-- 100+A PDB with 200A motor current sensor
-- MPU6000 gyro/acc on SPI bus
+- Версия Tempest на STM32F4 с частотой 168 МГц
+- PDB на 100+ A с датчиком тока моторов на 200A
+- Гироскоп/акселерометр MPU6000 на шине SPI
 - OSD Betaflight
-- Micro SD slot with DMA support
-- Up to 5 serial ports plus USB
-- Up to 6 DShot motor outputs
-- Serial inverters for SBUS and S.PORT
-- Compatible with TBS SmartAudio and IRC Tramp serial protocols
-- 1.5A 5V short-protected regulator with LC filtered 5V for OSD and camera
-- Plug-in direct connection to VTX and Camera with custom cables
-- Buzzer and serial LED outputs
-- 38x40mm board size with 30.5mm mounting hole spacing
-- Supplied with cables for direct connection to Unify Pro HV VTX and HS1177 camera
-- 2S to 6S lipo compatible
-- Secure through-hole wiring connections for no lifted-pad failures
-- All wiring connections solderable from top side
+- Слот microSD с поддержкой DMA
+- До 5 последовательных портов плюс USB
+- До 6 выходов моторов DShot
+- Инверторы последовательных сигналов для SBUS и S.PORT
+- Совместимость с последовательными протоколами TBS SmartAudio и IRC Tramp
+- Стабилизатор 5V 1.5A с защитой от КЗ и LC-фильтром 5V для OSD и камеры
+- Прямое разъёмное подключение к VTX и камере фирменными кабелями
+- Выходы бипера и последовательных светодиодов
+- Размер платы 38x40 мм, расстояние между крепёжными отверстиями 30.5 мм
+- В комплекте кабели для прямого подключения к VTX Unify Pro HV и камере HS1177
+- Совместимость с LiPo 2S–6S
+- Надёжные отверстия для проводки — площадки не отрываются
+- Все подключения можно паять с верхней стороны
 
-The Tempest F4 is compatible with Betaflight using the new MLTEMPF4 board target.
-Cables are included for direct plug-in to an HS1177 camera and a Unify Pro HV VTX.
+Tempest F4 совместим с Betaflight через новый таргет платы MLTEMPF4.
+В комплекте есть кабели для прямого подключения к камере HS1177 и VTX Unify Pro HV.
 
-Note: The VTX will display a screen full of the letter "V" until a font is uploaded. Use the "Upload Font" button on the Configurator VTX tab and select a font. The VTX must be powered from lipo during upload.
+Примечание: VTX показывает экран, заполненный буквой «V», пока не загружен шрифт. Используйте кнопку «Upload Font» на вкладке VTX конфигуратора и выберите шрифт. Во время загрузки VTX должен питаться от LiPo.
 
-Recommended installation is to pre-tin and trim wires, insert them from the bottom side, and solder on the top.
+Рекомендуемый монтаж: предварительно облудить и обрезать провода, вставить их снизу и припаять сверху.
 
-Link to thread:
+Ссылка на тему:
 https://www.rcgroups.com/forums/showthread.php?2715556-MotoLab-Typhoon-F4-Flight-Controller-and-VTX/page49#post38010951
 
-### Sources {#sources}
+### Источники {#sources}
 
 - [RocketCityFPV](http://www.rocketcityfpv.com/MotoLab-Tempest-F4-Flight-Controller-FC_p_111.html)
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-tempest-f4-flight-controller)
 
 ### Прошивка {#firmware}
 
-- Board target: MLTEMPF4
+- Таргет платы: MLTEMPF4
 
-The MLTEMPF4 target is included in Betaflight 3.2 and later releases.
+Таргет MLTEMPF4 включён в Betaflight 3.2 и более новые релизы.
 
-### Troubleshooting and Discussion Thread {#troubleshooting-and-discussion-thread}
+### Тема по устранению неполадок и обсуждению {#troubleshooting-and-discussion-thread}
 
 https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-Troubleshooting
 
-### Распиновка Diagram {#pinout-diagram}
+### Схема распиновки {#pinout-diagram}
 
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a14563873-224-TempestF4-PinOut.jpg)
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-Manufactured by MotoLab.
+Производитель — MotoLab.
 
 ## Разработчики {#designers}
 

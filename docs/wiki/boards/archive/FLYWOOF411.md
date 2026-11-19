@@ -1,10 +1,10 @@
 # FLYWOOF411 {#flywoof411}
 
-This board use the STM32F411CEU6 microcontroller and have the following features:
+Эта плата использует микроконтроллер STM32F411CEU6 и имеет следующие возможности:
 
 - SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
-- Stable voltage regulation,9V/1.5A DCDC BEC for VTX/camera etc.And could select 5v/9v with pad
+- Стабильное регулирование напряжения, DCDC BEC 9V/1.5A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
 - Последовательный интерфейс LED (LED_STRIP)
 - Вход датчиков VBAT/CURR/RSSI
 - Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии
@@ -14,17 +14,17 @@ This board use the STM32F411CEU6 microcontroller and have the following features
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX  | TX  | Примечания                     |
-| -------- | ------------- | --- | --- | ------------------------------ |
-| 1        | USART1        | PB7 | PB6 | FOR SBUS IN(inverter build in) |
-| 2        | USART2        | PA3 | PA2 | FOR VTX SM/IRC ETC             |
+| Значение | Идентификатор | RX  | TX  | Примечания                        |
+| -------- | ------------- | --- | --- | --------------------------------- |
+| 1        | USART1        | PB7 | PB6 | ДЛЯ SBUS IN (встроенный инвертор) |
+| 2        | USART2        | PA3 | PA2 | ДЛЯ VTX SM/IRC и т. п.            |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
-| Значение | Идентификатор | Функция | Контакт | Примечания      |
-| -------- | ------------- | ------- | ------- | --------------- |
-| 1        | I2C1          | SDA     | PB9     | with GPS outlet |
-| 2        | I2C1          | SCL     | PB8     | with GPS outlet |
+| Значение | Идентификатор | Функция | Контакт | Примечания    |
+| -------- | ------------- | ------- | ------- | ------------- |
+| 1        | I2C1          | SDA     | PB9     | с выводом GPS |
+| 2        | I2C1          | SCL     | PB8     | с выводом GPS |
 
 ### Выход бипера/LED {#buzzerled-output}
 

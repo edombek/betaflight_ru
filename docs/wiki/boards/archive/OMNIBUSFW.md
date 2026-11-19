@@ -1,35 +1,35 @@
 # OMNIBUS Fireworks V2 {#omnibus-fireworks-v2}
 
-![Flight Controller](https://image.ibb.co/gxmWGd/fireworksv2_1.jpg)
+![Полётный контроллер](https://image.ibb.co/gxmWGd/fireworksv2_1.jpg)
 
 ## Описание {#description}
 
-The Omnibus Fireworks flight controller uses the ICM20608
-over SPI mounted inside of an onboard damping box.
-Also on-board is a barometer, an AB7456 OSD chip for the BetaFlight integrated OSD, and 16 megabytes of data-flash (blackbox).
+В полётном контроллере Omnibus Fireworks используется ICM20608
+по SPI, установленный во встроенном демпфирующем корпусе.
+Также на плате есть барометр, микросхема OSD AB7456 для встроенного OSD BetaFlight и 16 мегабайт dataflash (blackbox).
 
-Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effect Current Sensor, and provides on board power filtering.
+Omnibus Fireworks поддерживает прямое питание от LiPo 3S–6S, имеет встроенный датчик тока на эффекте Холла и фильтрацию питания на плате.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
 ### Аппаратное обеспечение {#hardware}
 
-| Hardware | Part Number                                                           | Примечания            |
-| -------- | --------------------------------------------------------------------- | --------------------- |
-| MCU      | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) |                       |
-| IMU      | ICM-20608                                                             |                       |
-| OSD      | [AB7456](https://www.unmannedtechshop.co.uk/micro-osd-v2-3-ab7456/)   | Need actual datasheet |
+| Аппаратное обеспечение | Артикул                                                               | Примечания             |
+| ---------------------- | --------------------------------------------------------------------- | ---------------------- |
+| MCU                    | [STM32F405RGT6](http://www.mouser.com/ds/2/389/DM00037051-492832.pdf) |                        |
+| IMU                    | ICM-20608                                                             |                        |
+| OSD                    | [AB7456](https://www.unmannedtechshop.co.uk/micro-osd-v2-3-ab7456/)   | Нужен реальный даташит |
 
-| Features          | Yes/No |
-| ----------------- | ------ |
-| Barometer         | Yes    |
-| VCP               | Yes    |
-| OSD               | Yes    |
-| SD Card           | No     |
-| Onboard flash     | Yes    |
-| Датчик напряжения | Да     |
-| Current Sensor    | Yes    |
-| Boot Button       | Yes    |
+| Возможность            | Да/Нет |
+| ---------------------- | ------ |
+| Барометр               | Да     |
+| VCP                    | Да     |
+| OSD                    | Да     |
+| SD-карта               | Нет    |
+| Встроенная флеш-память | Да     |
+| Датчик напряжения      | Да     |
+| Датчик тока            | Да     |
+| Кнопка Boot            | Да     |
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
@@ -37,88 +37,88 @@ Omnibus Fireworks supports 3-6s LIPO direct input, contains a built-in hall effe
 
 ## Участники {#contributors}
 
-[MiddleMan5](https://github.com/MiddleMan5) - Documentation
+[MiddleMan5](https://github.com/MiddleMan5) — документация
 
 ## Варианты {#variants}
 
 ### Fireworks V1 {#fireworks-v1}
 
-Changes since V1:
+Изменения по сравнению с V1:
 
-- Footprints for (approx 8.9mm(L) x 4.2mm(W)) ESC output capacitors. Airbot recommends a TMJE106K050RCQXC.
-- Solder pads for SmartAudio (UART2/GPIO PA2) and Camera Control (GPIO PB9)
-- IMU reoriented
-- Ribbon cable fully contained within IMU cage
-- 8V@1A (buck) switching regulator and LC filter added for camera and VTX
-- Smartport uses software serial on GPIO PA9. Airbot claims this increases the quantity of UARTs to 5.
+- Посадочные места под выходные конденсаторы ESC (около 8.9 мм (Д) x 4.2 мм (Ш)). Airbot рекомендует TMJE106K050RCQXC.
+- Площадки для SmartAudio (UART2/GPIO PA2) и управления камерой (GPIO PB9)
+- IMU переориентирован
+- Плоский кабель полностью убран внутрь корпуса IMU
+- Добавлен импульсный стабилизатор 8V@1A (buck) и LC-фильтр для камеры и VTX
+- SmartPort использует программный последовательный порт на GPIO PA9. Airbot утверждает, что это увеличивает число UART до 5.
 
-(More information will need to be provided on Betaflight's support of software serial on PA9)
+(Позже потребуется дополнительная информация о поддержке программного последовательного порта на PA9 в Betaflight)
 
 ### Omnibus F4 V6 {#omnibus-f4-v6}
 
-Features:
+Возможности:
 
-- STM32 F405 MCU
-- SBUS/PPM input (Pinheaders)
-- 6PWM output (1-4Pinheaders and Sh1.0 Plug, 5-6 as Pinheaders)
-- INCL. BARO BMP280
-- SPI Sensor MPU6000
-- Flash
+- MCU STM32 F405
+- Вход SBUS/PPM (штыревые разъёмы)
+- 6 выходов PWM (1–4 — штыревые разъёмы и разъём SH1.0, 5–6 — штыревые разъёмы)
+- Включая BARO BMP280
+- Датчик SPI MPU6000
+- Флеш-память
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-### Troubles Entering Bootloader Mode (DFU): {#troubles-entering-bootloader-mode-dfu}
+### Проблемы со входом в режим загрузчика (DFU): {#troubles-entering-bootloader-mode-dfu}
 
-Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
+Некоторые устройства (например, приёмники, подключённые к порту SBUS/IBUS, или устройства на одном из UART) могут мешать контроллеру войти в режим USB-загрузчика. В этом случае Windows/macOS не обнаружат контроллер. Windows видит его как «Unknown Device», macOS сообщает об «enumeration errors». Если появились такие ошибки, отключите все устройства от контроллера и прошейте его отдельно.
 
 ## Масштабирование напряжения и тока: {#voltage-and-current-scaling}
 
-** From Betaflight 3.3 **
+** Начиная с Betaflight 3.3 **
 
-#### Voltage: {#voltage}
+#### Напряжение: {#voltage}
 
-- Scale: 110
-- Divider: 10
-- Multiplier: 1
+- Масштаб: 110
+- Делитель: 10
+- Множитель: 1
 
-#### Current: {#current}
+#### Ток: {#current}
 
-- Scale: 176
-- Offset: -18500
+- Масштаб: 176
+- Смещение: -18500
 
 ## Сопоставление ресурсов {#resource-mapping}
 
 ## Другие ресурсы {#other-resources}
 
-### Note on Capacitors {#note-on-capacitors}
+### Примечание о конденсаторах {#note-on-capacitors}
 
-Airbot recommends the usage of TMJE106K050RCQXC capacitors, however images from prior models show 107C (100uF size-C) capacitors being placed on these pads:
-![Omnibus Fireworks Public Test Version](https://image.ibb.co/iSd2wd/OFW_PTV.png)
+Airbot рекомендует конденсаторы TMJE106K050RCQXC, однако на снимках предыдущих моделей на этих площадках видны конденсаторы 107C (100 мкФ, типоразмер C):
+![Публичная тестовая версия Omnibus Fireworks](https://image.ibb.co/iSd2wd/OFW_PTV.png)
 
-#### [MiddleMan5](https://github.com/MiddleMan5) says: {#middleman5-says}
+#### [MiddleMan5](https://github.com/MiddleMan5) пишет: {#middleman5-says}
 
-Don't let Airbot's website, or the countless videos and forum posts, fool you; the capacitors really are missing. This is directly related to the [growing MLCC shortage](https://www.ttiinc.com/content/ttiinc/en/resources/marketeye/categories/passives/me-zogbi-20180302.html) that has been affecting many industries, specifically PCB manufacturing. Not only has this made ceramic and tantalum capacitors significantly more expensive, but it's made lead time's significantly longer as well. I'm not suggesting Airbot is cheating anyone out of a couple of dollars, but I have first hand experience with this issue; the company I work for has had many major issues with ceramic and tantalum capacitor shortages.
+Не верьте сайту Airbot, бесчисленным видео и сообщениям на форумах: конденсаторов действительно нет. Это напрямую связано с [растущим дефицитом MLCC](https://www.ttiinc.com/content/ttiinc/en/resources/marketeye/categories/passives/me-zogbi-20180302.html), который затронул многие отрасли, особенно производство PCB. Из-за этого керамические и танталовые конденсаторы не только заметно подорожали, но и сроки поставки сильно выросли. Я не утверждаю, что Airbot обманывает кого-то на пару долларов, но у меня есть личный опыт с этой проблемой: компания, в которой я работаю, столкнулась с множеством серьёзных проблем из-за дефицита керамических и танталовых конденсаторов.
 
-### Setup Guide: {#setup-guide}
+### Руководство по настройке: {#setup-guide}
 
-![Pinout Top](https://image.ibb.co/j9uq9y/Fire_Works_Pinout2_51557_1528920698.jpg)
+![Распиновка, вид сверху](https://image.ibb.co/j9uq9y/Fire_Works_Pinout2_51557_1528920698.jpg)
 
-![Pinout Bottom](https://image.ibb.co/jTZwhJ/Fire_Works_Pinout1_70404_1528920698.jpg)
+![Распиновка, вид снизу](https://image.ibb.co/jTZwhJ/Fire_Works_Pinout1_70404_1528920698.jpg)
 
-### Dimensions: {#dimensions}
+### Габариты: {#dimensions}
 
-Volume: 41.9mm(L) x 46mm(W) x 10mm(H)
-(Where width is measured from battery input, across USB port, to board corner)
+Габариты: 41.9 мм (Д) x 46 мм (Ш) x 10 мм (В)
+(ширина измеряется от входа батареи через порт USB до угла платы)
 
-### Tips {#tips}
+### Советы {#tips}
 
-#### Current sensor ADC on RX4 {#current-sensor-adc-on-rx4}
+#### АЦП датчика тока на RX4 {#current-sensor-adc-on-rx4}
 
-(A note originally written for Omnibus F4 Nano V6, but it should work for Fireworks V2, too.)
+(Примечание изначально написано для Omnibus F4 Nano V6, но должно подойти и для Fireworks V2.)
 
-Current sensor source of Omnibus F4 Nano V6 is limited to telemetry from ESC, available as input to RX4 (UART4_RX). However the MCU pin PA1 which is the pin for the UART4_RX, is also capable of being assigned to ADC input.
+Источник датчика тока у Omnibus F4 Nano V6 ограничен телеметрией от ESC, доступной как вход RX4 (UART4_RX). Однако контакт MCU PA1, который является контактом UART4_RX, можно также назначить на вход АЦП.
 
-The pin can still be accessed as RX4 (either as one of 4-in-1 ESC socket J3 or a small pad marked RX4 next to J3).
+Контакт по-прежнему доступен как RX4 (либо в разъёме 4-in-1 ESC J3, либо на небольшой площадке с маркировкой RX4 рядом с J3).
 
 ```
 resource SERIAL_RX 4 none  # Release PA1 from RX4
@@ -128,7 +128,7 @@ set ibata_scale = 367      # Ditto. Calibration required.
 set ibata_offset = 0       # Ditto
 ```
 
-#### Use these CLI instructions for FrSky Omnibus versions with Rxsr-Fc connected via FPC: {#use-these-cli-instructions-for-frsky-omnibus-versions-with-rxsr-fc-connected-via-fpc}
+#### Используйте эти команды CLI для версий FrSky Omnibus с Rxsr-Fc, подключённым через FPC: {#use-these-cli-instructions-for-frsky-omnibus-versions-with-rxsr-fc-connected-via-fpc}
 
 ```
 resource SERIAL_TX 11 C08

@@ -47,33 +47,33 @@ _(добавьте здесь ссылки на описания плат, по�
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-_(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
+_(добавьте вопросы и ответы, известные проблемы и обходные решения, относящиеся именно к этой плате. незавершённые задачи связывайте с соответствующим issue или pull request на github)_
 
-_format is reporter [name], (status): issue contents_
+_формат: reporter [имя], (статус): суть проблемы_
 
-###Telemetry to FrSky XSR:
-As far telemetry you have to do the "un-inverted XSR hack" which isn't a big deal at all.
-[Link to the X4r/XSR hack](https://blck.mn/2016/06/smartport-the-frsky-xsr-and-betaflight/)
-The telemetry works with this XSR hack on UART6 only (doesn't work on UART3)
+###Телеметрия на FrSky XSR:
+Что касается телеметрии, нужно сделать «un-inverted XSR hack», а это совсем несложно.
+[Ссылка на доработку X4r/XSR](https://blck.mn/2016/06/smartport-the-frsky-xsr-and-betaflight/)
+С этой доработкой XSR телеметрия работает только на UART6 (на UART3 не работает)
 
-###Blackbox logs download corruption fix for MAC users:
-If you have issues downloading blackbox logs (probably affects only BF3.1 and later), this will fix the problem :
+###Исправление повреждения логов Blackbox при скачивании на macOS:
+Если у вас проблемы со скачиванием логов blackbox (вероятно, затрагивает только BF3.1 и новее), это решит проблему:
 https://www.rcgroups.com/forums/showpost.php?p=36811734&postcount=44503
-more details here :
+подробнее здесь:
 https://github.com/betaflight/betaflight-configurator/issues/411
-It's a temporary solution requiring you to manually install patched up version of BF configurator, next release of official BF configurator is going to fix that.
+Это временное решение: нужно вручную установить пропатченную версию конфигуратора BF. Следующий релиз официального конфигуратора BF это исправит.
 
-###LED signal wire
-This is undocumented in the wiring diagram but the RGB LED signal wire goes to the DATA pin on the reversed side of the FC, you need to take 5v and ground wire elsewhere on the board (ie. from the UART3/6 ports) but please keep in mind that PSU on KIWI is 600mA current capacity where FC and OSD need around 280mA.
+###Сигнальный провод LED
+В схеме подключения это не описано, но сигнальный провод RGB-ленты идёт на контакт DATA на обратной стороне полётного контроллера; провод 5V и землю нужно брать в другом месте платы (например, с портов UART3/6). Учтите, что блок питания KIWI рассчитан на ток 600 мА, тогда как контроллеру и OSD требуется около 280 мА.
 
-###Troubles Entering Bootloader Mode (DFU):
-Some devices (e.g. receivers connected to SBUS/IBUS port or devices connected to one of the UARTS) can inhibit the FC from entering USB bootloader mode. In this case the FC will not be detected by Windows/MacOS. Windows detects the FC as "Unknown Device", MacOS reports "enumeration errors". If you see some of these errors unplug all devices from the FC and flash the FC standalone.
+###Проблемы со входом в режим загрузчика (DFU):
+Некоторые устройства (например, приёмники, подключённые к порту SBUS/IBUS, или устройства на одном из UART) могут мешать контроллеру войти в режим USB-загрузчика. В этом случае Windows/macOS не обнаружат контроллер. Windows видит его как «Unknown Device», macOS сообщает об «enumeration errors». Если появились такие ошибки, отключите все устройства от контроллера и прошейте его отдельно.
 
-###Voltage and Current Scaling:
-Flying Lemon said to use the following for scale:
-voltage 57, current 320. If this reads reverse current at idle and reads way too high when flying try Voltage 57 current 444 offset 11.
+###Масштабирование напряжения и тока:
+Flying Lemon рекомендует использовать следующие значения масштаба:
+напряжение 57, ток 320. Если в покое ток показывается в обратную сторону, а в полёте сильно завышен, попробуйте напряжение 57, ток 444, смещение 11.
 
-For KIWIF4V2 with PDB: set ibata_scale = 411 and set ibata_offset = -7
+Для KIWIF4V2 с PDB: задайте ibata_scale = 411 и ibata_offset = -7
 
 ## Другие ресурсы {#other-resources}
 

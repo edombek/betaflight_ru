@@ -54,8 +54,8 @@ id: APEXF7
 |      SDA      |         SDA         | I2C1_SDA  |     PB9      |                                                |
 |      SCL      |         SCL         | I2C1_SCL  |     PB8      |                                                |
 
-### Picture {#picture}
+### Фото {#picture}
 
-![front](./images/APEXF7_small_front.png)
+![Вид спереди](./images/APEXF7_small_front.png)
 
-![back](./images/APEXF7_small_back.png)
+![Вид сзади](./images/APEXF7_small_back.png)

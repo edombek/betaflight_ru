@@ -2,40 +2,40 @@
 
 ### Описаниеs {#descriptions}
 
-This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App, we can set the FC parameter via mobile device.It runs Betaflight, with Built-in LC-Filter for 5V and 9V, and no pinned-connectors – all direct solder for optimal durability on top side. It has the current sensor and ESC power output.
+Плата SpeedyBee F4 AIO включает модуль Bluetooth: с приложением SpeedyBee можно настраивать параметры контроллера с мобильного устройства. Работает на Betaflight, имеет встроенный LC-фильтр для 5V и 9V и не имеет штыревых разъёмов — всё паяется напрямую, что обеспечивает максимальную надёжность с верхней стороны. Есть датчик тока и выход питания ESC.
 
 ### Аппаратное обеспечение Features {#hardware-features}
 
 - MCU: STM32F405
 - IMU: MPU6000
 - OSD: BetaFlight OSD с микросхемой AT7456E
-- BLE Module: inner connect to UART5 for remote setting with SpeedyBee App or other similar apps
-- BlackBox: 16Mb onboard dataflash
-- Current Sensor: 200A(Scale 608)
-- Power input: 3s - 6s Lipo
-- Power output: 4.5V _ 1 , 3.3V _ 1, 5V _ 3 , 9V _ 1
-- Cam And VTX power output: Built-in LC-Filter for 5V and 9V
-- ESC power output: 4 \* VCC output
-- UART: UART Pads \* 3(UART1, UART3, UART4)
-- UART2 for Receiver: Built in inverter of RX2 for SBUS input through SBUS pad, RX2 pad used for PPM, DSM2, DSMX, IBUS
-- RSSI input: RSSI input solder pad
-- I2C: Used for external GPS, Barometer module
-- Buzzer: Buz- and 5V pad used for 5V Buzzer
-- ESC signal: s1 - s7
-- LED pin: Used for WS2812 LED
-- Boot button: Used to easy enter DFU mode
+- Модуль BLE: подключён внутри к UART5 для удалённой настройки через приложение SpeedyBee или другие подобные приложения
+- BlackBox: встроенная dataflash 16 Мбит
+- Датчик тока: 200A (масштаб 608)
+- Вход питания: LiPo 3S–6S
+- Выходы питания: 4.5V × 1, 3.3V × 1, 5V × 3, 9V × 1
+- Выходы питания камеры и VTX: встроенный LC-фильтр для 5V и 9V
+- Выход питания ESC: 4 выхода VCC
+- UART: 3 набора площадок UART (UART1, UART3, UART4)
+- UART2 для приёмника: встроенный инвертор RX2 для входа SBUS через площадку SBUS, площадка RX2 используется для PPM, DSM2, DSMX, IBUS
+- Вход RSSI: площадка для пайки входа RSSI
+- I2C: для внешнего GPS и модуля барометра
+- Бипер: площадки Buz- и 5V для бипера на 5V
+- Сигнал ESC: s1–s7
+- Контакт LED: для светодиодов WS2812
+- Кнопка Boot: для удобного входа в режим DFU
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                                                                                     |
-| -------- | ------------- | ---- | ---- | ---------------------------------------------------------------------------------------------- |
-| 1        | USART1        | PA10 | PA9  | PB7 FOR SBUS IN(inverter built-in)                                                             |
-| 2        | USART2        | PA3  | PA2  | PA3 for SBUS signal through SBUS pad, and normally connect to RX2 pad for other types receiver |
-| 3        | USART3        | PC11 | PC10 | USE FOR GPS                                                                                    |
-| 4        | USART4        | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc                                                                     |
-| 5        | USART5        | PD2  | PC12 | PAD                                                                                            |
+| Значение | Идентификатор | RX   | TX   | Примечания                                                                                          |
+| -------- | ------------- | ---- | ---- | --------------------------------------------------------------------------------------------------- |
+| 1        | USART1        | PA10 | PA9  | PB7 для входа SBUS (встроенный инвертор)                                                            |
+| 2        | USART2        | PA3  | PA2  | PA3 — сигнал SBUS через площадку SBUS; для приёмников других типов обычно используется площадка RX2 |
+| 3        | USART3        | PC11 | PC10 | Используется для GPS                                                                                |
+| 4        | USART4        | PA1  | PA0  | PA0 для RSSI/FPORT/телеметрии и т. п.                                                               |
+| 5        | USART5        | PD2  | PC12 | PAD                                                                                                 |
 
-### I2C, use for Barometer or compass {#i2c-use-for-barometer-or-compass}
+### I2C, используется для барометра или компаса {#i2c-use-for-barometer-or-compass}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |
@@ -49,7 +49,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 1        | LED0          | LED     | PB9     |
 | 2        | BEEPER        | BEE     | PC13    |
 
-### Analog signal input {#analog-signal-input}
+### Аналоговый вход сигналов {#analog-signal-input}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |
@@ -57,7 +57,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 2        | ADC1          | CURR    | PC1     |
 | 3        | ADC1          | RSSI    | PC3     |
 
-### 7 PWM Outputs {#7-pwm-outputs}
+### 7 выходов PWM {#7-pwm-outputs}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания   |
 | -------- | ------------- | ------- | ------- | ------------ |
@@ -69,14 +69,14 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 6        | TIM1_CH1      | OUPUT6  | PA8     | DMA1_Stream2 |
 | 7        | TIM4_CH3      | OUPUT7  | PB8     | DMA1_Stream5 |
 
-### LED & PPM Input {#led--ppm-input}
+### Вход LED и PPM {#led--ppm-input}
 
 | Значение | Идентификатор | Функция                | Контакт | Примечания |
 | -------- | ------------- | ---------------------- | ------- | ---------- |
 | 1        | TIM5_CH4      | PPM                    | PA3     |
-| 2        | TIM4_CH1      | LED Strip Signal Input | PB6     |
+| 2        | TIM4_CH1      | Вход сигнала LED-ленты | PB6     |
 
-### Gyro & ACC(MPU6000) {#gyro--accmpu6000}
+### Гироскоп и акселерометр (MPU6000) {#gyro--accmpu6000}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |
@@ -94,7 +94,7 @@ This SpeedyBee F4 AIO board integrates the Bluetooth module, with SpeedyBee App,
 | 3        | SPI2          | MOSI    | PB15    |
 | 4        | SPI2          | CS      | PB10    |
 
-### 16Mbyte onboard flash {#16mbyte-onboard-flash}
+### Встроенная флеш-память 16 Мбайт {#16mbyte-onboard-flash}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |

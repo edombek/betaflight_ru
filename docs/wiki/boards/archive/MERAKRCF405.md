@@ -46,7 +46,7 @@
 |    2     |     ADC1      | CURRENT |   PC1   |            |
 |    3     |     ADC1      |  RSSI   |   PC3   |            |
 
-### PWM Input & PWM Output & LED strip & Camera control {#pwm-input--pwm-output--led-strip--camera-control}
+### Вход и выход PWM, LED-лента и управление камерой {#pwm-input--pwm-output--led-strip--camera-control}
 
 | Значение | Идентификатор |      Функция       | Контакт | Примечания |
 | :------: | :-----------: | :----------------: | :-----: | :--------: |
@@ -60,7 +60,7 @@
 |    8     |   TIM4_CH3    |     LED-лента      |   PB8   |            |
 |    9     |   TIM11_CH1   | Управление камерой |   PB9   |            |
 
-### Gyro & ACC MPU6000 {#gyro--acc-mpu6000}
+### Гироскоп и акселерометр MPU6000 {#gyro--acc-mpu6000}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания  |
 | :------: | :-----------: | :-----: | :-----: | :---------: |

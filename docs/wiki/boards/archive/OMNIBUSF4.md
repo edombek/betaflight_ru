@@ -1,70 +1,70 @@
-# OMNIBUS F4 AIO, F4 V2/V3/V4, F4 Pro v2/V3 and ASGARD {#omnibus-f4-aio-f4-v2v3v4-f4-pro-v2v3-and-asgard}
+# OMNIBUS F4 AIO, F4 V2/V3/V4, F4 Pro v2/V3 и ASGARD {#omnibus-f4-aio-f4-v2v3v4-f4-pro-v2v3-and-asgard}
 
 ### Идентификация платы {#board-identification}
 
-For board identification, see
-[OMNIBUS F4 V2 & V3 : Identifying revisions](https://www.rcgroups.com/forums/showthread.php?2837385-OMNIBUS-F4-V2-Identifying-revisions)
+Для идентификации платы см.
+[OMNIBUS F4 V2 и V3: определение ревизий](https://www.rcgroups.com/forums/showthread.php?2837385-OMNIBUS-F4-V2-Identifying-revisions)
 
-### Note for Omnibus F4 V6 and Omnibus F4 Nano V6 users (2019-01-17) {#note-for-omnibus-f4-v6-and-omnibus-f4-nano-v6-users-2019-01-17}
+### Примечание для пользователей Omnibus F4 V6 и Omnibus F4 Nano V6 (2019-01-17) {#note-for-omnibus-f4-v6-and-omnibus-f4-nano-v6-users-2019-01-17}
 
-- Firmware target for V6 is `OMNIBUSF4V6`and for Nano V6 is `OMNIBUSF4FW`.
+- Таргет прошивки для V6 — `OMNIBUSF4V6`, для Nano V6 — `OMNIBUSF4FW`.
 
-### Note for Omnibus F4 Nano V4, V5 and V6 users (2018-08-24) {#note-for-omnibus-f4-nano-v4-v5-and-v6-users-2018-08-24}
+### Примечание для пользователей Omnibus F4 Nano V4, V5 и V6 (2018-08-24) {#note-for-omnibus-f4-nano-v4-v5-and-v6-users-2018-08-24}
 
-- Serial RX port for inverted protocols (e.g., S.BUS) is UART1, and there is no programmable inverters.
-- Flit10 Rx works only on UART3
+- Порт Serial RX для инвертированных протоколов (например, S.BUS) — UART1, программируемых инверторов нет.
+- Приёмник Flit10 работает только на UART3
 
-### Note for OMNIBUS F4 V3, V4, V5 and ASGARD users {#note-for-omnibus-f4-v3-v4-v5-and-asgard-users}
+### Примечание для пользователей OMNIBUS F4 V3, V4, V5 и ASGARD {#note-for-omnibus-f4-v3-v4-v5-and-asgard-users}
 
-- On OMNIBUS F4 V3 and later, serial RX is **UART6**, not UART1.
-- ASGARD also uses UART6 RX (J5) for serial RX.
-- These boards require a firmware with programmable inverter support (still OMNIBUSF4SD target).
-- With the support, inversion will be enabled/disabled according to selected serial RX protocol (e.g. SBUS, IBUS, ...).
-- However, inverter pin differs between F4 V3/V4 and ASGARD, and OMNIBUSF4SD target defaults to F4 V3/V4 design.
-  ASGARD users must explicitly change the pin mapping by executing the following CLI command.
+- На OMNIBUS F4 V3 и новее Serial RX — это **UART6**, а не UART1.
+- ASGARD тоже использует UART6 RX (J5) для Serial RX.
+- Этим платам нужна прошивка с поддержкой программируемого инвертора (по-прежнему таргет OMNIBUSF4SD).
+- При такой поддержке инверсия включается и отключается в соответствии с выбранным протоколом Serial RX (например, SBUS, IBUS, ...).
+- Однако контакт инвертора у F4 V3/V4 и ASGARD различается, и таргет OMNIBUSF4SD по умолчанию рассчитан на F4 V3/V4.
+  Пользователям ASGARD нужно явно изменить назначение контакта, выполнив следующую команду CLI.
 
 ```
 resource inverter 6 c9
 ```
 
-- The full inverter support is available as current dev master. Select build after #1253.
-- Fixed inversion firmware based on 3.1.7 is available at https://www.dropbox.com/s/hj4jd3av8oko9ji/betaflight_3.1.6_Asgard_PC9_HIGH_SBUSInverter_Enabled?dl=0
-  With this firmware, UART6 is serial RX with inversion (SBUS).
-- Note Spektrum users can use stock 3.1.7.
-- IBUS users probably need the full inverter support (for stability reasons).
+- Полная поддержка инвертора доступна в текущем dev master. Выбирайте сборку после #1253.
+- Прошивка с исправленной инверсией на основе 3.1.7 доступна здесь: https://www.dropbox.com/s/hj4jd3av8oko9ji/betaflight_3.1.6_Asgard_PC9_HIGH_SBUSInverter_Enabled?dl=0
+  С этой прошивкой UART6 — это Serial RX с инверсией (SBUS).
+- Примечание: пользователи Spektrum могут использовать стандартную 3.1.7.
+- Пользователям IBUS, вероятно, нужна полная поддержка инвертора (для стабильности).
 
-### v3.1.7 and later: LED strip pin assignment has changed for OMNIBUSF4SD target {#v317-and-later-led-strip-pin-assignment-has-changed-for-omnibusf4sd-target}
+### v3.1.7 и новее: назначение контакта LED-ленты в таргете OMNIBUSF4SD изменилось {#v317-and-later-led-strip-pin-assignment-has-changed-for-omnibusf4sd-target}
 
-_THIS ALSO APPLIES TO ASGARD_
+_ЭТО ТАКЖЕ ОТНОСИТСЯ К ASGARD_
 
-v3.1.x and earlier uses PWM5 (OMNIBUSF4 target) or PWM6 (OMNIBUSF4SD target) for LED strip, not the LED labelled pin. This was a work around for the original OMNIBUS F4 AIO having invalid pin on the designated pin. However, newer revisions of the OMNIBUS F4 family has valid (usable) pin assigned to the LED pin. Unfortunately, the pin was not ready for use with BF3.1.6 and earlier, but is was made default after BF3.1.7 and later. It means the current working connection to non-LED connector/through-hole in BF3.1.6 and earlier does not work unless explicitly remapped to the current pin.
+В v3.1.x и раньше для LED-ленты использовался PWM5 (таргет OMNIBUSF4) или PWM6 (таргет OMNIBUSF4SD), а не контакт с маркировкой LED. Это был обходной путь, поскольку на исходной OMNIBUS F4 AIO назначенный контакт был нерабочим. Однако в новых ревизиях семейства OMNIBUS F4 на контакт LED назначен корректный (рабочий) вывод. К сожалению, этот контакт не был готов к использованию в BF3.1.6 и раньше, но стал вариантом по умолчанию начиная с BF3.1.7. Это значит, что привычное подключение к разъёму/отверстию, не помеченному как LED, в BF3.1.6 и раньше не работает, пока его явно не переназначить на текущий контакт.
 
-Those users with working LED strip on PWM5 or PWM6 can either migrate to the new assignment if the board supports the mapping, or explicitly assign older mapping with the `resource` CLI command.
+Те, у кого LED-лента работала на PWM5 или PWM6, могут либо перейти на новое назначение, если плата поддерживает такое сопоставление, либо явно задать старое назначение командой `resource` в CLI.
 
-1. Migrating to the new assignment
+1. Переход на новое назначение
 
-Users of the following boards can migrate (rewire the LED strip signal) to the new assignment that uses the designated LED through-hole/connector.
+Пользователи перечисленных ниже плат могут перейти (перепаять сигнал LED-ленты) на новое назначение с использованием предусмотренного отверстия/разъёма LED.
 
 - OMNIBUS F4 V2 (J9)
 - OMNIBUS F4 V3 (J9)
 - OMNIBUS F4 Pro V3 (J1)
 - ASGARD V1 and V2 (J1)
 
-Notes:
-(1) v3.1.7 firmware is already modified to use these through-hole/connector.
-(2) Unfortunately, PPM users can't use this new assignment because The new pin (MCU PB6) has a timer collision with PPM input pin (PB8); these users are forced to use the remap method below.
+Примечания:
+(1) Прошивка v3.1.7 уже изменена для использования этого отверстия/разъёма.
+(2) К сожалению, пользователи PPM не могут использовать новое назначение: новый контакт (MCU PB6) конфликтует по таймеру со входом PPM (PB8); им придётся использовать метод переназначения ниже.
 
-2. Explicit pin assignment remapping.
+2. Явное переназначение контактов.
 
-Users who choose (or forced in PPM case) not to migrate to the new assignment have to explicitly remap the assignment to the older default using the resource CLI command below.
+Те, кто выбрал (или вынужден в случае PPM) не переходить на новое назначение, должны явно вернуть старое назначение командой resource в CLI, приведённой ниже.
 
 ```
 resource led_strip a8
 ```
 
-### Board naming (needs updating) {#board-naming-needs-updating}
+### Названия плат (требует обновления) {#board-naming-needs-updating}
 
-These boards are called differently depending on the distributor.
+Эти платы называются по-разному в зависимости от продавца.
 
 ```
 +----------------------+----------------------------+-------------+
@@ -77,94 +77,94 @@ These boards are called differently depending on the distributor.
 +----------------------+----------------------------+-------------+
 ```
 
-## OMNIBUS F4 AIO Features {#omnibus-f4-aio-features}
+## Возможности OMNIBUS F4 AIO {#omnibus-f4-aio-features}
 
-- SPI Gyro MPU6000
-- STM32 F405 MCU, Runs Betaflight 3.0 firmware
-- SBUS/PPM input (Pinheaders)
-- 6PWM output (1-4Pinheaders and Sh1.0 Plug, 5-6 as Pinheaders)
-- NO BARO
-- 128Mbit Flash
+- Гироскоп MPU6000 по SPI
+- MCU STM32 F405, работает на прошивке Betaflight 3.0
+- Вход SBUS/PPM (штыревые разъёмы)
+- 6 выходов PWM (1–4 — штыревые разъёмы и разъём SH1.0, 5–6 — штыревые разъёмы)
+- Нет BARO
+- Флеш-память 128 Мбит
 
-## OMNIBUS F4 Pro features {#omnibus-f4-pro-features}
+## Возможности OMNIBUS F4 Pro {#omnibus-f4-pro-features}
 
-- SPI Gyro MPU6000
-- On-Board OSD (controlled by Betaflight, FC over SPI bus)
-- MicroSD Blackbox
-- Baro (BMP280)
-- F4 Processor (F405)
-- 5v 3a SBEC
-- Built-in Current Sensor
-- On-Board Video Filter (can only supply 5V to VTX and Camera)
+- Гироскоп MPU6000 по SPI
+- OSD на плате (управляется Betaflight, контроллер по шине SPI)
+- Blackbox на microSD
+- Баро (BMP280)
+- Процессор F4 (F405)
+- SBEC 5V 3A
+- Встроенный датчик тока
+- Встроенный видеофильтр (может подавать только 5V на VTX и камеру)
 
-## Betaflight 3.1 specific configuration {#betaflight-31-specific-configuration}
+## Конфигурация, специфичная для Betaflight 3.1 {#betaflight-31-specific-configuration}
 
 ### OMNIBUS F4 AIO {#omnibus-f4-aio}
 
-- Use OMNIBUSF4 target.
-- LED strip port is PWM5.
+- Используйте таргет OMNIBUSF4.
+- Порт LED-ленты — PWM5.
 
-#### Resource mapping (WIP) {#resource-mapping-wip}
+#### Сопоставление ресурсов (в работе) {#resource-mapping-wip}
 
-| Метка    | Контакт | Timer  | DMA | По умолчанию       | Note                          |
-| -------- | ------- | ------ | --- | ------------------ | ----------------------------- |
-| RSSI     | A0      |        |     |                    | Not ADC capable               |
+| Метка    | Контакт | Таймер | DMA | По умолчанию       | Примечание                |
+| -------- | ------- | ------ | --- | ------------------ | ------------------------- |
+| RSSI     | A0      |        |     |                    | Не поддерживает ADC       |
 | PWM5     | A1      | 5,2    | 1,4 | motor 5, led_strip |
-| PWM4     | A2      | 2,3    | 1,1 | motor 4            |                               |
-| PWM3     | A3      | 2,4    | 1,6 | motor 3            |                               |
+| PWM4     | A2      | 2,3    | 1,1 | motor 4            |                           |
+| PWM3     | A3      | 2,4    | 1,6 | motor 3            |                           |
 | PWM6     | A8      | 1,1    | 2,3 | motor 6            |
-| UART1 TX | A9      | 1,2    | 2,2 | serial_tx 1        | Not remappable with v3.1      |
-| UART1 RX | A10     | 1,3    | ?,? | serial_rx 1        | Not remappable with v3.1      |
-| PWM1     | B0      | 3,3    | 1,7 | motor 1            |                               |
-| PWM2     | B1      | 3,4    | 1,2 | motor 2            |                               |
-| LED      | B6      | 4,1    | 1,0 |                    | J9 (Not accessible with v3.1) |
-| PPM      | B14     | 12,3   | n.a | ppm                |                               |
+| UART1 TX | A9      | 1,2    | 2,2 | serial_tx 1        | Не переназначается в v3.1 |
+| UART1 RX | A10     | 1,3    | ?,? | serial_rx 1        | Не переназначается в v3.1 |
+| PWM1     | B0      | 3,3    | 1,7 | motor 1            |                           |
+| PWM2     | B1      | 3,4    | 1,2 | motor 2            |                           |
+| LED      | B6      | 4,1    | 1,0 |                    | J9 (недоступен в v3.1)    |
+| PPM      | B14     | 12,3   | n.a | ppm                |                           |
 | CH2      | B15     | 12,4   | n.a |                    |
-| UART3 TX | B10     | 2,3(!) | ?,? | serial_tx 2        |                               |
-| UART3 RX | B11     | 2,4(!) | ?,? | serial_rx 2        |                               |
-| CRNT     | C1      | ---    | 2,4 | adc_curr           |                               |
-| VBAT     | C2      | ---    | 2,4 | adc_batt           |                               |
+| UART3 TX | B10     | 2,3(!) | ?,? | serial_tx 2        |                           |
+| UART3 RX | B11     | 2,4(!) | ?,? | serial_rx 2        |                           |
+| CRNT     | C1      | ---    | 2,4 | adc_curr           |                           |
+| VBAT     | C2      | ---    | 2,4 | adc_batt           |                           |
 | UART6 TX | C6      | 8,1    | 2,2 | serial_tx 3        |
 | UART6 RX | C7      | 8,2    | 2,3 | serial_rx 3        |
 | CH5      | C8      | 8,3    | 2,4 |                    |
 | CH6      | C9      | 8,4    | 2,7 |                    |
 
-### OMNIBUS F4 V2 and F4 Pro {#omnibus-f4-v2-and-f4-pro}
+### OMNIBUS F4 V2 и F4 Pro {#omnibus-f4-v2-and-f4-pro}
 
-- Use OMNIBUSF4SD target.
-- v3.1.7 and later: For OMNIBUS F4 Pro V2, LED strip signal is connected to PWM6.
-- v3.1.6 and earlier: LED strip signal is connected to PWM6.
+- Используйте таргет OMNIBUSF4SD.
+- v3.1.7 и новее: у OMNIBUS F4 Pro V2 сигнал LED-ленты подключён к PWM6.
+- v3.1.6 и раньше: сигнал LED-ленты подключён к PWM6.
 
-#### Resource Mapping (WIP) {#resource-mapping-wip-1}
+#### Сопоставление ресурсов (в работе) {#resource-mapping-wip-1}
 
-(Not available yet)
+(Пока недоступно)
 
 ## Другие ресурсы {#other-resources}
 
-RCgroups thread for the F4 AIO at https://www.rcgroups.com/forums/showthread.php?2754926-Omnibus-F4-AIO
+Тема на Rcgroups по F4 AIO: https://www.rcgroups.com/forums/showthread.php?2754926-Omnibus-F4-AIO
 
-RCgroups thread for the F4 Pro at https://www.rcgroups.com/forums/showthread.php?2801694-Omnibus-f4-pro
+Тема на Rcgroups по F4 Pro: https://www.rcgroups.com/forums/showthread.php?2801694-Omnibus-f4-pro
 
-Layouts for F4 Pro [Top](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631520&d=1482680395) [Bottom](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631521&d=1482680397)
+Компоновки F4 Pro: [сверху](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631520&d=1482680395) [снизу](https://www.rcgroups.com/forums/showatt.php?attachmentid=9631521&d=1482680397)
 
-## Receiver Setup {#receiver-setup}
+## Настройка приёмника {#receiver-setup}
 
 ### Serial RX {#serial-rx}
 
-On the OMNIBUSF4, the UART1 RX pin is available for use on 3 different headers, only one of which can be used at any given time:
+На OMNIBUSF4 контакт UART1 RX выведен на три разных разъёма, но одновременно можно использовать только один из них:
 
-- SBUS port (via inverter), this pin is also shared with the PPM pin.
-- Spektrum sat header (no inverter)
-- UART1 header (no inverter)
+- Порт SBUS (через инвертор); этот контакт также совмещён с контактом PPM.
+- Разъём спутника Spektrum (без инвертора)
+- Разъём UART1 (без инвертора)
 
-### Spektrum Binding (v3.1.6+) {#spektrum-binding-v316}
+### Привязка Spektrum (v3.1.6+) {#spektrum-binding-v316}
 
-- Configure the flight controller for your receiver by opening the Betaflight App and on the ports page, set UART1 to Serial RX and click save. Switch to the configuration tab and in the Receiver section, set the mode to SerialRX and provider to either:
+- Настройте полётный контроллер под свой приёмник: откройте приложение Betaflight, на странице Ports задайте для UART1 режим Serial RX и нажмите «Сохранить». Перейдите на вкладку Configuration и в разделе Receiver установите режим SerialRX и одного из провайдеров:
 
-  - Spektrum 2048 for DSMX
-  - Spektrum 1024 for DSM2
+  - Spektrum 2048 для DSMX
+  - Spektrum 1024 для DSM2
 
-- In the CLI run:
+- Выполните в CLI:
 
 ```
 set spektrum_sat_bind = 9
@@ -172,21 +172,21 @@ set spektrum_sat_bind_autorst = 0
 save
 ```
 
-- Wait for the board to reboot, then remove all power from the board (unplug the USB), wait a moment then and plug the in the USB cable.
+- Дождитесь перезагрузки платы, затем полностью обесточьте её (отключите USB), немного подождите и снова подключите кабель USB.
 
-- The bind light on the receiver should be flashing.
+- Индикатор привязки на приёмнике должен мигать.
 
-- Turn on your transmitter in bind mode.
+- Включите передатчик в режиме привязки.
 
-- The flashing light on the receiver should now be solid.
+- Мигающий индикатор приёмника теперь должен гореть постоянно.
 
-- Turn of your transmitter.
+- Выключите передатчик.
 
-- Finally take the receiver out of bind mode by running the following in the CLI:
+- Наконец, выведите приёмник из режима привязки, выполнив в CLI:
 
 ```
 set spektrum_sat_bind = 0
 save
 ```
 
-- Make sure to change to TAER channel order under the Receiver tab in the Betaflight App.
+- Не забудьте переключиться на порядок каналов TAER на вкладке Receiver в приложении Betaflight.

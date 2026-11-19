@@ -1,43 +1,43 @@
 # Omnibus F4 Nano V7 {#omnibus-f4-nano-v7}
 
-This is the new Nano FC from Airbot! With added features in comparison to the predecessor.
+Это новый нано-контроллер от Airbot! По сравнению с предшественником добавлены новые возможности.
 
 ## Возможности {#features}
 
-- ICM20602 Gyro connected via SPI
-- FPC port for FrSky RX
+- Гироскоп ICM20602, подключён через SPI
+- Порт FPC для приёмника FrSky
 - STM32F405
-- 16MByte of Flash connected via SPI
-- 3-6s Lipo capable
-- AB7456 chip for Betaflight OSD
-- 20x20mm mounting holes
-- 5V 3A BEC
-- Solderpads for SmartAudio and CamControl
-- Motor outputs at each corner of the board
+- Флеш-память 16 Мбайт, подключена через SPI
+- Работает от LiPo 3S–6S
+- Микросхема AB7456 для OSD Betaflight
+- Крепёжные отверстия 20x20 мм
+- BEC 5V 3A
+- Площадки для SmartAudio и управления камерой
+- Выходы моторов по углам платы
 
 ## Ресурсы {#resources}
 
-|    Функция    | SolderPad/SilkScreen | Resource | MCU Pin |         Примечания          |
+|    Функция    | Площадка/шелкография |  Ресурс  | MCU Pin |         Примечания          |
 | :-----------: | :------------------: | :------: | :-----: | :-------------------------: |
-|     SBUS      |         SBUS         |   RX1    |  PA10   |      Buildin-Inverter       |
+|     SBUS      |         SBUS         |   RX1    |  PA10   |     Встроенный инвертор     |
 |     DSM2      |         TX1          |   TX1    |   PA9   | CLI serialrx_halduplex = ON |
 |  SmartAudio   |         S/A          |   TX5    |  PC12   |                             |
-|   Smartport   |         S.P          |  UART4   |  PA0/1  |      Buildin-Inverters      |
+|   Smartport   |         S.P          |  UART4   |  PA0/1  |    Встроенные инверторы     |
 | ESC Telemetry |         TLM          |   RX2    |   PA3   |                             |
 |  CamControl   |          CC          |          |   PA8   |                             |
 |      SDA      |         SDA          | I2C1_SDA |   PB9   |                             |
 |      SCL      |         SCL          | I2C1_SCL |   PB8   |                             |
-|      GPS      |       RX6/TX6        |  UART6   |  PC6/7  |       on Bottom side        |
+|      GPS      |       RX6/TX6        |  UART6   |  PC6/7  |     на обратной стороне     |
 |  WS2812B LED  |         LED          |          |  PA15   |                             |
 |    Buzzer     |       BZ-/BZ+        |          |   PC5   |                             |
 |     UART3     |       RX3/TX3        |          | PC11/10 |                             |
 
 ## Ревизии {#revisions}
 
-- Revision 1.0 UART4 and UART6 are swapped
-- Revision 1.1 use table above
+- В ревизии 1.0 UART4 и UART6 перепутаны
+- В ревизии 1.1 используйте таблицу выше
 
 ## Карта контактов {#pinmap}
 
-![O4N7 Top](images/OMNIBUSF4NANOV7-TopSide.png)
-![O4N7 Bottom](images/OMNIBUSF4NANOV7-BottomSide.png)
+![O4N7, вид сверху](images/OMNIBUSF4NANOV7-TopSide.png)
+![O4N7, вид снизу](images/OMNIBUSF4NANOV7-BottomSide.png)

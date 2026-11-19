@@ -1,33 +1,33 @@
 # RUSHCORE7 {#rushcore7}
 
-The RUSHCORE7 described here:
+RUSHCORE7 описан здесь:
 
 Эта плата использует микроконтроллер STM32F722RET6 и имеет следующие возможности:
 
 - Высокопроизводительный MCU ARM Cortex-M7 с DSP и FPU, 512 КБ флеш-памяти
 - CPU 216 МГц, 462 DMIPS/2.14 DMIPS/МГц (Dhrystone 2.1), инструкции DSP, Art Accelerator, кэш L1, SDRAM
-- Support MPU6000 or ICM20602
+- Поддержка MPU6000 или ICM20602
 - OSD на плате
 - SPI-флеш-память 16 МБ на плате для логирования данных
-- USB VCP and boot button on board(for DFU)
-- BEC 5v/2A on board
-- Serial LED (LED_STRIP)
+- USB VCP и кнопка загрузчика на плате (для DFU)
+- BEC 5V/2A на плате
+- Последовательный интерфейс LED (LED_STRIP)
 - Вход датчиков VBAT/CURR/RSSI
 - Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии
-- Supports SBus, Spektrum1024/2048, PPM etc
+- Поддержка SBus, Spektrum1024/2048, PPM и т. п.
 - Поддержка подключения устройств I2C (баро/компас/OLED и т. п.)
 - Поддержка GPS
-- More about: www.rushfpv.com
+- Подробнее: www.rushfpv.com
 
-### Uarts {#uarts}
+### UART {#uarts}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                         |
-| -------- | ------------- | ---- | ---- | ---------------------------------- |
-| 1        | USART1        | PB7  | PB6  |                                    |
-| 2        | USART2        | PA3  | PA2  | FOR SBUS IN(inverter build in)/PPM |
-| 3        | USART3        | PC11 | PC10 |                                    |
-| 4        | USART4        | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc         |
-| 5        | USART5        | PD2  | PC12 | PC12 TRAMP/SmartAudio              |
+| Значение | Идентификатор | RX   | TX   | Примечания                            |
+| -------- | ------------- | ---- | ---- | ------------------------------------- |
+| 1        | USART1        | PB7  | PB6  |                                       |
+| 2        | USART2        | PA3  | PA2  | для SBUS IN (встроенный инвертор)/PPM |
+| 3        | USART3        | PC11 | PC10 |                                       |
+| 4        | USART4        | PA1  | PA0  | PA0 для RSSI/FPORT/телеметрии и т. п. |
+| 5        | USART5        | PD2  | PC12 | PC12 TRAMP/SmartAudio                 |
 
 ### I2C {#i2c}
 
@@ -40,7 +40,7 @@ The RUSHCORE7 described here:
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |
-| 1        | LED0          | LED     | PC13    | On board   |
+| 1        | LED0          | LED     | PC13    | на плате   |
 | 2        | Buzzer        | BEE     | PB1     |
 
 ### Вход VBAT с делителем 1/10, вход сигнала тока, аналоговый/цифровой вход RSSI {#vbat-input-with-110-divider-ratiocurrent-signal-inputanalogdigit-rssi-input}

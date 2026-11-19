@@ -1,39 +1,39 @@
 Aikon F4
 
-Description
+Описание
 
-FC with no PDB aimed at multi-rotor and fixed wing use, Aikon F4 features a carefully-chosen timer design which allowed to run 4-6 motors with burst DSHOT with maximum efficiency. On board are dedicated pads for ESC telemetry, VTX and camera control. Board also features an 11-pin connector for plug-and-play connection with Aikon AK32 4in1 ESC, providing voltage, current and ESC telemetry reading with no additional wires.
+Полётный контроллер без PDB, рассчитанный на мультикоптеры и самолёты. В Aikon F4 тщательно подобрана схема таймеров, позволяющая эффективно работать 4–6 моторам с burst DSHOT. На плате есть отдельные площадки для телеметрии ESC, управления VTX и камерой. Также имеется 11-контактный разъём для подключения «из коробки» к 4-in-1 ESC Aikon AK32: он передаёт напряжение, ток и телеметрию ESC без дополнительных проводов.
 
-MCU, Sensors and Features
+MCU, датчики и возможности
 
-Hardware
+Аппаратное обеспечение
 
 MCU: STM32F405
 IMU: ICM-20602
-Motor outputs: 4-6
-IMU Interrupt: Yes
-BARO: Optionally
-VCP: Yes
-Hardware UARTS: UART1 for SerialRX, UART3 for Inverted SmartPort, UART2 and UART4 available for general use
-Software serial: SOFTSERIAL1 for VTX control (shared with UART1TX), SOFTSERIAL2 for ESC telemetry (shared with UART4RX)
-OSD: Yes
-Blackbox: SPI 16MB
-PPM/LED_STRIP Shared: Yes
-Battery Voltage Sensor: Yes
-Integrated Voltage Regulator: Yes
-Buttons: Boot
-Features
+Выходы моторов: 4–6
+Прерывание IMU: Да
+BARO: опционально
+VCP: Да
+Аппаратные UART: UART1 для SerialRX, UART3 для инвертированного SmartPort, UART2 и UART4 для общего использования
+Программный последовательный порт: SOFTSERIAL1 для управления VTX (совмещён с UART1TX), SOFTSERIAL2 для телеметрии ESC (совмещён с UART4RX)
+OSD: Да
+Blackbox: SPI 16 МБ
+Общий PPM/LED_STRIP: Да
+Датчик напряжения батареи: Да
+Встроенный стабилизатор напряжения: Да
+Кнопки: Boot
+Возможности
 
-UART3 inverter is controllable by software, you can use the SBUS pad for any unidirectional protocol by setting serialrx_inverted accordingly. There's also a solder-jumper to bypass the inverter and connecto UART3_RX to DSMX pad directly.
+Инвертором UART3 можно управлять программно: площадку SBUS можно использовать для любого однонаправленного протокола, соответствующим образом задав serialrx_inverted. Есть также перемычка для пайки, позволяющая обойти инвертор и подключить UART3_RX напрямую к площадке DSMX.
 
-Software serial is preconfigured by default, all you have to do is enable SOFTSERIAL1 for VTX control and SOFTSERIAL2 for ESC sensor on the Ports tab in Configurator.
+Программный последовательный порт настроен по умолчанию: достаточно включить SOFTSERIAL1 для управления VTX и SOFTSERIAL2 для датчика ESC на вкладке Ports в конфигураторе.
 
-Manufacturers and Distributors
+Производители и дистрибьюторы
 
-Designers
+Разработчики
 
 AIKON Electronics Avi Jang
 
-Maintainers
+Сопровождающие
 
 Andrey Mironov (@DieHertz)

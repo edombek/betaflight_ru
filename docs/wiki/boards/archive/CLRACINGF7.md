@@ -1,17 +1,17 @@
 MCU: STM32F722RE
 IMU: ICM-20602
-IMU Interrupt: yes
-BARO: NO
-VCP: YES
-Hardware UARTS: 6 uarts
-OSD: uses a AB7456 chip
-Blackbox: flash Chip
-PPM/UART NOT Shared: YES
-Battery Voltage Sensor: 10:1
-Current sensor: from 4 in 1 socket
-Integrated Voltage Regulator: 1.5A 5v/v1 2A 5v/v2
+Прерывание IMU: да
+BARO: Нет
+VCP: Да
+Аппаратные UART: 6
+OSD: используется микросхема AB7456
+Blackbox: микросхема флеш-памяти
+PPM/UART не совмещены: Да
+Датчик напряжения батареи: 10:1
+Датчик тока: с разъёма 4-in-1
+Встроенный стабилизатор напряжения: 1.5A 5V/v1, 2A 5V/v2
 
-## CONTENT MIGRATED FROM SAME FILE IN ANOTHER FOLDER {#content-migrated-from-same-file-in-another-folder}
+## СОДЕРЖИМОЕ ПЕРЕНЕСЕНО ИЗ ТАКОГО ЖЕ ФАЙЛА В ДРУГОЙ ПАПКЕ {#content-migrated-from-same-file-in-another-folder}
 
 CLRACINGF7
 
@@ -23,29 +23,29 @@ CLRACINGF7
 
 - MCU: STM32F722RE
 - IMU: MPU-6000
-- IMU Interrupt: YES
+- Прерывание IMU: Да
 - BARO: Нет
 - VCP: Да
 - Аппаратные UART:
-- OSD: uses a AT7456 chip
+- OSD: используется микросхема AT7456
 - Blackbox: SD-карта
-- PPM/UART NOT Shared: YES
+- PPM/UART не совмещены: Да
 - Датчик напряжения батареи: 10:1
-- Current sensor: 0.5 mOhm, 250 Current scale in the setting
-- Integrated Voltage Regulator: 1.2 A 5v
-- 120A Current sensing PDB and 150A burst current for 10S on the current sensing Resistor
-- Sbus/Sat/etc (UART 6)
-- Telemetry ( UART 1 )
+- Датчик тока: 0.5 мОм, масштаб тока 250 в настройках
+- Встроенный стабилизатор напряжения: 1.2 A 5V
+- PDB с измерением тока до 120A и импульсным током до 150A в течение 10 с на токоизмерительном резисторе
+- Sbus/Sat и т. п. (UART 6)
+- Телеметрия (UART 1)
 
 ### Программное обеспечение {#software}
 
-- Firmware target: CLRACINGF7
+- Таргет прошивки: CLRACINGF7
 
 ### Возможности {#features}
 
-- betaflight osd
-- build in PDB
-- build in Filter for camera and VTX
+- OSD betaflight
+- встроенная PDB
+- встроенный фильтр для камеры и VTX
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 

@@ -4,56 +4,56 @@
 ![](http://gdurl.com/9Idm)
 ![](https://static.rcgroups.net/forums/attachments/4/5/2/0/2/8/a10021635-46-IMG_20170507_155528.jpg)
 
-[MotoLab Typhoon F4 & VTX Video](https://www.youtube.com/watch?v=h0VcUPcgi8A)
+[Видео о MotoLab Typhoon F4 и VTX](https://www.youtube.com/watch?v=h0VcUPcgi8A)
 
 ## Описание {#description}
 
-A complete FC, PDB, VTX, OSD and MicroSD system with F4 CPU on two boards with minimal cabling.
+Полноценная система FC, PDB, VTX, OSD и microSD на процессоре F4, размещённая на двух платах с минимумом проводки.
 
 ## Аппаратное обеспечение {#hardware}
 
-### Typhoon F4 Flight Controller: {#typhoon-f4-flight-controller}
+### Полётный контроллер Typhoon F4: {#typhoon-f4-flight-controller}
 
-- 168MHz STM32F4 version of Tempest
-- 100+A PDB with 200A motor current sensor
-- MPU6000 gyro/acc on SPI bus
-- Up to 4 serial ports plus USB
-- Up to 6 DShot motor outputs
-- Serial inverters for SBUS and S.PORT
-- 1.5A 5V regulator with LC filtered 5V for VTX and camera
-- Plug-in connection to VTX board
-- 38x40mm board size with 30.5mm mounting hole spacing
-- 2S to 6S lipo compatible
+- Версия Tempest на STM32F4 с частотой 168 МГц
+- PDB на 100+ A с датчиком тока моторов на 200A
+- Гироскоп/акселерометр MPU6000 на шине SPI
+- До 4 последовательных портов плюс USB
+- До 6 выходов моторов DShot
+- Инверторы последовательных сигналов для SBUS и S.PORT
+- Стабилизатор 5V 1.5A с LC-фильтром 5V для VTX и камеры
+- Разъёмное подключение к плате VTX
+- Размер платы 38x40 мм, расстояние между крепёжными отверстиями 30.5 мм
+- Совместимость с LiPo 2S–6S
 
-- The Typhoon F4 is compatible with Betaflight using the new MLTYPHF4 board target.
-- The F4 board mates directly with the VTX board with no external wiring between the two.
+- Typhoon F4 совместим с Betaflight через новый таргет платы MLTYPHF4.
+- Плата F4 соединяется с платой VTX напрямую, без внешней проводки между ними.
 
-### Typhoon VTX: {#typhoon-vtx}
+### VTX Typhoon: {#typhoon-vtx}
 
-- 25/200/500mW switchable, 40-ch video transmitter
+- Видеопередатчик на 40 каналов с переключением мощности 25/200/500 мВт
 - OSD Betaflight
-- MicroSD slot for Blackbox
-- Direct plug-in connection to camera and antenna with available custom cables
-- Pass-through connector for camera joystick
-- 38x38mm board with 30.5mm mounting hole spacing
+- Слот microSD для Blackbox
+- Прямое подключение к камере и антенне с помощью доступных фирменных кабелей
+- Сквозной разъём для джойстика камеры
+- Плата 38x38 мм с расстоянием между крепёжными отверстиями 30.5 мм
 
-- The Typhoon VTX is a self-contained video system, operating on filtered 5V provided by the Typhoon F4. The video is isolated from the PDB power distribution and delivers cleaner video.
+- VTX Typhoon — самостоятельная видеосистема, работающая от отфильтрованного 5V, которое подаёт Typhoon F4. Видеосигнал изолирован от распределения питания PDB, что даёт более чистое видео.
 
-- The VTX board mates directly with the F4 controller board with no external wiring between the two.
+- Плата VTX соединяется с платой контроллера F4 напрямую, без внешней проводки между ними.
 
-- Note: The VTX board is not powered from the USB input. The board should NOT be powered from lipo without an antenna connected.
+- Примечание: плата VTX не питается от USB. Плату НЕЛЬЗЯ питать от LiPo без подключённой антенны.
 
-- The VTX will display a screen full of the letter "V" until a font is uploaded. Use the "Upload Font" button on the Configurator VTX tab and select a font. The VTX must be powered from lipo during upload.
+- VTX показывает экран, заполненный буквой «V», пока не загружен шрифт. Используйте кнопку «Upload Font» на вкладке VTX конфигуратора и выберите шрифт. Во время загрузки VTX должен питаться от LiPo.
 
-The VTX controls are through the BetaFlight OSD functions using the RC transmitter. The VTX requires uploading a font through the Font Manager in the Betaflight App. The only other control is the power selection switches. The settings for that are:
+Управление VTX осуществляется через функции OSD BetaFlight с помощью аппаратуры. Для VTX нужно загрузить шрифт через менеджер шрифтов в приложении Betaflight. Единственное другое управление — переключатели выбора мощности. Их настройки:
 
-- SW1 ON, SW2 ON 25mW
-- SW1 OFF, SW2 ON 200mW
-- SW1 OFF, SW2 OFF 500mW
+- SW1 ВКЛ, SW2 ВКЛ — 25 мВт
+- SW1 ВЫКЛ, SW2 ВКЛ — 200 мВт
+- SW1 ВЫКЛ, SW2 ВЫКЛ — 500 мВт
 
-The VTX can also be configured while on USB power (the VTX is not powered) with Configurator using CLI commands vtx_band and vtx_channel.
+VTX также можно настроить при питании от USB (сам VTX не питается) в конфигураторе командами CLI vtx_band и vtx_channel.
 
-The values (1-5) for vtx_band in CLI are:
+Значения (1–5) для vtx_band в CLI:
 
 - 1: Boscam A
 - 2: Boscam B
@@ -61,9 +61,9 @@ The values (1-5) for vtx_band in CLI are:
 - 4: Fatshark
 - 5: Raceband
 
-vtx_channel values are 1-8 for channel 1-8.
+Значения vtx_channel — от 1 до 8 для каналов 1–8.
 
-### Sources {#sources}
+### Источники {#sources}
 
 - [RocketCityFPV](http://www.rocketcityfpv.com/Motolab-TyphoonF4-Flight-Controller_p_77.html)
 - [DefianceRC](https://www.defiancerc.com/collections/flight-controller/products/motolab-typhoon-f4-flight-controller-vtx-combo)
@@ -71,9 +71,9 @@ vtx_channel values are 1-8 for channel 1-8.
 
 ### Прошивка {#firmware}
 
-- Firmware target: MLTYPHF4
+- Таргет прошивки: MLTYPHF4
 
-The MLTYPHF4 target is included in Betaflight 3.2 and later releases.
+Таргет MLTYPHF4 включён в Betaflight 3.2 и более новые релизы.
 
 ### Распиновка {#pinout}
 
@@ -81,7 +81,7 @@ https://www.rcgroups.com/forums/showatt.php?attachmentid=10039116&d=1494799003
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-Manufactured by MotoLab.
+Производитель — MotoLab.
 
 ## Разработчики {#designers}
 
@@ -98,33 +98,33 @@ _(добавьте своё имя, если вы помогаете тести�
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-#### I can't get it to connect properly in DFU mode! {#i-cant-get-it-to-connect-properly-in-dfu-mode}
+#### Не удаётся нормально подключиться в режиме DFU! {#i-cant-get-it-to-connect-properly-in-dfu-mode}
 
-There are two reason the board might not appear as the correct device:
+Есть две причины, по которым плата может не определяться как нужное устройство:
 
-1. The firmware is corrupted or wrong file loaded. The red led should flash at startup, and then flash if the board is rotated from level if the firmware is running. If not, force DFU mode with the boot pins and reflash with "No reboot sequence" enabled.
+1. Прошивка повреждена или загружен неверный файл. При запуске должен мигать красный светодиод, а если прошивка работает — он должен мигать при отклонении платы от горизонтали. Если этого нет, принудительно включите режим DFU перемычками загрузки и перепрошейте с включённым параметром «No reboot sequence».
 
-2. The wrong drivers are installed. Zadig should be used to install only the DFU mode driver. Connect in DFU mode with the boot pins, and then install the driver listed in post #1. The default Windows drivers should work for VCP mode.
+2. Установлены неверные драйверы. Для установки только драйвера режима DFU следует использовать Zadig. Подключитесь в режиме DFU с перемычками загрузки и установите драйвер, указанный в сообщении #1. Для режима VCP должны работать стандартные драйверы Windows.
 
-#### how do I configure the vtx like change channels? {#how-do-i-configure-the-vtx-like-change-channels}
+#### как настроить VTX, например сменить каналы? {#how-do-i-configure-the-vtx-like-change-channels}
 
-Stick commands are shown on the OSD startup screen. Mid throttle, yaw left and roll centered, pitch up.
+Команды стиками показаны на стартовом экране OSD. Газ в середине, рыскание влево, крен по центру, тангаж вверх.
 
-#### Can the Typhoon's stackable Vtx's power, band, and channel be controlled/adjusted via the radio/goggles? Asking because I'm trying to decide between it and a tbs Unify, which has SmartAudio. Could only see reference to controlling the power via dipswitches and band/channel via CLI commands. {#can-the-typhoons-stackable-vtxs-power-band-and-channel-be-controlledadjusted-via-the-radiogoggles-asking-because-im-trying-to-decide-between-it-and-a-tbs-unify-which-has-smartaudio-could-only-see-reference-to-controlling-the-power-via-dipswitches-and-bandchannel-via-cli-commands}
+#### Можно ли управлять мощностью, диапазоном и каналом стекируемого VTX Typhoon через аппаратуру/очки? Спрашиваю, потому что выбираю между ним и TBS Unify со SmartAudio. Я нашёл упоминания только об управлении мощностью переключателями, а диапазоном/каналом — командами CLI. {#can-the-typhoons-stackable-vtxs-power-band-and-channel-be-controlledadjusted-via-the-radiogoggles-asking-because-im-trying-to-decide-between-it-and-a-tbs-unify-which-has-smartaudio-could-only-see-reference-to-controlling-the-power-via-dipswitches-and-bandchannel-via-cli-commands}
 
-The Typhoon band and channel can be selected through the Betaflight OSD or CLI. Power selection is on the switches, although there is a power setting in the OSD that affects the RF preamp gain and not the power amp gain.
+Диапазон и канал Typhoon выбираются через OSD Betaflight или CLI. Мощность выбирается переключателями, хотя в OSD есть настройка мощности, влияющая на усиление предусилителя RF, а не на выходной усилитель мощности.
 
-The Typhoon FC is intended for use with the VTX specifically. It won't connect easily to other VTXs. The Tempest F4 is designed specifically for use with a Unify Pro and comes with a custom cable for that. The Tempest has the OSD and SD card on the FC board also. If you want to use a Unify, get the Tempest F4.
+Контроллер Typhoon предназначен именно для работы с этим VTX. К другим VTX его подключить непросто. Tempest F4 специально рассчитан на Unify Pro и поставляется с соответствующим кабелем. У Tempest OSD и SD-карта тоже на плате контроллера. Если хотите использовать Unify, берите Tempest F4.
 
 ## Другие ресурсы {#other-resources}
 
 Руководства по настройке:
-See Post #2 of this thread:
+См. сообщение #2 в этой теме:
 https://www.rcgroups.com/forums/showthread.php?2537379-MotoLab-Board-Setup-and-Troubleshooting
-More in this thread:
+Подробнее в этой теме:
 https://www.rcgroups.com/forums/showthread.php?2715556-MotoLab-Flight-Controllers
 
-Board stuck in 'unknown device' mode? Check out this post:
+Плата застряла в режиме «unknown device»? Посмотрите это сообщение:
 https://www.rcgroups.com/forums/showpost.php?p=37567682&postcount=3053
 
-Joshua Bardwell Video [Review](https://www.youtube.com/watch?v=dD7Hla63Xho)
+Видеообзор Joshua Bardwell: [Review](https://www.youtube.com/watch?v=dD7Hla63Xho)

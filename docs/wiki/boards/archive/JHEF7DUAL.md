@@ -4,33 +4,33 @@
 
 - Процессоры и датчики
   - _MCU:_ STM32F722RET6
-  - _IMU:_ ICM20689(Gyro1) & MPU6000(Gyro2) connected via SPI1
-  - _Baro:_ BMP280 (connected via I2C1)
+  - _IMU:_ ICM20689 (гироскоп 1) и MPU6000 (гироскоп 2), подключены через SPI1
+  - _Баро:_ BMP280 (подключён через I2C1)
   - _OSD:_ BetaFlight OSD (AT7456E подключён через SPI2)
-- _Blackbox:_ FLASH M25P16 (connected via SPI3)
-- 6 UARTs (1,2,3,4,5,6)
-- 8 DShot outputs
-- 2 PINIO (VTX power switcher/user1 and 2 camera switcher/user2)
-- USB VCP and boot select button on board (for DFU)
+- _Blackbox:_ флеш-память M25P16 (подключена через SPI3)
+- 6 UART (1, 2, 3, 4, 5, 6)
+- 8 выходов DShot
+- 2 PINIO (переключатель питания VTX/user1 и переключатель камер/user2)
+- USB VCP и кнопка выбора загрузчика на плате (для DFU)
 - Последовательный интерфейс LED (LED_STRIP)
-- VBAT / CURR / RSSI sensors input
-- Suppose IRC Tramp / Smart audio / FPV Camera Control / FPORT/telemetry
+- Вход датчиков VBAT / CURR / RSSI
+- Поддержка IRC Tramp / Smart Audio / FPV Camera Control / FPORT/телеметрии
 - Поддержка SBus, Spektrum1024/2048, PPM. Внешние инверторы не нужны (встроены).
-- Supports I2C device extend(Compass / OLED etc)
+- Поддержка подключения устройств I2C (компас / OLED и т. п.)
 - Поддержка GPS
 
 ## Распиновка {#pinout}
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор |  RX  |  TX  |           Примечания           |
-| :------: | :-----------: | :--: | :--: | :----------------------------: |
-|    1     |    USART1     | PA10 | PA9  | FOR SBUS IN(inverter build in) |
-|    2     |    USART2     | PA3  | PA2  |    USE FOR TRAMP/SmartAudio    |
-|    3     |    USART3     | PB11 | PB10 |          USE FOR GPS           |
-|    4     |    USART4     | PA1  | PA0  |  PAD USE FOR TRAMP/SmartAudio  |
-|    5     |    USART5     | PD2  | PC12 |         PAD ESC sensor         |
-|    6     |    USART6     | PC7  | PC6  |              PAD               |
+| Значение | Идентификатор |  RX  |  TX  |            Примечания             |
+| :------: | :-----------: | :--: | :--: | :-------------------------------: |
+|    1     |    USART1     | PA10 | PA9  | ДЛЯ SBUS IN (встроенный инвертор) |
+|    2     |    USART2     | PA3  | PA2  |       ДЛЯ TRAMP/SmartAudio        |
+|    3     |    USART3     | PB11 | PB10 |              ДЛЯ GPS              |
+|    4     |    USART4     | PA1  | PA0  |   ПЛОЩАДКА ДЛЯ TRAMP/SmartAudio   |
+|    5     |    USART5     | PD2  | PC12 |     ПЛОЩАДКА для датчика ESC      |
+|    6     |    USART6     | PC7  | PC6  |             ПЛОЩАДКА              |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
@@ -54,7 +54,7 @@
 |    2     |     ADC1      |  CURR   |   PC1   | DMA2_Stream0 |
 |    3     |     ADC1      |  RSSI   |   PC0   | DMA2_Stream0 |
 
-### PWM Input & PWM Output {#pwm-input--pwm-output}
+### Вход PWM и выход PWM {#pwm-input--pwm-output}
 
 | Значение | Идентификатор | Функция | Контакт |  Примечания  |
 | :------: | :-----------: | :-----: | :-----: | :----------: |
@@ -65,7 +65,7 @@
 |    5     |   TIM2_CH2    | Motor4  |   PB3   | DMA1_Stream6 |
 |    7     |   TIM8_CH4    | Motor5  |   PC9   | DMA2_Stream1 |
 |    8     |   TIM8_CH3    | Motor6  |   PC8   | DMA2_Stream4 |
-|    9     |   TIM1_CH1    |   LED   |   PA8   |  LED STRIP   |
+|    9     |   TIM1_CH1    |   LED   |   PA8   |  LED-лента   |
 |    10    |   TIM4_CH3    |   ANY   |   PB8   |    FC CAM    |
 
 ### Гироскоп и акселерометр ICM20689 {#gyro--acc-icm20689}
@@ -89,7 +89,7 @@
 |    3     |     SPI2      |  MOSI   |  PB15   |            |
 |    4     |     SPI2      |   CS    |  PB12   |            |
 
-### 2MB FLash {#2mb-flash}
+### Флеш-память 2 МБ {#2mb-flash}
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | :------: | :-----------: | :-----: | :-----: | :--------: |

@@ -4,29 +4,29 @@ id: IFLIGHT_F405_TWING
 
 # IFlightF4 Twin Gyro {#iflightf4-twin-gyro}
 
-> **IFlightF4_TWIN_G : Real Twin Gyroscopes.**
+> **IFlightF4_TWIN_G: два настоящих гироскопа.**
 >
-> **This Flight Controller can operate simultaneously with real dual gyroscopes to provide better flight performance for FPV player.**
+> **Этот полётный контроллер может работать одновременно с двумя настоящими гироскопами, обеспечивая лучшую лётную производительность для FPV-пилота.**
 
 ## Возможности {#features}
 
 - Процессоры и датчики
 
   - _MCU:_ STM32F405RGT6
-  - IMU_1: ICM20689(0 deg)
-  - IMU_2: ICM20689(90 deg)
+  - IMU_1: ICM20689 (0 град.)
+  - IMU_2: ICM20689 (90 град.)
   - _OSD:_ BetaFlight OSD (AT7456E подключён через SPI2)
-  - Blackbox: FLASH M25Q256 (connected via SPI3)
+  - Blackbox: флеш-память M25Q256 (подключена через SPI3)
 
-- 4 DShot outputs
+- 4 выхода DShot
 
-- USB VCP and boot select button on board (for DFU)
+- USB VCP и кнопка выбора загрузчика на плате (для DFU)
 
 - Последовательный интерфейс LED (LED_STRIP)
 
-- VBAT / CURR sensors input
+- Вход датчиков VBAT / CURR
 
-- Suppose IRC Tramp / Smart audio / FPV Camera Control / FPORT/telemetry
+- Поддержка IRC Tramp / Smart Audio / FPV Camera Control / FPORT/телеметрии
 
 - Поддержка SBus, Spektrum1024/2048, PPM. Внешние инверторы не нужны (встроены).
 
@@ -34,9 +34,9 @@ id: IFLIGHT_F405_TWING
 
 ![IFlightF4_TWIN_G](images/IFlightF4_TWIN_G.png)
 
-![IFlightF4_TWIN_G-Botton](images/IFlightF4_TWIN_G-Botton.png)
+![IFlightF4_TWIN_G, вид снизу](images/IFlightF4_TWIN_G-Botton.png)
 
-![IFlightF4_TWIN_G-Top](images/IFlightF4_TWIN_G-Top.png)
+![IFlightF4_TWIN_G, вид сверху](images/IFlightF4_TWIN_G-Top.png)
 
 ## Распиновка {#pinout}
 
@@ -45,7 +45,7 @@ id: IFLIGHT_F405_TWING
 | Значение | Идентификатор |  RX  |  TX  | Примечания |
 | :------: | :-----------: | :--: | :--: | :--------: |
 |    1     |    USART1     | PA10 | PA9  |            |
-|    2     |    USART2     | PA3  | PA2  |  Rx input  |
+|    2     |    USART2     | PA3  | PA2  |  Вход Rx   |
 |    3     |    USART3     | PB11 | PB10 |            |
 |    6     |    USART6     | PC7  | PC6  |            |
 
@@ -63,17 +63,17 @@ id: IFLIGHT_F405_TWING
 |    1     |     ADC1      |  VBAT   |   PC2   |            |
 |    2     |     ADC1      | CURRENT |   PC1   |            |
 
-### PWM Input & PWM Output {#pwm-input--pwm-output}
+### Вход PWM и выход PWM {#pwm-input--pwm-output}
 
-| Значение | Идентификатор |   Функция   | Контакт | Примечания |
-| :------: | :-----------: | :---------: | :-----: | :--------: |
-|    1     |   TIM9_CH2    |     PPM     |   PA3   |            |
-|    2     |   TIM3_CH3    |   Motor1    |   PB0   |            |
-|    3     |   TIM3_CH4    |   Motor2    |   PB1   |            |
-|    4     |   TIM8_CH4    |   Motor5    |   PC9   |            |
-|    5     |   TIM8_CH3    |   Motor6    |   PC8   |            |
-|    6     |   TIM4_CH1    |  LED STRIP  |   PB6   |            |
-|    7     |   TIM5_CH1    | CAM Control |   PA0   |            |
+| Значение | Идентификатор |      Функция       | Контакт | Примечания |
+| :------: | :-----------: | :----------------: | :-----: | :--------: |
+|    1     |   TIM9_CH2    |        PPM         |   PA3   |            |
+|    2     |   TIM3_CH3    |       Motor1       |   PB0   |            |
+|    3     |   TIM3_CH4    |       Motor2       |   PB1   |            |
+|    4     |   TIM8_CH4    |       Motor5       |   PC9   |            |
+|    5     |   TIM8_CH3    |       Motor6       |   PC8   |            |
+|    6     |   TIM4_CH1    |     LED-лента      |   PB6   |            |
+|    7     |   TIM5_CH1    | Управление камерой |   PA0   |            |
 
 ### Гироскоп и акселерометр ICM20689 {#gyro--acc-icm20689}
 

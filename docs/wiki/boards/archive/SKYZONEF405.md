@@ -2,53 +2,53 @@
 
 ## Описание {#description}
 
-The SKYZONEF405 has been designed as a versatile flight controller, to allow efficient control of craft with 4, 6 or 8 motors.
+SKYZONEF405 разработан как универсальный полётный контроллер для эффективного управления аппаратами с 4, 6 или 8 моторами.
 
-It is available in 2 variants:
+Доступен в двух вариантах:
 
 ### SKYZONEF405_STD {#skyzonef405_std}
 
-Standard 30 \* 30 mm size
+Стандартный размер 30 \* 30 мм
 
-![SKYZONEF405_STD top](images/skyzonef405_std_front.jpg)
-![SKYZONEF405_STD bottom](images/skyzonef405_std_back.jpg)
+![SKYZONEF405_STD, вид сверху](images/skyzonef405_std_front.jpg)
+![SKYZONEF405_STD, вид снизу](images/skyzonef405_std_back.jpg)
 
 ### SKYZONEF405_PDB {#skyzonef405_pdb}
 
-30 x 30 mm 'extended corners' design with integrated PDB / current sensing shunt.
+Дизайн 30 x 30 мм с «удлинёнными углами» и встроенными PDB / шунтом датчика тока.
 
-![SKYZONEF405_PDB top](images/skyzonef405_pdb_front.jpg)
-![SKYZONEF405_PDB bottom](images/skyzonef405_pdb_back.jpg)
+![SKYZONEF405_PDB, вид сверху](images/skyzonef405_pdb_front.jpg)
+![SKYZONEF405_PDB, вид снизу](images/skyzonef405_pdb_back.jpg)
 
 ## Аппаратное обеспечение {#hardware}
 
-| Тип                                 | Описание                            |
-| ----------------------------------- | ----------------------------------- |
-| MCU                                 | STM32F405                           |
-| IMU                                 | available with MPU6000 or ICM-20689 |
-| IMU Interrupt                       | yes                                 |
-| Motor outputs                       | up to 8                             |
-| Barometer                           | optional                            |
-| Magnetometer                        | optional                            |
-| VCP (supporting joystick emulation) | yes                                 |
-| Hardware serial                     | 5 (1 with inverter for SBus)        |
-| Software serial                     | 2                                   |
-| OSD                                 | yes                                 |
-| Blackbox                            | 16 MB onboard flash                 |
-| PPM in                              | yes                                 |
-| Camera control output               | yes                                 |
-| LED strip (WS2811) output           | yes                                 |
-| Battery voltage sensor              | yes                                 |
-| Current sensor                      | yes (SKYZONEF405_PDB only)          |
-| Integrated voltage regulator        | yes                                 |
-| Buttons                             | boot                                |
-| LEDs                                | power, activity                     |
+| Тип                                | Описание                         |
+| ---------------------------------- | -------------------------------- |
+| MCU                                | STM32F405                        |
+| IMU                                | доступен с MPU6000 или ICM-20689 |
+| Прерывание IMU                     | да                               |
+| Выходы моторов                     | до 8                             |
+| Барометр                           | опционально                      |
+| Магнитометр                        | опционально                      |
+| VCP (с эмуляцией джойстика)        | да                               |
+| Аппаратные последовательные порты  | 5 (1 с инвертором для SBus)      |
+| Программные последовательные порты | 2                                |
+| OSD                                | да                               |
+| Blackbox                           | встроенная флеш-память 16 МБ     |
+| Вход PPM                           | да                               |
+| Выход управления камерой           | да                               |
+| Выход LED-ленты (WS2811)           | да                               |
+| Датчик напряжения батареи          | да                               |
+| Датчик тока                        | да (только SKYZONEF405_PDB)      |
+| Встроенный стабилизатор напряжения | да                               |
+| Кнопки                             | boot                             |
+| Светодиоды                         | питание, активность              |
 
 ## Возможности {#features}
 
-Plenty of connectivity options, including 5 UARTs, most of them with through-hole solder points, minimising the risk of ripped off solder pads.
+Множество вариантов подключения, включая 5 UART, большинство из них с отверстиями для пайки, что снижает риск отрыва площадок.
 
-ESC signal / telemetry solder points next to the corners for motors 1 - 4 (SKYZONEF405_PDB only).
+Точки пайки сигнала/телеметрии ESC рядом с углами для моторов 1–4 (только SKYZONEF405_PDB).
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 

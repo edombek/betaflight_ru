@@ -21,22 +21,22 @@ FLYWOOF745AIO используется для v1.2 платы GN745 AIO; для 
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                     |
-| -------- | ------------- | ---- | ---- | ------------------------------ |
-| 1        | USART1        | PA10 | PA9  | FOR SBUS IN(inverter build in) |
-| 2        | USART2        | PD6  | PD5  | USE FOR TRAMP/SmartAudio       |
-| 3        | USART3        | PB11 | PB10 | USE FOR GPS                    |
-| 4        | USART4        | PA1  | PA0  | PAD USE FOR TRAMP/SmartAudio   |
-| 5        | USART5        | PD2  | PC12 | PAD ESC sensor                 |
-| 6        | USART6        | PC7  | PC6  | PAD                            |
-| 7        | USART7        | PE7  | PE8  | ПЛОЩАДКА                       |
+| Значение | Идентификатор | RX   | TX   | Примечания                           |
+| -------- | ------------- | ---- | ---- | ------------------------------------ |
+| 1        | USART1        | PA10 | PA9  | для входа SBUS (встроенный инвертор) |
+| 2        | USART2        | PD6  | PD5  | для TRAMP/SmartAudio                 |
+| 3        | USART3        | PB11 | PB10 | для GPS                              |
+| 4        | USART4        | PA1  | PA0  | ПЛОЩАДКА для TRAMP/SmartAudio        |
+| 5        | USART5        | PD2  | PC12 | ПЛОЩАДКА датчика ESC                 |
+| 6        | USART6        | PC7  | PC6  | PAD                                  |
+| 7        | USART7        | PE7  | PE8  | ПЛОЩАДКА                             |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
-| Значение | Идентификатор | Функция | Контакт | Примечания      |
-| -------- | ------------- | ------- | ------- | --------------- |
-| 1        | I2C1          | SDA     | PB7     | with GPS outlet |
-| 2        | I2C1          | SCL     | PB6     | with GPS outlet |
+| Значение | Идентификатор | Функция | Контакт | Примечания    |
+| -------- | ------------- | ------- | ------- | ------------- |
+| 1        | I2C1          | SDA     | PB7     | с выводом GPS |
+| 2        | I2C1          | SCL     | PB6     | с выводом GPS |
 
 ### Выход бипера/LED {#buzzerled-output}
 

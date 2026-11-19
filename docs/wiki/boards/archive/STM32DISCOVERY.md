@@ -1,35 +1,35 @@
 # STM32 Discovery {#stm32-discovery}
 
-STM32Discovery boards are relatively cheap boards featuring STM32 MCUs manufactured and distributed by [STMicroelectronics](https://www.st.com/). They are known as "tinkerer boards", not specifically as flight controllers, as they can be used for a variety of things. They are bigger and heavier than standard flight controllers, feature plug pins for ease of use and quick changes, no soldering required.
+Платы STM32Discovery — сравнительно дешёвые платы с микроконтроллерами STM32 производства и поставки [STMicroelectronics](https://www.st.com/). Их называют «платами для экспериментов», а не специализированными полётными контроллерами, поскольку их можно применять для самых разных задач. Они крупнее и тяжелее стандартных полётных контроллеров, оснащены штыревыми разъёмами для удобства и быстрой замены — пайка не требуется.
 
-They come with different MCUs and in different sizes, however pin-outs are very similar for compatibility with external boards which can be used as extensions.
+Они выпускаются с разными микроконтроллерами и в разных размерах, однако распиновка очень похожа, чтобы обеспечивать совместимость с внешними платами-расширениями.
 
-Solid documentation is provided by STMicroelectronics.
+Подробную документацию предоставляет STMicroelectronics.
 
 ## Таргеты {#targets}
 
-| Target               | MCU           | Documentation                                                                                                                                                                                                                                                             |
-| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `STM32F3DISCOVERY`   | `STM32F303VC` | [User Manual](https://www.st.com/content/ccc/resource/technical/document/user_manual/8a/56/97/63/8d/56/41/73/DM00063382.pdf/files/DM00063382.pdf/jcr:content/translations/en.DM00063382.pdf) \| [MCU Datasheet](https://www.st.com/resource/en/datasheet/stm32f303vc.pdf) |
-| `STM32F4DISCOVERY`   | `STM32F407VG` | [User Manual](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf) \| [MCU Datasheet](https://www.st.com/resource/en/datasheet/stm32f407vg.pdf) |
-| `STM32F411DISCOVERY` | `STM32F411VE` | [User Manual](https://www.st.com/content/ccc/resource/technical/document/user_manual/e9/d2/00/5e/15/46/44/0e/DM00148985.pdf/files/DM00148985.pdf/jcr:content/translations/en.DM00148985.pdf) \| [MCU Datasheet](https://www.st.com/resource/en/datasheet/stm32f411re.pdf) |
+| Таргет               | MCU           | Документация                                                                                                                                                                                                                                                                         |
+| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `STM32F3DISCOVERY`   | `STM32F303VC` | [Руководство пользователя](https://www.st.com/content/ccc/resource/technical/document/user_manual/8a/56/97/63/8d/56/41/73/DM00063382.pdf/files/DM00063382.pdf/jcr:content/translations/en.DM00063382.pdf) \| [Даташит MCU](https://www.st.com/resource/en/datasheet/stm32f303vc.pdf) |
+| `STM32F4DISCOVERY`   | `STM32F407VG` | [Руководство пользователя](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf) \| [Даташит MCU](https://www.st.com/resource/en/datasheet/stm32f407vg.pdf) |
+| `STM32F411DISCOVERY` | `STM32F411VE` | [Руководство пользователя](https://www.st.com/content/ccc/resource/technical/document/user_manual/e9/d2/00/5e/15/46/44/0e/DM00148985.pdf/files/DM00148985.pdf/jcr:content/translations/en.DM00148985.pdf) \| [Даташит MCU](https://www.st.com/resource/en/datasheet/stm32f411re.pdf) |
 
-Hardware specifications, peripherals, pinouts and all other data can be found in above User Manuals. Rest of this document is instead going to focus on setup of the board for Betaflight and example assemblies/wirings.
+Характеристики аппаратного обеспечения, периферия, распиновка и все остальные данные приведены в указанных выше руководствах пользователя. Остальная часть этого документа посвящена настройке платы для Betaflight и примерам сборки/подключения.
 
-_Note: Not all pin-outs seem to be listed in the User Manual, double-checking in MCU Datasheet is recommended._
+_Примечание: в руководстве пользователя перечислены не все выводы, рекомендуется перепроверить по даташиту MCU._
 
 ### Pins {#pins}
 
 | Функция        | F3   | F4   | F411 |
 | -------------- | ---- | ---- | ---- |
-| PPM Receiver   | PB8  | PB9  | PB8  |
-| Motor 1        | PA8  | PB1  | PD12 |
-| Motor 2        | PC6  | PB0  | PB1  |
-| Motor 3        | PC7  | PA2  | PB0  |
-| Motor 4        | PC8  | PA3  | PA2  |
-| Motor 5        | /    | PA10 | PA3  |
-| Motor 6        | /    | PA8  | PA10 |
-| Beeper         | PD12 | /    | PA8  |
+| Приёмник PPM   | PB8  | PB9  | PB8  |
+| Мотор 1        | PA8  | PB1  | PD12 |
+| Мотор 2        | PC6  | PB0  | PB1  |
+| Мотор 3        | PC7  | PA2  | PB0  |
+| Мотор 4        | PC8  | PA3  | PA2  |
+| Мотор 5        | /    | PA10 | PA3  |
+| Мотор 6        | /    | PA8  | PA10 |
+| Бипер          | PD12 | /    | PA8  |
 | USART1 TX      | PA9  | PB6  | PA15 |
 | USART1 RX      | PA10 | PB7  | PA10 |
 | USART2 TX      | PD5  | PA2  | PA2  |
@@ -42,44 +42,44 @@ _Note: Not all pin-outs seem to be listed in the User Manual, double-checking in
 | USART5 RX      | PD2  | /    | /    |
 | USART6 TX      | /    | PC6  | PC6  |
 | USART6 RX      | /    | PC7  | PC7  |
-| HCSR04 Trigger | PB0  | /    | /    |
-| HCSR04 Echo    | PB1  | /    | /    |
+| Триггер HCSR04 | PB0  | /    | /    |
+| Эхо HCSR04     | PB1  | /    | /    |
 
-_Note: `/` means not supported or configured._
+_Примечание: `/` означает, что функция не поддерживается или не настроена._
 
 ## Настройка {#setup}
 
 ### Flash {#flash}
 
-- Connect board using `ST-LINK` labelled port (usually Mini-B USB connector)
+- Подключите плату через порт с маркировкой `ST-LINK` (обычно разъём Mini-B USB)
 
-**Linux & Mac:**
+**Linux и Mac:**
 
-- Install [stlink](https://github.com/texane/stlink)
+- Установите [stlink](https://github.com/texane/stlink)
 - `$ st-flash --format ihex write program.hex`
 
 **Windows:**
 
-- Install and use [STM32 ST-LINK utility](https://www.st.com/en/development-tools/stsw-link004.html)
+- Установите и используйте [STM32 ST-LINK utility](https://www.st.com/en/development-tools/stsw-link004.html)
 
 ### Connect Configurator {#connect-configurator}
 
-- Connect board using `USER` labelled port (usually Micro-AB or secondary Mini-B USB connector)
+- Подключите плату через порт с маркировкой `USER` (обычно Micro-AB или второй разъём Mini-B USB)
 
-## Example Assembly {#example-assembly}
+## Пример сборки {#example-assembly}
 
-As an example of full assembly, [feriCopterV1](https://github.com/Nailim/feriCopterV1) is completely custom built drone as part of a student project. Includes simple 3D printed frame, parts list, assembly and pin connection instructions, providing a great entry-point to anyone who wants to assemble their own little drone cheaply and learn more about how everything works.
+В качестве примера полной сборки [feriCopterV1](https://github.com/Nailim/feriCopterV1) — полностью самодельный дрон, созданный в рамках студенческого проекта. В него входят простая 3D-печатная рама, список деталей, инструкции по сборке и подключению контактов; это отличная отправная точка для тех, кто хочет недорого собрать собственный небольшой дрон и лучше понять, как всё устроено.
 
-It is based on `STM32F3DISCOVERY` target, required changes in Configurator are noted below. Also refer to [Target Pins](#pins) table for other Discovery boards. Additional non-pin changes are noted below.
+Он основан на таргете `STM32F3DISCOVERY`; необходимые изменения в конфигураторе указаны ниже. Для других плат Discovery также смотрите таблицу [контактов таргетов](#pins). Дополнительные изменения, не связанные с контактами, приведены ниже.
 
-**Configurator:**
+**Конфигуратор:**
 
-| Setting  | Значение     |
-| -------- | ------------ |
-| Mixer    | Quad X 1234  |
-| Receiver | PPM RX input |
+| Параметр | Значение    |
+| -------- | ----------- |
+| Микшер   | Quad X 1234 |
+| Приёмник | вход PPM RX |
 
-### F411 Changes {#f411-changes}
+### Отличия F411 {#f411-changes}
 
-- Inversed Front/Back (Front is Back and Back is Front).
-- Frame requires minor incision to fit different jumper location.
+- Перед и зад поменяны местами (перед — это зад, а зад — это перед).
+- В раме нужно сделать небольшой вырез из-за другого расположения перемычки.

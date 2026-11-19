@@ -1,12 +1,12 @@
 # OMNIBUS {#omnibus}
 
-_Omnibus is Latin for "for all"._
+_Omnibus — по-латыни «для всех»._
 
 ## Описание {#description}
 
-The Omnibus F3 flight controller is an integrated flight controller and OSD specifically designed for ease of use and outstanding flight performance. The SPI-connected MPU6000 inertial motion sensor was chosen for it's high reliability, accuracy and update speed. This board has no problem running fast loop times and ESC protocols. There is an onboard barometer for altitude sensing along with an On Screen Display (OSD) chip directly connected to the main processor (MCU). This tight integration between the MCU and the OSD enables fast updates to the display and easy configuration of the OSD, which is managed straight from the BetaFlight configuration tool. You no longer need to worry about the extra hassle of configuring your OSD with a USB/UART adapter and 3rd party configuration tool, it's all built into the flight control software.
+Полётный контроллер Omnibus F3 — это объединённые полётный контроллер и OSD, специально рассчитанные на простоту использования и отличную лётную производительность. Инерциальный датчик MPU6000 подключён по SPI и выбран за высокую надёжность, точность и скорость обновления. Плата без проблем работает с малым временем цикла и протоколами ESC. На плате есть барометр для измерения высоты и микросхема экранного меню (OSD), подключённая напрямую к основному процессору (MCU). Такая тесная интеграция MCU и OSD обеспечивает быстрое обновление изображения и простую настройку OSD прямо из конфигуратора BetaFlight. Больше не нужно возиться с USB/UART-адаптером и сторонним конфигуратором — всё встроено в программное обеспечение контроллера.
 
-For maximum ease of use, the OmnibusF3 has an onboard voltage regulator that can easily handle up to a 5s battery. No need to mess with a PDB, just plug your battery straight into the flight controller and you're ready to go! Along with the robustly engineered power management system on the OmnibusF3, special precautions have been taken to ensure that the sensitive OSD chip is well protected, so you don't have to worry about any problems with your OSD. No need to use a spark arrestor, even on 5s!
+Для максимального удобства у OmnibusF3 есть встроенный стабилизатор напряжения, легко выдерживающий батарею до 5S. Не нужно возиться с PDB — просто подключите батарею прямо к полётному контроллеру, и можно лететь! Помимо надёжно спроектированной системы управления питанием OmnibusF3, приняты особые меры, чтобы чувствительная микросхема OSD была хорошо защищена, так что о проблемах с OSD можно не беспокоиться. Даже на 5S не нужен искрогаситель!
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
@@ -18,35 +18,35 @@ For maximum ease of use, the OmnibusF3 has an onboard voltage regulator that can
 - BARO: BMP280 (SPI)
 - VCP: Да
 - Аппаратные UART: 3
-- OSD: Yes, BetaFlight OSD (BFOSD)
+- OSD: Да, BetaFlight OSD (BFOSD)
 - Blackbox: SD-карта
-- PPM/UART Shared: UART3 (optionally)
+- Общий PPM/UART: UART3 (опционально)
 - Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
-- Integrated Voltage Regulator: Yes, supports up to 5S, 1.5AMP
+- Встроенный стабилизатор напряжения: Да, до 5S, 1.5A
 - Мосфеты коллекторных моторов: Нет
-- Buttons: 2 (1: DFU, 2: unassigned)
+- Кнопки: 2 (1: DFU, 2: не назначена)
 
 ### Возможности {#features}
 
-- Current Sensor: PA1
+- Датчик тока: PA1
 - Passthrough BLHeli: Да
 - LED-лента WS2811: Да
 - Транспондер: Да
-- Beeper: Inverted
+- Бипер: инвертированный
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-[Airbot](https://myairbot.com) (manufacturer)
+[Airbot](https://myairbot.com) (производитель)
 
-Available here: http://shop.myairbot.com/index.php/flight-control/cleanflight-baseflight/omnibusv11.html
+Доступно здесь: http://shop.myairbot.com/index.php/flight-control/cleanflight-baseflight/omnibusv11.html
 
-#### Distributors {#distributors}
+#### Дистрибьюторы {#distributors}
 
 - http://www.readytoflyquads.com/
 
 ## Разработчики {#designers}
 
-[Airbot](https://myairbot.com) and [Nathan](https://github.com/nathantsoi)
+[Airbot](https://myairbot.com) и [Nathan](https://github.com/nathantsoi)
 
 ## Сопровождающие {#maintainers}
 
@@ -62,25 +62,25 @@ _(добавьте здесь ссылки на описания плат, по�
 
 ## Варианты {#variants}
 
-OMNIBUS AIO F3 PRO - http://shop.myairbot.com/index.php/omnibus-prov1-72.html
+OMNIBUS AIO F3 PRO — http://shop.myairbot.com/index.php/omnibus-prov1-72.html
 
-Diffrences:
+Отличия:
 
-- Added Current Sensor
-- Added Power Filter
-- SBEC instead of LDO
+- Добавлен датчик тока
+- Добавлен фильтр питания
+- SBEC вместо LDO
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-_(add FAQs, known issues and workarounds specifically related to this board. please link work in progress issues to the related github issue or pull request)_
+_(добавьте вопросы и ответы, известные проблемы и обходные решения, относящиеся именно к этой плате. незавершённые задачи связывайте с соответствующим issue или pull request на github)_
 
-_format is reporter [name], (status): issue contents_
+_формат: reporter [имя], (статус): суть проблемы_
 
-#### REMAP SERVOS AIRPLANE / FLYING WING {#remap-servos-airplane--flying-wing}
+#### Переназначение серв для самолёта / летающего крыла {#remap-servos-airplane--flying-wing}
 
-You will need to remap the pins currently assigned from the motors to servos in the CLI to get servo functionality!!!
+Чтобы сервы работали, нужно переназначить в CLI контакты, сейчас назначенные моторам, на сервы!!!
 
-The resources dump from my CLI looks like this for my flying wing, it remaps motors 3 and 4 to servos 1 and 2.
+Дамп ресурсов из моего CLI для летающего крыла выглядит так: моторы 3 и 4 переназначены на сервы 1 и 2.
 
 `resource MOTOR 1 B08`
 `resource MOTOR 2 B09`
@@ -99,12 +99,12 @@ The resources dump from my CLI looks like this for my flying wing, it remaps mot
 `resource SERVO 7 NONE`
 `resource SERVO 8 NONE`
 
-### Setup TRICOPTER in ßF 3.1.x {#setup-tricopter-in-ßf-31x}
+### Настройка трикоптера в ßF 3.1.x {#setup-tricopter-in-ßf-31x}
 
-This setup is for the Flip32 F3 omnibus board using Betaflight 3.1.6
-The Servo needs an external 5V source with enough current to power the servo. The Omnibus' on-board 5V will not power a servo.
-First you need to setup the output motor # 4 to use as the servo controller.
-In the Cli command you want the final results to look like the following for a F3 omnibus, others just substitute you motor assignments.
+Эта настройка для платы Flip32 F3 omnibus с Betaflight 3.1.6
+Серве нужен внешний источник 5V с достаточным током для питания сервы. Встроенный 5V Omnibus не сможет питать серву.
+Сначала нужно настроить выход мотора 4 для использования в качестве управления сервой.
+В CLI итоговый результат для F3 omnibus должен выглядеть так, как показано ниже; для других плат просто подставьте свои назначения моторов.
 
 CLI
 
@@ -119,72 +119,72 @@ CLI
 `resource PPM 1 B04`
 `resource LED_STRIP 1 A08`
 
-To get to the above, use the following commands in CLI
+Чтобы получить показанное выше, выполните в CLI следующие команды
 
 `Resource`
 
-Record what motor 4 xx ( I.E. the xx assignment, in this case it was A02)
+Запишите, какой контакт назначен мотору 4 (то есть значение xx, в данном случае A02)
 
 `Resource Motor 4 none`
 `Resource Servo 1 A02`
 `Save`
 
-Enable the expert mode, on main page of CleanFlight top right.
-Go to the Servo Tab (which will show up when you enable expert mode).
+Включите экспертный режим на главной странице CleanFlight справа сверху.
+Перейдите на вкладку Servo (она появится после включения экспертного режима).
 
-On the Servo Tab
-Select the line that has Servo 0 and go across and put a "tick Mark under CH4"
+На вкладке Servo
+Выберите строку с Servo 0, пройдите по ней и поставьте «галочку в столбце CH4»
 
 `Save`
 
-Connect your Tail servo to Motor 4 output.
-(I just used the signal wire attached to signal out on Motor 4)
-Make sure your servo has 5vdc and a ground from your PDB or whatever source you wish to use.
+Подключите хвостовую серву к выходу мотора 4.
+(Я просто использовал сигнальный провод, подключённый к сигнальному выходу мотора 4)
+Убедитесь, что у сервы есть питание 5V и земля от PDB или другого выбранного источника.
 
-My tail servo is working correctly for the Flip F3 Omnibus.
+Моя хвостовая серва корректно работает на Flip F3 Omnibus.
 
-Couple of other pointers:
+Ещё несколько подсказок:
 
-1. If the servo is moving in the wrong direction, make the change in your transmitter.
-2. It appears from what I can figure out on the Servo Tab selection vs the resource of a given Servo number,
-   I.E. Servo1 cli, uses Servo 0 on the Servo Tab page So on the Servo Tab page it is Servo # (resource) -1 for Servo Tab.
-3. If you wish to assign a servo to a Aux function.. Then the tick mark would be used in the A1-Axx box. So if you wished to assign a Say Aux 4, put the tick mark in A4.
-4. Use the save button....on each change.
+1. Если серва движется не в ту сторону, измените это на аппаратуре.
+2. Судя по тому, что я смог понять, нумерация на вкладке Servo и ресурс номера сервы различаются,
+   то есть Servo1 в CLI соответствует Servo 0 на странице вкладки Servo. Поэтому на вкладке Servo номер — это номер ресурса минус 1.
+3. Если хотите назначить серву на функцию Aux, галочка ставится в поле A1–Axx. Например, чтобы назначить Aux 4, поставьте галочку в A4.
+4. Нажимайте кнопку сохранения....при каждом изменении.
 
-Regards BobFlyer
+С уважением, BobFlyer
 
-### Extra timer pin {#extra-timer-pin}
+### Дополнительный контакт таймера {#extra-timer-pin}
 
-If you are using S.BUS or other Serial RX receivers, then you can move your receiver input from SBUS/PPM header (J8) to UART3 RX (F3: J22/PWM6, F3 Pro: J12/PWM6), and make the SBUS/PPM header dedicated for PPM signal.
+Если вы используете S.BUS или другие приёмники Serial RX, вход приёмника можно перенести с разъёма SBUS/PPM (J8) на UART3 RX (F3: J22/PWM6, F3 Pro: J12/PWM6), а разъём SBUS/PPM оставить выделенным под сигнал PPM.
 
 ![](https://static.rcgroups.net/forums/attachments/5/9/3/2/6/3/t9770685-40-thumb-6547DA9F-A6FA-4217-BCB0-3355A92A6AC1.jpg?d=1486736891)
 
-The PPM signal is connected to MCU pin PB4, and you can use this for single-wire software serial available in BF3.1.6 and later.
-(taken from here : https://www.rcgroups.com/forums/showthread.php?2831228-OMNIBUS-F3-F3-Pro-PPM-An-extra-timer-pin)
+Сигнал PPM подключён к контакту MCU PB4, и его можно использовать для однопроводного программного последовательного порта, доступного в BF3.1.6 и новее.
+(взято отсюда: https://www.rcgroups.com/forums/showthread.php?2831228-OMNIBUS-F3-F3-Pro-PPM-An-extra-timer-pin)
 
-`feature -RX_PPM` //disable the rx-pwm
-`feature RX_SERIAL` //switch to serial receiver
-`feature SOFTSERIAL` // enable soft serial
-`resource SERIAL_TX 11 B04` // enable softSerial1 tx on pin B04(PPM on J8)
-and/or `resource SERIAL_TX 12 B07` // enable softSerial2 tx on pin B07(PWM5 on J12)
+`feature -RX_PPM` // отключить rx-pwm
+`feature RX_SERIAL` // переключиться на последовательный приёмник
+`feature SOFTSERIAL` // включить программный последовательный порт
+`resource SERIAL_TX 11 B04` // включить softSerial1 tx на контакте B04 (PPM на J8)
+и/или `resource SERIAL_TX 12 B07` // включить softSerial2 tx на контакте B07 (PWM5 на J12)
 `Save`
 
-### Club 24A VCC-RAM Bypass Hack {#club-24a-vcc-ram-bypass-hack}
+### Доработка обхода VCC-RAM на Club 24A {#club-24a-vcc-ram-bypass-hack}
 
-if you experience incorrect current reading when using the VCC-RAM jumper then this is the suggested fix.
+если при использовании перемычки VCC-RAM ток измеряется неправильно, предлагается такое исправление.
 ![](https://static.rcgroups.net/forums/attachments/5/9/3/2/6/3/a9529383-153-OMNIBUS_F3_PRO_VCC-RAM_Bypass_0.jpg)
 ![](https://static.rcgroups.net/forums/attachments/5/9/3/2/6/3/a9529390-246-OMNIBUS_F3_PRO_VCC-RAM_Bypass_1.jpg)
 ![](https://static.rcgroups.net/forums/attachments/5/9/3/2/6/3/a9529395-59-OMNIBUS_F3_PRO_VCC-RAM_Bypass_3.jpg)
 
-(taken from here : https://www.rcgroups.com/forums/showpost.php?p=36217140&postcount=640)
+(взято отсюда: https://www.rcgroups.com/forums/showpost.php?p=36217140&postcount=640)
 
 ## Другие ресурсы {#other-resources}
 
-Setup Guide: https://nathan.vertile.com/blog/2016/07/07/omnibus-typhoon-miniquad/
+Руководство по настройке: https://nathan.vertile.com/blog/2016/07/07/omnibus-typhoon-miniquad/
 
 Тема на Rcgroups: http://www.rcgroups.com/forums/showthread.php?t=2711617
 
-## Изображение {#image}
+## Изображения {#image}
 
 OMNIBUS AIO F3
 ![](http://shop.myairbot.com/media/catalog/product/cache/1/image/54b2359dd2430bcca06ee462d488eb40/o/m/omnibusf3-v1.1-3.jpg)

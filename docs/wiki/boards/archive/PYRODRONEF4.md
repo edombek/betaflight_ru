@@ -1,14 +1,14 @@
 # PYRODRONEF4 {#pyrodronef4}
 
-The PYRODRONEF4 target is new board developed by http://pirofliprc.com/
+Таргет PYRODRONEF4 — новая плата, разработанная http://pirofliprc.com/
 
-- flat bottom.(No component on the bottom)
-- 6 uarts with 4 motor outputs(DShot supported)
-- uart 1 inverted for sbus(selectable) , uart 3 with inverter for frsky telemetry
-- onboard 5V bec.
-- direct solder pad layout for 4 IN 1 ESC or use 4 in 1 ESC Plug
-- With uart RX pin layout inside the 4 IN 1 ESC plug for use ESC telemetry.
-- USB -VCP
+- плоское дно (на нижней стороне нет компонентов)
+- 6 UART и 4 выхода моторов (поддерживается DShot)
+- UART1 с инверсией для SBUS (переключаемо), UART3 с инвертором для телеметрии FrSky
+- встроенный BEC 5V.
+- площадки для прямой пайки 4-in-1 ESC или разъём для 4-in-1 ESC
+- Контакт UART RX выведен внутри разъёма 4-in-1 ESC для телеметрии ESC.
+- USB — VCP
 
 ## Последовательные порты {#serial-ports}
 
@@ -23,27 +23,27 @@ The PYRODRONEF4 target is new board developed by http://pirofliprc.com/
 
 ## Распиновка {#pinout}
 
-TX1, RX1 -> UART1 sbus pad (RX1 Use for Sbus has inverter build in)
-TX2, RX2 -> UART2 Esc Telemetry (use for esc telemetery)
-TX3, RX3 -> UART3 TEL PAD (use for frsky temeletery has inverter build in)
-TX4, RX4 -> UART4 (Free uart)
-TX5, RX5 -> UART5 TX5 (TX5 use for SmartAudio, No RX5 pinout )
-TX6, RX6 -> UART5 (design to use crossfire rx)
+TX1, RX1 -> площадка UART1 SBUS (для SBUS на RX1 есть встроенный инвертор)
+TX2, RX2 -> UART2, телеметрия ESC (используется для телеметрии ESC)
+TX3, RX3 -> площадка TEL UART3 (для телеметрии FrSky, есть встроенный инвертор)
+TX4, RX4 -> UART4 (свободный UART)
+TX5, RX5 -> UART5 TX5 (TX5 используется для SmartAudio, вывода RX5 нет)
+TX6, RX6 -> UART5 (рассчитан на приёмник Crossfire)
 
-## board label {#board-label}
+## Маркировка платы {#board-label}
 
-vtx*+ VTX power (Vbat)
-vtx*- VTX ground
-video VTX Signal
-current Current sensor input
-bb+ Buzzer +
-bb- Buzzer -
-m1 Motor 1
-m2 Motor 2
-m3 Motor 3
-m4 Motor 4
-Vbat Battery input positive
-Gnd Battery input negative
-Cam_C Camera control(with build in Resistor and capacitor)
-5V 5v output
-led_s Led strip signal
+vtx*+ питание VTX (Vbat)
+vtx*- земля VTX
+video — сигнал VTX
+current — вход датчика тока
+bb+ бипер +
+bb- бипер −
+m1 мотор 1
+m2 мотор 2
+m3 мотор 3
+m4 мотор 4
+Vbat — плюс питания от батареи
+Gnd — минус питания от батареи
+Cam_C — управление камерой (со встроенными резистором и конденсатором)
+5V — выход 5V
+led_s — сигнал LED-ленты
