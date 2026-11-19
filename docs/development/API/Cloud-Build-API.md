@@ -1,25 +1,25 @@
-# Betaflight Cloud Build API
+# Betaflight Cloud Build API {#betaflight-cloud-build-api}
 
 Cloud build API was introduced in firmware version 4.4.
 
-## API
+## API {#api}
 
 Avoiding EOL on 512K targets we have introduced a cloud build API saving around 25% of firmware flash usage.
 The build log has information about the build in case of any failure.
 
-### Firmware 4.4
+### Firmware 4.4 {#firmware-44}
 
 Firmware 4.4 uses unified targets to define which hardware drivers are included in the firmware, as described in the [Unified Targets doc](/docs/wiki/guides/archive/Unified-Targets). No new Unified Targets will be merged
 
-### Firmware 4.5
+### Firmware 4.5 {#firmware-45}
 
 Firmware 4.5 and later use the config repository for targets defined via preprocessor defines. For more information, see [How to Create a Flight Controller Configuration File for Betaflight](/docs/development/manufacturer/creating-configuration).
 
-## Usage
+## Usage {#usage}
 
 For optimal results, select only the appropriate hardware for your flight controller after selecting the correct target (you can use the auto‑detect button).
 
-### How to Install Additional Build Options
+### How to Install Additional Build Options {#how-to-install-additional-build-options}
 
 When using the cloud build system (via the Configurator or API), you can customize your firmware by selecting additional build options. This allows you to enable extra features, protocols, or telemetry support as needed.
 
@@ -38,7 +38,7 @@ For more details, see the [wiki/Firmware Flasher page](/docs/wiki/app/firmware-f
 Selecting many options increases firmware size and may exceed flash limits on 512K targets.
 :::
 
-### Radio Protocols
+### Radio Protocols {#radio-protocols}
 
 ```c
 SERIALRX_CRSF       // Team BlackSheep Crossfire protocol
@@ -54,7 +54,7 @@ SERIALRX_SUMD       // Graupner Hott protocol
 SERIALRX_SUMH       // Graupner legacy protocol
 ```
 
-### Telemetry Protocols
+### Telemetry Protocols {#telemetry-protocols}
 
 ```c
 TELEMETRY_FRSKY_HUB
@@ -74,7 +74,7 @@ TELEMETRY_LTM
 Telemetry for CRSF (including ELRS), FPORT, and GHST is included during the build.
 :::
 
-### OSD Options
+### OSD Options {#osd-options}
 
 ```c
 FRSKYOSD
@@ -82,7 +82,7 @@ OSD_SD
 OSD_HD
 ```
 
-### Other Options
+### Other Options {#other-options}
 
 ```c
 ACRO_TRAINER
@@ -105,7 +105,7 @@ VTX
 WING
 ```
 
-### Motor Protocols
+### Motor Protocols {#motor-protocols}
 
 ```c
 BRUSHED
@@ -116,7 +116,7 @@ PROSHOT
 PWM
 ```
 
-### Custom Defines
+### Custom Defines {#custom-defines}
 
 ```c
 CRSF_OFFICIAL_SPEC
@@ -134,7 +134,7 @@ RPM_LIMIT
 SPEC_PREARM_SCREEN
 ```
 
-### RACE_PRO Define
+### RACE_PRO Define {#race_pro-define}
 
 There is a special `RACE_PRO` define which combines the following defines as one feature pack:
 
@@ -145,7 +145,7 @@ RPM_LIMIT
 SPEC_PREARM_SCREEN
 ```
 
-### WING Define
+### WING Define {#wing-define}
 
 There is a special `WING` define which combines the following defines as one feature pack:
 
@@ -164,7 +164,7 @@ RUNAWAY_TAKEOFF
 YAW_SPIN_RECOVERY
 ```
 
-### SmartAudio Bug
+### SmartAudio Bug {#smartaudio-bug}
 
 This workaround applies only to some targets on firmware 4.5.2.
 

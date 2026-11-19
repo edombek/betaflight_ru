@@ -1,133 +1,133 @@
-# Building in Eclipse {#building-in-eclipse}
+# Сборка в Eclipse {#building-in-eclipse}
 
-How to build, test & debug Betaflight in Eclipse on Linux, Windows & MacOS.
+Как собирать, тестировать и отлаживать Betaflight в Eclipse на Linux, Windows и macOS.
 
-> Note
-> This guide targets Eclipse Luna-era tooling (2014–2016) and is kept for legacy reference. It is not maintained. Prefer the current build instructions (Betaflight App/Cloud build or supported IDEs). If you still use Eclipse, expect paths, plugins and menus to differ.
+> Примечание
+> Это руководство рассчитано на инструменты эпохи Eclipse Luna (2014–2016) и сохранено как историческая справка. Оно не поддерживается. Предпочитайте актуальные инструкции по сборке (приложение Betaflight, облачная сборка или поддерживаемые IDE). Если вы всё же используете Eclipse, учитывайте, что пути, плагины и меню могут отличаться.
 
-## Checklist {#checklist}
+## Контрольный список {#checklist}
 
-Use this checklist to make sure you didn't miss a step. Versions mandated below are current and correct as of January 2016.
+Используйте этот список, чтобы ничего не пропустить. Указанные ниже версии были актуальны и верны на январь 2016 года.
 
-- [ ] [Download and Install](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) the latest (currently 1.8) 64bit Oracle JDK [read more](#install-the-jdk)
-- [ ] [Download and Install](https://eclipse.org/downloads/packages/eclipse-ide-cc-developers/lunasr2) Eclipse Luna (4.4) 64bit CDT edition, **NB:** not Mars or Neon [read more](#install-eclipse)
-- [ ] [Download and Install](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q3-update) the GCC ARM Embedded toolchain 4.9-2015-q3-update [read more](#install-arm-toolchain)
-- [ ] _Windows platform only:_ [Download and Install](https://github.com/gnuarmeclipse/windows-build-tools/releases) the latest GNU ARM Eclipse Windows Build Tools
-- [ ] _Windows platform only:_ Download and Install either [Cygwin](http://cygwin.com/install.html) or [MinGW MSYS](http://sourceforge.net/projects/mingw/files/latest/download)
-- [ ] Optionally [Download and Install](https://github.com/gnuarmeclipse/openocd/releases) the latest GNU ARM Eclipse OpenOCD [read more](#install-openocd)
-- [ ] _Linux platform only:_ [Configure UDEV](http://gnuarmeclipse.github.io/openocd/install/#udev) to recognise USB JTAG probes
-- [ ] _Windows platform only:_ [Download and Install](http://www.st.com/web/en/catalog/tools/FM147/SC1887/PF260219) the ST-Link / ST-LinkV2 drivers. These drivers do work on Windows 10 even if not yet mentioned by ST.
-- [ ] Optionally [Download and Install](https://github.com/gnuarmeclipse/qemu/releases) the latest GNU ARM Eclipse QEMU [read more](#install-qemu)
-- [ ] Add a new update site to Eclipse named "GNU ARM Eclipse Plugins" with the URL "http://gnuarmeclipse.sourceforge.net/updates" and install all the features offered
-- [ ] Configure [the recommended workspace settings](http://gnuarmeclipse.github.io/eclipse/workspace/preferences/)
-- [ ] Checkout the betaflight source code [read more](#checkout-betaflight)
-- [ ] _Windows platform only:_ Add the msys or cygwin bin directory to the project path
-- [ ] Build the code by going to _Project menu -> Build All_ [read more](#build)
-- [ ] Run the tests by creating and running a make target named "test"
-- [ ] Configure debugging [read more](#configure-debugging)
+- [ ] [Скачайте и установите](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) последнюю (на тот момент 1.8) 64-битную Oracle JDK [подробнее](#install-the-jdk)
+- [ ] [Скачайте и установите](https://eclipse.org/downloads/packages/eclipse-ide-cc-developers/lunasr2) Eclipse Luna (4.4) 64bit CDT edition, **NB:** не Mars и не Neon [подробнее](#install-eclipse)
+- [ ] [Скачайте и установите](https://launchpad.net/gcc-arm-embedded/4.9/4.9-2015-q3-update) инструментарий GCC ARM Embedded 4.9-2015-q3-update [подробнее](#install-arm-toolchain)
+- [ ] _Только для Windows:_ [скачайте и установите](https://github.com/gnuarmeclipse/windows-build-tools/releases) последние GNU ARM Eclipse Windows Build Tools
+- [ ] _Только для Windows:_ скачайте и установите [Cygwin](http://cygwin.com/install.html) или [MinGW MSYS](http://sourceforge.net/projects/mingw/files/latest/download)
+- [ ] При необходимости [скачайте и установите](https://github.com/gnuarmeclipse/openocd/releases) последний GNU ARM Eclipse OpenOCD [подробнее](#install-openocd)
+- [ ] _Только для Linux:_ [настройте UDEV](http://gnuarmeclipse.github.io/openocd/install/#udev) для распознавания USB JTAG-программаторов
+- [ ] _Только для Windows:_ [скачайте и установите](http://www.st.com/web/en/catalog/tools/FM147/SC1887/PF260219) драйверы ST-Link / ST-LinkV2. Эти драйверы работают в Windows 10, даже если ST их ещё не упоминает.
+- [ ] При необходимости [скачайте и установите](https://github.com/gnuarmeclipse/qemu/releases) последний GNU ARM Eclipse QEMU [подробнее](#install-qemu)
+- [ ] Добавьте в Eclipse новый сайт обновлений с именем «GNU ARM Eclipse Plugins» и URL «http://gnuarmeclipse.sourceforge.net/updates» и установите все предлагаемые компоненты
+- [ ] Настройте [рекомендуемые параметры рабочего пространства](http://gnuarmeclipse.github.io/eclipse/workspace/preferences/)
+- [ ] Получите исходный код betaflight [подробнее](#checkout-betaflight)
+- [ ] _Только для Windows:_ добавьте каталог bin из msys или cygwin в путь проекта
+- [ ] Соберите код через _Project menu -> Build All_ [подробнее](#build)
+- [ ] Запустите тесты, создав и выполнив make-цель с именем «test»
+- [ ] Настройте отладку [подробнее](#configure-debugging)
 
-## Extended Notes {#extended-notes}
+## Подробные заметки {#extended-notes}
 
-### Install the JDK {#install-the-jdk}
+### Установка JDK {#install-the-jdk}
 
-The [minimum JDK version](http://gnuarmeclipse.github.io/plugins/install/#java) supported by GNU Arm Eclipse is 1.7 but the current latest, 1.8, is recommended instead. While Oracle JDK is the recommended version, [they do also support](http://gnuarmeclipse.github.io/plugins/install/#java) the OpenJDK.
+[Минимальная версия JDK](http://gnuarmeclipse.github.io/plugins/install/#java), поддерживаемая GNU Arm Eclipse, — 1.7, но вместо неё рекомендуется актуальная последняя 1.8. Хотя рекомендуется Oracle JDK, [они также поддерживают](http://gnuarmeclipse.github.io/plugins/install/#java) OpenJDK.
 
-### Install Eclipse {#install-eclipse}
+### Установка Eclipse {#install-eclipse}
 
-Eclipse Luna v4.4 is the preferred version for GNU Arm Tools currently. The minimum Eclipse version is Kepler 4.3. The maximum is Mars 4.5 although it is not tested by GNU Arm Eclipse and some things are [known to be broken](http://gnuarmeclipse.github.io/plugins/install/#eclipse--cdt). Eclipse Neon is currently not released.
+Сейчас для GNU Arm Tools предпочтительна Eclipse Luna v4.4. Минимальная версия Eclipse — Kepler 4.3. Максимальная — Mars 4.5, хотя GNU Arm Eclipse её не тестирует и [известно, что кое-что сломано](http://gnuarmeclipse.github.io/plugins/install/#eclipse--cdt). Eclipse Neon на тот момент не выпущена.
 
-CDT v8.6.0, as shipped in the Eclipse Luna CDT download, is recommended. The minimum CDT version is 8.3.
+Рекомендуется CDT v8.6.0 из поставки Eclipse Luna CDT. Минимальная версия CDT — 8.3.
 
-The 64bit Eclipse is preferred but a 32bit Eclipse can be used; ensure you run it on a 32bit JDK.
+Предпочтительна 64-битная Eclipse, но можно использовать и 32-битную; запускайте её на 32-битной JDK.
 
-### Install ARM Toolchain {#install-arm-toolchain}
+### Установка инструментария ARM {#install-arm-toolchain}
 
-The minimum version is 4.8-2014-q2. The maximum, and currently recommended version, is 4_9-2015q3.
+Минимальная версия — 4.8-2014-q2. Максимальная и рекомендуемая на тот момент — 4_9-2015q3.
 
-GNU ARM Tools recommends that you don't add the toolchain to your path environment variable. This means you can install multiple versions of the toolchain without conflict. If you'll install only one version, it can make life easier when working outside Eclipse to add it to your path.
+GNU ARM Tools не рекомендует добавлять инструментарий в переменную окружения PATH. Так можно устанавливать несколько версий без конфликтов. Если вы установите только одну версию, добавление её в PATH может упростить работу вне Eclipse.
 
-Retain the default installation directories so that the GNU ARM Plugins can locate the toolchain.
+Оставьте каталоги установки по умолчанию, чтобы плагины GNU ARM могли найти инструментарий.
 
-### Install OpenOCD {#install-openocd}
+### Установка OpenOCD {#install-openocd}
 
-You should install OpenOCD If you will be debugging on real hardware, such as the STM32F3DISCOVERY dev board. It is not required to simply build Betaflight or run the tests.
+OpenOCD нужен, если вы будете отлаживать на реальном оборудовании, например на отладочной плате STM32F3DISCOVERY. Для простой сборки Betaflight или запуска тестов он не требуется.
 
-### Install QEMU {#install-qemu}
+### Установка QEMU {#install-qemu}
 
-No tests currently run on the QEMU emulator therefore this install is entirely optional. It is useful to test your installation, since you can compile and run a blinky demo.
+Сейчас в эмуляторе QEMU не выполняются тесты, поэтому эта установка полностью необязательна. Она полезна для проверки установки: можно скомпилировать и запустить демо blinky.
 
-### Checkout Betaflight {#checkout-betaflight}
+### Получение Betaflight {#checkout-betaflight}
 
-If you'll be submitting changes to betaflight, [fork the repository](https://help.github.com/articles/fork-a-repo/) on GitHub and checkout your copy.
+Если вы будете предлагать изменения в betaflight, [сделайте форк репозитория](https://help.github.com/articles/fork-a-repo/) на GitHub и получите свою копию.
 
-In Eclipse go to _File -> Import_ choose _Git -> Projects from Git_
+В Eclipse перейдите в _File -> Import_ и выберите _Git -> Projects from Git_
 
-![projects from git](../assets/building-in-eclipse/checkout-betaflight-001.PNG)
+![проекты из git](../assets/building-in-eclipse/checkout-betaflight-001.PNG)
 
-Choose _Clone URI_
+Выберите _Clone URI_
 
-![clone uri](../assets/building-in-eclipse/checkout-betaflight-002.PNG)
+![URI для клонирования](../assets/building-in-eclipse/checkout-betaflight-002.PNG)
 
-Enter the URI https://github.com/betaflight/betaflight or if you've forked the repo, enter your URI instead. With a fork, you will need to specify your authentication details
+Введите URI https://github.com/betaflight/betaflight, а если вы сделали форк, введите свой URI. Для форка потребуется указать данные аутентификации
 
-![enter uri](../assets/building-in-eclipse/checkout-betaflight-003.PNG)
+![ввод URI](../assets/building-in-eclipse/checkout-betaflight-003.PNG)
 
-On the branch selection dialog, de-select all branches and select only _master_
+В диалоге выбора ветвей снимите выбор со всех ветвей и оставьте только _master_
 
-![choose branches to clone](../assets/building-in-eclipse/checkout-betaflight-004.PNG)
+![выбор ветвей для клонирования](../assets/building-in-eclipse/checkout-betaflight-004.PNG)
 
-Select the default destination directory
+Выберите каталог назначения по умолчанию
 
-![destination](../assets/building-in-eclipse/checkout-betaflight-005.PNG)
+![каталог назначения](../assets/building-in-eclipse/checkout-betaflight-005.PNG)
 
-When the download completes, choose _Use the New Project wizard_ and click Finish
+Когда загрузка завершится, выберите _Use the New Project wizard_ и нажмите Finish
 
-![finish](../assets/building-in-eclipse/checkout-betaflight-006.PNG)
+![завершение](../assets/building-in-eclipse/checkout-betaflight-006.PNG)
 
-Choose _C/C++ -> Makefile Project with Existing Code_
+Выберите _C/C++ -> Makefile Project with Existing Code_
 
-![makefile project](../assets/building-in-eclipse/checkout-betaflight-007.PNG)
+![проект Makefile](../assets/building-in-eclipse/checkout-betaflight-007.PNG)
 
-Enter betaflight as the project name and browse to your home directory -> git -> betaflight for the existing code location. Ensure the C (betaflight) and C++ (tests) languages are checked. Choose the Cross ARM GCC toolchain for the Indexer Settings. Click finish.
+Введите betaflight как имя проекта и укажите в качестве расположения существующего кода свой домашний каталог -> git -> betaflight. Убедитесь, что отмечены языки C (betaflight) и C++ (tests). В настройках Indexer выберите инструментарий Cross ARM GCC. Нажмите Finish.
 
-![finish checkout](../assets/building-in-eclipse/checkout-betaflight-008.PNG)
+![завершение получения кода](../assets/building-in-eclipse/checkout-betaflight-008.PNG)
 
-Set your build and debug targets by going to project properties -> C/C++ Build and choose the Behavior tab. Replace `all` in the build box with `TARGET=[your_target] DEBUG=GDB` (e.g., STM32F4DISCOVERY).
+Задайте цели сборки и отладки: откройте свойства проекта -> C/C++ Build и выберите вкладку Behavior. Замените `all` в поле сборки на `TARGET=[your_target] DEBUG=GDB` (например, STM32F4DISCOVERY).
 
-![build](../assets/building-in-eclipse/checkout-betaflight-012.PNG)
+![сборка](../assets/building-in-eclipse/checkout-betaflight-012.PNG)
 
-On Windows only, add msys or cygwin bin directory to the project's path by right clicking the project and choosing properties
+Только в Windows добавьте каталог bin из msys или cygwin в путь проекта: щёлкните проект правой кнопкой и выберите свойства
 
-![properties](../assets/building-in-eclipse/checkout-betaflight-009.PNG)
+![свойства](../assets/building-in-eclipse/checkout-betaflight-009.PNG)
 
-Edit the path variable in _C/C++ Build -> Environment_
+Измените переменную path в _C/C++ Build -> Environment_
 
-![edit path](../assets/building-in-eclipse/checkout-betaflight-010.PNG)
+![изменение path](../assets/building-in-eclipse/checkout-betaflight-010.PNG)
 
-Append the full path to the relevant bin dir
+Допишите полный путь к нужному каталогу bin
 
-![append bin dir](../assets/building-in-eclipse/checkout-betaflight-011.PNG)
+![добавление каталога bin](../assets/building-in-eclipse/checkout-betaflight-011.PNG)
 
-### Build {#build}
+### Сборка {#build}
 
-Choose project -> build all
+Выберите project -> build all
 
-![build all](../assets/building-in-eclipse/checkout-betaflight-013.PNG)
+![собрать всё](../assets/building-in-eclipse/checkout-betaflight-013.PNG)
 
-### Configure Debugging {#configure-debugging}
+### Настройка отладки {#configure-debugging}
 
-Choose debug -> debug configurations
+Выберите debug -> debug configurations
 
-![debug configurations](../assets/building-in-eclipse/checkout-betaflight-014.PNG)
+![конфигурации отладки](../assets/building-in-eclipse/checkout-betaflight-014.PNG)
 
-Create a new OpenOCD configuration for the obj\main\betaflight_XXX.elf application (this file is generated by the build step above)
+Создайте новую конфигурацию OpenOCD для приложения obj\main\betaflight_XXX.elf (этот файл создаётся на шаге сборки выше)
 
-![debug configurations](../assets/building-in-eclipse/checkout-betaflight-015.PNG)
+![конфигурации отладки](../assets/building-in-eclipse/checkout-betaflight-015.PNG)
 
-Add the appropriate openocd board configuration parameter for your dev platform
+Добавьте подходящий параметр конфигурации платы openocd для вашей отладочной платформы
 
-![openocd target](../assets/building-in-eclipse/checkout-betaflight-016.PNG)
+![цель openocd](../assets/building-in-eclipse/checkout-betaflight-016.PNG)
 
-Add the target to your debug menu favourites
+Добавьте цель в избранное меню отладки
 
-![debug favs](../assets/building-in-eclipse/checkout-betaflight-017.PNG)
+![избранное отладки](../assets/building-in-eclipse/checkout-betaflight-017.PNG)

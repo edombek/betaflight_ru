@@ -1,13 +1,13 @@
-# MSP Extensions
+# MSP Extensions {#msp-extensions}
 
 Betaflight includes a number of extensions to the MultiWii Serial Protocol (MSP). This document describes
 those extensions in order that 3rd party tools may identify Betaflight firmware and react appropriately.
 
 Issue the MSP_API_VERSION command to find out if the firmware supports them.
 
-## Mode Ranges
+## Mode Ranges {#mode-ranges}
 
-### MSP_MODE_RANGES
+### MSP_MODE_RANGES {#msp_mode_ranges}
 
 The MSP_MODE_RANGES returns the current auxiliary mode settings from the flight controller. It should be invoked
 before any modification is made to the configuration.
@@ -30,7 +30,7 @@ Unassigned slots have rangeStartStep == rangeEndStep. Each element contains the 
 
 Thus, for a Betaflight firmware with 40 slots 160 bytes would be returned in response to MSP_MODE_RANGES.
 
-### MSP_MODE_RANGES_EXTRA
+### MSP_MODE_RANGES_EXTRA {#msp_mode_ranges_extra}
 
 The MSP_MODE_RANGES_EXTRA returns the extra mode setting parameters from the flight controller. It should be invoked
 in conjunction with MSP_MODE_RANGES before any modification is made to the configuration.
@@ -55,7 +55,7 @@ following fields:
 Thus, for a Betaflight firmware with 20 slots, 61 bytes (including prepended size) would be returned in response to
 MSP_MODE_RANGES_EXTRA.
 
-### MSP_SET_MODE_RANGE
+### MSP_SET_MODE_RANGE {#msp_set_mode_range}
 
 The MSP*SET_MODE_RANGE is used to inform the flight controller of
 auxiliary mode settings. The client \_must* return all auxiliary
@@ -74,7 +74,7 @@ sending this message for all auxiliary slots.
 | rangeStartStep  | uint8 | The start value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100 |
 | rangeEndStep    | uint8 | The end value for this element in 'blocks' of 25 where 0 == 900 and 48 == 2100   |
 
-### Implementation Notes
+### Implementation Notes {#implementation-notes}
 
 - The client should make no assumptions about the number of slots available. Rather, the number should be computed
   from the size of the MSP_MODE_RANGES message divided by the size of the returned data element (4 bytes);
@@ -83,9 +83,9 @@ sending this message for all auxiliary slots.
 - A 'null' return, with all values other than the sequence id set to 0, must be made for all unused slots, up to
   the maximum number of slots calculated from the initial message.
 
-## Adjustment Ranges
+## Adjustment Ranges {#adjustment-ranges}
 
-### MSP_ADJUSTMENT_RANGES
+### MSP_ADJUSTMENT_RANGES {#msp_adjustment_ranges}
 
 The MSP_ADJUSTMENT_RANGES returns the current adjustment range settings from
 the flight controller. It should be invoked before any modification is
@@ -112,7 +112,7 @@ Unassigned slots have rangeStartStep == rangeEndStep. Each element contains the 
 
 Thus, for a Betaflight firmware with 12 slots 72 bytes would be returned in response to MSP_ADJUSTMENT_RANGES,
 
-### MSP_SET_ADJUSTMENT_RANGE
+### MSP_SET_ADJUSTMENT_RANGE {#msp_set_adjustment_range}
 
 The MSP*SET_ADJUSTMENT_RANGE is used to inform the flight controller of
 adjustment range settings. The client \_must* return all adjustment range
@@ -133,7 +133,7 @@ sending this message for all adjustment range slots.
 | adjustmentFunction    | uint8 | See below                                                                        |
 | auxSwitchChannelIndex | uint8 | The Aux channel number used to perform the function (indexed from 0)             |
 
-### MSP_SET_1WIRE
+### MSP_SET_1WIRE {#msp_set_1wire}
 
 The MSP_SET_1WIRE is used to enable serial1wire passthrough
 note: it would be ideal to disable this when armed
@@ -146,7 +146,7 @@ note: it would be ideal to disable this when armed
 | ------ | ----- | -------------------------------------------------------------- |
 | esc id | uint8 | A monotonically increasing ID, from 0 to the number of escs -1 |
 
-#### AdjustmentIndex
+#### AdjustmentIndex {#adjustmentindex}
 
 The FC maintains internal state for each adjustmentStateIndex, currently 4 simultaneous adjustment states are maintained. Multiple adjustment ranges
 can be configured to use the same state but care should be taken not to send multiple adjustment ranges that when active would conflict.
@@ -156,11 +156,11 @@ only one half of the possible channel range each but used the same adjustmentSta
 
 The FC does NOT check for conflicts.
 
-#### AdjustmentFunction
+#### AdjustmentFunction {#adjustmentfunction}
 
 There are many adjustments that can be made, the numbers of them and their use is found in the documentation of the cli `adjrange` command in the 'Inflight Adjustments' section.
 
-### Implementation Notes
+### Implementation Notes {#implementation-notes-1}
 
 - The client should make no assumptions about the number of slots available. Rather, the number should be computed
   from the size of the MSP_ADJUSTMENT_RANGES message divided by the size of the returned data element (6 bytes);
@@ -169,7 +169,7 @@ There are many adjustments that can be made, the numbers of them and their use i
 - A 'null' return, with all values except for the sequence id set to 0, must be made for all unused slots,
   up to the maximum number of slots calculated from the initial message.
 
-## Deprecated MSP
+## Deprecated MSP {#deprecated-msp}
 
 The following MSP commands are replaced by the MSP_MODE_RANGES and
 MSP_SET_MODE_RANGE extensions, and are not recognised by
@@ -178,7 +178,7 @@ Betaflight.
 - MSP_BOX
 - MSP_SET_BOX
 
-## See Also
+## See Also {#see-also}
 
 [Modes](/docs/wiki/guides/current/Modes) describes the user-visible implementation for the Betaflight
 modes extension.

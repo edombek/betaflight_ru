@@ -1,12 +1,12 @@
-# Bus and External Device Drivers
+# Bus and External Device Drivers {#bus-and-external-device-drivers}
 
 Betaflight makes a distinction between external devices and the bus on which they reside. For example each type of gyro will have a device driver which understands the register map of the gyro, and accesses to those registers will be made via a bus driver, either I2C or SPI. A device instance is represented by a `extDevice_t` structure which references a `busDevice_t` structure corresponding to the bus instance via which the device is accesses.
 
-## Bus Agnostic Device Access Routines
+## Bus Agnostic Device Access Routines {#bus-agnostic-device-access-routines}
 
 There are a common set of device access functions which are bus agnostic. In each case the device instance handle `dev` is passed to indicate the device to access, and from this the appropriate bus instance is selected.
 
-### Access routines where the register is accessed directly
+### Access routines where the register is accessed directly {#access-routines-where-the-register-is-accessed-directly}
 
 These write routines do not mask the value in `reg`.
 
@@ -34,7 +34,7 @@ bool busRawReadRegisterBufferStart(const extDevice_t *dev, uint8_t reg, uint8_t 
 
 Read `length` bytes into the buffer at `*data` from the register offset `reg`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
 
-### Write routines where the register number is masked with `0x7f`
+### Write routines where the register number is masked with `0x7f` {#write-routines-where-the-register-number-is-masked-with-0x7f}
 
 It is common to indicate a read from an SPI register by setting but 7 (`0x80`) of the register number. There are therefore a number of routines which clear this bit to indicate a write. I2C register addresses are only 7 bits with an explicit read/write bit.
 
@@ -50,7 +50,7 @@ bool busWriteRegisterStart(const extDevice_t *dev, uint8_t reg, uint8_t data);
 
 Write the value `data` to the register offset `reg` logically anded with `0x7f`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
 
-### Read routines where the register is ORed with `0x80`
+### Read routines where the register is ORed with `0x80` {#read-routines-where-the-register-is-ored-with-0x80}
 
 It is common to indicate a read from an SPI register by setting but 7 (`0x80`) of the register number. There are therefore a number of routines which set this bit to indicate a read. I2C register addresses are only 7 bits with an explicit read/write bit.
 
@@ -72,7 +72,7 @@ bool busReadRegisterBufferStart(const extDevice_t *dev, uint8_t reg, uint8_t *da
 
 Read `length` bytes into the buffer at `*data` from the register offset `reg` logically anded with `0x80`. If the device is on an I2C bus this call is non-blocking and merely starts the access, hence the name suffix.
 
-## I2C Specific Access
+## I2C Specific Access {#i2c-specific-access}
 
 I2C bus accesses are slow and therefore, except during startup device initialisation, the use of blocking accesses should be avoided. Therefore the `bus...Start()` routines should be used which use interrupts to handle the transfer in the background. The barometer driver is a good example of how I2C devices accesses should be performed, with a state machine used so that accesses are started in one state, and the processing of the result of a read, or launching the next write waits until the next state.
 
@@ -90,7 +90,7 @@ void i2cBusDeviceRegister(const extDevice_t *dev);
 
 A call to `i2cBusDeviceRegister` simply increments a count of the number of I2C devices in use.
 
-## SPI Specific Access
+## SPI Specific Access {#spi-specific-access}
 
 SPI attached devices are accessed at higher speed and therefore may be accessed using blocking read/writes, however longer transfers or accesses requiring multiple transfers are better performed using DMA transfers under interrupt control.
 

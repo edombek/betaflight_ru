@@ -1,10 +1,10 @@
-# DisplayPort MSP Extensions
+# DisplayPort MSP Extensions {#displayport-msp-extensions}
 
 Betaflight supports what is sometimes referred to as Canvas Mode whereby the OSD can send arbitrary character strings to be displayed at given screen coordinates.
 
-## DisplayPort MSP commands
+## DisplayPort MSP commands {#displayport-msp-commands}
 
-### MSP_SET_OSD_CANVAS
+### MSP_SET_OSD_CANVAS {#msp_set_osd_canvas}
 
 The MSP_SET_OSD_CANVAS command is sent by the VTX, or display device, to the FC to indicate the size of the canvas available to the DisplayPort rendering when in HD mode. HD mode, as is indicated by `vcd_video_system = HD` is automatically set on reception of this command.
 
@@ -26,7 +26,7 @@ sequenceDiagram
     FC->>VTX: MSP request success
 ```
 
-### MSP_OSD_CANVAS
+### MSP_OSD_CANVAS {#msp_osd_canvas}
 
 The MSP_OSD_CANVAS command is sent by the configurator to the FC to determine the size of the canvas available to the DisplayPort rendering when in HD mode. This is then used on the OSD tab to show the correct number of rows/columns when editing the OSD element positions.
 
@@ -51,7 +51,7 @@ sequenceDiagram
     Configurator->>Preview: OSD Preview pane resized
 ```
 
-### MSP_DISPLAYPORT
+### MSP_DISPLAYPORT {#msp_displayport}
 
 The MSP_DISPLAYPORT command is sent by the FC to the display device/VTX to perform a DisplayPort operation.
 
@@ -61,27 +61,27 @@ The MSP_DISPLAYPORT command is sent by the FC to the display device/VTX to perfo
 
 One of the following sub-commands will then follow.
 
-## DisplayPort sub-commands
+## DisplayPort sub-commands {#displayport-sub-commands}
 
-#### MSP_DP_HEARTBEAT
+#### MSP_DP_HEARTBEAT {#msp_dp_heartbeat}
 
 | Command          | Msg Id | Notes                                                            |
 | ---------------- | ------ | ---------------------------------------------------------------- |
 | MSP_DP_HEARTBEAT | 0      | Prevent OSD Slave boards from displaying a 'disconnected' status |
 
-#### MSP_DP_RELEASE
+#### MSP_DP_RELEASE {#msp_dp_release}
 
 | Command        | Msg Id | Notes                                                                                                   |
 | -------------- | ------ | ------------------------------------------------------------------------------------------------------- |
 | MSP_DP_RELEASE | 1      | Clears the display and allows local rendering on the display device based on telemetry information etc. |
 
-#### MSP_DP_CLEAR_SCREEN
+#### MSP_DP_CLEAR_SCREEN {#msp_dp_clear_screen}
 
 | Command             | Msg Id | Notes             |
 | ------------------- | ------ | ----------------- |
 | MSP_DP_CLEAR_SCREEN | 2      | Clear the display |
 
-#### MSP_DP_WRITE_STRING
+#### MSP_DP_WRITE_STRING {#msp_dp_write_string}
 
 | Command             | Msg Id | Notes          |
 | ------------------- | ------ | -------------- |
@@ -103,19 +103,19 @@ The `attribute` parameter is encoded thus.
 | Reserved                   | 2 - 5 | Must be 0                                                     |
 | Font number                | 0 - 1 | Selects one of four fonts, each of 256 8 bit characters       |
 
-#### MSP_DP_DRAW_SCREEN
+#### MSP_DP_DRAW_SCREEN {#msp_dp_draw_screen}
 
 | Command            | Msg Id | Notes                                                              |
 | ------------------ | ------ | ------------------------------------------------------------------ |
 | MSP_DP_DRAW_SCREEN | 4      | Triggers the display of a frame after it has been cleared/rendered |
 
-#### MSP_DP_OPTIONS
+#### MSP_DP_OPTIONS {#msp_dp_options}
 
 | Command        | Msg Id | Notes                                                                                                                                                                                                            |
 | -------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | MSP_DP_OPTIONS | 5      | Not used by Betaflight. Used by INAV and Ardupilot to set display resolution. 0 = SD (30x16), 1 = HD (50x18), 2 = 30x16 SD grid centered in an HD 50x18 grid (HDZero uses), 3 = 60x22 ( used by INAV / DJI WTF ) |
 
-#### MSP_DP_SYS
+#### MSP_DP_SYS {#msp_dp_sys}
 
 | Command    | Msg Id | Notes                                                                  |
 | ---------- | ------ | ---------------------------------------------------------------------- |

@@ -1,21 +1,21 @@
-# Building in Arch Linux {#building-in-arch-linux}
+# Сборка в Arch Linux {#building-in-arch-linux}
 
-To build BetaFlight, first the ARM toolchain has to be installed:
+Чтобы собрать BetaFlight, сначала нужно установить инструментарий ARM:
 
-## Setup GNU ARM Toolchain {#setup-gnu-arm-toolchain}
+## Установка инструментария GNU ARM {#setup-gnu-arm-toolchain}
 
 ```bash
 pacman -S arm-none-eabi-gcc arm-none-eabi-newlib arm-none-eabi-binutils
 ```
 
-For running tests, the `libblocksruntime` package from the AUR also has to be installed:
+Для запуска тестов также нужно установить пакет `libblocksruntime` из AUR:
 
 ```bash
 trizen -S libblocksruntime
 ```
 
-At the time of writing, the repository version of GCC is 9.2.0, unlike 9.2.1 which BetaFlight expects.
-If you get the following error, you can override the GCC version in `make/locak.mk` before proceeding:
+На момент написания версия GCC в репозитории — 9.2.0, тогда как BetaFlight ожидает 9.2.1.
+Если вы получаете следующую ошибку, перед продолжением можно переопределить версию GCC в `make/locak.mk`:
 
 ```bash
 $ make
@@ -23,9 +23,9 @@ make/tools.mk:301: *** **ERROR** your arm-none-eabi-gcc is '9.2.0', but '9.2.1' 
 $ echo "GCC_REQUIRED_VERSION = 9.2.0" >> make/local.mk
 ```
 
-## Building {#building}
+## Сборка {#building}
 
-After the ARM toolchain is installed, you should be able to build from source.
+После установки инструментария ARM вы сможете собирать проект из исходников.
 
 ```bash
 cd src
@@ -35,7 +35,7 @@ make configs
 make MATEKF411
 ```
 
-You'll see a set of files being compiled, and finally linked, yielding both an ELF and then a HEX:
+Вы увидите, как компилируется набор файлов и выполняется компоновка, в результате которой получаются ELF и затем HEX:
 
 ```
 ...
@@ -46,25 +46,25 @@ total 1516
 drwxr-xr-x 3 s-ol s-ol    4096 Jan 11 12:04 main/
 ```
 
-You can use the Betaflight-Configurator to flash the `obj/betaflight_4.4.2_MATEKF411.hex` file.
+Прошить файл `obj/betaflight_4.4.2_MATEKF411.hex` можно через Betaflight-Configurator.
 
-## Serial and DFU Permissions {#serial-and-dfu-permissions}
+## Разрешения для последовательных портов и DFU {#serial-and-dfu-permissions}
 
-To flash a target with the Betaflight App, your user needs access to the flight controller's serial port and to its DFU bootloader.
+Чтобы прошить таргет через приложение Betaflight, ваш пользователь должен иметь доступ к последовательному порту полётного контроллера и к его DFU-загрузчику.
 
-Serial ports (`/dev/ttyACM*` for the flight controller's own USB port, `/dev/ttyUSB*` for USB-to-serial adapters) belong to the `uucp` group on Arch. Add yourself to it:
+Последовательные порты (`/dev/ttyACM*` для собственного USB-порта полётного контроллера, `/dev/ttyUSB*` для USB-переходников) в Arch принадлежат группе `uucp`. Добавьте себя в неё:
 
 ```bash
 sudo usermod -aG uucp $USER
 ```
 
-If ModemManager is installed, it can grab the flight controller's serial port right after it is plugged in. Stop it, or remove it if you do not need it for a cellular modem:
+Если установлен ModemManager, он может захватить последовательный порт полётного контроллера сразу после подключения. Остановите его или удалите, если он не нужен для сотового модема:
 
 ```bash
 sudo systemctl disable --now ModemManager.service
 ```
 
-DFU devices need a udev rule. The `uaccess` tag grants access to the user logged in at the machine, so no extra group is needed:
+Устройствам DFU нужно правило udev. Тег `uaccess` даёт доступ пользователю, вошедшему за машиной, поэтому дополнительная группа не нужна:
 
 ```bash
 sudo tee /etc/udev/rules.d/70-betaflight-dfu.rules > /dev/null <<'EOF'
@@ -86,18 +86,18 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="000f", TAG+="uacce
 EOF
 ```
 
-Keep each comment on its own line: udev rejects a rule line that ends in a comment and silently skips that rule. The file number must stay below 73, because systemd applies `uaccess` in `73-seat-late.rules` and ignores a tag added by a later file.
+Каждый комментарий должен быть на отдельной строке: udev отвергает строку правила, заканчивающуюся комментарием, и молча пропускает такое правило. Номер файла должен быть меньше 73, потому что systemd применяет `uaccess` в `73-seat-late.rules` и игнорирует тег, добавленный более поздним файлом.
 
-Reload the rules, then log out and back in so the group change takes effect:
+Перезагрузите правила, затем выйдите из системы и войдите снова, чтобы изменение группы вступило в силу:
 
 ```bash
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-## Updating and rebuilding {#updating-and-rebuilding}
+## Обновление и пересборка {#updating-and-rebuilding}
 
-Navigate to the local betaflight repository and use the following steps to pull the latest changes and rebuild your version of betaflight:
+Перейдите в локальный репозиторий betaflight и выполните следующие шаги, чтобы получить последние изменения и пересобрать свою версию betaflight:
 
 ```bash
 cd src/betaflight

@@ -1,26 +1,26 @@
-# Hardware Debugging In Eclipse {#hardware-debugging-in-eclipse}
+# Отладка аппаратного обеспечения в Eclipse {#hardware-debugging-in-eclipse}
 
-Build a binary with debugging information using command line or via Eclipse make target.
+Соберите двоичный файл с отладочной информацией из командной строки или через make-цель Eclipse.
 
-Example Eclipse make target
+Пример make-цели Eclipse
 
 ![](../assets/eclipse-gdb-debugging/make%201%20-%20OLIMEXINO%20GDB.PNG)
 
-# GDB and OpenOCD {#gdb-and-openocd}
+# GDB и OpenOCD {#gdb-and-openocd}
 
-start openocd
+запустите openocd
 
-Create a new debug configuration in eclipse :
-![connect to openocd](http://i.imgur.com/somJLnq.png)
-![use workspace default](http://i.imgur.com/LTtioaF.png)
+Создайте в Eclipse новую конфигурацию отладки:
+![подключение к openocd](http://i.imgur.com/somJLnq.png)
+![использовать значение workspace по умолчанию](http://i.imgur.com/LTtioaF.png)
 
-you can control openocd with a telnet connection:
+управлять openocd можно через подключение telnet:
 
 ```
 telnet localhost 4444
 ```
 
-stop the board, flash the firmware, restart:
+остановите плату, прошейте прошивку, перезапустите:
 
 ```
 	reset halt
@@ -36,33 +36,33 @@ stop the board, flash the firmware, restart:
 	reset halt
 ```
 
-A this point you can launch the debug in Eclipse.
+Теперь можно запустить отладку в Eclipse.
 ![](http://i.imgur.com/u7wDgxv.png)
 
-# GDB and J Link {#gdb-and-j-link}
+# GDB и J Link {#gdb-and-j-link}
 
-Here are some screenshots showing Hydra's configuration of Eclipse (Kepler)
+Ниже приведены скриншоты конфигурации Eclipse (Kepler) от Hydra
 
-If you use cygwin to build the binaries then be sure to have configured your common `Source Lookup Path`, `Path Mappings` first, like this:
+Если вы собираете двоичные файлы через cygwin, сначала настройте общие `Source Lookup Path` и `Path Mappings`, вот так:
 
 ![](../assets/eclipse-gdb-debugging/config%207.PNG)
 
-Create a new `GDB Hardware Debugging` launch configuration from the `Run` menu
+Создайте новую конфигурацию запуска `GDB Hardware Debugging` из меню `Run`
 
-It's important to have build the executable compiled with GDB debugging information first.
-Select the appropriate .elf file (not hex file) - In these examples the target platform is an OLIMEXINO.
+Важно сначала собрать исполняемый файл с отладочной информацией для GDB.
+Выберите нужный файл .elf (не hex) — в этих примерах целевая платформа — OLIMEXINO.
 
-DISABLE auto-build
+ОТКЛЮЧИТЕ автоматическую сборку
 
 ![](../assets/eclipse-gdb-debugging/config%201.PNG)
 
-Choose the appropriate gdb executable - ideally from the same toolchain that you use to build the executable.
+Выберите подходящий исполняемый файл gdb — желательно из того же инструментария, которым собирался файл.
 
 ![](../assets/eclipse-gdb-debugging/config%202.PNG)
 
-Configure Startup as follows
+Настройте Startup следующим образом
 
-Initialization commands
+Команды инициализации
 
 ```
 target remote localhost:2331
@@ -79,7 +79,7 @@ monitor reset
 
 ![](../assets/eclipse-gdb-debugging/config%204.PNG)
 
-It may be useful to specify run commands too:
+Может быть полезно также указать команды запуска:
 
 ```
 monitor reg r13 = (0x00000000)
@@ -89,34 +89,34 @@ continue
 
 ![](../assets/eclipse-gdb-debugging/config%2013.PNG)
 
-If you use cygwin an additional entry should be shown on the Source tab (not present in this screenshot)
+При использовании cygwin на вкладке Source должен появиться дополнительный пункт (на этом скриншоте его нет)
 
 ![](../assets/eclipse-gdb-debugging/config%205.PNG)
 
-Nothing to change from the defaults on the Common tab
+На вкладке Common ничего менять от значений по умолчанию не нужно
 
 ![](../assets/eclipse-gdb-debugging/config%206.PNG)
 
-Start up the J-Link server in USB mode
+Запустите сервер J-Link в режиме USB
 
 ![](../assets/eclipse-gdb-debugging/config%209.PNG)
 
-If it connects to your target device it should look like this
+При подключении к целевому устройству это должно выглядеть так
 
 ![](../assets/eclipse-gdb-debugging/config%2010.PNG)
 
-From Eclipse launch the application using the Run/Debug Configurations..., Eclipse should upload the compiled file to the target device which looks like this
+Запустите приложение из Eclipse через Run/Debug Configurations..., Eclipse должен загрузить скомпилированный файл в целевое устройство — это выглядит так
 
 ![](../assets/eclipse-gdb-debugging/config%2011.PNG)
 
-When it's running the J-Link server should look like this.
+Когда он работает, сервер J-Link должен выглядеть так.
 
 ![](../assets/eclipse-gdb-debugging/config%2012.PNG)
 
-Then finally you can use Eclipse debug features to inspect variables, memory, stacktrace, set breakpoints, step over code, etc.
+И наконец, вы можете использовать отладочные возможности Eclipse для просмотра переменных, памяти, стека вызовов, установки точек останова, пошагового выполнения кода и т. п.
 
 ![](../assets/eclipse-gdb-debugging/debugging.PNG)
 
-If Eclipse can't find your breakpoints and they are ignored then check your path mappings (if using cygwin) or use the other debugging launcher as follows. Note the 'Select other...' at the bottom of the configuration window.
+Если Eclipse не находит точки останова и игнорирует их, проверьте сопоставления путей (при использовании cygwin) или воспользуйтесь другим отладчиком, как показано ниже. Обратите внимание на пункт 'Select other...' внизу окна конфигурации.
 
 ![](../assets/eclipse-gdb-debugging/config%208%20-%20If%20breakpoints%20do%20not%20work.PNG)

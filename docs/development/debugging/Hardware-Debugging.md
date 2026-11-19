@@ -1,57 +1,57 @@
-# Hardware Debugging {#hardware-debugging}
+# Отладка аппаратного обеспечения {#hardware-debugging}
 
-The code can be compiled with debugging information, you can then upload a debug version to a board via a JLink/St-Link debug adapter and step through the code in your IDE.
+Код можно скомпилировать с отладочной информацией, затем загрузить отладочную версию в плату через адаптер JLink/St-Link и пошагово выполнять код в своей IDE.
 
-More information about the necessary hardware and setting up the eclipse IDE can be found [here](/docs/development/debugging/Hardware-Debugging-in-Eclipse)
+Подробнее о необходимом оборудовании и настройке IDE Eclipse — [здесь](/docs/development/debugging/Hardware-Debugging-in-Eclipse)
 
-A guide for visual studio can be found here:
+Руководство для Visual Studio находится здесь:
 http://visualgdb.com/tutorials/arm/st-link/
 
-This video is also helpful in understanding the process:
+Это видео также помогает понять процесс:
 https://www.youtube.com/watch?v=kjvqySyNw20
 
-## Hardware {#hardware}
+## Оборудование {#hardware}
 
-Various debugging hardware solutions exist, the Segger J-Link clones are cheap and are known to work on Windows with both the Naze and Olimexino platforms.
+Существуют разные решения для отладки; клоны Segger J-Link дешевы и, как известно, работают в Windows с платформами Naze и Olimexino.
 
-### J-Link devices {#j-link-devices}
+### Устройства J-Link {#j-link-devices}
 
-Segger make excellent debuggers and debug software.
+Segger выпускает превосходные отладчики и отладочное ПО.
 
-The Segger J-Link GDB server can be obtained from here.
+Сервер Segger J-Link GDB можно получить здесь.
 
 http://www.segger.com/jlink-software.html
 
-#### Segger J-Link EDU version, for hobbyists and educational use. {#segger-j-link-edu-version-for-hobbyists-and-educational-use}
+#### Версия Segger J-Link EDU для хобби и обучения {#segger-j-link-edu-version-for-hobbyists-and-educational-use}
 
 ![Segger J-Link EDU](../assets/hardware/j-link-edu.jpg)
 
 https://www.segger.com/j-link-edu.html
 
-#### USB-MiniJTAG J-Link JTAG/SWD Debugger/Emulator {#usb-minijtag-j-link-jtagswd-debuggeremulator}
+#### Отладчик/эмулятор USB-MiniJTAG J-Link JTAG/SWD {#usb-minijtag-j-link-jtagswd-debuggeremulator}
 
 http://www.hotmcu.com/usbminijtag-jlink-jtagswd-debuggeremula%E2%80%8Btor-p-29.html?cPath=3_25&zenid=fdefvpnod186umrhsek225dc10
 
 ![THAOYU USB-MiniJTAG](../assets/hardware/THAOYU-USB-MiniJTAG.jpg)
 
-##### ARM-JTAG-20-10 adapter {#arm-jtag-20-10-adapter}
+##### Адаптер ARM-JTAG-20-10 {#arm-jtag-20-10-adapter}
 
 https://www.olimex.com/Products/ARM/JTAG/ARM-JTAG-20-10/
 http://uk.farnell.com/jsp/search/productdetail.jsp?sku=2144328
 
 ![OLIMEX ARM JTAG ADAPTER](../assets/hardware/OLIMEX-ARM-JTAG-ADAPTER-2144328-40.jpg)
 
-#### CJMCU-STM32 Singlechip Development Board Jlink Downloader Jlink ARM Programmer {#cjmcu-stm32-singlechip-development-board-jlink-downloader-jlink-arm-programmer}
+#### Отладочная плата CJMCU-STM32 с загрузчиком Jlink, программатор Jlink ARM {#cjmcu-stm32-singlechip-development-board-jlink-downloader-jlink-arm-programmer}
 
-![CJMCU-STM32 Jlink ARM Programmer Front](../assets/hardware/cjmcu-jlink-front.jpg)
+![Программатор CJMCU-STM32 Jlink ARM, вид спереди](../assets/hardware/cjmcu-jlink-front.jpg)
 
-![CJMCU-STM32 Jlink ARM Programmer Back](../assets/hardware/cjmcu-jlink-back.jpg)
+![Программатор CJMCU-STM32 Jlink ARM, вид сзади](../assets/hardware/cjmcu-jlink-back.jpg)
 
 http://www.goodluckbuy.com/cjmcu-stm32-singlechip-development-board-jlink-downloader-jlink-arm-programmer.html
 
-### STLink V2 devices {#stlink-v2-devices}
+### Устройства STLink V2 {#stlink-v2-devices}
 
-STLink V2 devices can be used too, via OpenOCD.
+Устройства STLink V2 тоже можно использовать — через OpenOCD.
 
 #### CEPark STLink V2 {#cepark-stlink-v2}
 
@@ -59,42 +59,42 @@ STLink V2 devices can be used too, via OpenOCD.
 
 http://www.goodluckbuy.com/cepark-stlink-st-link-v2-emulator-programmer-stm8-stm32-downloader.html
 
-## Compilation options {#compilation-options}
+## Параметры компиляции {#compilation-options}
 
-use `DEBUG=GDB` make argument.
+используйте аргумент make `DEBUG=GDB`.
 
-You may find that if you compile all the files with debug information on that the program is too big to fit on the target device. If this happens you have some options:
+Может оказаться, что при компиляции всех файлов с отладочной информацией программа слишком велика для целевого устройства. В этом случае есть варианты:
 
-- Compile all files without debug information (`make clean`, `make ...`), then re-save or `touch` the files you want to be able to step though and then run `make DEBUG=GDB`. This will then re-compile the files you're interested in debugging with debugging symbols and you will get a smaller binary file which should then fit on the device.
-- You could use a development board such as an PORT103R, development boards often have more flash rom.
+- Скомпилируйте все файлы без отладочной информации (`make clean`, `make ...`), затем пересохраните или выполните `touch` для файлов, которые хотите отлаживать по шагам, и запустите `make DEBUG=GDB`. Интересующие вас файлы перекомпилируются с отладочными символами, и вы получите меньший двоичный файл, который должен поместиться на устройство.
+- Можно использовать отладочную плату вроде PORT103R — у отладочных плат часто больше флеш-памяти.
 
 ## OSX {#osx}
 
-### Install OpenOCD via Brew {#install-openocd-via-brew}
+### Установка OpenOCD через Brew {#install-openocd-via-brew}
 
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 brew install openocd
 
-### GDB debug server {#gdb-debug-server}
+### Отладочный сервер GDB {#gdb-debug-server}
 
 #### J-Link {#j-link}
 
 ##### Windows {#windows}
 
-Run the Launch the J-Link GDB Server program and configure using UI.
+Запустите программу J-Link GDB Server и настройте её через интерфейс.
 
 #### OpenOCD {#openocd}
 
 ##### Windows {#windows-1}
 
-STM32F103 targets
+Таргеты STM32F103
 
 ```
 "C:\Program Files (x86)\UTILS\openocd-0.8.0\bin-x64\openocd-x64-0.8.0.exe" -f interface/stlink-v2.cfg -f target/stm32f1x_stlink.cfg
 ```
 
-STM32F30x targets
+Таргеты STM32F30x
 
 ```
 "C:\Program Files (x86)\UTILS\openocd-0.8.0\bin-x64\openocd-x64-0.8.0.exe" -f scripts\board\stm32f3discovery.cfg
@@ -102,7 +102,7 @@ STM32F30x targets
 
 ##### OSX/Linux {#osxlinux}
 
-STM32F30x targets
+Таргеты STM32F30x
 
 ```
 	openocd -f /usr/share/openocd/scripts/board/stm32vldiscovery.cfg
