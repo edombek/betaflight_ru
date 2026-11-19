@@ -10,28 +10,28 @@ id: ELINF405
   - STM32F405
 - IMU
   - ICM-20602
-- Motor Outputs
-  - 4 outputs
+- Выходы моторов
+  - 4 выхода
 - OSD
 - VCP
-- Hardware UARTS :
-  - UART1 - Serial RX,
-  - UART3 - Inverted Smart Port,
-  - UART4 - General use
-  - UART6 - General use
-  - Soft Serial 1 - Smart Port
-  - Soft Serial 2 - ESC Telemetry
-- Black box
-  - SPI 16MB
-- LED Strip
-- Integrated Voltage Regulator
-  - 5V , 3A
-- Include Load Switch (VTX Real Pit Mode)
-  - -30V , -30A (VTX or LED On / Off)
-- Include Low Pass LC filter
-- Buttons
+- Аппаратные UART:
+  - UART1 — Serial RX,
+  - UART3 — инвертированный Smart Port,
+  - UART4 — общего назначения
+  - UART6 — общего назначения
+  - Soft Serial 1 — Smart Port
+  - Soft Serial 2 — телеметрия ESC
+- Blackbox
+  - SPI 16 МБ
+- LED-лента
+- Встроенный стабилизатор напряжения
+  - 5V, 3A
+- Встроенный нагрузочный ключ (режим Real Pit для VTX)
+  - -30V, -30A (вкл/выкл VTX или LED)
+- Встроенный LC-фильтр нижних частот
+- Кнопки
   - Boot
 
 ## Распиновка {#pinouts}
 
-![Elin F405 Pinout](images/ElinF405_pinout.jpg)
+![Распиновка Elin F405](images/ElinF405_pinout.jpg)

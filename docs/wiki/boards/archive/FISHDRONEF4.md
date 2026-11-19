@@ -1,6 +1,6 @@
 ### Описание {#description}
 
-The FishDroneTeam F4 Tower Flight Controller is an integrated flight controller and OSD and VTX specifically designed for ease of use and outstanding flight performance. The SPI-connected ICM20602 inertial motion sensor was chosen for it's high reliability, accuracy and update speed. This board has no problem running fast loop times and ESC protocols. There is an onboard barometer for altitude sensing along with an On Screen Display (OSD) chip directly connected to the main processor (MCU). This tight integration between the MCU and the OSD enables fast updates to the display and easy configuration of the OSD, which is managed straight from the BetaFlight configuration tool. You no longer need to worry about the extra hassle of configuring your OSD with a USB/UART adapter and 3rd party configuration tool, it's all built into the flight control software.
+FishDroneTeam F4 Tower Flight Controller — это объединённые полётный контроллер, OSD и VTX, специально рассчитанные на простоту использования и отличную лётную производительность. Инерциальный датчик ICM20602 подключён по SPI и выбран за высокую надёжность, точность и скорость обновления. Плата без проблем работает с малым временем цикла и протоколами ESC. На плате есть барометр для измерения высоты и микросхема экранного меню (OSD), подключённая напрямую к основному процессору (MCU). Такая тесная интеграция MCU и OSD обеспечивает быстрое обновление изображения и простую настройку OSD прямо из конфигуратора BetaFlight. Больше не нужно возиться с USB/UART-адаптером и сторонним конфигуратором — всё встроено в программное обеспечение контроллера.
 
 ---
 
@@ -8,35 +8,35 @@ The FishDroneTeam F4 Tower Flight Controller is an integrated flight controller 
 
 - MCU : STM32F405RGT6
 - IMU : ICM-20602 (SPI)
-- IMU Interrupt : Yes
-- Compass & Baro : no support it (only designed for fpv)
-- VCP : Yes
-- OSD : Yes, BetaFlight OSD (BFOSD)
-- VTX : Yes
-- Blackbox : Yes ( 16MB Flash or TF support )
+- Прерывание IMU: Да
+- Компас и баро: не поддерживаются (плата рассчитана только на FPV)
+- VCP: Да
+- OSD: Да, BetaFlight OSD (BFOSD)
+- VTX: Да
+- Blackbox: Да (флеш-память 16 МБ или TF-карта)
 - Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется
-- Integrated Voltage Regulator: Yes, support for 2S-6S battery
-- Buttons : 1 - DFU
-- Brushed Motor Mosfets : No
-- UART : UART1 & UART3 & UART6
+- Встроенный стабилизатор напряжения: Да, для батареи 2S–6S
+- Кнопки: 1 — DFU
+- Мосфеты коллекторных моторов: нет
+- UART: UART1, UART3 и UART6
 
 ---
 
 ### Возможности {#features}
 
-- All in one design
-- STM32F405 32-bit processor at 168MHz, 1Mb flash, 192kb ram
-- ICM-20602 MPU connected via SPI
-- Micro USB connectivity using STM Virtual Communications Port
-- Serial or PPM input (does not support individual PWM channel input)
-- Has outputs for up to 4 ESCs
-- Tactile button for booting to STM boot loader
-- Built in inverter for SmartPort (UART3)
-- Built in inverter for SBUS input (UART6)
-- Onboard 16mb Flash
-- Current Sensor : Not implemented
-- BlHeli passthrough : Yes
-- WS2811 Led Strip : Yes
+- Конструкция «всё в одном»
+- 32-битный процессор STM32F405 на 168 МГц, 1 МБ флеш-памяти, 192 КБ RAM
+- MPU ICM-20602 подключён по SPI
+- Подключение по micro USB через виртуальный COM-порт STM
+- Вход Serial или PPM (отдельные каналы PWM не поддерживаются)
+- Есть выходы до 4 ESC
+- Тактовая кнопка для загрузки в загрузчик STM
+- Встроенный инвертор для SmartPort (UART3)
+- Встроенный инвертор для входа SBUS (UART6)
+- Встроенная флеш-память 16 МБ
+- Датчик тока: не реализован
+- Passthrough BLHeli: Да
+- LED-лента WS2811: Да
 - Бипер: Да
 - Транспондер: Нет
 
@@ -46,15 +46,15 @@ The FishDroneTeam F4 Tower Flight Controller is an integrated flight controller 
 
 ---
 
-### Аппаратное обеспечение Designs {#hardware-designs}
+### Аппаратные проекты {#hardware-designs}
 
-Аппаратная часть сейчас закрыта. It may be in the future that older revisions will be made publicly available.
+Аппаратная часть сейчас закрыта. Возможно, в будущем старые ревизии будут открыты.
 
 ---
 
-### Other Resources {#other-resources}
+### Другие ресурсы {#other-resources}
 
-Rcgroups Thread :
+Тема на Rcgroups:
 
 ---
 
@@ -64,7 +64,7 @@ Rcgroups Thread :
 
 ### Изображения {#images}
 
-#### (This is a test version, the official version is coming soon.) {#this-is-a-test-version-the-official-version-is-coming-soon}
+#### (Это тестовая версия, официальная скоро появится.) {#this-is-a-test-version-the-official-version-is-coming-soon}
 
-![Top](https://cloud.githubusercontent.com/assets/10217966/20665049/fa097b0e-b598-11e6-9ddc-8f1ef4cedafd.png)
-![bottom](https://cloud.githubusercontent.com/assets/10217966/20665058/019f9bf0-b599-11e6-8658-aea17a6b8e72.png)
+![Вид сверху](https://cloud.githubusercontent.com/assets/10217966/20665049/fa097b0e-b598-11e6-9ddc-8f1ef4cedafd.png)
+![Вид снизу](https://cloud.githubusercontent.com/assets/10217966/20665058/019f9bf0-b599-11e6-8658-aea17a6b8e72.png)

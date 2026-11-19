@@ -2,111 +2,111 @@
 
 ## Описание {#description}
 
-Beautifully simple STM32F4 based flightcontroller. An F4 replacement for the Naze.
+Простой и красивый полётный контроллер на STM32F4. Замена Naze на F4.
 
-![BlueJayF4 - rev3](https://cloud.githubusercontent.com/assets/6168871/21573427/4e0d21f2-cf38-11e6-893d-73e1eb90bfd0.png)
+![BlueJayF4, ревизия 3](https://cloud.githubusercontent.com/assets/6168871/21573427/4e0d21f2-cf38-11e6-893d-73e1eb90bfd0.png)
 
-Two variants (in multiple revisions). The full size, 36x36mm (30.5x30.5 mounting holes) and a 25x25mm (20x20 mounting holes) mini version.
+Два варианта (в нескольких ревизиях). Полноразмерный 36x36 мм (крепёжные отверстия 30.5x30.5) и мини-версия 25x25 мм (отверстия 20x20).
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
 ### Аппаратное обеспечение {#hardware}
 
 - MCU: STM32F405RTG6
-- IMU: ICM-20602 (SPI) rev4, ICM-20608-G (SPI) rev3 (and mini), and MPU9250 (SPI) rev1 and rev2
+- IMU: ICM-20602 (SPI) в ревизии 4, ICM-20608-G (SPI) в ревизии 3 (и мини), MPU9250 (SPI) в ревизиях 1 и 2
 - Прерывание IMU: Да
-- BARO: Optional on full size, not available on mini.
+- BARO: опционально на полноразмерной, на мини отсутствует.
 - VCP: Да
-- Hardware UARTS: 3 (4 on full size with Quad motor remapping)
-- OSD: Compatible pinouts for MinimOSD on UART3 (stackable) on full size board
-- Blackbox: Yes (16mb rev3, 2mb rev1), SD card for rev2 and rev3 full size (no SD card on mini)
+- Аппаратные UART: 3 (4 на полноразмерной при переназначении моторов квадрокоптера)
+- OSD: совместимые контакты для MinimOSD на UART3 (можно установить этажом) на полноразмерной плате
+- Blackbox: Да (16 МБ в ревизии 3, 2 МБ в ревизии 1), SD-карта в полноразмерных ревизиях 2 и 3 (на мини SD-карты нет)
 - PPM/UART общий: UART6
-- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется (if using pololu on full size), wiring required to vbat supply on PDB if using mini
-- Integrated Voltage Regulator: Pololu piggy back option on full size rev3 and rev4
+- Датчик напряжения батареи: Да, подключён напрямую, монтаж не требуется (если используется Pololu на полноразмерной версии); на мини нужна проводка к питанию VBAT на PDB
+- Встроенный стабилизатор напряжения: опция с надстройкой Pololu на полноразмерных ревизиях 3 и 4
 - Кнопка для перевода платы в режим DFU
 
 ### Возможности {#features}
 
-- Current Sensor: available as ADC input, but requires shunt circuit on PDB or battery cable.
+- Датчик тока: доступен как вход АЦП, но требует шунта на PDB или в кабеле батареи.
 - Passthrough BLHeli: Да
 - LED-лента WS2811: Да (на выходе мотора 5)
 - Транспондер: Нет
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-These boards (full and mini) are available at some online RC stores, and directly from the manufacturer BlueJayRC.
+Эти платы (полноразмерная и мини) продаются в некоторых интернет-магазинах RC и напрямую у производителя BlueJayRC.
 
-Available here: [BlueJayRC.com](https://bluejayrc.com)
+Доступно здесь: [BlueJayRC.com](https://bluejayrc.com)
 
 ## Аппаратные проекты (если доступны) {#hardware-designs-if-available}
 
-Аппаратная часть сейчас закрыта. It may be in the future that older revisions will be made publicly available.
+Аппаратная часть сейчас закрыта. Возможно, в будущем старые ревизии будут открыты.
 
 ## Варианты {#variants}
 
-BlueJayF4 rev1, 2 and 3 - including mini.
+BlueJayF4 ревизий 1, 2 и 3, включая мини.
 
-Rev3 (mini) (there is also a PDB available)
-![bluejayf4-mini](https://cloud.githubusercontent.com/assets/6168871/21573442/6dd9f65e-cf38-11e6-979c-87ccb497e97d.png)
+Ревизия 3 (мини) (также есть PDB)
+![BlueJayF4 мини](https://cloud.githubusercontent.com/assets/6168871/21573442/6dd9f65e-cf38-11e6-979c-87ccb497e97d.png)
 
-Rev3 (Full Size)
-![BlueJayF4 - rev3](https://cloud.githubusercontent.com/assets/6168871/21573427/4e0d21f2-cf38-11e6-893d-73e1eb90bfd0.png)
+Ревизия 3 (полноразмерная)
+![BlueJayF4, ревизия 3](https://cloud.githubusercontent.com/assets/6168871/21573427/4e0d21f2-cf38-11e6-893d-73e1eb90bfd0.png)
 
-![BlueJayF4 - rev3 - bottom](https://cloud.githubusercontent.com/assets/6168871/21573428/4e11abfa-cf38-11e6-9fb7-0153eaf0ff61.jpg)
+![BlueJayF4, ревизия 3, вид снизу](https://cloud.githubusercontent.com/assets/6168871/21573428/4e11abfa-cf38-11e6-9fb7-0153eaf0ff61.jpg)
 
-Rev2 (Full Size)
-![BlueJayF4 - rev2](https://cloud.githubusercontent.com/assets/6168871/21573437/6458d622-cf38-11e6-9195-baab4166d8d4.jpg)
+Ревизия 2 (полноразмерная)
+![BlueJayF4, ревизия 2](https://cloud.githubusercontent.com/assets/6168871/21573437/6458d622-cf38-11e6-9195-baab4166d8d4.jpg)
 
 ## Информация о конфигурации {#configuration-information}
 
 ### Схемы подключения {#wiring-diagrams}
 
-![Wiring Diagram - rev4](/img/boards/bluejayf4/bluejayf4-rev4-wiring.png)
+![Схема подключения, ревизия 4](/img/boards/bluejayf4/bluejayf4-rev4-wiring.png)
 
-![Wiring Diagram - rev3](/img/boards/bluejayf4/bluejayf4-rev3-wiring.jpg)
+![Схема подключения, ревизия 3](/img/boards/bluejayf4/bluejayf4-rev3-wiring.jpg)
 
 ### FrSky Smartport {#frsky-smartport}
 
-Frysky smartport (or s-port) is inverted, and half duplex. You can modify your X4R or XSR by following the procedure here [https://blck.mn/2016/06/smartport-the-frsky-x4rs-and-betaflight/](https://blck.mn/2016/06/smartport-the-frsky-x4rs-and-betaflight/) and here (for a cleaner modification that's easily switchable between inverted and non-inverted) [https://blck.mn/2016/12/smartport-frsky-x4rs-and-betaflight-part-2/](https://blck.mn/2016/12/smartport-frsky-x4rs-and-betaflight-part-2/)
+FrSky SmartPort (или S.Port) инвертирован и работает в полудуплексе. Приёмник X4R или XSR можно доработать по инструкции здесь [https://blck.mn/2016/06/smartport-the-frsky-x4rs-and-betaflight/](https://blck.mn/2016/06/smartport-the-frsky-x4rs-and-betaflight/) и здесь (более аккуратная доработка с простым переключением между инвертированным и неинвертированным режимом) [https://blck.mn/2016/12/smartport-frsky-x4rs-and-betaflight-part-2/](https://blck.mn/2016/12/smartport-frsky-x4rs-and-betaflight-part-2/)
 
-For rev3 users, the addition of a diode on UART1, and the use of the builds in BF3.1 or later allow direct connection of s-port without modifying your RX unit.
+В ревизии 3 добавление диода на UART1 и использование сборок BF3.1 или новее позволяют подключать S.Port напрямую, не дорабатывая приёмник.
 
 ![](https://cloud.githubusercontent.com/assets/6168871/21573182/a800cbbc-cf35-11e6-90a5-ccdb9159eec1.png)
 
-You will need to run the following in the CLI:
+В CLI нужно выполнить следующую команду:
 
 `set sport_halfduplex=OFF`
 
-### Serial Wire Debug {#serial-wire-debug}
+### Отладка Serial Wire {#serial-wire-debug}
 
-Serial Wire Debug output is located on the bottom of the board, and provides a pin out compatible with STM32Fx discovery boards to be used as a SWD adapter:
+Выход Serial Wire Debug расположен на обратной стороне платы и имеет распиновку, совместимую с отладочными платами STM32Fx, что позволяет использовать их как адаптер SWD:
 
-![Wiring Diagram - rev4 SWD](/img/boards/bluejayf4/bluejayf4-rev4-wiring-swd.png)
+![Схема подключения SWD, ревизия 4](/img/boards/bluejayf4/bluejayf4-rev4-wiring-swd.png)
 
-![bjf4-swd-rev2](/img/boards/bluejayf4/bluejayf4-rev2-wiring-swd.jpg)
+![BlueJayF4 SWD, ревизия 2](/img/boards/bluejayf4/bluejayf4-rev2-wiring-swd.jpg)
 
-# Known Issues: {#known-issues}
+# Известные проблемы: {#known-issues}
 
-The rev2 requires a resistor mod to prevent the issue of crashing on power up. The rev3 does not have this issue.
+В ревизии 2 требуется доработка резистора, чтобы плата не падала при включении питания. В ревизии 3 этой проблемы нет.
 
-Following the picture below to perform the Rev2 resistor modification:
-![resistor-mod](https://cloud.githubusercontent.com/assets/6168871/17614652/3daa257c-60ab-11e6-8567-ab51625e8e89.png)
+Чтобы выполнить доработку резистора в ревизии 2, ориентируйтесь на рисунок ниже:
+![Доработка резистора](https://cloud.githubusercontent.com/assets/6168871/17614652/3daa257c-60ab-11e6-8567-ab51625e8e89.png)
 
-The rev2 onboard regulator is limited in current capacity, and has been replaced with a pololu piggy back option for greater flexibility.
-![soldered-pololu](https://cloud.githubusercontent.com/assets/6168871/17614559/abe4d650-60aa-11e6-8c85-93ed35a8b04f.jpg)
+Встроенный стабилизатор ревизии 2 ограничен по току, поэтому его заменили надстройкой Pololu для большей гибкости.
+![Припаянный Pololu](https://cloud.githubusercontent.com/assets/6168871/17614559/abe4d650-60aa-11e6-8c85-93ed35a8b04f.jpg)
 
 # Other Resources {#other-resources}
 
 Тема на Rcgroups: http://www.rcgroups.com/forums/showthread.php?t=2593106
 
-# Configuring 4th UART (3.2 and Later) {#configuring-4th-uart-32-and-later}
+# Настройка четвёртого UART (3.2 и новее) {#configuring-4th-uart-32-and-later}
 
-- 4th hardware UART (UART4) is supported on motor outputs 1 and 2, but it is hidden until explicitly turned on by resource commands.
-- Motor outputs 1 and 2 must be remapped to avoid collision with UART4.
+- Четвёртый аппаратный UART (UART4) поддерживается на выходах моторов 1 и 2, но скрыт, пока его явно не включить командами resource.
+- Выходы моторов 1 и 2 нужно переназначить, чтобы избежать конфликта с UART4.
 
-### Example {#example}
+### Пример {#example}
 
-Below is a sequence of resource commands to configure UART4, shift motor outputs by two (Motor 1 to motor output 3, motor 2 to motor output 4 and so on) and use DEBUG pad for LED strip.
+Ниже приведена последовательность команд resource для настройки UART4, сдвига выходов моторов на два (мотор 1 на выход 3, мотор 2 на выход 4 и так далее) и использования площадки DEBUG для LED-ленты.
 
 ```
 # Disable functions on motor outputs 5 and 6 so motors can be shifted by two

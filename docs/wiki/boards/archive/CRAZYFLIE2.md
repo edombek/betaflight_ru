@@ -1,49 +1,49 @@
 ## Описание {#description}
 
-The [Crazyflie 2.0](https://www.bitcraze.io/crazyflie-2/) is a brushed nanocopter development kit sold by [Bitcraze AB](https://www.bitcraze.io/) out of Sweden. The flight controller board is the copter itself - the PCB is X-Shaped and plastic motor mounts slide on to the arms. It features an integrated NRF51822 SoC for Rx.
+[Crazyflie 2.0](https://www.bitcraze.io/crazyflie-2/) — набор для разработки коллекторного нанокоптера, который продаёт шведская [Bitcraze AB](https://www.bitcraze.io/). Полётным контроллером служит сам коптер: PCB имеет X-образную форму, а пластиковые крепления моторов надеваются на лучи. Для приёма встроена система NRF51822 SoC.
 
-The Crazyflie 2.0 has an extensive [expansion deck](https://wiki.bitcraze.io/projects:crazyflie2:expansionboards:index) system with various decks that plug in to the expansion headers to enable various additional functions like buzzers, LEDs, indoor localization, and even an ESC breakout designed for mounting the board on a larger brushless build.
+У Crazyflie 2.0 обширная система [плат расширения](https://wiki.bitcraze.io/projects:crazyflie2:expansionboards:index): разные платы подключаются к разъёмам расширения и добавляют функции вроде биперов, светодиодов, позиционирования в помещении и даже платы разводки ESC, рассчитанной на установку платы в более крупную бесколлекторную сборку.
 
-The board has its own operating system and set of client side tools which enable all the functionality of these decks and the copter. This Betaflight/Cleanflight port is designed to enable the core flying scenarios, and is not necessarily intended to enable the features of all the various decks.
+У платы собственная операционная система и набор клиентских инструментов, которые раскрывают все возможности плат расширения и коптера. Этот порт Betaflight/Cleanflight предназначен для основных сценариев полёта и не обязательно поддерживает функции всех плат расширения.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
 ### Аппаратное обеспечение {#hardware}
 
-- MCU: STM32F405RG (flight control) + NRF51822 (Bluetooth and Nordic ESB Rx)
+- MCU: STM32F405RG (полётный контроллер) + NRF51822 (Bluetooth и приём Nordic ESB)
 - IMU: Invensense MPU9250
 - Прерывание IMU: Да
-- BARO: STM LPS25H (no driver in betaflight yet)
-- Compass: Onboard in MPU9250
+- BARO: STM LPS25H (драйвера в Betaflight пока нет)
+- Компас: встроен в MPU9250
 - USB: STM32 VCP
-- Hardware UARTS: 0 (1 internal bridge from the NRF51822 to the STM32)
-- Software UARTS: 0
+- Аппаратные UART: 0 (1 внутренний мост от NRF51822 к STM32)
+- Программные UART: 0
 - OSD: Нет
-- RC Rx: NRF51822 - Bluetooth or Nordic ESB. Custom defined Rx protocol.
-- FPV Tx: No
+- Приём RC: NRF51822 — Bluetooth или Nordic ESB. Собственный протокол приёма.
+- Передатчик FPV: нет
 - Blackbox: Нет
-- PPM/UART Shared: No
+- Общий PPM/UART: нет
 - Датчик напряжения батареи: нет
 - Мосфеты коллекторных моторов: Да
-- Buttons: Power button connected to NRF51822. Can be used to [Boot into DFU mode](https://wiki.bitcraze.io/projects:crazyflie2:development:dfu)
-- Number of ESC/Motor outputs: 4 Brushed motors
-- Unbuffered Bidirectional ESC out/in-puts: No
-- Status LEDs: LED0/LED1/LED2
-- Active Beeper output: No
-- Passive Beeper output: No
-- LED-strip output:No
-- Sbus inverter: No
-- PDB: Yes, accepts 1S battery
-- Voltage regulator: Yes max 1S input.
-- Filtered power output: No
+- Кнопки: кнопка питания, подключённая к NRF51822. Может использоваться для [загрузки в режим DFU](https://wiki.bitcraze.io/projects:crazyflie2:development:dfu)
+- Число выходов ESC/моторов: 4 коллекторных мотора
+- Небуферизованные двунаправленные входы/выходы ESC: нет
+- Светодиоды состояния: LED0/LED1/LED2
+- Выход активного бипера: нет
+- Выход пассивного бипера: нет
+- Выход LED-ленты: нет
+- Инвертор SBUS: нет
+- PDB: Да, рассчитана на батарею 1S
+- Стабилизатор напряжения: Да, вход максимум 1S.
+- Отфильтрованный выход питания: нет
 
 ### Программное обеспечение {#software}
 
-- Firmware target: CRAZYFLIE2
+- Таргет прошивки: CRAZYFLIE2
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-[Bitcraze AB Online Store](https://store.bitcraze.io/)
+[Интернет-магазин Bitcraze AB](https://store.bitcraze.io/)
 
 [SeeedStudio](https://www.seeedstudio.com/Crazyflie-2.0-p-2103.html)
 
@@ -67,8 +67,8 @@ _(добавьте здесь ссылки на описания плат, по�
 
 ## Другие ресурсы {#other-resources}
 
-[Schematics](https://wiki.bitcraze.io/_media/projects:crazyflie2:hardware:crazyflie_2.0_rev.c_schematics.pdf)
+[Принципиальные схемы](https://wiki.bitcraze.io/_media/projects:crazyflie2:hardware:crazyflie_2.0_rev.c_schematics.pdf)
 
-[Setup Guide on Bitcraze Wiki](https://wiki.bitcraze.io/projects:crazyflie2:development:dfu)
+[Руководство по настройке в вики Bitcraze](https://wiki.bitcraze.io/projects:crazyflie2:development:dfu)
 
 ## Изображение {#image}

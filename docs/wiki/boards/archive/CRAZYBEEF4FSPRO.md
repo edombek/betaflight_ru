@@ -1,11 +1,11 @@
 # CrazyBee F4 FS Pro {#crazybee-f4-fs-pro}
 
-![CrazyBee F4 FS Pro front](images/CrazyBeeF4FSProTop.jpg)
-![CrazyBee F4 FS Pro back](images/CrazyBeeF4FSProBot.jpg)
+![CrazyBee F4 FS Pro, вид спереди](images/CrazyBeeF4FSProTop.jpg)
+![CrazyBee F4 FS Pro, вид сзади](images/CrazyBeeF4FSProBot.jpg)
 
 ## Описание {#description}
 
-CrazyBee F4 FS Pro flight controller is a Highly integrated board(Receiver/4in1 ESC/OSD/Current Sensor) for 1~2S Whoop brushless racing drone.
+Полётный контроллер CrazyBee F4 FS Pro — высокоинтегрированная плата (приёмник/4-in-1 ESC/OSD/датчик тока) для бесколлекторного гоночного Whoop-дрона на 1–2S.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
@@ -16,9 +16,9 @@ CrazyBee F4 FS Pro flight controller is a Highly integrated board(Receiver/4in1 
 - OSD: Betaflight OSD
 - Датчик напряжения батареи: да
 - Питание: вход для батареи 1-2S (пост. ток 3.5-8.7V)
-- Built-in 5V 1A Buck / Boost with LC filter
+- Встроенный Buck/Boost 5V 1A с LC-фильтром
 - Встроенный датчик тока: макс. 28A, масштаб измерителя тока 1175
-- Built-in SPI Flysky receiver with telemetry(AFHDS/AFHDS2A switchable)
+- Встроенный SPI-приёмник Flysky с телеметрией (переключение AFHDS/AFHDS2A)
 - Встроенный инвертор для SBUS (при использовании внешнего RX) на UART1 RX
 - Встроенный 4-in-1 ESC Blheli_s: макс. 5A на ESC (EMF8BB21F16G)
 - Разъём ESC: 3-контактный, PicoBlade с шагом 1.25 мм
@@ -28,39 +28,39 @@ CrazyBee F4 FS Pro flight controller is a Highly integrated board(Receiver/4in1 
 
 ## Сопоставление ресурсов {#resource-mapping}
 
-| Метка            | Контакт | Timer     | DMA | По умолчанию | Note |
-| ---------------- | ------- | --------- | --- | ------------ | ---- |
-| MPU6000_INT_EXTI | PA1     |           |     |              |      |
-| MPU6000_CS_PIN   | PA4     |           |     |              | SPI1 |
-| MPU6000_SCK_PIN  | PA5     |           |     |              | SPI1 |
-| MPU6000_MISO_PIN | PA6     |           |     |              | SPI1 |
-| MPU6000_MOSI_PIN | PA7     |           |     |              | SPI1 |
-| OSD_CS_PIN       | PB12    |           |     |              | SPI2 |
-| OSD_SCK_PIN      | PB13    |           |     |              | SPI2 |
-| OSD_MISO_PIN     | PB14    |           |     |              | SPI2 |
-| OSD_MOSI_PIN     | PB15    |           |     |              | SPI2 |
-| RX_CS_PIN        | PA15    |           |     |              | SPI3 |
-| RX_SCK_PIN       | PB3     |           |     |              | SPI3 |
-| RX_MISO_PIN      | PB4     |           |     |              | SPI3 |
-| RX_MOSI_PIN      | PB5     |           |     |              | SPI3 |
-| RX_IRQ_PIN       | PA14    |           |     |              |      |
-| BIND_PLUG_PIN    | PB2     |           |     |              |      |
-| RX_LED_PIN       | PB9     |           |     |              |      |
-| PWM1             | PB8     | TIM2, CH3 |     |              |      |
-| PWM2             | PB9     | TIM4, CH1 |     |              |      |
-| PWM3             | PA3     | TIM4, CH2 |     |              |      |
-| PWM4             | PA2     | TIM4, CH3 |     |              |      |
-| VBAT_ADC_PIN     | PB0     |           |     |              | ADC1 |
-| CURRENT_ADC_PIN  | PB1     |           |     |              | ADC1 |
-| BEEPER           | PC15    |           |     |              |      |
-| UART1 TX         | PA9     |           |     |              |      |
-| UART1 RX         | PA10    |           |     |              |      |
-| UART2 TX         | PA2     |           |     |              |      |
-| UART2 RX         | PA3     |           |     |              |      |
+| Метка            | Контакт | Таймер    | DMA | По умолчанию | Примечание |
+| ---------------- | ------- | --------- | --- | ------------ | ---------- |
+| MPU6000_INT_EXTI | PA1     |           |     |              |            |
+| MPU6000_CS_PIN   | PA4     |           |     |              | SPI1       |
+| MPU6000_SCK_PIN  | PA5     |           |     |              | SPI1       |
+| MPU6000_MISO_PIN | PA6     |           |     |              | SPI1       |
+| MPU6000_MOSI_PIN | PA7     |           |     |              | SPI1       |
+| OSD_CS_PIN       | PB12    |           |     |              | SPI2       |
+| OSD_SCK_PIN      | PB13    |           |     |              | SPI2       |
+| OSD_MISO_PIN     | PB14    |           |     |              | SPI2       |
+| OSD_MOSI_PIN     | PB15    |           |     |              | SPI2       |
+| RX_CS_PIN        | PA15    |           |     |              | SPI3       |
+| RX_SCK_PIN       | PB3     |           |     |              | SPI3       |
+| RX_MISO_PIN      | PB4     |           |     |              | SPI3       |
+| RX_MOSI_PIN      | PB5     |           |     |              | SPI3       |
+| RX_IRQ_PIN       | PA14    |           |     |              |            |
+| BIND_PLUG_PIN    | PB2     |           |     |              |            |
+| RX_LED_PIN       | PB9     |           |     |              |            |
+| PWM1             | PB8     | TIM2, CH3 |     |              |            |
+| PWM2             | PB9     | TIM4, CH1 |     |              |            |
+| PWM3             | PA3     | TIM4, CH2 |     |              |            |
+| PWM4             | PA2     | TIM4, CH3 |     |              |            |
+| VBAT_ADC_PIN     | PB0     |           |     |              | ADC1       |
+| CURRENT_ADC_PIN  | PB1     |           |     |              | ADC1       |
+| BEEPER           | PC15    |           |     |              |            |
+| UART1 TX         | PA9     |           |     |              |            |
+| UART1 RX         | PA10    |           |     |              |            |
+| UART2 TX         | PA2     |           |     |              |            |
+| UART2 RX         | PA3     |           |     |              |            |
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
-- Manufacturers: http://www.happymodel.cn/
+- Производители: http://www.happymodel.cn/
 - Дистрибьюторы: будут добавлены позже...
 
 ## Разработчики {#designers}
@@ -71,4 +71,4 @@ CrazyBee F4 FS Pro flight controller is a Highly integrated board(Receiver/4in1 
 
 ## Другие ресурсы {#other-resources}
 
-- User Manual: Will add soon...
+- Руководство пользователя: будет добавлено позже...

@@ -1,32 +1,32 @@
 # DALRCF722DUAL {#dalrcf722dual}
 
-The DALRCF722DUAL described here:
+Описанная здесь плата DALRCF722DUAL:
 
 Эта плата использует микроконтроллер STM32F722RET6 и имеет следующие возможности:
 
 - Высокопроизводительный MCU ARM Cortex-M7 с DSP и FPU, 512 КБ флеш-памяти
 - CPU 216 МГц, 462 DMIPS/2.14 DMIPS/МГц (Dhrystone 2.1), инструкции DSP, Art Accelerator, кэш L1, SDRAM
-- DUAL gyro MPU6000 and ICM20602,could choose mpu6000,more stable and smooth.Or choose ICM20602,higher rate(32K/32K).Choose on CLI mode,experience different feature gyro on same board
+- Два гироскопа, MPU6000 и ICM20602: можно выбрать MPU6000 — стабильнее и плавнее, или ICM20602 — с более высокой частотой (32K/32K). Выбор выполняется в режиме CLI, что позволяет на одной плате попробовать разные гироскопы.
 - OSD на плате
 - SPI-флеш-память 16 МБ на плате для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
-- Stable voltage regulation,DUAL BEC 5v/2.5A and 10v/2A for VTX/camera etc.And could select 5v/10v with pad
+- Стабильное регулирование напряжения: двойной BEC 5v/2.5A и 10v/2A для VTX/камеры и т. п. Переключение 5v/10v перемычкой
 - Последовательный интерфейс LED (LED_STRIP)
 - Вход датчиков VBAT/CURR/RSSI
 - Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии
-- Supports SBus(built-in inverters), Spektrum1024/2048, PPM
+- Поддержка SBus (встроенные инверторы), Spektrum1024/2048, PPM
 - Поддержка подключения устройств I2C (баро/компас/OLED и т. п.) (разъём)
 - Поддержка GPS (разъём)
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                             |
-| -------- | ------------- | ---- | ---- | -------------------------------------- |
-| 1        | USART1        | PB7  | PB6  | PB7 FOR SBUS IN(inverter build in)/PPM |
-| 2        | USART2        | PA3  | PA2  | PAD USE FOR TRAMP/SmartAudio           |
-| 3        | USART3        | PC11 | PC10 | USE FOR GPS                            |
-| 4        | USART4        | PA1  | PA0  | PA0 FOR RSSI/FPORT/TEL etc             |
-| 5        | USART5        | PD2  | PC12 | PAD                                    |
+| Значение | Идентификатор | RX   | TX   | Примечания                                |
+| -------- | ------------- | ---- | ---- | ----------------------------------------- |
+| 1        | USART1        | PB7  | PB6  | PB7 для SBUS IN (встроенный инвертор)/PPM |
+| 2        | USART2        | PA3  | PA2  | ПЛОЩАДКА ДЛЯ TRAMP/SmartAudio             |
+| 3        | USART3        | PC11 | PC10 | ДЛЯ GPS                                   |
+| 4        | USART4        | PA1  | PA0  | PA0 для RSSI/FPORT/TEL и т. п.            |
+| 5        | USART5        | PD2  | PC12 | PAD                                       |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 
@@ -39,8 +39,8 @@ The DALRCF722DUAL described here:
 
 | Значение | Идентификатор | Функция | Контакт | Примечания |
 | -------- | ------------- | ------- | ------- | ---------- |
-| 1        | LED0          | LED     | PC14    | On board   |
-| 2        | BEEPER        | BEE     | PC13    | Pad        |
+| 1        | LED0          | LED     | PC14    | на плате   |
+| 2        | BEEPER        | BEE     | PC13    | площадка   |
 
 ### Вход VBAT с делителем 1/10, вход сигнала тока, аналоговый/цифровой вход RSSI {#vbat-input-with-110-divider-ratiocurrent-signal-inputanalogdigit-rssi-input}
 
@@ -52,19 +52,19 @@ The DALRCF722DUAL described here:
 
 ### 8 Outputs {#8-outputs}
 
-| Значение | Идентификатор | Функция | Контакт | Примечания               |
-| -------- | ------------- | ------- | ------- | ------------------------ |
-| 1        | TIM4_CH2      | PPM     | PB7     | PPM                      |
-| 2        | TIM8_CH1      | OUPUT1  | PC6     | DMA                      |
-| 3        | TIM8_CH2      | OUPUT2  | PC7     | DMA                      |
-| 4        | TIM8_CH3      | OUPUT3  | PC8     | DMA                      |
-| 5        | TIM8_CH4      | OUPUT4  | PC9     | DMA                      |
-| 6        | TIM1_CH1      | OUPUT5  | PA8     | DMA                      |
-| 7        | TIM1_CH2      | OUPUT6  | PA9     | DMA                      |
-| 8        | TIM1_CH3      | OUPUT7  | PA10    | DMA NO PAD               |
-| 9        | TIM2_CH4      | OUPUT8  | PB11    | NO PAD                   |
-| 10       | TIM2_CH1      | PWM     | PA15    | DMA LED_STRIP            |
-| 11       | TIM3_CH4      | PWM     | PB1     | FPV Camera Control(FCAM) |
+| Значение | Идентификатор | Функция | Контакт | Примечания                    |
+| -------- | ------------- | ------- | ------- | ----------------------------- |
+| 1        | TIM4_CH2      | PPM     | PB7     | PPM                           |
+| 2        | TIM8_CH1      | OUPUT1  | PC6     | DMA                           |
+| 3        | TIM8_CH2      | OUPUT2  | PC7     | DMA                           |
+| 4        | TIM8_CH3      | OUPUT3  | PC8     | DMA                           |
+| 5        | TIM8_CH4      | OUPUT4  | PC9     | DMA                           |
+| 6        | TIM1_CH1      | OUPUT5  | PA8     | DMA                           |
+| 7        | TIM1_CH2      | OUPUT6  | PA9     | DMA                           |
+| 8        | TIM1_CH3      | OUPUT7  | PA10    | DMA без площадки              |
+| 9        | TIM2_CH4      | OUPUT8  | PB11    | без площадки                  |
+| 10       | TIM2_CH1      | PWM     | PA15    | DMA LED_STRIP                 |
+| 11       | TIM3_CH4      | PWM     | PB1     | управление FPV-камерой (FCAM) |
 
 ### Гироскоп и акселерометр, поддержка ICM20602 и MPU6000 {#gyro--acc-support-icm20602-and-mpu6000}
 
@@ -105,8 +105,8 @@ The DALRCF722DUAL described here:
 | 3       | SWDIO   | PAD        |
 | 4       | 3V3     | PAD        |
 
-![DALRCF722DUAL top](images/DALRCF722DUAL-Top.png)
-![DALRCF722DUAL bottom](images/DALRCF722DUAL-Botton.jpg)
+![DALRCF722DUAL, вид сверху](images/DALRCF722DUAL-Top.png)
+![DALRCF722DUAL, вид снизу](images/DALRCF722DUAL-Botton.jpg)
 
 ###Разработчики
 

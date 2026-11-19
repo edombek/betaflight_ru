@@ -1,12 +1,12 @@
 # FLYWOOF745AIO {#flywoof745aio}
 
-FLYWOOF745AIO is used for v1.2 of the GN745 AIO board, for v1.0 the base FLYWOOF745 target should be used which has a slightly different motor output mapping.
-This board use the STM32F745VGT6 microcontroller and have the following features:
+FLYWOOF745AIO используется для v1.2 платы GN745 AIO; для v1.0 следует использовать базовый таргет FLYWOOF745, у которого немного иное распределение выходов моторов.
+Эта плата использует микроконтроллер STM32F745VGT6 и имеет следующие возможности:
 
-- High-performance and DSP with FPU, ARM Cortex-M7 MCU with 1024 Kbytes Flash
+- Высокопроизводительный MCU ARM Cortex-M7 с DSP и FPU, 1024 КБ флеш-памяти
 - CPU 216 МГц, 462 DMIPS/2.14 DMIPS/МГц (Dhrystone 2.1), инструкции DSP, Art Accelerator, кэш L1, SDRAM
-  MPU6000 gyro
-- 32bit ESC using STM32F051 with BLHELI_32, can be programmed to AM32 using the iFlight F051 target and PB4 bootloader.
+  гироскоп MPU6000
+- 32-битный ESC на STM32F051 с BLHELI_32, может быть перепрошит на AM32 с помощью таргета iFlight F051 и загрузчика PB4.
 - SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
 - Стабильная стабилизация напряжения, DCDC BEC 9V/2A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
@@ -29,7 +29,7 @@ This board use the STM32F745VGT6 microcontroller and have the following features
 | 4        | USART4        | PA1  | PA0  | PAD USE FOR TRAMP/SmartAudio   |
 | 5        | USART5        | PD2  | PC12 | PAD ESC sensor                 |
 | 6        | USART6        | PC7  | PC6  | PAD                            |
-| 7        | USART7        | PE7  | PE8  | PAD                            |
+| 7        | USART7        | PE7  | PE8  | ПЛОЩАДКА                       |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 

@@ -6,7 +6,7 @@
 
 - SPI-флеш-память 16 МБ для логирования данных
 - USB VCP и кнопка выбора загрузчика на плате (для DFU)
-- Stable voltage regulation,9V/1.5A DCDC BEC for VTX/camera etc.And could select 5v/9v with pad
+- Стабильное регулирование напряжения, DCDC BEC 9V/1.5A для VTX/камеры и т. п. Переключение 5v/9v перемычкой
 - Последовательный интерфейс LED (LED_STRIP)
 - Вход датчиков VBAT/CURR/RSSI
 - Поддержка IRC Tramp/SmartAudio/FPV Camera Control/FPORT/телеметрии
@@ -16,13 +16,13 @@
 
 ### У всех UART есть площадки на плате {#all-uarts-have-pad-on-board}
 
-| Значение | Идентификатор | RX   | TX   | Примечания                     |
-| -------- | ------------- | ---- | ---- | ------------------------------ |
-| 1        | USART1        | PA10 | PB6  | USE smartport/FPORT/TEL etc    |
-| 2        | USART3        | PB11 | PB10 | FOR SBUS IN(inverter build in) |
-| 3        | USART4        | PA1  | PA0  | PAD USE FOR TRAMP/SmartAudio   |
-| 4        | USART5        | PD2  | /    | PAD ESC sensor                 |
-| 5        | USART6        | PC7  | PC6  | PAD USE FOR GPS/BLE etc        |
+| Значение | Идентификатор | RX   | TX   | Примечания                        |
+| -------- | ------------- | ---- | ---- | --------------------------------- |
+| 1        | USART1        | PA10 | PB6  | ДЛЯ smartport/FPORT/TEL и т. п.   |
+| 2        | USART3        | PB11 | PB10 | ДЛЯ SBUS IN (встроенный инвертор) |
+| 3        | USART4        | PA1  | PA0  | ПЛОЩАДКА ДЛЯ TRAMP/SmartAudio     |
+| 4        | USART5        | PD2  | /    | ПЛОЩАДКА для датчика ESC          |
+| 5        | USART6        | PC7  | PC6  | ПЛОЩАДКА ДЛЯ GPS/BLE и т. п.      |
 
 ### Порт I2C вместе с GPS. Используется для баро или компаса и т. п. {#i2c-with-gps-port-togetheruse-for-baro-or-compass-etc}
 

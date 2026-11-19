@@ -62,11 +62,11 @@ www.holybro.com (производитель и разработчик)
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-`Документация функции «Board Align»`
+`“Board Align” Feature Documentation`
 
 ## Другие ресурсы {#other-resources}
 
-`Связаться с нами:`
+`Contact us at:`
 
 `•Email: productservice@holybro.com`
 

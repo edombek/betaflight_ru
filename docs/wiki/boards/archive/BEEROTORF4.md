@@ -1,12 +1,12 @@
 # BeeRotor F4 {#beerotor-f4}
 
-![BeeRotor F4 front](/img/boards/beerotorf4/beerotorf4_front.jpg)
+![BeeRotor F4, вид спереди](/img/boards/beerotorf4/beerotorf4_front.jpg)
 
-![BeeRotor F4 back](/img/boards/beerotorf4/beerotorf4_back.jpg)
+![BeeRotor F4, вид сзади](/img/boards/beerotorf4/beerotorf4_back.jpg)
 
 ## Описание {#description}
 
-F4 board with integrated Betaflight OSD.
+Плата F4 со встроенным OSD Betaflight.
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
@@ -17,25 +17,25 @@ F4 board with integrated Betaflight OSD.
 - Прерывание IMU: Да
 - BARO: BMP280 (I2C)
 - VCP: Да
-- Hardware UARTS: 1, 2, 3
+- Аппаратные UART: 1, 2, 3
 - OSD: Betaflight OSD
-- Blackbox: serial / SD Card
+- Blackbox: последовательный интерфейс / SD-карта
 - PPM/UART общий: UART2
 - Датчик напряжения батареи: да
-- Integrated Voltage Regulator: no
-- Brushed Motor Mosfets: no
+- Встроенный стабилизатор напряжения: нет
+- Мосфеты коллекторных моторов: нет
 - Buttons: BOOT
-- 8 PWM / DShot outputs (up to 6 useable for DShot)
-- LED strip output
-- IR transmitter output
-- switchable inverters for UART2 (SBus RX) and UART3 (SmartPort telemetry)
-- SPI connector
+- 8 выходов PWM / DShot (до 6 можно использовать для DShot)
+- Выход для LED-ленты
+- Выход ИК-передатчика
+- переключаемые инверторы для UART2 (SBus RX) и UART3 (телеметрия SmartPort)
+- Разъём SPI
 
 ### Возможности {#features}
 
-- 8 motor outputs (6 useable for DShot)
-- integrated Betaflight OSD
-- blackbox logging to SD Card
+- 8 выходов моторов (6 можно использовать для DShot)
+- встроенный OSD Betaflight
+- логирование blackbox на SD-карту
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
@@ -47,11 +47,11 @@ RCTimer: http://rctimer.com/
 
 ## Сопровождающие {#maintainers}
 
-- Hardware: Eric Liang
-- Software: Michael Keller
+- Аппаратное обеспечение: Eric Liang
+- Программное обеспечение: Michael Keller
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-- Enabling DShot for motor 6: [Instructions](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)
-- The _SI_ pin on the _PDB_ connector does not have a voltage divider. **If the _PDB_ connector is used as input for the battery voltag measurement, the PDB has to have a voltage divider, or the MCU on the board will be immediately and permanently destroyed by the battery voltage!**
-  (The _SI_ pad on the board does have a voltage divider. Use this if your PDB does not have a voltage divider.)
+- Включение DShot для мотора 6: [Инструкции](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)
+- Контакт _SI_ на разъёме _PDB_ не имеет делителя напряжения. **Если разъём _PDB_ используется как вход для измерения напряжения батареи, на PDB должен быть делитель напряжения, иначе напряжение батареи немедленно и необратимо выведет из строя MCU на плате!**
+  (На площадке _SI_ самой платы делитель напряжения есть. Используйте её, если на вашей PDB делителя нет.)

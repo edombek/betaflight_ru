@@ -2,7 +2,7 @@
 
 ## Описание {#description}
 
-All in one created by Exuav (https://www.facebook.com/EXUAV/), includes: FC (F4), VTX (25mw - 400mW), OSD (Betaflight), PDB, DShot ESC (40A), BlackBox (SD).
+Конструкция «всё в одном» от Exuav (https://www.facebook.com/EXUAV/): FC (F4), VTX (25–400 мВт), OSD (Betaflight), PDB, DShot ESC (40A), BlackBox (SD).
 
 ## MCU, датчики и возможности {#mcu-sensors-and-features}
 
@@ -10,40 +10,40 @@ All in one created by Exuav (https://www.facebook.com/EXUAV/), includes: FC (F4)
 
 - MCU: STM32F405
 - IMU: ICM-20608
-- IMU Interrupt: SPI
+- Прерывание IMU: SPI
 - VCP: Да
-- Hardware UARTS: 1
-- OSD: YES, BetaFlight OSD (STM32 controls OSD chip over SPI in DMA mode).
-- Blackbox: Yes (32GB SD Card Support)
-- PPM/UART Shared: UART1, UART3, UART6, SOFTSERIAL x 2
+- Аппаратные UART: 1
+- OSD: Да, BetaFlight OSD (STM32 управляет микросхемой OSD по SPI в режиме DMA).
+- Blackbox: Да (поддержка SD-карт до 32 ГБ)
+- Общий PPM/UART: UART1, UART3, UART6, SOFTSERIAL × 2
 - Датчик напряжения батареи: да
 - Встроенный стабилизатор напряжения: Да
-- Buttons: F4 Boot mode
-- Размер: 36x36 мм board with 30.5mm mounting holes.
+- Кнопки: режим загрузки F4
+- Размер: плата 36x36 мм с крепёжными отверстиями 30.5 мм.
 
 ### Возможности {#features}
 
-★Practical -Easy to access connectors
-★Configurable -Choose to use connectors
-★Stackable -Mount our 4 in 1 ESC
-★Compact -Only 36x36x15mm.(Add air-cooling finMAX 36*36*20MM)
-★Weight -26.3grams and 2 stack boards
-★Professional -Symmetrical, Neat and Tidy and Easy to install in any racing drone
-★36x36mm board with 30.5mm mounting holes
-★STM32 F405MCU, Runs Betaflight firmware(supported from v3.1)
-★SD card slot
-★Use ICM-20608as Acc & gyroover SPI Bus
-★STM32 controls OSD chip over SPI in DMA mode, less CPU using, faster rate
-★Micro USB socket
-★1x 6pins JST-SH sockets (PPM, PWM, SERIAL RX, GPIO, ADC, 3V, 5V, GND)
-★The on-board pins areeasily connected to ournext 4 in 1 ESC &PDB board
-★Internal VTX (40CH)(25/400MW adjustable power video transmission)
-★Flight Control canadjustmentVTXdirectlythroughOSD（power, frequency）
-★1x 4pins JST-SH sockets with BUZZER & WS2811 RGB LED
-★1x 4pins JST-SH socket for Video & Audio transmission
-★1 IPX sockets easy connect the external antenna
-★4x 3 Pads for motor output
-★1x2 Pads for batter in easy solde
+★ Практичность — удобный доступ к разъёмам
+★ Гибкость — можно выбирать, какие разъёмы использовать
+★ Сборка этажом — можно установить наш 4-in-1 ESC
+★ Компактность — всего 36x36x15 мм (с радиатором охлаждения максимум 36*36*20 мм)
+★ Вес — 26.3 грамма вместе с двумя платами сборки
+★ Профессионализм — симметричная, аккуратная и простая установка в любой гоночный дрон
+★ Плата 36x36 мм с крепёжными отверстиями 30.5 мм
+★ MCU STM32 F405, работает на прошивке Betaflight (поддерживается с v3.1)
+★ Слот SD-карты
+★ Акселерометр и гироскоп ICM-20608 по шине SPI
+★ STM32 управляет микросхемой OSD по SPI в режиме DMA: меньше нагрузка на CPU, выше скорость
+★ Разъём micro USB
+★ 1 разъём JST-SH на 6 контактов (PPM, PWM, SERIAL RX, GPIO, ADC, 3V, 5V, GND)
+★ Контакты на плате легко подключаются к нашей следующей плате 4-in-1 ESC и PDB
+★ Встроенный VTX (40 каналов) с регулируемой мощностью видеопередачи 25/400 мВт
+★ Настройка VTX прямо из OSD полётного контроллера (мощность, частота)
+★ 1 разъём JST-SH на 4 контакта для бипера и RGB-светодиодов WS2811
+★ 1 разъём JST-SH на 4 контакта для передачи видео и аудио
+★ 1 разъём IPX для простого подключения внешней антенны
+★ 4 группы по 3 площадки для выходов моторов
+★ 2 площадки для удобной пайки питания батареи
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 
@@ -67,12 +67,12 @@ Francisco Perea (fncisco)
 
 Отличия:
 
-- Esc 4 in 1
-- More options to adjust VTX.
+- ESC 4-in-1
+- Больше возможностей настройки VTX.
 
 ## FAQ и известные проблемы {#faq--known-issues}
 
-None.
+Нет.
 
 ## Другие ресурсы {#other-resources}
 
