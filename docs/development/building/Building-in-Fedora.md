@@ -1,16 +1,16 @@
 ---
 sidebar_position: 4
-sidebar_label: Building in Fedora
-title: Building in Fedora
+sidebar_label: Сборка в Fedora
+title: Сборка в Fedora
 ---
 
-# Building in Fedora 44 {#building-in-fedora-44}
+# Сборка в Fedora 44 {#building-in-fedora-44}
 
-This guide covers building the Betaflight firmware and configurator on Fedora 44.
+Это руководство описывает сборку прошивки и конфигуратора Betaflight в Fedora 44.
 
-## Clone Betaflight Repository and Install Toolchain {#clone-betaflight-repository-and-install-toolchain}
+## Клонирование репозитория Betaflight и установка инструментов {#clone-betaflight-repository-and-install-toolchain}
 
-Install build dependencies (`clang` and `libblocksruntime-devel` are needed for unit tests via `make test`):
+Установите зависимости сборки (`clang` и `libblocksruntime-devel` нужны для юнит-тестов через `make test`):
 
 ```bash
 $ sudo dnf check-update
@@ -18,7 +18,7 @@ $ sudo dnf install git clang libblocksruntime-devel
 $ sudo dnf group install "C Development Tools and Libraries"
 ```
 
-Clone the repository, install the ARM toolchain, and build:
+Клонируйте репозиторий, установите инструменты ARM и соберите:
 
 ```bash
 $ git clone https://github.com/betaflight/betaflight.git
@@ -28,7 +28,7 @@ $ make configs
 $ make MATEKH743
 ```
 
-## Updating and Rebuilding Firmware {#updating-and-rebuilding-firmware}
+## Обновление и пересборка прошивки {#updating-and-rebuilding-firmware}
 
 ```bash
 $ cd betaflight
@@ -38,9 +38,9 @@ $ make configs
 $ make MATEKH743
 ```
 
-## Building the Betaflight Configurator {#building-the-betaflight-configurator}
+## Сборка конфигуратора Betaflight {#building-the-betaflight-configurator}
 
-Install Node.js 24 using [nvm](https://github.com/nvm-sh/nvm):
+Установите Node.js 24 с помощью [nvm](https://github.com/nvm-sh/nvm):
 
 ```bash
 $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
@@ -48,13 +48,13 @@ $ source ~/.bashrc
 $ nvm install 24
 ```
 
-Alternatively, if you prefer system packages:
+Либо, если предпочитаете системные пакеты:
 
 ```bash
 $ sudo dnf install nodejs24-bin
 ```
 
-Install system dependencies, clone, and build:
+Установите системные зависимости, клонируйте репозиторий и соберите:
 
 ```bash
 $ sudo dnf install libatomic rpm-build dpkg
@@ -64,35 +64,35 @@ $ npm install
 $ npm run dev
 ```
 
-This starts the development server at `http://localhost:8080/`.
+Так запускается сервер разработки на `http://localhost:8080/`.
 
-Note: check the [.nvmrc](https://github.com/betaflight/betaflight-configurator/blob/master/.nvmrc) file for the currently required Node.js version.
+Примечание: актуальную требуемую версию Node.js см. в файле [.nvmrc](https://github.com/betaflight/betaflight-configurator/blob/master/.nvmrc).
 
-## Installing Chromium {#installing-chromium}
+## Установка Chromium {#installing-chromium}
 
-The Betaflight Configurator requires a Chromium-based browser for [WebSerial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) support (Firefox does not support WebSerial). Install Chromium via dnf:
+Конфигуратору Betaflight нужен браузер на основе Chromium для поддержки [WebSerial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) (Firefox не поддерживает WebSerial). Установите Chromium через dnf:
 
 ```bash
 $ sudo dnf install chromium
 ```
 
-Open `http://localhost:8080/` in Chromium to use the configurator's development build with serial device access.
+Откройте `http://localhost:8080/` в Chromium, чтобы использовать сборку конфигуратора для разработки с доступом к последовательным устройствам.
 
-## Serial Permissions {#serial-permissions}
+## Права доступа к последовательным портам {#serial-permissions}
 
-If ModemManager is installed, remove it to prevent it from interfering with flight controller connections:
+Если ModemManager установлен, удалите его, чтобы он не мешал подключению полётного контроллера:
 
 ```bash
 $ sudo dnf remove ModemManager
 ```
 
-Add yourself to the `dialout` group:
+Добавьте себя в группу `dialout`:
 
 ```bash
 $ sudo usermod -aG dialout $(whoami)
 ```
 
-Create the udev rules file for DFU and USB-to-serial device access. Save and reboot after adding the following contents:
+Создайте файл правил udev для доступа к устройствам DFU и USB-последовательным адаптерам. Сохраните и перезагрузитесь после добавления следующего содержимого:
 
 ```bash
 $ sudo nano /etc/udev/rules.d/45-stdfu-permissions.rules
@@ -243,38 +243,38 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="00df", TAG+="uacce
 SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", TAG+="uaccess"
 ```
 
-## Using Devcontainers {#using-devcontainers}
+## Использование devcontainer {#using-devcontainers}
 
-Both the [betaflight](https://github.com/betaflight/betaflight) and [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) repositories include `.devcontainer/` configurations that follow the open [Development Container Specification](https://containers.dev/). These provide a fully configured build environment out of the box.
+Оба репозитория — [betaflight](https://github.com/betaflight/betaflight) и [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) — содержат конфигурации `.devcontainer/`, соответствующие открытой [спецификации Development Container](https://containers.dev/). Они предоставляют полностью готовую среду сборки.
 
-Devcontainers work with any editor or tool that supports the spec:
+Devcontainer работают с любым редактором или инструментом, поддерживающим спецификацию:
 
-- **VS Code** — via the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-- **devpod** — an open-source wrapper supporting CLion, IntelliJ, WebStorm, Zed, Cursor, and [many more](https://devpod.sh/)
-- **Docker / Podman** — directly from the command line, no IDE required
+- **VS Code** — через [расширение Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+- **devpod** — обёртка с открытым исходным кодом, поддерживающая CLion, IntelliJ, WebStorm, Zed, Cursor и [многие другие](https://devpod.sh/)
+- **Docker / Podman** — прямо из командной строки, IDE не требуется
 
-Install Podman (Fedora's default container runtime) if not already present:
+Установите Podman (среда выполнения контейнеров по умолчанию в Fedora), если он ещё не установлен:
 
 ```bash
 $ sudo dnf install podman
 ```
 
-For full details see the [Building with Docker](./Building-with-Docker) guide.
+Подробности см. в руководстве [Сборка с Docker](./Building-with-Docker).
 
-## Using Toolbox Containers {#using-toolbox-containers}
+## Использование контейнеров Toolbox {#using-toolbox-containers}
 
-[Toolbox](https://containertoolbx.org/) provides isolated development containers on Fedora that share your home directory. This is useful for keeping build dependencies separate from your host system.
+[Toolbox](https://containertoolbx.org/) предоставляет изолированные контейнеры разработки в Fedora с общим домашним каталогом. Это удобно, чтобы держать зависимости сборки отдельно от хост-системы.
 
-Create a Fedora 44 toolbox:
+Создайте toolbox с Fedora 44:
 
 ```bash
 $ toolbox create betaflight
 $ toolbox enter betaflight
 ```
 
-Inside the toolbox, follow the build instructions above. Serial device access from inside toolbox containers requires the host udev rules to be configured as described in the Serial Permissions section above.
+Внутри toolbox выполните инструкции по сборке выше. Для доступа к последовательным устройствам из контейнеров toolbox нужно настроить правила udev хоста, как описано в разделе «Права доступа к последовательным портам» выше.
 
-For firmware-only builds, a dedicated toolbox keeps the ARM toolchain isolated:
+Для сборки только прошивки отдельный toolbox изолирует инструменты ARM:
 
 ```bash
 $ toolbox create --image registry.fedoraproject.org/fedora-toolbox:44 bf-firmware

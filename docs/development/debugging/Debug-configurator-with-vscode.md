@@ -1,12 +1,12 @@
-# Debugging Configurator in VSCode on Windows {#debugging-configurator-in-vscode-on-windows}
+# Отладка Configurator в VSCode на Windows {#debugging-configurator-in-vscode-on-windows}
 
-It is possible to debug the Betaflight App with Visual Studio Code which is a more friendly environment than DevTools.
-This procedure has been tested only for Windows 10.
+Отлаживать приложение Betaflight можно в Visual Studio Code — это более удобная среда, чем DevTools.
+Эта процедура проверена только на Windows 10.
 
-Make sure you use Configurator 10.8 + after this PR is merged:
+Убедитесь, что используете Configurator 10.8+ после слияния этого PR:
 https://github.com/betaflight/betaflight-configurator/pull/2607
 
-In VSCode, create a launch.json file (in .vscode folder) with this configuration:
+В VSCode создайте файл launch.json (в папке .vscode) с такой конфигурацией:
 <br/>
 
 ```JSON
@@ -42,7 +42,7 @@ In VSCode, create a launch.json file (in .vscode folder) with this configuration
 ```
 
 <br/>
-Create tasks.json file in .vscode folder with the following content:
+Создайте файл tasks.json в папке .vscode с таким содержимым:
 <br/>
 
 ```JSON
@@ -103,16 +103,16 @@ Create tasks.json file in .vscode folder with the following content:
 ```
 
 <br/>
-Press F5 in Visual Studio Code, enjoy debugging right in your code.
+Нажмите F5 в Visual Studio Code и отлаживайте прямо в своём коде.
 
-Files needs a little adjustment
+Файлам нужна небольшая доработка.
 
-## Debugging Configurator in VSCode on Linux {#debugging-configurator-in-vscode-on-linux}
+## Отладка Configurator в VSCode на Linux {#debugging-configurator-in-vscode-on-linux}
 
-1. In VSCode be sure to install Debugger for NWjs
-2. In your project create in the .vscode folder launch.json and tasks.json
+1. В VSCode обязательно установите Debugger for NWjs.
+2. В своём проекте создайте в папке .vscode файлы launch.json и tasks.json.
 
-Contents of launch.json
+Содержимое launch.json
 
 ```
 {
@@ -149,7 +149,7 @@ Contents of launch.json
 }
 ```
 
-Contents of `tasks.json`
+Содержимое `tasks.json`
 
 ```
 {

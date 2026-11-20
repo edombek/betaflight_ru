@@ -2,11 +2,11 @@
 
 ## SITL in Gazebo {#sitl-in-gazebo}
 
-SITL (software in the loop) simulator allows you to run Betaflight without any hardware.
+Симулятор SITL (software in the loop) позволяет запускать Betaflight без оборудования.
 
-### Install Gazebo {#install-gazebo}
+### Установка Gazebo {#install-gazebo}
 
-Official [Installation](https://gazebosim.org/docs)
+Официальная [инструкция по установке](https://gazebosim.org/docs)
 
 :::info
 
@@ -14,17 +14,17 @@ https://ubuntu.com/blog/install-gazebo-for-ros-2-in-under-a-minute
 
 :::
 
-Please also check [Vehicle Gateway](https://github.com/osrf/vehicle_gateway)
+Также см. [Vehicle Gateway](https://github.com/osrf/vehicle_gateway)
 
-### Build Betaflight {#build-betaflight}
+### Сборка Betaflight {#build-betaflight}
 
-Run `make TARGET=SITL`
+Выполните `make TARGET=SITL`
 
-### Betaflight Web App {#betaflight-web-app}
+### Веб-приложение Betaflight {#betaflight-web-app}
 
-Starting from Betaflight 2025.12 online configurator is required which uses websockets for communication with SITL.
+Начиная с Betaflight 2025.12 требуется онлайн-конфигуратор, использующий websocket для связи с SITL.
 
-To setup and configure a proxy use the following instructions in a new terminal session:
+Чтобы установить и настроить прокси, выполните следующие инструкции в новом сеансе терминала:
 
 ```
 git clone git@github.com:novnc/websockify-other.git
@@ -33,113 +33,113 @@ make
 ./websockify 127.0.0.1:6761 127.0.0.1:5761
 ```
 
-Alternatively, you can use the Python implementation of websockify:
+Либо можно использовать реализацию websockify на Python:
 
-# Install Websockify {#install-websockify}
+# Установка Websockify {#install-websockify}
 
-use `--user` to avoid needing `sudo`; ensure `~/.local/bin` is in PATH.
+используйте `--user`, чтобы не требовался `sudo`; убедитесь, что `~/.local/bin` есть в PATH.
 
 ```shell
 pip3 install --user websockify
 ```
 
-# Run the Proxy {#run-the-proxy}
+# Запуск прокси {#run-the-proxy}
 
-UART1 is at TCP port 5761.
+UART1 доступен на TCP-порту 5761.
 
 ```
 websockify 127.0.0.1:6761 127.0.0.1:5761 &
 ```
 
 :::note
-If `websockify` is not found, use: python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761
+Если `websockify` не найден, используйте: python3 -m websockify 127.0.0.1:6761 127.0.0.1:5761
 :::
 
-Open the Betaflight Online Configurator, and in Options enable "manual connection mode"
+Откройте онлайн-конфигуратор Betaflight и в разделе Options включите «manual connection mode».
 
-Then establish a connection by using address `ws://127.0.0.1:6761` in the Port field and clicking Connect.
+Затем установите соединение, указав адрес `ws://127.0.0.1:6761` в поле Port и нажав Connect.
 
-### Settings {#settings}
+### Настройки {#settings}
 
-To avoid the simulation speed slowing down, it is suggested to set some settings, shown below:
+Чтобы скорость симуляции не снижалась, рекомендуется задать некоторые настройки, показанные ниже:
 
-In `configuration` page:
+На странице `configuration`:
 
-1. `ESC/Motor`: `PWM`, disable `Motor PWM speed Sparted from PID speed`
-2. `PID loop frequency` as high as it can.
+1. `ESC/Motor`: `PWM`, отключите `Motor PWM speed Sparted from PID speed`
+2. `PID loop frequency` — как можно выше.
 
-### Start and Run {#start-and-run}
+### Запуск и работа {#start-and-run}
 
-1. Start Betaflight: `./obj/main/betaflight_SITL.elf`
-2. Start Gazebo: `gazebo --verbose ./iris_arducopter_demo.world`
-3. Connect your transmitter and fly/test, used app to send `MSP_SET_RAW_RC`, see [code](https://github.com/cs8425/msp-controller).
+1. Запустите Betaflight: `./obj/main/betaflight_SITL.elf`
+2. Запустите Gazebo: `gazebo --verbose ./iris_arducopter_demo.world`
+3. Подключите передатчик и летайте/тестируйте; для отправки `MSP_SET_RAW_RC` использовалось приложение, см. [код](https://github.com/cs8425/msp-controller).
 
 :::note
 
 Betaflight -> Gazebo `udp://127.0.0.1:9002`
 Gazebo -> Betaflight `udp://127.0.0.1:9003`
 
-UARTx will bind on `tcp://127.0.0.1:576x` when the port has been opened.
+UARTx привяжется к `tcp://127.0.0.1:576x`, когда порт будет открыт.
 
-`eeprom.bin`, size 8192 Byte, is for config saving.
-Size can be changed in `src/main/target/SITL/pg.ld` >> `__FLASH_CONFIG_Size`
+`eeprom.bin` размером 8192 байта служит для сохранения конфигурации.
+Размер можно изменить в `src/main/target/SITL/pg.ld` >> `__FLASH_CONFIG_Size`
 
 :::
 
-## SITL in RealFlight 9 {#sitl-in-realflight-9}
+## SITL в RealFlight 9 {#sitl-in-realflight-9}
 
-[RealFlight](https://www.realflight.com/) is one of the best commercial RC simulators with accurate airplane, helicopter, and multirotor simulations.
-ArduPilot also offers [RealFlight SITL](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
-To use it you may need to purchase it on [Steam](https://store.steampowered.com/app/1070820/RealFlight_95S/) or [official website](https://www.realflight.com/).
+[RealFlight](https://www.realflight.com/) — один из лучших коммерческих RC-симуляторов с точной симуляцией самолётов, вертолётов и мультикоптеров.
+ArduPilot также предлагает [RealFlight SITL](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
+Для использования его может понадобиться приобрести в [Steam](https://store.steampowered.com/app/1070820/RealFlight_95S/) или на [официальном сайте](https://www.realflight.com/).
 
-### Setup {#setup}
+### Настройка {#setup}
 
-To let Betaflight SITL work with RealFlight, you need Windows 10 or Windows 11 with WSL.
-Ubuntu 20.04 in WSL2 on Windows 11 x64 is tested.
-[RealFlightBridge](https://github.com/xuhao1/RealFlightBridge) is also required.
+Чтобы Betaflight SITL работал с RealFlight, нужны Windows 10 или Windows 11 с WSL.
+Проверена конфигурация Ubuntu 20.04 в WSL2 на Windows 11 x64.
+Также требуется [RealFlightBridge](https://github.com/xuhao1/RealFlightBridge).
 
-On WSL2, you need to configure the Betaflight following [document here](/docs/development/building/Building-in-Windows).
+В WSL2 нужно настроить Betaflight по [документу](/docs/development/building/Building-in-Windows).
 
-Build Betaflight with
+Соберите Betaflight командой
 
 ```bash
 $ make TARGET=SITL
 ```
 
-On Windows, download RealFlightBridge by
+В Windows скачайте RealFlightBridge командой
 
 ```bash
 $ git clone https://github.com/xuhao1/RealFlightBridge.git
 ```
 
-Import the quadcopter for RealFlight and Betaflight at **models/Quadcopter X Betaflight - flightaxis_AV.RFX** in RealFlightBridge. A detailed guide for improtanting can be found [here](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
-Moreover, update the setting of RealFlight to allow API.
+Импортируйте квадрокоптер для RealFlight и Betaflight из **models/Quadcopter X Betaflight - flightaxis_AV.RFX** в RealFlightBridge. Подробное руководство по импорту см. [здесь](https://ardupilot.org/dev/docs/sitl-with-realflight.html).
+Кроме того, измените настройку RealFlight, чтобы разрешить API.
 ![](/img/sitl/rf_settings.jpg)
 
-You also need to prepare a controller for running SITL.
-We recommend to use transmitter with OpenTX/EdgeTX as a game controller. In addition, mixers of channel 5 and 6 should be mapped to two switches for arming and changing mode.
+Также нужно подготовить контроллер для запуска SITL.
+Рекомендуем использовать передатчик с OpenTX/EdgeTX как игровой контроллер. Кроме того, микшеры каналов 5 и 6 следует назначить на два переключателя для армирования и смены режима.
 ![](/img/sitl/transmitter.jpg)
 
 ### SITL {#sitl-1}
 
-To running SITL, you may need to:
+Для запуска SITL может потребоваться:
 
-1. Open and select the newly improted model **Quadcopter X Betaflight - flightaxis** in RealFlight.
+1. Откройте и выберите только что импортированную модель **Quadcopter X Betaflight - flightaxis** в RealFlight.
    ![](/img/sitl/select.jpg)
 
-   You need to restart RealFlight after you _edit_ the model in RealFlight!
+   После _редактирования_ модели в RealFlight нужно перезапустить RealFlight!
 
-2. Starting the RealFlightBridge in **Windows** by
+2. Запустите RealFlightBridge в **Windows** командой
 
    ```bash
    $ python betaflight_bridge.py
    ```
 
-   You must start RealFlightBridge in Windows **before** start the Betaflight SITL.
+   RealFlightBridge в Windows нужно запустить **до** запуска Betaflight SITL.
 
-3. Start the Betaflight SITL.
-   First you need to get the Windows' IP in WSL.
-   In WSL enter
+3. Запустите Betaflight SITL.
+   Сначала нужно узнать IP-адрес Windows в WSL.
+   В WSL введите
 
    ```bash
    $ (ipconfig.exe | grep 'vEthernet (WSL)' -A4 | cut -d":" -f 2 | tail -n1 | sed -e 's/\s*//g')
@@ -155,9 +155,9 @@ To running SITL, you may need to:
        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
    ```
 
-   172.19.32.1 is the example output of your Windows IP and 172.19.41.192 is your WSL IP. **These IPs change every time you reboot the computer.**
+   172.19.32.1 — пример вывода IP-адреса Windows, а 172.19.41.192 — ваш IP-адрес WSL. **Эти адреса меняются при каждой перезагрузке компьютера.**
 
-   Then go to the Betaflight root and start the SITL with this IP.
+   Затем перейдите в корень Betaflight и запустите SITL с этим IP.
 
    ```bash
    $ cd ~/develop/betaflight/
@@ -176,15 +176,15 @@ To running SITL, you may need to:
    unusedPinsInit
    ```
 
-   Then you can open the Betaflight App on **Windows** to connect to RealFlight via **WSL IP**.
+   После этого можно открыть приложение Betaflight в **Windows**, чтобы подключиться к RealFlight через **IP-адрес WSL**.
    ![](/img/sitl/betaflight.jpg)
 
-   After connect to Betaflight you need to apply this [DIFF file](/sitl/BTFL_quadcopter_rf9.txt) and set the arming switch with your controller.
+   После подключения к Betaflight примените этот [DIFF-файл](/sitl/BTFL_quadcopter_rf9.txt) и назначьте переключатель армирования на своём контроллере.
 
-4. Finally, you can arm and take-off the Quadcopter with Betaflight SITL in RealFlight with your controller.
+4. Наконец, вы можете армировать и взлететь на квадрокоптере с Betaflight SITL в RealFlight своим контроллером.
 
 ![](/img/sitl/SITL_RF.jpg)
 
-### Customize {#customize}
+### Настройка под себя {#customize}
 
-If you want to create your own model and extend the SITL, please refer to this [document](https://github.com/xuhao1/RealFlightBridge/blob/main/docs/realflight_protocol.md).
+Если хотите создать собственную модель и расширить SITL, см. этот [документ](https://github.com/xuhao1/RealFlightBridge/blob/main/docs/realflight_protocol.md).

@@ -1,17 +1,17 @@
 ---
 sidebar_position: 1
-sidebar_label: Building in Ubuntu
-title: Building in Ubuntu
+sidebar_label: Сборка в Ubuntu
+title: Сборка в Ubuntu
 ---
 
-# Building in Ubuntu {#building-in-ubuntu}
+# Сборка в Ubuntu {#building-in-ubuntu}
 
-Building for Ubuntu platform is remarkably easy.
-This document is tested and based on Ubuntu 26.04 LTS release and can also be used for WSL.
+Сборка для платформы Ubuntu на удивление проста.
+Этот документ проверен на выпуске Ubuntu 26.04 LTS и основан на нём; его также можно использовать для WSL.
 
-### Clone Betaflight Repository and Install Toolchain {#clone-betaflight-repository-and-install-toolchain}
+### Клонирование репозитория Betaflight и установка инструментов {#clone-betaflight-repository-and-install-toolchain}
 
-Cloning the Betaflight repository will create a folder named `betaflight` in your current folder and download a copy for local use. You may wish to begin in a project folder such as `~/Git/`, `~/Github/`, or `~/My-Projects/`. Your local clone will not be automatically synced when Betaflight's github repository is updated; Syncing must be done manually. If development and pull-requests is intended, then please see the "[Git and Github](../Git)" section. The following command-lines will install necessary prerequisites, clone and setup Betaflight.
+Клонирование репозитория Betaflight создаст папку `betaflight` в текущем каталоге и скачает копию для локального использования. Начать можно в папке проекта, например `~/Git/`, `~/Github/` или `~/My-Projects/`. Ваш локальный клон не будет синхронизироваться автоматически при обновлении репозитория Betaflight на GitHub — синхронизацию нужно выполнять вручную. Если планируется разработка и pull request, см. раздел «[Git и GitHub](../Git)». Следующие команды установят необходимые компоненты, клонируют и настроят Betaflight.
 
 ```
 sudo apt update && sudo apt upgrade
@@ -22,25 +22,25 @@ make arm_sdk_install
 make configs
 ```
 
-### Updating and Rebuilding Firmware {#updating-and-rebuilding-firmware}
+### Обновление и пересборка прошивки {#updating-and-rebuilding-firmware}
 
-Navigate to your local betaflight repository and use the following steps to pull the latest changes and rebuild your version of betaflight:
+Перейдите в локальный репозиторий betaflight и выполните следующие шаги, чтобы получить последние изменения и пересобрать свою версию betaflight:
 
 ```
 git pull
 make MATEKF405 [EXTRA_FLAGS="-DUSE_RANGEFINDER"] [DEBUG=DBG]
 ```
 
-- Using the optional EXTRA_FLAGS parameters you can specify options like `USE_RANGEFINDER`.
-- Using the optional DEBUG parameter you can specify the debugger.
+- С помощью необязательных параметров EXTRA_FLAGS можно указать опции, например `USE_RANGEFINDER`.
+- С помощью необязательного параметра DEBUG можно указать отладчик.
 
-You'll see a set of files being compiled, and finally linked, yielding both an ELF and then a HEX.
-You can use the Betaflight-Configurator to flash the `obj/betaflight_MATEKF405.hex` file.
-Make sure to remove `obj/` and `make clean`, before building again.
+Вы увидите, как набор файлов компилируется и в конце компонуется, в результате получаются ELF, а затем HEX.
+Файл `obj/betaflight_MATEKF405.hex` можно прошить с помощью Betaflight-Configurator.
+Перед повторной сборкой обязательно удалите `obj/` и выполните `make clean`.
 
-### Building the Betaflight App {#building-the-betaflight-app}
+### Сборка приложения Betaflight {#building-the-betaflight-app}
 
-Change to your project-folder if desired. (e.g. `cd ~/Git`)
+При желании перейдите в свою папку проекта (например, `cd ~/Git`).
 
 ```
 sudo apt update && sudo apt upgrade
@@ -55,17 +55,17 @@ npm run build
 npm run dev
 ```
 
-This will start a local server for the Betaflight App.
+Так запускается локальный сервер приложения Betaflight.
 
-- Use a Web-Serial compatible web browser to visit `http://localhost:8080/`.
-- Press `Ctrl+C` in the terminal to quit.
-- Check https://github.com/betaflight/betaflight-configurator?tab=readme-ov-file#betaflight-configurator for further details.
+- Откройте `http://localhost:8080/` в браузере с поддержкой Web Serial.
+- Нажмите `Ctrl+C` в терминале, чтобы выйти.
+- Дополнительные сведения: https://github.com/betaflight/betaflight-configurator?tab=readme-ov-file#betaflight-configurator.
 
-See [Betaflight App Development](https://github.com/betaflight/betaflight-configurator#development) for how to build the Betaflight App.
+О том, как собрать приложение Betaflight, см. [Разработка приложения Betaflight](https://github.com/betaflight/betaflight-configurator#development).
 
-### Building the Betaflight App for Android {#building-the-betaflight-app-for-android}
+### Сборка приложения Betaflight для Android {#building-the-betaflight-app-for-android}
 
-The Betaflight App can also be built for Android using [Capacitor](https://capacitorjs.com/) and the Android SDK. First, install [Android Studio](https://developer.android.com/studio) and then set up the environment variables:
+Приложение Betaflight можно также собрать для Android с помощью [Capacitor](https://capacitorjs.com/) и Android SDK. Сначала установите [Android Studio](https://developer.android.com/studio), затем настройте переменные окружения:
 
 ```bash
 echo '
@@ -78,22 +78,22 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools:$NDK_HOME"
 source ~/.bashrc
 ```
 
-You can now build and run the Android app from the [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) repository:
+Теперь можно собрать и запустить приложение Android из репозитория [betaflight-configurator](https://github.com/betaflight/betaflight-configurator):
 
 ```bash
 cd betaflight-configurator
 npm run android:dev
 ```
 
-To open the project in Android Studio for debugging:
+Чтобы открыть проект в Android Studio для отладки:
 
 ```bash
 npm run android:open
 ```
 
-### Installing GitHub CLI {#installing-github-cli}
+### Установка GitHub CLI {#installing-github-cli}
 
-The [GitHub CLI](https://cli.github.com/) (`gh`) is the official command-line tool from GitHub. While `git` handles version control, `gh` handles everything on the GitHub side — creating PRs, reviewing diffs, checking CI status, managing issues, and triggering workflows — all without leaving the terminal. It authenticates via OAuth so you don't need to manage personal access tokens manually.
+Инструмент [GitHub CLI](https://cli.github.com/) (`gh`) — официальная утилита командной строки от GitHub. Если `git` отвечает за контроль версий, то `gh` делает всё на стороне GitHub — создаёт PR, просматривает diff, проверяет статус CI, управляет задачами и запускает workflow — не выходя из терминала. Аутентификация выполняется через OAuth, поэтому не нужно вручную управлять personal access token.
 
 ```bash
 curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
@@ -102,7 +102,7 @@ sudo apt update && sudo apt install gh
 gh auth login
 ```
 
-Common usage examples:
+Типичные примеры использования:
 
 ```bash
 gh pr create --title "fix: description" --body "summary of changes"
@@ -112,9 +112,9 @@ gh issue list --repo betaflight/betaflight
 gh run list
 ```
 
-### Flashing a Target with the Betaflight App {#flashing-a-target-with-the-betaflight-app}
+### Прошивка таргета с помощью приложения Betaflight {#flashing-a-target-with-the-betaflight-app}
 
-In most Linux distributions the user won't have access to serial interfaces by default. Flashing a target requires configuration of usb for dfu mode. To add this access right type the following command in a terminal:
+В большинстве дистрибутивов Linux у пользователя по умолчанию нет доступа к последовательным интерфейсам. Для прошивки таргета нужна настройка USB для режима DFU. Чтобы добавить это право, введите в терминале следующие команды:
 
 ```
 sudo usermod -a -G dialout $USER
@@ -202,10 +202,10 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger --action=add --subsystem-match=usb
 ```
 
-The flight controller's own USB port (VCP) shows up as `/dev/ttyACM*`, which belongs to the `dialout` group, so it needs no rule of its own.
+Собственный USB-порт полётного контроллера (VCP) отображается как `/dev/ttyACM*` и принадлежит группе `dialout`, поэтому отдельного правила для него не нужно.
 
-Each label sits on its own line because udev rejects a rule line that ends in a comment (`Invalid key/value pair, ignoring`), which silently disables the rule. Check your file with `udevadm verify /etc/udev/rules.d/46-stdfu-permissions.rules` after editing it.
+Каждая метка находится на отдельной строке, потому что udev отвергает строку правила, заканчивающуюся комментарием (`Invalid key/value pair, ignoring`), и правило молча отключается. После редактирования проверьте файл командой `udevadm verify /etc/udev/rules.d/46-stdfu-permissions.rules`.
 
-Please log out and log in to activate the settings. You should now be able to flash your target using the Betaflight App.
+Войдите в систему заново, чтобы настройки вступили в силу. Теперь вы сможете прошивать таргет с помощью приложения Betaflight.
 
-Credit goes to K.C. Budd, AKfreak for testing, and pulsar for doing the long legwork that yielded the original content of this document.
+Благодарность K.C. Budd, AKfreak за тестирование и pulsar за огромную работу, результатом которой стало исходное содержимое этого документа.

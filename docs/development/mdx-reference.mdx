@@ -6,65 +6,65 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Plot from '@site/src/components/Plot';
 
-# MDX Reference {#mdx-reference}
+# Справочник MDX {#mdx-reference}
 
-### Capitalisation {#capitalisation}
+### Регистр букв {#capitalisation}
 
-Capitalisation of the top level Heading and Filename of an .mdx file is mandatory, or the commit will fail. The required capitalisation will be indicated in the commit failure message.
+Регистр букв в заголовке верхнего уровня и имени файла .mdx обязателен, иначе коммит не пройдёт. Требуемый регистр будет указан в сообщении об ошибке коммита.
 
-Capitalisation should be otherwise be consistent throughout the document, and ideally across the whole site.
+В остальном регистр должен быть единообразным по всему документу и в идеале по всему сайту.
 
-Capitalisation should be applied to proper names or defined or technical terms, but not otherwise. For example, "Tasks", when capitalised, may be appropriate when referring to the Configurator "Tasks" tab, or a "Tasks" function, whereas "tasks", uncapitalised, would be more appropriate in the sense that "when controlling a drone, the pilot undertakes many tasks".
+Регистр следует применять к именам собственным, определённым или техническим терминам, но не иначе. Например, «Tasks» с заглавной буквы уместно, когда речь идёт о вкладке «Tasks» Configurator или функции «Tasks», тогда как «tasks» строчными уместнее в смысле «управляя дроном, пилот выполняет множество задач».
 
-Some technical terms have standard capitalisation, eg SmartAudio, DShot, HDZero, ExpressLRS, and we should be consistent with these.
+У некоторых технических терминов есть стандартное написание, например SmartAudio, DShot, HDZero, ExpressLRS, и мы должны ему следовать.
 
-# Header 1 {#header-1}
+# Заголовок 1 {#header-1}
 
-## Header 2 {#header-2}
+## Заголовок 2 {#header-2}
 
-### Header 3 {#header-3}
+### Заголовок 3 {#header-3}
 
-#### Header 4 {#header-4}
+#### Заголовок 4 {#header-4}
 
-##### Header 5 {#header-5}
+##### Заголовок 5 {#header-5}
 
-###### Header 6 {#header-6}
+###### Заголовок 6 {#header-6}
 
-Normal text.
+Обычный текст.
 
-Normal text after empty line.
-Normal text on next line.
+Обычный текст после пустой строки.
+Обычный текст на следующей строке.
 
-_italic text_
+_курсивный текст_
 
-**bold text**
+**полужирный текст**
 
-**_bold italic text_**
+**_полужирный курсивный текст_**
 
-~~strikethrough text~~
+~~зачёркнутый текст~~
 
-> blockquote
+> цитата
 
 <br />
 
-- list item 1
-- list item 2
-  - list item 2a
-  - list item 2b
-- list item 3
+- элемент списка 1
+- элемент списка 2
+  - элемент списка 2a
+  - элемент списка 2b
+- элемент списка 3
 
-some text
+некоторый текст
 
-1. numbered list item 1
-1. numbered list item 2
-   1. numbered list item 2a
-   1. numbered list item 2a
-1. numbered list item 3
-   <br />A coded break is to separate text from ordered lists
+1. элемент нумерованного списка 1
+1. элемент нумерованного списка 2
+   1. элемент нумерованного списка 2a
+   1. элемент нумерованного списка 2a
+1. элемент нумерованного списка 3
+   <br />Кодированный разрыв отделяет текст от упорядоченных списков
 
-Inline code: `const foo = 'bar';`
+Инлайн-код: `const foo = 'bar';`
 
-Code block:
+Блок кода:
 
 ```
 const foo: string = 'bar'
@@ -127,17 +127,17 @@ const foo: string = 'bar';
 \{/_ wow so meta _/}
 ````
 
-## Tabs {#tabs}
+## Вкладки {#tabs}
 
 <Tabs>
   <TabItem value="tab1" label="Tab 1" default>
-    This is tab 1
+    Это вкладка 1
   </TabItem>
   <TabItem value="tab2" label="Tab 2">
-    This is tab 2
+    Это вкладка 2
   </TabItem>
   <TabItem value="tab3" label="Tab 3">
-    This is tab 3
+    Это вкладка 3
   </TabItem>
 </Tabs>
 
@@ -150,29 +150,29 @@ const foo: string = 'bar';
 <!-- even more meta -->
 ```
 
-## Admonitions {#admonitions}
+## Блоки-предупреждения {#admonitions}
 
 :::note
-This is a note. It notes things.
+Это примечание. Оно содержит примечания.
 :::
 
 :::caution
-This is a caution. It cautions things.
+Это предостережение. Оно предостерегает.
 :::
 
 :::danger
-This is a danger. It is dangerous.
+Это опасность. Она опасна.
 :::
 
 :::info
-This is an info. It informs things.
+Это информация. Она информирует.
 :::
 
 :::tip
-This is a tip. It tips things.
+Это совет. Он советует.
 :::
 
-## Mermaid Flow Charts {#mermaid-flow-charts}
+## Блок-схемы Mermaid {#mermaid-flow-charts}
 
 ```mermaid
 graph LR;
@@ -181,13 +181,13 @@ graph LR;
 	Quad -- SmartAudio --> VTX;
 ```
 
-## $\LaTeX$ Equations {#latex-equations}
+## Уравнения $\LaTeX$ {#latex-equations}
 
-Let $f\colon[a,b]\to\R$ be Riemann integrable. Let $F\colon[a,b]\to\R$ be
-$F(x)=\int_{a}^{x} f(t)\,dt$. Then $F$ is continuous, and at all $x$ such that
-$f$ is continuous at $x$, $F$ is differentiable at $x$ with $F'(x)=f(x)$.
+Пусть $f\colon[a,b]\to\R$ интегрируема по Риману. Пусть $F\colon[a,b]\to\R$ —
+$F(x)=\int_{a}^{x} f(t)\,dt$. Тогда $F$ непрерывна, и во всех $x$, где
+$f$ непрерывна в $x$, $F$ дифференцируема в $x$ с $F'(x)=f(x)$.
 
-This is a block of aligned $\LaTeX$ equations:
+Это блок выровненных уравнений $\LaTeX$:
 
 $$
 \begin{align}
@@ -198,21 +198,21 @@ $$
 \end{align}
 $$
 
-## Images {#images}
+## Изображения {#images}
 
-<div align="center">![Betaflight App](/img/MagOrientationDiagram.png)**Fig. 1** - centered image.</div>
+<div align="center">![Betaflight App](/img/MagOrientationDiagram.png)**Рис. 1** - изображение по центру.</div>
 
 ```md
 <div align="center">![Betaflight App](/img/MagOrientationDiagram.png) **Fig. 1** - centered image.</div>
 ```
 
-## Plots {#plots}
+## Графики {#plots}
 
-The `<Plot>` component enables high-quality data visualizations.
-See the [**full documentation**](./Plot-Component) for details.
+Компонент `<Plot>` позволяет создавать качественные визуализации данных.
+Подробности см. в [**полной документации**](./Plot-Component).
 
 <Plot fn={(x) => x ** 2} />
 
 ```tsx
-<Plot fn={(x) => x ** 2} />
+<Plot fn={(x) => x**2} />
 ```
