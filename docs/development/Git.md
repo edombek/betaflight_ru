@@ -1,56 +1,56 @@
-# Git and GitHub {#git-and-github}
+# Git и GitHub {#git-and-github}
 
-Contributing to Betaflight involves preparing your development environment and making a fork of the repository and working with Git. This document gives some instructions on how to handle Git.
+Участие в разработке Betaflight включает подготовку среды разработки, создание форка репозитория и работу с Git. Этот документ содержит некоторые инструкции по работе с Git.
 
-Look in [development/building](/docs/category/building) for installation notes for your environment.
+Заметки по установке для вашей среды см. в разделе [development/building](/docs/category/building).
 
-## Getting Started {#getting-started}
+## Начало работы {#getting-started}
 
-### Clone your fork to your development machine {#clone-your-fork-to-your-development-machine}
+### Клонирование форка на машину разработчика {#clone-your-fork-to-your-development-machine}
 
-First make a fork of the repository you want to work on from the GitHub website.
+Сначала сделайте форк репозитория, с которым хотите работать, на сайте GitHub.
 
 ```bash
 git clone https://github.com/<your-username>/betaflight.git
 ```
 
-To clone a specific branch:
+Чтобы клонировать конкретную ветку:
 
 ```bash
 git clone -b <branch-name> https://github.com/<your-username>/betaflight.git
 ```
 
-### SSH vs HTTPS {#ssh-vs-https}
+### SSH и HTTPS {#ssh-vs-https}
 
-The examples in this guide use HTTPS URLs. If you prefer SSH (avoids entering credentials on each push), set up an SSH key by following [GitHub's SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh), then use SSH URLs instead:
+В примерах этого руководства используются HTTPS-URL. Если вы предпочитаете SSH (не нужно вводить учётные данные при каждом push), настройте SSH-ключ по [руководству GitHub по SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh), а затем вместо HTTPS используйте SSH-URL:
 
 ```bash
 git clone git@github.com:<your-username>/betaflight.git
 ```
 
-To switch an existing remote from HTTPS to SSH:
+Чтобы переключить существующий remote с HTTPS на SSH:
 
 ```bash
 git remote set-url origin git@github.com:<your-username>/betaflight.git
 ```
 
-### Configure your identity {#configure-your-identity}
+### Настройка имени автора {#configure-your-identity}
 
-Configure this to have the correct author in your commits:
+Настройте это, чтобы в коммитах был правильный автор:
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your@email.domain"
 ```
 
-If you omit to configure this you get a warning and have to use the following commands to rectify:
+Если не настроить это, вы получите предупреждение, и исправить ситуацию нужно следующими командами:
 
 ```bash
 git config --global --edit
 git commit --amend --reset-author
 ```
 
-### Recommended global configuration {#recommended-global-configuration}
+### Рекомендуемая глобальная конфигурация {#recommended-global-configuration}
 
 #### Windows {#windows}
 
@@ -64,7 +64,7 @@ git config --global core.autocrlf true
 git config --global core.autocrlf input
 ```
 
-#### Cross-platform {#cross-platform}
+#### Кроссплатформенная {#cross-platform}
 
 ```bash
 git config --global core.safecrlf warn
@@ -72,25 +72,25 @@ git config --global core.whitespace cr-at-eol
 git config --global core.filemode false
 ```
 
-### Set up remotes {#set-up-remotes}
+### Настройка remote {#set-up-remotes}
 
 ```bash
 git remote add upstream https://github.com/betaflight/betaflight.git
 git remote -v
 ```
 
-## Daily Workflow {#daily-workflow}
+## Ежедневный рабочий процесс {#daily-workflow}
 
-### Create a branch and start making changes {#create-a-branch-and-start-making-changes}
+### Создание ветки и начало изменений {#create-a-branch-and-start-making-changes}
 
-Always create feature branches from upstream master, not your local master:
+Всегда создавайте ветки функций от master в upstream, а не от локального master:
 
 ```bash
 git fetch upstream
 git checkout -b <branch-name> upstream/master
 ```
 
-### Stage files and commit {#stage-files-and-commit}
+### Подготовка файлов и коммит {#stage-files-and-commit}
 
 ```bash
 git add .
@@ -98,18 +98,18 @@ git commit -m "message"
 git push origin <branch-name>
 ```
 
-Note: `git commit -am` stages and commits tracked files in one step, or you can specify individual files.
+Примечание: `git commit -am` подготавливает и коммитит отслеживаемые файлы за один шаг, либо можно указать отдельные файлы.
 
-### Write good commit messages {#write-good-commit-messages}
+### Как писать хорошие сообщения коммитов {#write-good-commit-messages}
 
-A clear commit message helps reviewers and makes the project history useful. Follow these guidelines:
+Понятное сообщение коммита помогает ревьюерам и делает историю проекта полезной. Следуйте этим правилам:
 
-- Use the imperative mood in the subject line: "Add gyro filter" not "Added gyro filter"
-- Keep the subject line under 72 characters
-- Separate the subject from the body with a blank line
-- Use the body to explain **what** and **why**, not how
+- Используйте повелительное наклонение в теме: «Add gyro filter», а не «Added gyro filter»
+- Держите тему короче 72 символов
+- Отделяйте тему от тела пустой строкой
+- В теле объясняйте **что** и **почему**, а не как
 
-Example:
+Пример:
 
 ```text
 Add deadband support for RC channels
@@ -118,40 +118,40 @@ Without a deadband, small stick noise causes unnecessary PID updates.
 This adds a configurable deadband threshold per channel.
 ```
 
-### Amend your last commit {#amend-your-last-commit}
+### Исправление последнего коммита {#amend-your-last-commit}
 
-If you need to update your most recent commit (fix a typo, add a missed file), amend it instead of creating a new commit. Only do this before the PR is merged — amending rewrites the commit and requires a force push:
+Если нужно обновить последний коммит (исправить опечатку, добавить забытый файл), измените его, а не создавайте новый. Делайте это только до слияния PR — amend переписывает коммит и требует force push:
 
 ```bash
 git commit --amend
 git push origin <branch-name> --force-with-lease
 ```
 
-`--force-with-lease` is a safer alternative to `--force`. It refuses to push if someone else has pushed to the branch since your last fetch, preventing you from accidentally overwriting their work.
+`--force-with-lease` — более безопасная альтернатива `--force`. Он отказывается выполнять push, если кто-то другой пушил в ветку после вашего последнего fetch, и не даёт случайно перезаписать чужую работу.
 
-### Stash work in progress {#stash-work-in-progress}
+### Откладывание незавершённой работы {#stash-work-in-progress}
 
-If you need to switch branches but aren't ready to commit:
+Если нужно переключить ветку, но коммитить ещё рано:
 
 ```bash
 git stash
 ```
 
-To restore your stashed changes:
+Чтобы восстановить отложенные изменения:
 
 ```bash
 git stash pop
 ```
 
-To see all stashes:
+Чтобы увидеть все отложенные наборы:
 
 ```bash
 git stash list
 ```
 
-## Building and Testing Before You Push {#building-and-testing-before-you-push}
+## Сборка и тестирование перед push {#building-and-testing-before-you-push}
 
-Always build and run unit tests locally before pushing your changes. This catches issues before CI does.
+Всегда собирайте и запускайте юнит-тесты локально перед push изменений. Это выявляет проблемы раньше CI.
 
 ```bash
 make TARGET=BETAFLIGHTF4  # Build for a specific target
@@ -159,18 +159,18 @@ make test                  # Run all unit tests
 make junittest             # Run unit tests with JUnit output
 ```
 
-After pulling upstream changes or switching branches, always clean before building to avoid stale object files:
+После получения изменений из upstream или переключения веток всегда очищайте перед сборкой, чтобы избежать устаревших объектных файлов:
 
 ```bash
 make clean
 make TARGET=BETAFLIGHTF4
 ```
 
-See [Test Coverage](/docs/development/TestCoverage) for details on generating coverage reports.
+Подробности о создании отчётов о покрытии см. в разделе [Покрытие тестами](/docs/development/TestCoverage).
 
-## Keeping Up to Date {#keeping-up-to-date}
+## Поддержание актуальности {#keeping-up-to-date}
 
-### Update master branch with upstream and sync your fork {#update-master-branch-with-upstream-and-sync-your-fork}
+### Обновление ветки master из upstream и синхронизация форка {#update-master-branch-with-upstream-and-sync-your-fork}
 
 ```bash
 git checkout master
@@ -179,23 +179,23 @@ git merge --ff-only upstream/master
 git push origin master
 ```
 
-If the merge fails because you have local commits on master, you can reset to match upstream exactly. **This will discard any local commits on master:**
+Если слияние не удаётся из-за локальных коммитов в master, можно сбросить ветку точь-в-точь как в upstream. **Это отбросит все локальные коммиты в master:**
 
 ```bash
 git reset --hard upstream/master
 git push origin master --force-with-lease
 ```
 
-### Update your local branch with upstream changes {#update-your-local-branch-with-upstream-changes}
+### Обновление локальной ветки изменениями из upstream {#update-your-local-branch-with-upstream-changes}
 
 ```bash
 git checkout <branch-name>
 git pull --rebase upstream master
 ```
 
-### Update submodules (config) {#update-submodules-config}
+### Обновление сабмодулей (config) {#update-submodules-config}
 
-When working on firmware sometimes we need to reset the config submodule to match the master branch as it should not be included in any PR.
+При работе над прошивкой иногда нужно сбросить сабмодуль config до состояния ветки master, поскольку он не должен входить ни в один PR.
 
 ```bash
 git fetch upstream
@@ -204,9 +204,9 @@ git submodule update src/config
 git commit -m "Reset src/config submodule pointer"
 ```
 
-### Working with the config repository {#working-with-the-config-repository}
+### Работа с репозиторием config {#working-with-the-config-repository}
 
-Board configurations live in a separate repository. If you're adding or updating a target, you'll need to work with both repos:
+Конфигурации плат находятся в отдельном репозитории. Если вы добавляете или обновляете таргет, понадобится работать с обоими репозиториями:
 
 ```bash
 git clone https://github.com/<your-username>/config.git
@@ -214,85 +214,85 @@ cd config
 git remote add upstream https://github.com/betaflight/config.git
 ```
 
-Configs are grouped by manufacturer, so a target lives at `configs/<MANUFACTURER_ID>/<BOARD_NAME>/config.h`. If you are working from an older fork, rebase onto current `master` before adding a target — the repository used a flat `configs/<BOARD_NAME>/` layout until [config#1164](https://github.com/betaflight/config/pull/1164).
+Конфигурации сгруппированы по производителям, поэтому таргет находится по пути `configs/<MANUFACTURER_ID>/<BOARD_NAME>/config.h`. Если вы работаете со старого форка, перебазируйтесь на текущий `master` перед добавлением таргета — до [config#1164](https://github.com/betaflight/config/pull/1164) в репозитории использовалась плоская структура `configs/<BOARD_NAME>/`.
 
-Submit config changes as a separate PR to the config repo, from a custom branch and not from `master` (PRs opened from `master` are closed automatically). Do not include config submodule changes in firmware PRs. See [Manufacturer Requirements](/docs/development/manufacturer/requirements-for-submission-of-targets) for full submission guidelines.
+Отправляйте изменения конфигурации отдельным PR в репозиторий config, из отдельной ветки, а не из `master` (PR из `master` закрываются автоматически). Не включайте изменения сабмодуля config в PR прошивки. Полные правила отправки см. в разделе [Требования к производителям](/docs/development/manufacturer/requirements-for-submission-of-targets).
 
-### Resolve merge conflicts {#resolve-merge-conflicts}
+### Разрешение конфликтов слияния {#resolve-merge-conflicts}
 
-When rebasing or merging, you may encounter conflicts. Git adds conflict markers to the affected files — `<<<<<<< HEAD`, `=======`, and `>>>>>>> upstream/master` — separating your changes from the incoming changes.
+При rebase или слиянии могут возникнуть конфликты. Git добавляет в затронутые файлы маркеры конфликта — `<<<<<<< HEAD`, `=======` и `>>>>>>> upstream/master` — разделяя ваши изменения и входящие изменения.
 
-To resolve:
+Чтобы разрешить конфликт:
 
-1. Open the conflicting files and edit them to keep the correct code
-2. Remove the conflict markers
-3. Stage the resolved files:
+1. Откройте конфликтующие файлы и отредактируйте их, оставив правильный код
+2. Удалите маркеры конфликта
+3. Подготовьте разрешённые файлы:
 
 ```bash
 git add <resolved-file>
 ```
 
-4. Continue the rebase or merge:
+4. Продолжите rebase или слияние:
 
 ```bash
 git rebase --continue   # if rebasing
 git merge --continue    # if merging
 ```
 
-To abort and start over:
+Чтобы прервать и начать заново:
 
 ```bash
 git rebase --abort
 ```
 
-## Undoing Changes {#undoing-changes}
+## Отмена изменений {#undoing-changes}
 
-### Unstage a file {#unstage-a-file}
+### Снятие файла с подготовки {#unstage-a-file}
 
 ```bash
 git restore --staged <file>
 ```
 
-### Discard changes to a specific file {#discard-changes-to-a-specific-file}
+### Отмена изменений в конкретном файле {#discard-changes-to-a-specific-file}
 
-This permanently discards uncommitted changes to a file:
+Это безвозвратно отбрасывает незакоммиченные изменения в файле:
 
 ```bash
 git restore <file>
 ```
 
-### Undo an unpushed commit (keep changes) {#undo-an-unpushed-commit-keep-changes}
+### Отмена незапушенного коммита (с сохранением изменений) {#undo-an-unpushed-commit-keep-changes}
 
 ```bash
 git reset HEAD^
 ```
 
-### Discard all uncommitted changes to tracked files {#discard-all-uncommitted-changes-to-tracked-files}
+### Отмена всех незакоммиченных изменений в отслеживаемых файлах {#discard-all-uncommitted-changes-to-tracked-files}
 
 ```bash
 git reset --hard HEAD
 ```
 
-To also remove untracked files and directories (e.g., build artifacts). **This cannot be undone:**
+Чтобы также удалить неотслеживаемые файлы и каталоги (например, артефакты сборки). **Это нельзя отменить:**
 
 ```bash
 git clean -fd
 ```
 
-### Revert a commit {#revert-a-commit}
+### Отмена коммита {#revert-a-commit}
 
-To undo a commit that has already been pushed by creating a new commit that reverses the changes:
+Чтобы отменить уже запушенный коммит, создав новый коммит с обратными изменениями:
 
 ```bash
 git revert <commit-sha>
 git push origin <branch-name>
 ```
 
-This is safer than rewriting history on shared branches because it preserves the commit log.
+Это безопаснее переписывания истории в общих ветках, потому что сохраняет журнал коммитов.
 
-### Remove unwanted commits from a pushed branch {#remove-unwanted-commits-from-a-pushed-branch}
+### Удаление ненужных коммитов из запушенной ветки {#remove-unwanted-commits-from-a-pushed-branch}
 
-Use interactive rebase to remove or edit specific commits:
+Используйте интерактивный rebase, чтобы удалить или отредактировать конкретные коммиты:
 
 ```bash
 git checkout <branch-name>
@@ -300,7 +300,7 @@ git rebase -i origin/<branch-name>~2
 git push origin <branch-name> --force-with-lease
 ```
 
-If this fails, back up your changed files (or use `git stash`), then reset and recommit:
+Если это не удалось, сделайте резервную копию изменённых файлов (или используйте `git stash`), затем сбросьте и закоммитьте заново:
 
 ```bash
 git reset --hard HEAD~
@@ -310,122 +310,122 @@ git commit -m "Make new commit"
 git push origin <branch-name> --force-with-lease
 ```
 
-## Inspecting Changes {#inspecting-changes}
+## Просмотр изменений {#inspecting-changes}
 
-### See uncommitted changes {#see-uncommitted-changes}
+### Просмотр незакоммиченных изменений {#see-uncommitted-changes}
 
 ```bash
 git diff              # Unstaged changes
 git diff --staged     # Staged changes (ready to commit)
 ```
 
-### See commit history for a file {#see-commit-history-for-a-file}
+### Просмотр истории коммитов файла {#see-commit-history-for-a-file}
 
 ```bash
 git log -- src/main/cms/cms.c
 ```
 
-### View a compact commit history {#view-a-compact-commit-history}
+### Компактная история коммитов {#view-a-compact-commit-history}
 
 ```bash
 git log --oneline --graph --decorate
 ```
 
-### See what changed in a specific commit {#see-what-changed-in-a-specific-commit}
+### Что изменилось в конкретном коммите {#see-what-changed-in-a-specific-commit}
 
 ```bash
 git show <commit-sha>
 ```
 
-### Compare two branches {#compare-two-branches}
+### Сравнение двух веток {#compare-two-branches}
 
 ```bash
 git diff master..<branch-name>
 ```
 
-### Working with release tags {#working-with-release-tags}
+### Работа с тегами релизов {#working-with-release-tags}
 
-Betaflight uses version tags (e.g., `4.1.1`, `2025.12.0`) to mark releases. To list available tags:
+Betaflight использует теги версий (например, `4.1.1`, `2025.12.0`) для обозначения релизов. Чтобы вывести список доступных тегов:
 
 ```bash
 git tag
 ```
 
-To checkout a specific release (this puts you in detached HEAD state — safe for inspecting or building, but not for committing):
+Чтобы переключиться на конкретный релиз (это переводит вас в состояние detached HEAD — безопасно для просмотра или сборки, но не для коммитов):
 
 ```bash
 git checkout 2025.12.0
 ```
 
-To create a branch from a tag if you intend to make changes:
+Чтобы создать ветку от тега, если вы собираетесь вносить изменения:
 
 ```bash
 git checkout -b <branch-name> 2025.12.0
 ```
 
-To see which tag you're closest to:
+Чтобы узнать, к какому тегу вы ближе всего:
 
 ```bash
 git describe --tags
 ```
 
-Tags are used with [bisection](#bisection) to narrow down which release introduced a bug.
+Теги используются вместе с [бисекцией](#bisection), чтобы определить, какой релиз внёс ошибку.
 
-## Working with Pull Requests {#working-with-pull-requests}
+## Работа с pull request {#working-with-pull-requests}
 
-### Creating a pull request {#creating-a-pull-request}
+### Создание pull request {#creating-a-pull-request}
 
-Before creating a PR:
+Перед созданием PR:
 
-- **Never create a PR from your `master` branch** — PRs from master are automatically closed. Always use a feature branch.
-- **Keep PRs focused** — each PR should address one thing only. Smaller PRs are easier to review and merge.
-- **Rebase onto latest upstream** before opening the PR to avoid conflicts.
-- **Run `make test`** to ensure unit tests pass.
+- **Никогда не создавайте PR из своей ветки `master`** — PR из master закрываются автоматически. Всегда используйте отдельную ветку.
+- **Делайте PR сфокусированными** — каждый PR должен решать только одну задачу. Меньшие PR проще проверять и сливать.
+- **Перебазируйтесь на последний upstream** перед открытием PR, чтобы избежать конфликтов.
+- **Запустите `make test`**, чтобы убедиться, что юнит-тесты проходят.
 
-Once your branch is pushed:
+После того как ветка запушена:
 
-1. Go to your fork on GitHub
-2. Click "Compare & pull request"
-3. Write a clear description of what the PR does and why
-4. Reference any related issues (e.g., "Fixes #1234")
+1. Перейдите в свой форк на GitHub
+2. Нажмите «Compare & pull request»
+3. Напишите понятное описание того, что делает PR и почему
+4. Сошлитесь на связанные задачи (например, «Fixes #1234»)
 
-After the PR is created, GitHub Actions will automatically build your changes and report any errors. See [Development](/docs/development) for more details on the review process.
+После создания PR GitHub Actions автоматически соберёт ваши изменения и сообщит об ошибках. Подробнее о процессе ревью см. в разделе [Разработка](/docs/development).
 
-### Quickly testing a PR {#quickly-testing-a-pr}
+### Быстрое тестирование PR {#quickly-testing-a-pr}
 
-To fetch and test someone else's PR locally:
+Чтобы получить и протестировать чужой PR локально:
 
 ```bash
 git fetch upstream pull/<pr-number>/head:<pr-number>
 git checkout <pr-number>
 ```
 
-### Squash your commits {#squash-your-commits}
+### Объединение коммитов {#squash-your-commits}
 
-Note the number of commits in your PR, then run an interactive rebase:
+Запомните число коммитов в вашем PR, затем запустите интерактивный rebase:
 
 ```bash
 git rebase -i HEAD~<number-of-commits>
 ```
 
-- You should see a list of commits, each commit starting with the word "pick".
-- Make sure the topmost, first commit says "pick" and change the rest below from "pick" to "squash". This will squash each commit into the previous commit, which will continue until every commit is squashed into the first commit.
-- Save and close the editor.
-- It will give you the opportunity to change the commit message. What you see is a single message containing all of the commit messages. Edit these as you wish.
-- Save and close the editor again.
-- Important: If you've already pushed commits to origin, and then squash them locally, you will have to force the push to your branch.
+- Вы увидите список коммитов, каждый начинается со слова «pick».
+- Убедитесь, что самый верхний, первый коммит помечен «pick», и измените остальные ниже с «pick» на «squash». Это объединит каждый коммит с предыдущим, и так до тех пор, пока все коммиты не будут объединены в первый.
+- Сохраните и закройте редактор.
+- Вам предоставят возможность изменить сообщение коммита. То, что вы видите, — одно сообщение, содержащее все сообщения коммитов. Отредактируйте их по своему усмотрению.
+- Снова сохраните и закройте редактор.
+- Важно: если вы уже пушили коммиты в origin, а затем объединили их локально, придётся выполнить force push в свою ветку.
 
-Finally update with:
+В конце обновите командой:
 
 ```bash
 git push origin <branch-name> --force-with-lease
 ```
 
-### Commit to a PR from another contributor {#commit-to-a-pr-from-another-contributor}
+### Коммит в PR другого участника {#commit-to-a-pr-from-another-contributor}
 
-Sometimes you want to make changes to an existing PR. Before doing so, ask permission from the contributor. The contributor must also have "Allow edits from maintainers" enabled on their PR.
+Иногда нужно внести изменения в существующий PR. Перед этим спросите разрешение у участника. У участника также должна быть включена опция «Allow edits from maintainers» в его PR.
 
-In the example, substitute the contributor name, project, and branch:
+В примере подставьте имя участника, проект и ветку:
 
 ```bash
 git remote add <contributor> https://github.com/<contributor>/betaflight.git
@@ -433,32 +433,32 @@ git fetch <contributor>
 git checkout -b <branch-name> <contributor>/<branch-name>
 ```
 
-Make your changes, commit, and push back to their fork:
+Внесите изменения, закоммитьте и запушьте обратно в его форк:
 
 ```bash
 git push <contributor> <branch-name>
 ```
 
-The original author can then pull the changes to their local branch with:
+После этого автор может получить изменения в свою локальную ветку командой:
 
 ```bash
 git pull origin <branch-name>
 ```
 
-### Checkout work on another machine {#checkout-work-on-another-machine}
+### Продолжение работы на другой машине {#checkout-work-on-another-machine}
 
-If you have pushed a branch from one machine and want to continue working on it from a different clone:
+Если вы запушили ветку с одной машины и хотите продолжить работу с ней из другого клона:
 
 ```bash
 git fetch origin
 git checkout -b <branch-name> origin/<branch-name>
 ```
 
-## Managing Development Branches {#managing-development-branches}
+## Управление ветками разработки {#managing-development-branches}
 
-When working on multiple development branches, if your local repo is ahead of master, a new PR will include these commits. To resolve this issue:
+При работе с несколькими ветками разработки, если ваш локальный репозиторий опережает master, новый PR включит эти коммиты. Чтобы решить эту проблему:
 
-### Fix an existing branch {#fix-an-existing-branch}
+### Исправление существующей ветки {#fix-an-existing-branch}
 
 ```bash
 git fetch upstream
@@ -466,33 +466,33 @@ git checkout <branch-name>
 git rebase -i upstream/master
 ```
 
-In the editor, delete all commits not part of the PR and save the file.
+В редакторе удалите все коммиты, не входящие в PR, и сохраните файл.
 
 ```bash
 git push origin <branch-name> --force-with-lease
 ```
 
-## Advanced {#advanced}
+## Продвинутые темы {#advanced}
 
-### Cherry-pick a commit {#cherry-pick-a-commit}
+### Cherry-pick коммита {#cherry-pick-a-commit}
 
-To apply a specific commit from another branch onto your current branch:
+Чтобы применить конкретный коммит из другой ветки к текущей ветке:
 
 ```bash
 git cherry-pick <commit-sha>
 ```
 
-This is useful when you need a specific bug fix from another branch without merging everything.
+Это полезно, когда нужен конкретный багфикс из другой ветки без слияния всего.
 
-### Sign your commits with GPG {#sign-your-commits-with-gpg}
+### Подпись коммитов с помощью GPG {#sign-your-commits-with-gpg}
 
-See [Managing commit signature verification](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification/generating-a-new-gpg-key) on GitHub.
+См. [Управление проверкой подписи коммитов](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification/generating-a-new-gpg-key) на GitHub.
 
-When using commit, add the `-S` flag to sign the commit and enter the passphrase you have chosen before.
+При коммите добавьте флаг `-S`, чтобы подписать коммит, и введите выбранную ранее парольную фразу.
 
-### Bisection {#bisection}
+### Бисекция {#bisection}
 
-Use `git bisect` to find the commit that introduced a bug:
+Используйте `git bisect`, чтобы найти коммит, внёсший ошибку:
 
 ```bash
 git bisect start
@@ -500,22 +500,22 @@ git bisect bad 4.1.2
 git bisect good 4.1.1
 ```
 
-Git will automatically check out a commit halfway between the two versions. Build and test it, then tell git the result:
+Git автоматически переключится на коммит посередине между двумя версиями. Соберите и протестируйте его, затем сообщите git результат:
 
 ```bash
 git bisect good  # if the bug is not present
 git bisect bad   # if the bug is present
 ```
 
-Repeat until git identifies the offending commit. When finished:
+Повторяйте, пока git не определит проблемный коммит. По завершении:
 
 ```bash
 git bisect reset
 ```
 
-### Useful Git aliases {#useful-git-aliases}
+### Полезные псевдонимы Git {#useful-git-aliases}
 
-Add these to your `~/.gitconfig` to speed up common operations:
+Добавьте их в `~/.gitconfig`, чтобы ускорить типичные операции:
 
 ```ini
 [alias]
@@ -528,9 +528,9 @@ Add these to your `~/.gitconfig` to speed up common operations:
     amend = commit --amend --no-edit
 ```
 
-## See Also {#see-also}
+## См. также {#see-also}
 
-- [Development Guide](/docs/development) — general contribution guidelines, PR process, and coding principles
-- [Coding Style](/docs/development/CodingStyle) — code formatting requirements
-- [Test Coverage](/docs/development/TestCoverage) — unit test and coverage details
-- [Building](/docs/category/building) — setting up your build environment
+- [Руководство по разработке](/docs/development) — общие правила участия, процесс PR и принципы кодирования
+- [Стиль кодирования](/docs/development/CodingStyle) — требования к форматированию кода
+- [Покрытие тестами](/docs/development/TestCoverage) — юнит-тесты и подробности покрытия
+- [Сборка](/docs/category/building) — настройка среды сборки

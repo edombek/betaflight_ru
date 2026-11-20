@@ -1,7 +1,7 @@
 import ThemedImage from '@theme/ThemedImage'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-# Betaflight Flight Controller Manufacturer Design Guidelines {#betaflight-flight-controller-manufacturer-design-guidelines}
+# Руководство по проектированию полётных контроллеров Betaflight {#betaflight-flight-controller-manufacturer-design-guidelines}
 
 <p className="flex flex-col">
   <ThemedImage 
@@ -14,448 +14,430 @@ import useBaseUrl from '@docusaurus/useBaseUrl'
   />
 </p>
 
-## Version Change Register {#version-change-register}
+## Журнал изменений версий {#version-change-register}
 
-| Version #   | Revision Date     | Changes, Reasons, and Notes                                                                                                                                                        |
-| :---------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Draft 0.1   | 14 May 2022       | Initial Draft Format                                                                                                                                                               |
-| Draft 0.2   | 04 June 2022      | Revise format to Final Format                                                                                                                                                      |
-| Draft 0.3   | 12 June 2022      | Update Visual Media and Tables                                                                                                                                                     |
-| Draft 0.4   | 21 October 2022   | Update format, add information                                                                                                                                                     |
-| Draft 0.5   | 24 October 2022   | Add additional information                                                                                                                                                         |
-| Draft 0.6   | 06 November 2022  | Add cloud build information                                                                                                                                                        |
-| Draft 0.7   | 17 November 2022  | Remove off-board hardware defines                                                                                                                                                  |
-| Draft 0.8   | 01 January 2023   | Update Baro and CC2500                                                                                                                                                             |
-| Draft 0.9   | 14 January 2023   | Add FC LEDs                                                                                                                                                                        |
-| Draft 1.0   | 26 January 2023   | Add Signal Rules                                                                                                                                                                   |
-| Draft 1.1   | 10 December 2023  | Add LSM6DSV16X and LPS22DF                                                                                                                                                         |
-| Draft 1.2   | 13 January 2024   | Add Mag and Baro hardware note                                                                                                                                                     |
-| Draft 1.3   | 23 October 2024   | Update MCU recommendations                                                                                                                                                         |
-| Draft 1.4   | 06 November 2024  | Add LED pin resource warning                                                                                                                                                       |
-| Draft 1.5   | 13 January 2025   | Update ADC/gyro recommendations                                                                                                                                                    |
-| Draft 1.6   | 18 February 2025  | Add W25N02K flash define                                                                                                                                                           |
-| Draft 1.7   | 27 March 2025     | Update FC review policy                                                                                                                                                            |
-| Draft 1.8   | 01 April 2025     | Update I2C Device Info                                                                                                                                                             |
-| Draft 1.9   | 12 September 2025 | Update motor requirements                                                                                                                                                          |
-| Draft 2.0   | 12 November 2025  | GPIO usage clarifications                                                                                                                                                          |
-| Draft 2.1   | 29 March 2026     | Update sensors                                                                                                                                                                     |
-| Draft 2.2   | 05 July 2026      | Sync sensor defines with firmware master; add LSM6DSK320X                                                                                                                          |
-| Draft 2.3   | 12 August 2026    | Add BMI270 shared-footprint alignment define; add supported MCU platform table                                                                                                     |
-| Version 3.0 | 28 September 2026 | Align with the Hardware Policy: guidance is Preferred, Not accepted for new designs, Not recommended or Warned against; manufacturers remain free to distribute their own firmware |
+| Версия №    | Дата редакции     | Изменения, причины и примечания                                                                                                                                                                                                                              |
+| :---------- | :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Draft 0.1   | 14 May 2022       | Первоначальный формат черновика                                                                                                                                                                                                                              |
+| Draft 0.2   | 04 June 2022      | Пересмотр формата до финального                                                                                                                                                                                                                              |
+| Draft 0.3   | 12 June 2022      | Обновление визуальных материалов и таблиц                                                                                                                                                                                                                    |
+| Draft 0.4   | 21 October 2022   | Обновление формата, добавление информации                                                                                                                                                                                                                    |
+| Draft 0.5   | 24 October 2022   | Добавление дополнительной информации                                                                                                                                                                                                                         |
+| Draft 0.6   | 06 November 2022  | Добавление информации об облачной сборке                                                                                                                                                                                                                     |
+| Draft 0.7   | 17 November 2022  | Удаление define для внешнего оборудования                                                                                                                                                                                                                    |
+| Draft 0.8   | 01 January 2023   | Обновление Baro и CC2500                                                                                                                                                                                                                                     |
+| Draft 0.9   | 14 January 2023   | Добавление FC LEDs                                                                                                                                                                                                                                           |
+| Draft 1.0   | 26 January 2023   | Добавление правил сигналов                                                                                                                                                                                                                                   |
+| Draft 1.1   | 10 December 2023  | Добавление LSM6DSV16X и LPS22DF                                                                                                                                                                                                                              |
+| Draft 1.2   | 13 January 2024   | Добавление примечания по оборудованию Mag и Baro                                                                                                                                                                                                             |
+| Draft 1.3   | 23 October 2024   | Обновление рекомендаций по MCU                                                                                                                                                                                                                               |
+| Draft 1.4   | 06 November 2024  | Добавление предупреждения о ресурсе пина LED                                                                                                                                                                                                                 |
+| Draft 1.5   | 13 January 2025   | Обновление рекомендаций по ADC/гироскопу                                                                                                                                                                                                                     |
+| Draft 1.6   | 18 February 2025  | Добавление define флеш-памяти W25N02K                                                                                                                                                                                                                        |
+| Draft 1.7   | 27 March 2025     | Обновление политики проверки FC                                                                                                                                                                                                                              |
+| Draft 1.8   | 01 April 2025     | Обновление информации об устройствах I2C                                                                                                                                                                                                                     |
+| Draft 1.9   | 12 September 2025 | Обновление требований к моторам                                                                                                                                                                                                                              |
+| Draft 2.0   | 12 November 2025  | Уточнения по использованию GPIO                                                                                                                                                                                                                              |
+| Draft 2.1   | 29 March 2026     | Обновление датчиков                                                                                                                                                                                                                                          |
+| Draft 2.2   | 05 July 2026      | Синхронизация define датчиков с master прошивки; добавление LSM6DSK320X                                                                                                                                                                                      |
+| Draft 2.3   | 12 August 2026    | Добавление define выравнивания BMI270 для общей площадки; добавление таблицы поддерживаемых платформ MCU                                                                                                                                                     |
+| Version 3.0 | 28 September 2026 | Приведение в соответствие с политикой оборудования: рекомендации делятся на предпочтительные, не принимаемые для новых конструкций, не рекомендуемые и не рекомендуемые к использованию; производители по-прежнему могут распространять собственную прошивку |
 
-Thank you for considering or continuing your development of Betaflight capable flight control hardware.
-
-:::info
-
-These guidelines sit under the Betaflight [Hardware Policy](hardware-policy): we fix Betaflight, manufacturers support their hardware, and pilots own their builds. Every board in the firmware flasher is Betaflight Supported, Manufacturer supported or Legacy, and the guidance in this document is Preferred, Not accepted for new designs, Not recommended (accepted only in specific circumstances) or Warned against (advice that a config review cannot enforce). The cloud build carries designs the Betaflight team has reviewed and accepted, see [Cloud Build Acceptance](hardware-policy#cloud-build-acceptance). A manufacturer remains free to distribute their own firmware for any design, see [Two Routes to Pilots](hardware-policy#two-routes-to-pilots). This applies to new designs from 28 September 2026; existing boards keep their status.
-
-:::
-
-Betaflight is an open source project that is free to use and does not incur a license cost, however for the most successful release of a new flight controller or complete ready-to-fly product that is using Betaflight, it remains immensely beneficial to provide representative production samples or pre-production testing units to the Betaflight development team for testing and development feedback.
-
-For a board to be Betaflight Supported, hardware samples representative of the final configuration must be provided to designated members of the Betaflight development team when requested. It is strongly recommended that samples of development hardware or production-representative examples are evaluated positively before accepting pre-orders or releasing products. Many of the same benefits can be provided for inclusive hardware packages, including flight control stacks, or ready-to-fly craft.
-
-Sharing schematics/layouts with the reviewers will also be beneficial and improve the quality of the review.
-
-This provides the Betaflight team with an opportunity to ensure that the hardware and firmware behave 100% as expected in the representative configuration, as well as support verification of custom defaults required for firmware operation. It also lets the team reproduce firmware bugs that a manufacturer raises on behalf of its customers, while support for the hardware itself stays with the manufacturer.
-
-Additional benefits are also present in the form of allowing experienced active pilots with backgrounds in engineering of these systems to assist with aspects of the development process particularly in respect to real world use the products will be subjected to.
-
-Note: Manufacturers may use the same target for multiple flight controller designs; however, **each new flight controller must go through the review process to be Betaflight Supported**, regardless of whether it uses an existing target.
-
-Finally, boards that follow our best-practice guidance and have been reviewed by our development team are shown as Betaflight Supported in the firmware flasher of the Betaflight App, so pilots can find them when choosing hardware. This covers flight controllers, including AIOs and the flight controllers supplied in stacks and ready-to-fly craft. This strategy is designed to help manufacturers optimise their hardware, direct pilots to well-designed hardware, and reduce support requests to the Betaflight team, who serve a user base of over a hundred thousand users.
-
-# 1 Important Terms and Conditions {#1-important-terms-and-conditions}
-
-## 1.1 Intent {#11-intent}
-
-The goal of these guidelines for Betaflight Flight Controller hardware and firmware targets, and of Betaflight Supported status, is to ensure that hardware design supports correct operation of Betaflight features and supports an improved user experience for ‘connecting’, flashing, programming, and flying.
-
-The cutting edge flight performance achieved by Betaflight relies on proper hardware design, microcontroller resource allocation, and the ability of end-users to correctly configure the software with Betaflight.
-
-Achieving state of the art performance requires minimizing latency in craft response to perturbations and command inputs, efficient filtering to remove oscillations from flight control calculations, and leveraging the capabilities of peripheral components to enhance the flight experience. For example, features such as advanced RPM filtering, RPM Dynamic Idle and Multi-Dynamic Notch rely on achieving microsecond scale timing jitter for best performance while simultaneously communicating with electronic speed controllers using bidirectional DShot, determining craft attitude and calculating optimal mixer outputs, as well as operating the myriad of desired user peripherals. This symphony of delicately scheduled operations can be achieved reliably with proper flight controller design.
-
-## 1.2 Important Terms and Glossary {#12-important-terms-and-glossary}
-
-| Term                | Definition                                                                                                                                                                                      | Reference                                                                                                                                                                                                                                          |
-| :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ADC                 | Analog to Digital Converter                                                                                                                                                                     |
-| BEC                 | Battery Elimination Circuit                                                                                                                                                                     | Electronic voltage regulator circuit that provides a specified voltage to a single output power rail                                                                                                                                               |
-| Bidirectional DSHOT | Two-Way DSHOT communication protocol to enable Electronic Speed Controller telemetry to be sent back to the flight controller                                                                   | [wiki](/docs/wiki/guides/current/DSHOT-RPM-Filtering)                                                                                                                                                                                              |
-| Bit Bang            | Bit-banging refers to any instance of utilizing GPIO functionality to digitally create signals in place of dedicated hardware. This can alleviate some specific data buffer timing requirements |
-| DSHOT               | Digital Shot Communication Protocol used for Flight Controller to Electronic Speed Controller                                                                                                   | [wiki](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)                                                                                                                                                                                           |
-| ESC                 | Electronic Speed Controller                                                                                                                                                                     | https://us.aspina-group.com/en/learning-zone/columns/what-is/021/                                                                                                                                                                                  |
-| FPV                 | First Person View                                                                                                                                                                               | This can also refer to the complete avionics-telemetry supplied via a camera & video transmission system                                                                                                                                           |
-| GPIO                | General Purpose Input/Output                                                                                                                                                                    | Reconfigurable digital signal pin that can be selected from an MCU pin                                                                                                                                                                             |
-| IMU                 | Inertial Measurement Unit                                                                                                                                                                       | Inertial Navigation hardware systems using combined gyroscope and accelerometer unit intended to provide accurate estimates of angular rates, acceleration, and orientation. These can also incorporate magnetometers, barometers, and GPS signals |
-| I2C                 | Inter-Integrated Circuit synchronous serial communication protocol used for connecting microcontroller CPU to peripheral devices                                                                |
-| MCU                 | Micro Controller Unit                                                                                                                                                                           | Single integrated circuit microprocessor with integrated processor, memory, and programmable input/output modules                                                                                                                                  |
-| SPI Bus             | Serial Peripheral Interface that enables MCU to interface with ADC, DAC, registers, RAM storage, and GPIO                                                                                       | https://www.analog.com/en/analog-dialogue/articles/introduction-to-spi-interface.html                                                                                                                                                              |
-| PCB                 | Printed Circuit Board                                                                                                                                                                           | May also refer to a populated PCB with components                                                                                                                                                                                                  |
-| PDB                 | Power Distribution Board                                                                                                                                                                        | A PCB intended to provide power distribution to electronic speed controller, flight controller, and other peripheral elements                                                                                                                      |
-| VDD                 | Voltage - Operating Voltage for a particular chip                                                                                                                                               |
-| VDD_IO              | Voltage range permissible as I/O Supply voltage (Typically 3.3V or less)                                                                                                                        |
-
-# 2 Engaging with the Betaflight Development Team {#2-engaging-with-the-betaflight-development-team}
-
-## 2.1 Betaflight Supported Review Process - Example {#21-betaflight-supported-review-process---example}
-
-This is the path to Betaflight Supported status. A board that does not go through it can still be accepted into the cloud build as Manufacturer supported, if it meets the [Cloud Build Acceptance](hardware-policy#cloud-build-acceptance) criteria.
-
-- Manufacturer initiates contact with Betaflight developer(s) at hardware@betaflight.com
-
-- Betaflight team will establish a closed Discord channel for ongoing private discussion between key members of the development team and manufacturer designees.
-  Work in progress schematics, PCB renders, and similar documentation prior to initial production provides opportunities for early feedback.
-- **Before submitting a target design, review it carefully against these guidelines.** A new design that uses anything [not accepted for new designs](hardware-policy#not-accepted-for-new-designs) is not accepted into the cloud build, and anything [not recommended](hardware-policy#not-recommended) is accepted only within its limits, see [Cloud Build Acceptance](hardware-policy#cloud-build-acceptance).
-
-- Initial Submission
-
-  - This will require key information to be available, such as specific MCU arrangement (e.g. SPI Bus allocations) may be required in order to support complete feature sets.
-
-  - Desired Target name, MCU type, and which target architecture to be used required.
-
-    - Optionally, if any Official Betaflight Presets are to be requested with this hardware, what specific configurations will be used, and a rough plan of what complete system hardware will be provided to support these efforts.
-
-  - Initial PR for target implementation will need to also include a maintainer, with the intention of providing permission to make future edits on the target.
-
-- Request for specific targets
-
-  - If the flight controller design is intended to have a dedicated Betaflight target, then a new target submission can accompany the process. For additional information, see [target submission requirements](requirements-for-submission-of-targets).
-
-- Production Representative Samples
-
-  - To complete the review for Betaflight Supported, representative hardware samples of initial production run, or pre-production batches which are representative of the final release design, must be furnished to designated Betaflight development team member(s) when requested, to conduct final validation.
-
-  - This will indirectly provide access to the adjacent benefits of leveraging Betaflight developer expertise by using this hardware in complete systems, including flight testing as desired and comprehensive blackbox log analysis. For configurations requiring specific hardware to be tested (e.g. a Bind & Fly or Plug & Play UAS), providing complete representative hardware systems is best.
-
-- Reporting of performance
-
-  - With sufficient test time using the final product, developers can confirm that it meets our guidelines and performance expectations.
-
-- Submission
-
-  - Once the review is complete, the board is marked Betaflight Supported, and the Betaflight App shows that status in the firmware flasher
-    - If new target(s) and/or presets have been added, pull requests will be evaluated, completed, and merged. New Betaflight Supported boards, and fixes to them, can reach the cloud build between releases
-
-- Target Maintenance
-  - After review and release, the designated contact provides continuing support to end users and keeps the target working as Betaflight moves forward. The Betaflight team does not provide end-user hardware support, even for Betaflight Supported boards; it fixes the firmware bugs that the manufacturer raises with it
-
-## 2.2 Adjacent Benefits and Opportunities {#22-adjacent-benefits-and-opportunities}
-
-Betaflight developers are likely to provide significant indirect benefits for manufacturers adhering to this program. These benefits could include reviews of board designs, pad location recommendations, evaluation of EMI behaviors in builds, analysis of Blackbox logging outputs, and even insights into forward compatibility with other subsystems used in complete builds.
-
-Improved customer experience with software interactions, development of presets for BNF multicopter configurations, and validation with specific FPV and RC segments of craft to ensure customer experience will be positive. The key integration aspects of supporting various remote control and video combinations can only be fully validated with testing hardware samples.
-
-This thorough testing by expert team members will help verify the design on the way to Betaflight Supported status. Betaflight Supported status is valuable promotion for the manufacturer, so we urge manufacturers to take up this opportunity and work with us.
-
-# 3.0 Flight Controller Design Guidelines {#30-flight-controller-design-guidelines}
-
-These guidelines provide best practices for physical, electrical, and documentation support of flight controllers. If your design needs to depart from them, we invite you to talk to the Betaflight developers early in the design and prototyping process, at hardware@betaflight.com. It is much easier to find a good approach together before production than after it.
-
-## 3.1 Best Practices for Flight Controller Design and Performance {#31-best-practices-for-flight-controller-design-and-performance}
-
-When asked to review hardware our first action will be to review schematics/layouts against the application notes for the applicable data sheets. The specifics of how the hardware is interconnected is of course going to be driven by a number of constraints, such as recommended pinouts, as outlined below, but it is essential that good design practices are followed with respect to providing good quality power regulation, appropriate use of ground/power planes, decoupling component positioning etc. Manufacturers are expected to adhere to industry best practices and comply with manufacturer datasheets for components in the absence of any Betaflight-specific guidance below.
-
-### 3.1.1 Physical Configuration {#311-physical-configuration}
-
-Primary configurations that place the inertial motion unit and other EMI-sensitive components on the side of the PCB that should be mounted away from the electronic speed controller performs best in vertically stacked configurations. Similarly, physically larger components such as inverters in more protected locations from impacts or adjacent PCB boards in stacked build configurations is recommended.
-
-The commonly accepted and used board layouts include 16x16mm for M2 hardware (perpendicularly aligned), 25.4x25.4mm for M2 hardware (typically diagonally aligned), 20x20mm for M2 or M3 hardware (perpendicularly aligned), and 30.5x30.5mm for M3 hardware (perpendicularly aligned). In the case of 20x20 boards, selecting a hardware mounting size should be informed by the ability to use threaded inserts and shock-absorbing grommets in oversized holes, while dedicated M2 mounting limits mounting options if hardware is capable of being used in larger craft that tend to utilize M3 mounting.
-
-Boards with oversized holes (e.g. M4 holes and silicone inserts for M3 stack mounting) experience longer service life and experience fewer failures due to PCB deformation during impacts. For standalone flight controllers, integrated ‘AIO’ flight controllers, and even adjacent configurations provided as ‘stacks’ with additional PCBs, this architecture has been proven to be the most robust over time.
-
-Board layouts should provide redundancy for all critical functions. For example, solder locations with identical pin arrangements to JST connector located adjacent to the JST header mounting is strongly recommended, providing end-users significant added value and opportunities to produce more robust craft.
-Castellations and use of mounting pads with through holes or edge continuity are also strongly recommended, especially with more compact flight controller designs.
-
-For board layouts implementing transistor PINIO functionality for ‘pit switch’ or similar behaviors, solder bridge options are strongly recommended to enable users to select output voltage, or physically bypass the switching functionality by connecting to voltage sources. Particularly for video systems, it is strongly recommended to avoid performing this switching on the ground, due to interference concerns demonstrated with inconsistent ground planes.
-
-If providing direct mounting support for receivers, the following specification should be followed: the pin sequence must be GND, 5V, UART RX, UART TX with a 2.54mm pin pitch, and permit receivers sized up to 12x20mm. This matches the pad order of CRSF Nano and ELRS Nano receivers, which label their own pads GND, 5V, TX, RX, so each receiver pad lands on its crossed partner on the same UART (receiver TX to FC RX, receiver RX to FC TX). This direct-mount order deliberately differs from the 4-pin JST SH serial connector in the [Betaflight Connector Standard](connector-standard) (5V, GND, RX, TX), because it follows the receivers' pad layout rather than the connector standard's power-first order.
-
-**Rules:**
-
-- GND should be as close to a signal as possible.
-- High speed signals should be away from power.
-- Keep similar signals next to each other.
-- Always minimize current flow path.
+Спасибо, что рассматриваете возможность начать или продолжить разработку аппаратного обеспечения полётных контроллеров с поддержкой Betaflight.
 
 :::info
 
-For connector pinout please refer to the [Betaflight Connector Standard](connector-standard)
+Эти рекомендации являются частью [политики в отношении аппаратного обеспечения](hardware-policy) Betaflight: мы исправляем Betaflight, производители поддерживают своё оборудование, а пилоты владеют своими сборками. Каждая плата в прошивальщике имеет статус Betaflight Supported, Manufacturer supported или Legacy, а рекомендации в этом документе делятся на «предпочтительно», «не принимается для новых конструкций», «не рекомендуется» (принимается только в особых случаях) и «не рекомендуется использовать» (совет, который проверка конфигурации не может обеспечить). Облачная сборка содержит конструкции, которые команда Betaflight проверила и приняла, см. [приём в облачную сборку](hardware-policy#cloud-build-acceptance). Производитель по-прежнему может распространять собственную прошивку для любой конструкции, см. [два пути к пилотам](hardware-policy#two-routes-to-pilots). Это относится к новым конструкциям с 28 сентября 2026 года; существующие платы сохраняют свой статус.
 
 :::
 
-### 3.1.2 Inertial Measurement Unit (IMU) Selection {#312-inertial-measurement-unit-imu-selection}
+Betaflight — это проект с открытым исходным кодом, который можно свободно использовать без лицензионных отчислений. Однако для наиболее успешного выпуска нового полётного контроллера или готового к полёту продукта на базе Betaflight чрезвычайно полезно предоставить команде разработчиков Betaflight репрезентативные серийные образцы или предсерийные тестовые экземпляры для тестирования и обратной связи по разработке.
 
-Selecting the right IMU for a flight controller is crucial for optimal flight performance. The InvenSense MPU-6000, the long-time standard, has reached end-of-life. As a replacement, we strongly recommend the ICM-42688-P (see below). Where the ICM-42688-P cannot be sourced, the STMicroelectronics LSM6DSK320X is the preferred second source (see below). Gyros must communicate via SPI, because the firmware does not support I2C gyros, so a board with its gyro on I2C is not accepted into the cloud build. Legacy gyros are end of life. The MPU-6500 is not accepted for new designs. A genuine MPU-6000 is still accepted, and the ICM-2060x parts are not recommended. Existing boards that use any of them keep their status.
+Чтобы плата получила статус Betaflight Supported, по запросу необходимо предоставить назначенным членам команды разработчиков Betaflight образцы аппаратного обеспечения, представляющие финальную конфигурацию. Настоятельно рекомендуется, чтобы образцы разрабатываемого оборудования или серийно-репрезентативные экземпляры получили положительную оценку до приёма предзаказов или выпуска продуктов. Многие из тех же преимуществ можно получить и для комплексных аппаратных наборов, включая стеки полётных контроллеров или готовые к полёту аппараты.
+
+Обмен схемами и трассировками с проверяющими также будет полезен и повысит качество проверки.
+
+Это даёт команде Betaflight возможность убедиться, что оборудование и прошивка на 100 % работают как ожидается в репрезентативной конфигурации, а также помогает проверить пользовательские настройки по умолчанию, необходимые для работы прошивки. Это также позволяет команде воспроизводить ошибки прошивки, о которых производитель сообщает от имени своих клиентов, тогда как поддержка самого оборудования остаётся за производителем.
+
+Есть и дополнительные преимущества: опытные действующие пилоты с инженерным опытом в этих системах могут помогать с отдельными аспектами процесса разработки, особенно в отношении реальных условий эксплуатации, которым будут подвергаться продукты.
+
+Примечание: производители могут использовать один и тот же таргет для нескольких конструкций полётных контроллеров; однако **каждый новый полётный контроллер должен пройти процесс проверки для получения статуса Betaflight Supported**, независимо от того, использует ли он существующий таргет.
+
+Наконец, платы, которые следуют нашим рекомендациям и прошли проверку нашей командой разработчиков, отображаются как Betaflight Supported в прошивальщике приложения Betaflight, чтобы пилоты могли найти их при выборе оборудования. Это касается полётных контроллеров, включая AIO, а также контроллеров, поставляемых в стеках и готовых к полёту аппаратах. Эта стратегия призвана помочь производителям оптимизировать оборудование, направить пилотов к хорошо спроектированным платам и сократить число обращений в поддержку команды Betaflight, которая обслуживает более ста тысяч пользователей.
+
+# 1 Важные термины и условия {#1-important-terms-and-conditions}
+
+## 1.1 Назначение {#11-intent}
+
+Цель этих рекомендаций по аппаратному обеспечению полётных контроллеров и таргетам прошивки Betaflight, а также статуса Betaflight Supported — гарантировать, что конструкция оборудования обеспечивает правильную работу функций Betaflight и улучшает пользовательский опыт при подключении, прошивке, программировании и полётах.
+
+Передовая производительность полёта, которую обеспечивает Betaflight, зависит от правильной конструкции оборудования, распределения ресурсов микроконтроллера и способности конечных пользователей правильно настроить программное обеспечение вместе с Betaflight.
+
+Для достижения передовой производительности необходимо минимизировать задержку реакции аппарата на возмущения и команды, применять эффективную фильтрацию для устранения колебаний в расчётах управления полётом и использовать возможности периферийных компонентов для улучшения полёта. Например, такие функции, как продвинутая фильтрация RPM, RPM Dynamic Idle и Multi-Dynamic Notch, для наилучшей работы требуют джиттера синхронизации в масштабе микросекунд, одновременно обмениваясь данными с электронными регуляторами скорости по двунаправленному DShot, определяя ориентацию аппарата и вычисляя оптимальные выходы микшера, а также управляя множеством нужных пользователю периферийных устройств. Эта симфония точно спланированных операций может надёжно выполняться при правильной конструкции полётного контроллера.
+
+## 1.2 Важные термины и глоссарий {#12-important-terms-and-glossary}
+
+| Термин              | Определение                                                                                                                                                                                                                          | Ссылка                                                                                                                                                                                                                          |
+| :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ADC                 | Аналого-цифровой преобразователь                                                                                                                                                                                                     |
+| BEC                 | Схема устранения батареи (BEC)                                                                                                                                                                                                       | Электронная схема стабилизатора напряжения, подающая заданное напряжение на одну выходную шину питания                                                                                                                          |
+| Bidirectional DSHOT | Двунаправленный протокол связи DSHOT, позволяющий передавать телеметрию электронного регулятора скорости обратно на полётный контроллер                                                                                              | [wiki](/docs/wiki/guides/current/DSHOT-RPM-Filtering)                                                                                                                                                                           |
+| Bit Bang            | Bit-banging — это любой случай использования функциональности GPIO для цифрового формирования сигналов вместо специализированного оборудования. Это может смягчить некоторые специфические требования к синхронизации буферов данных |
+| DSHOT               | Протокол цифровой связи DShot, используемый для связи полётного контроллера с электронным регулятором скорости                                                                                                                       | [wiki](/docs/wiki/guides/archive/DSHOT-ESC-Protocol-3-1)                                                                                                                                                                        |
+| ESC                 | Электронный регулятор скорости                                                                                                                                                                                                       | https://us.aspina-group.com/en/learning-zone/columns/what-is/021/                                                                                                                                                               |
+| FPV                 | Вид от первого лица                                                                                                                                                                                                                  | Также может означать полный комплект бортовой электроники и телеметрии, передаваемый через камеру и систему видеопередачи                                                                                                       |
+| GPIO                | Вход/выход общего назначения                                                                                                                                                                                                         | Перенастраиваемый цифровой сигнальный пин, который можно назначить на пин MCU                                                                                                                                                   |
+| IMU                 | Инерциальный измерительный блок                                                                                                                                                                                                      | Аппаратные системы инерциальной навигации, использующие объединённый блок гироскопа и акселерометра для точной оценки угловых скоростей, ускорения и ориентации. Они также могут включать магнитометры, барометры и сигналы GPS |
+| I2C                 | Синхронный последовательный протокол связи Inter-Integrated Circuit, используемый для подключения процессора микроконтроллера к периферийным устройствам                                                                             |
+| MCU                 | Микроконтроллер                                                                                                                                                                                                                      | Однокристальный микропроцессор со встроенными процессором, памятью и программируемыми модулями ввода/вывода                                                                                                                     |
+| SPI Bus             | Последовательный периферийный интерфейс, позволяющий MCU взаимодействовать с ADC, DAC, регистрами, RAM и GPIO                                                                                                                        | https://www.analog.com/en/analog-dialogue/articles/introduction-to-spi-interface.html                                                                                                                                           |
+| PCB                 | Печатная плата                                                                                                                                                                                                                       | Также может означать печатную плату с установленными компонентами                                                                                                                                                               |
+| PDB                 | Плата распределения питания                                                                                                                                                                                                          | Печатная плата, предназначенная для распределения питания на электронный регулятор скорости, полётный контроллер и другие периферийные элементы                                                                                 |
+| VDD                 | Напряжение — рабочее напряжение конкретного чипа                                                                                                                                                                                     |
+| VDD_IO              | Допустимый диапазон напряжения питания ввода/вывода (обычно 3,3 В или меньше)                                                                                                                                                        |
+
+# 2 Взаимодействие с командой разработчиков Betaflight {#2-engaging-with-the-betaflight-development-team}
+
+## 2.1 Процесс проверки для статуса Betaflight Supported — пример {#21-betaflight-supported-review-process---example}
+
+Это путь к статусу Betaflight Supported. Плата, которая его не проходит, всё равно может быть принята в облачную сборку как Manufacturer supported, если соответствует критериям [приёма в облачную сборку](hardware-policy#cloud-build-acceptance).
+
+- Производитель связывается с разработчиками Betaflight по адресу hardware@betaflight.com
+
+- Команда Betaflight создаст закрытый канал Discord для постоянного приватного обсуждения между ключевыми членами команды разработчиков и представителями производителя. Схемы в работе, рендеры PCB и аналогичная документация до начала производства дают возможность ранней обратной связи.
+- **Перед отправкой проекта таргета внимательно проверьте его по этим рекомендациям.** Новая конструкция, использующая что-либо [не принимаемое для новых конструкций](hardware-policy#not-accepted-for-new-designs), не принимается в облачную сборку, а всё [не рекомендуемое](hardware-policy#not-recommended) принимается только в своих пределах, см. [приём в облачную сборку](hardware-policy#cloud-build-acceptance).
+
+- Первичная заявка
+
+- Для этого потребуется предоставить ключевую информацию, например конкретное распределение MCU (в частности, назначение шин SPI), необходимое для поддержки полного набора функций.
+
+- Требуются желаемое имя таргета, тип MCU и используемая архитектура таргета.
+
+- Дополнительно, если для этого оборудования запрашиваются официальные пресеты Betaflight, укажите, какие конкретные конфигурации будут использоваться, и примерный план того, какое полное системное оборудование будет предоставлено для поддержки этих работ.
+
+- Первоначальный PR с реализацией таргета должен также включать сопровождающего, с намерением предоставить право вносить будущие изменения в таргет.
+
+- Запрос конкретных таргетов
+
+- Если конструкция полётного контроллера должна иметь выделенный таргет Betaflight, то вместе с процессом можно подать новый таргет. Дополнительную информацию см. в разделе [требования к подаче таргетов](requirements-for-submission-of-targets).
+
+- Серийно-репрезентативные образцы
+
+- Для завершения проверки на статус Betaflight Supported по запросу необходимо предоставить назначенным членам команды разработчиков Betaflight репрезентативные образцы оборудования из начальной серийной партии или предсерийных партий, представляющих финальную конструкцию, для проведения окончательной проверки.
+
+- Это косвенно даст доступ к дополнительным преимуществам использования опыта разработчиков Betaflight благодаря применению этого оборудования в полных системах, включая при желании лётные испытания и всесторонний анализ логов blackbox. Для конфигураций, требующих проверки конкретного оборудования (например, Bind & Fly или Plug & Play БПЛА), лучше всего предоставить полные репрезентативные аппаратные системы.
+
+- Отчёт о производительности
+
+- При достаточном времени тестирования финального продукта разработчики могут подтвердить, что он соответствует нашим рекомендациям и ожиданиям по производительности.
+
+- Подача
+
+- После завершения проверки плата помечается как Betaflight Supported, и приложение Betaflight отображает этот статус в прошивальщике
+- Если были добавлены новые таргеты и/или пресеты, pull-запросы будут рассмотрены, доработаны и объединены. Новые платы Betaflight Supported и исправления для них могут попасть в облачную сборку между релизами
+
+- Сопровождение таргета
+- После проверки и выпуска назначенный контакт обеспечивает постоянную поддержку конечных пользователей и поддерживает работоспособность таргета по мере развития Betaflight. Команда Betaflight не оказывает конечным пользователям поддержку по оборудованию, даже для плат Betaflight Supported; она исправляет ошибки прошивки, о которых сообщает производитель
+
+## 2.2 Дополнительные выгоды и возможности {#22-adjacent-benefits-and-opportunities}
+
+Разработчики Betaflight, вероятно, обеспечат производителям, следующим этой программе, значительные косвенные преимущества. К ним могут относиться проверка конструкций плат, рекомендации по расположению площадок, оценка поведения EMI в сборках, анализ выходных данных логирования Blackbox и даже понимание прямой совместимости с другими подсистемами, используемыми в полных сборках.
+
+Улучшенный пользовательский опыт при взаимодействии с программным обеспечением, разработка пресетов для конфигураций мультикоптеров BNF и проверка в конкретных сегментах FPV и RC, чтобы обеспечить положительный опыт клиентов. Ключевые аспекты интеграции различных комбинаций аппаратуры управления и видео можно полностью проверить только на тестовых образцах оборудования.
+
+Эта тщательная проверка экспертами команды поможет проверить конструкцию на пути к статусу Betaflight Supported. Статус Betaflight Supported — ценное продвижение для производителя, поэтому мы призываем производителей воспользоваться этой возможностью и работать с нами.
+
+# 3.0 Рекомендации по проектированию полётного контроллера {#30-flight-controller-design-guidelines}
+
+Эти рекомендации описывают лучшие практики физической, электрической и документационной поддержки полётных контроллеров. Если вашей конструкции нужно от них отступить, мы приглашаем вас связаться с разработчиками Betaflight на раннем этапе проектирования и прототипирования по адресу hardware@betaflight.com. Намного проще найти хорошее решение вместе до производства, чем после него.
+
+## 3.1 Лучшие практики проектирования и производительности полётного контроллера {#31-best-practices-for-flight-controller-design-and-performance}
+
+Когда нас просят проверить оборудование, первым делом мы сверяем схемы и трассировки с рекомендациями по применению из соответствующих даташитов. Конкретная схема соединений оборудования, конечно, определяется рядом ограничений, таких как рекомендуемая распиновка, описанная ниже, но важно соблюдать хорошие практики проектирования в отношении качественной стабилизации питания, надлежащего использования слоёв земли и питания, размещения развязывающих компонентов и т. д. Производители должны соблюдать отраслевые лучшие практики и даташиты на компоненты при отсутствии конкретных рекомендаций Betaflight ниже.
+
+### 3.1.1 Физическая конфигурация {#311-physical-configuration}
+
+Конфигурации, в которых инерциальный измерительный блок и другие чувствительные к EMI компоненты размещены на стороне PCB, обращённой от электронного регулятора скорости, показывают лучшие результаты в вертикально составленных конфигурациях. Аналогично рекомендуется размещать физически более крупные компоненты, такие как инверторы, в более защищённых от ударов местах или на соседних платах в стековых конфигурациях.
+
+К распространённым и широко используемым компоновкам плат относятся 16x16 мм для крепежа M2 (перпендикулярное расположение), 25.4x25.4 мм для крепежа M2 (обычно по диагонали), 20x20 мм для крепежа M2 или M3 (перпендикулярное расположение) и 30.5x30.5 мм для крепежа M3 (перпендикулярное расположение). Для плат 20x20 при выборе размера крепёжных отверстий следует учитывать возможность использования резьбовых вставок и амортизирующих втулок в увеличенных отверстиях, тогда как крепление только под M2 ограничивает варианты монтажа, если оборудование можно применять на более крупных аппаратах, обычно использующих крепление M3.
+
+Платы с увеличенными отверстиями (например, отверстия M4 и силиконовые вставки для крепления стека M3) служат дольше и реже отказывают из-за деформации PCB при ударах. Для отдельных полётных контроллеров, интегрированных «AIO»-контроллеров и даже соседних конфигураций в виде «стеков» с дополнительными платами эта архитектура доказала свою наибольшую надёжность со временем.
+
+Компоновка платы должна обеспечивать резервирование всех критических функций. Например, настоятельно рекомендуется предусматривать площадки для пайки с таким же расположением контактов, как у разъёма JST, рядом с местом установки разъёма JST: это даёт конечным пользователям значительную дополнительную ценность и возможность собирать более надёжные аппараты. Также настоятельно рекомендуются торцевые контакты (castellations) и использование монтажных площадок со сквозными отверстиями или непрерывностью по краю, особенно в более компактных конструкциях полётных контроллеров.
+
+Для компоновок плат с транзисторной функцией PINIO для «pit switch» или подобного поведения настоятельно рекомендуются перемычки для пайки, позволяющие пользователям выбирать выходное напряжение или физически обходить функцию переключения, подключаясь к источникам напряжения. Особенно для видеосистем настоятельно рекомендуется не выполнять это переключение по земле из-за проблем с помехами, продемонстрированных при неоднородных слоях земли.
+
+Если предусматривается непосредственное крепление приёмников, следует соблюдать следующую спецификацию: порядок контактов должен быть GND, 5V, UART RX, UART TX с шагом 2,54 мм и допускать приёмники размером до 12x20 мм. Это соответствует порядку площадок приёмников CRSF Nano и ELRS Nano, которые маркируют свои площадки как GND, 5V, TX, RX, так что каждая площадка приёмника попадает на перекрёстного партнёра на том же UART (TX приёмника на RX FC, RX приёмника на TX FC). Этот порядок прямого монтажа намеренно отличается от 4-контактного последовательного разъёма JST SH в [стандарте разъёмов Betaflight](connector-standard) (5V, GND, RX, TX), поскольку он следует расположению площадок приёмников, а не порядку стандарта разъёмов, где питание идёт первым.
+
+**Правила:**
+
+- GND должен быть как можно ближе к сигналу.
+- Высокоскоростные сигналы должны быть удалены от питания.
+- Похожие сигналы следует располагать рядом друг с другом.
+- Всегда минимизируйте путь протекания тока.
+
+:::info
+
+По распиновке разъёмов см. [стандарт разъёмов Betaflight](connector-standard)
+
+:::
+
+### 3.1.2 Выбор инерциального измерительного блока (IMU) {#312-inertial-measurement-unit-imu-selection}
+
+Выбор правильного IMU для полётного контроллера критически важен для оптимальной производительности полёта. InvenSense MPU-6000, долгое время бывший стандартом, снят с производства. В качестве замены мы настоятельно рекомендуем ICM-42688-P (см. ниже). Там, где ICM-42688-P недоступен, предпочтительным вторым источником является STMicroelectronics LSM6DSK320X (см. ниже). Гироскопы должны обмениваться данными по SPI, поскольку прошивка не поддерживает гироскопы на I2C, поэтому плата с гироскопом на I2C не принимается в облачную сборку. Устаревшие гироскопы сняты с производства. MPU-6500 не принимается для новых конструкций. Подлинный MPU-6000 по-прежнему принимается, а детали ICM-2060x не рекомендуются. Существующие платы, использующие любой из них, сохраняют свой статус.
 
 :::note
 
-The Bosch BMI-270 IMU is not recommended, because its gyroscope is uncalibrated. As a result, when gyro is integrated to return a change in attitude, the new attitude estimate can be in error, sometimes as much as 5% or 10%. This causes an angle offset until the accelerometer data can be used. It is accepted only as a second source on an ICM-42688-P footprint, see [4.2.1.1](#4211-bmi270-on-a-shared-icm-42688-p-footprint).
+IMU Bosch BMI-270 не рекомендуется, поскольку его гироскоп не откалиброван. В результате при интегрировании гироскопа для получения изменения ориентации новая оценка ориентации может быть ошибочной, иногда на целых 5 % или 10 %. Это вызывает смещение угла, пока не будут использованы данные акселерометра. Он принимается только как второй источник на площадке ICM-42688-P, см. [4.2.1.1](#4211-bmi270-on-a-shared-icm-42688-p-footprint).
 
-Boards that second-source a BMI270 on an ICM-42688-P footprint should note that the two parts do not share axis orientation. See [BMI270 on a shared ICM-42688-P footprint](#4211-bmi270-on-a-shared-icm-42688-p-footprint) for the config define that compensates for this.
+Платам, использующим BMI270 как второй источник на площадке ICM-42688-P, следует учитывать, что эти две детали имеют разную ориентацию осей. См. [BMI270 на общей площадке с ICM-42688-P](#4211-bmi270-on-a-shared-icm-42688-p-footprint), где указан define конфигурации, компенсирующий это.
 
 :::
 
-### 3.1.2.1 Future IMU Options and How to Select Preferred Options {#3121-future-imu-options-and-how-to-select-preferred-options}
+### 3.1.2.1 Перспективные варианты IMU и выбор предпочтительных {#3121-future-imu-options-and-how-to-select-preferred-options}
 
-As the MPU-6000 is EOL, the currently recommended IMU for most applications is the TDK InvenSense ICM-42688-P. This gyro has been proven in many designs to provide excellent performance with low noise and good durability. In all cases, it is strongly recommended that the gyro be powered from its own LDO. For the ICM-42688-P, this is _required_ for Betaflight Supported. See below for more on electrical noise considerations.
+Поскольку MPU-6000 снят с производства, в настоящее время рекомендуемым IMU для большинства применений является TDK InvenSense ICM-42688-P. Этот гироскоп доказал в многих конструкциях отличную производительность при низком уровне шума и хорошую долговечность. Во всех случаях настоятельно рекомендуется питать гироскоп от отдельного LDO. Для ICM-42688-P это _обязательно_ для статуса Betaflight Supported. Подробнее о вопросах электрического шума см. ниже.
 
-The ICM-42688-P also supports an external clock input, which can yield increased stability and performance. If your design allows, consider adding external clock support. See the following PR for more info: https://github.com/betaflight/betaflight/pull/13912
+ICM-42688-P также поддерживает вход внешнего тактирования, что может повысить стабильность и производительность. Если конструкция позволяет, рассмотрите добавление поддержки внешнего тактирования. Дополнительную информацию см. в следующем PR: https://github.com/betaflight/betaflight/pull/13912
 
-In the config this is `USE_GYRO_CLKIN` together with `GYRO_1_CLKIN_PIN` (and `GYRO_2_CLKIN_PIN` for a second gyro). The firmware drives the clock at a fixed 32 kHz and currently applies it only to the ICM-42688-P, so other parts on the same footprint gain nothing from the circuit.
+В конфигурации это `USE_GYRO_CLKIN` вместе с `GYRO_1_CLKIN_PIN` (и `GYRO_2_CLKIN_PIN` для второго гироскопа). Прошивка формирует тактирование на фиксированной частоте 32 кГц и сейчас применяет его только к ICM-42688-P, поэтому другие детали на той же площадке ничего не получают от этой схемы.
 
 :::note
 
-Using a single timer with 4 channels dedicated to dual gyro FSYNC/INT pins for such a timer would be ideal
+Идеальным было бы использовать один таймер с 4 каналами, выделенными для пинов FSYNC/INT двух гироскопов.
 
 :::
 
-#### Alternative IMU: STMicroelectronics LSM6DSK320X {#alternative-imu-stmicroelectronics-lsm6dsk320x}
+#### Альтернативный IMU: STMicroelectronics LSM6DSK320X {#alternative-imu-stmicroelectronics-lsm6dsk320x}
 
-Where the ICM-42688-P is unavailable, the STMicroelectronics LSM6DSK320X is the preferred second source (define `USE_ACCGYRO_LSM6DSK320X`, which shares the LSM6DSV16X driver). It is a modern 6-axis SPI IMU with a high gyro output data rate and a dual accelerometer that adds a ±320 g high-g range. As with any IMU, it must be powered from its own LDO and validated in a representative flight environment in collaboration with the Betaflight development team. The ICM-42688-P remains the reference gyro for maximum flight performance — its lower gyro noise, native 8 kHz sampling, and external-clock input are what the current Betaflight filtering and tuning pipeline is built around — so the LSM6DSK320X is best treated as a second-source / availability-driven option rather than a performance upgrade.
+Там, где ICM-42688-P недоступен, предпочтительным вторым источником является STMicroelectronics LSM6DSK320X (define `USE_ACCGYRO_LSM6DSK320X`, использующий драйвер LSM6DSV16X). Это современный 6-осевой SPI IMU с высокой частотой выходных данных гироскопа и двойным акселерометром, добавляющим диапазон высоких перегрузок ±320 g. Как и любой IMU, он должен питаться от отдельного LDO и быть проверен в репрезентативных условиях полёта совместно с командой разработчиков Betaflight. ICM-42688-P остаётся эталонным гироскопом для максимальной производительности полёта — его более низкий шум гироскопа, собственное сэмплирование 8 кГц и вход внешнего тактирования лежат в основе текущего конвейера фильтрации и настройки Betaflight — поэтому LSM6DSK320X лучше рассматривать как вариант второго источника, обусловленный доступностью, а не как улучшение производительности.
 
-Future IMU selection should be carried out with close involvement of the Betaflight development group. Early hardware validation samples should be explored in collaboration with Betaflight developers to determine the suitability of these IMU units in relevant environments.
-The ability to customize IMU lowpass filtering and operate within the same GRMS/Shock environment allows for maximum portability of existing filtering and tune schemes, but this development must occur with complete hardware samples and flown in representative flight regimes in order to replicate the EMI environment end-users will experience.
+Выбор будущих IMU следует проводить при тесном участии группы разработки Betaflight. Ранние образцы для проверки оборудования следует изучать совместно с разработчиками Betaflight, чтобы определить пригодность этих IMU в соответствующих условиях. Возможность настраивать низкочастотную фильтрацию IMU и работать в том же окружении GRMS/ударов обеспечивает максимальную переносимость существующих схем фильтрации и настройки, но эта разработка должна выполняться на полных образцах оборудования и с полётами в репрезентативных режимах, чтобы воспроизвести среду EMI, которую испытают конечные пользователи.
 
-The IMU sensors, designed for applications outside of sUAS, are typically subjected to very harsh electromagnetic environments. Ensuring electromagnetic compatibility when using these immediately adjacent to ultrasonically switched power MOSFET devices, constantly operational radio frequency devices (such as remote control and FPV video systems), under thermal stresses of moving over 1kW through the complete flight stack, are a nontrivial operation. In order to minimize risks of flyaway and brownout behaviors which can be observed if IMU data filtering and power delivery are inadequate, proper circuit design and validation testing must be performed.
+Датчики IMU, разработанные для применений вне сферы малых БПЛА (sUAS), обычно подвергаются очень жёстким электромагнитным воздействиям. Обеспечение электромагнитной совместимости при их использовании в непосредственной близости от силовых MOSFET с ультразвуковым переключением и постоянно работающих радиочастотных устройств (таких как аппаратура управления и системы FPV-видео), при тепловых нагрузках от передачи более 1 кВт через весь полётный стек — нетривиальная задача. Чтобы минимизировать риски улёта и отключений по низкому напряжению, которые могут наблюдаться при недостаточной фильтрации данных IMU и подаче питания, необходимо выполнить правильное проектирование схемы и проверочные испытания.
 
 :::note
 
-#### Advised power supply design for ICM-42xxx IMU. (also applies to others) {#advised-power-supply-design-for-icm-42xxx-imu-also-applies-to-others}
+#### Рекомендуемая схема питания для IMU ICM-42xxx (также применима к другим) {#advised-power-supply-design-for-icm-42xxx-imu-also-applies-to-others}
 
-These IMU require a stable and clean power supply to function correctly, provided with this they are very capable IMU for flight controller use. Refer to the datasheets for recommended power filtering / bypass caps.
-Peak to peak noise of under 50uV on the supply should be the ideal goal.  
-Considerations for a suitable LDO are at least 500mA rated output allowing for extra capacitors on the output, two 20nF.  
-A PSRR >70dB down as low as 1Hz is preferred.  
-Where space allows, a dedicated LDO and circuit is advised for the IMU. For ICM-42688-P this is _required_ for Betaflight Supported.
+Эти IMU требуют стабильного и чистого питания для правильной работы; при его наличии это очень способные IMU для использования в полётном контроллере. Обратитесь к даташитам за рекомендуемой фильтрацией питания и блокировочными конденсаторами. Идеальной целью следует считать размах шума питания менее 50 мкВ. При выборе подходящего LDO учитывайте номинальный выходной ток не менее 500 мА, что позволяет добавить на выход два дополнительных конденсатора по 20 нФ. Предпочтительно PSRR >70 дБ вплоть до 1 Гц. Где позволяет место, для IMU рекомендуется отдельный LDO и схема. Для ICM-42688-P это _обязательно_ для статуса Betaflight Supported.
 
 :::
 
-### 3.1.3 Other Sensors {#313-other-sensors}
+### 3.1.3 Другие датчики {#313-other-sensors}
 
-#### 3.1.3.1 I2C Devices and I2C Buses {#3131-i2c-devices-and-i2c-buses}
+#### 3.1.3.1 Устройства I2C и шины I2C {#3131-i2c-devices-and-i2c-buses}
 
-Barometers and magnetometers should use I2C, not SPI. Betaflight operates with a fast (800 kHz) I2C bus speed by default, making proper pull-up resistor selection critical to prevent signal loss. The optimal pull-up values depend on bus capacitance, but 4.7kΩ is a recommended starting point.
-I2C is a shared bus, meaning multiple devices can communicate over the same two-wire interface (SCL and SDA). However, for reliable communication, careful attention must be given to signal integrity and noise immunity. Excessive bus capacitance, improper PCB layout, or insufficient pull-up resistance can lead to communication errors or device malfunctions.
+Барометры и магнитометры должны использовать I2C, а не SPI. Betaflight по умолчанию работает на высокой скорости шины I2C (800 кГц), поэтому правильный выбор подтягивающих резисторов критически важен для предотвращения потери сигнала. Оптимальные значения подтяжки зависят от ёмкости шины, но 4,7 кОм — рекомендуемая отправная точка. I2C — это общая шина: несколько устройств могут обмениваться данными по одному и тому же двухпроводному интерфейсу (SCL и SDA). Однако для надёжной связи необходимо тщательно следить за целостностью сигнала и помехоустойчивостью. Чрезмерная ёмкость шины, неправильная трассировка PCB или недостаточное сопротивление подтяжки могут привести к ошибкам связи или сбоям устройств.
 
-When designing a flight controller with I2C sensors, manufacturers should:
+При проектировании полётного контроллера с датчиками I2C производителям следует:
 
-- Keep I2C traces as short as possible to minimize capacitance and signal degradation.
+- Делать дорожки I2C как можно короче, чтобы минимизировать ёмкость и ухудшение сигнала.
 
-- Use a ground plane beneath I2C traces to reduce noise and improve signal integrity.
+- Использовать слой земли под дорожками I2C для снижения шума и улучшения целостности сигнала.
 
-- Avoid routing I2C traces near high-noise sources such as motor drivers and power regulation circuits.
+- Избегать прокладки дорожек I2C вблизи источников сильных помех, таких как драйверы моторов и схемы стабилизации питания.
 
-- Select appropriate pull-up resistor values based on the number of devices and overall bus capacitance. In cases where multiple devices share the bus, adjusting pull-up values (e.g., lowering to 2.2kΩ or raising to 10kΩ) may be necessary to achieve optimal signal quality.
+- Подбирать подходящие значения подтягивающих резисторов исходя из числа устройств и общей ёмкости шины. Если несколько устройств используют одну шину, может потребоваться корректировка подтяжки (например, снижение до 2,2 кОм или повышение до 10 кОм) для достижения оптимального качества сигнала.
 
-Additionally, manufacturers should test the stability of the I2C bus under realistic operating conditions, including different temperature and voltage scenarios, to ensure robustness and reliability in flight.
+Кроме того, производителям следует проверять стабильность шины I2C в реалистичных условиях эксплуатации, включая различные температурные и напряженческие сценарии, чтобы обеспечить надёжность и устойчивость в полёте.
 
-**Barometer selection**
+**Выбор барометра**
 
-The Bosch BMP280 is a commonly used barometer. The 'real' unit is marked "Bosch BMP280" on the metal case. Sometimes it is replaced with a 'clone' which mimic the BMP280 in appearance, and reports the same I2C address and data structures, so that they show up as being a BMP280 in Betaflight. Manufacturers should only say that a board has a BMP280 barometer if it is a 'real' Bosch manufactured barometer. If a clone of the BMP280 is used, the name of the barometer used must be shown, e.g. A7L01, ASK03, and the manufacturer must confirm that the clone is as accurate as the original Bosch BMP280. Clones are warned against because their accuracy varies, and should not be used. Because a clone uses the same driver as the original, this cannot be checked at the target level, so it is guidance rather than a condition of cloud build acceptance.
+Bosch BMP280 — часто используемый барометр. «Настоящий» экземпляр маркируется надписью "Bosch BMP280" на металлическом корпусе. Иногда его заменяют «клоном», который внешне имитирует BMP280 и сообщает тот же адрес I2C и те же структуры данных, поэтому в Betaflight они отображаются как BMP280. Производители должны указывать наличие барометра BMP280 на плате только в том случае, если это «настоящий» барометр производства Bosch. Если используется клон BMP280, необходимо указать название используемого барометра, например A7L01, ASK03, и производитель должен подтвердить, что клон так же точен, как оригинальный Bosch BMP280. Клоны не рекомендуются, поскольку их точность варьируется, и их не следует использовать. Поскольку клон использует тот же драйвер, что и оригинал, это невозможно проверить на уровне таргета, поэтому это рекомендация, а не условие приёма в облачную сборку.
 
-The recommended I2C address for the BMP280 is 0x76, with SDO grounded, permitting automatic address identification by Betaflight.
+Рекомендуемый адрес I2C для BMP280 — 0x76 при SDO, подключённом к земле, что позволяет Betaflight автоматически определять адрес.
 
 :::note
 
-If only one I2C bus is available and shared between an onboard barometer and an external connector for a magnetometer or other device, it is advisable to include a method for changing the barometer’s I2C address in case of conflicts. This can be achieved by incorporating jumper pads or a zero-ohm resistor, allowing for easy reconfiguration. Providing this flexibility ensures broader compatibility with external sensors and prevents address conflicts that could disrupt communication.
+Если доступна только одна шина I2C, общая для встроенного барометра и внешнего разъёма для магнитометра или другого устройства, целесообразно предусмотреть способ изменения адреса I2C барометра на случай конфликтов. Это можно реализовать с помощью перемычек или резистора с нулевым сопротивлением, что позволяет легко перенастроить. Такая гибкость обеспечивает более широкую совместимость с внешними датчиками и предотвращает конфликты адресов, которые могли бы нарушить связь.
 
 :::
 
-The plastic-cased, individually calibrated Infineon DPS310 provides a significant improvement in absolute and relative altitude accuracy, and much lower noise levels, compared to the BMP280. Each individual Infineon DPS310 is programmed with custom temperature correction coefficients at the time of its manufacture, ensuring exceptionally accurate temperature measurement, and thereby very accurate pressure measurement in response to temperature changes.
+Infineon DPS310 в пластиковом корпусе с индивидуальной калибровкой значительно превосходит BMP280 по точности абсолютной и относительной высоты и имеет гораздо более низкий уровень шума. Каждый отдельный Infineon DPS310 программируется индивидуальными коэффициентами температурной коррекции при изготовлении, что обеспечивает исключительно точное измерение температуры и, следовательно, очень точное измерение давления при изменении температуры.
 
-Unfortunately, we note that many manufacturers are using 'clones' of the DPS310, typically with an integral metal case that has a small hole. Because these devices report the same I2C ID as the 'real' DPS310, and use the same control and data registers, Betaflight reports them as being DPS310's, and will return pressure values. However, unlike the real DPS310, logging has shown that these clones typically report incorrect temperature readings, most likely because the custom temperature coefficients for the chip are not written individually at production time. Incorrect temperature readings may lead to altitude errors. A number users have reported inappropriate barometer readings with these clones.
+К сожалению, мы отмечаем, что многие производители используют «клоны» DPS310, обычно с цельным металлическим корпусом, имеющим небольшое отверстие. Поскольку эти устройства сообщают тот же ID I2C, что и «настоящий» DPS310, и используют те же регистры управления и данных, Betaflight определяет их как DPS310 и возвращает значения давления. Однако, в отличие от настоящего DPS310, логирование показало, что эти клоны обычно сообщают неверные показания температуры, скорее всего потому, что индивидуальные температурные коэффициенты чипа не записываются при производстве. Неверные показания температуры могут привести к ошибкам высоты. Ряд пользователей сообщал о некорректных показаниях барометра с этими клонами.
 
-The Infineon DPS310 was replaced with the Infineon DPS368 in late 2019, and the DPS368 has even greater accuracy than the DPS310.
+В конце 2019 года Infineon DPS310 был заменён на Infineon DPS368, и DPS368 имеет ещё большую точность, чем DPS310.
 
 :::note
 
-A board that uses a clone must not be advertised as having a DPS310. Metal-cased clones are warned against because of the temperature errors described above, and should not be used. We strongly recommend the latest Infineon DPS368 barometer, or the earlier Infineon DPS310, both of which are marked 'Infineon' and are supplied in a plastic case.
+Плату, использующую клон, нельзя рекламировать как имеющую DPS310. Металлические клоны не рекомендуются из-за описанных выше температурных ошибок, и их не следует использовать. Мы настоятельно рекомендуем новейший барометр Infineon DPS368 или более ранний Infineon DPS310 — оба маркированы 'Infineon' и поставляются в пластиковом корпусе.
 
 :::
 
-**Magnetometer selection**
+**Выбор магнитометра**
 
-The IST8310 magnetometer has an unusual axis orientation, where the Y axis is 180 degrees rotated compared to all the other commonly used magnetometers. The user must use custom mag orientation values for correct functioning of the IST8310. It is not possible for the user to just apply a simple rotation to correct the IST8310. For this reason we do not recommend using the IST8310 magnetometer with Betaflight.
+Магнитометр IST8310 имеет необычную ориентацию осей: ось Y повёрнута на 180 градусов по сравнению со всеми другими распространёнными магнитометрами. Для правильной работы IST8310 пользователь должен использовать собственные значения ориентации магнитометра. Пользователь не может просто применить простой поворот для коррекции IST8310. По этой причине мы не рекомендуем использовать магнитометр IST8310 с Betaflight.
 
 :::note
 
-The use of magnetometers with non-standard axis orientations is not recommended.
+Использование магнитометров с нестандартной ориентацией осей не рекомендуется.
 
 :::
 
-Note also that the IST8310 magnetometer can be configured with any one of four I2C addresses. Betaflight will only connect to the IST8310 automatically if the default I2C address of 0x0E is used. If any of the other three I2C addresses (0x0C, 0x0D, 0x0F) are used, the user will need to custom enter either 12, 13 or 15 as the `mag_i2c_address` value, or it will not work.
+Учтите также, что магнитометр IST8310 может быть настроен на любой из четырёх адресов I2C. Betaflight автоматически подключится к IST8310, только если используется адрес I2C по умолчанию 0x0E. Если используется любой из трёх других адресов I2C (0x0C, 0x0D, 0x0F), пользователю придётся вручную ввести 12, 13 или 15 в качестве значения `mag_i2c_address`, иначе он не будет работать.
 
-The QMC5883L has 'normal' axis orientation and works well.
+QMC5883L имеет «нормальную» ориентацию осей и работает хорошо.
 
-The naming rule for barometers applies to magnetometers too: name the part actually fitted. A board must not be advertised with a magnetometer it does not use, and clones are warned against and should not be used.
+Правило именования барометров относится и к магнитометрам: указывайте фактически установленную деталь. Плату нельзя рекламировать с магнитометром, который не используется, а клоны не рекомендуются и не должны применяться.
 
 :::note
 
-Where a barometer or magnetometer has a configurable I2C address, always use the default address, so that it can be automatically detected in Betaflight
+Если барометр или магнитометр имеет настраиваемый адрес I2C, всегда используйте адрес по умолчанию, чтобы он мог автоматически определяться в Betaflight
 
 :::
 
-### 3.1.4 Electrical Isolation for Sensor Components {#314-electrical-isolation-for-sensor-components}
+### 3.1.4 Электрическая изоляция компонентов датчиков {#314-electrical-isolation-for-sensor-components}
 
-Separate VDD from VDD_IO
-Implement additional filtering on VDD if using a single 3v reg for MCU and Sensor
+Отделите VDD от VDD_IO. Реализуйте дополнительную фильтрацию по VDD, если для MCU и датчика используется один регулятор 3 В.
 
-#### 3.1.4.1 Regulated Power and LDO Power Configurations {#3141-regulated-power-and-ldo-power-configurations}
+#### 3.1.4.1 Стабилизированное питание и схемы питания от LDO {#3141-regulated-power-and-ldo-power-configurations}
 
-A key aspect of flight controller performance and longevity is design of the low powered rails that supply power to inertial motion units and the MCU. Providing robust low-ripple power to these devices provides the maximum performance potential and hardware longevity for operation in the challenging EMI environments present on these craft.
+Ключевой аспект производительности и долговечности полётного контроллера — проектирование маломощных шин питания, снабжающих энергией инерциальные измерительные блоки и MCU. Подача надёжного питания с низким уровнем пульсаций к этим устройствам обеспечивает максимальный потенциал производительности и долговечность оборудования при работе в сложных условиях EMI, присутствующих на этих аппаратах.
 
-Similarly, 3.3V, 5V, and 9-12V BEC power needs to provide consistent power at the intended current draw. For example, 3.3V 500mA is a recommended minimum current. ‘4.5V’ (5V USB supplied power) should be capable of powering a receiver and GPS unit, which may require over 700mA.
+Аналогично, питание BEC 3,3 В, 5 В и 9–12 В должно обеспечивать стабильную мощность при расчётном токе. Например, 3,3 В 500 мА — рекомендуемый минимальный ток. «4,5 В» (питание от USB 5 В) должно быть способно питать приёмник и модуль GPS, которым может потребоваться более 700 мА.
 
-Standard battery powered 5V rails should provide at least 1A, preferably 1.5A to 2A in order to provide higher current if anticipated to be used with a large number of peripherals (such as LED strips, 5V powered FPV Video Systems, or as source power to HD cameras).
+Стандартные шины 5 В с питанием от батареи должны обеспечивать не менее 1 А, предпочтительно 1,5–2 А, чтобы давать больший ток при предполагаемом использовании большого числа периферийных устройств (таких как светодиодные ленты, системы FPV-видео с питанием 5 В или питание HD-камер).
 
-Providing a 10V 2A BEC is also strongly recommended with flight controller designs, as this supports high definition video systems, and even enables better analog video system power options.
-Each of these can be optionally connected to PINIO, pit switches, and/or jumper pad setups that enable end-users to select constant-on or transistor-switched behavior, particularly if located to support video transmission systems. This is most easily accomplished by connecting the BEC EN pin to a free GPIO configured as [PINIO](/docs/wiki/guides/current/Pinio-and-PinioBox).
+Настоятельно рекомендуется также предусматривать в конструкции полётного контроллера BEC 10 В 2 А, поскольку это поддерживает системы видео высокой чёткости и даже позволяет улучшить варианты питания аналоговых видеосистем. Каждый из них можно дополнительно подключить к PINIO, pit-переключателям и/или перемычкам, позволяющим конечным пользователям выбирать постоянное включение или транзисторное переключение, особенно если они расположены для поддержки систем видеопередачи. Проще всего это сделать, подключив вывод EN BEC к свободному GPIO, настроенному как [PINIO](/docs/wiki/guides/current/Pinio-and-PinioBox).
 
-Such 10V regulators should function at full rated current down to 10V input voltage to support the BEC output from some ESCs.
+Такие регуляторы 10 В должны работать на полном номинальном токе вплоть до входного напряжения 10 В, чтобы поддерживать выход BEC некоторых ESC.
 
-Again, providing robust low-ripple power to these devices provides the maximum performance potential and hardware longevity for operation in the challenging EMI environments present on these craft.
+Опять же, подача надёжного питания с низким уровнем пульсаций к этим устройствам обеспечивает максимальный потенциал производительности и долговечность оборудования при работе в сложных условиях EMI, присутствующих на этих аппаратах.
 
-#### 3.1.4.2 ADC Circuitry (e.g. for Vbat and Current Sensors) {#3142-adc-circuitry-eg-for-vbat-and-current-sensors}
+#### 3.1.4.2 Схема ADC (например, для датчиков напряжения и тока) {#3142-adc-circuitry-eg-for-vbat-and-current-sensors}
 
-All ADC inputs (e.g. VBAT, CURR, RSSI) should be equipped with 100nF bypass caps to minimize noise.
+Все входы ADC (например, VBAT, CURR, RSSI) должны быть оснащены блокировочными конденсаторами 100 нФ для минимизации шума.
 
-The recommended Vbat voltage divider for most designs is 100K/10K. Note the tolerance of the resistors used here affects the accuracy of the voltage scale set in the config file.
+Рекомендуемый делитель напряжения Vbat для большинства конструкций — 100K/10K. Учтите, что допуск используемых резисторов влияет на точность масштаба напряжения, задаваемого в файле конфигурации.
 
-#### 3.1.4.3 Supporting Additional Features {#3143-supporting-additional-features}
+#### 3.1.4.3 Поддержка дополнительных функций {#3143-supporting-additional-features}
 
-Numerous standard features have become common with flight controller design, for example Barometers to supplement IMU functionality to provide more accurate altitude estimates, PINIO transistor switched output pads, LED pads, or additional PWM/Motor outputs. A MAX7456 chip for monochrome analogue On-Screen Display (OSD) is optional, for boards aimed at analogue video builds. The [Betaflight Connector Standard](connector-standard#analog-camera-pin-configuration) recommends placing the analogue OSD on the VTX instead, as digital video systems do, and a board without an onboard OSD does not need the analogue camera connectors.
+Многие стандартные функции стали обычными для полётных контроллеров: например, барометры для дополнения функций IMU с целью более точной оценки высоты, выходные площадки с транзисторным переключением PINIO, площадки для светодиодов или дополнительные выходы PWM/моторов. Микросхема MAX7456 для монохромного аналогового экранного меню (OSD) необязательна — для плат, ориентированных на аналоговые видеосборки. [Стандарт разъёмов Betaflight](connector-standard#analog-camera-pin-configuration) рекомендует вместо этого размещать аналоговый OSD на VTX, как это делают цифровые видеосистемы, а плате без встроенного OSD аналоговые разъёмы для камеры не нужны.
 
-In order to fully support these additional features, it remains strongly recommended that hardware manufacturers incorporate early developer feedback to ensure complete functionality.
+Чтобы полностью поддерживать эти дополнительные функции, по-прежнему настоятельно рекомендуется, чтобы производители оборудования учитывали раннюю обратную связь от разработчиков для обеспечения полной функциональности.
 
-#### 3.1.4.4 SWD Debug Support {#3144-swd-debug-support}
+#### 3.1.4.4 Поддержка отладки SWD {#3144-swd-debug-support}
 
-In order to aid development of Betaflight firmware, and to debug FC specific issues, it is highly beneficial to have test points for the SWDIO/SWCLK lines together with 3V3 and ground connections to enable connection of a debugger such as a Segger JLink or ST-Link. This speeds up resolution of issues hugely, so if at all possible do not use those pins (PA13/PA14) for other purposes.
+Чтобы помочь разработке прошивки Betaflight и отладке проблем конкретного FC, очень полезно иметь тестовые точки линий SWDIO/SWCLK вместе с подключениями 3V3 и земли для подключения отладчика, такого как Segger JLink или ST-Link. Это огромно ускоряет решение проблем, поэтому по возможности не используйте эти пины (PA13/PA14) для других целей.
 
-#### 3.1.4.5 Blackbox Support {#3145-blackbox-support}
+#### 3.1.4.5 Поддержка Blackbox {#3145-blackbox-support}
 
-Blackbox storage of at least 8mb should also be standard on all FCs, because tuning problems and flight issues are very hard to diagnose without a blackbox log.
+Накопитель Blackbox объёмом не менее 8 МБ также должен быть стандартом для всех FC, поскольку проблемы настройки и полёта очень трудно диагностировать без лога blackbox.
 
-#### 3.1.4.6 LEDs {#3146-leds}
+#### 3.1.4.6 Светодиоды {#3146-leds}
 
-FCs should implement at least one LED to indicate activity, and LED 0 is required for Betaflight Supported. The second is preferable, and the third optional. Having at least one LED is essential for users to help diagnose basic faults. More LEDs are beneficial to developers as we can build custom images to help diagnose user reported issues.
+FC должны иметь как минимум один светодиод для индикации активности, причём LED 0 требуется для статуса Betaflight Supported. Второй предпочтителен, третий необязателен. Наличие хотя бы одного светодиода необходимо пользователям для диагностики базовых неисправностей. Больше светодиодов полезно разработчикам, поскольку мы можем собирать специальные прошивки для диагностики проблем, о которых сообщают пользователи.
 
-Each LED should be connected to a GPIO line. Polarity of the output does not matter.
+Каждый светодиод должен быть подключён к линии GPIO. Полярность выхода не имеет значения.
 
-| LED Number | Color | Required   |
-| :--------- | :---- | :--------- |
-| 0          | Blue  | Yes        |
-| 1          | Green | Preferably |
-| 2          | Amber | No         |
+| Номер светодиода | Цвет     | Требуется       |
+| :--------------- | :------- | :-------------- |
+| 0                | Синий    | Да              |
+| 1                | Зелёный  | Предпочтительно |
+| 2                | Янтарный | Нет             |
 
-For details of the use of these LEDs, please see the [FC LEDs](/docs/wiki/guides/current/FC-LEDs) documentation
+Подробности использования этих светодиодов см. в документации [FC LEDs](/docs/wiki/guides/current/FC-LEDs)
 
 :::warning
 
-Pin PC13, PC14 and PC15 are supplied through the power switch. Since the switch only sinks a limited amount of current (3 mA), the use of GPIOs PC13 to PC15 in output mode is limited:
+Пины PC13, PC14 и PC15 питаются через переключатель питания. Поскольку переключатель пропускает лишь ограниченный ток (3 мА), использование GPIO PC13–PC15 в режиме выхода ограничено:
 
-- The speed should not exceed 2 MHz with a maximum load of 30 pF
-- These GPIOs must not be used as current sources (e.g. to drive an LED).
+- Скорость не должна превышать 2 МГц при максимальной нагрузке 30 пФ
+- Эти GPIO нельзя использовать как источники тока (например, для управления светодиодом).
 
 :::
 
-### 3.1.5 Current Limiting Resistors {#315-current-limiting-resistors}
+### 3.1.5 Токоограничивающие резисторы {#315-current-limiting-resistors}
 
-Current-limiting resistors on GPIOs, if used, should not exceed 100 ohms. This is especially true for motor and LED signal pins, where signal levels are marginal to begin with, and UARTs, where low signal levels can cause issues with some digital VTX systems.
+Токоограничивающие резисторы на GPIO, если они используются, не должны превышать 100 Ом. Это особенно важно для сигнальных пинов моторов и светодиодов, где уровни сигнала изначально на пределе, и для UART, где низкие уровни сигнала могут вызывать проблемы с некоторыми цифровыми системами VTX.
 
-## 3.2 Resource Selection Considerations {#32-resource-selection-considerations}
+## 3.2 Соображения по выбору ресурсов {#32-resource-selection-considerations}
 
 :::warning
 
-A gyro sharing its SPI bus with other devices is not accepted for new designs: transfers on a shared bus block each other, which costs gyro timing and flight performance, so a new design that does this is not accepted into the cloud build. Give the gyro its own SPI bus. Sharing between other devices also blocks, and a MAX7456 sharing a bus with blackbox flash has been a common source of support issues, so keep those two apart where possible.
+Гироскоп, использующий шину SPI совместно с другими устройствами, не принимается для новых конструкций: передачи на общей шине блокируют друг друга, что снижает точность синхронизации гироскопа и производительность полёта, поэтому новая конструкция с таким решением не принимается в облачную сборку. Выделите гироскопу отдельную шину SPI. Совместное использование между другими устройствами также блокирует, а MAX7456, использующий шину совместно с флеш-памятью blackbox, был частым источником проблем поддержки, поэтому по возможности разделяйте эти два устройства.
 
 :::
 
 :::warning
 
-STM32 F4 and F7 designs with more than 4 motor outputs are not accepted for new designs, because these MCUs do not have enough timers and DMA streams to go round. A new design of this kind is not accepted into the cloud build. F4 and F7 remain fine for budget boards and AIOs with 4 motor outputs. The STM32F411 is not accepted for new designs because of its limited IO and flash, and remains fine on existing boards.
+Конструкции на STM32 F4 и F7 с более чем 4 выходами моторов не принимаются для новых конструкций, поскольку этим MCU не хватает таймеров и потоков DMA. Новая конструкция такого рода не принимается в облачную сборку. F4 и F7 по-прежнему подходят для бюджетных плат и AIO с 4 выходами моторов. STM32F411 не принимается для новых конструкций из-за ограниченных IO и флеш-памяти и по-прежнему подходит для существующих плат.
 
-For high IO or more than 4 motor outputs, the STM32 H7 (H743) is preferred. For small or budget boards, the STM32 G4, AT32F435 and RP2350 are preferred where their resources suit the design. The STM32 H5 has no official release binaries yet, so talk to the team before designing around it. For the full list of platforms and their suitability, see [4.4](#44-supported-mcu-platforms-and-targets).
+Для большого числа IO или более чем 4 выходов моторов предпочтителен STM32 H7 (H743). Для малых или бюджетных плат предпочтительны STM32 G4, AT32F435 и RP2350, когда их ресурсы подходят для конструкции. Для STM32 H5 пока нет официальных релизных бинарников, поэтому поговорите с командой, прежде чем проектировать на его основе. Полный список платформ и их пригодности см. в [4.4](#44-supported-mcu-platforms-and-targets).
 
 :::
 
-BITBANG is the new default on non-F4 MCUs (the APM32 F4 family behaves like the STM32 F4 here) and FC designers should use as few GPIO PORTS as possible to avoid needing a DMA stream per GPIO port. i.e.
+BITBANG — новый вариант по умолчанию на MCU, отличных от F4 (семейство APM32 F4 ведёт себя здесь как STM32 F4), и проектировщикам FC следует использовать как можно меньше портов GPIO, чтобы не требовался поток DMA на каждый порт GPIO, то есть:
 
-- 8 motors on 1 GPIO port is optimal.
-- M1-M4 must use 1 GPIO port, and preferably one 4-channel timer with DMA. A new design that spreads M1-M4 over more than one port is not accepted into the cloud build.
-- M5-M8 may be split across GPIO ports, for example on wing flight controllers or boards also designed for ArduPilot or INAV, though each extra port needs another DMA stream.
+- 8 моторов на 1 порту GPIO — оптимально.
+- M1–M4 должны использовать 1 порт GPIO и предпочтительно один 4-канальный таймер с DMA. Новая конструкция, распределяющая M1–M4 более чем по одному порту, не принимается в облачную сборку.
+- M5–M8 можно распределить по портам GPIO, например на полётных контроллерах для крыльев или платах, также рассчитанных на ArduPilot или INAV, хотя каждому дополнительному порту нужен ещё один поток DMA.
 
-There is also a choice between using advanced timers or not, TIM1/TIM8 are advanced and get used by DSHOT BITBANG.
+Также есть выбор — использовать расширенные таймеры или нет: TIM1/TIM8 являются расширенными и используются DSHOT BITBANG.
 
-It may be optimal to use TIM1 + TIM8 for all motors so that the other timers are always free.
-Or it may be optimal to use timers other than TIM1/TIM8 for motors so that TIM1/TIM8 are free for other uses when DSHOT BITBANG is not used.
+Оптимальным может быть использование TIM1 + TIM8 для всех моторов, чтобы остальные таймеры всегда были свободны. Или оптимальным может быть использование для моторов таймеров, отличных от TIM1/TIM8, чтобы TIM1/TIM8 оставались свободными для других целей, когда DSHOT BITBANG не используется.
 
 :::note
 
-When DSHOT BITBANG is used, the advanced timers (TIM1/TIM8) use DMA to drive the GPIO signals directly, the GPIO pins' timer AF modes are not used. The timer(s) used by DSHOT BITBANG can drive GPIO signals on any GPIO pins, even if they do not have timer AF signals.
-TIM1 has inter-peripheral connectivity that other timers do not have.
+Когда используется DSHOT BITBANG, расширенные таймеры (TIM1/TIM8) используют DMA для непосредственного управления сигналами GPIO; режимы альтернативных функций (AF) таймеров на пинах GPIO не используются. Таймер(ы), используемые DSHOT BITBANG, могут управлять сигналами GPIO на любых пинах GPIO, даже если у них нет сигналов AF таймера. TIM1 обладает межпериферийными связями, которых нет у других таймеров.
 
 :::
 
-### 3.2.1 Assigning Resource by Priority {#321-assigning-resource-by-priority}
+### 3.2.1 Назначение ресурсов по приоритету {#321-assigning-resource-by-priority}
 
-Appropriate resource allocation ensures maximum flexibility in the selection of the modes available to users (for example with DSHOT) and also minimizes conflicts in timer and DMA stream allocation.
+Надлежащее распределение ресурсов обеспечивает максимальную гибкость при выборе режимов, доступных пользователям (например, с DSHOT), а также минимизирует конфликты при распределении таймеров и потоков DMA.
 
-Assign motor channels with highest priority.
+Назначайте каналы моторов с наивысшим приоритетом.
 
-Note: STM32F4 and STM32F7 designs with more than 4 motor outputs are not accepted for new designs, see [3.2](#32-resource-selection-considerations).
+Примечание: конструкции на STM32F4 и STM32F7 с более чем 4 выходами моторов не принимаются для новых конструкций, см. [3.2](#32-resource-selection-considerations).
 
-#### 3.2.1.1 F4 Resource Selection {#3211-f4-resource-selection}
+#### 3.2.1.1 Выбор ресурсов для F4 {#3211-f4-resource-selection}
 
-As F4 MCUs do not support UART inversion, a hardware inverter must be added in order to support inverted serial protocols such as SBUS, SmartPort, and F.Port. This functionality is not required for Betaflight Supported, but if included any pins that implement inversion should be clearly marked, and ideally not result in reduced capability of that UART when used with non-inverted peripherals.
+Поскольку MCU F4 не поддерживают инверсию UART, для поддержки инвертированных последовательных протоколов, таких как SBUS, SmartPort и F.Port, необходимо добавить аппаратный инвертор. Эта функция не требуется для статуса Betaflight Supported, но если она реализована, любые пины, выполняющие инверсию, должны быть чётко маркированы и в идеале не приводить к снижению возможностей этого UART при использовании с неинвертированными периферийными устройствами.
 
-Bidirectional DShot is off in the firmware defaults, but the recommended configuration uses it, and a config can turn it on with `#define DEFAULT_DSHOT_TELEMETRY DSHOT_TELEMETRY_ON`. With it enabled, F4 boards are expected to run a 4kHz PID loop with DSHOT300 (see [4.1](#41-rated-looptime-and-performance)). This requires proper Motor Resource allocation to enable bidirectional DShot communication.
+Двунаправленный DShot отключён в настройках прошивки по умолчанию, но рекомендуемая конфигурация его использует, и конфигурация может включить его с помощью `#define DEFAULT_DSHOT_TELEMETRY DSHOT_TELEMETRY_ON`. При его включении от плат F4 ожидается PID-цикл 4 кГц с DSHOT300 (см. [4.1](#41-rated-looptime-and-performance)). Это требует правильного распределения ресурсов моторов для обеспечения связи по двунаправленному DShot.
 
-If using Bitbanged DShot, when SPI Bus #1 is to be used for the gyro, care must be taken to ensure that motor pins are assigned to appropriate timers. This is because Bitbanged DSHOT uses DMA2 to write to GPIO ports. If this is enabled, it is not possible to enable DMA on an SPI bus using DMA2.
-Practically speaking this means that we can’t support DMA on SPI bus 1 (which uses DMA2) on F405 and F411 processors. It is better to put any devices that share a bus on another SPI bus, and keep SPI bus 1, which is typically used for the gyro, for the gyro alone.
-Bitbanged DShot communication protocol will always use Timer 1 and Timer 8 - do not use these pins for any other functions.
+При использовании Bitbanged DShot, когда шина SPI #1 должна использоваться для гироскопа, необходимо позаботиться о том, чтобы пины моторов были назначены на подходящие таймеры. Это связано с тем, что Bitbanged DSHOT использует DMA2 для записи в порты GPIO. Если это включено, невозможно включить DMA на шине SPI, использующей DMA2. Практически это означает, что мы не можем поддерживать DMA на шине SPI 1 (которая использует DMA2) на процессорах F405 и F411. Лучше размещать любые устройства, использующие шину совместно, на другой шине SPI, а шину SPI 1, обычно используемую для гироскопа, оставить только для гироскопа. Протокол связи Bitbanged DShot всегда использует Timer 1 и Timer 8 — не используйте эти пины для других функций.
 
-Further reading: Section 2.1.10 of the errata at
-https://www.st.com/resource/en/errata_sheet/dm00037591-stm32f405407xx-and-stm32f415417xx-device-limitations-stmicroelectronics.pdf
+Дополнительная литература: раздел 2.1.10 errata по адресу https://www.st.com/resource/en/errata_sheet/dm00037591-stm32f405407xx-and-stm32f415417xx-device-limitations-stmicroelectronics.pdf
 
-Corruption may occur on DMA2 if AHB peripherals (e.g. GPIO ports) are accessed concurrently with APB peripherals (e.g. SPI busses).
-Practically, this means that all pins should be on the same port, or at most two ports, so that only one (or two) DMA streams are required for bitbanged operation.
+На DMA2 может возникать повреждение данных, если периферия AHB (например, порты GPIO) доступна одновременно с периферией APB (например, шинами SPI). Практически это означает, что все пины должны находиться на одном порту или не более чем на двух портах, чтобы для bitbanged-режима требовался только один (или два) потока DMA.
 
-#### 3.2.1.2 F7 Resource Selection {#3212-f7-resource-selection}
+#### 3.2.1.2 Выбор ресурсов для F7 {#3212-f7-resource-selection}
 
-F7 series MCUs provide greater flexibility in resource assignments and do not require hardware inverters in order to support inverted serial protocols. They also do not exhibit the SPI 1 DMA limitations of F4 processors.
+MCU серии F7 обеспечивают большую гибкость в назначении ресурсов и не требуют аппаратных инверторов для поддержки инвертированных последовательных протоколов. Они также не имеют ограничений DMA на SPI 1, свойственных процессорам F4.
 
-Bitbanged DShot communication protocol will always use TIM1 and/or TIM8 - At least one of these timers must be available for use.
+Протокол связи Bitbanged DShot всегда использует TIM1 и/или TIM8 — по крайней мере один из этих таймеров должен быть доступен для использования.
 
-#### 3.2.1.3 Resource Selection on MCUs With Flexible DMA Routing {#3213-resource-selection-on-mcus-with-flexible-dma-routing}
+#### 3.2.1.3 Выбор ресурсов на MCU с гибкой маршрутизацией DMA {#3213-resource-selection-on-mcus-with-flexible-dma-routing}
 
-G4, H7 and AT32F435 series MCUs include a DMAMUX, and the newer H5, C5, N6 and X32M7 families provide the equally flexible GPDMA/LPDMA scheme, both of which allow for flexible DMA stream allocation. Therefore, only timer conflicts between motor outputs and other outputs need to be avoided.
+MCU серий G4, H7 и AT32F435 включают DMAMUX, а более новые семейства H5, C5, N6 и X32M7 обеспечивают столь же гибкую схему GPDMA/LPDMA, и обе позволяют гибко распределять потоки DMA. Поэтому требуется избегать только конфликтов таймеров между выходами моторов и другими выходами.
 
-RP2350 (PICO) and ESP32 do not drive DShot from timers at all — RP2350 uses PIO state machines — so the timer and bitbang guidance above does not apply to those platforms.
+RP2350 (PICO) и ESP32 вообще не управляют DShot от таймеров — RP2350 использует конечные автоматы PIO, — поэтому приведённые выше рекомендации по таймерам и bitbang к этим платформам не относятся.
 
 :::note
 
-STM32 F4 MCUs (and the APM32 F4 family) should use PWM-based DShot by default, due to a chip errata that prevents peripherals on DMA2 (usually gyro on SPI1) from using DMA when bitbanged DShot is used. All other timer-driven MCUs (F7, G4, H7, H5, C5, N6, AT32F435, X32M7) should use bitbanged DShot by default for the best performance and most efficient use of timer and DMA resources.
+MCU STM32 F4 (и семейство APM32 F4) должны по умолчанию использовать DShot на основе PWM из-за errata чипа, которая не позволяет периферии на DMA2 (обычно гироскопу на SPI1) использовать DMA при использовании bitbanged DShot. Все остальные MCU с управлением от таймеров (F7, G4, H7, H5, C5, N6, AT32F435, X32M7) должны по умолчанию использовать bitbanged DShot для наилучшей производительности и наиболее эффективного использования таймеров и ресурсов DMA.
 
 :::
 
-### 3.2.2 Select appropriate default UARTs to avoid hijacking USB DFU {#322-select-appropriate-default-uarts-to-avoid-hijacking-usb-dfu}
+### 3.2.2 Выбор подходящих UART по умолчанию, чтобы не перехватывать USB DFU {#322-select-appropriate-default-uarts-to-avoid-hijacking-usb-dfu}
 
-When selecting UARTs, for the default RX connection or to route to JST sockets, care should be taken to avoid those MCU pins which may interfere with USB DFU.
+При выборе UART для подключения RX по умолчанию или для вывода на разъёмы JST следует избегать тех пинов MCU, которые могут мешать USB DFU.
 
-The DFU protocol will attach to any bootloader UART which is sending traffic, not only the USB DFU connection. This is a design feature of the ROM bootloader on the STM32 and AT32 MCUs listed in the table below, and cannot be disabled.
+Протокол DFU подключится к любому UART загрузчика, по которому идёт трафик, а не только к соединению USB DFU. Это особенность конструкции ROM-загрузчика на MCU STM32 и AT32, перечисленных в таблице ниже, и её нельзя отключить.
 
-Meaning that any receiver or GPS unit attached to UART1 or UART3 (by default on F405 boards) can "hijack" DFU and make the MCU think that the serial UART should be used for DFU traffic instead of USB.
+Это означает, что любой приёмник или модуль GPS, подключённый к UART1 или UART3 (по умолчанию на платах F405), может «перехватить» DFU и заставить MCU считать, что для трафика DFU следует использовать последовательный UART вместо USB.
 
-Avoiding this means selecting appropriate UARTs for default connectors so the pilot will be unlikely to connect receivers or GPS units to these ports. This is mainly a problem for peripherals which are powered from the 4v5 pads and so are powered on when USB is attached. The symptoms pilots see, and their workarounds, are described in [DFU Hijacking](/docs/wiki/guides/current/DFU-Hijacking).
+Чтобы избежать этого, выбирайте подходящие UART для разъёмов по умолчанию, чтобы пилот вряд ли подключил приёмники или модули GPS к этим портам. Это в основном проблема для периферии, питающейся от площадок 4v5 и поэтому включающейся при подключении USB. Симптомы, которые видят пилоты, и их обходные пути описаны в [перехвате DFU](/docs/wiki/guides/current/DFU-Hijacking).
 
-More details on STM32 Bootloaders can be found in Application Note AN2606
-https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf
+Подробнее о загрузчиках STM32 см. в Application Note AN2606 https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf
 
-AT32 Bootloaders are described in section 2.5 (Boot modes) of the AT32F435/437 datasheet
-https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf
+Загрузчики AT32 описаны в разделе 2.5 (режимы загрузки) даташита AT32F435/437 https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf
 
-| MCU       | Pins                                                   |
+| MCU       | Пины                                                   |
 | :-------- | :----------------------------------------------------- |
 | STM32F411 | (PA09, PA10), (PD05, PD06)                             |
 | STM32F405 | (PA09, PA10), (PB10, PB11), (PC10, PC11)               |
@@ -467,129 +449,125 @@ https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf
 | STM32H74x | (PA09, PA10), (PB14, PB15), (PA02, PA03), (PB10, PB11) |
 | AT32F435  | (PA09, PA10), (PA02, PA03), (PB10, PB11)               |
 
-The table covers the families where a UART can hijack the ROM bootloader. Check the relevant bootloader application note for any family not listed. Note that some newer platforms do not use USB DFU at all — RP2350 boards enter their bootloader through BOOTSEL and present a UF2 mass-storage device, and ESP32 parts use a serial bootloader — so this specific failure mode does not apply to them.
+Таблица охватывает семейства, в которых UART может перехватить ROM-загрузчик. Для любого не указанного семейства проверьте соответствующую application note по загрузчику. Учтите, что некоторые более новые платформы вообще не используют USB DFU — платы RP2350 входят в загрузчик через BOOTSEL и представляются как устройство массового хранения UF2, а детали ESP32 используют последовательный загрузчик, — поэтому этот конкретный режим отказа к ним не относится.
 
-## 3.3 Markings, Version Numbers, and Documentation {#33-markings-version-numbers-and-documentation}
+## 3.3 Маркировка, номера версий и документация {#33-markings-version-numbers-and-documentation}
 
-It is highly recommended that the flight controller Manufacturer Name, Board Name, and Board Design Revision be marked clearly on the flight controller itself. Where possible, indicating the firmware target name, or selecting a firmware target name to minimize confusion reduces the likelihood of an end-user attempting to configure the flight controller with an incorrect target.
+Настоятельно рекомендуется чётко маркировать на самом полётном контроллере название производителя, название платы и ревизию конструкции. Где возможно, указание имени таргета прошивки или выбор имени таргета для минимизации путаницы снижает вероятность того, что конечный пользователь попытается настроить контроллер с неправильным таргетом.
 
-### 3.3.1 Creating Design Revisions and Communicating Changes {#331-creating-design-revisions-and-communicating-changes}
+### 3.3.1 Создание ревизий конструкции и информирование об изменениях {#331-creating-design-revisions-and-communicating-changes}
 
-Providing sufficient marking and documentation will be required for Betaflight Supported. Screen printing on the flight controller critical information - pin identifiers, board name, revision, and manufacturer will be necessary, with sufficient detail to enable end-users to properly connect devices to the flight controller.
+Для статуса Betaflight Supported потребуется достаточная маркировка и документация. Шелкография на полётном контроллере с критической информацией — обозначениями пинов, названием платы, ревизией и производителем — будет необходима, с достаточной детализацией, чтобы конечные пользователи могли правильно подключать устройства к контроллеру.
 
-When creating flight controller revisions and improvements, it is strongly recommended that indications and documentations are made available, particularly when pinout changes, output rating changes, or hardware bill of material changes. Any board configuration change requiring a user to change configuration behavior must have an accompanying change in marking to indicate (e.g. changing an IMU, or altering the pinout of solder pads).
+При создании ревизий и улучшений полётного контроллера настоятельно рекомендуется предоставлять обозначения и документацию, особенно при изменении распиновки, изменении номиналов выходов или изменении перечня компонентов оборудования. Любое изменение конфигурации платы, требующее от пользователя изменения поведения конфигурации, должно сопровождаться изменением маркировки (например, при замене IMU или изменении распиновки площадок для пайки).
 
-Following standard marking practices (e.g. V, VCC, or VBAT for battery voltage, G or GND for ground, T for ESC Telemetry, C for Current Sensing ADC, etc.) is also strongly recommended. Similarly, providing consistent color selections for pin header JST wiring looms, and consistent marking on the PCB is always preferable for robust building and troubleshooting.
+Также настоятельно рекомендуется следовать стандартным практикам маркировки (например, V, VCC или VBAT для напряжения батареи, G или GND для земли, T для телеметрии ESC, C для ADC измерения тока и т. д.). Аналогично, единообразный выбор цветов для жгутов JST со штыревыми разъёмами и единообразная маркировка на PCB всегда предпочтительны для надёжной сборки и поиска неисправностей.
 
-Providing a CLI dump file that enables users to reset their flight controller to stock configuration is needed if a dedicated target is not provided. This is particularly relevant if multiple versions of a board which share targets but have significant hardware changes are present, a CLI dump file for each flight controller revision must be made available to users.
+Если выделенный таргет не предоставляется, необходим файл дампа CLI, позволяющий пользователям сбросить полётный контроллер к заводской конфигурации. Это особенно важно, если существуют несколько версий платы, использующих общие таргеты, но имеющих значительные изменения оборудования: пользователям должен быть доступен файл дампа CLI для каждой ревизии полётного контроллера.
 
-### 3.3.2 Implementing Flight Controller Designs for Ready-To-Fly Craft {#332-implementing-flight-controller-designs-for-ready-to-fly-craft}
+### 3.3.2 Реализация конструкций полётных контроллеров для готовых к полёту аппаратов {#332-implementing-flight-controller-designs-for-ready-to-fly-craft}
 
-#### 3.3.2.1 General Recommendations and Documentation {#3321-general-recommendations-and-documentation}
+#### 3.3.2.1 Общие рекомендации и документация {#3321-general-recommendations-and-documentation}
 
-A good example of properly documenting and supporting ready-to-fly craft would be the way EMAX makes entire CLI dumps of every craft which enables users to revert systems to the as-shipped software configuration.
+Хорошим примером надлежащей документации и поддержки готовых к полёту аппаратов является подход EMAX, который делает полные дампы CLI для каждого аппарата, позволяя пользователям вернуть системы к программной конфигурации в состоянии поставки.
 
-#### 3.3.2.2 Leveraging the Betaflight Preset System {#3322-leveraging-the-betaflight-preset-system}
+#### 3.3.2.2 Использование системы пресетов Betaflight {#3322-leveraging-the-betaflight-preset-system}
 
-One of the most powerful tools for end-users that can save significant time and reduce the likelihood of misconfiguration is the Preset system. Developing an Official Betaflight preset and generating a pull request with the assistance of the Betaflight development team allows for end-users to quickly and easily configure their craft. The versatility of selectable options, RC Link presets, and even Tune & Filter presets allow for diverse configurations of RTF craft products to be supported.
-Applying and using presets not only saves users significant time, but reduces the likelihood of data entry errors or incorrect configurations to be applied, which can be of particular importance for products aimed at less experienced users.
+Один из самых мощных инструментов для конечных пользователей, способный сэкономить значительное время и снизить вероятность ошибок конфигурации, — система пресетов. Разработка официального пресета Betaflight и создание pull-запроса при содействии команды разработчиков Betaflight позволяет конечным пользователям быстро и легко настроить свой аппарат. Универсальность выбираемых опций, пресетов радиоканала и даже пресетов настройки и фильтров позволяет поддерживать разнообразные конфигурации продуктов RTF. Применение и использование пресетов не только экономит пользователям значительное время, но и снижает вероятность ошибок ввода данных или применения неверных конфигураций, что особенно важно для продуктов, ориентированных на менее опытных пользователей.
 
-For manufacturers providing configuration presets for flight controllers (strongly recommended), providing documentation of suggested locations to connect peripheral devices, match the provided preset menu selections can greatly assist end-users with proper configuration of their craft. These should include selecting appropriate PID loop rates, DShot data rates, IMU-specific Gyro Lowpass Filtering, Receiver installation (including options with the correct Port, protocol, SerialRX_Inversion, and SerialRX_HalfDuplex), HD FPV MSP port installation, VTX control (including protocol(s), port, and optional pit mode states), GPS (port and protocols), LEDs, and any PINIO type peripheral connections where applicable.
+Производителям, предоставляющим пресеты конфигурации для полётных контроллеров (настоятельно рекомендуется), документация с предлагаемыми местами подключения периферийных устройств, соответствующая пунктам меню предоставляемых пресетов, может значительно помочь конечным пользователям в правильной настройке аппарата. Она должна включать выбор подходящих частот PID-цикла, скоростей передачи DShot, фильтрации нижних частот гироскопа для конкретного IMU, установку приёмника (включая опции с правильным портом, протоколом, SerialRX_Inversion и SerialRX_HalfDuplex), установку порта MSP для HD FPV, управление VTX (включая протокол(ы), порт и необязательные состояния pit mode), GPS (порт и протоколы), светодиоды и любые периферийные подключения типа PINIO, где применимо.
 
-Working with the Betaflight development team provides opportunities to develop presets that can bring RTF craft back to stock configuration, enable users to rapidly configure ‘Plug & Play’ systems based on selected RC link hardware installed per documentation, and even permit Betaflight developers with extensive experience developing precise tunes for craft to generate a range of tunes for that specific product.
+Работа с командой разработчиков Betaflight даёт возможность создавать пресеты, которые возвращают аппараты RTF к заводской конфигурации, позволяют пользователям быстро настраивать системы «Plug & Play» на основе выбранного оборудования радиоканала, установленного согласно документации, и даже позволяют разработчикам Betaflight с большим опытом создания точных настроек генерировать ряд настроек для конкретного продукта.
 
-## 3.4 Electronic Speed Controller Compatibility {#34-electronic-speed-controller-compatibility}
+## 3.4 Совместимость с электронными регуляторами скорости {#34-electronic-speed-controller-compatibility}
 
-A significant amount of the flight performance available in current Betaflight is based on leveraging ESC RPM telemetry data in order to use RPM Notch Filters and Dynamic Idle features.
+Значительная часть производительности полёта, доступной в текущем Betaflight, основана на использовании данных телеметрии RPM от ESC для применения фильтров RPM Notch и функций Dynamic Idle.
 
-### 3.4.1 For 32-Bit ESCs (e.g. BLHeli_32 and AM32) {#341-for-32-bit-escs-eg-blheli_32-and-am32}
+### 3.4.1 Для 32-битных ESC (например, BLHeli_32 и AM32) {#341-for-32-bit-escs-eg-blheli_32-and-am32}
 
-Betaflight supports all 32-bit ESCs currently available, with BLHeli_32 and AM32 configurations, as well as APD configurations being capable of supporting bidirectional DShot, and user-configured operation with bidirectional DShot disabled.
-Additional DShot extended telemetry will be implemented over time as demonstrated stable, however current extended telemetry options will only be enabled by user selection.
+Betaflight поддерживает все доступные в настоящее время 32-битные ESC: конфигурации BLHeli_32 и AM32, а также конфигурации APD способны поддерживать двунаправленный DShot и настраиваемую пользователем работу с отключённым двунаправленным DShot. Дополнительная расширенная телеметрия DShot будет реализовываться со временем по мере подтверждения стабильности, однако текущие опции расширенной телеметрии включаются только по выбору пользователя.
 
-BLHeli AS ceased operations in 2024. No new BLHeli_32 licenses have been issued, and users are no longer able to flash firmware. Manufacturers should no longer be shipping BLHeli_32 ESCs: BLHeli_32 on new products is warned against because it is no longer maintained. ESC firmware is not part of the target, so this is guidance rather than a condition of cloud build acceptance. There are several alternatives, including [AM32](https://am32.ca/) and [ESCape32](https://github.com/neoxic/ESCape32) that can be flashed to the same hardware and are fully supported by the open-source community.
+BLHeli AS прекратила деятельность в 2024 году. Новые лицензии BLHeli_32 больше не выдаются, и пользователи больше не могут прошивать прошивку. Производители больше не должны поставлять ESC с BLHeli_32: использование BLHeli_32 в новых продуктах не рекомендуется, поскольку он больше не поддерживается. Прошивка ESC не является частью таргета, поэтому это рекомендация, а не условие приёма в облачную сборку. Есть несколько альтернатив, включая [AM32](https://am32.ca/) и [ESCape32](https://github.com/neoxic/ESCape32), которые можно прошить на то же оборудование, и они полностью поддерживаются сообществом открытого исходного кода.
 
-### 3.4.2 For 8-Bit ESCs (e.g. BLHeli_S, Bluejay) {#342-for-8-bit-escs-eg-blheli_s-bluejay}
+### 3.4.2 Для 8-битных ESC (например, BLHeli_S, Bluejay) {#342-for-8-bit-escs-eg-blheli_s-bluejay}
 
-Betaflight will continue to support all current 8-bit ESC configurations. Bidirectional DShot is off in the firmware defaults, but RPM filtering and RPM dynamic idle depend on it, so the ESC firmware should support it.
+Betaflight продолжит поддерживать все текущие конфигурации 8-битных ESC. Двунаправленный DShot отключён в настройках прошивки по умолчанию, но фильтрация RPM и динамический холостой ход RPM зависят от него, поэтому прошивка ESC должна его поддерживать.
 
-BLHeli_S without bidirectional DShot on new products is warned against, because it cannot provide the RPM telemetry that RPM filtering needs. As with BLHeli_32, this is guidance, not a condition of cloud build acceptance.
+BLHeli_S без двунаправленного DShot в новых продуктах не рекомендуется, поскольку он не может обеспечить телеметрию RPM, необходимую для фильтрации RPM. Как и в случае с BLHeli_32, это рекомендация, а не условие приёма в облачную сборку.
 
-8-bit ESCs with BLHeliS can be flashed with a modern ESC firmware such as [**Bluejay**](https://github.com/bird-sanctuary/bluejay) to support bidirectional DShot.
+8-битные ESC с BLHeliS можно прошить современной прошивкой ESC, например [**Bluejay**](https://github.com/bird-sanctuary/bluejay), для поддержки двунаправленного DShot.
 
-For hardware, such as AIO boards, which incorporate an ESC and FC, the expectation will be that hardware comes with installed firmware meeting these requirements. The preferred option in this case is **Bluejay**, due to the ability to adjust PWM frequencies, bidirectional DShot support, and ease of end-user support for other functionality across MCU layouts.
+Для оборудования, такого как платы AIO, объединяющие ESC и FC, ожидается, что оно поставляется с установленной прошивкой, отвечающей этим требованиям. Предпочтительным вариантом в этом случае является **Bluejay** благодаря возможности регулировать частоты PWM, поддержке двунаправленного DShot и простоте поддержки других функций для конечных пользователей на разных компоновках MCU.
 
-Such boards should also enable bidirectional DShot in their config with `#define DEFAULT_DSHOT_TELEMETRY DSHOT_TELEMETRY_ON`, so that RPM filtering works out of the box.
+Такие платы также должны включать двунаправленный DShot в своей конфигурации с помощью `#define DEFAULT_DSHOT_TELEMETRY DSHOT_TELEMETRY_ON`, чтобы фильтрация RPM работала сразу из коробки.
 
-If the ESC firmware does not support bidirectional DShot, pilots do not get RPM filtering until they reflash their ESCs. If bidirectional DShot is enabled, whether by the config or by the pilot, and any ESC does not return telemetry, the craft will not arm and the arming flags show `DSHOT_TELEM`.
-The solution is reflashing the ESC (strongly recommended) or disabling Bidirectional DShot (not recommended).
+Если прошивка ESC не поддерживает двунаправленный DShot, пилоты не получат фильтрацию RPM, пока не перепрошьют ESC. Если двунаправленный DShot включён — конфигурацией или пилотом — и какой-либо ESC не возвращает телеметрию, аппарат не армируется, а флаги армирования показывают `DSHOT_TELEM`. Решение — перепрошить ESC (настоятельно рекомендуется) или отключить двунаправленный DShot (не рекомендуется).
 
-### 3.4.3 For Legacy ESCs {#343-for-legacy-escs}
+### 3.4.3 Для устаревших ESC {#343-for-legacy-escs}
 
-For legacy ESCs that are only capable of OneShot and Multishot utilization, end-users will be required to disable DShot in order to continue with operations. This situation only applies to pre-BLHeli_S ESC architectures, and is not anticipated to be an issue for the vast majority of users. DShot capability has been part of Betaflight since 3.2 (in 2017), therefore legacy support for this hardware will require additional end-user configuration. However, these ESCs are still indirectly supported and may exhibit improved performance with the most recent Betaflight versions despite being unable to take advantage of bidirectional DShot features.
+Для устаревших ESC, способных использовать только OneShot и Multishot, конечным пользователям придётся отключить DShot, чтобы продолжить работу. Эта ситуация относится только к архитектурам ESC до BLHeli_S и, как ожидается, не станет проблемой для подавляющего большинства пользователей. Поддержка DShot присутствует в Betaflight с версии 3.2 (2017 год), поэтому устаревшая поддержка этого оборудования потребует дополнительной настройки конечным пользователем. Однако эти ESC по-прежнему косвенно поддерживаются и могут показывать улучшенную производительность с новейшими версиями Betaflight, несмотря на невозможность использовать функции двунаправленного DShot.
 
-# 4 Reference Tables {#4-reference-tables}
+# 4 Справочные таблицы {#4-reference-tables}
 
-## 4.1 Rated Looptime and Performance {#41-rated-looptime-and-performance}
+## 4.1 Номинальное время цикла и производительность {#41-rated-looptime-and-performance}
 
-Rated Performance of specific MCU, IMU, and ESC DShot Protocol Combinations
+Номинальная производительность конкретных комбинаций MCU, IMU и протокола DShot ESC
 
-These are the **strongly recommended** default configurations.
+Это **настоятельно рекомендуемые** конфигурации по умолчанию.
 
-For stock configurations, and implementations of ready-to-fly craft, the following configurations are the officially recommended configurations.
+Для заводских конфигураций и реализаций готовых к полёту аппаратов официально рекомендуемыми являются следующие конфигурации.
 
-Importantly, although enabling Bidirectional DShot may require lower PID Loop Rates for F411 and F405 flight controllers, the difference in loop time is 125us or 250us. These are microseconds. The improvements in filtering using RPM Notches alongside Sliding-DFT Multi-Dynamic notches can provide improvements on the scale of milliseconds for phase latency when processing IMU signals to post-filter information that can be used for PID/Mixer calculations. The flight performance of using bidirectional DShot is absolutely worth the PID Looptime Tradeoff, due to that order of magnitude improvement in cumulative signal pathway delay enabled with more targeted notch filtering schema.
+Важно: хотя включение двунаправленного DShot может потребовать более низких частот PID-цикла для полётных контроллеров F411 и F405, разница во времени цикла составляет 125 мкс или 250 мкс. Это микросекунды. Улучшения фильтрации с использованием RPM Notch наряду с многодинамическими notch-фильтрами Sliding-DFT могут дать улучшения в масштабе миллисекунд для фазовой задержки при обработке сигналов IMU до информации после фильтрации, которую можно использовать для расчётов PID/микшера. Производительность полёта при использовании двунаправленного DShot абсолютно стоит компромисса по времени PID-цикла благодаря улучшению на порядок в совокупной задержке сигнального пути, достигаемому более точной схемой notch-фильтрации.
 
-Looptime and Performance Recommendation Table:
+Таблица рекомендаций по времени цикла и производительности:
 
-| MCU                              | IMU                          | Sampling Rate | Bidirectional DShot Status | PID Loop Rate | DShot Protocol |
-| :------------------------------- | :--------------------------- | :------------ | :------------------------- | :------------ | :------------- |
-| H7XX                             | MPU60X0, ICM2060X, ICM42688P | 8 kHz         | Enabled or Disabled        | 8 kHz         | DShot 600      |
-|                                  | BMI-270                      | 3.2 kHz       | Enabled or Disabled        | 3.2 kHz       | DShot 300      |
-| F722, G474, AT32F435 and similar | MPU60X0, ICM2060X, ICM42688P | 8 kHz         | Enabled or Disabled        | 4 kHz         | DShot 300      |
-|                                  | BMI-270                      | 3.2 kHz       | Enabled or Disabled        | 3.2 kHz       | DShot 300      |
-| F405                             | MPU60X0, ICM2060X, ICM42688P | 8 kHz         | Enabled                    | 4 kHz         | DShot 300      |
-|                                  | MPU60X0, ICM2060X, ICM42688P | 8 kHz         | Disabled (not recommended) | 8 kHz         | DShot 600      |
-|                                  | BMI-270                      | 3.2 kHz       | Enabled or Disabled        | 3.2 kHz       | DShot 300      |
-| F411 UART RX \*\*                | MPU60X0, ICM2060X            | 8 kHz         | Enabled                    | 4 kHz         | DShot 300      |
-|                                  | BMI-270                      | 3.2 kHz       | Enabled                    | 3.2 kHz       | DShot 300      |
-| F411 SPI RX \*\*\*               | MPU60X0, ICM2060X            | 8 kHz         | Enabled                    | 2 kHz         | DShot 300      |
-|                                  | MPU60X0, ICM2060X            | 8 kHz         | Disabled (not recommended) | 4 kHz         | DShot 300      |
-|                                  | BMI-270                      | 3.2 kHz       | Enabled                    | 1.6 kHz       | DShot 300      |
-|                                  | BMI-270                      | 3.2 kHz       | Disabled (not recommended) | 3.2 kHz       | DShot 300      |
+| MCU                                | IMU                          | Частота дискретизации | Статус двунаправленного DShot | Частота PID-цикла | Протокол DShot |
+| :--------------------------------- | :--------------------------- | :-------------------- | :---------------------------- | :---------------- | :------------- |
+| H7XX                               | MPU60X0, ICM2060X, ICM42688P | 8 kHz                 | Включён или выключен          | 8 kHz             | DShot 600      |
+|                                    | BMI-270                      | 3.2 kHz               | Включён или выключен          | 3.2 kHz           | DShot 300      |
+| F722, G474, AT32F435 и аналогичные | MPU60X0, ICM2060X, ICM42688P | 8 kHz                 | Включён или выключен          | 4 kHz             | DShot 300      |
+|                                    | BMI-270                      | 3.2 kHz               | Включён или выключен          | 3.2 kHz           | DShot 300      |
+| F405                               | MPU60X0, ICM2060X, ICM42688P | 8 kHz                 | Включён                       | 4 kHz             | DShot 300      |
+|                                    | MPU60X0, ICM2060X, ICM42688P | 8 kHz                 | Выключен (не рекомендуется)   | 8 kHz             | DShot 600      |
+|                                    | BMI-270                      | 3.2 kHz               | Включён или выключен          | 3.2 kHz           | DShot 300      |
+| F411 UART RX \*\*                  | MPU60X0, ICM2060X            | 8 kHz                 | Включён                       | 4 kHz             | DShot 300      |
+|                                    | BMI-270                      | 3.2 kHz               | Включён                       | 3.2 kHz           | DShot 300      |
+| F411 SPI RX \*\*\*                 | MPU60X0, ICM2060X            | 8 kHz                 | Включён                       | 2 kHz             | DShot 300      |
+|                                    | MPU60X0, ICM2060X            | 8 kHz                 | Выключен (не рекомендуется)   | 4 kHz             | DShot 300      |
+|                                    | BMI-270                      | 3.2 kHz               | Включён                       | 1.6 kHz           | DShot 300      |
+|                                    | BMI-270                      | 3.2 kHz               | Выключен (не рекомендуется)   | 3.2 kHz           | DShot 300      |
 
 :::note
 
-The F411 and BMI-270 rows, and the legacy gyros (MPU60X0, ICM2060X) in the other rows, are for existing designs. New F411 designs are not accepted, the BMI-270 and ICM-2060x are not recommended, and only a genuine MPU-6000 is still accepted (see [3.1.2](#312-inertial-measurement-unit-imu-selection) and [3.2](#32-resource-selection-considerations)).
+Строки F411 и BMI-270, а также устаревшие гироскопы (MPU60X0, ICM2060X) в других строках относятся к существующим конструкциям. Новые конструкции на F411 не принимаются, BMI-270 и ICM-2060x не рекомендуются, и по-прежнему принимается только подлинный MPU-6000 (см. [3.1.2](#312-inertial-measurement-unit-imu-selection) и [3.2](#32-resource-selection-considerations)).
 
 :::
 
-The IMU column above predates several currently supported parts. For reference, the native gyro output data rates are 8 kHz for the ICM-42688-P, ICM-42605, ICM-42622-P, ICM-42686-P, IIM-42652, IIM-42653, ICM-40609-D, LSM6DSV16X and LSM6DSK320X; 6.4 kHz for the ICM-45605, ICM-45686 and ICM-56686; 6664 Hz for the LSM6DSO; 9 kHz for the legacy ICM-20649; and 3.2 kHz for the BMI270 and BMI160. Treat the 8 kHz parts as equivalent to the ICM-42688-P rows, and agree defaults for the slower parts with the Betaflight team.
+Столбец IMU выше появился раньше нескольких поддерживаемых сейчас деталей. Для справки: собственная частота выходных данных гироскопа составляет 8 кГц для ICM-42688-P, ICM-42605, ICM-42622-P, ICM-42686-P, IIM-42652, IIM-42653, ICM-40609-D, LSM6DSV16X и LSM6DSK320X; 6,4 кГц для ICM-45605, ICM-45686 и ICM-56686; 6664 Гц для LSM6DSO; 9 кГц для устаревшего ICM-20649; и 3,2 кГц для BMI270 и BMI160. Рассматривайте детали с 8 кГц как эквивалентные строкам ICM-42688-P, а настройки по умолчанию для более медленных деталей согласуйте с командой Betaflight.
 
-\*\* For F411 UART RX applications, using both available UARTs and enabling SoftSerial, Accelerometer, large numbers of OSD elements, and using a larger number of filters, stability may require lowering looprate to 2kHz.
+\*\* Для приложений F411 UART RX при использовании обоих доступных UART и включении SoftSerial, акселерометра, большого числа элементов OSD и использовании большего числа фильтров для стабильности может потребоваться снижение частоты цикла до 2 кГц.
 
-\*\*\* SPI receivers are not accepted for new designs, due to challenges in resource allocation and scheduler inconsistency that consistently emerge with SPI RX designs. A new design with an SPI receiver is not accepted into the cloud build.
-Additionally, there are no RC ecosystems that are actively developing a supported SPI RX solution (ExpressLRS 4.0 and later do not support SPI receivers; FrSky does not support SPI RX over any protocol, and other SPI RX solutions have been fully deprecated).
+\*\*\* SPI-приёмники не принимаются для новых конструкций из-за сложностей с распределением ресурсов и нестабильности планировщика, которые постоянно возникают в конструкциях со SPI RX. Новая конструкция со SPI-приёмником не принимается в облачную сборку. Кроме того, не существует экосистем RC, активно разрабатывающих поддерживаемое решение SPI RX (ExpressLRS 4.0 и новее не поддерживают SPI-приёмники; FrSky не поддерживает SPI RX ни по одному протоколу, а другие решения SPI RX полностью устарели).
 
-Note that the use of gyros such as the BMI270 lowers the gyro loop rate from 8kHz to 3.2kHz and therefore may be advantageous for F411 designs.
+Учтите, что использование таких гироскопов, как BMI270, снижает частоту цикла гироскопа с 8 кГц до 3,2 кГц и поэтому может быть выгодно для конструкций на F411.
 
-Targets on the newer platforms (STM32 H5, C5, N6, RP2350, X32M7 and APM32) are not listed above. As a starting point, the N6 and X32M7 are H7-class in compute; the H5 is closer to an F7 despite being a newer part; the C5 is lower again, at roughly half the H5; and APM32 F4 tracks F405. Agree the defaults with the Betaflight team as part of the target review — see [4.4](#44-supported-mcu-platforms-and-targets) for the status of each platform.
+Таргеты на более новых платформах (STM32 H5, C5, N6, RP2350, X32M7 и APM32) выше не перечислены. В качестве отправной точки: N6 и X32M7 по вычислительной мощности относятся к классу H7; H5 ближе к F7, несмотря на то что это более новая деталь; C5 ещё ниже — примерно половина H5; а APM32 F4 соответствует F405. Согласуйте настройки по умолчанию с командой Betaflight в рамках проверки таргета — статус каждой платформы см. в [4.4](#44-supported-mcu-platforms-and-targets).
 
-## 4.2 Definitions for Targets {#42-definitions-for-targets}
+## 4.2 Определения для таргетов {#42-definitions-for-targets}
 
-As reference please choose the defines for your target from this list as applicable for the target to select appropriate hardware for the cloud build.
+Для справки выбирайте define для своего таргета из этого списка, применимые к таргету, чтобы выбрать подходящее оборудование для облачной сборки.
 
 :::warning
 
-Use the exact define names below. A misspelled or non-existent `USE_*` define is not a build error — it is silently ignored, and the affected sensor simply never gets a driver compiled in, so the hardware appears absent to the user. Check your config against this list, and confirm each sensor is detected on real hardware before release.
+Используйте точные имена define, приведённые ниже. Опечатанный или несуществующий define `USE_*` не является ошибкой сборки — он молча игнорируется, и для затронутого датчика просто никогда не компилируется драйвер, поэтому оборудование выглядит для пользователя отсутствующим. Сверьте свою конфигурацию с этим списком и перед выпуском убедитесь, что каждый датчик обнаруживается на реальном оборудовании.
 
 :::
 
-### 4.2.1 Defines for GYRO and ACC {#421-defines-for-gyro-and-acc}
+### 4.2.1 Define для GYRO и ACC {#421-defines-for-gyro-and-acc}
 
-Define at least one gyro and one accelerometer. Gyroscopes must communicate via SPI. Legacy I2C-only parts (e.g. MPU6050) are omitted below, because a board with its gyro not on SPI is not accepted into the cloud build. The obsolete L3GD20 and the SITL/virtual sensors are also omitted, as they are not for new hardware.
+Определите как минимум один гироскоп и один акселерометр. Гироскопы должны обмениваться данными по SPI. Устаревшие детали только с I2C (например, MPU6050) ниже опущены, поскольку плата с гироскопом не на SPI не принимается в облачную сборку. Устаревший L3GD20 и датчики SITL/виртуальные также опущены, так как они не предназначены для нового оборудования.
 
-The legacy MPU6000, MPU6500, MPU9250 and ICM2060x defines are listed for existing boards; on new designs the MPU6500 is not accepted, the ICM2060x is not recommended, and only a genuine MPU6000 is still accepted (see [3.1.2](#312-inertial-measurement-unit-imu-selection)). The BMI270 define is listed for existing boards and for second-sourcing on a shared footprint (see [4.2.1.1](#4211-bmi270-on-a-shared-icm-42688-p-footprint)); the BMI270 is not recommended.
+Устаревшие define MPU6000, MPU6500, MPU9250 и ICM2060x перечислены для существующих плат; в новых конструкциях MPU6500 не принимается, ICM2060x не рекомендуется, и по-прежнему принимается только подлинный MPU6000 (см. [3.1.2](#312-inertial-measurement-unit-imu-selection)). Define BMI270 перечислен для существующих плат и для второго источника на общей площадке (см. [4.2.1.1](#4211-bmi270-on-a-shared-icm-42688-p-footprint)); BMI270 не рекомендуется.
 
 ```c
 // InvenSense / TDK
@@ -626,34 +604,34 @@ The legacy MPU6000, MPU6500, MPU9250 and ICM2060x defines are listed for existin
 #define USE_ACCGYRO_LSM6DSK320X
 ```
 
-Every gyro also needs its bus, chip select and interrupt pin declared (`GYRO_<n>_SPI_INSTANCE`, `GYRO_<n>_CS_PIN`, `GYRO_<n>_EXTI_PIN`), and an alignment (`GYRO_<n>_ALIGN`). The gyro count is derived from how many `GYRO_<n>_CS_PIN` defines are present, up to four, and `DEFAULT_GYRO_TO_USE` selects which one is used by default on a multi-gyro board. See [creating a configuration](creating-configuration#gyro-wiring) for the details.
+Каждому гироскопу также нужно объявить шину, выбор кристалла и пин прерывания (`GYRO_<n>_SPI_INSTANCE`, `GYRO_<n>_CS_PIN`, `GYRO_<n>_EXTI_PIN`), а также выравнивание (`GYRO_<n>_ALIGN`). Количество гироскопов определяется тем, сколько define `GYRO_<n>_CS_PIN` присутствует, до четырёх, а `DEFAULT_GYRO_TO_USE` выбирает, какой из них используется по умолчанию на плате с несколькими гироскопами. Подробности см. в разделе [создание конфигурации](creating-configuration#gyro-wiring).
 
 :::warning
 
-Omitting `GYRO_<n>_EXTI_PIN` is not a build error, but the driver then falls back to polled SPI reads with no DMA and no interrupt-synchronised sampling. Always route and declare an interrupt pin for every gyro.
+Пропуск `GYRO_<n>_EXTI_PIN` не является ошибкой сборки, но тогда драйвер переходит на опросные чтения SPI без DMA и без синхронизированного с прерыванием сэмплирования. Всегда прокладывайте и объявляйте пин прерывания для каждого гироскопа.
 
 :::
 
-Additional gyro defines that are easy to miss:
+Дополнительные define гироскопа, которые легко пропустить:
 
-| Define                                                                | Purpose                                                                                                                                    |
-| :-------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| `USE_GYRO_CLKIN`, `GYRO_<n>_CLKIN_PIN`                                | External clock input. The firmware only applies it to the ICM-42688-P, at a fixed 32 kHz, even though other parts in the family support it |
-| `ICM426XX_CLOCK`, `ICM456XX_CLOCK`, `ICM56686_CLOCK`, `ICM40609_LOCK` | Override the default 24 MHz SPI clock where the layout cannot sustain it. Note the inconsistent `_LOCK` spelling on the ICM-40609 define   |
-| `ENABLE_42686_EXTENDED_RANGE 1`                                       | Switches an ICM-42686-P to ±4000 dps / ±32 g instead of the default ±2000 dps / ±16 g                                                      |
-| `ENABLE_BMI270_ALIGN_AS_ICM 1`                                        | BMI270 axis remap for shared footprints, see below                                                                                         |
+| Define                                                                | Назначение                                                                                                                                                        |
+| :-------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `USE_GYRO_CLKIN`, `GYRO_<n>_CLKIN_PIN`                                | Вход внешнего тактирования. Прошивка применяет его только к ICM-42688-P на фиксированных 32 кГц, хотя другие детали семейства его поддерживают                    |
+| `ICM426XX_CLOCK`, `ICM456XX_CLOCK`, `ICM56686_CLOCK`, `ICM40609_LOCK` | Переопределяет стандартную частоту SPI 24 МГц там, где компоновка не выдерживает её. Обратите внимание на непоследовательное написание `_LOCK` в define ICM-40609 |
+| `ENABLE_42686_EXTENDED_RANGE 1`                                       | Переключает ICM-42686-P на ±4000 dps / ±32 g вместо стандартных ±2000 dps / ±16 g                                                                                 |
+| `ENABLE_BMI270_ALIGN_AS_ICM 1`                                        | Переназначение осей BMI270 для общих площадок, см. ниже                                                                                                           |
 
 :::warning
 
-`USE_ACCGYRO_IIM42652` is currently missing from the firmware's SPI detection table. A config that defines it alone will build but detect no gyro, so pair it with another ICM-426xx define (for example `USE_GYRO_SPI_ICM42688P`) until this is fixed in the firmware.
+`USE_ACCGYRO_IIM42652` в настоящее время отсутствует в таблице обнаружения SPI прошивки. Конфигурация, определяющая только его, соберётся, но не обнаружит гироскоп, поэтому сочетайте его с другим define ICM-426xx (например, `USE_GYRO_SPI_ICM42688P`), пока это не исправлено в прошивке.
 
 :::
 
-#### 4.2.1.1 BMI270 on a Shared ICM-42688-P Footprint {#4211-bmi270-on-a-shared-icm-42688-p-footprint}
+#### 4.2.1.1 BMI270 на общей площадке с ICM-42688-P {#4211-bmi270-on-a-shared-icm-42688-p-footprint}
 
-The BMI270 and the ICM-42688-P share the LGA-14 PCB footprint but **not** their sense-axis orientation, so a BMI270 populated on a board laid out for the ICM-42688-P comes up rotated by 90 degrees.
+BMI270 и ICM-42688-P имеют общую площадку LGA-14 на PCB, но **не** одинаковую ориентацию осей чувствительности, поэтому BMI270, установленный на плате, спроектированной под ICM-42688-P, оказывается повёрнутым на 90 градусов.
 
-Where one PCB is second-sourced between the two parts, the config can opt in to a CW90 remap of the BMI270 raw data, so that a single board alignment serves either populated chip:
+Если одна PCB может использовать обе детали как взаимозаменяемые, конфигурация может включить переназначение сырых данных BMI270 на 90° по часовой стрелке, так что одно выравнивание платы подходит для любого из установленных чипов:
 
 ```c
 // Second-sourced IMU: ICM-42688-P primary, BMI270 alternate on the same footprint
@@ -667,33 +645,33 @@ Where one PCB is second-sourced between the two parts, the config can opt in to 
 #define GYRO_1_ALIGN CW180_DEG // the value that is correct for the ICM-42688-P
 ```
 
-| Value                         | Behaviour                                                                         |
-| :---------------------------- | :-------------------------------------------------------------------------------- |
-| define omitted, or set to `0` | Default. BMI270 raw axes are passed through unchanged.                            |
-| `1`                           | BMI270 raw accelerometer and gyro axes are rotated CW90 to match the ICM-42688-P. |
+| Значение                      | Поведение                                                                                                         |
+| :---------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| define omitted, or set to `0` | По умолчанию. Сырые оси BMI270 передаются без изменений.                                                          |
+| `1`                           | Сырые оси акселерометра и гироскопа BMI270 поворачиваются на 90° по часовой стрелке для соответствия ICM-42688-P. |
 
-The remap is applied inside the BMI270 driver on every raw-read path (register read, DMA read, FIFO read, and the accelerometer), so `GYRO_1_ALIGN` then describes the board as if an ICM-42688-P were fitted. The define is evaluated with `#if`, so it must be given a numeric value — `#define ENABLE_BMI270_ALIGN_AS_ICM` with no value will not compile. It is a build-wide switch and cannot be set per gyro instance.
+Переназначение применяется внутри драйвера BMI270 на каждом пути чтения сырых данных (чтение регистров, чтение DMA, чтение FIFO и акселерометр), поэтому `GYRO_1_ALIGN` затем описывает плату так, как если бы был установлен ICM-42688-P. Define вычисляется с помощью `#if`, поэтому ему нужно задать числовое значение — `#define ENABLE_BMI270_ALIGN_AS_ICM` без значения не скомпилируется. Это переключатель для всей сборки, и его нельзя задать отдельно для каждого экземпляра гироскопа.
 
 :::warning
 
-This flag is off by default so that no existing board changes its frame of reference. Only set it when you have confirmed the resulting orientation on hardware — changing it for an existing board name will silently rotate every user's craft. CW90 versus CW270 is layout dependent, so bench-verify pitch, roll and yaw signs with the BMI270 fitted before shipping a config that sets it. On boards where a BMI270 and a second gyro are fitted and used together, note that the flag rotates every BMI270 in the build — confirm the two gyros still agree.
+Этот флаг по умолчанию выключен, чтобы ни одна существующая плата не меняла систему отсчёта. Включайте его только после подтверждения результирующей ориентации на оборудовании — изменение для существующего имени платы молча повернёт аппарат каждого пользователя. Выбор CW90 против CW270 зависит от компоновки, поэтому перед выпуском конфигурации, включающей его, проверьте на стенде знаки тангажа, крена и рыскания с установленным BMI270. На платах, где BMI270 и второй гироскоп установлены и используются вместе, учтите, что флаг поворачивает каждый BMI270 в сборке — убедитесь, что оба гироскопа по-прежнему согласованы.
 
 :::
 
-Available from Betaflight 2026.6.1 onwards ([PR #15484](https://github.com/betaflight/betaflight/pull/15484)).
+Доступно начиная с Betaflight 2026.6.1 ([PR #15484](https://github.com/betaflight/betaflight/pull/15484)).
 
-Other BMI270 constraints that matter when sharing a footprint with the ICM-42688-P:
+Другие ограничения BMI270, важные при использовании общей площадки с ICM-42688-P:
 
-- Maximum SPI clock is 10 MHz, against 24 MHz for the ICM parts. On a shared-footprint board the bus runs at whichever speed the fitted part allows, so the BMI270 variant gets less headroom for gyro reads than its ICM-42688-P sibling.
-- The gyro is limited to a 3.2 kHz sample rate (accelerometer 1.6 kHz), so a BMI270-populated board cannot run the 8 kHz gyro loop its ICM-42688-P sibling can — see [4.1](#41-rated-looptime-and-performance).
-- The driver accepts chip ID `0x24` only. Clone or re-marked parts that report anything else are not detected, and the board reports no gyro at all.
-- The BMI323 is **not** supported by Betaflight and cannot be used as a substitute.
+- Максимальная частота SPI — 10 МГц против 24 МГц у деталей ICM. На плате с общей площадкой шина работает на той скорости, которую допускает установленная деталь, поэтому вариант с BMI270 имеет меньший запас для чтения гироскопа, чем его собрат ICM-42688-P.
+- Гироскоп ограничен частотой дискретизации 3,2 кГц (акселерометр 1,6 кГц), поэтому плата с BMI270 не может работать с циклом гироскопа 8 кГц, как её собрат с ICM-42688-P, — см. [4.1](#41-rated-looptime-and-performance).
+- Драйвер принимает только chip ID `0x24`. Клоны или перемаркированные детали, сообщающие что-либо иное, не обнаруживаются, и плата вообще не сообщает о гироскопе.
+- BMI323 **не** поддерживается Betaflight и не может использоваться в качестве замены.
 
-This define is the way to second-source a BMI270 on an ICM-42688-P footprint, but it only resolves the footprint and axis mismatch. It does not change the BMI270's status: it is not recommended, and this second-source case is the only one in which it is accepted (see [3.1.2](#312-inertial-measurement-unit-imu-selection)).
+Этот define — способ использовать BMI270 как второй источник на площадке ICM-42688-P, но он решает только несоответствие площадки и осей. Он не меняет статус BMI270: он не рекомендуется, и этот случай второго источника — единственный, в котором он принимается (см. [3.1.2](#312-inertial-measurement-unit-imu-selection)).
 
-### 4.2.2 Defines for FLASH {#422-defines-for-flash}
+### 4.2.2 Define для FLASH {#422-defines-for-flash}
 
-Define correct flash driver(s) only if physical present on the board.
+Определяйте правильные драйверы флеш-памяти, только если она физически присутствует на плате.
 
 ```c
 #define USE_FLASH_M25P16           // NOR SPI: Micron M25P16 (16Mb/2MB) plus a large JEDEC-ID table of compatible NOR chips incl. Winbond W25Qxx, Macronix, GigaDevice, etc. (https://github.com/betaflight/betaflight/blob/master/src/main/drivers/flash/flash_m25p16.c)
@@ -709,19 +687,19 @@ Define correct flash driver(s) only if physical present on the board.
 #define USE_FLASH_MX66UW1G45G      // 1Gb (128MB) Macronix MX66UW1G45G OctoSPI NOR (see OctoSPI note below)
 ```
 
-The bus interface (`USE_FLASH_SPI`, `USE_FLASH_QUADSPI`, `USE_FLASH_OCTOSPI`) is normally provided by the target platform — enable the per-chip driver above that matches the fitted part. Declare the wiring with `FLASH_CS_PIN` plus `FLASH_SPI_INSTANCE`, `FLASH_QUADSPI_INSTANCE` or `FLASH_OCTOSPI_INSTANCE` as appropriate.
+Интерфейс шины (`USE_FLASH_SPI`, `USE_FLASH_QUADSPI`, `USE_FLASH_OCTOSPI`) обычно предоставляется платформой таргета — включите драйвер конкретного чипа выше, соответствующий установленной детали. Объявите подключение с помощью `FLASH_CS_PIN` плюс `FLASH_SPI_INSTANCE`, `FLASH_QUADSPI_INSTANCE` или `FLASH_OCTOSPI_INSTANCE` по обстоятельствам.
 
-The `USE_FLASH_M25P16` driver carries a large JEDEC ID table that also covers Micron, PUYA, Zbit, Infineon/Cypress S25FL, BergMicro, Boyamicro, XMC, Zetta, FMSH, XTX and Giantec parts, and the `USE_FLASH_W25Q128FV`, `USE_FLASH_PY25Q128HA` and `USE_FLASH_W25M512` defines imply it. The `USE_FLASH_W25N` NAND driver likewise covers the Macronix MX35LF2GE4AD as well as the Winbond parts.
+Драйвер `USE_FLASH_M25P16` содержит большую таблицу JEDEC ID, которая также охватывает детали Micron, PUYA, Zbit, Infineon/Cypress S25FL, BergMicro, Boyamicro, XMC, Zetta, FMSH, XTX и Giantec, а define `USE_FLASH_W25Q128FV`, `USE_FLASH_PY25Q128HA` и `USE_FLASH_W25M512` подразумевают его. NAND-драйвер `USE_FLASH_W25N` аналогично охватывает Macronix MX35LF2GE4AD, а также детали Winbond.
 
-OctoSPI/XSPI boot-flash chips (e.g. the Macronix `MX66UW1G45G`) are not selected with a `config.h` `#define`. Instead, set `OCTOSPI_FLASH_CHIP := MX66UW1G45G` in the target's `config.mk`; the build emits the matching `USE_FLASH_*` define automatically (needed for chips that cannot be probed via JEDEC RDID at runtime).
+Микросхемы загрузочной флеш-памяти OctoSPI/XSPI (например, Macronix `MX66UW1G45G`) не выбираются с помощью `#define` в `config.h`. Вместо этого задайте `OCTOSPI_FLASH_CHIP := MX66UW1G45G` в `config.mk` таргета; сборка автоматически создаёт соответствующий define `USE_FLASH_*` (это нужно для чипов, которые нельзя опросить через JEDEC RDID во время работы).
 
-### 4.2.3 Defines for BARO {#423-defines-for-baro}
+### 4.2.3 Define для BARO {#423-defines-for-baro}
 
-Define a barometer only if physical present on the board. Betaflight strongly recommends I2C for barometer connections. The exception is the ST LPS22HB / LPS25 family (`USE_BARO_SPI_LPS`), which the firmware supports on SPI only.
+Определяйте барометр, только если он физически присутствует на плате. Betaflight настоятельно рекомендует I2C для подключения барометра. Исключение — семейство ST LPS22HB / LPS25 (`USE_BARO_SPI_LPS`), которое прошивка поддерживает только по SPI.
 
 :::warning
 
-The chip defines below do not enable the barometer subsystem on their own — unlike the rangefinder defines there is no bottom-up rule. A config that lists a baro chip but not `USE_BARO` compiles with no barometer driver at all. The same applies to `USE_MAG` in [4.2.4](#424-defines-for-mag).
+Приведённые ниже define чипов сами по себе не включают подсистему барометра — в отличие от define дальномера здесь нет правила «снизу вверх». Конфигурация, в которой указан чип барометра, но нет `USE_BARO`, компилируется вообще без драйвера барометра. То же относится к `USE_MAG` в [4.2.4](#424-defines-for-mag).
 
 :::
 
@@ -750,19 +728,19 @@ The chip defines below do not enable the barometer subsystem on their own — un
 #define USE_BARO_SPI_BMP581
 ```
 
-The bus and, where needed, the address are declared separately — `BARO_I2C_INSTANCE`, which must always be given because it falls back to `I2C_DEVICE` and that is `I2CINVALID` unless the config defines it, or `BARO_SPI_INSTANCE` and `BARO_CS_PIN` for SPI parts, and `DEFAULT_BARO_I2C_ADDRESS` (decimal) where the fitted part cannot use its default address. `DEFAULT_BARO_DEVICE` pins which driver is used, and the BMP085 additionally needs `BARO_XCLR_PIN`.
+Шина и, где нужно, адрес объявляются отдельно — `BARO_I2C_INSTANCE`, который нужно задавать всегда, поскольку он откатывается к `I2C_DEVICE`, а тот равен `I2CINVALID`, если конфигурация его не определяет; либо `BARO_SPI_INSTANCE` и `BARO_CS_PIN` для деталей SPI; и `DEFAULT_BARO_I2C_ADDRESS` (в десятичном виде), если установленная деталь не может использовать свой адрес по умолчанию. `DEFAULT_BARO_DEVICE` фиксирует, какой драйвер используется, а BMP085 дополнительно требует `BARO_XCLR_PIN`.
 
 :::warning
 
-The BMP580 and BMP581 default to I2C address **0x47** (or 0x46 with SDO low), not the 0x76/0x77 used by most other barometers. Plan the bus accordingly.
+BMP580 и BMP581 по умолчанию используют адрес I2C **0x47** (или 0x46 при низком SDO), а не 0x76/0x77, используемые большинством других барометров. Планируйте шину соответственно.
 
-Also note that the SPI variants of these two parts (`USE_BARO_SPI_BMP580` / `USE_BARO_SPI_BMP581`) do not currently reach the driver's SPI initialisation in firmware. Use these parts on I2C, which is the recommended connection anyway.
+Учтите также, что варианты SPI этих двух деталей (`USE_BARO_SPI_BMP580` / `USE_BARO_SPI_BMP581`) в настоящее время не доходят до инициализации SPI драйвера в прошивке. Используйте эти детали на I2C, что и так является рекомендуемым подключением.
 
 :::
 
-### 4.2.4 Defines for MAG {#424-defines-for-mag}
+### 4.2.4 Define для MAG {#424-defines-for-mag}
 
-Define a magnetometer only if physical present on the board. Betaflight strongly recommends I2C for magnetometer connections.
+Определяйте магнитометр, только если он физически присутствует на плате. Betaflight настоятельно рекомендует I2C для подключения магнитометра.
 
 ```c
 #define USE_MAG_DATA_READY_SIGNAL
@@ -781,13 +759,13 @@ Define a magnetometer only if physical present on the board. Betaflight strongly
 #define USE_MAG_MMC560X
 ```
 
-For the QMC5883, prefer the chip-specific `USE_MAG_QMC5883L` or `USE_MAG_QMC5883P` for the part actually fitted. `USE_MAG_QMC5883` is a hybrid define retained for backwards compatibility — the firmware expands it to enable both drivers (see `common_post.h`) — so existing configs that use it continue to build. Note that the two parts use different default I2C addresses: 0x0D for the QMC5883L and 0x2C for the QMC5883P.
+Для QMC5883 предпочитайте define конкретного чипа `USE_MAG_QMC5883L` или `USE_MAG_QMC5883P` для фактически установленной детали. `USE_MAG_QMC5883` — это гибридный define, сохранённый для обратной совместимости: прошивка разворачивает его, включая оба драйвера (см. `common_post.h`), поэтому существующие конфигурации, использующие его, продолжают собираться. Учтите, что две детали используют разные адреса I2C по умолчанию: 0x0D для QMC5883L и 0x2C для QMC5883P.
 
-As with the barometer, `USE_MAG` itself must be defined for any compass driver to be built. The bus is declared with `MAG_I2C_INSTANCE`, which like the barometer has no usable default and must always be given, or `MAG_SPI_INSTANCE` and `MAG_CS_PIN` for an SPI part, and `MAG_I2C_ADDRESS` (decimal) overrides the address where the default cannot be used. Note the two are distinct: the uppercase `MAG_I2C_ADDRESS` build define only sets the shipped default for the runtime `mag_i2c_address` setting, which a user can change from the CLI. So a board fitted with, say, an IST8310 at 0x0C is recoverable in the field with `set mag_i2c_address = 12` followed by `save`, but only if the user knows to do it — see [3.1.3.1](#3131-i2c-devices-and-i2c-buses) for why the default address is strongly preferred. `MAG_INT_EXTI` declares a data-ready interrupt pin, which is only used when `USE_MAG_DATA_READY_SIGNAL` is defined. Board-relative orientation is set with `MAG_ALIGN`, or per axis with `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
+Как и с барометром, для сборки любого драйвера компаса должен быть определён сам `USE_MAG`. Шина объявляется с помощью `MAG_I2C_INSTANCE`, который, как и у барометра, не имеет пригодного значения по умолчанию и должен задаваться всегда, либо `MAG_SPI_INSTANCE` и `MAG_CS_PIN` для детали SPI, а `MAG_I2C_ADDRESS` (в десятичном виде) переопределяет адрес, когда адрес по умолчанию использовать нельзя. Учтите, что это разные вещи: define сборки `MAG_I2C_ADDRESS` в верхнем регистре задаёт только поставляемое значение по умолчанию для настройки времени выполнения `mag_i2c_address`, которую пользователь может изменить из CLI. Так что плату с, скажем, IST8310 по адресу 0x0C можно восстановить в поле командой `set mag_i2c_address = 12` с последующим `save`, но только если пользователь знает об этом — почему адрес по умолчанию настоятельно предпочтителен, см. в [3.1.3.1](#3131-i2c-devices-and-i2c-buses). `MAG_INT_EXTI` объявляет пин прерывания готовности данных, который используется только при определённом `USE_MAG_DATA_READY_SIGNAL`. Ориентация относительно платы задаётся с помощью `MAG_ALIGN` или по осям с помощью `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
 
-### 4.2.5 Defines for SX1280 {#425-defines-for-sx1280}
+### 4.2.5 Define для SX1280 {#425-defines-for-sx1280}
 
-These defines are for existing boards with an onboard SPI ExpressLRS receiver. SPI receivers are not accepted for new designs, see [4.1](#41-rated-looptime-and-performance). For SPI based SX1280 target designs add the following defines. For 900 MHz ExpressLRS hardware based on the SX127x, add `USE_RX_SX127X` as well (both may be defined for dual-band designs):
+Эти define предназначены для существующих плат со встроенным SPI-приёмником ExpressLRS. SPI-приёмники не принимаются для новых конструкций, см. [4.1](#41-rated-looptime-and-performance). Для таргетов на основе SPI SX1280 добавьте следующие define. Для оборудования ExpressLRS 900 МГц на основе SX127x также добавьте `USE_RX_SX127X` (оба могут быть определены для двухдиапазонных конструкций):
 
 ```c
 #define USE_RX_EXPRESSLRS
@@ -797,31 +775,31 @@ These defines are for existing boards with an onboard SPI ExpressLRS receiver. S
 #define RX_CHANNELS_AETR
 ```
 
-### 4.2.6 Defines for OSD {#426-defines-for-osd}
+### 4.2.6 Define для OSD {#426-defines-for-osd}
 
-Only for boards with an onboard MAX7456 analogue OSD, which is optional (see [3.1.4.3](#3143-supporting-additional-features)).
+Только для плат со встроенным аналоговым OSD MAX7456, который необязателен (см. [3.1.4.3](#3143-supporting-additional-features)).
 
 ```c
 #define USE_MAX7456
 ```
 
-### 4.2.7 Defines for SDCARD {#427-defines-for-sdcard}
+### 4.2.7 Define для SDCARD {#427-defines-for-sdcard}
 
 ```c
 #define USE_SDCARD
 ```
 
-### 4.2.8 Defines for CC2500 {#428-defines-for-cc2500}
+### 4.2.8 Define для CC2500 {#428-defines-for-cc2500}
 
-This define is for existing boards with an onboard SPI CC2500 receiver. SPI receivers are not accepted for new designs, see [4.1](#41-rated-looptime-and-performance). For SPI based CC2500 target designs add the following define:
+Этот define предназначен для существующих плат со встроенным SPI-приёмником CC2500. SPI-приёмники не принимаются для новых конструкций, см. [4.1](#41-rated-looptime-and-performance). Для таргетов на основе SPI CC2500 добавьте следующий define:
 
 ```c
 #define USE_RX_CC2500
 ```
 
-### 4.2.9 Defines for Rangefinder and Optical Flow {#429-defines-for-rangefinder-and-optical-flow}
+### 4.2.9 Define для дальномера и оптического потока {#429-defines-for-rangefinder-and-optical-flow}
 
-Define these only if the corresponding sensor is physically present on the board.
+Определяйте их, только если соответствующий датчик физически присутствует на плате.
 
 ```c
 #define USE_RANGEFINDER
@@ -835,64 +813,64 @@ Define these only if the corresponding sensor is physically present on the board
 #define USE_OPTICALFLOW_UPT1       // UPT1 optical flow (pair with USE_RANGEFINDER_UPT1)
 ```
 
-## 4.3 Usage of the Cloud Build API {#43-usage-of-the-cloud-build-api}
+## 4.3 Использование API облачной сборки {#43-usage-of-the-cloud-build-api}
 
-See reference to [cloud build API](/docs/development/API/Cloud-Build-API)
+См. ссылку на [API облачной сборки](/docs/development/API/Cloud-Build-API)
 
-## 4.4 Supported MCU Platforms and Targets {#44-supported-mcu-platforms-and-targets}
+## 4.4 Поддерживаемые платформы MCU и таргеты {#44-supported-mcu-platforms-and-targets}
 
-Betaflight is no longer an ST-only firmware. The table below lists every platform in the firmware, the target names accepted as `FC_TARGET_MCU` in a `config.h`, and how suitable each is for a new commercial flight controller design. Being buildable is not the same as being recommended: several platforms exist for development work only.
+Betaflight больше не является прошивкой только для ST. Таблица ниже перечисляет каждую платформу в прошивке, имена таргетов, принимаемые как `FC_TARGET_MCU` в `config.h`, и то, насколько каждая подходит для новой коммерческой конструкции полётного контроллера. Возможность сборки не означает рекомендацию: несколько платформ существуют только для разработки.
 
-| Platform  | `FC_TARGET_MCU` values                                                                                 | Flash                                              | Suitability for new designs                                                                                        |
-| :-------- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| STM32 F4  | `STM32F411`, `STM32F405`, `STM32F446`                                                                  | 512 KB / 1 MB / 512 KB                             | Fine for budget boards and AIOs with 4 motor outputs. More than 4 motors, or F411, is not accepted for new designs |
-| STM32 F7  | `STM32F722`, `STM32F745`                                                                               | 512 KB / 1 MB                                      | Fine for budget boards and AIOs with 4 motor outputs. More than 4 motors is not accepted for new designs           |
-| STM32 G4  | `STM32G474`                                                                                            | 512 KB                                             | Preferred for small and budget boards                                                                              |
-| STM32 H7  | `STM32H723`, `STM32H725`, `STM32H730`, `STM32H735`, `STM32H743`, `STM32H750`, `STM32H753`, `STM32H757` | 1 MB – 2 MB (H730/H750 128 KB internal)            | **Preferred** (H743) for high IO and more than 4 motor outputs                                                     |
-| STM32 H5  | `STM32H562`, `STM32H563`                                                                               | 2 MB                                               | New. Currently excluded from CI, so no official release binaries yet. Talk to the team before designing around it  |
-| STM32 C5  | `STM32C562`, `STM32C591`, `STM32C5A3`                                                                  | 512 KB – 1 MB                                      | Developer preview. No production flight controllers                                                                |
-| STM32 N6  | `STM32N657`                                                                                            | No internal user flash; app lives in external XSPI | Developer preview. Requires a signed first-stage bootloader                                                        |
-| AT32      | `AT32F435G`, `AT32F435M`                                                                               | 1 MB / 4 MB                                        | Preferred for small and budget boards, with flexible DMA routing                                                   |
-| APM32     | `APM32F405`, `APM32F407`, `APM32F425`, `APM32F427`                                                     | 1 MB                                               | Available in firmware, but no official configs exist. Shares the F4 DMA restrictions                               |
-| PICO      | `RP2350A`, `RP2350B`                                                                                   | External QSPI, 4 MB / 8 MB                         | Preferred for small and budget boards. DShot is driven from PIO state machines, not timers                         |
-| X32       | `X32M7B`                                                                                               | 2 MB XIP NOR                                       | Experimental                                                                                                       |
-| ESP32     | `ESP32WROOM`, `ESP32S3`, `ESP32C5`, `ESP32P4`                                                          | 4 MB – 16 MB                                       | Experimental. Excluded from CI, so no official release binaries                                                    |
-| SIMULATOR | `SITL`                                                                                                 | n/a                                                | Software simulation only, not hardware                                                                             |
+| Платформа | Значения `FC_TARGET_MCU`                                                                               | Флеш-память                                                             | Пригодность для новых конструкций                                                                                                              |
+| :-------- | :----------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| STM32 F4  | `STM32F411`, `STM32F405`, `STM32F446`                                                                  | 512 KB / 1 MB / 512 KB                                                  | Подходит для бюджетных плат и AIO с 4 выходами моторов. Более 4 моторов или F411 не принимаются для новых конструкций                          |
+| STM32 F7  | `STM32F722`, `STM32F745`                                                                               | 512 KB / 1 MB                                                           | Подходит для бюджетных плат и AIO с 4 выходами моторов. Более 4 моторов не принимается для новых конструкций                                   |
+| STM32 G4  | `STM32G474`                                                                                            | 512 KB                                                                  | Предпочтительно для малых и бюджетных плат                                                                                                     |
+| STM32 H7  | `STM32H723`, `STM32H725`, `STM32H730`, `STM32H735`, `STM32H743`, `STM32H750`, `STM32H753`, `STM32H757` | 1 МБ – 2 МБ (у H730/H750 128 КБ внутренней)                             | **Предпочтительно** (H743) для большого числа IO и более 4 выходов моторов                                                                     |
+| STM32 H5  | `STM32H562`, `STM32H563`                                                                               | 2 MB                                                                    | Новое. Сейчас исключено из CI, поэтому официальных релизных бинарников пока нет. Поговорите с командой, прежде чем проектировать на его основе |
+| STM32 C5  | `STM32C562`, `STM32C591`, `STM32C5A3`                                                                  | 512 KB – 1 MB                                                           | Предварительная версия для разработчиков. Серийных полётных контроллеров нет                                                                   |
+| STM32 N6  | `STM32N657`                                                                                            | Нет встроенной пользовательской флеш-памяти; приложение во внешней XSPI | Предварительная версия для разработчиков. Требует подписанного загрузчика первой ступени                                                       |
+| AT32      | `AT32F435G`, `AT32F435M`                                                                               | 1 MB / 4 MB                                                             | Предпочтительно для малых и бюджетных плат с гибкой маршрутизацией DMA                                                                         |
+| APM32     | `APM32F405`, `APM32F407`, `APM32F425`, `APM32F427`                                                     | 1 MB                                                                    | Доступно в прошивке, но официальных конфигураций нет. Разделяет ограничения DMA F4                                                             |
+| PICO      | `RP2350A`, `RP2350B`                                                                                   | Внешняя QSPI, 4 МБ / 8 МБ                                               | Предпочтительно для малых и бюджетных плат. DShot управляется конечными автоматами PIO, а не таймерами                                         |
+| X32       | `X32M7B`                                                                                               | 2 MB XIP NOR                                                            | Экспериментальное                                                                                                                              |
+| ESP32     | `ESP32WROOM`, `ESP32S3`, `ESP32C5`, `ESP32P4`                                                          | 4 MB – 16 MB                                                            | Экспериментальное. Исключено из CI, поэтому официальных релизных бинарников нет                                                                |
+| SIMULATOR | `SITL`                                                                                                 | n/a                                                                     | Только программная симуляция, не оборудование                                                                                                  |
 
 :::warning
 
-Targets excluded from CI (STM32H562, STM32H563, STM32C591 and all ESP32 variants at the time of writing) produce no official release firmware, because release assets are the CI artifacts. Talk to the Betaflight team before planning a product around one of these.
+Таргеты, исключённые из CI (на момент написания — STM32H562, STM32H563, STM32C591 и все варианты ESP32), не производят официальную релизную прошивку, поскольку релизные артефакты — это артефакты CI. Поговорите с командой Betaflight, прежде чем планировать продукт на основе одного из них.
 
 :::
 
-Practical consequences to design around:
+Практические следствия, которые нужно учитывать при проектировании:
 
-- **STM32H730 and STM32H750 have only 128 KB of internal flash.** They require an external memory-mapped flash and the EXST (bootloader-relocated) build arrangement, which adds complexity for both you and the end user.
-- **STM32N657 has no internal user flash at all.** The application runs from external XSPI and needs a signed first-stage bootloader.
-- **STM32H757 is dual core.** Betaflight runs standalone on the M7; the M4 is left halted.
-- **512 KB is the practical floor.** The F722 and G474 targets are already compiled at reduced optimisation to fit 512 KB, which constrains how many features a cloud build can include.
-- **AT32F435M offers 4 MB of flash** against 1 MB on AT32F435G, which matters for feature-rich cloud builds.
-- **Do not advertise GD32 support.** A vendor SDK is present in the tree but there is no GD32 platform.
+- **STM32H730 и STM32H750 имеют только 128 КБ встроенной флеш-памяти.** Им требуется внешняя флеш-память с отображением в память и схема сборки EXST (с перемещением загрузчика), что добавляет сложность и вам, и конечному пользователю.
+- **STM32N657 вообще не имеет встроенной пользовательской флеш-памяти.** Приложение работает из внешней XSPI и требует подписанного загрузчика первой ступени.
+- **STM32H757 — двухъядерный.** Betaflight работает автономно на M7; ядро M4 остаётся остановленным.
+- **512 КБ — практический минимум.** Таргеты F722 и G474 уже компилируются с пониженной оптимизацией, чтобы уложиться в 512 КБ, что ограничивает число функций, которые может включить облачная сборка.
+- **AT32F435M предлагает 4 МБ флеш-памяти** против 1 МБ у AT32F435G, что важно для насыщенных функциями облачных сборок.
+- **Не заявляйте поддержку GD32.** В дереве присутствует вендорный SDK, но платформы GD32 нет.
 
-DMA and DShot behaviour differs by family, which affects pin planning:
+Поведение DMA и DShot различается по семействам, что влияет на планирование пинов:
 
-| Family                                    | DMA routing                                         | DShot default                                                                                      |
-| :---------------------------------------- | :-------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
-| STM32 F4, F7, APM32 F4                    | Fixed stream map — plan pin, timer and DMA together | F4 and APM32 F4 only enable bitbang when bidirectional DShot telemetry is enabled; F7 uses bitbang |
-| STM32 G4, H7, H5, C5, N6, AT32F435, X32M7 | Flexible (DMAMUX, or GPDMA/LPDMA on H5/C5/N6)       | Bitbang                                                                                            |
-| PICO (RP2350)                             | n/a for motors                                      | Driven from PIO state machines — timer and bitbang guidance does not apply                         |
-| ESP32                                     | n/a for motors                                      | Platform-specific driver — timer and bitbang guidance does not apply                               |
+| Семейство                                 | Маршрутизация DMA                                                 | DShot по умолчанию                                                                                            |
+| :---------------------------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| STM32 F4, F7, APM32 F4                    | Фиксированная карта потоков — планируйте пин, таймер и DMA вместе | F4 и APM32 F4 включают bitbang только при включённой телеметрии двунаправленного DShot; F7 использует bitbang |
+| STM32 G4, H7, H5, C5, N6, AT32F435, X32M7 | Гибкая (DMAMUX или GPDMA/LPDMA на H5/C5/N6)                       | Bitbang                                                                                                       |
+| PICO (RP2350)                             | н/д для моторов                                                   | Управляется конечными автоматами PIO — рекомендации по таймерам и bitbang не применяются                      |
+| ESP32                                     | н/д для моторов                                                   | Драйвер для конкретной платформы — рекомендации по таймерам и bitbang не применяются                          |
 
-Gyro external clock input (`GYRO_CLKIN`) is available on STM32, AT32, RP2350 and X32M7, but not on APM32 or ESP32.
+Вход внешнего тактирования гироскопа (`GYRO_CLKIN`) доступен на STM32, AT32, RP2350 и X32M7, но не на APM32 или ESP32.
 
-# 5 Information for Marketing Purposes {#5-information-for-marketing-purposes}
+# 5 Информация для маркетинга {#5-information-for-marketing-purposes}
 
-- Betaflight is free, open-source flight control software for every kind of drone, from racing and freestyle to cinematic filming, long range, micros and wings.
+- Betaflight — бесплатное программное обеспечение с открытым исходным кодом для управления полётом любых дронов: от гоночных и фристайл до кинематографичных, дальних, микро- и крыльевых.
 
-- The Betaflight name and logos are registered trademarks and may not be used in any commercial products or services without written permission from Betaflight. Using a Betaflight logo on a product requires both that permission and adherence to Betaflight standards, such as the [Connector Standard](connector-standard). The exception is the [connector logo](connector-standard#logo), which indicates adherence to the Connector Standard and may be used once the Betaflight team has verified that the product meets it.
+- Название и логотипы Betaflight являются зарегистрированными товарными знаками и не могут использоваться в каких-либо коммерческих продуктах или услугах без письменного разрешения Betaflight. Использование логотипа Betaflight на продукте требует как этого разрешения, так и соблюдения стандартов Betaflight, например [стандарта разъёмов](connector-standard). Исключение — [логотип разъёма](connector-standard#logo), который обозначает соответствие стандарту разъёмов и может использоваться после того, как команда Betaflight подтвердит, что продукт ему соответствует.
 
-- Betaflight is a fork of Baseflight and Cleanflight, with an emphasis focused on flight performance, leading-edge feature additions, and wide target support. Combining cutting edge flight performance with diverse hardware support, Betaflight is the leading solution for high performance small unmanned aircraft.
+- Betaflight — это форк Baseflight и Cleanflight с акцентом на производительность полёта, передовые функции и широкую поддержку таргетов. Сочетая передовую производительность полёта с разнообразной поддержкой оборудования, Betaflight является ведущим решением для высокопроизводительных малых беспилотных аппаратов.
 
-- This project is operated and maintained by volunteers, with community support from pilots with a diverse range of flight goals.
+- Этот проект управляется и поддерживается волонтёрами при поддержке сообщества пилотов с самыми разными целями полётов.
 
-- Pilots flying Betaflight have won every major FAI, MultiGP, and other major FPV multirotor racing event since 2019.
+- Пилоты, летающие на Betaflight, побеждали на всех крупных соревнованиях по гонкам мультикоптеров FAI, MultiGP и других крупных FPV-событиях с 2019 года.

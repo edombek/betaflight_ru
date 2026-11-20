@@ -1,199 +1,124 @@
-# Blackbox Logging Internals {#blackbox-logging-internals}
+# Внутреннее устройство логирования Blackbox {#blackbox-logging-internals}
 
-The Blackbox is designed to record the raw internal state of the flight controller at near-maximum rate. By logging the
-raw inputs and outputs of key flight systems, the Blackbox log aims to allow the offline bench-top simulation, debugging,
-and testing of flight control algorithms using data collected from real flights.
+Blackbox предназначен для записи сырого внутреннего состояния полётного контроллера с почти максимальной частотой. Записывая сырые входы и выходы ключевых систем полёта, лог Blackbox позволяет проводить офлайн-симуляцию, отладку и тестирование алгоритмов управления полётом на стенде с использованием данных, собранных в реальных полётах.
 
-A typical logging regime might capture 30 different state variables (for an average of 28 bytes per frame) at a sample
-rate of 900Hz. That's about 25,000 bytes per second, which is 250,000 baud with a typical 8-N-1 serial encoding.
+Типичный режим логирования может записывать 30 различных переменных состояния (в среднем 28 байт на кадр) с частотой дискретизации 900 Гц. Это около 25 000 байт в секунду, что при типичном последовательном кодировании 8-N-1 составляет 250 000 бод.
 
-## References {#references}
+## Ссылки {#references}
 
-Please refer to the source code to clarify anything this document leaves unclear:
+Обратитесь к исходному коду, чтобы прояснить всё, что осталось неясным в этом документе:
 
-- Cleanflight's Blackbox logger: [blackbox.c](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox.c),
-  [blackbox_io.c](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox_io.c),
-  [blackbox_fielddefs.h](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox_fielddefs.h)
-- [C implementation of the Blackbox log decoder](https://github.com/cleanflight/blackbox-tools/blob/master/src/parser.c)
-- [JavaScript implementation of the Blackbox log decoder](https://github.com/cleanflight/blackbox-log-viewer/blob/master/js/flightlog_parser.js)
+- Логгер Blackbox из Cleanflight: [blackbox.c](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox.c), [blackbox_io.c](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox_io.c), [blackbox_fielddefs.h](https://github.com/cleanflight/cleanflight/blob/master/src/main/blackbox/blackbox_fielddefs.h)
+- [Реализация декодера логов Blackbox на C](https://github.com/cleanflight/blackbox-tools/blob/master/src/parser.c)
+- [Реализация декодера логов Blackbox на JavaScript](https://github.com/cleanflight/blackbox-log-viewer/blob/master/js/flightlog_parser.js)
 
-## Logging cycle {#logging-cycle}
+## Цикл логирования {#logging-cycle}
 
-Blackbox is designed for flight controllers that are based around the concept of a "main loop". During each main loop
-iteration, the flight controller will read some state from sensors, run some flight control algorithms, and produce some
-outputs. For each of these loop iterations, a Blackbox "logging iteration" will be executed. This will read data that
-was stored during the execution of the main loop and log this data to an attached logging device. The data will include
-algorithm inputs such as sensor and RC data, intermediate results from flight control algorithms, and algorithm outputs
-such as motor commands.
+Blackbox рассчитан на полётные контроллеры, построенные вокруг концепции «главного цикла». На каждой итерации главного цикла полётный контроллер считывает некоторое состояние с датчиков, выполняет алгоритмы управления полётом и формирует некоторые выходы. Для каждой такой итерации цикла выполняется «итерация логирования» Blackbox. Она считывает данные, сохранённые во время выполнения главного цикла, и записывает их на подключённое устройство логирования. Данные включают входы алгоритмов, такие как данные датчиков и RC, промежуточные результаты алгоритмов управления полётом и выходы алгоритмов, такие как команды моторов.
 
-## Log frame types {#log-frame-types}
+## Типы кадров лога {#log-frame-types}
 
-Each event which is recorded to the log is packaged as a "log frame". Blackbox only uses a handful of different types of
-log frames. Each frame type is identified by a single capital letter.
+Каждое событие, записываемое в лог, упаковывается в «кадр лога». Blackbox использует лишь несколько различных типов кадров лога. Каждый тип кадра обозначается одной заглавной буквой.
 
-### Main frames: I, P {#main-frames-i-p}
+### Основные кадры: I, P {#main-frames-i-p}
 
-The most basic kind of logged frames are the "main frames". These record the primary state of the flight controller (RC
-input, gyroscopes, flight control algorithm intermediates, motor outputs), and are logged during every logging
-iteration.
+Самый базовый вид записываемых кадров — «основные кадры». Они записывают основное состояние полётного контроллера (вход RC, гироскопы, промежуточные данные алгоритмов управления полётом, выходы моторов) и записываются на каждой итерации логирования.
 
-Each main frame must contain at least two fields, "loopIteration" which records the index of the current main loop
-iteration (starting at zero for the first logged iteration), and "time" which records the timestamp of the beginning of
-the main loop in microseconds (this needn't start at zero, on Cleanflight it represents the system uptime).
+Каждый основной кадр должен содержать как минимум два поля: «loopIteration», которое записывает индекс текущей итерации главного цикла (начиная с нуля для первой записанной итерации), и «time», которое записывает метку времени начала главного цикла в микросекундах (она не обязана начинаться с нуля; в Cleanflight это время работы системы).
 
-There are two kinds of main frames, "I" and "P". "I", or "intra" frames are like video keyframes. They can be decoded
-without reference to any previous frame, so they allow log decoding to be resynchronized in the event of log damage. "P"
-or "inter" frames use an encoding which references previously logged frames in order to reduce the required datarate.
-When one interframe fails to decode, all following interframes will be undecodable up until the next intraframe.
+Существует два вида основных кадров: «I» и «P». Кадры «I», или «intra», похожи на ключевые кадры видео. Они декодируются без ссылки на какой-либо предыдущий кадр, поэтому позволяют повторно синхронизировать декодирование лога при его повреждении. Кадры «P», или «inter», используют кодирование со ссылкой на ранее записанные кадры, чтобы снизить требуемую скорость передачи данных. Если один inter-кадр не декодируется, все последующие inter-кадры будут не декодируемы до следующего intra-кадра.
 
-### GPS frames: G, H {#gps-frames-g-h}
+### Кадры GPS: G, H {#gps-frames-g-h}
 
-Because the GPS is updated so infrequently, GPS data is logged in its own dedicated frames. These are recorded whenever
-the GPS data changes (not necessarily alongside every main frame). Like the main frames, the GPS frames have their own
-intra/inter encoding system.
+Поскольку GPS обновляется очень редко, данные GPS записываются в собственных выделенных кадрах. Они записываются всякий раз, когда данные GPS меняются (не обязательно вместе с каждым основным кадром). Как и основные кадры, кадры GPS имеют собственную систему intra/inter-кодирования.
 
-The "H" or "home" frame records the lat/lon of a reference point. The "G" or "GPS" frame records the current state of
-the GPS system (current position, altitude etc.) based on the reference point. The reference point can be updated
-(infrequently) during the flight, and is logged whenever it changes.
+Кадр «H», или «home», записывает широту/долготу опорной точки. Кадр «G», или «GPS», записывает текущее состояние системы GPS (текущую позицию, высоту и т. д.) относительно опорной точки. Опорная точка может (редко) обновляться во время полёта и записывается всякий раз, когда меняется.
 
-To allow "G" frames to continue be decoded in the event that an "H" update is dropped from the log, the "H" frame is
-logged periodically even if it has not changed (say, every 10 seconds). This caps the duration of unreadble "G" frames
-that will result from a single missed "H" change.
+Чтобы кадры «G» можно было продолжать декодировать, если обновление «H» выпало из лога, кадр «H» записывается периодически, даже если он не изменился (скажем, каждые 10 секунд). Это ограничивает длительность нечитаемых кадров «G», возникающих из-за одного пропущенного изменения «H».
 
-### Slow frames: S {#slow-frames-s}
+### Медленные кадры: S {#slow-frames-s}
 
-Some flight controller state is updated very infrequently (on the order of once or twice a minute). Logging the fact
-that this data had not been updated during every single logging iteration would be a waste of bandwidth, so these frames
-are only logged when the "slow" state actually changes.
+Некоторое состояние полётного контроллера обновляется очень редко (порядка одного-двух раз в минуту). Записывать тот факт, что эти данные не обновлялись, на каждой итерации логирования было бы пустой тратой полосы пропускания, поэтому такие кадры записываются только при фактическом изменении «медленного» состояния.
 
-All Slow frames are logged as intraframes. An interframe encoding scheme can't be used for Slow frames, because one
-damaged frame causes all subsequent interframes to be undecodable. Because Slow frames are written so infrequently, one
-missing Slow frame could invalidate minutes worth of Slow state.
+Все медленные кадры записываются как intra-кадры. Схему inter-кодирования нельзя использовать для медленных кадров, потому что один повреждённый кадр делает все последующие inter-кадры не декодируемыми. Поскольку медленные кадры записываются так редко, один пропущенный медленный кадр может обесценить минуты медленного состояния.
 
-On Cleanflight, Slow frames are currently used to log data like the user-chosen flight mode and the current failsafe
-state.
+В Cleanflight медленные кадры сейчас используются для записи таких данных, как выбранный пользователем режим полёта и текущее состояние failsafe.
 
-### Event frames: E {#event-frames-e}
+### Кадры событий: E {#event-frames-e}
 
-Some flight controller data is updated so infrequently or exists so transiently that we do not log it as a flight
-controller "state". Instead, we log it as a state _transition_ . This data is logged in "E" or "event" frames. Each event
-frame payload begins with a single byte "event type" field. The format of the rest of the payload is not encoded in the
-flight log, so its interpretation is left up to an agreement of the writer and the decoder.
+Некоторые данные полётного контроллера обновляются настолько редко или существуют настолько мимолётно, что мы не записываем их как «состояние» полётного контроллера. Вместо этого мы записываем их как _переход_ состояния. Такие данные записываются в кадрах «E», или «event». Полезная нагрузка каждого кадра события начинается с однобайтового поля «event type». Формат остальной полезной нагрузки не кодируется в логе полёта, поэтому его интерпретация остаётся на договорённость между записывающей стороной и декодером.
 
-For example, one event that Cleanflight logs is that the user has adjusted a system setting (such as a PID setting)
-using Cleanflight's inflight adjustments feature. The event payload notes which setting was adjusted and the new value
-for the setting.
+Например, одно из событий, записываемых Cleanflight, — это настройка пользователем системного параметра (например, параметра PID) с помощью функции регулировок в полёте Cleanflight. Полезная нагрузка события указывает, какой параметр был изменён и каково его новое значение.
 
-Because these setting updates are so rare, it would be wasteful to treat the settings as "state" and log the fact that
-the setting had not been changed during every logging iteration. It would be infeasible to periodically log the system
-settings using an intra/interframe scheme, because the intraframes would be so large. Instead we only log the
-transitions as events, accept the small probability that any one of those events will be damaged/absent in the log, and
-leave it up to log readers to decide the extent to which they are willing to assume that the state of the setting
-between successfully-decoded transition events was truly unchanged.
+Поскольку такие обновления параметров очень редки, было бы расточительно рассматривать параметры как «состояние» и записывать факт того, что параметр не менялся, на каждой итерации логирования. Периодически записывать системные параметры по схеме intra/inter было бы нецелесообразно, потому что intra-кадры получились бы слишком большими. Вместо этого мы записываем только переходы как события, принимаем небольшую вероятность того, что любое из этих событий будет повреждено или отсутствовать в логе, и оставляем читателям лога решать, в какой степени они готовы предполагать, что состояние параметра между успешно декодированными событиями перехода действительно не изменилось.
 
-## Log field format {#log-field-format}
+## Формат полей лога {#log-field-format}
 
-For every field in a given frame type, there is an associated name, predictor, and encoding.
+Для каждого поля в данном типе кадра есть связанные с ним имя, предиктор и кодировка.
 
-When a field is written, the chosen predictor is computed for the field, then this predictor value is subtracted from
-the raw field value. Finally, the encoder is used to transform the value into bytes to be written to the logging device.
+При записи поля для него вычисляется выбранный предиктор, затем значение предиктора вычитается из сырого значения поля. Наконец, кодировщик преобразует значение в байты для записи на устройство логирования.
 
-### Field predictors {#field-predictors}
+### Предикторы полей {#field-predictors}
 
-The job of the predictor is to bring the value to be encoded as close to zero as possible. The predictor may be based
-on the values seen for the field in a previous frame, or some other value such as a fixed value or a value recorded in
-the log headers. For example, the battery voltage values in "I" intraframes in Cleanflight use a reference voltage that
-is logged as part of the headers as a predictor. This assumes that battery voltages will be broadly similar to the
-initial pack voltage of the flight (e.g. 4S battery voltages are likely to lie within a small range for the whole
-flight). In "P" interframes, the battery voltage will instead use the previously-logged voltage as a predictor, because
-the correlation between successive voltage readings is high.
+Задача предиктора — привести кодируемое значение как можно ближе к нулю. Предиктор может основываться на значениях поля в предыдущем кадре или на некотором другом значении, например фиксированном или записанном в заголовках лога. Например, значения напряжения батареи в intra-кадрах «I» в Cleanflight используют в качестве предиктора опорное напряжение, записанное в заголовках. Это предполагает, что напряжения батареи будут в целом близки к начальному напряжению аккумулятора на протяжении полёта (например, напряжения батареи 4S, скорее всего, лежат в небольшом диапазоне весь полёт). В inter-кадрах «P» вместо этого используется ранее записанное напряжение как предиктор, потому что корреляция между последовательными показаниями напряжения высока.
 
-These predictors are presently available:
+Сейчас доступны следующие предикторы:
 
-#### Predict zero (0) {#predict-zero-0}
+#### Предсказание нуля (0) {#predict-zero-0}
 
-This predictor is the null-predictor which doesn't modify the field value at all. It is a common choice for fields
-which are already close to zero, or where no better history is available (e.g. in intraframes which may not rely on the
-previous value of fields).
+Этот предиктор является нулевым и никак не изменяет значение поля. Его часто выбирают для полей, которые уже близки к нулю, или там, где нет лучшей истории (например, в intra-кадрах, которые могут не опираться на предыдущее значение полей).
 
-#### Predict last value (1) {#predict-last-value-1}
+#### Предсказание последнего значения (1) {#predict-last-value-1}
 
-This is the most common predictor in interframes. The last-logged value of the field will be used as the predictor, and
-subtracted from the raw field value. For fields which don't change very often, this will make their encoded value be
-normally zero. Most fields have some time-correlation, so this predictor should reduce the magnitude of all but the
-noisiest fields.
+Это самый распространённый предиктор в inter-кадрах. В качестве предиктора используется последнее записанное значение поля, и оно вычитается из сырого значения поля. Для полей, которые меняются не очень часто, это обычно делает кодируемое значение нулевым. У большинства полей есть некоторая временная корреляция, поэтому этот предиктор должен уменьшать величину всех полей, кроме самых шумных.
 
-#### Predict straight line (2) {#predict-straight-line-2}
+#### Предсказание прямой линии (2) {#predict-straight-line-2}
 
-This predictor assumes that the slope between the current measurement and the previous one will be similar to the
-slope between the previous measurement and the one before that. This is common for fields which increase at a steady rate,
-such as the "time" field. The predictor is `history_age_2 - 2 * history_age_1`.
+Этот предиктор предполагает, что наклон между текущим и предыдущим измерением будет близок к наклону между предыдущим и предшествующим ему измерением. Это типично для полей, которые растут с постоянной скоростью, например для поля «time». Предиктор равен `history_age_2 - 2 * history_age_1`.
 
-#### Predict average 2 (3) {#predict-average-2-3}
+#### Предсказание среднего 2 (3) {#predict-average-2-3}
 
-This predictor is the average of the two previously logged values of the field (i.e. `(history_age_1 + history_age_2) / 2`
-). It is used when there is significant random noise involved in the field, which means that the average of the recent
-history is a better predictor of the next value than the previous value on its own would be (for example, in gyroscope
-or motor measurements).
+Этот предиктор равен среднему двух ранее записанных значений поля (то есть `(history_age_1 + history_age_2) / 2` ). Он используется, когда в поле присутствует значительный случайный шум: среднее недавней истории лучше предсказывает следующее значение, чем предыдущее значение само по себе (например, в измерениях гироскопа или моторов).
 
-#### Predict minthrottle (4) {#predict-minthrottle-4}
+#### Предсказание minthrottle (4) {#predict-minthrottle-4}
 
-This predictor subtracts the value of "minthrottle" which is included in the log header. In Cleanflight, motors always
-lie in the range of `[minthrottle ... maxthrottle]` when the craft is armed, so this predictor is used for the first
-motor value in intraframes.
+Этот предиктор вычитает значение «minthrottle», включённое в заголовок лога. В Cleanflight моторы при армированном аппарате всегда лежат в диапазоне `[minthrottle ... maxthrottle]`, поэтому этот предиктор используется для первого значения мотора в intra-кадрах.
 
-#### Predict motor[0] (5) {#predict-motor0-5}
+#### Предсказание motor[0] (5) {#predict-motor0-5}
 
-This predictor is set to the value of `motor[0]` which was decoded earlier within the current frame. It is used in
-intraframes for every motor after the first one, because the motor commands typically lie in a tight grouping.
+Этот предиктор устанавливается в значение `motor[0]`, декодированное ранее в текущем кадре. Он используется в intra-кадрах для каждого мотора после первого, потому что команды моторов обычно лежат в тесной группе.
 
-#### Predict increment (6) {#predict-increment-6}
+#### Предсказание приращения (6) {#predict-increment-6}
 
-This predictor assumes that the field will be incremented by 1 unit for every main loop iteration. This is used to
-predict the `loopIteration` field, which increases by 1 for every loop iteration.
+Этот предиктор предполагает, что поле увеличивается на 1 единицу на каждой итерации главного цикла. Он используется для предсказания поля `loopIteration`, которое возрастает на 1 на каждой итерации цикла.
 
-#### Predict home-coord (7) {#predict-home-coord-7}
+#### Предсказание home-координаты (7) {#predict-home-coord-7}
 
-This predictor is set to the corresponding latitude or longitude field from the GPS home coordinate (which was logged in
-a preceding "H" frame). If no preceding "H" frame exists, the value is marked as invalid.
+Этот предиктор устанавливается в соответствующее поле широты или долготы из домашней координаты GPS (записанной в предшествующем кадре «H»). Если предшествующего кадра «H» нет, значение помечается как недопустимое.
 
-#### Predict 1500 (8) {#predict-1500-8}
+#### Предсказание 1500 (8) {#predict-1500-8}
 
-This predictor is set to a fixed value of 1500. It is preferred for logging servo values in intraframes, since these
-typically lie close to the midpoint of 1500us.
+Этот предиктор устанавливается в фиксированное значение 1500. Его предпочитают для записи значений сервоприводов в intra-кадрах, поскольку они обычно близки к средней точке 1500 мкс.
 
-#### Predict vbatref (9) {#predict-vbatref-9}
+#### Предсказание vbatref (9) {#predict-vbatref-9}
 
-This predictor is set to the "vbatref" field written in the log header. It is used when logging intraframe battery
-voltages in Cleanflight, since these are expected to be broadly similar to the first battery voltage seen during
-arming.
+Этот предиктор устанавливается в поле «vbatref», записанное в заголовке лога. Он используется при записи напряжения батареи в intra-кадрах в Cleanflight, поскольку ожидается, что оно будет в целом близко к первому напряжению батареи, наблюдавшемуся при армировании.
 
-#### Predict last main-frame time (10) {#predict-last-main-frame-time-10}
+#### Предсказание времени последнего основного кадра (10) {#predict-last-main-frame-time-10}
 
-This predictor is set to the last logged `time` field from the main frame. This is used when predicting timestamps of
-non-main frames (e.g. that might be logging the timing of an event that happened during the main loop cycle, like a GPS
-reading).
+Этот предиктор устанавливается в последнее записанное поле `time` из основного кадра. Он используется при предсказании меток времени неосновных кадров (например, тех, что могут записывать момент события, произошедшего во время цикла главного цикла, вроде чтения GPS).
 
-### Field encoders {#field-encoders}
+### Кодировщики полей {#field-encoders}
 
-The field encoder's job is to use fewer bits to represent values which are closer to zero than for values that are
-further from zero. Blackbox supports a range of different encoders, which should be chosen on a per-field basis in order
-to minimize the encoded data size. The choice of best encoder is based on the probability distribution of the values
-which are to be encoded. For example, if a field is almost always zero, then an encoding should be chosen for it which
-can encode that case into a very small number of bits, such as one. Conversely, if a field is normally 8-16 bits large,
-it would be wasteful to use an encoder which provided a special short encoded representation for zero values, because
-this will increase the encoded length of larger values.
+Задача кодировщика поля — использовать меньше бит для представления значений, близких к нулю, чем для значений, далёких от нуля. Blackbox поддерживает ряд различных кодировщиков, которые следует выбирать для каждого поля отдельно, чтобы минимизировать размер закодированных данных. Выбор лучшего кодировщика основан на распределении вероятностей кодируемых значений. Например, если поле почти всегда равно нулю, для него следует выбрать кодировку, способную закодировать этот случай очень малым числом бит, например одним. И наоборот, если поле обычно имеет размер 8–16 бит, было бы расточительно использовать кодировщик, дающий специальное короткое представление для нулевых значений, потому что это увеличит закодированную длину больших значений.
 
-These encoders are presently available:
+Сейчас доступны следующие кодировщики:
 
-#### Unsigned variable byte (1) {#unsigned-variable-byte-1}
+#### Беззнаковый переменный байт (1) {#unsigned-variable-byte-1}
 
-This is the most straightforward encoding. This encoding uses the lower 7 bits of an encoded byte to store the lower 7
-bits of the field's value. The high bit of that encoded byte is set to one if more than 7 bits are required to store the
-value. If the value did exceed 7 bits, the lower 7 bits of the value (which were written to the log) are removed from
-the value (by right shift), and the encoding process begins again with the new value.
+Это самая простая кодировка. Она использует младшие 7 бит закодированного байта для хранения младших 7 бит значения поля. Старший бит этого закодированного байта устанавливается в единицу, если для хранения значения требуется более 7 бит. Если значение действительно превысило 7 бит, младшие 7 бит значения (записанные в лог) удаляются из значения (сдвигом вправо), и процесс кодирования начинается заново с новым значением.
 
-This can be represented by the following algorithm:
+Это можно представить следующим алгоритмом:
 
 ```c
 while (value > 127) {
@@ -203,65 +128,51 @@ while (value > 127) {
 writeByte(value);
 ```
 
-Here are some example values encoded using variable-byte encoding:
+Вот несколько примеров значений, закодированных с помощью кодирования переменным байтом:
 
-| Input value | Output encoding |
-| ----------- | --------------- |
-| 1           | 0x01            |
-| 42          | 0x2A            |
-| 127         | 0x7F            |
-| 128         | 0x80 0x01       |
-| 129         | 0x81 0x01       |
-| 23456       | 0xA0 0xB7 0x01  |
+| Входное значение | Выходная кодировка |
+| ---------------- | ------------------ |
+| 1                | 0x01               |
+| 42               | 0x2A               |
+| 127              | 0x7F               |
+| 128              | 0x80 0x01          |
+| 129              | 0x81 0x01          |
+| 23456            | 0xA0 0xB7 0x01     |
 
-#### Signed variable byte (0) {#signed-variable-byte-0}
+#### Знаковый переменный байт (0) {#signed-variable-byte-0}
 
-This encoding applies a pre-processing step to fold negative values into positive ones, then the resulting unsigned
-number is encoded using unsigned variable byte encoding. The folding is accomplished by "ZigZag" encoding, which is
-represented by:
+Эта кодировка применяет этап предварительной обработки, чтобы свернуть отрицательные значения в положительные, а затем полученное беззнаковое число кодируется беззнаковым кодированием переменным байтом. Свёртка выполняется кодированием «ZigZag», которое представляется так:
 
 ```c
 unsigned32 = (signed32 << 1) ^ (signed32 >> 31)
 ```
 
-ZigZag encoding is preferred against simply casting the signed integer to unsigned, because casting would cause small
-negative quantities to appear to be very large unsigned integers, causing the encoded length to be similarly large.
-ZigZag encoding ensures that values near zero are still near zero after encoding.
+Кодирование ZigZag предпочтительнее простого приведения знакового целого к беззнаковому, потому что приведение заставило бы малые отрицательные величины выглядеть как очень большие беззнаковые целые, а закодированная длина была бы соответственно большой. Кодирование ZigZag гарантирует, что значения, близкие к нулю, остаются близкими к нулю и после кодирования.
 
-Here are some example integers encoded using ZigZag encoding:
+Вот несколько примеров целых чисел, закодированных с помощью кодирования ZigZag:
 
-| Input value | ZigZag encoding |
-| ----------- | --------------- |
-| 0           | 0               |
-| -1          | 1               |
-| 1           | 2               |
-| -2          | 3               |
-| 2147483647  | 4294967294      |
-| -2147483648 | 4294967295      |
+| Входное значение | Кодировка ZigZag |
+| ---------------- | ---------------- |
+| 0                | 0                |
+| -1               | 1                |
+| 1                | 2                |
+| -2               | 3                |
+| 2147483647       | 4294967294       |
+| -2147483648      | 4294967295       |
 
-#### Neg 14-bit (3) {#neg-14-bit-3}
+#### Отрицание 14-битного (3) {#neg-14-bit-3}
 
-The value is negated, treated as an unsigned 14 bit integer, then encoded using unsigned variable byte encoding. This
-bizarre encoding is used in Cleanflight for battery pack voltages. This is because battery voltages are measured using a
-14-bit ADC, with a predictor which is set to the battery voltage during arming, which is expected to be higher than any
-voltage experienced during flight. After the predictor is subtracted, the battery voltage will almost certainly be below
-zero.
+Значение инвертируется по знаку, трактуется как беззнаковое 14-битное целое, затем кодируется беззнаковым кодированием переменным байтом. Эта странная кодировка используется в Cleanflight для напряжений аккумуляторной батареи. Дело в том, что напряжения батареи измеряются 14-битным ADC, а предиктор устанавливается в напряжение батареи при армировании, которое, как ожидается, выше любого напряжения, испытанного в полёте. После вычитания предиктора напряжение батареи почти наверняка окажется ниже нуля.
 
-This results in small encoded values when the voltage is closely below the initial one, at the expense of very large
-encoded values if the voltage rises higher than the initial one.
+Это даёт малые закодированные значения, когда напряжение лишь немного ниже начального, ценой очень больших закодированных значений, если напряжение поднимается выше начального.
 
-#### Elias delta unsigned 32-bit (4) {#elias-delta-unsigned-32-bit-4}
+#### Elias delta беззнаковый 32-битный (4) {#elias-delta-unsigned-32-bit-4}
 
-Because this encoding produces a bitstream, this is the only encoding for which the encoded value might not be a whole
-number of bytes. If the bitstream isn't aligned on a byte boundary by the time the next non-Elias Delta field arrives,
-or the end of the frame is reached, the final byte is padded with zeros byte-align the stream. This encoding requires
-more CPU time than the other encodings because of the bit juggling involved in writing the bitstream.
+Поскольку эта кодировка создаёт битовый поток, это единственная кодировка, для которой закодированное значение может не быть целым числом байт. Если к моменту прихода следующего поля, не относящегося к Elias Delta, или к концу кадра битовый поток не выровнен по границе байта, последний байт дополняется нулями для выравнивания потока. Эта кодировка требует больше процессорного времени, чем другие, из-за манипуляций с битами при записи битового потока.
 
-When this encoder is chosen to encode all of the values in Cleanflight interframes, it saves about 10% bandwidth
-compared to using a mixture of the other encodings, but uses too much CPU time to be practical.
+Когда этот кодировщик выбран для кодирования всех значений в inter-кадрах Cleanflight, он экономит около 10 % полосы пропускания по сравнению со смесью других кодировок, но требует слишком много процессорного времени, чтобы быть практичным.
 
-[The basic encoding algorithm is defined on Wikipedia](https://en.wikipedia.org/wiki/Elias_delta_coding). Given these
-utility functions:
+[Базовый алгоритм кодирования определён в Википедии](https://en.wikipedia.org/wiki/Elias_delta_coding). Даны следующие служебные функции:
 
 ```c
 /* Write `bitCount` bits from the least-significant end of the `bits` integer to the bitstream. The most-significant bit
@@ -273,7 +184,7 @@ void writeBits(uint32_t bits, unsigned int bitCount);
 unsigned int numBitsToStoreInteger(uint32_t i);
 ```
 
-This is our reference implementation of Elias Delta:
+Это наша эталонная реализация Elias Delta:
 
 ```c
 // Value must be more than zero
@@ -295,7 +206,7 @@ void writeU32EliasDeltaInternal(uint32_t value)
 }
 ```
 
-To this we add a wrapper which allows encoding both the value zero and MAXINT:
+К ней мы добавляем обёртку, позволяющую кодировать как значение ноль, так и MAXINT:
 
 ```c
 void writeU32EliasDelta(uint32_t value)
@@ -316,59 +227,51 @@ void writeU32EliasDelta(uint32_t value)
 }
 ```
 
-Here are some reference encoded bit patterns produced by writeU32EliasDelta:
+Вот несколько эталонных закодированных битовых шаблонов, созданных writeU32EliasDelta:
 
-| Input value | Encoded bit string                          |
-| ----------- | ------------------------------------------- |
-| 0           | 1                                           |
-| 1           | 0100                                        |
-| 2           | 0101                                        |
-| 3           | 01100                                       |
-| 4           | 01101                                       |
-| 5           | 01110                                       |
-| 6           | 01111                                       |
-| 7           | 00100000                                    |
-| 8           | 00100001                                    |
-| 9           | 00100010                                    |
-| 10          | 00100011                                    |
-| 11          | 00100100                                    |
-| 12          | 00100101                                    |
-| 13          | 00100110                                    |
-| 14          | 00100111                                    |
-| 15          | 001010000                                   |
-| 225         | 00010001100010                              |
-| 4294967292  | 000001000001111111111111111111111111111101  |
-| 4294967293  | 000001000001111111111111111111111111111110  |
-| 4294967294  | 0000010000011111111111111111111111111111110 |
-| 4294967295  | 0000010000011111111111111111111111111111111 |
+| Входное значение | Закодированная битовая строка               |
+| ---------------- | ------------------------------------------- |
+| 0                | 1                                           |
+| 1                | 0100                                        |
+| 2                | 0101                                        |
+| 3                | 01100                                       |
+| 4                | 01101                                       |
+| 5                | 01110                                       |
+| 6                | 01111                                       |
+| 7                | 00100000                                    |
+| 8                | 00100001                                    |
+| 9                | 00100010                                    |
+| 10               | 00100011                                    |
+| 11               | 00100100                                    |
+| 12               | 00100101                                    |
+| 13               | 00100110                                    |
+| 14               | 00100111                                    |
+| 15               | 001010000                                   |
+| 225              | 00010001100010                              |
+| 4294967292       | 000001000001111111111111111111111111111101  |
+| 4294967293       | 000001000001111111111111111111111111111110  |
+| 4294967294       | 0000010000011111111111111111111111111111110 |
+| 4294967295       | 0000010000011111111111111111111111111111111 |
 
-Note that the very common value of zero encodes to a single bit, medium-sized values like 225 encode to 14 bits (an
-overhead of 4 bits over writing a plain 8 bit value), and typical 32-bit values like 4294967293 encode into 42 bits, an
-overhead of 10 bits.
+Обратите внимание, что очень частое значение ноль кодируется одним битом, средние значения вроде 225 кодируются 14 битами (накладные расходы 4 бита по сравнению с записью обычного 8-битного значения), а типичные 32-битные значения вроде 4294967293 кодируются 42 битами, с накладными расходами 10 бит.
 
-#### Elias delta signed 32-bit (5) {#elias-delta-signed-32-bit-5}
+#### Elias delta знаковый 32-битный (5) {#elias-delta-signed-32-bit-5}
 
-The value is first converted to unsigned using ZigZag encoding, then unsigned Elias-delta encoding is applied.
+Сначала значение преобразуется в беззнаковое с помощью кодирования ZigZag, затем применяется беззнаковое кодирование Elias delta.
 
 #### TAG8_8SVB (6) {#tag8_8svb-6}
 
-First, an 8-bit (one byte) header is written. This header has its bits set to zero when the corresponding field (from a
-maximum of 8 fields) is set to zero, otherwise the bit is set to one. The least-signficant bit in the header corresponds
-to the first field to be written. This header is followed by the values of only the fields which are non-zero, written
-using signed variable byte encoding.
+Сначала записывается 8-битный (однобайтовый) заголовок. Его биты устанавливаются в ноль, когда соответствующее поле (из максимум 8 полей) равно нулю, иначе бит устанавливается в единицу. Наименее значимый бит заголовка соответствует первому записываемому полю. За заголовком следуют значения только ненулевых полей, записанные знаковым кодированием переменным байтом.
 
-This encoding is preferred for groups of fields in interframes which are infrequently updated by the flight controller.
-This will mean that their predictions are usually perfect, and so the value to be encoded for each field will normally
-be zero. This is common for values like RC inputs and barometer readings, which are updated in only a fraction of main
-loop iterations.
+Эта кодировка предпочтительна для групп полей в inter-кадрах, которые редко обновляются полётным контроллером. Это означает, что их предсказания обычно точны, поэтому кодируемое значение каждого поля обычно равно нулю. Это типично для таких значений, как входы RC и показания барометра, которые обновляются лишь в доле итераций главного цикла.
 
-For example, given these field values to encode:
+Например, даны следующие значения полей для кодирования:
 
 ```
 0, 0, 4, 0, 8
 ```
 
-This would be encoded:
+Это будет закодировано так:
 
 ```
 0b00010100, 0x04, 0x08
@@ -376,34 +279,27 @@ This would be encoded:
 
 #### TAG2_3S32 (7) {#tag2_3s32-7}
 
-A 2-bit header is written, followed by 3 signed field values of up to 32 bits each. The header value is based on the
-maximum size in bits of the three values to be encoded as follows:
+Записывается 2-битный заголовок, за которым следуют 3 знаковых значения поля размером до 32 бит каждое. Значение заголовка основано на максимальном размере в битах трёх кодируемых значений следующим образом:
 
-| Header value | Maximum field value size | Field range                |
-| ------------ | ------------------------ | -------------------------- |
-| 0            | 2 bits                   | [-2...1]                   |
-| 1            | 4 bits                   | [-8...7]                   |
-| 2            | 6 bits                   | [-32...31]                 |
-| 3            | Up to 32 bits            | [-2147483648...2147483647] |
+| Значение заголовка | Максимальный размер значения поля | Диапазон поля              |
+| ------------------ | --------------------------------- | -------------------------- |
+| 0                  | 2 бита                            | [-2...1]                   |
+| 1                  | 4 бита                            | [-8...7]                   |
+| 2                  | 6 бит                             | [-32...31]                 |
+| 3                  | До 32 бит                         | [-2147483648...2147483647] |
 
-If any of the three values requires more than 6 bits to encode, a second, 6-bit header value is written in the lower
-bits of the initial header byte. This second header has 2 bits for each of the encoded values which represents how many
-bytes are required to encode that value. The least-significant bits of the header represent the first field which is
-encoded. The values for each possibility are as follows:
+Если любое из трёх значений требует более 6 бит для кодирования, в младшие биты начального байта заголовка записывается второе 6-битное значение заголовка. Этот второй заголовок содержит по 2 бита для каждого кодируемого значения, которые указывают, сколько байт требуется для кодирования этого значения. Наименее значимые биты заголовка представляют первое кодируемое поле. Значения для каждой возможности следующие:
 
-| Header value | Field size | Field range                |
-| ------------ | ---------- | -------------------------- |
-| 0            | 1 byte     | [-127...128]               |
-| 1            | 2 bytes    | [-32768...32767]           |
-| 2            | 3 bytes    | [-8388608...8388607]       |
-| 3            | 4 bytes    | [-2147483648...2147483647] |
+| Значение заголовка | Размер поля | Диапазон поля              |
+| ------------------ | ----------- | -------------------------- |
+| 0                  | 1 байт      | [-127...128]               |
+| 1                  | 2 байта     | [-32768...32767]           |
+| 2                  | 3 байта     | [-8388608...8388607]       |
+| 3                  | 4 байта     | [-2147483648...2147483647] |
 
-This header is followed by the actual field values in order, written least-significant byte first, using the byte
-lengths specified in the header.
+За этим заголовком следуют фактические значения полей по порядку, записанные начиная с младшего байта, с использованием длин в байтах, указанных в заголовке.
 
-So bringing it all together, these encoded bit patterns are possible, where "0" and "1" mean bits fixed to be those
-values, "A", "B", and "C" represent the first, second and third fields, and "s" represents the bits of the secondary
-header in the case that any field is larger than 6 bits:
+Итак, собирая всё вместе, возможны следующие закодированные битовые шаблоны, где «0» и «1» означают биты, фиксированные в этих значениях, «A», «B» и «C» представляют первое, второе и третье поля, а «s» представляет биты вторичного заголовка в случае, если любое поле больше 6 бит:
 
 ```
 00AA BBCC,
@@ -412,45 +308,40 @@ header in the case that any field is larger than 6 bits:
 11ss ssss (followed by fields of byte lengths specified in the "s" header)
 ```
 
-This encoding is useful for fields like 3-axis gyroscopes, which are frequently small and typically have similar
-magnitudes.
+Эта кодировка полезна для таких полей, как трёхосевые гироскопы, которые часто малы и обычно имеют близкие величины.
 
 #### TAG8_4S16 (8) {#tag8_4s16-8}
 
-An 8-bit header is written, followed by 4 signed field values of up to 16 bits each. The 8-bit header value has 2 bits
-for each of the encoded fields (the least-significant bits represent the first field) which represent the
-number of bits required to encode that field as follows:
+Записывается 8-битный заголовок, за которым следуют 4 знаковых значения поля размером до 16 бит каждое. 8-битное значение заголовка содержит по 2 бита для каждого кодируемого поля (наименее значимые биты представляют первое поле), которые указывают число бит, необходимое для кодирования этого поля, следующим образом:
 
-| Header value | Field value size | Field range      |
-| ------------ | ---------------- | ---------------- |
-| 0            | 0 bits           | [0...0]          |
-| 1            | 4 bits           | [-8...7]         |
-| 2            | 8 bits           | [-128...127]     |
-| 3            | 16 bits          | [-32768...32767] |
+| Значение заголовка | Размер значения поля | Диапазон поля    |
+| ------------------ | -------------------- | ---------------- |
+| 0                  | 0 бит                | [0...0]          |
+| 1                  | 4 бита               | [-8...7]         |
+| 2                  | 8 bits               | [-128...127]     |
+| 3                  | 16 бит               | [-32768...32767] |
 
-This header is followed by the actual field values in order, written as if the output stream was a bit-stream, with the
-most-significant bit of the first field ending up in the most-significant bits of the first written byte. If the number
-of nibbles written is odd, the final byte has its least-significant nibble set to zero.
+За этим заголовком следуют фактические значения полей по порядку, записанные так, как если бы выходной поток был битовым потоком, причём старший бит первого поля оказывается в старших битах первого записанного байта. Если число записанных полубайтов нечётно, младший полубайт последнего байта устанавливается в ноль.
 
-For example, given these field values:
+Например, даны следующие значения полей:
 
 ```
 13, 0, 4, 2
 ```
 
-Choosing from the allowable field value sizes, they may be encoded using this many bits each:
+Выбирая из допустимых размеров значений полей, их можно закодировать следующим числом бит каждое:
 
 ```
 8, 0, 4, 4
 ```
 
-The corresponding header values for these lengths would be:
+Соответствующие значения заголовка для этих длин будут такими:
 
 ```
 2, 0, 1, 1
 ```
 
-So the header and fields would be encoded together as:
+Таким образом, заголовок и поля будут закодированы вместе так:
 
 ```
 0b01010010, 0x0D, 0x42
@@ -458,79 +349,57 @@ So the header and fields would be encoded together as:
 
 #### NULL (9) {#null-9}
 
-This encoding does not write any bytes to the file. It is used when the predictor will always perfectly predict the
-value of the field, so the remainder is always zero. In practice this is only used for the "loopIteration" field in
-interframes, which is always perfectly predictable based on the logged frame's position in the sequence of frames and
-the "P interval" setting from the header.
+Эта кодировка не записывает в файл ни одного байта. Она используется, когда предиктор всегда точно предсказывает значение поля, поэтому остаток всегда равен нулю. На практике она применяется только для поля «loopIteration» в inter-кадрах, которое всегда точно предсказуемо на основе позиции записываемого кадра в последовательности кадров и настройки «P interval» из заголовка.
 
-## Log file structure {#log-file-structure}
+## Структура файла лога {#log-file-structure}
 
-A logging session begins with a log start marker, then a header section which describes the format of the log, then the
-log payload data, and finally an optional "log end" event ("E" frame).
+Сессия логирования начинается с маркера начала лога, затем идёт раздел заголовка, описывающий формат лога, затем данные полезной нагрузки лога и, наконец, необязательное событие «log end» (кадр «E»).
 
-A single log file can be comprised of one or more logging sessions. Each session may be preceded and followed by any
-amount of non-Blackbox data. This data is ignored by the Blackbox log decoding tools. This allows for the logging device
-to be alternately used by the Blackbox and some other system (such as MSP) without requiring the ability to begin a
-separate log file for each separate activity.
+Один файл лога может состоять из одной или нескольких сессий логирования. Каждая сессия может предваряться и завершаться произвольным объёмом данных, не относящихся к Blackbox. Эти данные игнорируются инструментами декодирования логов Blackbox. Это позволяет попеременно использовать устройство логирования для Blackbox и какой-либо другой системы (например, MSP), не требуя возможности начинать отдельный файл лога для каждого отдельного вида деятельности.
 
-### Log start marker {#log-start-marker}
+### Маркер начала лога {#log-start-marker}
 
-The log start marker is "H Product:Blackbox flight data recorder by Nicholas Sherlock\n". This marker is
-used to discover the beginning of the flight log if the log begins partway through a file. Because it is such a long
-string, it is not expected to occur by accident in any sequence of random bytes from other log device users.
+Маркер начала лога — это «H Product:Blackbox flight data recorder by Nicholas Sherlock\n». Этот маркер используется для обнаружения начала лога полёта, если лог начинается с середины файла. Поскольку это очень длинная строка, она не должна случайно встретиться в какой-либо последовательности случайных байт от других пользователей устройства логирования.
 
-### Log header {#log-header}
+### Заголовок лога {#log-header}
 
-The header is comprised of a sequence of lines of plain ASCII text. Each header line has the format `H fieldname:value`
-and ends with a '\n'. The overall header does not have a terminator to separate it from the log payload
-(the header implicitly ends when a line does not begin with an 'H' character).
+Заголовок состоит из последовательности строк обычного текста ASCII. Каждая строка заголовка имеет формат `H fieldname:value` и заканчивается символом '\n'. У всего заголовка нет терминатора, отделяющего его от полезной нагрузки лога (заголовок неявно заканчивается, когда строка не начинается с символа 'H').
 
-The header can contain some of these fields:
+Заголовок может содержать некоторые из этих полей:
 
-#### Data version (required) {#data-version-required}
+#### Версия данных (обязательно) {#data-version-required}
 
-When the interpretation of the Blackbox header changes due to Blackbox specification updates, the log version is
-incremented to allow backwards-compatibility in the decoder:
+Когда интерпретация заголовка Blackbox меняется из-за обновлений спецификации Blackbox, версия лога увеличивается, чтобы обеспечить обратную совместимость декодера:
 
 ```
 H Data version:2
 ```
 
-#### Logging interval {#logging-interval}
+#### Интервал логирования {#logging-interval}
 
-Not every main loop iteration needs to result in a Blackbox logging iteration. When a loop iteration is not logged,
-Blackbox is not called, no state is read from the flight controller, and nothing is written to the log. Two header lines
-are included to note which main loop iterations will be logged:
+Не каждая итерация главного цикла должна приводить к итерации логирования Blackbox. Когда итерация цикла не логируется, Blackbox не вызывается, состояние из полётного контроллера не считывается и в лог ничего не пишется. Включаются две строки заголовка, чтобы указать, какие итерации главного цикла будут логироваться:
 
-##### I interval {#i-interval}
+##### Интервал I {#i-interval}
 
-This header notes which of the main loop iterations will record an "I" intraframe to the log. If main loop iterations
-with indexes divisible by 32 will be logged as "I" frames, the header will be:
+Этот заголовок указывает, какие итерации главного цикла будут записывать в лог intra-кадр «I». Если итерации главного цикла с индексами, кратными 32, будут логироваться как кадры «I», заголовок будет таким:
 
 ```
 H I interval: 32
 ```
 
-The first main loop iteration seen by Blackbox will be numbered with index 0, so the first main loop iteration will
-always be logged as an intraframe.
+Первая итерация главного цикла, увиденная Blackbox, будет пронумерована индексом 0, поэтому первая итерация главного цикла всегда будет логироваться как intra-кадр.
 
-##### P interval {#p-interval}
+##### Интервал P {#p-interval}
 
-Not every "P" interframe needs to be logged. Blackbox will log a portion of iterations in order to bring the total
-portion of logged main frames to a user-chosen fraction. This fraction is called the logging rate. The smallest possible
-logging rate is `(1/I interval)` which corresponds to logging only "I" frames at the "I" interval and discarding all
-other loop iterations. The maximum logging rate is `1/1`, where every main loop iteration that is not an "I" frame is
-logged as a "P" frame. The header records the logging rate fraction in `numerator/denominator` format like so:
+Не каждый inter-кадр «P» нужно логировать. Blackbox логирует часть итераций, чтобы довести общую долю записанных основных кадров до выбранной пользователем доли. Эта доля называется частотой логирования. Наименьшая возможная частота логирования — `(1/I interval)`, что соответствует логированию только кадров «I» с интервалом «I» и отбрасыванию всех прочих итераций цикла. Максимальная частота логирования — `1/1`, когда каждая итерация главного цикла, не являющаяся кадром «I», логируется как кадр «P». Заголовок записывает долю частоты логирования в формате `numerator/denominator` так:
 
 ```
 H P interval:1/2
 ```
 
-The logging fraction given by `num/denom` should be simplified (i.e. rather than 2/6, a logging rate of 1/3 should
-be used).
+Дробь логирования, заданную как `num/denom`, следует сокращать (то есть вместо 2/6 нужно использовать частоту логирования 1/3).
 
-Given a logging rate of `num/denom` and an I-frame interval of `I_INTERVAL`, the frame type to log for an iteration
-of index `iteration` is given by:
+Для частоты логирования `num/denom` и интервала I-кадров `I_INTERVAL` тип кадра для логирования на итерации с индексом `iteration` определяется так:
 
 ```c
 if (iteration % I_INTERVAL == 0)
@@ -542,65 +411,62 @@ if ((iteration % I_INTERVAL + num - 1) % denom < num)
 return '.'; // i.e. don't log this iteration
 ```
 
-For an I-interval of 32, these are the resulting logging patterns at some different P logging rates.
+Для интервала I, равного 32, вот получающиеся шаблоны логирования при некоторых различных частотах логирования P.
 
-| Logging rate | Main frame pattern                                                | Actual portion logged |
-| ------------ | ----------------------------------------------------------------- | --------------------- |
-| 1 / 32       | I...............................I...............................I | 0.03                  |
-| 1 / 6        | I.....P.....P.....P.....P.....P.I.....P.....P.....P.....P.....P.I | 0.19                  |
-| 1 / 3        | I..P..P..P..P..P..P..P..P..P..P.I..P..P..P..P..P..P..P..P..P..P.I | 0.34                  |
-| 1 / 2        | I.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P.I.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P.I | 0.50                  |
-| 2 / 3        | I.PP.PP.PP.PP.PP.PP.PP.PP.PP.PP.I.PP.PP.PP.PP.PP.PP.PP.PP.PP.PP.I | 0.66                  |
-| 5 / 6        | I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I | 0.81                  |
-| 1 / 1        | IPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPIPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPI | 1.00                  |
+| Частота логирования | Шаблон основных кадров                                            | Фактическая доля логирования |
+| ------------------- | ----------------------------------------------------------------- | ---------------------------- |
+| 1 / 32              | I...............................I...............................I | 0.03                         |
+| 1 / 6               | I.....P.....P.....P.....P.....P.I.....P.....P.....P.....P.....P.I | 0.19                         |
+| 1 / 3               | I..P..P..P..P..P..P..P..P..P..P.I..P..P..P..P..P..P..P..P..P..P.I | 0.34                         |
+| 1 / 2               | I.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P.I.P.P.P.P.P.P.P.P.P.P.P.P.P.P.P.I | 0.50                         |
+| 2 / 3               | I.PP.PP.PP.PP.PP.PP.PP.PP.PP.PP.I.PP.PP.PP.PP.PP.PP.PP.PP.PP.PP.I | 0.66                         |
+| 5 / 6               | I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I.PPPPP.PPPPP.PPPPP.PPPPP.PPPPP.I | 0.81                         |
+| 1 / 1               | IPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPIPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPI | 1.00                         |
 
-#### Firmware type (optional) {#firmware-type-optional}
+#### Тип прошивки (необязательно) {#firmware-type-optional}
 
-Because Blackbox records the internal flight controller state, the interpretation of the logged data will depend
-on knowing which flight controller recorded it. To accommodate this, the name of the flight controller should be recorded:
+Поскольку Blackbox записывает внутреннее состояние полётного контроллера, интерпретация записанных данных зависит от знания того, какой полётный контроллер их записал. Чтобы учесть это, следует записывать имя полётного контроллера:
 
 ```
 H Firmware type:Cleanflight
 ```
 
-More details should be included to help narrow down the precise flight-controller version (but these are not required):
+Следует включать больше подробностей, помогающих точно определить версию полётного контроллера (но они не обязательны):
 
 ```
 H Firmware revision:c49bd40
 H Firmware date:Aug 28 2015 16:49:11
 ```
 
-#### Field X name (required) {#field-x-name-required}
+#### Имя поля X (обязательно) {#field-x-name-required}
 
-This header is a comma-separated list of the names for the fields in the 'X' frame type:
+Этот заголовок — список имён полей типа кадра 'X', разделённых запятыми:
 
 ```
 H Field I name:loopIteration,time,axisP[0],axisP[1]...
 ```
 
-The decoder assumes that the fields in the 'P' frame type will all have the same names as those in the 'I' frame, so
-a "Field P name" header does not need to be supplied.
+Декодер предполагает, что все поля типа кадра 'P' имеют те же имена, что и в кадре 'I', поэтому заголовок «Field P name» указывать не нужно.
 
-#### Field X signed (optional) {#field-x-signed-optional}
+#### Знаковость поля X (необязательно) {#field-x-signed-optional}
 
-This is a comma-separated list of integers which are set to '1' when their corresponding field's value should be
-interpreted as signed after decoding, or '0' otherwise:
+Это разделённый запятыми список целых чисел, которые устанавливаются в '1', когда значение соответствующего поля после декодирования следует интерпретировать как знаковое, и в '0' в противном случае:
 
 ```
 H Field I signed:0,0,1,1...
 ```
 
-#### Field X predictor (required) {#field-x-predictor-required}
+#### Предиктор поля X (обязательно) {#field-x-predictor-required}
 
-This is a comma-separated list of integers which specify the predictors for each field in the specified frame type:
+Это разделённый запятыми список целых чисел, задающих предикторы для каждого поля в указанном типе кадра:
 
 ```
 H Field I predictor:0,0,0,0...
 ```
 
-#### Field X encoding (required) {#field-x-encoding-required}
+#### Кодировка поля X (обязательно) {#field-x-encoding-required}
 
-This is a comma-separated list of integers which specify the encoding used for each field in the specified frame type:
+Это разделённый запятыми список целых чисел, задающих кодировку, используемую для каждого поля в указанном типе кадра:
 
 ```
 H Field X encoding:1,1,0,0...
@@ -608,21 +474,17 @@ H Field X encoding:1,1,0,0...
 
 #### vbatref {#vbatref}
 
-This header provides the reference voltage that will be used by predictor #9.
+Этот заголовок задаёт опорное напряжение, которое будет использоваться предиктором № 9.
 
 #### minthrottle {#minthrottle}
 
-This header provides the minimum value sent by Cleanflight to the ESCs when armed, it is used by predictor #4.
+Этот заголовок задаёт минимальное значение, отправляемое Cleanflight на ESC при армировании; оно используется предиктором № 4.
 
-#### Additional headers {#additional-headers}
+#### Дополнительные заголовки {#additional-headers}
 
-The decoder ignores headers that it does not understand, so you can freely add any headers that you require in order to
-properly interpret the meaning of the logged values.
+Декодер игнорирует заголовки, которые не понимает, поэтому вы можете свободно добавлять любые заголовки, необходимые для правильной интерпретации смысла записанных значений.
 
-For example, to create a graphical displays of RC sticks and motor percentages, the Blackbox rendering tool requires
-the additional headers "rcRate" and "maxthrottle". In order to convert raw gyroscope, accelerometer and voltage readings
-into real-world units, the Blackbox decoder requires the calibration constants "gyro.scale", "acc_1G" and "vbatscale".
-These headers might look like:
+Например, для построения графического отображения стиков RC и процентов моторов инструменту визуализации Blackbox требуются дополнительные заголовки «rcRate» и «maxthrottle». Чтобы преобразовать сырые показания гироскопа, акселерометра и напряжения в реальные единицы, декодеру Blackbox нужны калибровочные константы «gyro.scale», «acc_1G» и «vbatscale». Эти заголовки могут выглядеть так:
 
 ```
 H rcRate:100
@@ -632,88 +494,66 @@ H acc_1G:4096
 H vbatscale:110
 ```
 
-### Log payload {#log-payload}
+### Полезная нагрузка лога {#log-payload}
 
-The log payload is a concatenated sequence of logged frames. Each frame type which is present in the log payload must
-have been previously described in the log header (with Frame X name, etc. headers). Each frame begins with a single
-capital letter to specify the type of frame (I, P, etc), which is immediately followed by the frame's field data. There
-is no frame length field, checksum, or trailer.
+Полезная нагрузка лога — это объединённая последовательность записанных кадров. Каждый тип кадра, присутствующий в полезной нагрузке, должен быть ранее описан в заголовке лога (заголовками вроде Frame X name и т. д.). Каждый кадр начинается с одной заглавной буквы, задающей тип кадра (I, P и т. д.), сразу за которой следуют данные полей кадра. Поля длины кадра, контрольной суммы или трейлера нет.
 
-The field data is encoded by taking an array of raw field data, computing the predictor for each field, subtrating this
-predictor from the field, then applying the field encoders to each field in sequence to serialize them to the log.
+Данные полей кодируются так: берётся массив сырых данных полей, для каждого поля вычисляется предиктор, этот предиктор вычитается из поля, затем к каждому полю по очереди применяются кодировщики полей для их сериализации в лог.
 
-For example, imagine that we are encoding three fields in an intraframe, are using zero-predictors for each field (#0),
-and are encoding the values using the unsigned variable byte encoding (#1). For these field values:
+Например, представим, что мы кодируем три поля в intra-кадре, используем нулевые предикторы для каждого поля (#0) и кодируем значения беззнаковым кодированием переменным байтом (#1). Для этих значений полей:
 
 ```
 1, 2, 3
 ```
 
-We would encode a frame:
+Мы закодируем кадр:
 
 ```
 'I', 0x01, 0x02, 0x03
 ```
 
-Imagine that we are encoding an array of motor commands in an interframe. We will use the previous motor commands as a
-predictor, and encode the resulting values using signed variable byte encoding. The motor command values seen in the
-previous logged iteration were:
+Представим, что мы кодируем массив команд моторов в inter-кадре. Мы будем использовать предыдущие команды моторов как предиктор и кодировать получившиеся значения знаковым кодированием переменным байтом. Значения команд моторов, наблюдавшиеся в предыдущей записанной итерации, были:
 
 ```
 1430, 1500, 1470, 1490
 ```
 
-And the motor commands to be logged in this iteration are:
+А команды моторов, которые нужно записать в этой итерации:
 
 ```
 1635, 1501, 1469, 1532
 ```
 
-After subtracting the predictors for each field, we will be left with:
+После вычитания предикторов для каждого поля у нас останется:
 
 ```
 205, 1, -1, 42
 ```
 
-We will apply ZigZag encoding to each field, which will give us:
+Мы применим кодирование ZigZag к каждому полю, что даст нам:
 
 ```
 410, 2, 1, 84
 ```
 
-We will use unsigned variable byte encoding to write the resulting values to the log, which will give us:
+Мы будем использовать беззнаковое кодирование переменным байтом, чтобы записать получившиеся значения в лог, что даст нам:
 
 ```
 'P', 0x9A, 0x03, 0x02, 0x01, 0x54
 ```
 
-### Log end marker {#log-end-marker}
+### Маркер конца лога {#log-end-marker}
 
-The log end marker is an optional Event ("E") frame of type 0xFF whose payload is the string "End of log\0". The
-payload ensures that random data does not look like an end-of-log marker by chance. This event signals the tidy ending
-of the log. All following bytes until the next log-begin marker (or end of file) should be ignored by the log
-decoder.
+Маркер конца лога — это необязательный кадр события («E») типа 0xFF, полезная нагрузка которого является строкой «End of log\0». Полезная нагрузка гарантирует, что случайные данные не будут случайно выглядеть как маркер конца лога. Это событие сигнализирует о корректном завершении лога. Все последующие байты до следующего маркера начала лога (или до конца файла) должны игнорироваться декодером лога.
 
 ```
 'E', 0xFF, "End of log ", 0x00
 ```
 
-## Log validation {#log-validation}
+## Проверка лога {#log-validation}
 
-Any damage experienced to the log during recording is overwhelmingly due to subsequences of bytes being dropped by the
-logging device due to overflowing buffers. Accordingly, Blackbox logs do not bother to include any checksums (bytes are
-not expected to be damaged by the logging device without changing the length of the message). Because of the tight
-bandwidth requirements of logging, neither a frame length field nor frame trailer is recorded that would allow for the
-detection of missing bytes.
+Повреждения лога при записи в подавляющем большинстве случаев вызваны потерей последовательностей байт устройством логирования из-за переполнения буферов. Поэтому логи Blackbox не содержат контрольных сумм (ожидается, что устройство логирования не повреждает байты, не меняя длину сообщения). Из-за жёстких требований к полосе пропускания при логировании не записывается ни поле длины кадра, ни трейлер кадра, которые позволили бы обнаружить пропавшие байты.
 
-Instead, the decoder uses a heuristic in order to detect damaged frames. The decoder reads an entire frame from the log
-(using the decoder for each field which is the counterpart of the encoder specified in the header), then it checks to
-see if the byte immediately following the frame, which should be the beginning of a next frame, is a recognized
-frame-type byte (e.g. 'I', 'P', 'E', etc). If that following byte represents a valid frame type, it is assumed that the
-decoded frame was the correct length (so was unlikely to have had random ranges of bytes removed from it, which would
-have likely altered the frame length). Otherwise, the frame is rejected, and a valid frame-type byte is looked for
-immediately after the frame-start byte of the frame that was rejected. A rejected frame causes all subsequent
-interframes to be rejected as well, up until the next intraframe.
+Вместо этого декодер использует эвристику для обнаружения повреждённых кадров. Декодер считывает из лога целый кадр (используя для каждого поля декодер, соответствующий кодировщику, указанному в заголовке), затем проверяет, является ли байт, непосредственно следующий за кадром (который должен быть началом следующего кадра), распознаваемым байтом типа кадра (например, 'I', 'P', 'E' и т. д.). Если этот следующий байт представляет допустимый тип кадра, предполагается, что декодированный кадр имел правильную длину (то есть вряд ли из него были удалены случайные диапазоны байт, которые, скорее всего, изменили бы длину кадра). В противном случае кадр отклоняется, и допустимый байт типа кадра ищется сразу после байта начала отклонённого кадра. Отклонённый кадр приводит к отклонению всех последующих inter-кадров до следующего intra-кадра.
 
-A frame is also rejected if the "loopIteration" or "time" fields have made unreasonable leaps forward, or moved at
-all backwards. This suffices to detect almost all log corruption.
+Кадр также отклоняется, если поля «loopIteration» или «time» совершили неразумные скачки вперёд или вообще сдвинулись назад. Этого достаточно для обнаружения почти всех повреждений лога.

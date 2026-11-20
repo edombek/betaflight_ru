@@ -1,40 +1,40 @@
-# Testing Betaflight Autopilot with SITL and Gazebo on Ubuntu 24.04 {#testing-betaflight-autopilot-with-sitl-and-gazebo-on-ubuntu-2404}
+# Тестирование автопилота Betaflight с SITL и Gazebo в Ubuntu 24.04 {#testing-betaflight-autopilot-with-sitl-and-gazebo-on-ubuntu-2404}
 
-This guide covers how to build, configure, and test the Betaflight autopilot waypoint navigation system using the SITL (Software In The Loop) simulator with Gazebo Harmonic as the physics/world model on Ubuntu 24.04 LTS.
+Это руководство описывает, как собрать, настроить и протестировать систему навигации по путевым точкам автопилота Betaflight с помощью симулятора SITL (Software In The Loop) и Gazebo Harmonic в качестве физической модели/модели мира в Ubuntu 24.04 LTS.
 
-## Table of Contents {#table-of-contents}
+## Содержание {#table-of-contents}
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Prerequisites](#prerequisites)
-- [Step 1: Install Gazebo Harmonic](#step-1-install-gazebo-harmonic)
-- [Step 2: Build Betaflight SITL](#step-2-build-betaflight-sitl)
-- [Step 3: Gazebo World and Quadcopter Model](#step-3-gazebo-world-and-quadcopter-model)
-- [Step 4: Install the Betaloop Launcher](#step-4-install-the-betaloop-launcher)
-- [Step 5: Configure Betaflight for Autopilot](#step-5-configure-betaflight-for-autopilot)
-- [Step 6: Run the Simulation](#step-6-run-the-simulation)
-- [Step 7: Upload a Flight Plan and Test](#step-7-upload-a-flight-plan-and-test)
-- [Testing Scenarios](#testing-scenarios)
-- [Troubleshooting](#troubleshooting)
-- [Reference](#reference)
+- [Обзор](#overview)
+- [Архитектура](#architecture)
+- [Предварительные требования](#prerequisites)
+- [Шаг 1: Установка Gazebo Harmonic](#step-1-install-gazebo-harmonic)
+- [Шаг 2: Сборка Betaflight SITL](#step-2-build-betaflight-sitl)
+- [Шаг 3: Мир Gazebo и модель квадрокоптера](#step-3-gazebo-world-and-quadcopter-model)
+- [Шаг 4: Установка Betaloop Launcher](#step-4-install-the-betaloop-launcher)
+- [Шаг 5: Настройка Betaflight для автопилота](#step-5-configure-betaflight-for-autopilot)
+- [Шаг 6: Запуск симуляции](#step-6-run-the-simulation)
+- [Шаг 7: Загрузка плана полёта и тестирование](#step-7-upload-a-flight-plan-and-test)
+- [Сценарии тестирования](#testing-scenarios)
+- [Устранение неполадок](#troubleshooting)
+- [Справочник](#reference)
 
 ---
 
-## Overview {#overview}
+## Обзор {#overview}
 
-Betaflight SITL compiles the flight controller firmware as a native Linux x86_64 executable. Instead of reading real sensors and driving real motors, it communicates over UDP with an external physics simulator that provides sensor data (IMU, GPS, barometer) and consumes motor outputs.
+Betaflight SITL компилирует прошивку полётного контроллера в виде нативного исполняемого файла Linux x86_64. Вместо чтения реальных датчиков и управления реальными моторами он обменивается данными по UDP с внешним симулятором физики, который предоставляет данные датчиков (IMU, GPS, барометр) и принимает выходы моторов.
 
-The autopilot waypoint system (`src/main/flight/autopilot_waypoint.c`) implements a full waypoint navigation state machine supporting:
+Система путевых точек автопилота (`src/main/flight/autopilot_waypoint.c`) реализует полноценный конечный автомат навигации по путевым точкам, поддерживающий:
 
-- **FLYOVER** waypoints (precision path, cross perpendicular plane)
-- **FLYBY** waypoints (smooth corner cutting at turn radius)
-- **HOLD** waypoints (station keeping with optional orbit/figure-8 patterns)
-- **LAND** waypoints (autonomous descent with touchdown detection)
-- **Geofencing** (max distance from home with configurable RTH or land actions)
-- **Emergency landing** (immediate descent at current position)
-- **L1 nonlinear guidance** (smooth path following between waypoints)
+- Путевые точки **FLYOVER** (точный путь, пересечение перпендикулярной плоскости)
+- Путевые точки **FLYBY** (плавное срезание углов с радиусом поворота)
+- Путевые точки **HOLD** (удержание позиции с необязательными шаблонами орбиты или восьмёрки)
+- Путевые точки **LAND** (автономное снижение с обнаружением касания)
+- **Геозона** (максимальное расстояние от домашней точки с настраиваемыми действиями RTH или посадки)
+- **Аварийная посадка** (немедленное снижение в текущей позиции)
+- **Нелинейное наведение L1** (плавное следование по пути между путевыми точками)
 
-## Architecture {#architecture}
+## Архитектура {#architecture}
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -61,16 +61,16 @@ The autopilot waypoint system (`src/main/flight/autopilot_waypoint.c`) implement
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-### UDP Port Map {#udp-port-map}
+### Карта портов UDP {#udp-port-map}
 
-| Port | Direction         | Content                        |
-| ---- | ----------------- | ------------------------------ |
-| 9001 | SITL → RealFlight | Raw PWM output (1100-1900 μs)  |
-| 9002 | SITL → Gazebo     | Motor speeds [0.0 - 1.0]       |
-| 9003 | Gazebo → SITL     | FDM state (IMU, position, etc) |
-| 9004 | External → SITL   | RC channel input               |
+| Порт | Направление       | Содержимое                             |
+| ---- | ----------------- | -------------------------------------- |
+| 9001 | SITL → RealFlight | Сырой выход PWM (1100–1900 мкс)        |
+| 9002 | SITL → Gazebo     | Скорости моторов [0.0 - 1.0]           |
+| 9003 | Gazebo → SITL     | Состояние FDM (IMU, положение и т. д.) |
+| 9004 | External → SITL   | Вход каналов RC                        |
 
-### FDM Packet Format (port 9003, Gazebo → Betaflight) {#fdm-packet-format-port-9003-gazebo--betaflight}
+### Формат пакета FDM (порт 9003, Gazebo → Betaflight) {#fdm-packet-format-port-9003-gazebo--betaflight}
 
 ```c
 typedef struct {
@@ -84,9 +84,9 @@ typedef struct {
 } fdm_packet;
 ```
 
-> **Important**: When `USE_VIRTUAL_GPS` is enabled (default for SITL), position fields are interpreted as **Longitude, Latitude, Altitude** in ENU convention. Velocity fields are **Ve, Vn, Vup** (East, North, Up).
+> **Важно**: когда включён `USE_VIRTUAL_GPS` (по умолчанию для SITL), поля позиции интерпретируются как **долгота, широта, высота** в соглашении ENU. Поля скорости — **Ve, Vn, Vup** (восток, север, вверх).
 
-### Servo Packet Format (port 9002, Betaflight → Gazebo) {#servo-packet-format-port-9002-betaflight--gazebo}
+### Формат пакета сервоприводов (порт 9002, Betaflight → Gazebo) {#servo-packet-format-port-9002-betaflight--gazebo}
 
 ```c
 typedef struct {
@@ -94,53 +94,53 @@ typedef struct {
 } servo_packet;
 ```
 
-## Prerequisites {#prerequisites}
+## Предварительные требования {#prerequisites}
 
 - Ubuntu 24.04 LTS (Noble Numbat)
-- GCC toolchain (`build-essential`)
+- Инструментарий GCC (`build-essential`)
 - Git
-- A web browser (for Betaflight App configurator)
-- Python 3 (for websockify proxy)
+- Веб-браузер (для конфигуратора Betaflight App)
+- Python 3 (для прокси websockify)
 
-Install build essentials:
+Установите базовые инструменты сборки:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential git curl wget lsb-release gnupg python3 python3-pip
 ```
 
-## Step 1: Install Gazebo Harmonic {#step-1-install-gazebo-harmonic}
+## Шаг 1: Установка Gazebo Harmonic {#step-1-install-gazebo-harmonic}
 
-Gazebo Harmonic is the current LTS release and the recommended version for Ubuntu 24.04.
+Gazebo Harmonic — текущий выпуск LTS и рекомендуемая версия для Ubuntu 24.04.
 
-### Clone the Aeroloop Gazebo resources {#clone-the-aeroloop-gazebo-resources}
+### Клонирование ресурсов Aeroloop Gazebo {#clone-the-aeroloop-gazebo-resources}
 
-The [aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) repository provides Gazebo models, world files, and the Betaflight bridge plugin. Clone it using the `gz` branch:
+Репозиторий [aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) содержит модели Gazebo, файлы миров и плагин-мост Betaflight. Клонируйте его, используя ветку `gz`:
 
 ```bash
 git clone -b gz https://github.com/betaflight/aeroloop_gazebo.git ~/aeroloop_gazebo
 ```
 
-### Run the install script {#run-the-install-script}
+### Запуск скрипта установки {#run-the-install-script}
 
-The repository includes an automated installation script that handles adding the OSRF repository, GPG keys, and installing Gazebo Harmonic with all required development dependencies:
+Репозиторий включает автоматический скрипт установки, который добавляет репозиторий OSRF и ключи GPG, а также устанавливает Gazebo Harmonic со всеми необходимыми зависимостями для разработки:
 
 ```bash
 cd ~/aeroloop_gazebo
 ./install_gazebo_harmonic.sh
 ```
 
-The script supports Ubuntu 22.04, 23.04, 23.10, and 24.04. It will install `gz-harmonic` along with the development libraries needed to build plugins (`libgz-sim8-dev`, `libgz-plugin2-dev`, `libgz-math7-dev`, etc.).
+Скрипт поддерживает Ubuntu 22.04, 23.04, 23.10 и 24.04. Он установит `gz-harmonic` вместе с библиотеками разработки, нужными для сборки плагинов (`libgz-sim8-dev`, `libgz-plugin2-dev`, `libgz-math7-dev` и т. д.).
 
-Verify the installation:
+Проверьте установку:
 
 ```bash
 gz sim --version
 ```
 
-> **Note**: `gz-harmonic` cannot be installed alongside `gazebo-classic` (gazebo11). If you have the old Gazebo installed, remove it first with `sudo apt remove gazebo11`.
+> **Примечание**: `gz-harmonic` нельзя установить вместе с `gazebo-classic` (gazebo11). Если у вас установлен старый Gazebo, сначала удалите его командой `sudo apt remove gazebo11`.
 
-## Step 2: Build Betaflight SITL {#step-2-build-betaflight-sitl}
+## Шаг 2: Сборка Betaflight SITL {#step-2-build-betaflight-sitl}
 
 ```bash
 cd /path/to/betaflight
@@ -152,9 +152,9 @@ make clean
 make TARGET=SITL EXTRA_FLAGS="-DENABLE_FLIGHT_PLANNING=1"
 ```
 
-The output binary will be at `obj/main/betaflight_SITL.elf`.
+Итоговый исполняемый файл будет находиться в `obj/main/betaflight_SITL.elf`.
 
-### Verify the build {#verify-the-build}
+### Проверка сборки {#verify-the-build}
 
 ```bash
 ./obj/main/betaflight_SITL.elf &
@@ -163,62 +163,62 @@ The output binary will be at `obj/main/betaflight_SITL.elf`.
 kill %1
 ```
 
-## Step 3: Gazebo World and Quadcopter Model {#step-3-gazebo-world-and-quadcopter-model}
+## Шаг 3: Мир Gazebo и модель квадрокоптера {#step-3-gazebo-world-and-quadcopter-model}
 
-Gazebo Harmonic uses the new `gz sim` command (not the classic `gazebo` command) and SDF format world files. The [aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) repository (cloned in Step 1) provides ready-made models and worlds.
+Gazebo Harmonic использует новую команду `gz sim` (а не классическую `gazebo`) и файлы миров в формате SDF. Репозиторий [aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) (клонированный на шаге 1) содержит готовые модели и миры.
 
-### Available Models {#available-models}
+### Доступные модели {#available-models}
 
-The `models/` directory includes several quadcopter configurations:
+Каталог `models/` включает несколько конфигураций квадрокоптера:
 
-- **betaloop_iris_with_standoffs** — Iris quadcopter (primary test model)
-- **betaloop_iris_with_standoffs_demo** — Demo variant with gimbal
-- **quadcopter_model** — Generic quadcopter
-- Component models: motors (`motor_emax_rs2306`), camera (`camera_runcam_micro_swift`), battery (`battery_tattu_1300`), gimbal (`betaloop_gimbal_2d`)
+- **betaloop_iris_with_standoffs** — квадрокоптер Iris (основная тестовая модель)
+- **betaloop_iris_with_standoffs_demo** — демонстрационный вариант с подвесом
+- **quadcopter_model** — универсальный квадрокоптер
+- Модели компонентов: моторы (`motor_emax_rs2306`), камера (`camera_runcam_micro_swift`), батарея (`battery_tattu_1300`), подвес (`betaloop_gimbal_2d`)
 
-### Available Worlds {#available-worlds}
+### Доступные миры {#available-worlds}
 
-The `worlds/` directory includes several SDF world files for Gazebo Harmonic:
+Каталог `worlds/` включает несколько файлов миров SDF для Gazebo Harmonic:
 
-- `betaloop_iris_betaflight_demo_harmonic.sdf` — Main demo world for Betaflight SITL
-- `test_harmonic.sdf` — Basic test world
-- `test_betaflight.sdf` — Betaflight-specific test world
-- `quadcopter_test_harmonic.sdf` — Quadcopter testing world
+- `betaloop_iris_betaflight_demo_harmonic.sdf` — основной демонстрационный мир для Betaflight SITL
+- `test_harmonic.sdf` — базовый тестовый мир
+- `test_betaflight.sdf` — тестовый мир для Betaflight
+- `quadcopter_test_harmonic.sdf` — мир для тестирования квадрокоптера
 
-### Build the Betaflight Bridge Plugin {#build-the-betaflight-bridge-plugin}
+### Сборка плагина-моста Betaflight {#build-the-betaflight-bridge-plugin}
 
-The bridge plugin handles the UDP communication between Gazebo and Betaflight SITL. Build it using the provided script:
+Плагин-мост обеспечивает обмен данными по UDP между Gazebo и Betaflight SITL. Соберите его с помощью предоставленного скрипта:
 
 ```bash
 cd ~/aeroloop_gazebo
 ./build_plugin.sh
 ```
 
-This runs CMake and compiles `libBetaflightPlugin.so` into the `plugins/build/` directory. The plugin:
+Он запускает CMake и компилирует `libBetaflightPlugin.so` в каталог `plugins/build/`. Плагин:
 
-1. Reads motor commands from Betaflight via UDP port 9002
-2. Applies motor forces to the Gazebo quadcopter model using PID-based velocity control
-3. Reads sensor data (IMU, GPS, barometer) from the Gazebo simulation
-4. Packs and sends FDM packets to Betaflight via UDP port 9003
+1. Читает команды моторов от Betaflight через UDP-порт 9002
+2. Прикладывает силы моторов к модели квадрокоптера в Gazebo, используя управление скоростью на основе PID
+3. Читает данные датчиков (IMU, GPS, барометр) из симуляции Gazebo
+4. Упаковывает и отправляет пакеты FDM в Betaflight через UDP-порт 9003
 
-**Physics tuning notes** (in the world SDF files):
+**Замечания по настройке физики** (в файлах SDF мира):
 
-- `max_step_size` should not exceed `0.0025` (2.5 ms) for stability
-- `real_time_update_rate` of `400` requires a reasonably fast CPU
-- Lower to `100` if your machine cannot keep up with real-time
-- The ratio of `real_time_update_rate × max_step_size` determines simulation speed factor
+- `max_step_size` не должен превышать `0.0025` (2,5 мс) для стабильности
+- `real_time_update_rate` со значением `400` требует достаточно быстрого CPU
+- Снизьте до `100`, если ваша машина не успевает за реальным временем
+- Отношение `real_time_update_rate × max_step_size` определяет коэффициент скорости симуляции
 
-## Step 4: Install the Betaloop Launcher {#step-4-install-the-betaloop-launcher}
+## Шаг 4: Установка Betaloop Launcher {#step-4-install-the-betaloop-launcher}
 
-The [Betaloop](https://github.com/betaflight/betaloop) project provides a launcher that orchestrates the full simulation environment — starting Gazebo, Betaflight SITL, and optional components (virtual radio, video receiver) in a single command.
+Проект [Betaloop](https://github.com/betaflight/betaloop) предоставляет лаунчер, который организует всё окружение симуляции — запускает Gazebo, Betaflight SITL и необязательные компоненты (виртуальную радиоаппаратуру, видеоприёмник) одной командой.
 
 ```bash
 git clone -b gz https://github.com/betaflight/betaloop.git ~/betaloop
 ```
 
-### Configure Betaloop {#configure-betaloop}
+### Настройка Betaloop {#configure-betaloop}
 
-Create a `config.txt` file in the `betaloop` directory:
+Создайте файл `config.txt` в каталоге `betaloop`:
 
 ```ini
 [Betaloop]
@@ -227,13 +227,13 @@ World=betaloop_iris_betaflight_demo_harmonic.sdf
 BetaflightElf=/path/to/betaflight/obj/main/betaflight_SITL.elf
 ```
 
-Alternatively, pass paths as command-line arguments (see Step 6).
+Либо передайте пути аргументами командной строки (см. шаг 6).
 
-## Step 5: Configure Betaflight for Autopilot {#step-5-configure-betaflight-for-autopilot}
+## Шаг 5: Настройка Betaflight для автопилота {#step-5-configure-betaflight-for-autopilot}
 
-### Connect to the SITL {#connect-to-the-sitl}
+### Подключение к SITL {#connect-to-the-sitl}
 
-Betaflight 2025.12+ uses websockets for the configurator connection. Set up the proxy:
+Betaflight 2025.12+ использует websockets для подключения конфигуратора. Настройте прокси:
 
 ```bash
 # Install websockify
@@ -243,25 +243,25 @@ pip3 install websockify
 websockify 127.0.0.1:6761 127.0.0.1:5761 &
 ```
 
-Open the [Betaflight App](https://app.betaflight.com), enable manual connection mode, and connect to `ws://127.0.0.1:6761`.
+Откройте [Betaflight App](https://app.betaflight.com), включите режим ручного подключения и подключитесь к `ws://127.0.0.1:6761`.
 
-### Essential SITL Settings {#essential-sitl-settings}
+### Основные настройки SITL {#essential-sitl-settings}
 
-In the Betaflight configurator:
+В конфигураторе Betaflight:
 
-1. **Configuration tab**:
+1. **Вкладка Configuration**:
 
-   - ESC/Motor Protocol: `PWM`
-   - Disable "Motor PWM speed separated from PID speed"
-   - Set PID loop frequency as high as possible
+   - Протокол ESC/моторов: `PWM`
+   - Отключите «Motor PWM speed separated from PID speed»
+   - Задайте как можно более высокую частоту PID-цикла
 
-2. **Modes tab**:
-   - Assign `AUTOPILOT` mode to an AUX channel (e.g., AUX1 > 1700)
-   - Assign `ARM` to an AUX channel
+2. **Вкладка Modes**:
+   - Назначьте режим `AUTOPILOT` на канал AUX (например, AUX1 > 1700)
+   - Назначьте `ARM` на канал AUX
 
-### Autopilot Configuration via CLI {#autopilot-configuration-via-cli}
+### Настройка автопилота через CLI {#autopilot-configuration-via-cli}
 
-Connect to the CLI (via configurator or TCP) and set autopilot parameters:
+Подключитесь к CLI (через конфигуратор или TCP) и задайте параметры автопилота:
 
 ```
 # Position control gains
@@ -306,11 +306,11 @@ set ap_geofence_action = LAND
 save
 ```
 
-## Step 6: Run the Simulation {#step-6-run-the-simulation}
+## Шаг 6: Запуск симуляции {#step-6-run-the-simulation}
 
-### Option A: Use the Betaloop Launcher (recommended) {#option-a-use-the-betaloop-launcher-recommended}
+### Вариант A: использовать Betaloop Launcher (рекомендуется) {#option-a-use-the-betaloop-launcher-recommended}
 
-The betaloop launcher starts Gazebo and Betaflight SITL together:
+Лаунчер betaloop запускает Gazebo и Betaflight SITL вместе:
 
 ```bash
 cd ~/betaloop
@@ -319,24 +319,24 @@ python3 start.py --gazebo-assets ~/aeroloop_gazebo \
                   --gazebo
 ```
 
-Use the `--gazebo` flag to launch with the Gazebo GUI. Without it, the simulation runs headless (useful for FPV mode with a video receiver). Use `-l` to interactively select from available world files.
+Используйте флаг `--gazebo`, чтобы запустить с графическим интерфейсом Gazebo. Без него симуляция работает без интерфейса (полезно для режима FPV с видеоприёмником). Используйте `-l`, чтобы интерактивно выбрать один из доступных файлов миров.
 
-If you have configured `config.txt` (see Step 4), simply run:
+Если вы настроили `config.txt` (см. шаг 4), просто выполните:
 
 ```bash
 python3 start.py --gazebo
 ```
 
-### Option B: Start Components Manually {#option-b-start-components-manually}
+### Вариант B: запуск компонентов вручную {#option-b-start-components-manually}
 
-#### Terminal 1: Start Betaflight SITL {#terminal-1-start-betaflight-sitl}
+#### Терминал 1: запуск Betaflight SITL {#terminal-1-start-betaflight-sitl}
 
 ```bash
 cd /path/to/betaflight
 ./obj/main/betaflight_SITL.elf
 ```
 
-You should see:
+Вы должны увидеть:
 
 ```
 [SITL] The SITL will output to IP 127.0.0.1:9002 (Gazebo) and 127.0.0.1:9001 (RealFlightBridge)
@@ -346,16 +346,16 @@ You should see:
 [SITL] start UDP server @9004...0
 ```
 
-#### Terminal 2: Start Gazebo {#terminal-2-start-gazebo}
+#### Терминал 2: запуск Gazebo {#terminal-2-start-gazebo}
 
-Using the aeroloop_gazebo start script:
+С помощью скрипта запуска aeroloop_gazebo:
 
 ```bash
 cd ~/aeroloop_gazebo
 ./start_gazebo.sh betaloop_iris_betaflight_demo_harmonic.sdf
 ```
 
-Or manually set the environment variables and launch:
+Либо вручную задайте переменные среды и запустите:
 
 ```bash
 export SDF_PATH=~/aeroloop_gazebo/models:${SDF_PATH}
@@ -365,15 +365,15 @@ export GZ_SIM_SYSTEM_PLUGIN_PATH=~/aeroloop_gazebo/plugins/build:${GZ_SIM_SYSTEM
 gz sim -r ~/aeroloop_gazebo/worlds/betaloop_iris_betaflight_demo_harmonic.sdf
 ```
 
-#### Terminal 3: Start the Websockify Proxy (for configurator) {#terminal-3-start-the-websockify-proxy-for-configurator}
+#### Терминал 3: запуск прокси Websockify (для конфигуратора) {#terminal-3-start-the-websockify-proxy-for-configurator}
 
 ```bash
 websockify 127.0.0.1:6761 127.0.0.1:5761
 ```
 
-### Terminal 4: Send RC Input (optional, for manual override testing) {#terminal-4-send-rc-input-optional-for-manual-override-testing}
+### Терминал 4: отправка входных данных RC (необязательно, для проверки ручного управления) {#terminal-4-send-rc-input-optional-for-manual-override-testing}
 
-You can inject RC commands via UDP port 9004 or use an MSP controller application. The RC packet format is:
+Вы можете передавать команды RC через UDP-порт 9004 или использовать приложение-контроллер MSP. Формат пакета RC:
 
 ```c
 typedef struct {
@@ -382,7 +382,7 @@ typedef struct {
 } rc_packet;
 ```
 
-A minimal Python script to arm and activate autopilot mode:
+Минимальный скрипт Python для армирования и включения режима автопилота:
 
 ```python
 #!/usr/bin/env python3
@@ -432,13 +432,13 @@ while True:
     time.sleep(0.02)
 ```
 
-## Step 7: Upload a Flight Plan and Test {#step-7-upload-a-flight-plan-and-test}
+## Шаг 7: Загрузка плана полёта и тестирование {#step-7-upload-a-flight-plan-and-test}
 
-Flight plans are stored as waypoints in the Betaflight configuration. Upload via CLI.
+Планы полёта хранятся как путевые точки в конфигурации Betaflight. Загружайте их через CLI.
 
-### Upload via CLI {#upload-via-cli}
+### Загрузка через CLI {#upload-via-cli}
 
-The `waypoint` command manages the flight plan. The syntax is:
+Команда `waypoint` управляет планом полёта. Синтаксис:
 
 ```
 waypoint insert <idx> <lat> <lon> <alt> <spd> <type> <dur> <pat>
@@ -449,17 +449,17 @@ waypoint status
 waypoint clear
 ```
 
-Where:
+Где:
 
-- `idx` — waypoint index (0-based)
-- `lat` / `lon` — decimal degrees (e.g., `40.4640000`, `-79.5175000`)
-- `alt` — altitude in centimetres above home
-- `spd` — speed in cm/s (0 = default)
-- `type` — `FLYOVER`, `FLYBY`, `HOLD`, or `LAND`
-- `dur` — duration in deciseconds (0 = infinite)
-- `pat` — hold pattern: `ORBIT` or `FIGURE8`
+- `idx` — индекс путевой точки (от 0)
+- `lat` / `lon` — десятичные градусы (например, `40.4640000`, `-79.5175000`)
+- `alt` — высота в сантиметрах над домашней точкой
+- `spd` — скорость в см/с (0 = по умолчанию)
+- `type` — `FLYOVER`, `FLYBY`, `HOLD` или `LAND`
+- `dur` — длительность в децисекундах (0 = бесконечно)
+- `pat` — шаблон удержания: `ORBIT` или `FIGURE8`
 
-Example: a square pattern around 40.4635°N, 79.5182°W at 50 m altitude:
+Пример: квадратный маршрут вокруг 40.4635° с. ш., 79.5182° з. д. на высоте 50 м:
 
 ```
 # Clear any existing waypoints
@@ -483,174 +483,174 @@ waypoint list
 save
 ```
 
-### Waypoint Coordinate System {#waypoint-coordinate-system}
+### Система координат путевых точек {#waypoint-coordinate-system}
 
-| Field       | CLI Format             | Internal Storage   | Example                    |
-| ----------- | ---------------------- | ------------------ | -------------------------- |
-| `latitude`  | decimal degrees        | degrees × 10^7     | `40.4635100` → 404635100   |
-| `longitude` | decimal degrees        | degrees × 10^7     | `-79.5181700` → -795181700 |
-| `altitude`  | centimetres above home | int32 cm           | `5000` = 50 m              |
-| `speed`     | cm/s                   | uint16 cm/s        | `500` = 5 m/s              |
-| `duration`  | deciseconds (0.1s)     | uint16 deciseconds | `300` = 30 seconds         |
+| Поле        | Формат CLI                     | Внутреннее хранение | Пример                     |
+| ----------- | ------------------------------ | ------------------- | -------------------------- |
+| `latitude`  | десятичные градусы             | градусы × 10^7      | `40.4635100` → 404635100   |
+| `longitude` | десятичные градусы             | градусы × 10^7      | `-79.5181700` → -795181700 |
+| `altitude`  | сантиметры над домашней точкой | int32 cm            | `5000` = 50 m              |
+| `speed`     | cm/s                           | uint16 cm/s         | `500` = 5 m/s              |
+| `duration`  | децисекунды (0,1 с)            | uint16 децисекунды  | `300` = 30 seconds         |
 
-### Waypoint Types {#waypoint-types}
+### Типы путевых точек {#waypoint-types}
 
-| Type      | Behaviour                                                |
-| --------- | -------------------------------------------------------- |
-| `FLYOVER` | Crosses perpendicular plane through waypoint (precision) |
-| `FLYBY`   | Begins turn at computed turn radius (smooth)             |
-| `HOLD`    | Maintains position; optional orbit/figure-8 pattern      |
-| `LAND`    | Descends at configured rate with touchdown detection     |
+| Тип       | Поведение                                                         |
+| --------- | ----------------------------------------------------------------- |
+| `FLYOVER` | Пересекает перпендикулярную плоскость через путевую точку (точно) |
+| `FLYBY`   | Начинает поворот с вычисленным радиусом (плавно)                  |
+| `HOLD`    | Удерживает позицию; необязательный шаблон орбиты или восьмёрки    |
+| `LAND`    | Снижается с заданной скоростью с обнаружением касания             |
 
-### Hold Patterns {#hold-patterns}
+### Шаблоны удержания {#hold-patterns}
 
-| Pattern   | Behaviour                                   |
+| Шаблон    | Поведение                                   |
 | --------- | ------------------------------------------- |
-| `ORBIT`   | Circle around waypoint at configured radius |
-| `FIGURE8` | Figure-8 pattern centred on waypoint        |
+| `ORBIT`   | Круг вокруг путевой точки заданного радиуса |
+| `FIGURE8` | Шаблон восьмёрки с центром в путевой точке  |
 
-## Testing Scenarios {#testing-scenarios}
+## Сценарии тестирования {#testing-scenarios}
 
-### Scenario 1: Basic Waypoint Navigation {#scenario-1-basic-waypoint-navigation}
+### Сценарий 1: базовая навигация по путевым точкам {#scenario-1-basic-waypoint-navigation}
 
-**Objective**: Verify the state machine transitions through APPROACHING → ARRIVED → next waypoint.
+**Цель**: проверить, что конечный автомат проходит переходы APPROACHING → ARRIVED → следующая путевая точка.
 
-1. Upload a 3-waypoint FLYOVER mission
-2. Arm and activate autopilot mode
-3. Observe state transitions in blackbox log or OSD
-4. Verify the craft visits each waypoint in order
-5. Confirm final state is `WP_STATE_COMPLETE`
+1. Загрузите миссию из 3 путевых точек FLYOVER
+2. Армируйте и включите режим автопилота
+3. Наблюдайте переходы состояний в логе blackbox или OSD
+4. Убедитесь, что аппарат посещает каждую путевую точку по порядку
+5. Подтвердите, что конечное состояние — `WP_STATE_COMPLETE`
 
-**What to monitor**:
+**За чем следить**:
 
-- Distance to current waypoint decreasing
-- State transitions at correct distances (arrival radius = 5 m default)
-- Target coordinates updating when advancing waypoints
+- Расстояние до текущей путевой точки уменьшается
+- Переходы состояний на правильных расстояниях (радиус прибытия по умолчанию = 5 м)
+- Целевые координаты обновляются при переходе к следующим путевым точкам
 
-### Scenario 2: FLYBY vs FLYOVER Comparison {#scenario-2-flyby-vs-flyover-comparison}
+### Сценарий 2: сравнение FLYBY и FLYOVER {#scenario-2-flyby-vs-flyover-comparison}
 
-**Objective**: Verify smooth turns for FLYBY and precise tracking for FLYOVER.
+**Цель**: проверить плавные повороты для FLYBY и точное следование для FLYOVER.
 
-1. Upload a zigzag mission with alternating FLYBY and FLYOVER waypoints
-2. Compare ground tracks in blackbox log
-3. FLYBY waypoints should show smooth curves
-4. FLYOVER waypoints should show overshoot and correction
+1. Загрузите миссию-зигзаг с чередующимися путевыми точками FLYBY и FLYOVER
+2. Сравните наземные траектории в логе blackbox
+3. Путевые точки FLYBY должны показывать плавные кривые
+4. Путевые точки FLYOVER должны показывать перелёт и коррекцию
 
-**Turn radius formula** (FLYBY):
+**Формула радиуса поворота** (FLYBY):
 
 ```
 R = V² / (g × tan(maxAngle))
 ```
 
-At 5 m/s with maxAngle=25°: R ≈ 5.5 m
+При 5 м/с и maxAngle=25°: R ≈ 5,5 м
 
-### Scenario 3: Hold with Orbit Pattern {#scenario-3-hold-with-orbit-pattern}
+### Сценарий 3: удержание с шаблоном орбиты {#scenario-3-hold-with-orbit-pattern}
 
-**Objective**: Verify the craft enters and maintains an orbit pattern.
+**Цель**: проверить, что аппарат входит в шаблон орбиты и удерживает его.
 
-1. Upload a single HOLD waypoint with the pattern set to `ORBIT`
-2. Set orbit radius to 10 m, turn rate to 3°/s
-3. Observe state transitions: APPROACHING → ARRIVED → HOLDING → ORBITING
-4. Verify the craft follows a circular path around the waypoint
-5. If duration is set, verify the craft advances after timeout
+1. Загрузите одну путевую точку HOLD с шаблоном `ORBIT`
+2. Задайте радиус орбиты 10 м и скорость поворота 3°/с
+3. Наблюдайте переходы состояний: APPROACHING → ARRIVED → HOLDING → ORBITING
+4. Убедитесь, что аппарат движется по круговой траектории вокруг путевой точки
+5. Если задана длительность, убедитесь, что аппарат переходит дальше по истечении времени
 
-### Scenario 4: Landing Sequence {#scenario-4-landing-sequence}
+### Сценарий 4: последовательность посадки {#scenario-4-landing-sequence}
 
-**Objective**: Verify autonomous landing with touchdown detection.
+**Цель**: проверить автономную посадку с обнаружением касания.
 
-1. Upload a single LAND waypoint at the current position
-2. Observe descent at the configured rate (default 50 cm/s)
-3. Monitor altitude decreasing steadily
-4. Verify touchdown detection triggers when:
-   - Below landing altitude
-   - Ground speed < velocity threshold (50 cm/s)
-   - Throttle below hover - threshold
-5. Confirm the craft disarms after detection time (1 s default)
+1. Загрузите одну путевую точку LAND в текущей позиции
+2. Наблюдайте снижение с заданной скоростью (по умолчанию 50 см/с)
+3. Следите за равномерным уменьшением высоты
+4. Убедитесь, что обнаружение касания срабатывает, когда:
+   - Высота ниже посадочной
+   - Путевая скорость &lt; порога скорости (50 см/с)
+   - Газ ниже порога относительно висения
+5. Подтвердите, что аппарат снимается с армирования после времени обнаружения (по умолчанию 1 с)
 
-### Scenario 5: Geofence Violation {#scenario-5-geofence-violation}
+### Сценарий 5: нарушение геозоны {#scenario-5-geofence-violation}
 
-**Objective**: Verify geofence enforcement during mission.
+**Цель**: проверить соблюдение геозоны во время миссии.
 
-1. Set `ap_max_distance_from_home = 100` (100 m limit)
-2. Upload a waypoint at 150 m from home
-3. Verify the mission is **rejected** at startup (`WP_STATE_IDLE`)
-4. Upload a valid mission, then manually move the craft beyond 100 m
-5. Verify emergency landing or RTH triggers depending on `ap_geofence_action`
+1. Задайте `ap_max_distance_from_home = 100` (ограничение 100 м)
+2. Загрузите путевую точку на расстоянии 150 м от домашней точки
+3. Убедитесь, что миссия **отклоняется** при запуске (`WP_STATE_IDLE`)
+4. Загрузите корректную миссию, затем вручную переместите аппарат дальше 100 м
+5. Убедитесь, что в зависимости от `ap_geofence_action` срабатывает аварийная посадка или RTH
 
-### Scenario 6: Emergency Landing (RX Loss) {#scenario-6-emergency-landing-rx-loss}
+### Сценарий 6: аварийная посадка (потеря RX) {#scenario-6-emergency-landing-rx-loss}
 
-**Objective**: Verify behaviour when RC signal is lost.
+**Цель**: проверить поведение при потере сигнала RC.
 
-1. Set `ap_rx_loss_policy = LAND`
-2. Begin a multi-waypoint mission
-3. Stop sending RC packets (kill the RC sender script)
-4. Verify the craft enters emergency landing at current position
-5. Confirm `WP_STATE_LANDING` with a LAND waypoint at current GPS coordinates
+1. Задайте `ap_rx_loss_policy = LAND`
+2. Начните миссию с несколькими путевыми точками
+3. Прекратите отправку пакетов RC (завершите скрипт отправки RC)
+4. Убедитесь, что аппарат переходит в аварийную посадку в текущей позиции
+5. Подтвердите `WP_STATE_LANDING` с путевой точкой LAND по текущим координатам GPS
 
-### Scenario 7: L1 Guidance Path Following {#scenario-7-l1-guidance-path-following}
+### Сценарий 7: следование по пути с наведением L1 {#scenario-7-l1-guidance-path-following}
 
-**Objective**: Verify smooth path following between waypoints.
+**Цель**: проверить плавное следование по пути между путевыми точками.
 
-1. Enable L1 guidance (`ap_l1_enable = ON`)
-2. Upload a long straight-line mission (2 waypoints, 200 m apart)
-3. Introduce a crosswind in Gazebo (wind plugin)
-4. Observe cross-track error correction
-5. Verify the craft follows the line between waypoints, not just pointing at each one
+1. Включите наведение L1 (`ap_l1_enable = ON`)
+2. Загрузите длинную миссию по прямой (2 путевые точки на расстоянии 200 м)
+3. Создайте боковой ветер в Gazebo (плагин ветра)
+4. Наблюдайте коррекцию ошибки бокового отклонения
+5. Убедитесь, что аппарат следует по линии между путевыми точками, а не просто направляется к каждой из них
 
-### Scenario 8: Return to Home {#scenario-8-return-to-home}
+### Сценарий 8: возврат домой {#scenario-8-return-to-home}
 
-**Objective**: Verify the RTH function creates correct waypoints.
+**Цель**: проверить, что функция RTH создаёт корректные путевые точки.
 
-1. Fly to a location away from home
-2. Trigger RTH (via MSP command or geofence)
-3. Verify 2 waypoints are created: FLYOVER at home + LAND at home
-4. Observe the craft fly home and land
+1. Улетит�� в точку вдали от дома
+2. Запустите RTH (командой MSP или через геозону)
+3. Убедитесь, что созданы 2 путевые точки: FLYOVER у дома + LAND у дома
+4. Наблюдайте, как аппарат летит домой и садится
 
-## Troubleshooting {#troubleshooting}
+## Устранение неполадок {#troubleshooting}
 
-### SITL not receiving FDM data {#sitl-not-receiving-fdm-data}
+### SITL не получает данные FDM {#sitl-not-receiving-fdm-data}
 
-- Check that Gazebo is sending UDP packets to `127.0.0.1:9003`
-- Verify the bridge plugin is loaded: `gz sim --list-plugins`
-- Check for firewall rules blocking UDP: `sudo ufw status`
-- Monitor traffic: `sudo tcpdump -i lo udp port 9003`
+- Проверьте, что Gazebo отправляет UDP-пакеты на `127.0.0.1:9003`
+- Убедитесь, что плагин-мост загружен: `gz sim --list-plugins`
+- Проверьте правила брандмауэра, блокирующие UDP: `sudo ufw status`
+- Отслеживайте трафик: `sudo tcpdump -i lo udp port 9003`
 
-### Simulation runs too slowly {#simulation-runs-too-slowly}
+### Симуляция работает слишком медленно {#simulation-runs-too-slowly}
 
-- Reduce `real_time_update_rate` in the world file (try 100)
-- Simplify the world (remove complex visual meshes)
-- Check CPU usage — SITL and Gazebo are CPU-intensive
-- Ensure `max_step_size` ≤ 0.0025
+- Уменьшите `real_time_update_rate` в файле мира (попробуйте 100)
+- Упростите мир (удалите сложные визуальные сетки)
+- Проверьте загрузку CPU — SITL и Gazebo интенсивно используют CPU
+- Убедитесь, что `max_step_size` ≤ 0.0025
 
-### GPS not acquiring fix in SITL {#gps-not-acquiring-fix-in-sitl}
+### GPS не получает фикс в SITL {#gps-not-acquiring-fix-in-sitl}
 
-- The Gazebo bridge must send valid position data in the FDM packet
-- Position format is [Longitude, Latitude, Altitude] in degrees/metres
-- Betaflight needs at least a few seconds of valid GPS data before reporting a fix
-- Check the virtual GPS is enabled: `USE_VIRTUAL_GPS` (default ON for SITL)
+- Мост Gazebo должен отправлять корректные данные позиции в пакете FDM
+- Формат позиции — [долгота, широта, высота] в градусах/метрах
+- Betaflight нужно не менее нескольких секунд корректных данных GPS, прежде чем сообщить о фиксе
+- Проверьте, что виртуальный GPS включён: `USE_VIRTUAL_GPS` (по умолчанию включён для SITL)
 
-### Autopilot mode won't activate {#autopilot-mode-wont-activate}
+### Режим автопилота не включается {#autopilot-mode-wont-activate}
 
-- Ensure GPS has a fix (stateFlags includes `GPS_FIX`)
-- Ensure the craft is armed
-- Ensure the AUTOPILOT mode is mapped to an AUX channel and that channel is active
-- Ensure waypoints have been uploaded (use `waypoint list` to verify)
+- Убедитесь, что GPS имеет фикс (stateFlags содержит `GPS_FIX`)
+- Убедитесь, что аппарат армирован
+- Убедитесь, что режим AUTOPILOT назначен на канал AUX и этот канал активен
+- Убедитесь, что путевые точки загружены (проверьте командой `waypoint list`)
 
-### Waypoints rejected (state stays IDLE) {#waypoints-rejected-state-stays-idle}
+### Путевые точки отклонены (состояние остаётся IDLE) {#waypoints-rejected-state-stays-idle}
 
-- Check geofence: if `ap_max_distance_from_home > 0`, all waypoints must be within range
-- Check waypoint count does not exceed MAX_WAYPOINTS (30)
-- Ensure GPS fix is available when calling `waypointReset()`
+- Проверьте геозону: если `ap_max_distance_from_home > 0`, все путевые точки должны быть в пределах диапазона
+- Проверьте, что число путевых точек не превышает MAX_WAYPOINTS (30)
+- Убедитесь, что при вызове `waypointReset()` есть фикс GPS
 
-### Websockify connection fails {#websockify-connection-fails}
+### Не удаётся подключиться через Websockify {#websockify-connection-fails}
 
-- Ensure the SITL is running (TCP port 5761 must be listening)
-- Check websockify is running: `netstat -tlnp | grep 6761`
-- Try connecting directly via TCP first: `nc 127.0.0.1 5761`
+- Убедитесь, что SITL запущен (TCP-порт 5761 должен прослушиваться)
+- Проверьте, что websockify запущен: `netstat -tlnp | grep 6761`
+- Сначала попробуйте подключиться напрямую по TCP: `nc 127.0.0.1 5761`
 
-## Reference {#reference}
+## Справочник {#reference}
 
-### Waypoint State Machine {#waypoint-state-machine}
+### Конечный автомат путевых точек {#waypoint-state-machine}
 
 ```
                     waypointReset()
@@ -680,10 +680,10 @@ At 5 m/s with maxAngle=25°: R ≈ 5.5 m
     Geofence violation → Emergency Land / RTH
 ```
 
-### Repositories {#repositories}
+### Репозитории {#repositories}
 
-| Repository                                                                  | Branch   | Purpose                                           |
-| --------------------------------------------------------------------------- | -------- | ------------------------------------------------- |
-| [betaflight/betaflight](https://github.com/betaflight/betaflight)           | `master` | Flight controller firmware (SITL target)          |
-| [betaflight/aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) | `gz`     | Gazebo Harmonic models, worlds, and bridge plugin |
-| [betaflight/betaloop](https://github.com/betaflight/betaloop)               | `gz`     | Simulation launcher / orchestrator                |
+| Репозиторий                                                                 | Ветка    | Назначение                                   |
+| --------------------------------------------------------------------------- | -------- | -------------------------------------------- |
+| [betaflight/betaflight](https://github.com/betaflight/betaflight)           | `master` | Прошивка полётного контроллера (таргет SITL) |
+| [betaflight/aeroloop_gazebo](https://github.com/betaflight/aeroloop_gazebo) | `gz`     | Модели, миры и плагин-мост Gazebo Harmonic   |
+| [betaflight/betaloop](https://github.com/betaflight/betaloop)               | `gz`     | Лаунчер / оркестратор симуляции              |
