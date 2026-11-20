@@ -2,5 +2,6 @@
   "printWidth": 200,
   "singleQuote": true,
   "trailingComma": "all",
-  "semi": true
+  "semi": true,
+  "embeddedLanguageFormatting": "off"
 }

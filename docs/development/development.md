@@ -1,98 +1,98 @@
 ---
 sidebar_position: 1
-sidebar_label: Development
+sidebar_label: Разработка
 ---
 
-# Welcome to the Development Section {#welcome-to-the-development-section}
+# Раздел разработки {#welcome-to-the-development-section}
 
-## Find Everything Betaflight Related {#find-everything-betaflight-related}
+## Всё, что связано с Betaflight {#find-everything-betaflight-related}
 
-:::caution Work in progress
+:::caution Работа продолжается
 
-This site is still new and is very much a work in progress. Pages going to be added, updated and improved pretty every day in the weeks to come. So if you're missing something, please be patient. It will come! You can also help us out, check out the `#documentation` channel on the [Discord server](https://discord.betaflight.com/invite) for more info.
+Этот сайт ещё новый и находится в активной разработке. В ближайшие недели страницы будут добавляться, обновляться и улучшаться почти каждый день. Если чего-то не хватает, наберитесь терпения — это появится! Вы тоже можете помочь: загляните в канал `#documentation` на [сервере Discord](https://discord.betaflight.com/invite), чтобы узнать подробности.
 
 :::
 
-## Contributing {#contributing}
+## Как помочь проекту {#contributing}
 
-Contributions are welcome and encouraged. The best place to start is the [Discord server](https://discord.betaflight.com/invite), specifically in the [**Development section**](https://discord.com/channels/868013470023548938/1073533061330915328). You can contribute in many ways:
+Мы приветствуем и поощряем вклад в проект. Лучше всего начать с [сервера Discord](https://discord.betaflight.com/invite), а именно с [**раздела разработки**](https://discord.com/channels/868013470023548938/1073533061330915328). Помочь можно многими способами:
 
-- Implementation of a new feature in the firmware or in the app (see [below](#development));
-- Documentation updates and corrections
-- How-To guides - received help? Help others!
-- Bug reporting & fixes;
-- New feature ideas & suggestions;
-- Providing a new translation for the app, or help us maintain the existing ones (see [below](#translators)).
+- реализация новой функции в прошивке или приложении (см. [ниже](#development));
+- обновление и исправление документации;
+- руководства «как сделать» — получили помощь? Помогите другим!
+- сообщения об ошибках и их исправления;
+- идеи и предложения новых функций;
+- новый перевод приложения или помощь в поддержке существующих (см. [ниже](#translators)).
 
-Besides the Discord server, the next best place to look out for is the GitHub issue tracker:
+Помимо сервера Discord, стоит следить за трекером задач GitHub:
 
-- [Firmware issues](https://github.com/betaflight/betaflight/issues)
-- [App issues](https://github.com/betaflight/betaflight-configurator/issues)
-- [Blackbox Log Viewer issues](https://github.com/betaflight/blackbox-log-viewer/issues)
-- [Documentation issues](https://github.com/betaflight/betaflight.com/issues)
+- [Задачи по прошивке](https://github.com/betaflight/betaflight/issues)
+- [Задачи по приложению](https://github.com/betaflight/betaflight-configurator/issues)
+- [Задачи по просмотрщику логов Blackbox](https://github.com/betaflight/blackbox-log-viewer/issues)
+- [Задачи по документации](https://github.com/betaflight/betaflight.com/issues)
 
-Before creating new issues please check to see if there is an existing one already. Otherwise you risk wasting people's time when they could be coding instead!
+Прежде чем создавать новую задачу, проверьте, нет ли уже существующей. Иначе вы рискуете отнять у людей время, которое они могли бы потратить на код!
 
-If you want to contribute to our efforts financially, please consider making a donation to us through [PayPal](https://paypal.me/betaflight).
+Если хотите поддержать нас материально, рассмотрите возможность пожертвования через [PayPal](https://paypal.me/betaflight).
 
-If you want to contribute financially on an ongoing basis, you should consider becoming a patron for us on [Patreon](https://www.patreon.com/betaflight).
+Если хотите поддерживать нас материально на постоянной основе, станьте нашим патроном на [Patreon](https://www.patreon.com/betaflight).
 
-## Development {#development}
+## Разработка {#development}
 
-This document is primarily for developers.
+Этот документ предназначен прежде всего для разработчиков.
 
-Contribution of bugfixes and new features is encouraged. Please be aware that we have a thorough review process for pull requests, and be prepared to explain what you want to achieve with your pull request.
+Мы приветствуем исправления ошибок и новые функции. Учтите, что у нас тщательный процесс проверки pull request, и будьте готовы объяснить, чего вы хотите добиться своим pull request.
 
-Before starting to write code, please read this document and the [coding style definition](/docs/development/CodingStyle).
+Прежде чем писать код, прочитайте этот документ и [описание стиля кодирования](/docs/development/CodingStyle).
 
-GitHub actions are used to run automatic builds against a PR, and the action will indicate whether or not there is a build error. Note that the action runs under the latest Ubuntu release that is supported by the Betaflight team.
+Для автоматических сборок по PR используются GitHub Actions, и действие укажет, есть ли ошибка сборки. Учтите, что действие выполняется под последним релизом Ubuntu, поддерживаемым командой Betaflight.
 
-### Supported Development Environments {#supported-development-environments}
+### Поддерживаемые среды разработки {#supported-development-environments}
 
-The Betaflight team relies heavily on contributors to get their own development environment working on their respective setups. So that we do not spend time catering for all different development environments, and of course personal preferences, we have nominated the following as officially supported:
+Команда Betaflight в значительной степени полагается на то, что участники сами настроят среду разработки под свои конфигурации. Чтобы не тратить время на всевозможные среды и, конечно, личные предпочтения, мы объявили официально поддерживаемыми следующие:
 
 1. Ubuntu 24.04 LTS (Noble Numbat) [...](/docs/development/building/Building-in-Ubuntu)
-2. Windows - using WSL (with Ubuntu 24.04 LTS installed) [...](/docs/development/building/Building-in-Windows)
-3. MacOS 15 Sequoia [...](/docs/development/building/Building-in-Mac-OSX)
+2. Windows — через WSL (с установленной Ubuntu 24.04 LTS) [...](/docs/development/building/Building-in-Windows)
+3. macOS 15 Sequoia [...](/docs/development/building/Building-in-Mac-OSX)
 
-For the IDE we recommend (and support):
+Из IDE мы рекомендуем (и поддерживаем):
 
 1. [VSCode](https://code.visualstudio.com/download)
 2. [Eclipse](https://www.eclipse.org/downloads/)
 
-Many other environments may work but they are not guaranteed (nor supported by the core team), i.e. your mileage may vary. This might manifest as errors when running certain commands etc.
+Многие другие среды могут работать, но это не гарантируется (и не поддерживается основной командой), то есть результат может отличаться. Это может проявляться в виде ошибок при выполнении некоторых команд и т. п.
 
-Tooling required:
+Необходимые инструменты:
 
 - make
 - curl
-- arm SDK (will install using `make arm_sdk_install`)
-- clang (not required unless executing unit tests with `make test`) NOTE: if it errors with a BlocksRuntime error, check `sudo apt install libblocksruntime-dev`
-- gcc (for `make SITL`)
+- arm SDK (устанавливается через `make arm_sdk_install`)
+- clang (не требуется, если не запускать юнит-тесты через `make test`). ПРИМЕЧАНИЕ: если возникает ошибка BlocksRuntime, проверьте `sudo apt install libblocksruntime-dev`
+- gcc (для `make SITL`)
 
-## Translators {#translators}
+## Переводчики {#translators}
 
-We want to make Betaflight accessible for pilots who are not fluent in English, and for this reason we are currently maintaining translations into 21 languages for the Betaflight App: Català, Dansk, Deutsch, Español, Euskera, Français, Galego, Hrvatski, Bahasa Indonesia, Italiano, 日本語, 한국어, Latviešu, Português, Português Brasileiro, Polski, Русский язык, Svenska, 简体中文, 繁體中文.
-We have got a team of volunteer translators who do this work, but additional translators are always welcome to share the workload, and we are keen to add additional languages. If you would like to help us with translations, you have got the following options:
+Мы хотим сделать Betaflight доступным для пилотов, не владеющих свободно английским, поэтому сейчас поддерживаем переводы приложения Betaflight на 21 язык: Català, Dansk, Deutsch, Español, Euskera, Français, Galego, Hrvatski, Bahasa Indonesia, Italiano, 日本語, 한국어, Latviešu, Português, Português Brasileiro, Polski, Русский язык, Svenska, 简体中文, 繁體中文.
+У нас есть команда переводчиков-добровольцев, но мы всегда рады новым переводчикам, которые разделят нагрузку, и хотим добавлять новые языки. Если хотите помочь с переводами, есть такие варианты:
 
-- If you would like to help by suggesting some updates or improvements to translations in a language you are familiar with, head to [crowdin](https://crowdin.com/project/betaflight-configurator) and add your suggested translations there
-- If you would like to start working on the translation for a new language, or take on responsibility for proof-reading the translation for a language you are very familiar with, please head over to the Betaflight [Discord server](https://discord.betaflight.com/invite), and join the translation channel in the [Development section](https://discord.com/channels/868013470023548938/1073533061330915328) - the people in there can help you to get a new language added, or set you up as a proof reader
+- Если хотите предложить обновления или улучшения перевода на знакомом вам языке, зайдите на [crowdin](https://crowdin.com/project/betaflight-configurator) и добавьте свои варианты перевода там.
+- Если хотите начать перевод на новый язык или взять на себя вычитку перевода на хорошо знакомый вам язык, зайдите на [сервер Discord](https://discord.betaflight.com/invite) Betaflight и присоединитесь к каналу переводов в [разделе разработки](https://discord.com/channels/868013470023548938/1073533061330915328) — там помогут добавить новый язык или назначить вас вычитчиком.
 
-## General Principles {#general-principles}
+## Общие принципы {#general-principles}
 
-1. Name everything well.
-2. Strike a balance between simplicity and not-repeating code.
-3. Methods that start with the word 'find' can return a null, methods that start with 'get' should not.
-4. Keep methods short - it makes it easier to test.
-5. Don't be afraid of moving code to a new file - it helps to reduce test dependencies.
-6. Avoid noise-words in variable names, like 'data' or 'info'. Think about what you're naming and name it well. Don't be afraid to rename anything.
-7. Avoid comments that describe what the code is doing, the code should describe itself. Comments are useful however for big-picture purposes and to document content of variables.
-8. If you need to document a variable do it at the declaration, don't copy the comment to the `extern` usage since it will lead to comment rot.
-9. Seek advice from other developers - know you can always learn more.
-10. Be professional - attempts at humor or slating existing code in the codebase itself is not helpful when you have to change/fix it.
-11. Know that there's always more than one way to do something and that code is never final - but it does have to work.
+1. Давайте всему хорошие имена.
+2. Ищите баланс между простотой и отсутствием повторения кода.
+3. Методы, начинающиеся со слова 'find', могут возвращать null, методы, начинающиеся с 'get', — нет.
+4. Делайте методы короткими — их проще тестировать.
+5. Не бойтесь переносить код в новый файл — это помогает сократить зависимости тестов.
+6. Избегайте слов-шумов в именах переменных, вроде 'data' или 'info'. Думайте о том, что называете, и называйте хорошо. Не бойтесь переименовывать что угодно.
+7. Избегайте комментариев, описывающих, что делает код, — код должен описывать себя сам. Однако комментарии полезны для общей картины и документирования содержимого переменных.
+8. Если нужно задокументировать переменную, делайте это при объявлении и не копируйте комментарий к её использованию через `extern`, иначе комментарии устареют.
+9. Спрашивайте совета у других разработчиков — всегда можно узнать больше.
+10. Будьте профессионалом — попытки юмора или критика существующего кода в самом коде не помогают, когда его приходится менять или исправлять.
+11. Помните: сделать что-то всегда можно несколькими способами, и код никогда не бывает окончательным — но он должен работать.
 
-It is also advised to read about clean code, here are some useful links:
+Также советуем почитать о чистом коде; вот несколько полезных ссылок:
 
 - http://cleancoders.com/
 - http://en.wikipedia.org/wiki/SOLID_%28object-oriented_design%29
@@ -100,129 +100,129 @@ It is also advised to read about clean code, here are some useful links:
 - http://en.wikipedia.org/wiki/Code_refactoring
 - http://www.amazon.co.uk/Working-Effectively-Legacy-Robert-Martin/dp/0131177052
 
-## Unit Testing {#unit-testing}
+## Юнит-тестирование {#unit-testing}
 
-Ideally, there should be tests for any new code. However, since this is a legacy codebase which was not designed to be tested this might be a bit difficult.
+В идеале любой новый код должен иметь тесты. Однако это legacy-кодовая база, не рассчитанная на тестирование, поэтому это может быть непросто.
 
-If you want to make changes and want to make sure it's tested then focus on the minimal set of changes required to add a test.
+Если хотите внести изменения и убедиться, что они протестированы, сосредоточьтесь на минимальном наборе изменений, необходимых для добавления теста.
 
-Tests currently live in the `test` folder and they use the google test framework.
-The tests are compiled and run natively on your development machine and not on the target platform.
-This allows you to develop tests and code and actually execute it to make sure it works without needing a development board or simulator.
+Сейчас тесты находятся в папке `test` и используют фреймворк Google Test.
+Тесты компилируются и выполняются локально на вашей машине разработчика, а не на целевой платформе.
+Это позволяет разрабатывать тесты и код и реально выполнять их, чтобы убедиться в работоспособности, не нуждаясь в отладочной плате или симуляторе.
 
-This project could really do with some functional tests which test the behavior of the application.
+Проекту действительно не помешали бы функциональные тесты, проверяющие поведение приложения.
 
-All pull requests to add/improve the testability of the code or testing methods are highly sought!
+Мы очень ждём pull request, добавляющие или улучшающие тестируемость кода или методы тестирования!
 
-Note: Tests are written in C++ and linked with firmware's C code. All code is also instrumented using gcov to make test coverage analysis possible.
+Примечание: тесты написаны на C++ и компонуются с C-кодом прошивки. Весь код также инструментируется с помощью gcov, чтобы можно было анализировать покрытие тестами.
 
-### Running the Tests {#running-the-tests}
+### Запуск тестов {#running-the-tests}
 
-The tests and test build system is very simple and based off the googletest example files, it will be improved in due course. From the root folder of the project simply do:
+Тесты и система сборки тестов очень просты и основаны на примерах googletest; со временем они будут улучшены. Из корневой папки проекта просто выполните:
 
 ```
 make test
 ```
 
-You can also do:
+Также можно выполнить:
 
 ```
 make junittest
 ```
 
-This will build a set of executable files in the `obj/test` folder, one for each `*_unittest.cc` file.
-It will stop after first compile/build error. If you want it to continue with the next test module you can use `make -k test`.
+Она соберёт набор исполняемых файлов в папке `obj/test` — по одному на каждый файл `*_unittest.cc`.
+Она остановится после первой ошибки компиляции/сборки. Чтобы продолжить со следующим модулем тестов, используйте `make -k test`.
 
-After they have been executed by the make invocation, you can still run them on the command line to execute the tests and to see the test report. Test reports will also be produced in form of junit XML files, if tests are built and run with the "junittest" goal. Junit report files are saved in obj/test directory and has the following naming pattern test_name_results.xml, for example: obj/test/battery_unittest_results.xml
+После выполнения через make их по-прежнему можно запускать из командной строки, чтобы выполнить тесты и увидеть отчёт. Отчёты также создаются в виде XML-файлов junit, если тесты собираются и запускаются с целью «junittest». Файлы отчётов junit сохраняются в каталоге obj/test и имеют шаблон имени test_name_results.xml, например: obj/test/battery_unittest_results.xml
 
-You can also step-debug the tests in eclipse and you can use the GoogleTest test runner to make building and re-running the tests simple.
+Тесты также можно отлаживать по шагам в Eclipse, а средство запуска GoogleTest упрощает сборку и повторный запуск тестов.
 
-The tests are currently always compiled with debugging information enabled, there may be additional warnings, if you see any warnings please attempt to fix them and submit pull requests with the fixes.
+Сейчас тесты всегда компилируются с включённой отладочной информацией, поэтому могут появляться дополнительные предупреждения; если увидите предупреждения, попробуйте исправить их и отправьте pull request с исправлениями.
 
-Tests are verified and working with GCC 13.3.0
+Тесты проверены и работают с GCC 13.3.0
 
-## Using Git and Github {#using-git-and-github}
+## Использование Git и GitHub {#using-git-and-github}
 
-Ensure you understand the github workflow: https://guides.github.com/introduction/flow/index.html
+Убедитесь, что понимаете процесс работы на GitHub: https://guides.github.com/introduction/flow/index.html
 
-Please keep pull requests focused on one thing only, since this makes it easier to merge and test in a timely manner.
+Пожалуйста, посвящайте pull request только одной вещи — так их проще своевременно проверить и слить.
 
-If you need help with pull requests there are guides on github here:
+Если нужна помощь с pull request, руководства на GitHub здесь:
 
 https://help.github.com/articles/creating-a-pull-request/
 
-The main flow for a contributing is as follows:
+Основной процесс внесения вклада таков:
 
-1. Login to github, go to the betaflight repository and press `fork`;
-2. Then using the command line/terminal on your computer: `git clone <url to YOUR fork>`;
+1. Войдите на GitHub, перейдите в репозиторий betaflight и нажмите `fork`;
+2. Затем в командной строке/терминале на своём компьютере: `git clone <url to YOUR fork>`;
 3. `cd betaflight`;
 4. `git checkout master`;
 5. `git checkout -b my-new-code`;
-6. Make changes;
+6. Внесите изменения;
 7. `git add <files that have changed>`;
 8. `git commit`;
 9. `git push origin my-new-code`;
-10. Create pull request using github UI to merge your changes from your new branch into `betaflight/master`;
-11. Repeat from step 4 for new other changes.
+10. Создайте pull request через интерфейс GitHub, чтобы слить изменения из своей ветки в `betaflight/master`;
+11. Для новых изменений повторите с шага 4.
 
-The primary thing to remember is that separate pull requests should be created for separate branches. Never create a pull request from your `master` branch.
+Главное, что нужно помнить: для отдельных веток нужны отдельные pull request. Никогда не создавайте pull request из своей ветки `master`.
 
-Once you have created the PR,
-every new commit/push in your branch will propagate from your fork into the PR in the main github/betaflight repo.
-Checkout another branch first if you want something else.
+После создания PR
+каждый новый коммит/пуш в вашей ветке будет попадать из форка в PR в основном репозитории github/betaflight.
+Если нужно другое, сначала переключитесь на другую ветку.
 
-Push will often fail if you edit or squash commits in a branch already pushed. Never do such things after creating the PR.
+Push часто завершается ошибкой, если редактировать или объединять коммиты в уже отправленной ветке. Никогда не делайте этого после создания PR.
 
-Later, you can get the changes from the betaflight repo into your `master` branch by adding betaflight as a git remote and merging from it as follows:
+Позже можно перенести изменения из репозитория betaflight в свою ветку `master`, добавив betaflight как git-remote и слив из него так:
 
 1. `git remote add betaflight https://github.com/betaflight/betaflight.git`
 2. `git checkout master`
 3. `git fetch betaflight`
 4. `git merge betaflight/master`
-5. `git push origin master` is an optional step that will update your fork on github
+5. `git push origin master` — необязательный шаг, обновляющий ваш форк на GitHub
 
-You can also perform the git commands using the git client inside Eclipse. Refer to the Eclipse git manual.
+Команды git также можно выполнять через git-клиент внутри Eclipse. См. руководство по git в Eclipse.
 
-### Cloud Build works for Pull Requests {#cloud-build-works-for-pull-requests}
+### Облачная сборка для pull request {#cloud-build-works-for-pull-requests}
 
-If you open a pull request for the betaflight repository that contains a change that can (or rather should) be tested by other users you can simply use the cloud build. The cloud build feature in the Betaflight App allows for a user to enter the PR number and it will be built for them to be flashed. Use this for your convenience rather than attaching builds of your PR to the PR itself.
+Если вы открываете pull request для репозитория betaflight с изменением, которое могут (или, скорее, должны) протестировать другие пользователи, просто используйте облачную сборку. Функция облачной сборки в приложении Betaflight позволяет ввести номер PR, и для пользователя будет собрана прошивка для прошивки платы. Используйте это для удобства, а не прикрепляйте сборки своего PR к самому PR.
 
-### IDEs and .gitignore {#ides-and-gitignore}
+### IDE и .gitignore {#ides-and-gitignore}
 
-The project' `.gitignore` file already ignores certain artifacts from some IDEs, but if you'd like to use something else, you can set up git to ignore the necessary files at a global level (all git projects on the computer)
+Файл `.gitignore` проекта уже игнорирует некоторые артефакты отдельных IDE, но если хотите использовать другое, можно настроить глобальное игнорирование нужных файлов для git (для всех git-проектов на компьютере).
 
-It is always good to check that you haven't done this already: `git config --global --get core.excludesfile`
+Полезно сначала проверить, не сделано ли это уже: `git config --global --get core.excludesfile`
 
-For Linux/BSD/OSX: `git config --global core.excludesfile '~/.gitignore'`
+Для Linux/BSD/OSX: `git config --global core.excludesfile '~/.gitignore'`
 
-For Windows: `git config --global core.excludesfile '%USERPROFILE%\.gitignore'`
+Для Windows: `git config --global core.excludesfile '%USERPROFILE%\.gitignore'`
 
-When you `git config --global --get core.excludesfile` a second time, you should get a file location back.
+При повторном выполнении `git config --global --get core.excludesfile` вы должны получить путь к файлу.
 
-### Building a Hex File Locally {#building-a-hex-file-locally}
+### Локальная сборка hex-файла {#building-a-hex-file-locally}
 
-Given the roll out of the CLOUD BUILD platform, there is a need for those of you who want to build locally to add in the options for selecting the features you want. Whilst this has always been there in the form of the `EXTRA_FLAGS` command line parameter for `make`. The cloud building platform makes use of this parameter extensively to apply the options you select in the Betaflight App. You can do the same locally.
+С появлением платформы ОБЛАЧНОЙ СБОРКИ тем, кто собирает локально, нужно указывать параметры выбора нужных функций. Они всегда были доступны в виде параметра командной строки `EXTRA_FLAGS` для `make`. Платформа облачной сборки активно использует этот параметр, чтобы применить выбранные в приложении Betaflight параметры. То же можно делать локально.
 
-The best way to demonstrate this is to give an example:
+Лучше всего показать это на примере:
 
 ```
 make TARGET=STM32F411 EXTRA_FLAGS="-DUSE_GPS -DUSE_LED_STRIP"
 ```
 
-The above would make a F411 target hex with GPS and LED_STRIP included. Happy compiling! :). For the most part simply `make` with the MCU target will include almost everything. The exception is the lower flash MCUs, e.g. F411 and F722. These do not have the flash space for everything, so even building locally you will need to specify what you would like included.
+Команда выше соберёт hex для таргета F411 с включёнными GPS и LED_STRIP. Удачной компиляции! :). В большинстве случаев простой `make` с таргетом MCU включает почти всё. Исключение — MCU с меньшим объёмом флеш-памяти, например F411 и F722. У них не хватает места на всё, поэтому даже при локальной сборке нужно указывать, что включить.
 
 :::note
 
-Please note the use of `-D` and the `USE_`. This differs from the way in which the app displays theses options.
+Обратите внимание на использование `-D` и `USE_`. Это отличается от того, как эти параметры отображаются в приложении.
 
 :::
 
-These defines that we add, either on the command line or in the custom defines (in expert mode) in the app, are called `gates`, and include or exclude whole sections of code.
+Эти define-макросы, добавляемые в командной строке или в пользовательских define-макросах (в экспертном режиме) приложения, называются `gates` и включают или исключают целые разделы кода.
 
-If you want to locally compile the default compile time configuration for a given manufacturer you can do so by:
+Если хотите локально собрать конфигурацию времени компиляции по умолчанию для данного производителя, сделайте так:
 
 ```
 make CONFIG=BETAFLIGHTF7
 ```
 
-This will build you a target hex file that has everything baked in for that manufacturers configuration, including any default features as specified by the manufacturer.
+Так вы соберёте hex-файл таргета, в который включено всё для конфигурации этого производителя, включая функции по умолчанию, указанные производителем.

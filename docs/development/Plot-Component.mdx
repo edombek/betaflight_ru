@@ -1,32 +1,32 @@
 ---
-title: Plot Component
-sidebar_label: Plot Component
+title: Компонент Plot
+sidebar_label: Компонент Plot
 ---
 
 import Plot, { Series } from '@site/src/components/Plot';
 
-The `<Plot>` component enables **high-quality data visualizations** within the Betaflight documentation.
-Built on [**Recharts**](https://recharts.github.io/), it supports plotting of analytical functions, experimental data and lookup tables from CSV/JSON files.
-In combination with our built-in $\LaTeX$ rendering, this component is **ideal for documenting** flight control algorithms, PID tuning curves, sensor characteristics and more.
+Компонент `<Plot>` позволяет создавать **качественные визуализации данных** в документации Betaflight.
+Он построен на [**Recharts**](https://recharts.github.io/) и поддерживает построение аналитических функций, экспериментальных данных и таблиц поиска из файлов CSV/JSON.
+Вместе со встроенным рендерингом $\LaTeX$ этот компонент **идеально подходит для документирования** алгоритмов управления полётом, кривых настройки PID, характеристик датчиков и многого другого.
 
-## Basic Functions {#basic-functions}
+## Базовые функции {#basic-functions}
 
-Plot any function $f: \mathbb{R} \to \mathbb{R}$ with a simple inline definition.
+Стройте любую функцию $f: \mathbb{R} \to \mathbb{R}$ простым определением прямо в тексте.
 
 <Plot fn={(x) => x ** 2} />
 
-###### MDX Example: {#mdx-example}
+###### Пример MDX: {#mdx-example}
 
 ```tsx
-import Plot from '@site/src/components/Plot';
+import Plot from '@site/src/components/Plot'
 
-<Plot fn={(x) => x ** 2} />;
+<Plot fn={(x) => x**2} />
 ```
 
-## Multiple Series {#multiple-series}
+## Несколько рядов {#multiple-series}
 
-To plot multiple data series, use `<Series>` as child components to overlay multiple functions or datasets. Use property `label` to drive the legend.
-Line colors automatically cycle through this color pattern:
+Чтобы построить несколько рядов данных, используйте `<Series>` как дочерние компоненты, накладывая несколько функций или наборов данных. Свойство `label` задаёт подпись в легенде.
+Цвета линий автоматически чередуются по такой схеме:
 
 <span style={{ color: 'var(--plot-color-1)' }}>██</span>
 <span style={{ color: 'var(--plot-color-2)' }}>██</span>
@@ -41,74 +41,74 @@ Line colors automatically cycle through this color pattern:
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} />
 </Plot>
 
-###### MDX Example: {#mdx-example-1}
+###### Пример MDX: {#mdx-example-1}
 
 ```tsx
-import Plot, { Series } from '@site/src/components/Plot';
+import Plot, { Series } from '@site/src/components/Plot'
 
 <Plot>
   <Series label="sin(2πx)" fn={(x) => Math.sin(2 * Math.PI * x)} />
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} />
-</Plot>;
+</Plot>
 ```
 
-## Styling {#styling}
+## Оформление {#styling}
 
-You can override styling properties `color`, `strokeWidth` and `strokeDasharray` per-series.
+Для каждого ряда можно переопределить свойства оформления `color`, `strokeWidth` и `strokeDasharray`.
 
 <Plot>
   <Series label="sin(2πx)" fn={(x) => Math.sin(2 * Math.PI * x)} color="#919191ff" strokeDasharray="16 8" strokeWidth={2} />
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} color="#335e96ff" strokeWidth={8} />
 </Plot>
 
-###### MDX Example: {#mdx-example-2}
+###### Пример MDX: {#mdx-example-2}
 
 ```tsx
-import Plot, { Series } from '@site/src/components/Plot';
+import Plot, { Series } from '@site/src/components/Plot'
 
 <Plot>
   <Series label="sin(2πx)" fn={(x) => Math.sin(2 * Math.PI * x)} color="#919191ff" strokeDasharray="16 8" strokeWidth={2} />
   <Series label="cos(2πx)" fn={(x) => Math.cos(2 * Math.PI * x)} color="#335e96ff" strokeWidth={8} />
-</Plot>;
+</Plot>
 ```
 
-## Domain {#domain}
+## Область значений {#domain}
 
-Change the domain to highlight interesting ranges using `xmin` and `xmax`.
+Меняйте область с помощью `xmin` и `xmax`, чтобы выделить интересующие диапазоны.
 
 <Plot xmin={-2} xmax={2}>
   <Series label="sinc" fn={(x) => (x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x))} />
   <Series label="tanh" fn={(x) => Math.tanh(x)} />
 </Plot>
 
-###### MDX Example: {#mdx-example-3}
+###### Пример MDX: {#mdx-example-3}
 
 ```tsx
-import Plot, { Series } from '@site/src/components/Plot';
+import Plot, { Series } from '@site/src/components/Plot'
 
 <Plot xmin={-2} xmax={2}>
   <Series label="sinc" fn={(x) => (x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x))} />
   <Series label="tanh" fn={(x) => Math.tanh(x)} />
-</Plot>;
+</Plot>
 ```
 
-## Data from Files (JSON/CSV) {#data-from-files-jsoncsv}
+## Данные из файлов (JSON/CSV) {#data-from-files-jsoncsv}
 
-You can also visualize data from **CSV** and **JSON** files.
-Perfect for displaying measurement data or lookup tables.
-Point property `lookup` to the file URL to load data.
+Также можно визуализировать данные из файлов **CSV** и **JSON**.
+Идеально для отображения измеренных данных или таблиц поиска.
+Укажите в свойстве `lookup` URL файла, чтобы загрузить данные.
 
 <Plot lookup="/data/example_noise.csv" label="Noisy Data" strokeWidth={1} />
 
-###### MDX Example: {#mdx-example-4}
+###### Пример MDX: {#mdx-example-4}
 
 ```tsx
-import Plot from '@site/src/components/Plot';
+import Plot from '@site/src/components/Plot'
 
-<Plot lookup="/data/example_noise.csv" label="Noisy Data" strokeWidth={1} />;
+<Plot lookup="/data/example_noise.csv" label="Noisy Data" strokeWidth={1} />
 ```
 
-###### JSON File Structure: {#json-file-structure}
+###### Структура файла JSON: {#json-file-structure}
 
 ```tsx
 {
@@ -117,19 +117,19 @@ import Plot from '@site/src/components/Plot';
 }
 ```
 
-###### CSV File Structure: {#csv-file-structure}
+###### Структура файла CSV: {#csv-file-structure}
 
 ```tsx
-0.0, 0.0;
-0.25, 0.3;
-0.5, 0.6;
-0.75, 0.85;
-1.0, 1.0;
+0.0, 0.0
+0.25, 0.3
+0.5, 0.6
+0.75, 0.85
+1.0, 1.0
 ```
 
-## Layout {#layout}
+## Компоновка {#layout}
 
-Combine `<Plot>` with standard HTML and $\LaTeX$ rendering to build neat side-by-side views. This grid uses two plots and keeps them responsive.
+Сочетайте `<Plot>` со стандартным HTML и рендерингом $\LaTeX$, чтобы строить аккуратные виды рядом. Эта сетка использует два графика и остаётся адаптивной.
 
 export function f(x, k = 0) {
   return x * (1 + k * (1 - x) ** 2);
@@ -158,17 +158,17 @@ export function df(x, k = 0) {
   </div>
 </div>
 
-###### MDX Example: {#mdx-example-5}
+###### Пример MDX: {#mdx-example-5}
 
 ```tsx
-import Plot, { Series } from '@site/src/components/Plot';
+import Plot, { Series } from '@site/src/components/Plot'
 
 export function f(x, k = 0) {
-  return x * (1 + k * (1 - x) ** 2);
+  return x * (1 + k * (1 - x)**2)
 }
 
 export function df(x, k = 0) {
-  return 1 + k * (1 - x) ** 2 - 2 * x * k * (1 - x);
+  return 1 + k * (1 - x)**2 - 2 * x * k * (1 - x)
 }
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
@@ -188,12 +188,12 @@ export function df(x, k = 0) {
       <Series label="k=1.5" fn={(x) => df(x, 1.5)} />
     </Plot>
   </div>
-</div>;
+</div>
 ```
 
-## Sampling Density {#sampling-density}
+## Плотность выборки {#sampling-density}
 
-Lower samples are jaggier, higher samples are smoother. Compare these Plots below. To visualize samples (data points), enable the `dot` property. It is great for sparse datasets but distracting on dense ones with many samples.
+С меньшим числом выборок график более ступенчатый, с большим — более гладкий. Сравните графики ниже. Чтобы показать выборки (точки данных), включите свойство `dot`. Это отлично для разреженных наборов данных, но отвлекает на плотных с большим числом выборок.
 
 export function g(x) {
   return Math.exp(-4 * x) * Math.sin(16 * x);
@@ -210,13 +210,13 @@ export function g(x) {
   </div>
 </div>
 
-###### MDX Example: {#mdx-example-6}
+###### Пример MDX: {#mdx-example-6}
 
 ```tsx
-import Plot, { Series } from '@site/src/components/Plot';
+import Plot, { Series } from '@site/src/components/Plot'
 
 export function g(x) {
-  return Math.exp(-4 * x) * Math.sin(16 * x);
+  return Math.exp(-4 * x) * Math.sin(16 * x)
 }
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
@@ -228,28 +228,28 @@ export function g(x) {
     <h6 className="text-center">High Samples (50)</h6>
     <Plot fn={g} samples={50} dot={true} />
   </div>
-</div>;
+</div>
 ```
 
-## Property Defaults {#property-defaults}
+## Значения свойств по умолчанию {#property-defaults}
 
-| Property          | Default        | Description                                                      |
-| ----------------- | -------------- | ---------------------------------------------------------------- |
-| `fn`              | —              | `(x: number) => number` function to sample across `[xmin, xmax]` |
-| `lookup`          | —              | URL to JSON/CSV data file                                        |
-| `xmin`            | `0`            | Lower bound for sampling and axis domain                         |
-| `xmax`            | `1`            | Upper bound for sampling and axis domain                         |
-| `samples`         | `100`          | Number of sample points for `fn`                                 |
-| `label`           | `y-#`          | Legend text for the series                                       |
-| `color`           | cycles         | Line color (CSS color value)                                     |
-| `strokeWidth`     | `4`            | Line thickness in pixels                                         |
-| `strokeDasharray` | `"0"`          | Dash pattern (e.g., `"8 4"` or `"0"` for solid)                  |
-| `dot`             | `false`        | Show data points as dots                                         |
-| `id`              | auto-generated | Unique identifier for the series                                 |
+| Свойство          | По умолчанию | Описание                                                        |
+| ----------------- | ------------ | --------------------------------------------------------------- |
+| `fn`              | —            | функция `(x: number) => number` для выборки на `[xmin, xmax]`   |
+| `lookup`          | —            | URL файла данных JSON/CSV                                       |
+| `xmin`            | `0`          | Нижняя граница выборки и области оси                            |
+| `xmax`            | `1`          | Верхняя граница выборки и области оси                           |
+| `samples`         | `100`        | Число точек выборки для `fn`                                    |
+| `label`           | `y-#`        | Текст подписи ряда в легенде                                    |
+| `color`           | циклы        | Цвет линии (значение цвета CSS)                                 |
+| `strokeWidth`     | `4`          | Толщина линии в пикселях                                        |
+| `strokeDasharray` | `"0"`        | Шаблон штрихов (например, `"8 4"` или `"0"` для сплошной линии) |
+| `dot`             | `false`      | Показывать точки данных точками                                 |
+| `id`              | авто         | Уникальный идентификатор ряда                                   |
 
-## Tips {#tips}
+## Советы {#tips}
 
-- Place data files under `static/` (e.g., `static/lut/test.csv`) so they are served at the same path in production.
-- Prefer `lookup` for measured data and `fn` for analytic expressions.
-- Keep `samples` modest for heavy pages; the default of 100 points is usually plenty.
-- Use `dot` sparingly; it is great for sparse datasets and distracting on dense ones.
+- Размещайте файлы данных в `static/` (например, `static/lut/test.csv`), чтобы в продакшене они отдавались по тому же пути.
+- Для измеренных данных предпочитайте `lookup`, для аналитических выражений — `fn`.
+- Для тяжёлых страниц не увеличивайте `samples`; значения по умолчанию в 100 точек обычно достаточно.
+- Используйте `dot` умеренно: это отлично для разреженных наборов данных и отвлекает на плотных.

@@ -1,11 +1,11 @@
-# Parameter Group Reference {#parameter-group-reference}
+# Справочник групп параметров {#parameter-group-reference}
 
-This page lists all Parameter Groups (PGs) registered in Betaflight firmware master. PGs are Betaflight's configuration storage system — each group maps a C struct to a persistent ID stored in EEPROM.
+На этой странице перечислены все группы параметров (PG), зарегистрированные в master-ветке прошивки Betaflight. PG — система хранения конфигурации Betaflight: каждая группа сопоставляет структуру C постоянному ID в EEPROM.
 
-For the full rules on PG design and versioning see [Parameter Groups](/docs/development/ParameterGroups).
+Полные правила проектирования и версионирования PG см. в разделе [Группы параметров](/docs/development/ParameterGroups).
 
 :::info
-This table is generated from firmware source by `scripts/extract-pg-msp.js`. To regenerate after a firmware update:
+Эта таблица генерируется из исходного кода прошивки скриптом `scripts/extract-pg-msp.js`. Чтобы перегенерировать её после обновления прошивки:
 
 ```bash
 node scripts/extract-pg-msp.js --firmware-path <path-to-betaflight-repo>
@@ -13,13 +13,13 @@ node scripts/extract-pg-msp.js --firmware-path <path-to-betaflight-repo>
 
 :::
 
-## Parameter Group Table {#parameter-group-table}
+## Таблица групп параметров {#parameter-group-table}
 
 <!-- PG_TABLE_START -->
 
 _Generated from firmware commit: `897cf61e7bdf4278d03ced50b8cc8075d79c400a`_
 
-| ID   | Name                             | Struct Type                  | PG Version            | Source File                          |
+| ID   | Имя                              | Тип структуры                | Версия PG             | Исходный файл                        |
 | ---- | -------------------------------- | ---------------------------- | --------------------- | ------------------------------------ |
 | 1    | PG_FAILSAFE_CONFIG               | failsafeConfig_t             | 2                     | src/main/flight/failsafe.c           |
 | 2    | PG_BOARD_ALIGNMENT               | boardAlignment_t             | 1                     | src/main/sensors/boardalignment.c    |
@@ -167,27 +167,27 @@ _Generated from firmware commit: `897cf61e7bdf4278d03ced50b8cc8075d79c400a`_
 
 <!-- PG_TABLE_END -->
 
-## How to Add a New Parameter Group {#how-to-add-a-new-parameter-group}
+## Как добавить новую группу параметров {#how-to-add-a-new-parameter-group}
 
-Follow these steps when adding new persistent configuration to firmware:
+При добавлении новой постоянной конфигурации в прошивку выполните следующие шаги:
 
-### 1. Reserve a PG ID {#1-reserve-a-pg-id}
+### 1. Зарезервируйте ID группы PG {#1-reserve-a-pg-id}
 
-Add a `#define` to `src/main/pg/pg_ids.h`. Choose a value in the appropriate range:
+Добавьте `#define` в `src/main/pg/pg_ids.h`. Выберите значение в подходящем диапазоне:
 
-- `1–255` — legacy Cleanflight/Betaflight core (avoid; range is mostly full)
-- `256–499` — Cleanflight v2 specific
-- `500–2044` — Betaflight specific (use this range for new groups)
-- `2045–4095` — OSD configuration
+- `1–255` — ядро legacy Cleanflight/Betaflight (избегайте: диапазон почти заполнен);
+- `256–499` — специфично для Cleanflight v2;
+- `500–2044` — специфично для Betaflight (используйте этот диапазон для новых групп);
+- `2045–4095` — конфигурация OSD.
 
 ```c
 // In src/main/pg/pg_ids.h
 #define PG_MY_NEW_CONFIG  562  // example only — choose an unallocated ID from the table above
 ```
 
-### 2. Define the Struct {#2-define-the-struct}
+### 2. Определите структуру {#2-define-the-struct}
 
-Add the struct type and its default values in your feature's header file:
+Добавьте тип структуры и значения по умолчанию в заголовочный файл своей функции:
 
 ```c
 // In src/main/feature/my_feature.h
@@ -199,9 +199,9 @@ typedef struct myNewConfig_s {
 PG_DECLARE(myNewConfig_t, myNewConfig)
 ```
 
-### 3. Register the PG {#3-register-the-pg}
+### 3. Зарегистрируйте группу PG {#3-register-the-pg}
 
-Register the PG in the corresponding `.c` file using the appropriate macro:
+Зарегистрируйте PG в соответствующем `.c`-файле с помощью подходящего макроса:
 
 ```c
 // In src/main/feature/my_feature.c
@@ -216,7 +216,7 @@ static const myNewConfig_t pgResetTemplate_myNewConfig = {
 };
 ```
 
-Use `PG_REGISTER_WITH_RESET_FN` if the defaults require runtime computation:
+Используйте `PG_REGISTER_WITH_RESET_FN`, если значения по умолчанию требуют вычисления во время выполнения:
 
 ```c
 PG_REGISTER_WITH_RESET_FN(myNewConfig_t, myNewConfig, PG_MY_NEW_CONFIG, 0);
@@ -227,21 +227,21 @@ void pgResetFn_myNewConfig(myNewConfig_t *config) {
 }
 ```
 
-### 4. Bump the PG Version on Breaking Changes {#4-bump-the-pg-version-on-breaking-changes}
+### 4. Повышайте версию PG при несовместимых изменениях {#4-bump-the-pg-version-on-breaking-changes}
 
-If you change the struct layout (add, remove, or reorder fields), increment the PG version:
+Если вы меняете структуру (добавляете, удаляете или переупорядочиваете поля), увеличьте версию PG:
 
 ```c
 PG_REGISTER_WITH_RESET_TEMPLATE(myNewConfig_t, myNewConfig, PG_MY_NEW_CONFIG, 1);
 //                                                                              ^ bumped from 0
 ```
 
-Betaflight will reset the PG to defaults when the stored version does not match. For backwards-compatible additions (adding fields at the end), version bumping is optional but recommended.
+Betaflight сбросит PG к значениям по умолчанию, если сохранённая версия не совпадает. Для обратно совместимых дополнений (добавления полей в конец) повышение версии необязательно, но рекомендуется.
 
-### 5. Add CLI Settings {#5-add-cli-settings}
+### 5. Добавьте настройки CLI {#5-add-cli-settings}
 
-Expose settings via CLI by adding entries to `src/main/cli/settings.c` using the `LOOKUP_TABLE_ENTRY` / `DEFINE_SETTING` macros. See existing entries in that file for examples.
+Чтобы открыть настройки через CLI, добавьте записи в `src/main/cli/settings.c` с помощью макросов `LOOKUP_TABLE_ENTRY` / `DEFINE_SETTING`. Примеры см. в существующих записях этого файла.
 
-### Further Reading {#further-reading}
+### Дополнительные материалы {#further-reading}
 
-See [Parameter Groups](/docs/development/ParameterGroups) for the complete specification and design rules.
+Полную спецификацию и правила проектирования см. в разделе [Группы параметров](/docs/development/ParameterGroups).
