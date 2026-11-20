@@ -1,43 +1,44 @@
 ---
 sidebar_position: 0
-sidebar_label: Welcome!
+sidebar_label: Добро пожаловать!
 ---
 
-# Welcome to the Wiki
+# Добро пожаловать в вики {#welcome-to-the-wiki}
 
-## Find everything betaflight related
+## Всё о Betaflight в одном месте {#find-everything-betaflight-related}
 
-You may or may not know that there was an old GitHub wiki. On one hand, it was a great resource to find
-all sorts of info... on the other, it was pretty clunky, outdated and hard to maintain. So we decided to
-upgrade it to a new, more modern support section, which you're currently reading!
+Возможно, вы знаете, что раньше существовала старая вики на GitHub. С одной стороны, это был отличный источник
+самой разной информации… с другой — она была довольно неуклюжей, устаревшей и сложной в поддержке. Поэтому мы решили
+заменить её новым, более современным разделом поддержки, который вы сейчас читаете!
 
-:::caution Work in progress
+:::caution Работа продолжается
 
-This support section is still new and is very much a work in progress. Pages going to be added, updated and improved
-pretty every day in the weeks to come. So if you're missing something, please be patient. It will come!
-You can also help us out, check out the `#documentation` channel on the
-[Discord server](https://discord.betaflight.com/invite) for more info.
+Этот раздел поддержки ещё новый, и работа над ним активно продолжается. В ближайшие недели страницы будут
+добавляться, обновляться и улучшаться практически каждый день. Если вам чего-то не хватает, наберитесь терпения.
+Это обязательно появится!
+Вы также можете помочь нам: загляните в канал `#documentation` на
+[сервере Discord](https://discord.betaflight.com/invite), чтобы узнать подробности.
 
 :::
 
-## What's new?
+## Что нового? {#whats-new}
 
-The new support section is built with [Docusaurus](https://docusaurus.io/), which is far better than what the
-GitHub Wiki feature offers. It's a lot more modern, easier to maintain and has a lot more features. Plus,
-I'd say that it looks a lot better too.
+Новый раздел поддержки построен на [Docusaurus](https://docusaurus.io/), который гораздо лучше того, что
+предлагает вики GitHub. Он намного современнее, проще в поддержке и имеет гораздо больше возможностей. К тому же,
+скажем откровенно, он выглядит намного лучше.
 
-We're planning on writing nearly every page from scratch, so that we can make sure that the information
-is up to date and correct. This does mean that we're going to be missing a lot of pages for a little while.
+Мы планируем написать почти каждую страницу с нуля, чтобы информация была
+актуальной и правильной. Из-за этого какое-то время многих страниц будет не хватать.
 
-## How to use
+## Как пользоваться {#how-to-use}
 
-Support is split up into different sections. You can find the sidebar on the left side of the page,
-which contains links to all the different sections. You can also use the search bar at the top of the
-page to search for a specific word or phrase
+Поддержка разделена на несколько разделов. Слева на странице находится боковая панель
+со ссылками на все разделы. Также можно воспользоваться строкой поиска в верхней части
+страницы, чтобы найти нужное слово или фразу
 
-## How to contribute
+## Как помочь {#how-to-contribute}
 
-If you want to help out, you can do so by creating a pull request on the [GitHub repo](https://github.com/betaflight/betaflight.com). You can find a reference
-page for writing MDX with the features we use, and if you're still not sure how to do something, you can
-ask in the `#documentation` channel on the [Discord server](https://discord.betaflight.com/invite) as we
-mentioned above
+Если вы хотите помочь, создайте pull-запрос в [репозитории GitHub](https://github.com/betaflight/betaflight.com). Там есть справочная
+страница по написанию MDX с используемыми нами возможностями, а если что-то всё ещё непонятно, можно
+спросить в канале `#documentation` на [сервере Discord](https://discord.betaflight.com/invite), как
+упоминалось выше

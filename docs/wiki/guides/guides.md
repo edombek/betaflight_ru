@@ -1,33 +1,33 @@
 ---
 sidebar_position: 0
-sidebar_label: Guides
+sidebar_label: Руководства
 ---
 
-# Information for Betaflight Pilots
+# Информация для пилотов Betaflight {#information-for-betaflight-pilots}
 
-Our **[Current guides](/docs/category/current)** apply to recent versions of Betaflight. Some need updating, but most should be relevant and helpful.
+Наши **[актуальные руководства](/docs/category/current)** относятся к последним версиям Betaflight. Некоторые из них нужно обновить, но большинство остаются полезными и по-прежнему применимы.
 
-4.5 users may want to check out:
+Пользователям 4.5 стоит посмотреть:
 
-- [Betaflight 4.5 release notes](/docs/wiki/release/Betaflight-4-5-Release-Notes)
-- [GPS Rescue guide](/docs/wiki/guides/current/GPS-Rescue)
-- [Updated Failsafe notes](/docs/wiki/guides/current/Failsafe)
-- [Magnetometer information](/docs/wiki/guides/current/Magnetometer)
+- [Примечания к выпуску Betaflight 4.5](/docs/wiki/release/Betaflight-4-5-Release-Notes)
+- [Руководство по GPS Rescue](/docs/wiki/guides/current/GPS-Rescue)
+- [Обновлённые заметки о Failsafe](/docs/wiki/guides/current/Failsafe)
+- [Информация о магнитометре](/docs/wiki/guides/current/Magnetometer)
 
-The **[Archive](/docs/category/archive)** contains deprecated documents that are being kept purely for historical reasons. They are either:
+**[Архив](/docs/category/archive)** содержит устаревшие документы, которые хранятся исключительно по историческим причинам. Они либо:
 
-- so old as to be irrelevant,
-- inaccurate,
-- incomplete, or
-- refer to software code that is no longer active.
+- настолько стары, что потеряли актуальность,
+- неточны,
+- неполны, либо
+- относятся к программному коду, который больше не используется.
 
 :::caution
-All information here is a work in progress.
-Please let us know if anything is incorrect, or needs updating.
-If something is missing, please be patient. It will come!
+Вся информация здесь — работа в процессе.
+Сообщайте нам, если что-то неверно или требует обновления.
+Если чего-то не хватает, наберитесь терпения. Это обязательно появится!
 :::
 
 :::note
-To contribute to this resource, or provide feedback, please join the `#documentation` channel on our
-[Discord server](https://discord.betaflight.com/invite) for more info.
+Чтобы помочь этому ресурсу или оставить отзыв, присоединяйтесь к каналу `#documentation` на нашем
+[сервере Discord](https://discord.betaflight.com/invite), чтобы узнать подробности.
 :::
