@@ -1,16 +1,16 @@
 # Статус перевода
 
-Обновлено: 2026-11-18
+Обновлено: 2026-11-20
 
 ## Сейчас
 
-- **Этап:** 2 — основной контент вики
+- **Этап:** 8 — финальная вычитка (все фазы контента переведены)
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 173 / 383 md-файлов (45%), 36 681 / 62 935 строк (58%)
+- **Переведено:** 379 / 383 md-файлов (99%), 62 473 / 62 724 строк (100%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
-- **Следующий шаг:** фаза 5 — `docs/wiki/boards` (151 файл, 13 331 строка)
+- **Следующий шаг:** финальная вычитка, страницы `src/pages`, две отстающие платы `docs/wiki/boards/archive`
 
 ## Прогресс по фазам
 
@@ -21,10 +21,10 @@
 | 2    | `wiki/getting-started`, `wiki/app`                       |    32 |     32 | готово   |
 | 3    | `wiki/guides/current`                                    |    94 |     94 | готово   |
 | 4    | `wiki/tuning`, `wiki/release`, `wiki/guides/archive`     |    38 |     38 | готово   |
-| 5    | `wiki/boards`                                            |   151 |      0 | в работе |
-| 6    | `development`                                            |    56 |      0 | ожидает  |
-| 7    | `sponsors`, `blog`, `src/pages`, компоненты              |    11 |      9 | в работе |
-| 8    | Финальная вычитка, поиск, вёрстка                        |     — |      — | ожидает  |
+| 5    | `wiki/boards`                                            |   151 |    149 | почти    |
+| 6    | `development`                                            |    56 |     56 | готово   |
+| 7    | `sponsors`, `blog`, `src/pages`, компоненты              |    11 |     10 | почти    |
+| 8    | Финальная вычитка, поиск, вёрстка                        |     — |      — | в работе |
 
 ## Блокеры
 
@@ -56,3 +56,6 @@
 - 2026-11-18 — семнадцатый батч `docs/wiki/release/older` (3.0, 3.1, 3.2, 3.4); `anchors.mjs` проставил 268 якорей, verify с 1 допустимым предупреждением (список значений протоколов), build OK, коммит `e36af5f`. Фаза `release` — 12/12 файлов.
 - 2026-11-18 — восемнадцатый батч `docs/wiki/tuning` (6 файлов: 3.4, 3.5, 4.0, 4.1, 4.2, 4.3); якоря расставлены, verify и build OK, коммиты `edc6d25`, `5e90d3d`, `9ef0a8e`, `45b6ef2`. Фаза `tuning` — 6/6 файлов.
 - 2026-11-18 — девятнадцатый батч `docs/wiki/guides/archive`: 16 малых страниц (`6ecac76`), затем крупные `DSHOT-ESC-Protocol-3-1`, `Gyro-And-Dterm-Filtering-Recommendations-3-1`, `Betaflight-4.0-CLI-commands`, `Betaflight-4.5-CLI-commands` (`98310a3`); якоря расставлены, verify и build OK. Фаза `guides/archive` — 20/20 файлов.
+- 2026-11-18 — фаза `docs/wiki/boards`: актуальные платы (`6bdade9`), legacy (`2e250b2`), малые (`26e0505`), средние (`5b74743`) и оставшиеся страницы архива (`c96338a`); якоря расставлены, verify и build OK. Переведено 149/151 файлов; 2 старых платы HAKRCF405/HAKRCF722 в архиве ниже порога `inventory` (тонкие обёртки).
+- 2026-11-19 — фаза `docs/development`: малые страницы (`b76af51`), формат конфигурации/Atomic Barrier/EXST (`ddecdc9`), сборка и отладка (`91375ed`), API/OSD/Docker (`b756a47`), Parameter Groups и Plot Component (`ffe9d34`), сборка/отладка/SITL/MDX-справочник (`b5d8515`), стиль кодирования/создание конфигурации/стандарт разъёмов (`438e20e`); verify и build OK. Фаза `development` — 56/56 файлов.
+- 2026-11-20 — завершающий батч `development`: `API/Dshot.mdx`, `Git.md`, `Defines.md`, `Blackbox-Internals.md`, `autopilot/SITL_Autopilot_Testing_Gazebo.md`, `manufacturer/manufacturer-design-guidelines.md`, `MSP-Protocol-Reference-Dev.md`; плюс `docs/sponsors/sponsors.mdx` и `partners.mdx` (`7e8e634`). MSP — 129 допустимых предупреждений (идентификаторы в таблицах), Blackbox — 1 (шаблон лога), остальные — 0; якоря проставлены, build OK.
