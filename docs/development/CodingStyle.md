@@ -1,24 +1,24 @@
-# Coding Style {#coding-style}
+# Стиль кодирования {#coding-style}
 
-## General {#general}
+## Общие сведения {#general}
 
-This document overrides the original Baseflight and Cleanflight styles that were referenced before.
+Этот документ заменяет исходные стили Baseflight и Cleanflight, на которые ссылались ранее.
 
-This document has taken inspiration from that style, from Eclipse defaults and from Linux, as well as from some Betaflight developers and existing code.
+Этот документ вдохновлён тем стилем, настройками Eclipse по умолчанию, Linux, а также некоторыми разработчиками Betaflight и существующим кодом.
 
-There are not so many changes from the old style, if you managed to find it.
+От старого стиля изменений не так много — если вам удалось его найти.
 
-# Formatting Style {#formatting-style}
+# Стиль форматирования {#formatting-style}
 
-## Indentation {#indentation}
+## Отступы {#indentation}
 
-[1TBS](<https://en.wikipedia.org/wiki/Indentation_style#Variant:_1TBS_(OTBS)>) (based K&R) indent style with 4 space indent, NO hard tabs (all tabs replaced by spaces).
+[1TBS](<https://en.wikipedia.org/wiki/Indentation_style#Variant:_1TBS_(OTBS)>) (на основе K&R) с отступом в 4 пробела, БЕЗ жёстких табуляций (все табуляции заменяются пробелами).
 
-## Tool support {#tool-support}
+## Поддержка инструментов {#tool-support}
 
-Any of these tools can get you pretty close:
+Любой из этих инструментов приблизит вас к результату:
 
-Eclipse built in "K&R" style, after changing the indent to 4 spaces and change Braces after function declarations to Next line.
+Встроенный в Eclipse стиль «K&R» после смены отступа на 4 пробела и переноса скобок после объявлений функций на следующую строку.
 
 ```
 astyle --style=kr --indent=spaces=4 --min-conditional-indent=0 --max-instatement-indent=80 --pad-header --pad-oper --align-pointer=name --align-reference=name --max-code-length=120 --convert-tabs --preserve-date --suffix=none --mode=c
@@ -28,18 +28,18 @@ astyle --style=kr --indent=spaces=4 --min-conditional-indent=0 --max-instatement
 indent -kr -i4 -nut
 ```
 
-(the options for these commands can be tuned more to comply even better)
+(параметры этих команд можно дополнительно настроить для ещё лучшего соответствия)
 
-Note: These tools are not authoritative.
-Sometimes, for example, you may want other columns and line breaks so it looks like a matrix.
+Примечание: эти инструменты не являются истиной в последней инстанции.
+Иногда, например, могут понадобиться другие колонки и переносы, чтобы получилось похоже на матрицу.
 
-Note2: The Astyle settings have been tested and will produce a nice result. Many files will be changed, mostly to the better but maybe not always, so use with care.
+Примечание 2: настройки Astyle протестированы и дают хороший результат. Изменится много файлов, в основном к лучшему, но, возможно, не всегда, поэтому применяйте осторожно.
 
-## Curly Braces {#curly-braces}
+## Фигурные скобки {#curly-braces}
 
-### Functions {#functions}
+### Функции {#functions}
 
-Functions shall have the opening and closing braces at the beginning of the next line, and followed by a line break.
+У функций открывающая и закрывающая скобки должны стоять в начале следующей строки, после чего идёт перенос строки.
 
 ```
 int function(int x)
@@ -48,15 +48,15 @@ int function(int x)
 }
 ```
 
-### Non-function statement blocks {#non-function-statement-blocks}
+### Блоки операторов, не являющиеся функциями {#non-function-statement-blocks}
 
-#### Opening braces {#opening-braces}
+#### Открывающие скобки {#opening-braces}
 
-All non-function statement blocks (i.e. `if`, ` switch`, `for`, as well as any others) shall have the opening brace last on the same line, with the following statement on the next line.
+Во всех блоках операторов, не являющихся функциями (то есть `if`, ` switch`, `for` и любых других), открывающая скобка должна быть последней в той же строке, а следующий оператор — на следующей строке.
 
-#### Closing braces {#closing-braces}
+#### Закрывающие скобки {#closing-braces}
 
-Closing braces shall be but on the line after the last statement in the block.
+Закрывающая скобка должна стоять в строке после последнего оператора блока.
 
 ```
 if (x is true) {
@@ -78,7 +78,7 @@ default:
 }
 ```
 
-If the closing brace is followed by an `else` or `else if` that shall be on the same line, again with the opening brace on the same line.
+Если за закрывающей скобкой следует `else` или `else if`, они должны быть в той же строке, и открывающая скобка снова в той же строке.
 
 ```
 if (x is true) {
@@ -90,26 +90,26 @@ if (x is true) {
 }
 ```
 
-### Braces are required {#braces-are-required}
+### Скобки обязательны {#braces-are-required}
 
-Omission of "unnecessary" braces in cases where an `if` or `else` block consists only of a single statement is not permissible in any case. These "single statement blocks" are future bugs waiting to happen when more statements are added without enclosing the block in braces.
+Пропуск «ненужных» скобок, когда блок `if` или `else` состоит только из одного оператора, недопустим ни в каком случае. Такие «блоки из одного оператора» — будущие ошибки, которые появятся, когда добавят ещё операторы, не заключив блок в скобки.
 
-## Spaces {#spaces}
+## Пробелы {#spaces}
 
-Use a space after (most) keywords. The notable exceptions are sizeof, typeof, alignof, and **attribute**, which look somewhat like functions (and are usually used with parentheses).
-So use a space after these keywords:
+Ставьте пробел после (большинства) ключевых слов. Заметные исключения — sizeof, typeof, alignof и **attribute**: они выглядят как функции (и обычно используются со скобками).
+Поэтому ставьте пробел после этих ключевых слов:
 
 ```
 if, switch, case, for, do, while
 ```
 
-but not with sizeof, typeof, alignof, or **attribute**. E.g.,
+но не после sizeof, typeof, alignof или **attribute**. Например,
 
 ```
 s = sizeof(struct file);
 ```
 
-When declaring pointer data or a function that returns a pointer type, the preferred use of '\*' is adjacent to the data name or function name and not adjacent to the type name. Examples:
+При объявлении указателя или функции, возвращающей тип-указатель, предпочтительно ставить '\*' рядом с именем данных или функции, а не рядом с именем типа. Примеры:
 
 ```
 char *linux_banner;
@@ -117,37 +117,37 @@ memparse(char *ptr, char **retptr);
 char *match_strdup(substring_t *s);
 ```
 
-Use one space around (on each side of) most binary and ternary operators, such as any of these:
+Ставьте по одному пробелу вокруг (с каждой стороны) большинства бинарных и тернарных операторов, например:
 
 ```
 =  +  -  <  >  *  /  %  |  &  ^  \<=  >=  ==  !=  ?  :
 ```
 
-but no space after unary operators:
+но без пробела после унарных операторов:
 
 ```
 &  *  +  -  ~  !  sizeof  typeof  alignof  __attribute__  defined
 ```
 
-no space before the postfix increment & decrement unary operators:
+без пробела перед постфиксными унарными операторами инкремента и декремента:
 
 ```
 ++  --
 ```
 
-no space after the prefix increment & decrement unary operators:
+без пробела после префиксных унарных операторов инкремента и декремента:
 
 ```
 ++  --
 ```
 
-and no space around the '.' and "->" structure member operators.
+и без пробелов вокруг операторов доступа к членам структуры '.' и "->".
 
-'\*' and '&', when used for pointer and reference, shall have no space between it and the following variable name.
+'\*' и '&' при использовании для указателя и ссылки не должны иметь пробела между собой и следующим именем переменной.
 
 ## typedef {#typedef}
 
-enums that do not have a count or some other form of terminator element shall have a comma after their last element:
+Перечисления без счётчика или другого завершающего элемента должны иметь запятую после последнего элемента:
 
 ```
 typedef enum {
@@ -158,10 +158,10 @@ typedef enum {
 } mspResult_e;
 ```
 
-This ensures that, if more elements are added at a later stage, only the additional lines show up in the review, making it easier to review.
+Это гарантирует, что при добавлении новых элементов позже в ревью появятся только добавленные строки, что упрощает проверку.
 
-enums with a count should have that count declared as the last item in the enumeration list,
-so that it is automatically maintained, e.g.:
+В перечислениях со счётчиком этот счётчик следует объявлять последним элементом списка,
+чтобы он поддерживался автоматически, например:
 
 ```
 typedef enum {
@@ -172,9 +172,9 @@ typedef enum {
 } pidControllerType_e;
 ```
 
-It shall not be calculated afterwards, e.g. using PID_CONTROLLER_LUX_FLOAT + 1;
+Его не следует вычислять после, например как PID_CONTROLLER_LUX_FLOAT + 1;
 
-typedef struct definitions should include the struct name, so that the type can be forward referenced, that is in:
+Определения typedef struct должны включать имя структуры, чтобы на тип можно было ссылаться заранее, то есть в:
 
 ```
 typedef struct motorMixer_s {
@@ -184,69 +184,69 @@ typedef struct motorMixer_s {
 } motorMixer_t;
 ```
 
-the motorMixer_s name is required.
+имя motorMixer_s обязательно.
 
-# Variables {#variables}
+# Переменные {#variables}
 
-## Naming {#naming}
+## Именование {#naming}
 
-Generally, descriptive lowerCamelCase names are preferred for function names, variables, arguments, etc.
-For configuration variables that are user accessible via CLI or similar, all_lowercase with underscore is preferred.
+Обычно для имён функций, переменных, аргументов и т. п. предпочтительны описательные имена в lowerCamelCase.
+Для переменных конфигурации, доступных пользователю через CLI или подобное, предпочтителен all_lowercase с подчёркиваниями.
 
-Variable names should be nouns.
+Имена переменных должны быть существительными.
 
-Simple temporary variables with a very small scope may be short where it aligns with common practice.
-Such as "i" as a temporary counter in a `for` loop, like `for (int i = 0; i < 4; i++)`.
-Using "temporaryCounter" in that case would not improve readability.
+Простые временные переменные с очень малой областью видимости могут быть короткими, если это соответствует общепринятой практике.
+Например, «i» как временный счётчик в цикле `for`, вроде `for (int i = 0; i < 4; i++)`.
+Использование «temporaryCounter» в этом случае не улучшило бы читаемость.
 
-## Declarations {#declarations}
+## Объявления {#declarations}
 
-Avoid global variables.
+Избегайте глобальных переменных.
 
-Variables should be declared at the top of the smallest scope where the variable is used.
-Variable re-use should be avoided - use distinct variables when their use is unrelated.
-One blank line should follow the declaration(s).
+Переменные следует объявлять в начале наименьшей области видимости, где они используются.
+Следует избегать повторного использования переменных — используйте разные переменные, когда их назначение не связано.
+После объявления(й) должна идти одна пустая строка.
 
-Hint: Sometimes you can create a block, i.e. add curly braces, to reduce the scope further.
-For example to limit variable scope to a single `case` branch.
+Подсказка: иногда можно создать блок, то есть добавить фигурные скобки, чтобы ещё уменьшить область видимости.
+Например, ограничить область видимости переменной одной ветвью `case`.
 
-Variables with limited use may be declared at the point of first use. It makes PR-review easier (but that point is lost if the variable is used everywhere anyway).
+Переменные с ограниченным использованием можно объявлять в месте первого использования. Это упрощает ревью PR (но преимущество теряется, если переменная всё равно используется везде).
 
-## Initialisation {#initialisation}
+## Инициализация {#initialisation}
 
-The pattern with "lazy initialisation" may be advantageous in the Configurator to speed up the start when the initialisation is "expensive" in some way.
-In the FC, however, it’s always better to use some milliseconds extra before take-off than to use them while flying.
+Схема с «ленивой инициализацией» может быть выгодна в Configurator, чтобы ускорить запуск, когда инициализация чем-то «дорога».
+Однако в полётном контроллере всегда лучше потратить лишние миллисекунды до взлёта, чем во время полёта.
 
-So don't use "lazy initialisation".
+Поэтому не используйте «ленивую инициализацию».
 
-An explicit "init" function, is preferred.
+Предпочтительна явная функция «init».
 
-## Data types {#data-types}
+## Типы данных {#data-types}
 
-Be aware of the data types you use and do not trust implicit type casting to be correct.
+Следите за используемыми типами данных и не полагайтесь на корректность неявного приведения типов.
 
-Angles are sometimes represented as degrees in a float. Sometimes as decidegrees in a uint8_t.
-You have been warned.
+Углы иногда представляются в градусах во float. Иногда — в десятых долях градуса в uint8_t.
+Вы предупреждены.
 
-Avoid implicit double conversions and only use float-argument functions.
+Избегайте неявных преобразований в double и используйте только функции с аргументами float.
 
-Check .map file to make sure no conversions sneak in, and use -Wdouble-promotion warning for the compiler
+Проверяйте .map-файл, чтобы убедиться, что преобразования не просочились, и включите предупреждение компилятора -Wdouble-promotion.
 
-Instead of `sin()` and `cos()`, use `sin_approx()` and `cos_approx()` from common/math.h.
+Вместо `sin()` и `cos()` используйте `sin_approx()` и `cos_approx()` из common/math.h.
 
-Float constants should be defined with "f" suffix, like 1.0f and 3.1415926f, otherwise double conversion might occur.
+Константы float следует записывать с суффиксом «f», например 1.0f и 3.1415926f, иначе может произойти преобразование в double.
 
-# Functions {#functions-1}
+# Функции {#functions-1}
 
-## Naming {#naming-1}
+## Именование {#naming-1}
 
-Methods that return a boolean should be named as a question, and should not change any state. e.g. 'isOkToArm()'.
+Методы, возвращающие boolean, следует называть в форме вопроса, и они не должны менять состояние. Например, 'isOkToArm()'.
 
-Methods should have verb or verb-phrase names, like deletePage or save. Tell the system to 'do' something 'with' something. e.g. deleteAllPages(pageList).
+Имена методов должны быть глаголами или глагольными фразами, например deletePage или save. Говорите системе «сделать» что-то «с» чем-то. Например, deleteAllPages(pageList).
 
-Non-static functions should be prefixed by their class. Eg baroUpdate and not updateCompass .
+Нестатические функции должны иметь префикс своего класса. Например, baroUpdate, а не updateCompass.
 
-Groups of functions acting on an 'object' should share the same prefix, e.g.
+Группы функций, работающих с «объектом», должны иметь общий префикс, например
 
 ```
 float biQuadFilterApply(...);
@@ -254,7 +254,7 @@ void biQuadFilterInit(...);
 boolean biQuadIsReady();
 ```
 
-rather than
+а не
 
 ```
 float applyBiQuadFilter(...);
@@ -262,34 +262,34 @@ void newBiQuadLpf(...);
 boolean isBiQuadReady();
 ```
 
-## Parameter order {#parameter-order}
+## Порядок параметров {#parameter-order}
 
-Data should move from right to left, as in `memcpy(void *dst, const void *src, size_t size)`.
-This also mimics the assignment operator (e.g. dst = src;)
+Данные должны перемещаться справа налево, как в `memcpy(void *dst, const void *src, size_t size)`.
+Это также повторяет оператор присваивания (например, dst = src;)
 
-When a group of functions act on an 'object' then that object should be the first parameter for all the functions, e.g.:
+Когда группа функций работает с «объектом», этот объект должен быть первым параметром всех функций, например:
 
 ```
 float biQuadFilterApply(biquad_t *state, float sample);
 void biQuadNewLpf(biquad_t *state, float filterCutFreq, uint32_t refreshRate);
 ```
 
-rather than
+а не
 
 ```
 float biQuadFilterApply(float sample, biquad_t *state);
 void biQuadNewLpf(float filterCutFreq, biquad_t *state, uint32_t refreshRate);
 ```
 
-## Declarations {#declarations-1}
+## Объявления {#declarations-1}
 
-Functions not used outside their containing .c file should be declared static (or STATIC_UNIT_TESTED so they can be used in unit tests).
+Функции, не используемые вне содержащего их .c-файла, следует объявлять static (или STATIC_UNIT_TESTED, чтобы их можно было использовать в юнит-тестах).
 
-Non-static functions should have their declaration in a single .h file.
+Нестатические функции должны быть объявлены в одном .h-файле.
 
-Don't make more than necessary visible for other modules, not even types. Pre-processor macros may be used to declare module internal things that must be shared with the modules test code but otherwise hidden.
+Не делайте видимым для других модулей больше необходимого, даже типы. Макросы препроцессора можно использовать для объявления внутренних сущностей модуля, которые нужно разделить с тестовым кодом модуля, но иначе скрыть.
 
-In the .h file:
+В .h-файле:
 
 ```
 #ifdef MODULENAME_INTERNALS_
@@ -297,58 +297,57 @@ In the .h file:
 #endif
 ```
 
-In the module .c file, and in the test file but nowhere else, put `#define MODULENAME_INTERNALS_` just before including the .h file.
+В .c-файле модуля и в тестовом файле, но нигде больше, поместите `#define MODULENAME_INTERNALS_` непосредственно перед включением .h-файла.
 
-Note: You can get the same effect by putting the internals in a separate .h file.
+Примечание: того же эффекта можно добиться, вынеся внутренние объявления в отдельный .h-файл.
 
-## Implementation {#implementation}
+## Реализация {#implementation}
 
-Keep functions short and distinctive.
-Think about unit test when you define your functions. Ideally you should implement the test cases before implementing the function.
+Делайте функции короткими и отчётливыми.
+Думайте о юнит-тестах, определяя функции. В идеале тестовые случаи следует реализовывать до реализации функции.
 
-Never put multiple statements on a single line.
-Never put multiple assignments on a single line.
-Never put multiple assignments in a single statement.
+Никогда не размещайте несколько операторов в одной строке.
+Никогда не размещайте несколько присваиваний в одной строке.
+Никогда не размещайте несколько присваиваний в одном операторе.
 
-Defining constants using pre-processor macros is not preferred.
-Const-correctness should be enforced.
-This allows some errors to be picked up at compile time (for example getting the order of the parameters wrong in a call to memcpy).
+Определять константы макросами препроцессора не предпочтительно.
+Следует соблюдать const-корректность.
+Это позволяет выявлять некоторые ошибки во время компиляции (например, неверный порядок параметров в вызове memcpy).
 
-A function should only read data from the HW once in each call, and preferably all at one place.
-For example, if gyro angle or time is needed multiple times, read once and store in a local variable.
+Функция должна читать данные из оборудования только один раз за вызов и желательно всё в одном месте.
+Например, если угол гироскопа или время нужны несколько раз, прочитайте один раз и сохраните в локальной переменной.
 
-Use `for` loops (rather than `do` or `while` loops) for iteration.
+Для итерации используйте циклы `for` (а не `do` или `while`).
 
-The use of `continue` or `goto` should be avoided.
-Same for multiple `return` from a function and multiple `break` inside a `case`.
-In general, they reduce readability and maintainability.
-In rare cases such constructs can be justified but only when you have considered and understood the alternatives and still have a strong reason.
+Следует избегать использования `continue` или `goto`.
+То же относится к нескольким `return` из функции и нескольким `break` внутри `case`.
+В целом они снижают читаемость и сопровождаемость.
+В редких случаях такие конструкции оправданы, но только когда вы рассмотрели и поняли альтернативы и всё равно имеете вескую причину.
 
-In expressions, parentheses should only be used where they are required, i.e. where operator precedence will not evaluate in the right order, or where a compiler warning is triggered without parentheses. This brings all expressions into a canonical form, and avoids the problem of different developers having different ideas of what 'easy to read' expressions are.
+В выражениях скобки следует использовать только там, где они необходимы, то есть где приоритет операторов не обеспечит правильный порядок вычислений или где без скобок возникает предупреждение компилятора. Это приводит все выражения к каноническому виду и устраняет проблему, когда у разных разработчиков разные представления о том, какие выражения «легко читать».
 
-One exception to this rule is the ternary conditional operator
+Одно исключение из этого правила — тернарный условный оператор
 
 ```
 pidStabilisationEnabled = (pidControllerState == PID_STABILISATION_ON) ? true : false
 ```
 
-Here, the condition shall be enclosed in braces, to make the ternary operator easier to spot when reading left to right.
+Здесь условие следует заключить в скобки, чтобы тернарный оператор было легче заметить при чтении слева направо.
 
-# Includes {#includes}
+# Include {#includes}
 
-All files must include their own dependencies and not rely on includes from the included files or that some other file was included first.
+Все файлы должны включать свои зависимости сами и не полагаться на include из включаемых файлов или на то, что какой-то другой файл был включён первым.
 
-Do not include things you are not using.
+Не включайте то, что не используете.
 
-`#pragma once` ([see wiki](https://en.wikipedia.org/wiki/Pragma_once)) is preferred over `#include guards` to avoid multiple includes.
+`#pragma once` ([см. вики](https://en.wikipedia.org/wiki/Pragma_once)) предпочтительнее `#include guards`, чтобы избежать множественных включений.
 
-# Documentation Comments {#documentation-comments}
+# Комментарии документации {#documentation-comments}
 
-All new code files, structs, enums, and functions should include a comment at its top describing its purpose.
-All PRs that modify existing items should add a comment if not already present, and update it if applicable due
-to changes made by the PR. These comments may be omitted if the item is trivial or self-explanatory.
+Все новые файлы кода, структуры, перечисления и функции должны иметь в начале комментарий с описанием назначения.
+Все PR, изменяющие существующие сущности, должны добавлять комментарий, если его ещё нет, и обновлять его при необходимости из-за изменений, внесённых PR. Такие комментарии можно опустить, если сущность тривиальна или самоочевидна.
 
-Example file-level comment:
+Пример комментария уровня файла:
 
 ```c
 /* This file contains code used to send DSHOT commands using the STM timer's burst DMA functionality.
@@ -357,7 +356,7 @@ for a DSHOT implementation that uses GPIO bitbanging.
 */
 ```
 
-Example enum-level comment:
+Пример комментария уровня перечисления:
 
 ```c
 /*
@@ -370,28 +369,28 @@ typedef enum {
     // ..
 ```
 
-# Other Details {#other-details}
+# Прочие детали {#other-details}
 
-No trailing whitespace at the end of lines or at blank lines.
+Никаких пробелов в конце строк или в пустых строках.
 
-Stay within 120 columns, unless exceeding 120 columns significantly increases readability and does not hide information.
-(Less is acceptable. More than 140 makes it difficult to read on Github so that shall never be exceeded.)
+Не выходите за 120 колонок, если только превышение 120 колонок значительно не улучшает читаемость и не скрывает информацию.
+(Меньше — допустимо. Больше 140 трудно читать на GitHub, поэтому этого предела нельзя превышать никогда.)
 
-Take maximum possible advantage of compile time checking, so generally warnings should be as strict as possible.
+Максимально используйте проверки времени компиляции, поэтому в целом предупреждения должны быть как можно строже.
 
-Don't call or reference "upwards". That is don't call or use anything in a software layer that is above the current layer. The software layers are not that obvious in Betaflight, but we can certainly say that device drivers are the bottom layer and so should not call or use anything outside the device drivers.
+Не вызывайте и не ссылайтесь «вверх». То есть не вызывайте и не используйте ничего в программном слое, который находится выше текущего. В Betaflight программные слои не так очевидны, но можно точно сказать, что драйверы устройств — нижний слой, поэтому они не должны вызывать или использовать что-либо за пределами драйверов устройств.
 
-Target specific code (e.g. #ifdef CC3D) is not permissible outside of the `src/main/target` directory.
+Код, специфичный для таргета (например, #ifdef CC3D), недопустим вне каталога `src/main/target`.
 
-`typedef void handlerFunc(void);` is easier to read than `typedef void (*handlerFuncPtr)(void);`.
+`typedef void handlerFunc(void);` читается легче, чем `typedef void (*handlerFuncPtr)(void);`.
 
-Code should be spherical.
-That is its surface area (public interfaces) relative to its functionality should be minimised.
-Which is another way of saying that the public interfaces shall be easy to use,
-do something essential and all implementation should be hidden and unimportant to the user
+Код должен быть сферическим.
+То есть его площадь поверхности (публичные интерфейсы) относительно функциональности должна быть минимальной.
+Иными словами, публичные интерфейсы должны быть просты в использовании,
+делать что-то существенное, а вся реализация должна быть скрыта и неважна для пользователя
 
-Code should work in theory as well as in practice.
-It should be based on sound mathematical, physical or computer science principles rather than just heuristics.
-This is important for test code too. Tests shall be based on such principles and real-world properties so they don't just test the current implementation as it happens to be.
+Код должен работать и в теории, и на практике.
+Он должен основываться на обоснованных математических, физических принципах или принципах информатики, а не только на эвристиках.
+Это важно и для тестового кода. Тесты должны основываться на таких принципах и реальных свойствах, а не просто проверять текущую реализацию, какой она оказалась.
 
-Guidelines not tramlines: guidelines are not totally rigid - they can be broken when there is good reason.
+Это ориентиры, а не рельсы: ориентиры не абсолютно жёсткие — их можно нарушать при веской причине.

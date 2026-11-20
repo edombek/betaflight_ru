@@ -1,59 +1,59 @@
-# How to Create a Flight Controller Configuration File for Betaflight {#how-to-create-a-flight-controller-configuration-file-for-betaflight}
+# Как создать файл конфигурации полётного контроллера для Betaflight {#how-to-create-a-flight-controller-configuration-file-for-betaflight}
 
-This document describes how to create a flight controller configuration file (`config.h`) for Betaflight 4.5 and later.
+Этот документ описывает, как создать файл конфигурации полётного контроллера (`config.h`) для Betaflight 4.5 и новее.
 
-## Introduction {#introduction}
+## Введение {#introduction}
 
-From Betaflight 4.5 onwards, unified targets are deprecated and each flight controller is described by a configuration file in the [config repository](https://github.com/betaflight/config) instead.
-This guide will walk you through the process of creating a configuration file.
+Начиная с Betaflight 4.5 унифицированные таргеты устарели, и каждый полётный контроллер вместо этого описывается файлом конфигурации в [репозитории config](https://github.com/betaflight/config).
+Это руководство проведёт вас через процесс создания файла конфигурации.
 
-## Overview {#overview}
+## Обзор {#overview}
 
-1. Create a new configuration file in the [config repository](https://github.com/betaflight/config).
-2. The configuration file consists of defines and is independent from using CLI commands. All defines are in the format `#define <setting> [value]`.
-3. Other directives can be used in the configuration file, e.g. `#ifdef`, `#else` and `#endif`.
+1. Создайте новый файл конфигурации в [репозитории config](https://github.com/betaflight/config).
+2. Файл конфигурации состоит из define-макросов и не зависит от использования команд CLI. Все define-макросы имеют формат `#define <setting> [value]`.
+3. В файле конфигурации можно использовать и другие директивы, например `#ifdef`, `#else` и `#endif`.
 
-## Directory Layout {#directory-layout}
+## Структура каталогов {#directory-layout}
 
-Configs are grouped by manufacturer. A board's configuration lives at:
+Конфигурации сгруппированы по производителям. Конфигурация платы находится по пути:
 
 ```
 configs/<MANUFACTURER_ID>/<BOARD_NAME>/config.h
 ```
 
-where `<MANUFACTURER_ID>` is the four-letter manufacturer code declared by the config itself (see the [manufacturers list](https://github.com/betaflight/config/blob/master/Manufacturers.md)), and `<BOARD_NAME>` is the config's board name. Any optional `config.c` or `config.mk` for the target sits in that same directory.
+где `<MANUFACTURER_ID>` — четырёхбуквенный код производителя, объявленный самой конфигурацией (см. [список производителей](https://github.com/betaflight/config/blob/master/Manufacturers.md)), а `<BOARD_NAME>` — имя платы в конфигурации. Необязательные `config.c` или `config.mk` для таргета находятся в том же каталоге.
 
-The build selects a target by board name alone and locates the manufacturer directory for you:
+Сборка выбирает таргет только по имени платы и сама находит каталог производителя:
 
 ```
 make configs
 make <BOARD_NAME>
 ```
 
-Because the manufacturer directory is not part of the target selection, **board names must be unique across the whole repository**. If the same board name exists under two manufacturers, the build fails with an `Ambiguous CONFIG` error.
+Поскольку каталог производителя не участвует в выборе таргета, **имена плат должны быть уникальными во всём репозитории**. Если одно и то же имя платы есть у двух производителей, сборка завершается ошибкой `Ambiguous CONFIG`.
 
-Four manufacturer IDs are reserved for configs that do not belong to a registered vendor:
+Четыре ID производителей зарезервированы для конфигураций, не принадлежащих зарегистрированному вендору:
 
-| ID     | Used for                                                 |
-| :----- | :------------------------------------------------------- |
-| `CUST` | Homebrew and custom targets                              |
-| `FOSS` | Free open source target definitions                      |
-| `COMM` | Community provided definitions for closed source targets |
-| `LEGA` | Closed source legacy targets without a maintainer        |
+| ID     | Для чего используется                                            |
+| :----- | :--------------------------------------------------------------- |
+| `CUST` | Самодельные и пользовательские таргеты                           |
+| `FOSS` | Бесплатные определения таргетов с открытым исходным кодом        |
+| `COMM` | Определения от сообщества для таргетов с закрытым исходным кодом |
+| `LEGA` | Устаревшие таргеты с закрытым исходным кодом без сопровождающего |
 
-Every other ID belongs to a registered manufacturer. The manufacturer ID is also what the Betaflight App uses to decide whether it may load a board configuration, so it must be registered in [Manufacturers.md](https://github.com/betaflight/config/blob/master/Manufacturers.md) before the first target is submitted.
+Все остальные ID принадлежат зарегистрированным производителям. По ID производителя приложение Betaflight также решает, может ли оно загрузить конфигурацию платы, поэтому его нужно зарегистрировать в [Manufacturers.md](https://github.com/betaflight/config/blob/master/Manufacturers.md) до отправки первого таргета.
 
 :::note
 
-Configurations were previously stored flat, as `configs/<BOARD_NAME>/config.h`. The build still accepts that layout — a flat match takes precedence — but all configurations in the repository are now grouped by manufacturer, and new submissions must follow the grouped layout. If you are working from an older fork, rebase onto current `master` before adding a target.
+Раньше конфигурации хранились плоско, как `configs/<BOARD_NAME>/config.h`. Сборка по-прежнему принимает такую структуру — плоское совпадение имеет приоритет — но теперь все конфигурации в репозитории сгруппированы по производителям, и новые отправки должны следовать сгруппированной структуре. Если вы работаете со старого форка, перебазируйтесь на текущий `master` перед добавлением таргета.
 
 :::
 
-## Configuration {#configuration}
+## Конфигурация {#configuration}
 
-### License Information {#license-information}
+### Информация о лицензии {#license-information}
 
-The license information is used to identify the license of the firmware. The configuration file needs to start with:
+Информация о лицензии используется для определения лицензии прошивки. Файл конфигурации должен начинаться с:
 
 ```
 /*
@@ -81,7 +81,7 @@ The license information is used to identify the license of the firmware. The con
 
 ```
 
-### Board Configuration {#board-configuration}
+### Конфигурация платы {#board-configuration}
 
 ```
 #define FC_TARGET_MCU AT32F435M
@@ -89,37 +89,37 @@ The license information is used to identify the license of the firmware. The con
 #define MANUFACTURER_ID ATRY
 ```
 
-`FC_TARGET_MCU` must be one of the target names the firmware provides — see [Supported MCU Platforms and Targets](manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets) for the full list. A value that does not match a target fails the build.
+`FC_TARGET_MCU` должен быть одним из имён таргетов, предоставляемых прошивкой — полный список см. в разделе [Поддерживаемые платформы MCU и таргеты](manufacturer-design-guidelines#44-supported-mcu-platforms-and-targets). Значение, не соответствующее таргету, проваливает сборку.
 
-These three defines are mandatory — both the firmware build and the cloud build API derive the target's identity from them:
+Эти три define-макроса обязательны — и сборка прошивки, и API облачной сборки выводят из них идентичность таргета:
 
-| Define            | Purpose                                                                                                     |
-| :---------------- | :---------------------------------------------------------------------------------------------------------- |
-| `FC_TARGET_MCU`   | MCU family/type. The build derives `TARGET` from this and fails if it is missing or cannot be parsed.       |
-| `BOARD_NAME`      | Unique board name. Must match the config's leaf directory name (`configs/<MANUFACTURER_ID>/<BOARD_NAME>/`). |
-| `MANUFACTURER_ID` | Four-letter manufacturer code. Must match the parent directory the config lives under.                      |
+| Define            | Назначение                                                                                                                   |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `FC_TARGET_MCU`   | Семейство/тип MCU. Сборка выводит из него `TARGET` и проваливается, если он отсутствует или не разбирается.                  |
+| `BOARD_NAME`      | Уникальное имя платы. Должно совпадать с именем конечного каталога конфигурации (`configs/<MANUFACTURER_ID>/<BOARD_NAME>/`). |
+| `MANUFACTURER_ID` | Четырёхбуквенный код производителя. Должен совпадать с родительским каталогом, в котором находится конфигурация.             |
 
-Commonly used optional defines:
+Часто используемые необязательные define-макросы:
 
-| Define              | Purpose                                                                                                                                                         |
-| :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SYSTEM_HSE_MHZ`    | External oscillator frequency in MHz; sets `HSE_VALUE` for the clock tree. Required on boards with an HSE crystal, omit if running off the internal oscillator. |
-| `TIMER_PIN_MAPPING` | Per-pin timer/DMA assignment, see [Timer and Dma Resources](#timer-and-dma-resources) below.                                                                    |
+| Define              | Назначение                                                                                                                                                         |
+| :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SYSTEM_HSE_MHZ`    | Частота внешнего генератора в МГц; задаёт `HSE_VALUE` для дерева тактирования. Требуется на платах с кварцем HSE, опускается при работе от внутреннего генератора. |
+| `TIMER_PIN_MAPPING` | Назначение таймера/DMA для каждого пина, см. [Ресурсы таймеров и DMA](#timer-and-dma-resources) ниже.                                                              |
 
-### Hardware Defines {#hardware-defines}
+### Аппаратные define-макросы {#hardware-defines}
 
-For a list of hardware defines please see [Definitions for Targets](manufacturer-design-guidelines#42-definitions-for-targets).
+Список аппаратных define-макросов см. в разделе [Определения для таргетов](manufacturer-design-guidelines#42-definitions-for-targets).
 
-### Pin Resources {#pin-resources}
+### Ресурсы пинов {#pin-resources}
 
-The pin resources are used to configure the pins on the flight controller.
+Ресурсы пинов используются для настройки пинов полётного контроллера.
 
-### Timer and Dma Resources {#timer-and-dma-resources}
+### Ресурсы таймеров и DMA {#timer-and-dma-resources}
 
-The timer and DMA resources are used to configure the timers and DMA on the flight controller.
-Configure the timer in CLI:
+Ресурсы таймеров и DMA используются для настройки таймеров и DMA полётного контроллера.
+Настройте таймер в CLI:
 
-Example using a STM32F722:
+Пример для STM32F722:
 
 ```
 #timer
@@ -143,9 +143,9 @@ timer C09 AF3
 # pin C09: TIM8 CH4 (AF3)
 ```
 
-Also set the DMA options, so the command `timer map` outputs the right values, else they will be `-1` for `dmaopt` (which is unused).
+Также задайте параметры DMA, чтобы команда `timer map` выводила правильные значения, иначе для `dmaopt` (который не используется) будет `-1`.
 
-e.g.
+например
 
 ```
 dma pin A01 0
@@ -154,7 +154,7 @@ dma pin A00 0
 # pin A00: DMA1 Stream 2 Channel 6
 ```
 
-The below is an example of the output after running timer map in CLI:
+Ниже пример вывода после выполнения timer map в CLI:
 
 ```
 #timer map
@@ -171,38 +171,38 @@ Timer Mapping:
     TIMER_PIN_MAP(8, PC9, 2, -1)
 ```
 
-To enable the `timer map` command you need to add the define `USE_TIMER_MAP_PRINT` so use either:
+Чтобы включить команду `timer map`, нужно добавить define-макрос `USE_TIMER_MAP_PRINT`, поэтому используйте один из вариантов:
 
 ```
 make TARGET EXTRA_FLAGS="-DUSE_TIMER_MAP_PRINT"
 ```
 
-The `TIMER_PIN_MAP` config statement is broken down as follows:
+Оператор конфигурации `TIMER_PIN_MAP` устроен так:
 
 `TIMER_PIN_MAP(WW, XX, YY, ZZ)`
 
-- WW - zero-indexed counter, increment by 1 for each line in the timer map
-- XX - pin number to set the timer on
-- YY - selected instance of the timer configuration where multiple options are available. See your MCU's target timer code for the list of options. For example F772 should reference [this timer file](https://github.com/betaflight/betaflight/blob/master/src/platform/STM32/timer_stm32f7xx.c).
-- ZZ - DMA setting for that timer, same number as used in the `dma pin <pin number> <dma>` command.
+- WW — счётчик с нуля, увеличивается на 1 для каждой строки timer map
+- XX — номер пина, на котором задаётся таймер
+- YY — выбранный вариант конфигурации таймера, когда доступно несколько. Список вариантов см. в коде таймеров таргета вашего MCU. Например, для F772 следует смотреть [этот файл таймеров](https://github.com/betaflight/betaflight/blob/master/src/platform/STM32/timer_stm32f7xx.c).
+- ZZ — настройка DMA для этого таймера, тот же номер, что используется в команде `dma pin <pin number> <dma>`.
 
-### Serial Configuration {#serial-configuration}
+### Конфигурация последовательных портов {#serial-configuration}
 
-The serial configuration is used to configure the serial ports on the flight controller. The following defines are available:
+Конфигурация последовательных портов используется для настройки портов полётного контроллера. Доступны следующие define-макросы:
 
-|  Value | Function define      |
-| -----: | -------------------- |
-|      1 | MSP_UART             |
-|      2 | GPS_UART             |
-|     64 | SERIALRX_UART        |
-|     32 | SBUS_TELEMETRY_UART  |
-|   1024 | ESC_SENSOR_UART      |
-|   2048 | VTX_SMARTAUDIO_UART  |
-|   8192 | VTX_TRAMP_UART       |
-| 131072 | VTX_MSP_UART         |
-| 131073 | MSP_DISPLAYPORT_UART |
+| Значение | Define-макрос функции |
+| -------: | --------------------- |
+|        1 | MSP_UART              |
+|        2 | GPS_UART              |
+|       64 | SERIALRX_UART         |
+|       32 | SBUS_TELEMETRY_UART   |
+|     1024 | ESC_SENSOR_UART       |
+|     2048 | VTX_SMARTAUDIO_UART   |
+|     8192 | VTX_TRAMP_UART        |
+|   131072 | VTX_MSP_UART          |
+|   131073 | MSP_DISPLAYPORT_UART  |
 
-The following example shows how to configure the serial ports for receiver, GPS and SmartAudio VTX.
+Следующий пример показывает, как настроить последовательные порты для приёмника, GPS и SmartAudio VTX.
 
 ```
 #define SERIALRX_UART SERIAL_PORT_USART1
@@ -212,17 +212,17 @@ The following example shows how to configure the serial ports for receiver, GPS 
 
 :::note
 
-Serial command is zero index based, so the first serial port is `SERIAL_PORT_USART1` and not `SERIAL_PORT_USART0`.
+Команда serial использует нумерацию с нуля, поэтому первый последовательный порт — `SERIAL_PORT_USART1`, а не `SERIAL_PORT_USART0`.
 <br />
-The USART is meant to do all of the “heavy lifting” serial communication during periods of “high” energy consumption.
+USART предназначен для всей «тяжёлой» последовательной связи в периоды «высокого» энергопотребления.
 <br />
-When the microcontroller is asleep and in a low power mode, though, the UART peripheral can handle low speed communications while offering a reduced energy footprint. Betaflight has UART4, UART5 and UART9. Other serial ports are USUART as some boards provide LPUART1
+Однако когда микроконтроллер спит и находится в режиме пониженного энергопотребления, периферия UART может обрабатывать низкоскоростную связь с меньшим энергопотреблением. В Betaflight есть UART4, UART5 и UART9. Остальные последовательные порты — USUART, поскольку некоторые платы предоставляют LPUART1.
 
 :::
 
-### Gyro Wiring {#gyro-wiring}
+### Подключение гироскопа {#gyro-wiring}
 
-Each gyro slot needs its bus and pins declared. The slot number also determines how many gyros the firmware expects: the gyro count is derived from how many `GYRO_<n>_CS_PIN` defines are present, and up to four slots are available.
+Для каждого слота гироскопа нужно объявить шину и пины. Номер слота также определяет, сколько гироскопов ожидает прошивка: их число выводится из количества присутствующих define-макросов `GYRO_<n>_CS_PIN`, и доступно до четырёх слотов.
 
 ```
 #define GYRO_1_SPI_INSTANCE SPI1
@@ -232,11 +232,11 @@ Each gyro slot needs its bus and pins declared. The slot number also determines 
 
 :::warning
 
-Always provide an interrupt (EXTI) pin for every gyro. Without `GYRO_<n>_EXTI_PIN` the driver falls back to polled SPI reads — no interrupt-synchronised sampling and no DMA — which costs flight performance. Practically every current config defines it.
+Всегда указывайте пин прерывания (EXTI) для каждого гироскопа. Без `GYRO_<n>_EXTI_PIN` драйвер переходит на опросные чтения SPI — без выборки, синхронизированной прерыванием, и без DMA — что снижает производительность полёта. Практически каждая текущая конфигурация его определяет.
 
 :::
 
-On a dual-gyro board, add the second slot and select which gyro is used by default:
+На плате с двумя гироскопами добавьте второй слот и выберите, какой гироскоп используется по умолчанию:
 
 ```
 #define GYRO_2_SPI_INSTANCE SPI2
@@ -245,26 +245,26 @@ On a dual-gyro board, add the second slot and select which gyro is used by defau
 #define DEFAULT_GYRO_TO_USE GYRO_CONFIG_USE_GYRO_1
 ```
 
-`DEFAULT_GYRO_TO_USE` accepts `GYRO_CONFIG_USE_GYRO_1`, `GYRO_CONFIG_USE_GYRO_2` or `GYRO_CONFIG_USE_GYRO_BOTH`. Note that the I2C gyro path is disabled whenever more than one gyro is present.
+`DEFAULT_GYRO_TO_USE` принимает `GYRO_CONFIG_USE_GYRO_1`, `GYRO_CONFIG_USE_GYRO_2` или `GYRO_CONFIG_USE_GYRO_BOTH`. Учтите, что путь гироскопа по I2C отключается, когда присутствует больше одного гироскопа.
 
-Where an ICM-42688-P is fitted with an external clock source, declare it as well:
+Если ICM-42688-P установлен с внешним источником тактирования, объявите и его:
 
 ```
 #define USE_GYRO_CLKIN
 #define GYRO_1_CLKIN_PIN PB9
 ```
 
-The external clock is only applied to the ICM-42688-P, at a fixed 32 kHz, even though other parts in the family have the same capability.
+Внешнее тактирование применяется только к ICM-42688-P на фиксированной частоте 32 кГц, хотя другие компоненты семейства обладают той же возможностью.
 
-### Gyro Alignment Settings {#gyro-alignment-settings}
+### Настройки выравнивания гироскопа {#gyro-alignment-settings}
 
-Gyro alignment is set per gyro slot with `GYRO_1_ALIGN` (and `GYRO_2_ALIGN` for a second gyro):
+Выравнивание гироскопа задаётся для каждого слота через `GYRO_1_ALIGN` (и `GYRO_2_ALIGN` для второго гироскопа):
 
 ```
 #define GYRO_1_ALIGN CW180_DEG
 ```
 
-where the alignment preset is one of
+где пресет выравнивания — один из
 
 ```bash
 ALIGN_DEFAULT
@@ -279,7 +279,7 @@ CW270_DEG_FLIP
 ALIGN_CUSTOM
 ```
 
-For an orientation the presets cannot express, give the rotation in decidegrees (range -3600 to 3600):
+Для ориентации, которую не выразить пресетами, задайте поворот в десятых долях градуса (диапазон от -3600 до 3600):
 
 ```
 #define GYRO_1_ALIGN_ROLL  0
@@ -287,47 +287,47 @@ For an orientation the presets cannot express, give the rotation in decidegrees 
 #define GYRO_1_ALIGN_YAW   1350
 ```
 
-The per-axis defines set the alignment to `ALIGN_CUSTOM` on their own, so `GYRO_1_ALIGN` can be left out. If it is given, it must be `ALIGN_CUSTOM` — combining a preset such as `CW180_DEG` with per-axis values fails the build. `GYRO_1_CUSTOM_ALIGN` is the alternative, pre-composed form of the same setting, and is mutually exclusive with the per-axis defines.
+Define-макросы для отдельных осей сами задают выравнивание `ALIGN_CUSTOM`, поэтому `GYRO_1_ALIGN` можно опустить. Если он указан, он должен быть `ALIGN_CUSTOM` — сочетание пресета вроде `CW180_DEG` со значениями по осям проваливает сборку. `GYRO_1_CUSTOM_ALIGN` — альтернативная, заранее составленная форма той же настройки, и она взаимоисключающа с define-макросами по осям.
 
-The gyro alignment describes how the IMU chip is oriented relative to the board's own forward marking, normally the arrow silkscreened on the PCB. This includes boards whose arrow points at 45 degrees to the PCB edges: that offset belongs in the gyro alignment, so that a board installed with its arrow facing the front of the craft needs no further correction from the user.
+Выравнивание гироскопа описывает, как чип IMU ориентирован относительно собственной метки «вперёд» платы, обычно стрелки, нанесённой шелкографией на PCB. Это касается и плат, у которых стрелка направлена под 45 градусов к краям PCB: это смещение относится к выравниванию гироскопа, чтобы плата, установленная стрелкой вперёд аппарата, не требовала дополнительной коррекции от пользователя.
 
-`DEFAULT_ALIGN_BOARD_YAW` is a different thing — it describes the board being mounted at an angle to the airframe, which is a user decision rather than a property of the hardware, so it does not normally belong in a board's config.
+`DEFAULT_ALIGN_BOARD_YAW` — другое: он описывает установку платы под углом к раме, что является решением пользователя, а не свойством оборудования, поэтому обычно не входит в конфигурацию платы.
 
-Magnetometer alignment follows the same pattern as the gyro, with `MAG_ALIGN` and `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
+Выравнивание магнитометра устроено так же, как у гироскопа, через `MAG_ALIGN` и `MAG_ALIGN_ROLL` / `MAG_ALIGN_PITCH` / `MAG_ALIGN_YAW`.
 
-### Serial Receiver Provider {#serial-receiver-provider}
+### Провайдер последовательного приёмника {#serial-receiver-provider}
 
-BNF boards may want to configure the serial receiver provider on the flight controller. Example:
+Платы BNF могут захотеть настроить провайдер последовательного приёмника на полётном контроллере. Пример:
 
 ```
 #define SERIALRX_PROVIDER CRSF
 ```
 
-### ADC Configuration {#adc-configuration}
+### Конфигурация ADC {#adc-configuration}
 
-The ADC configuration is used to configure the ADC on the flight controller.
+Конфигурация ADC используется для настройки ADC полётного контроллера.
 
-### Bus Configuration {#bus-configuration}
+### Конфигурация шин {#bus-configuration}
 
-The bus configuration is used to configure the I2C and SPI buses on the flight controller, and to tell each peripheral which bus it sits on.
+Конфигурация шин используется для настройки шин I2C и SPI полётного контроллера и указания каждому периферийному устройству, на какой шине оно находится.
 
-Every I2C sensor must name its bus. `BARO_I2C_INSTANCE` and `MAG_I2C_INSTANCE` fall back to `I2C_DEVICE`, which is itself `I2CINVALID` unless the config defines it, so there is no usable default — a barometer or magnetometer whose instance is not declared will not be found:
+Каждый датчик I2C должен указывать свою шину. `BARO_I2C_INSTANCE` и `MAG_I2C_INSTANCE` по умолчанию берут `I2C_DEVICE`, который сам по себе `I2CINVALID`, если конфигурация его не определяет, поэтому рабочего значения по умолчанию нет — барометр или магнитометр, экземпляр которого не объявлен, не будет найден:
 
 ```
 #define BARO_I2C_INSTANCE I2CDEV_2
 #define MAG_I2C_INSTANCE  I2CDEV_1
 ```
 
-Blackbox flash needs its chip select and bus:
+Флеш-память Blackbox требует свой chip select и шину:
 
 ```
 #define FLASH_CS_PIN       PB3
 #define FLASH_SPI_INSTANCE SPI3
 ```
 
-Use `FLASH_QUADSPI_INSTANCE` or `FLASH_OCTOSPI_INSTANCE` instead where the chip is on a QuadSPI or OctoSPI peripheral.
+Используйте `FLASH_QUADSPI_INSTANCE` или `FLASH_OCTOSPI_INSTANCE`, если чип находится на периферии QuadSPI или OctoSPI.
 
-Where a sensor cannot use its default I2C address, or the board ships with a specific part fitted, the defaults can be pinned:
+Если датчик не может использовать свой адрес I2C по умолчанию или на плате установлен конкретный компонент, значения по умолчанию можно зафиксировать:
 
 ```
 #define DEFAULT_BARO_DEVICE      BARO_DPS310
@@ -335,23 +335,23 @@ Where a sensor cannot use its default I2C address, or the board ships with a spe
 #define MAG_I2C_ADDRESS          13
 ```
 
-Note that these address defines take a decimal value (118 is 0x76). Prefer leaving a sensor at its default address so that Betaflight can detect it automatically.
+Учтите, что эти define-макросы адресов принимают десятичное значение (118 — это 0x76). Предпочтительно оставлять датчик на адресе по умолчанию, чтобы Betaflight мог обнаружить его автоматически.
 
-### LED Configuration {#led-configuration}
+### Конфигурация LED {#led-configuration}
 
-The LED configuration is used to configure the LED on the flight controller.
+Конфигурация LED используется для настройки LED полётного контроллера.
 
-### OSD Configuration {#osd-configuration}
+### Конфигурация OSD {#osd-configuration}
 
-The OSD configuration is used to configure the OSD on the flight controller.
+Конфигурация OSD используется для настройки OSD полётного контроллера.
 
-### VTX Configuration {#vtx-configuration}
+### Конфигурация VTX {#vtx-configuration}
 
-The VTX configuration is used to configure the VTX on the flight controller.
+Конфигурация VTX используется для настройки VTX полётного контроллера.
 
-## Supported Target Header {#supported-target-header}
+## Заголовок поддерживаемого таргета {#supported-target-header}
 
-The cloud build API reads a comment block placed after the GPL header and before `#pragma once`. It marks a target as officially supported and gates which firmware releases the target is offered for. The directive lines are parsed by splitting on whitespace, so the first non-whitespace token on each line must be the keyword — do not prefix these lines with `*`:
+API облачной сборки читает блок комментариев после заголовка GPL и перед `#pragma once`. Он помечает таргет как официально поддерживаемый и определяет, для каких релизов прошивки таргет предлагается. Строки директив разбираются разделением по пробелам, поэтому первый непробельный токен в каждой строке должен быть ключевым словом — не ставьте перед этими строками `*`:
 
 ```
 /*
@@ -362,32 +362,32 @@ The cloud build API reads a comment block placed after the GPL header and before
 */
 ```
 
-| Field        | Meaning                                                                                                                                                                                                                                                                                |
-| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REFERENCE:` | A `sha256_…` value marking the target as reviewed and supported by the Betaflight team, as opposed to community-supported. The Betaflight team provides this value once a target has been reviewed; it cannot be self-generated. It is validated against the upper-cased `BOARD_NAME`. |
-| `DATE:`      | Reference date (`YYYY-MM-DD`). The target is excluded from any release published before this date, so a new board does not appear against older releases that never supported it.                                                                                                      |
-| `VERSION:`   | The first firmware version the target is valid for. Earlier releases are never offered for the target, irrespective of `DATE:`.                                                                                                                                                        |
-| `GROUP:`     | Categorises the target. `SUPPORTED` is the implicit default; `LEGACY` flags an older board so it is grouped and sorted separately in the app's target list. A legacy target is not team-supported, so it carries no `REFERENCE:`.                                                      |
+| Поле         | Значение                                                                                                                                                                                                                                                                                               |
+| :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `REFERENCE:` | Значение `sha256_…`, помечающее таргет как проверенный и поддерживаемый командой Betaflight, в отличие от поддерживаемого сообществом. Команда Betaflight предоставляет это значение после проверки таргета; его нельзя сгенерировать самостоятельно. Оно сверяется с `BOARD_NAME` в верхнем регистре. |
+| `DATE:`      | Дата отсчёта (`YYYY-MM-DD`). Таргет исключается из любых релизов, опубликованных до этой даты, чтобы новая плата не появлялась в более старых релизах, которые её никогда не поддерживали.                                                                                                             |
+| `VERSION:`   | Первая версия прошивки, для которой действителен таргет. Более ранние релизы для таргета не предлагаются независимо от `DATE:`.                                                                                                                                                                        |
+| `GROUP:`     | Категория таргета. `SUPPORTED` — неявное значение по умолчанию; `LEGACY` помечает старую плату, чтобы она группировалась и сортировалась отдельно в списке таргетов приложения. Legacy-таргет не поддерживается командой, поэтому не имеет `REFERENCE:`.                                               |
 
-`REFERENCE:` together with a non-empty `BOARD_NAME` are required for the supported marking to take effect; `DATE:`, `VERSION:` and `GROUP:` are optional. `WIKI:` and `URL:` directives are recognised in the same block.
+Чтобы отметка о поддержке вступила в силу, нужны `REFERENCE:` и непустой `BOARD_NAME`; `DATE:`, `VERSION:` и `GROUP:` необязательны. В том же блоке распознаются директивы `WIKI:` и `URL:`.
 
 :::warning
 
-The cloud build API takes the target's identity from the `BOARD_NAME` define, not from the directory the config sits in, while a local build finds the config by directory name. If the two disagree, the board builds locally under one name and registers with the cloud build under another. Always keep `BOARD_NAME` identical to the leaf directory name, and `MANUFACTURER_ID` identical to the parent directory name.
+API облачной сборки берёт идентичность таргета из define-макроса `BOARD_NAME`, а не из каталога, где лежит конфигурация, тогда как локальная сборка находит конфигурацию по имени каталога. Если они расходятся, плата собирается локально под одним именем, а в облачной сборке регистрируется под другим. Всегда держите `BOARD_NAME` идентичным имени конечного каталога, а `MANUFACTURER_ID` — идентичным имени родительского каталога.
 
 :::
 
-## Optional Files {#optional-files}
+## Необязательные файлы {#optional-files}
 
 ### config.c {#configc}
 
-If a `config.c` sits alongside `config.h` it is compiled into the build and `USE_CONFIG_SOURCE` is defined. Use it for configuration logic that cannot be expressed as plain `#define`s.
+Если `config.c` лежит рядом с `config.h`, он компилируется в сборку и определяется `USE_CONFIG_SOURCE`. Используйте его для логики конфигурации, которую нельзя выразить обычными `#define`.
 
 ### config.mk {#configmk}
 
-A per-config `config.mk` lets a target inject build-system (make) variables that a `config.h` cannot express. It is `-include`d by the firmware build when present, before the target makefiles, so it can set or override build flags. Only a small number of targets need one — most boards are fully described by `config.h` alone.
+`config.mk` для отдельной конфигурации позволяет таргету внедрить переменные системы сборки (make), которые `config.h` выразить не может. При наличии он включается прошивкой через `-include` до make-файлов таргета, поэтому может задавать или переопределять флаги сборки. Он нужен лишь небольшому числу таргетов — большинство плат полностью описываются одним `config.h`.
 
-The currently recognised setting is `OCTOSPI_FLASH_CHIP`, which selects the boot/config flash chip wired to the OCTOSPI/XSPI peripheral. It emits both `-DUSE_FLASH_<chip>` (driver gating) and `-DOCTOSPI_FLASH_CHIP_<chip>` (build-time chip selection). The build-time selection is needed for chips that cannot be probed via JEDEC RDID at runtime — for example a chip left in 8-line OPI mode by the bootloader.
+Сейчас распознаётся настройка `OCTOSPI_FLASH_CHIP`, выбирающая микросхему загрузочной/конфигурационной флеш-памяти, подключённую к периферии OCTOSPI/XSPI. Она задаёт и `-DUSE_FLASH_<chip>` (включение драйвера), и `-DOCTOSPI_FLASH_CHIP_<chip>` (выбор чипа во время сборки). Выбор во время сборки нужен для чипов, которые нельзя опросить через JEDEC RDID во время выполнения — например, если загрузчик оставил чип в 8-линейном режиме OPI.
 
 ```
 # Boot flash chip on OPENN657V1 is Macronix MX66UW1G45G (1 Gbit octal NOR).
