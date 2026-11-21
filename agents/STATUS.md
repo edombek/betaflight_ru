@@ -1,12 +1,12 @@
 # Статус перевода
 
-Обновлено: 2026-11-20
+Обновлено: 2026-11-21
 
 ## Сейчас
 
 - **Этап:** 8 — финальная вычитка (все фазы контента переведены)
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 379 / 383 md-файлов (99%), 62 473 / 62 724 строк (100%)
+- **Переведено:** 381 / 385 md-файлов (99%), 62 552 / 62 803 строк (100%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
@@ -25,6 +25,8 @@
 | 6    | `development`                                            |    56 |     56 | готово   |
 | 7    | `sponsors`, `blog`, `src/pages`, компоненты              |    11 |     10 | почти    |
 | 8    | Финальная вычитка, поиск, вёрстка                        |     — |      — | в работе |
+
+Ниже порога `inventory` (15% кириллицы) остаются только файлы без описательной прозы: `docs/sponsors/partners.mdx` и `src/pages/sponsors.mdx` — тонкие обёртки вокруг компонентов, `docs/wiki/boards/archive/HAKRCF405.md` и `HAKRCF722.md` — таблицы пинов и идентификаторы. Переводить в них нечего.
 
 ## Блокеры
 
@@ -59,3 +61,4 @@
 - 2026-11-18 — фаза `docs/wiki/boards`: актуальные платы (`6bdade9`), legacy (`2e250b2`), малые (`26e0505`), средние (`5b74743`) и оставшиеся страницы архива (`c96338a`); якоря расставлены, verify и build OK. Переведено 149/151 файлов; 2 старых платы HAKRCF405/HAKRCF722 в архиве ниже порога `inventory` (тонкие обёртки).
 - 2026-11-19 — фаза `docs/development`: малые страницы (`b76af51`), формат конфигурации/Atomic Barrier/EXST (`ddecdc9`), сборка и отладка (`91375ed`), API/OSD/Docker (`b756a47`), Parameter Groups и Plot Component (`ffe9d34`), сборка/отладка/SITL/MDX-справочник (`b5d8515`), стиль кодирования/создание конфигурации/стандарт разъёмов (`438e20e`); verify и build OK. Фаза `development` — 56/56 файлов.
 - 2026-11-20 — завершающий батч `development`: `API/Dshot.mdx`, `Git.md`, `Defines.md`, `Blackbox-Internals.md`, `autopilot/SITL_Autopilot_Testing_Gazebo.md`, `manufacturer/manufacturer-design-guidelines.md`, `MSP-Protocol-Reference-Dev.md`; плюс `docs/sponsors/sponsors.mdx` и `partners.mdx` (`7e8e634`). MSP — 129 допустимых предупреждений (идентификаторы в таблицах), Blackbox — 1 (шаблон лога), остальные — 0; якоря проставлены, build OK.
+- 2026-11-21 — переведены вводная страница вики `docs/wiki/wiki.md` и `docs/wiki/guides/guides.md` (`69724e1`); `inventory.mjs` теперь учитывает общие страницы `docs/wiki` и `docs/wiki/guides`. Итог: 381/385 файлов, 62 552/62 803 строк. Остались только тонкие обёртки (`partners.mdx`, `src/pages/sponsors.mdx`) и две платы-архива HAKRCF405/HAKRCF722, где переводить нечего — только таблицы пинов и идентификаторы.

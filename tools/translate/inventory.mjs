@@ -10,6 +10,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const PHASES = [
+  ['wiki (общие страницы)', 'docs/wiki', { shallow: true }],
+  ['wiki/guides (общие)', 'docs/wiki/guides', { shallow: true }],
   ['wiki/getting-started', 'docs/wiki/getting-started'],
   ['wiki/app', 'docs/wiki/app'],
   ['wiki/guides/current', 'docs/wiki/guides/current'],
@@ -56,8 +58,13 @@ const pending = [];
 console.log('| Фаза | Файлов | Строк | Переведено | % |');
 console.log('| --- | ---: | ---: | ---: | ---: |');
 
-for (const [name, dir] of PHASES) {
-  const files = walk(dir);
+for (const [name, dir, options] of PHASES) {
+  const files = options?.shallow
+    ? fs
+        .readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isFile() && /\.mdx?$/.test(e.name))
+        .map((e) => path.join(dir, e.name))
+    : walk(dir);
   let lines = 0;
   let done = 0;
   let doneLines = 0;
