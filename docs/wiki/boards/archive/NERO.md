@@ -57,6 +57,6 @@
 
 ![Схема выводов MCU, ревизия 1](/img/boards/nero/nero-rev1-mcu-schematic.png)
 
-# Other Resources {#other-resources}
+# Другие ресурсы {#other-resources}
 
 Тема на RC Groups: https://www.rcgroups.com/forums/showthread.php?2734745-NERO-STM32F7-based-FC

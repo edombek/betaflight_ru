@@ -17,7 +17,7 @@
 - 10 выходов PWM
 - 6 входов PWM (PPM на входе 1 и UART6 на входах 3/4)
 - Blackbox: DataFlash 128 МБ
-- Датчик напряжения батареи: Yes, 10k/1k divider
+- Датчик напряжения батареи: да, делитель 10k/1k
 - Площадки для пайки для загрузки в DFU
 - Внешний I2C для компаса, трубки Пито и т. п.
 - Внешний SPI на разъёме UART4/5 для будущих апгрейдов (OSD, IMU)
@@ -25,7 +25,7 @@
 ### Возможности {#features}
 
 - Passthrough BLHeli: Да
-- WS2811 Led Strip: Yes (mapped to output 4)
+- WS2811 Led Strip: да (назначено на выход 4)
 
 ## Производители и дистрибьюторы {#manufacturers-and-distributors}
 

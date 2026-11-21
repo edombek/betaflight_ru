@@ -44,7 +44,7 @@ Micro Scisky — компактный полётный контроллер со
 
 - Встроенный приёмник, совместимый с DSMX/DSM2
 
-  Available here: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Based-On-Naze-32-For-Quadcopters-p-1002341.html),
+  Доступно здесь: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Based-On-Naze-32-For-Quadcopters-p-1002341.html),
   [HobbyKing](http://www.hobbyking.com/hobbyking/store/__86503__Quanum_Pico_32bit_Brushed_Flight_Control_Board.html?strSearch=quanum%20micro),
   [overskyrc](http://www.overskyrc.com/micro-scisky-32-bits-brushed-flight-control-board-dsmxdsm2-rx-p-661.html)
 
@@ -54,4 +54,4 @@ Micro Scisky — компактный полётный контроллер со
 
 - Встроенный приёмник, совместимый с Flysky
 
-  Available here: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Built-in-FlySky-Compatible-RX-For-DIY-Micro-Frame-p-1093312.html?rmmds=search)
+  Доступно здесь: [Banggood](http://www.banggood.com/Micro-Scisky-32bits-Brushed-Flight-Control-Board-Built-in-FlySky-Compatible-RX-For-DIY-Micro-Frame-p-1093312.html?rmmds=search)
