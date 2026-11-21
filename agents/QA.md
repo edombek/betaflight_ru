@@ -70,3 +70,4 @@ for (const f of execSync("git diff --name-only -- docs blog",{encoding:"utf8"}).
 | 2026-11-18 | `wiki/boards/archive` (3 батча) | OK     | OK    | малые, средние и оставшиеся страницы; 149/151 файлов, 2 старых платы ниже порога `inventory`                                                      |
 | 2026-11-19 | `development` (батчи 1–7)       | OK     | OK    | малые страницы, конфигурация, сборка/отладка, API/OSD/Docker, Parameter Groups, MDX-справочник, стиль кодирования и стандарт разъёмов             |
 | 2026-11-20 | `development` + `sponsors`      | OK     | OK    | MSP (129 предупреждений — идентификаторы в таблицах), Blackbox (1 — шаблон лога), DShot, Git, Defines, Gazebo, гайдлайны производителей, спонсоры |
+| 2026-11-21 | общие страницы вики и заголовки | OK     | OK    | `wiki.md`, `guides.md`; переведены оставшиеся английские заголовки разделов; `inventory` — 381/385 файлов                                         |
