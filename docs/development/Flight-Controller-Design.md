@@ -1,4 +1,4 @@
-# Flight Controller Design {#flight-controller-design}
+# Проектирование полётного контроллера {#flight-controller-design}
 
 ## Предварительное хранилище ресурсов по проектированию полётных контроллеров {#preliminary-storage-for-flight-controller-design-resources}
 

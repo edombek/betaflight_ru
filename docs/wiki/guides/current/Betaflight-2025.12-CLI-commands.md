@@ -113,7 +113,7 @@ vtxtable - vtx frequency table
     <band> <bandname> <bandletter> [FACTORY|CUSTOM] <freq> ... <freq>
 ```
 
-## GET and SET Commands {#get-and-set-commands}
+## Команды GET и SET {#get-and-set-commands}
 
 Введите `get` и часть имени параметра CLI (например, `get acc`). CLI вернёт все команды, содержащие эту часть имени, с текущим значением, а также допустимый диапазон или список допустимых значений. Это позволяет быстро находить имена переменных, которые затем можно скопировать из вывода CLI в строку ввода команд.
 
@@ -126,7 +126,7 @@ set dyn_notch_min_hz = 150
 save
 ```
 
-## Betaflight 2025.12.xx CLI Parameters {#betaflight-202512xx-cli-parameters}
+## Параметры CLI Betaflight 2025.12.xx {#betaflight-202512xx-cli-parameters}
 
 ```text
 3d_deadband_high = 1514

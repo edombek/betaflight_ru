@@ -1,6 +1,6 @@
 # SITL {#sitl}
 
-## SITL in Gazebo {#sitl-in-gazebo}
+## SITL в Gazebo {#sitl-in-gazebo}
 
 Симулятор SITL (software in the loop) позволяет запускать Betaflight без оборудования.
 
