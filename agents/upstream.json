@@ -1,11 +1,11 @@
 {
   "repository": "gitea@10.62.2.245:edombek/betaflight.com.git",
   "branch": "master",
-  "translated_from": "afec200fb015fd817b2388016ad4d2286a8cb240",
-  "translated_from_subject": "docs: firmware flasher tab - app connects to 4.3 and newer (#826)",
+  "translated_from": "b46e82b7c5b95015f014fe67b5266d3c8a53cb41",
+  "translated_from_subject": "Reserve all rights in site content and add a contributor licence agreement (#825)",
   "imported_at": "2026-11-17",
-  "last_sync_check": "2026-11-17",
-  "target_repository": "gitea@10.62.2.245:edombek/betaflight_ru.git",
+  "last_sync_check": "2026-11-22",
+  "target_repository": "git@github.com:edombek/betaflight_ru.git",
   "target_branch": "main",
-  "notes": "main содержит полную историю upstream. Английские оригиналы доступны через git show <translated_from>:<path>. Мержить upstream в main нельзя — синхронизация выполняется переносом изменений по diff (см. SYNC.md)."
+  "notes": "main содержит полную историю upstream. Английские оригиналы доступны через git show <translated_from>:<path>. Мержить upstream в main нельзя — синхронизация выполняется переносом изменений по diff (см. SYNC.md). Юридические файлы (LICENSE.md, CLA.md, LICENSES/) не переводятся."
 }

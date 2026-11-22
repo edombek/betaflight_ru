@@ -75,7 +75,7 @@ const config = {
           type: 'all',
           title: 'Новости Betaflight',
           language: 'ru',
-          copyright: `Copyright © ${new Date().getFullYear()} Betaflight. Все права защищены`,
+          copyright: `Copyright © ${new Date().getFullYear()} Betaflight LLC. Все права защищены.`,
         },
       }),
     ],
@@ -314,7 +314,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Betaflight. Все права защищены`,
+        copyright: `Copyright © ${new Date().getFullYear()} Betaflight LLC. Все права защищены.`,
       },
       prism: {
         theme: lightCodeTheme,
