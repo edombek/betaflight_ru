@@ -6,7 +6,7 @@
 
 - **Этап:** 8 — финальная вычитка (все фазы контента переведены)
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 381 / 385 md-файлов (99%), 62 552 / 62 803 строк (100%)
+- **Переведено:** 381 / 385 md-файлов (99%), 62 553 / 62 804 строк (100%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
@@ -63,3 +63,4 @@
 - 2026-11-20 — завершающий батч `development`: `API/Dshot.mdx`, `Git.md`, `Defines.md`, `Blackbox-Internals.md`, `autopilot/SITL_Autopilot_Testing_Gazebo.md`, `manufacturer/manufacturer-design-guidelines.md`, `MSP-Protocol-Reference-Dev.md`; плюс `docs/sponsors/sponsors.mdx` и `partners.mdx` (`7e8e634`). MSP — 129 допустимых предупреждений (идентификаторы в таблицах), Blackbox — 1 (шаблон лога), остальные — 0; якоря проставлены, build OK.
 - 2026-11-21 — переведены вводная страница вики `docs/wiki/wiki.md` и `docs/wiki/guides/guides.md` (`69724e1`); `inventory.mjs` теперь учитывает общие страницы `docs/wiki` и `docs/wiki/guides`. Итог: 381/385 файлов, 62 552/62 803 строк. Остались только тонкие обёртки (`partners.mdx`, `src/pages/sponsors.mdx`) и две платы-архива HAKRCF405/HAKRCF722, где переводить нечего — только таблицы пинов и идентификаторы.
 - 2026-11-21 — финальная вычитка заголовков: переведены `SITL in Gazebo`, `Betaflight Connector Standard`, `GET and SET Commands`, `Betaflight 2025.12.xx CLI Parameters`, `Pull Requests`, `Flight Controller Design` (`505ef7e`); якоря сохранены, verify и build OK.
+- 2026-11-22 — финальная вычитка: полный `verify` по 385 файлам — 0 структурных ошибок, 39 предупреждений (идентификаторы, JSX, frontmatter); исправлены якорь `Defines` с подчёркиванием (обход экранирования prettier через `<!-- prettier-ignore -->`), английские фразы на страницах `Missing`, `NERO`, `MICROSCISKY`, `ANYFCM7`, `BLUEJAYF4`, подписи разделов производителей; `inventory` — 381/385 файлов, build OK.
