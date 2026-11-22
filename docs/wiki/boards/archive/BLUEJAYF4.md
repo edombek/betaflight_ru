@@ -95,7 +95,7 @@ FrSky SmartPort (или S.Port) инвертирован и работает в 
 Встроенный стабилизатор ревизии 2 ограничен по току, поэтому его заменили надстройкой Pololu для большей гибкости.
 ![Припаянный Pololu](https://cloud.githubusercontent.com/assets/6168871/17614559/abe4d650-60aa-11e6-8c85-93ed35a8b04f.jpg)
 
-# Other Resources {#other-resources}
+# Другие ресурсы {#other-resources}
 
 Тема на Rcgroups: http://www.rcgroups.com/forums/showthread.php?t=2593106
 

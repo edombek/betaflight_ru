@@ -1,6 +1,6 @@
 ---
 sidebar_position: 1
-sidebar_label: Manufacturer
+sidebar_label: Производителям
 ---
 
 # Раздел для производителей {#welcome-to-the-manufacturer-section}
