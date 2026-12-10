@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 sidebar_label: Заметки о выпуске 4.0
 ---
 
@@ -31,7 +31,7 @@ _Kia kaha_ (держаться стойко)
 
 ## Важная информация при обновлении {#important-information-when-upgrading}
 
-- Ряд изменений и улучшений в этом выпуске требует изменений в Betaflight App. Они добавлены в [Betaflight configurator 10.5.1](https://github.com/betaflight/betaflight-configurator/releases/tag/10.5.1) (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)); обновите Betaflight App хотя бы до этой версии;
+- Ряд изменений и улучшений в этом выпуске требует изменений в Betaflight App. Они добавлены в [Betaflight configurator 10.5.1](https://github.com/betaflight/betaflight-app/releases/tag/10.5.1) (инструкции по установке [здесь](https://github.com/betaflight/betaflight-app#installation)); обновите Betaflight App хотя бы до этой версии;
 - если вы используете Blackbox Log Viewer, для Betaflight 4.0 есть обновлённая [версия 3.3.1](https://github.com/betaflight/blackbox-log-viewer/releases/tag/3.3.1) (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation)). Обновитесь хотя бы до этой версии;
 - если вы используете OpenTX и Betaflight TX Lua scripts, обновите их хотя бы до [версии 1.2.0](https://github.com/betaflight/betaflight-tx-lua-scripts/releases/tag/1.2.0), чтобы получить поддержку последних функций, появившихся в Betaflight 4.0;
 - в Betaflight 4.0 есть ряд улучшений, связанных с лётными характеристиками. Поэтому **вставка резервных копий настроек для старых версий Betaflight в Betaflight 4.0, скорее всего, приведёт к плохим лётным характеристикам**! Значения по умолчанию в Betaflight 4.0 должны давать приемлемо управляемый аппарат на большинстве конфигураций оборудования, но пользователям, желающим настроить лётные качества своего аппарата, стоит прочитать [заметки по настройке 4.0](/docs/wiki/tuning/4-0-Tuning-Notes), где есть всё необходимое о настройке Betaflight 4.0 ([#6432](https://github.com/betaflight/betaflight/pull/6432), [#6943](https://github.com/betaflight/betaflight/pull/6943), [#7078](https://github.com/betaflight/betaflight/pull/7078), [#7264](https://github.com/betaflight/betaflight/pull/7264), [#7271](https://github.com/betaflight/betaflight/pull/7271), [#7304](https://github.com/betaflight/betaflight/pull/7304), [#7373](https://github.com/betaflight/betaflight/pull/7373), [#7538](https://github.com/betaflight/betaflight/pull/7538));

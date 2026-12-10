@@ -271,7 +271,7 @@ adjrange 5 0 4 1950 2050 17 2 66 33
 
 ## Поддержка Center и Scale в конфигураторе {#configurator-support-for-center-and-scale-values}
 
-Начиная с [Betaflight Configurator PR #4863](https://github.com/betaflight/betaflight-configurator/pull/4863) и версии API прошивки 1.48 вкладка Adjustments позволяет задавать значения Center (adjCenter) и Scale (adjScale) для каждого диапазона регулировки прямо в интерфейсе. Это делает настройку таких функций, как общий множитель ползунка, проще и доступнее.
+Начиная с [Betaflight Configurator PR #4863](https://github.com/betaflight/betaflight-app/pull/4863) и версии API прошивки 1.48 вкладка Adjustments позволяет задавать значения Center (adjCenter) и Scale (adjScale) для каждого диапазона регулировки прямо в интерфейсе. Это делает настройку таких функций, как общий множитель ползунка, проще и доступнее.
 
 - Эти значения поддерживаются только через MSP (конфигуратор/GUI), но не через команды CLI (см. [Betaflight PR #14920](https://github.com/betaflight/betaflight/pull/14920/changes)).
 - Чтобы использовать эти функции, обновите прошивку и конфигуратор до версии с поддержкой API 1.48 или новее.

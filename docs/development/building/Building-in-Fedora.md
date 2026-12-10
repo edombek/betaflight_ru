@@ -58,15 +58,15 @@ $ sudo dnf install nodejs24-bin
 
 ```bash
 $ sudo dnf install libatomic rpm-build dpkg
-$ git clone https://github.com/betaflight/betaflight-configurator.git
-$ cd betaflight-configurator
+$ git clone https://github.com/betaflight/betaflight-app.git
+$ cd betaflight-app
 $ npm install
 $ npm run dev
 ```
 
 Так запускается сервер разработки на `http://localhost:8080/`.
 
-Примечание: актуальную требуемую версию Node.js см. в файле [.nvmrc](https://github.com/betaflight/betaflight-configurator/blob/master/.nvmrc).
+Примечание: актуальную требуемую версию Node.js см. в файле [.nvmrc](https://github.com/betaflight/betaflight-app/blob/master/.nvmrc).
 
 ## Установка Chromium {#installing-chromium}
 
@@ -245,7 +245,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", TAG+="uacce
 
 ## Использование devcontainer {#using-devcontainers}
 
-Оба репозитория — [betaflight](https://github.com/betaflight/betaflight) и [betaflight-configurator](https://github.com/betaflight/betaflight-configurator) — содержат конфигурации `.devcontainer/`, соответствующие открытой [спецификации Development Container](https://containers.dev/). Они предоставляют полностью готовую среду сборки.
+Оба репозитория — [betaflight](https://github.com/betaflight/betaflight) и [betaflight-configurator](https://github.com/betaflight/betaflight-app) — содержат конфигурации `.devcontainer/`, соответствующие открытой [спецификации Development Container](https://containers.dev/). Они предоставляют полностью готовую среду сборки.
 
 Devcontainer работают с любым редактором или инструментом, поддерживающим спецификацию:
 

@@ -36,7 +36,7 @@ set serialrx_halfduplex=ON
 Если у вас есть проблемы со скачиванием логов blackbox, это исправит проблему:
 https://www.rcgroups.com/forums/showpost.php?p=36811734&postcount=44503
 подробности здесь:
-https://github.com/betaflight/betaflight-configurator/issues/411
+https://github.com/betaflight/betaflight-app/issues/411
 
 Это временное решение, требующее ручной установки пропатченной версии конфигуратора BF; следующий релиз официального конфигуратора BF это исправит.
 

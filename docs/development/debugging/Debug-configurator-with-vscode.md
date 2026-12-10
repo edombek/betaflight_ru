@@ -4,7 +4,7 @@
 Эта процедура проверена только на Windows 10.
 
 Убедитесь, что используете Configurator 10.8+ после слияния этого PR:
-https://github.com/betaflight/betaflight-configurator/pull/2607
+https://github.com/betaflight/betaflight-app/pull/2607
 
 В VSCode создайте файл launch.json (в папке .vscode) с такой конфигурацией:
 <br/>

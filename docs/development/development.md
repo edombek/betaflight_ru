@@ -27,7 +27,7 @@ sidebar_label: Разработка
 Помимо сервера Discord, стоит следить за трекером задач GitHub:
 
 - [Задачи по прошивке](https://github.com/betaflight/betaflight/issues)
-- [Задачи по приложению](https://github.com/betaflight/betaflight-configurator/issues)
+- [Задачи по приложению](https://github.com/betaflight/betaflight-app/issues)
 - [Задачи по просмотрщику логов Blackbox](https://github.com/betaflight/blackbox-log-viewer/issues)
 - [Задачи по документации](https://github.com/betaflight/betaflight.com/issues)
 

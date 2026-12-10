@@ -4,7 +4,7 @@ date: 2026-09-06
 authors: ['blckmn']
 ---
 
-Теперь Betaflight App проходит проверку типов. За последние две недели в дерево уже попали три файла TypeScript, но никто их не проверял: Vite молча отбрасывал типы и шёл дальше. С [#5503](https://github.com/betaflight/betaflight-configurator/pull/5503) в репозитории появился `tsconfig.json`, `vue-tsc` запускается в составе `npm run lint`, а ESLint понимает файлы `.ts` и блоки `<script setup lang="ts">`. CI и pre-commit hook проверяют это так же, как и lint.
+Теперь Betaflight App проходит проверку типов. За последние две недели в дерево уже попали три файла TypeScript, но никто их не проверял: Vite молча отбрасывал типы и шёл дальше. С [#5503](https://github.com/betaflight/betaflight-app/pull/5503) в репозитории появился `tsconfig.json`, `vue-tsc` запускается в составе `npm run lint`, а ESLint понимает файлы `.ts` и блоки `<script setup lang="ts">`. CI и pre-commit hook проверяют это так же, как и lint.
 
 <!--truncate-->
 

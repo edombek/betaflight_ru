@@ -60,7 +60,7 @@ _формат: reporter [имя], (статус): суть проблемы_
 Если у вас проблемы со скачиванием логов blackbox (вероятно, затрагивает только BF3.1 и новее), это решит проблему:
 https://www.rcgroups.com/forums/showpost.php?p=36811734&postcount=44503
 подробнее здесь:
-https://github.com/betaflight/betaflight-configurator/issues/411
+https://github.com/betaflight/betaflight-app/issues/411
 Это временное решение: нужно вручную установить пропатченную версию конфигуратора BF. Следующий релиз официального конфигуратора BF это исправит.
 
 ###Сигнальный провод LED

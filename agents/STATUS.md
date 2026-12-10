@@ -6,7 +6,7 @@
 
 - **Этап:** 8 — финальная вычитка (все фазы контента переведены)
 - **Upstream:** `afec200f` (master, 2026-11-17)
-- **Переведено:** 381 / 385 md-файлов (99%), 62 553 / 62 804 строк (100%)
+- **Переведено:** 384 / 388 md-файлов (99%), 63 811 / 64 062 строк (100%)
 - **UI:** навбар, футер, главная, download, support, privacy, stats, компоненты, поиск — готово
 - **Предпросмотр:** http://localhost:3000 (dev-сервер, горячая перезагрузка)
 - **Production-сборка:** OK
@@ -65,3 +65,4 @@
 - 2026-11-21 — финальная вычитка заголовков: переведены `SITL in Gazebo`, `Betaflight Connector Standard`, `GET and SET Commands`, `Betaflight 2025.12.xx CLI Parameters`, `Pull Requests`, `Flight Controller Design` (`505ef7e`); якоря сохранены, verify и build OK.
 - 2026-11-22 — финальная вычитка: полный `verify` по 385 файлам — 0 структурных ошибок, 39 предупреждений (идентификаторы, JSX, frontmatter); исправлены якорь `Defines` с подчёркиванием (обход экранирования prettier через `<!-- prettier-ignore -->`), английские фразы на страницах `Missing`, `NERO`, `MICROSCISKY`, `ANYFCM7`, `BLUEJAYF4`, подписи разделов производителей; `inventory` — 381/385 файлов, build OK.
 - 2026-11-22 — remote переехал: `origin` → `git@github.com:edombek/betaflight_ru.git`, `upstream` → английский `betaflight.com`; синхронизирован upstream `b46e82b` (LICENSE.md, CLA.md, LICENSES/, CONTRIBUTION.md, README.md, pull_request_template, копирайт `Betaflight LLC`, политика конфиденциальности), build и verify OK.
+- 2026-12-10 — синхронизация upstream `b46e82b..8f0edf3` (13 коммитов): новый гайд «Flight Plan and Autopilot» (575 строк), вкладка Flight Plan в приложении, заметки к выпуску 2026.12 (973 строки), полностью переписанный SITL-гайд; переименование `betaflight-configurator` → `betaflight-app` в 27 файлах; сдвиг sidebar_position релиз-нотов; ESLint 9 / Tailwind 3.4, исправления поиска, скрипт индексации поиска, изображения Flight Plan; verify — 388 файлов, 0 ошибок; build OK; inventory — 384/388 файлов.

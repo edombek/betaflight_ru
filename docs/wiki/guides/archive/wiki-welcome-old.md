@@ -91,7 +91,7 @@ https://github.com/betaflight/betaflight/milestones
 ## Инструмент настройки {#configuration-tool}
 
 Для настройки Betaflight вам следует использовать последнее стабильное приложение Betaflight-configurator Betaflight App (Windows/OSX/Linux), которое можно найти в репозитории Betaflight App:
-https://github.com/betaflight/betaflight-configurator/releases
+https://github.com/betaflight/betaflight-app/releases
 
 _БЕТА-ТЕСТИРОВАНИЕ_
 

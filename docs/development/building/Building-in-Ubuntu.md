@@ -35,7 +35,7 @@ make MATEKF405 [EXTRA_FLAGS="-DUSE_RANGEFINDER"] [DEBUG=DBG]
 - С помощью необязательного параметра DEBUG можно указать отладчик.
 
 Вы увидите, как набор файлов компилируется и в конце компонуется, в результате получаются ELF, а затем HEX.
-Файл `obj/betaflight_MATEKF405.hex` можно прошить с помощью Betaflight-Configurator.
+Файл `obj/betaflight_MATEKF405.hex` можно прошить с помощью Betaflight App.
 Перед повторной сборкой обязательно удалите `obj/` и выполните `make clean`.
 
 ### Сборка приложения Betaflight {#building-the-betaflight-app}
@@ -47,8 +47,8 @@ sudo apt update && sudo apt upgrade
 sudo apt install libatomic1 npm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 source ~/.bashrc
-git clone https://github.com/betaflight/betaflight-configurator.git
-cd betaflight-configurator
+git clone https://github.com/betaflight/betaflight-app.git
+cd betaflight-app
 nvm install 24 --lts
 npm install
 npm run build
@@ -59,9 +59,9 @@ npm run dev
 
 - Откройте `http://localhost:8080/` в браузере с поддержкой Web Serial.
 - Нажмите `Ctrl+C` в терминале, чтобы выйти.
-- Дополнительные сведения: https://github.com/betaflight/betaflight-configurator?tab=readme-ov-file#betaflight-configurator.
+- Дополнительные сведения: https://github.com/betaflight/betaflight-app#betaflight-app.
 
-О том, как собрать приложение Betaflight, см. [Разработка приложения Betaflight](https://github.com/betaflight/betaflight-configurator#development).
+О том, как собрать приложение Betaflight, см. [Разработка приложения Betaflight](https://github.com/betaflight/betaflight-app#build-and-development).
 
 ### Сборка приложения Betaflight для Android {#building-the-betaflight-app-for-android}
 
@@ -78,10 +78,10 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools:$NDK_HOME"
 source ~/.bashrc
 ```
 
-Теперь можно собрать и запустить приложение Android из репозитория [betaflight-configurator](https://github.com/betaflight/betaflight-configurator):
+Теперь можно собрать и запустить приложение Android из репозитория [betaflight-app](https://github.com/betaflight/betaflight-app):
 
 ```bash
-cd betaflight-configurator
+cd betaflight-app
 npm run android:dev
 ```
 

@@ -39,7 +39,7 @@ Betaflight — свободное программное обеспечение 
 Трекеры issue на GitHub предназначены для ошибок в Betaflight, а не для помощи с платой или сборкой. Перед созданием issue проверьте, что проблема возникает на текущем релизе и ещё не была описана.
 
 - Прошивка: [github.com/betaflight/betaflight/issues](https://github.com/betaflight/betaflight/issues)
-- Betaflight App: [github.com/betaflight/betaflight-configurator/issues](https://github.com/betaflight/betaflight-configurator/issues)
+- Betaflight App: [github.com/betaflight/betaflight-app/issues](https://github.com/betaflight/betaflight-app/issues)
 
 Укажите:
 

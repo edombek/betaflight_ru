@@ -46,7 +46,7 @@ total 1516
 drwxr-xr-x 3 s-ol s-ol    4096 Jan 11 12:04 main/
 ```
 
-Прошить файл `obj/betaflight_4.4.2_MATEKF411.hex` можно через Betaflight-Configurator.
+Прошить файл `obj/betaflight_4.4.2_MATEKF411.hex` можно через Betaflight App.
 
 ## Разрешения для последовательных портов и DFU {#serial-and-dfu-permissions}
 

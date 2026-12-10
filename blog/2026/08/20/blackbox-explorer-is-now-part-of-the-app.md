@@ -30,7 +30,7 @@ Blackbox Explorer теперь живёт внутри Betaflight App. Дост�
 
 ## Старый Blackbox Explorer {#the-old-blackbox-explorer}
 
-Отдельный репозиторий [blackbox-log-viewer](https://github.com/betaflight/blackbox-log-viewer) теперь **функционально заморожен**. Вся новая работа идёт в Betaflight App, поэтому сообщения об ошибках и пожелания по функциям с этого момента стоит направлять в [betaflight-configurator](https://github.com/betaflight/betaflight-configurator/issues).
+Отдельный репозиторий [blackbox-log-viewer](https://github.com/betaflight/blackbox-log-viewer) теперь **функционально заморожен**. Вся новая работа идёт в Betaflight App, поэтому сообщения об ошибках и пожелания по функциям с этого момента стоит направлять в [betaflight-configurator](https://github.com/betaflight/betaflight-app/issues).
 
 Репозиторий будет **заархивирован 1 декабря 2026 года**. [blackbox.betaflight.com](https://blackbox.betaflight.com) после этого останется онлайн как замороженная сборка последнего отдельного релиза без поддержки, так что ничего из закладок не пропадёт. Просто она не будет получать исправления и новые функции.
 

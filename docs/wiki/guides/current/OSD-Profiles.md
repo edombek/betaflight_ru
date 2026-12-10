@@ -150,4 +150,4 @@ Binary Value    HEX Value    Profile Configuration   Description
 
 ### Источник {#source}
 
-[GitHub Issue #1301](https://github.com/betaflight/betaflight-configurator/issues/1301)
+[GitHub Issue #1301](https://github.com/betaflight/betaflight-app/issues/1301)

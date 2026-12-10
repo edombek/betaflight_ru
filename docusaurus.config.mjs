@@ -217,7 +217,7 @@ const config = {
               },
               {
                 label: 'Приложение',
-                href: 'https://github.com/betaflight/betaflight-configurator',
+                href: 'https://github.com/betaflight/betaflight-app',
               },
               {
                 label: 'Blackbox Explorer',

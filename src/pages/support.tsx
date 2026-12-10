@@ -75,7 +75,7 @@ export default function Support() {
                   </li>
                   <li>
                     Сообщите об ошибке или предложите функцию на GitHub для{' '}
-                    <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight-configurator/issues">
+                    <a className="fancy-link" target="_blank" rel="noopener noreferrer" href="https://github.com/betaflight/betaflight-app/issues">
                       приложения Betaflight
                     </a>{' '}
                     или{' '}

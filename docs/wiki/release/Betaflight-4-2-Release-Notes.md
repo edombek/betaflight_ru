@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 sidebar_label: Заметки о выпуске 4.2
 ---
 
@@ -20,7 +20,7 @@ sidebar_label: Заметки о выпуске 4.2
 Расширенный список новых функций см. ниже.
 
 
-Чтобы гарантированно установить последнюю версию своего таргета, зайдите на [эту страницу](https://github.com/betaflight/betaflight-configurator/releases) и убедитесь, что у вас установлена последняя версия Betaflight configurator, **до обновления прошивки**.
+Чтобы гарантированно установить последнюю версию своего таргета, зайдите на [эту страницу](https://github.com/betaflight/betaflight-app/releases) и убедитесь, что у вас установлена последняя версия Betaflight configurator, **до обновления прошивки**.
 
 Чтобы получить максимум от улучшений лётных характеристик, прочитайте [заметки по настройке](/docs/wiki/tuning/4-2-Tuning-Notes).
 
@@ -34,7 +34,7 @@ _Удачных полётов, хорошего лета_
 
 ## Важная информация при обновлении {#important-information-when-upgrading}
 
-- Betaflight 4.2 вносит некоторые изменения в то, как скачиваются и устанавливаются таргеты. [Последний выпуск](https://github.com/betaflight/betaflight-configurator/releases) Betaflight Configurator, 10.7.0, содержит необходимые для этого изменения. Поэтому **важно обновиться до версии 10.7.0 или новее Betaflight Configurator (инструкции по установке [здесь](https://github.com/betaflight/betaflight-configurator#installation)), чтобы установить последнюю версию своих таргетов**;
+- Betaflight 4.2 вносит некоторые изменения в то, как скачиваются и устанавливаются таргеты. [Последний выпуск](https://github.com/betaflight/betaflight-app/releases) Betaflight Configurator, 10.7.0, содержит необходимые для этого изменения. Поэтому **важно обновиться до версии 10.7.0 или новее Betaflight Configurator (инструкции по установке [здесь](https://github.com/betaflight/betaflight-app#installation)), чтобы установить последнюю версию своих таргетов**;
 - если вы используете [Blackbox Explorer](https://github.com/betaflight/blackbox-log-viewer/releases), для Betaflight 4.2 есть обновлённая версия 3.5.0 (инструкции по установке [здесь](https://github.com/betaflight/blackbox-log-viewer#installation));
 - выпущена версия 1.5.0 [Betaflight TX lua scripts](https://github.com/betaflight/betaflight-tx-lua-scripts/releases). Она содержит изменения под Betaflight 4.2 (инструкции по установке [здесь](https://github.com/betaflight/betaflight-tx-lua-scripts#installing));
 - как вы и привыкли ожидать, для Betaflight 4.2 есть подробные [заметки по настройке](/docs/wiki/tuning/4-2-Tuning-Notes). Используйте их или улучшенные ползунки настройки в Betaflight configurator 10.7.0, чтобы настроить аппарат. Пожалуйста, **не вставляйте конфигурации настройки из предыдущих версий прошивки**. Некоторые значения по умолчанию изменены, а некоторые параметры используются иначе, поэтому прежние настройки будут плохо работать с Betaflight 4.1 ([#8623](https://github.com/betaflight/betaflight/pull/8623), [#8736](https://github.com/betaflight/betaflight/pull/8736));

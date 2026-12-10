@@ -250,7 +250,7 @@ https://github.com/betaflight/betaflight/issues?q=is%3Aissue+is%3Aclosed+sort%3A
 - RC12 ( — 25 января 2017 г.) — FPV angle mix применяется к фактическим rates (и это тоже исправление) // исправлены обрезанные логи blackbox // переопределены значения OSD по умолчанию, чтобы PID по умолчанию не было на экране // увеличен настраиваемый диапазон фильтра
 - RC13 — сообщённый баг с самопроизвольным отключением blackbox теперь решён
 
--  Сохранение файла blackbox из dataflash зависает посреди скачивания в последних версиях configurator. Проблема Configurator #411 — https://github.com/betaflight/betaflight-configurator/issues/411
+-  Сохранение файла blackbox из dataflash зависает посреди скачивания в последних версиях configurator. Проблема Configurator #411 — https://github.com/betaflight/betaflight-app/issues/411
   Исправлено в Configurator 1.9.3
 
 - В Configurator, похоже, есть баг при выборе протокола приёмника Spektrum Sat. Обновите версию конфигуратора до 1.9.3, чтобы это исправить.
